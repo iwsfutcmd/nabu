@@ -583,6 +583,24 @@ sentences:
       The (bathroom|toilet) is on your left.
       The (bathroom|toilet)'s on your left.
       The restroom is on your left.
+- id: s.home.37
+  node: apc.home.where
+  forms:
+    apc-Arab/standard:
+      text: وين آدم؟
+      tokens: [{surface: وين, lexeme: wen}, {surface: آدم, lexeme: adam}]
+      reverse: وين آدم
+    apc-Latn/arabizi:
+      text: wen Adam?
+      tokens: [{surface: wen, lexeme: wen}, {surface: Adam, lexeme: adam}]
+      reverse: (wen|wein|wayn) Adam
+  translations:
+    en: |-
+      Where's Adam?
+      Where is Adam?
+  provenance:
+    author: llm:claude@apc-247-v1
+    status: draft
 stories:
 - id: apc.story.new-house
   node: apc.home.story

@@ -8,7 +8,7 @@ title:
   en: Friends and neighbours
 cefr: A2
 nodes:
-- {id: apc.ppl.he-she, kind: lesson, introduces: ['lexeme:huwwe', 'lexeme:hiyye', 'lexeme:jar', 'lexeme:zalame', 'lexeme:mara']}
+- {id: apc.ppl.he-she, kind: lesson, introduces: ['lexeme:huwwe', 'lexeme:hiyye', 'lexeme:jar', 'lexeme:zalame', 'lexeme:mara', 'lexeme:mjawwaz']}
 - {id: apc.ppl.live, kind: lesson, introduces: ['lexeme:seken', 'lexeme:bineye', 'lexeme:lebnene', 'lexeme:amerkene']}
 - {id: apc.ppl.they, kind: lesson, introduces: ['lexeme:henne', 'lexeme:rfi2']}
 - {id: apc.ppl.their, kind: lesson, introduces: ['lexeme:poss-3pl', 'lexeme:ahl', 'lexeme:jiren']}
@@ -724,6 +724,62 @@ sentences:
       They visited their (parents|family).
       They went to see their (parents|family).
       They visited their folks.
+- id: s.ppl.44
+  node: apc.ppl.live
+  forms:
+    apc-Arab/standard:
+      text: سكنّا ببيروت.
+      tokens: [{surface: سكنّا, lexemes: [{lexeme: seken, base: true}, {lexeme: perf-1pl}]}, {surface: ببيروت, lexemes: [{lexeme: b, surface: ب, n: 2, head: 3, rel: case}, {lexeme: beirut, surface: بيروت,
+              base: true, n: 3}]}]
+      reverse: |-
+        سكنّا ببيروت
+        سكنا ببيروت
+    apc-Latn/arabizi:
+      text: sakanna b Beirut.
+      tokens: [{surface: sakanna, lexemes: [{lexeme: seken, base: true}, {lexeme: perf-1pl}]}, {surface: b, lexeme: b, n: 2, head: 3, rel: case}, {surface: Beirut, lexeme: beirut, n: 3}]
+      reverse: sakanna b Beirut
+  translations:
+    en: We lived in Beirut.
+  provenance:
+    author: llm:claude@apc-247-v1
+    status: draft
+- id: s.ppl.45
+  node: apc.ppl.he-she
+  forms:
+    apc-Arab/standard:
+      text: هي مجوّزة.
+      tokens: [{surface: هي, lexeme: hiyye, n: 1, head: 2, rel: nsubj}, {surface: مجوّزة, lexemes: [{lexeme: mjawwaz, base: true, n: 2}, {lexeme: fs}]}]
+      reverse: هي مجوّزة
+    apc-Latn/arabizi:
+      text: hiyye mjawwze.
+      tokens: [{surface: hiyye, lexeme: hiyye, n: 1, head: 2, rel: nsubj}, {surface: mjawwze, lexemes: [{lexeme: mjawwaz, base: true, n: 2}, {lexeme: fs}]}]
+      reverse: (hiyye|hiye|hiya) mjawwze
+  translations:
+    en: |-
+      She's married.
+      She is married.
+  provenance:
+    author: llm:claude@apc-247-v1
+    status: draft
+- id: s.ppl.46
+  node: apc.ppl.he-she
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    apc-Arab/standard:
+      text: إنتي مجوّزة؟
+      tokens: [{surface: إنتي, lexeme: enti, n: 1, head: 2, rel: nsubj}, {surface: مجوّزة, lexemes: [{lexeme: mjawwaz, base: true, n: 2}, {lexeme: fs}]}]
+      reverse: إنتي مجوّزة
+    apc-Latn/arabizi:
+      text: enti mjawwze?
+      tokens: [{surface: enti, lexeme: enti, n: 1, head: 2, rel: nsubj}, {surface: mjawwze, lexemes: [{lexeme: mjawwaz, base: true, n: 2}, {lexeme: fs}]}]
+      reverse: (enti|inti) mjawwze
+  translations:
+    en: Are you married?
+  provenance:
+    author: llm:claude@apc-247-v1
+    status: draft
 stories:
 - id: apc.story.neighbours
   node: apc.ppl.story

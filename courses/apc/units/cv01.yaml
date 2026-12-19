@@ -31,6 +31,7 @@ nodes:
   - lexeme:kbir
   - lexeme:zghir
   - lexeme:7elo
+  - lexeme:mjawwaz
 - id: apc.cv01.children
   kind: lesson
   introduces:
@@ -530,6 +531,24 @@ sentences:
     en: We have the same name.
   provenance:
     author: llm:claude@apc-atoms-v1
+    status: draft
+- id: s.cv01.26
+  node: apc.cv01.brother-sister
+  forms:
+    apc-Arab/standard:
+      text: إختي مجوّزة.
+      tokens: [{surface: إختي, lexemes: [{lexeme: ekht, surface: إخت, base: true, n: 1, head: 3, rel: nsubj}, {lexeme: poss-1sg, surface: ي}, {lexeme: sg}]}, {surface: مجوّزة, lexemes: [{lexeme: mjawwaz,
+              base: true, n: 3}, {lexeme: fs}]}]
+      reverse: إختي مجوّزة
+    apc-Latn/arabizi:
+      text: ekhti mjawwze.
+      tokens: [{surface: ekhti, lexemes: [{lexeme: ekht, surface: ekht, base: true, n: 1, head: 3, rel: nsubj}, {lexeme: poss-1sg, surface: i}, {lexeme: sg}]}, {surface: mjawwze, lexemes: [{lexeme: mjawwaz,
+              base: true, n: 3}, {lexeme: fs}]}]
+      reverse: ekhti mjawwze
+  translations:
+    en: My sister is married.
+  provenance:
+    author: llm:claude@apc-247-v1
     status: draft
 stories:
 - id: apc.story.cv01

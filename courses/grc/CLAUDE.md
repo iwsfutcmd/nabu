@@ -30,6 +30,14 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lex
   change to a main-track unit), then `nabu variants ../courses/grc --write`, then build. gen.py writes the sentence's
   accent sandhi (graves, enclitics, ἔστι, movable ν, οὐκ/οὐχ/ἐξ) and pins readings from the forms' lengths.
 
+## Gates (#61)
+- `nabu gates build` writes the same sandhi as data (#226): the polytonic profile's `writing.beside` says which of its
+  `spell` statement's `beside` variations a word takes beside its neighbours (grave, enclitic, accented, esti, ouk,
+  oukh, ek, nu; REVIEW), reading the lexicon's `enclitic` (τις, γε; ἐγώ's and σύ's με μοι μου, σε σοι σου; εἰμί's
+  present but εἶ, whose graved free forms a sentence writes). A new word's Attic reading is spelled by the attic
+  scheme's own `spell` (its lengths kept), with the same variations. It never elides. A lemma whose form lacks a
+  length (Κῦρος, names in -ῖτις, νύξ's stem) gets a reading without it: fix the form, not the reading.
+
 ## Merging
 - grc merges (2026-11-29, docs/rules/grc.md): its 35 realisation rules are affixes' allomorphs, written from them in
   the rules' order; the rules left only take a lemma's cited ending off (`strip`). An allomorph's `base` reads its
