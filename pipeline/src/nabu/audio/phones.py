@@ -40,6 +40,8 @@ class Model:
     blank: int
     extractor: Any
     network: Any
+    #: "cuda" where a GPU is there (a Kaggle run aligning a course), else "cpu".
+    device: str = "cpu"
 
 
 @cache
@@ -51,8 +53,9 @@ def model() -> Model:
     with open(hub.hf_hub_download(MODEL, "vocab.json"), encoding="utf-8") as f:
         vocab: dict[str, int] = json.load(f)
     extractor = transformers.Wav2Vec2FeatureExtractor.from_pretrained(MODEL)
-    network = transformers.AutoModelForCTC.from_pretrained(MODEL).eval()
-    return Model(MODEL, vocab, vocab["<pad>"], extractor, network)
+    device = "cuda" if torch.cuda.is_available() else "cpu"
+    network = transformers.AutoModelForCTC.from_pretrained(MODEL).eval().to(device)
+    return Model(MODEL, vocab, vocab["<pad>"], extractor, network, device)
 
 
 def to_16k(pcm: bytes, sample_rate: int) -> Any:
@@ -76,8 +79,8 @@ def emissions(audio: Any) -> Any:
     m = model()
     inputs = m.extractor(audio, sampling_rate=SAMPLE_RATE, return_tensors="pt")
     with torch.inference_mode():
-        logits = m.network(inputs.input_values).logits[0]
-    return torch.log_softmax(logits, dim=-1).numpy()
+        logits = m.network(inputs.input_values.to(m.device)).logits[0]
+    return torch.log_softmax(logits, dim=-1).cpu().numpy()
 
 
 def phone_ids(phones: list[str], vocab: dict[str, int]) -> list[int]:

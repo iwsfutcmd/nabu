@@ -22,6 +22,7 @@ import pytest
 import yaml
 
 from nabu.audio import espeak, providers
+from nabu.audio.cli import voices_to_align
 from nabu.audio.course import (
     align_course,
     audio_dir,
@@ -291,3 +292,11 @@ def test_live_the_course_voice_speaks_uzbek() -> None:
     assert 0.5 < len(clip.pcm) / 2 / clip.sample_rate < 6
     uzbek = recognizer_of(profiles()[v.orthography])
     assert cer(transcribe(clip, uzbek), "Men choy ichaman.") <= 0.2
+
+
+def test_align_takes_every_voice_of_the_cast_unless_one_is_named() -> None:
+    # #334: a second voice's clips went without timings when align took only the first.
+    cast = [voice(), voice(id="navoiy-m", voice="toshkent-m")]
+    assert [v.id for v in voices_to_align(cast, None)] == ["navoiy", "navoiy-m"]
+    assert [v.id for v in voices_to_align(cast, "navoiy-m")] == ["navoiy-m"]
+    assert voices_to_align(cast, "nobody") == []

@@ -1,4 +1,5 @@
-"""Generate a course's audio on a Kaggle GPU: `nabu audio generate` on a T4, from main as pushed.
+"""Generate a course's audio on a Kaggle GPU: `nabu audio generate` on a T4, from main as pushed
+(or the branch REF names), then `nabu audio align` where ALIGN is set.
 
 Heavy compute runs on Kaggle, not on a session's CPU (the owner, 2026-11-24): OmniVoice takes
 about 30 s a clip on a cloud container's CPU, about 11 s on a T4. To run it, from a cloud session
@@ -14,9 +15,11 @@ The run clones the public repo and installs what `nabu audio generate` needs: No
 compiler's core-cli, uv and the pipeline with the omnivoice, speech and tts groups. It swaps the
 CPU PyTorch for a CUDA build (this run only), makes every clip main lacks (generation resumes), and
 leaves <course>-audio.tar (courses/<course>/audio: index.yaml, clips/, voices/) and the logs in
-/kaggle/working. Whatever happens, the audio made so far is packed: the index is saved after every
-batch. Bring it over by copying index.yaml and the clips it names into courses/<course>/audio, then
-`pnpm bundles`; commit the index with every clip it lists, never one without the other.
+/kaggle/working. With ALIGN, `nabu audio align` then gives every voice's clips that have none word
+timings, on the GPU (#334): run with nothing left to make, it only aligns. Whatever happens, the
+audio made so far is packed: the index is saved after every batch. Bring it over by copying
+index.yaml and the clips it names into courses/<course>/audio, then `pnpm bundles`; commit the
+index with every clip it lists, never one without the other.
 """
 
 import os
@@ -30,6 +33,10 @@ COURSE = "bar"
 # The Whisper round trip (ADR 0060): off where Whisper cannot read the language (bar: it writes
 # Standard German, ADR 0156).
 CHECK = False
+# Word timings for every clip without them, once generated (OmniVoice, Navoiy, Piper give none).
+ALIGN = True
+# The branch or tag to clone: main, or a pushed branch whose clips or code are not merged yet.
+REF = "main"
 
 W = Path("/kaggle/working")
 REPO = Path("/tmp/nabu")
@@ -85,7 +92,7 @@ try:
     os.environ["PATH"] = "/opt/node/bin:" + os.environ["PATH"]
     sh("node --version && npm install -g --silent pnpm@10.28.0 && pnpm --version")
     sh(
-        f"git clone --depth 1 https://github.com/iwsfutcmd/nabu {REPO} && "
+        f"git clone --depth 1 --branch {REF} https://github.com/iwsfutcmd/nabu {REPO} && "
         f"git -C {REPO} rev-parse HEAD | tee {W}/commit.txt"
     )
     sh(
@@ -115,6 +122,14 @@ try:
         check=False,
         timeout=left,
     )
+    if ALIGN:
+        left = STOP_AFTER - (time.time() - start)
+        sh(
+            f"cd {REPO}/pipeline && uv run --no-sync nabu audio align ../courses/{COURSE} "
+            f"2>&1 | tee {W}/align.log",
+            check=False,
+            timeout=left,
+        )
     sh(
         f"cd {REPO}/pipeline && uv run --no-sync nabu audio report ../courses/{COURSE} "
         f"> {W}/report.txt 2>&1",
