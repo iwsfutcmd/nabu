@@ -1182,6 +1182,26 @@ sentences:
   provenance:
     author: llm:claude@apc-gates-v1
     status: draft
+- id: s.day.185
+  node: apc.day.you-pl
+  gate: true
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    apc-Arab/standard:
+      text: ناموا!
+      tokens: [{surface: ناموا, lexemes: [{lexeme: nem, surface: نام, base: true}, {lexeme: imp}, {lexeme: pl.verb, surface: وا}]}]
+      reverse: ناموا
+    apc-Latn/arabizi:
+      text: nemo!
+      tokens: [{surface: nemo, lexemes: [{lexeme: nem, surface: nemo, base: true}, {lexeme: pl.verb}, {lexeme: imp}]}]
+      reverse: nemo
+  translations:
+    en: Sleep!
+  provenance:
+    author: llm:claude@apc-gates-v1
+    status: draft
 stories:
 - id: apc.story.my-day
   node: apc.day.story
