@@ -132,6 +132,12 @@ def _latin(
     return out
 
 
+def written_key(lexemes: Iterable[Mapping[str, Any]], form: str | None) -> tuple[str, ...]:
+    """A word as the course writes it: its lexemes (`lexeme_key`) and the form the rules realise
+    in its place, for an allomorph the next word chooses (es la casa, el agua: el + fem + sg)."""
+    return (*lexeme_key(lexemes), f"={form}")
+
+
 def lexeme_key(lexemes: Iterable[Mapping[str, Any]]) -> tuple[str, ...]:
     """A word's lexemes, whatever their order, with the values each chooses."""
     out: list[str] = []
@@ -461,16 +467,32 @@ def compose(
     source = language_args(report.lang)
     notation = notation_of(report)
     latin = _latin((s for f in heads for s in f.sites), profiles)
-    # How the course writes each word (its lexemes, whatever their order): surface and readings,
-    # by how often. A composed word the course writes is written as the course writes it.
+    # Each form as the merge makes it unchanged: what each word is realised as in its place (an
+    # allomorph its next word chooses: es la casa, el agua), by its site.
+    whole = [f for f in heads if f.error is None and f.item in texts]
+    made = cli.batch(
+        [
+            {"op": "realise-phrase", **source, "words": phrase_words(f), "spellings": False}
+            for f in whole
+        ]
+    )
+    was: dict[int, str] = {
+        id(f.sites[int(w["n"]) - 1]): str(w["realisation"]["form"])
+        for f, r in zip(whole, made, strict=True)
+        if r["ok"]
+        for w in r["value"]
+    }
+    # How the course writes each word (its lexemes, whatever their order, and the form the rules
+    # realise there: `written_key`): surface and readings, by how often. A composed word the course
+    # writes is written as the course writes that form, never another's (es el agua, la casa).
     course: dict[tuple[str, ...], Counter[tuple[str, tuple[tuple[str, str], ...]]]] = {}
     for check in report.checks:
         site = check.site
         if site.orth == orth and site.item in texts:
             readings = tuple(sorted((latin[x], r) for x, r in site.readings if x in latin))
-            course.setdefault(lexeme_key(site.merged or site.written), Counter())[
-                (site.surface, readings)
-            ] += 1
+            course.setdefault(
+                written_key(site.merged or site.written, was.get(id(site), check.form)), Counter()
+            )[(site.surface, readings)] += 1
     pos_of = {str(x.id): str(x.pos) for x in lexicon.lexemes if x.pos is not None}
     swap_pos: set[str] = {str(p) for p in lexical.pos} if lexical is not None else set()
     each = (lexical.each or 1) if lexical is not None else 0
@@ -566,7 +588,17 @@ def compose(
             else result["value"][:each]
         )
         for swap in found:
-            changed = [w for w in swap["words"] if w["n"] == n or w["added"] or w["removed"]]
+            # The word put in, the words the merge remade, and a word the rules now realise
+            # otherwise beside them (an allomorph chosen by the next word: es la casa, el agua).
+            changed = [
+                w
+                for w in swap["words"]
+                if w["n"] == n
+                or w["added"]
+                or w["removed"]
+                or was.get(id(f.sites[int(w["n"]) - 1]), w["realisation"]["form"])
+                != w["realisation"]["form"]
+            ]
             # The words beside a changed one, whose spelling it may choose (None: the sentence's
             # words are not its form's, so nothing is known of them).
             beside_words: list[dict[str, Any]] | None = []
@@ -637,7 +669,7 @@ def compose(
                         if _by(beside, x)
                     ]
             readings = {latin[lat]: str(next(spelled)["spelling"]) for lat in latin}
-            writes = course.get(lexeme_key(w["lexemes"]))
+            writes = course.get(written_key(w["lexemes"], str(w["realisation"]["form"])))
             old = f.sites[int(w["n"]) - 1].surface
             if writes:
                 (way, pinned), _ = _cased(writes, old)
@@ -686,7 +718,9 @@ def compose(
             mine: tuple[str, dict[str, str]] = (old, {})
             alike = [
                 (x, dict(r))
-                for (x, r), _c in course.get(lexeme_key(w["lexemes"]), Counter()).most_common()
+                for (x, r), _c in course.get(
+                    written_key(w["lexemes"], str(w["realisation"]["form"])), Counter()
+                ).most_common()
                 if x in ways
                 and x != old
                 and (x[:1] != x[:1].lower()) == (old[:1] != old[:1].lower())
@@ -783,7 +817,12 @@ def compose(
                 kind=kind,
             )
         )
-    writes = {k: surface for k, c in course.items() for (surface, _), _n in [c.most_common(1)[0]]}
+    # The variants' words, by their lexemes alone (`course_writes`).
+    by_lexemes: dict[tuple[str, ...], Counter[str]] = {}
+    for k, c in course.items():
+        for (surface, _), count in c.items():
+            by_lexemes.setdefault(k[:-1], Counter())[surface] += count
+    writes = {k: c.most_common(1)[0][0] for k, c in by_lexemes.items()}
     for c, texts_ in zip(
         out, variants(report, orth, cli, phrases, writes, open_values=True), strict=True
     ):
