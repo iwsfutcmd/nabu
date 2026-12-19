@@ -39,6 +39,10 @@ nodes:
   - lexeme:vel
   - lexeme:auto
   - lexeme:shetkari
+  - lexeme:mali
+  - lexeme:paya
+  - lexeme:pal
+  - lexeme:manjar
 - {id: mr.u07.story, kind: story}
 sentences:
 - id: s.u07.1
@@ -647,6 +651,103 @@ sentences:
   translations:
     en: The farmer's house is in the village.
   provenance: {author: 'llm:claude@mr-atoms-v2', status: draft}
+- id: s.u07.46
+  node: mr.u07.happened
+  forms:
+    mr-Deva/standard:
+      text: माळी बागेत आहे.
+      tokens: [{surface: माळी, lexemes: [{lexeme: mali, surface: माळ, base: true}, {lexeme: dir.sg, surface: ी}], readings: {marathi-transcription: māḷī}}, {surface: बागेत, lexemes: [{lexeme: bag, surface: बागे,
+              base: true}, {lexeme: obl.sg}, {lexeme: ta, surface: त}], readings: {marathi-transcription: bāget}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {
+            marathi-transcription: āhe}}]
+      reverse: माळी बागेत आहे.
+  translations:
+    en: The gardener is in the garden.
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.u07.47
+  node: mr.u07.happened
+  forms:
+    mr-Deva/standard:
+      text: माळी रोज बागेत येतो.
+      tokens: [{surface: माळी, lexemes: [{lexeme: mali, surface: माळ, base: true}, {lexeme: dir.sg, surface: ी}], readings: {marathi-transcription: māḷī}}, {surface: रोज, lexeme: roj, readings: {marathi-transcription: roj}},
+        {surface: बागेत, lexemes: [{lexeme: bag, surface: बागे, base: true}, {lexeme: obl.sg}, {lexeme: ta, surface: त}], readings: {marathi-transcription: bāget}}, {surface: येतो, lexemes: [{lexeme: ye,
+              base: true}, {lexeme: prs}, {lexeme: m}, {lexeme: 3sg}], readings: {marathi-transcription: yeto}}]
+      reverse: |-
+        माळी रोज बागेत येतो.
+        रोज माळी बागेत येतो.
+  translations:
+    en: The gardener comes to the garden every day.
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.u07.48
+  node: mr.u07.happened
+  forms:
+    mr-Deva/standard:
+      text: हा घराचा पाया आहे.
+      tokens: [{surface: हा, lexemes: [{lexeme: ha, base: true, feats: {Gender: Masc, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: hā}}, {surface: घराचा, lexemes: [{lexeme: ghar, base: true},
+            {lexeme: obl.sg}, {lexeme: ca}, {lexeme: m}, {lexeme: dir.sg}], readings: {marathi-transcription: gharācā}}, {surface: पाया, lexemes: [{lexeme: paya, surface: पाय, base: true}, {lexeme: dir.sg,
+              surface: ा}], readings: {marathi-transcription: pāyā}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: हा घराचा पाया आहे.
+  translations:
+    en: This is the foundation of the house.
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.u07.49
+  node: mr.u07.happened
+  forms:
+    mr-Deva/standard:
+      text: पाया मोठा आहे.
+      tokens: [{surface: पाया, lexemes: [{lexeme: paya, surface: पाय, base: true}, {lexeme: dir.sg, surface: ा}], readings: {marathi-transcription: pāyā}}, {surface: मोठा, lexemes: [{lexeme: motha, base: true},
+            {lexeme: m}, {lexeme: dir.sg}], readings: {marathi-transcription: moṭhā}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: पाया मोठा आहे.
+  translations:
+    en: The foundation is big.
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.u07.50
+  node: mr.u07.happened
+  forms:
+    mr-Deva/standard:
+      text: मुले बागेत पळतात.
+      tokens: [{surface: मुले, lexemes: [{lexeme: mul, base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: mule}}, {surface: बागेत, lexemes: [{lexeme: bag, surface: बागे, base: true}, {lexeme: obl.sg},
+            {lexeme: ta, surface: त}], readings: {marathi-transcription: bāget}}, {surface: पळतात, lexemes: [{lexeme: pal, surface: पळ, base: true}, {lexeme: prs, surface: ता}, {lexeme: 3pl, surface: त}],
+          readings: {marathi-transcription: paḷtāt}}]
+      reverse: मुले बागेत पळतात.
+  translations:
+    en: (The |)children (run|are running) in the garden.
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.u07.51
+  node: mr.u07.happened
+  forms:
+    mr-Deva/standard:
+      text: राहुल रोज पळतो.
+      tokens: [{surface: राहुल, lexemes: [{lexeme: rahul, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: rāhul}}, {surface: रोज, lexeme: roj, readings: {marathi-transcription: roj}},
+        {surface: पळतो, lexemes: [{lexeme: pal, surface: पळ, base: true}, {lexeme: prs, surface: त}, {lexeme: 3sg, surface: ो}, {lexeme: m}], readings: {marathi-transcription: paḷto}}]
+      reverse: |-
+        राहुल रोज पळतो.
+        रोज राहुल पळतो.
+  translations:
+    en: Rahul runs every day.
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.u07.52
+  node: mr.u07.happened
+  forms:
+    mr-Deva/standard:
+      text: मांजर घरात आहे.
+      tokens: [{surface: मांजर, lexemes: [{lexeme: manjar, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: māṁjar}}, {surface: घरात, lexemes: [{lexeme: ghar, surface: घरा, base: true},
+            {lexeme: obl.sg}, {lexeme: ta, surface: त}], readings: {marathi-transcription: gharāt}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: मांजर घरात आहे.
+  translations:
+    en: The cat is in the house.
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.u07.53
+  node: mr.u07.happened
+  forms:
+    mr-Deva/standard:
+      text: ही माझी मांजर आहे.
+      tokens: [{surface: ही, lexemes: [{lexeme: ha, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: hī}}, {surface: माझी, lexemes: [{lexeme: maza, base: true},
+            {lexeme: f}, {lexeme: dir.sg}], readings: {marathi-transcription: mājhī}}, {surface: मांजर, lexemes: [{lexeme: manjar, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: māṁjar}},
+        {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: ही माझी मांजर आहे.
+  translations:
+    en: This is my cat.
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
 stories:
 - id: mr.story.u07
   node: mr.u07.story

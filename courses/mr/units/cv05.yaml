@@ -46,6 +46,9 @@ nodes:
   - lexeme:svasta
   - lexeme:dhu
   - lexeme:mag
+  - lexeme:ande
+  - lexeme:loni
+  - lexeme:pith
 - {id: mr.cv05.story, kind: story}
 sentences:
 - id: s.cv05.1
@@ -640,6 +643,78 @@ sentences:
   translations:
     en: (The |)children (study|learn) in good schools.
   provenance: {author: 'llm:claude@mr-atoms-v2', status: draft}
+- id: s.cv05.48
+  node: mr.cv05.colours
+  forms:
+    mr-Deva/standard:
+      text: मला दोन अंडी हवी आहेत.
+      tokens: [{surface: मला, lexemes: [{lexeme: mi, surface: म, base: true}, {lexeme: obl}, {lexeme: la, surface: ला}], readings: {marathi-transcription: malā}}, {surface: दोन, lexeme: don, readings: {
+            marathi-transcription: don}}, {surface: अंडी, lexemes: [{lexeme: ande, surface: अंड, base: true}, {lexeme: dir.pl, surface: ी}], readings: {marathi-transcription: aṁḍī}}, {surface: हवी, lexemes: [
+            {lexeme: hava, base: true}, {lexeme: n}, {lexeme: dir.pl}], readings: {marathi-transcription: havī}}, {surface: आहेत, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3pl}], readings: {
+            marathi-transcription: āhet}}]
+      reverse: मला दोन अंडी हवी आहेत.
+  translations:
+    en: I (want|would like) two eggs.
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.cv05.49
+  node: mr.cv05.colours
+  forms:
+    mr-Deva/standard:
+      text: राहुल रोज अंडी खातो.
+      tokens: [{surface: राहुल, lexemes: [{lexeme: rahul, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: rāhul}}, {surface: रोज, lexeme: roj, readings: {marathi-transcription: roj}},
+        {surface: अंडी, lexemes: [{lexeme: ande, surface: अंड, base: true}, {lexeme: dir.pl, surface: ी}], readings: {marathi-transcription: aṁḍī}}, {surface: खातो, lexemes: [{lexeme: kha, base: true},
+            {lexeme: prs}, {lexeme: m}, {lexeme: 3sg}], readings: {marathi-transcription: khāto}}]
+      reverse: |-
+        राहुल रोज अंडी खातो.
+        रोज राहुल अंडी खातो.
+  translations:
+    en: Rahul eats eggs every day.
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.cv05.50
+  node: mr.cv05.colours
+  forms:
+    mr-Deva/standard:
+      text: मला लोणी आवडते.
+      tokens: [{surface: मला, lexemes: [{lexeme: mi, surface: म, base: true}, {lexeme: obl}, {lexeme: la, surface: ला}], readings: {marathi-transcription: malā}}, {surface: लोणी, lexemes: [{lexeme: loni,
+              surface: लोण, base: true}, {lexeme: dir.sg, surface: ी}], readings: {marathi-transcription: loṇī}}, {surface: आवडते, lexemes: [{lexeme: avad, base: true}, {lexeme: prs}, {lexeme: n}, {lexeme: 3sg}],
+          readings: {marathi-transcription: āvaḍte}}]
+      reverse: मला लोणी आवडते.
+  translations:
+    en: I like butter.
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.cv05.51
+  node: mr.cv05.colours
+  forms:
+    mr-Deva/standard:
+      text: आजी लोणी आणते.
+      tokens: [{surface: आजी, lexemes: [{lexeme: aji, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: ājī}}, {surface: लोणी, lexemes: [{lexeme: loni, surface: लोण, base: true}, {lexeme: dir.sg,
+              surface: ी}], readings: {marathi-transcription: loṇī}}, {surface: आणते, lexemes: [{lexeme: an, base: true}, {lexeme: prs}, {lexeme: f}, {lexeme: 3sg}], readings: {marathi-transcription: āṇte}}]
+      reverse: आजी लोणी आणते.
+  translations:
+    en: Grandmother (brings|is bringing) butter.
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.cv05.52
+  node: mr.cv05.colours
+  forms:
+    mr-Deva/standard:
+      text: आई पीठ आणते.
+      tokens: [{surface: आई, lexemes: [{lexeme: ai, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: āī}}, {surface: पीठ, lexemes: [{lexeme: pith, base: true}, {lexeme: dir.sg}], readings: {
+            marathi-transcription: pīṭh}}, {surface: आणते, lexemes: [{lexeme: an, base: true}, {lexeme: prs}, {lexeme: f}, {lexeme: 3sg}], readings: {marathi-transcription: āṇte}}]
+      reverse: आई पीठ आणते.
+  translations:
+    en: (Mother|Mom) (brings|is bringing) flour.
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.cv05.53
+  node: mr.cv05.colours
+  forms:
+    mr-Deva/standard:
+      text: पीठ पांढरे आहे.
+      tokens: [{surface: पीठ, lexemes: [{lexeme: pith, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: pīṭh}}, {surface: पांढरे, lexemes: [{lexeme: pandhra, base: true}, {lexeme: n}, {
+              lexeme: dir.sg}], readings: {marathi-transcription: pāṁḍhre}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: पीठ पांढरे आहे.
+  translations:
+    en: (The |)(flour|Flour) is white.
+  provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
 stories:
 - id: mr.story.cv05
   node: mr.cv05.story
