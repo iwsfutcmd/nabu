@@ -41,6 +41,13 @@ export const placedParts = (course: CourseView, placed: readonly string[]): Part
   return [...new Set(lessonNodes(course).flatMap((n) => (nodes.has(n.node.id) ? n.node.introduces : [])))];
 };
 
+const placedFields = (course: CourseView, placed: readonly string[], evidence: readonly string[] | undefined) => {
+  const seeded = placedParts(course, placed);
+  if (evidence === undefined) return { placed: [...placed], seeded };
+  const written = new Set(evidence);
+  return { placed: [...placed], seeded, evidenced: seeded.filter((p) => written.has(p)) };
+};
+
 /**
  * "Start this course over": a progress_reset event for the course, stamped by the shell like any
  * other. Replay forgets what came before it in this course; XP and the game state stay.
@@ -118,7 +125,7 @@ export const learnerEventOf = (
   course: CourseView,
   meta: EventMeta,
   session: SessionMeta,
-  extra: { readonly latencyMs?: number; readonly prediction?: Prediction; readonly placed?: readonly string[] } = {},
+  extra: { readonly latencyMs?: number; readonly prediction?: Prediction; readonly placed?: readonly string[]; readonly evidenced?: readonly string[] } = {},
 ): LearnerEvent | undefined => {
   const base = {
     id: meta.id,
@@ -184,8 +191,9 @@ export const learnerEventOf = (
         mode: session.mode,
         ...node,
         summary: { ...e.summary },
-        // A placement test's nodes, and what they introduce for the fold to seed (ADR 0111).
-        ...(extra.placed === undefined ? {} : { placed: [...extra.placed], seeded: placedParts(course, extra.placed) }),
+        // A placement test's nodes, what they introduce for the fold to seed (ADR 0111), and which of those its right
+        // answers wrote (ADR 0180 #282).
+        ...(extra.placed === undefined ? {} : placedFields(course, extra.placed, extra.evidenced)),
       };
   }
 };

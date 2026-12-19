@@ -15,17 +15,19 @@
  *   option by its content words, then guesses.
  * - **guesser**: knows nothing.
  *
- * What placement does today is pinned in golden/placement-simulation.json, with `meets`: the bounds #277 names,
- * which placement does not meet yet (#278–#283 are to). A change to placement moves the golden file: rewrite it
- * with UPDATE_GOLDEN=1 and read what moved. The invariants below hold now and must keep holding.
+ * golden/placement-simulation.json pins, per track, `meets`: which of the bounds #277 names placement meets
+ * (#278–#283 are to make them all true). A change to placement that flips one moves the golden file: rewrite it with
+ * UPDATE_GOLDEN=1 and read what moved. The numbers behind them (questions, evidence, coverage, each learner's
+ * spread) change with every course edit, so they are not committed: NABU_PLACEMENT_REPORT=<file> writes them all
+ * there. The invariants below hold now and must keep holding.
  *
  * The learners are crude (a question is right only where every part is known), so real learners pass more often.
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { placementTest } from "../src/learner/placement.ts";
-import { runTest, type AdaptiveTest } from "../src/lesson/adaptive.ts";
+import { chanceOf, decidedParts, GUESS_PASS, placementTest } from "../src/learner/placement.ts";
+import { runTest, type AdaptiveTest, type TestBlock } from "../src/lesson/adaptive.ts";
 import type { Exercise } from "../src/lesson/exercise.ts";
 import { lessonNodes, onTrack, type CourseView } from "../src/lesson/index.ts";
 import { seededRng, type Rng } from "../src/lesson/rng.ts";
@@ -39,7 +41,7 @@ const index = JSON.parse(
 
 /** Tests built per track (one a seed) and the trials each learner takes over them. */
 const SEEDS = 3;
-const TRIALS = 200;
+const TRIALS = 1000;
 /** The holes learner's share of parts known. */
 const HOLES = 0.85;
 /** Units whose closed lexemes the open-words learner knows. */
@@ -54,17 +56,6 @@ const TRACKS = index.courses.flatMap(({ id, orthographies }) => {
     }),
   );
 });
-
-/** k-permutations of n: the orders a tile answer of k tiles could be built in from n. */
-const orders = (n: number, k: number): number =>
-  Array.from({ length: k }, (_, i) => n - i).reduce((a, b) => a * b, 1);
-
-/** The chance of answering a question right knowing nothing of it: a choice 1/options, tiles 1/orders, typing 0. */
-const chanceOf = (ex: Exercise): number => {
-  if ("options" in ex) return 1 / ex.options.length;
-  if ("tiles" in ex) return 1 / orders(ex.tiles.length, ex.solution.length);
-  return 0;
-};
 
 type Learner = (ex: Exercise, rng: Rng) => boolean;
 
@@ -95,6 +86,35 @@ interface Spread {
   /** Per cent of trials placing out of every unit. */
   readonly whole: number;
 }
+
+/**
+ * The chance a learner who knows nothing passes a block, guessing each probe at its chance: `need` right and, where
+ * the block names production probes, one of them (exact, over right answers so far and whether one was production).
+ */
+const guessPass = (block: TestBlock, pass: number): number => {
+  const n = block.exercises.length;
+  const need = Math.min(n, Math.max(1, block.need ?? Math.ceil(pass * n - 1e-9)));
+  const produce = new Set(block.produce ?? []);
+  // [r][produced]
+  let dist: number[][] = [[produce.size === 0 ? 0 : 1, produce.size === 0 ? 1 : 0]];
+  for (const ex of block.exercises) {
+    const p = chanceOf(ex);
+    const next = Array.from({ length: dist.length + 1 }, () => [0, 0]);
+    for (const [r, [no, yes]] of dist.map((d, r) => [r, d] as const)) {
+      const row = next[r] as number[];
+      const up = next[r + 1] as number[];
+      row[0] = (row[0] ?? 0) + (no ?? 0) * (1 - p);
+      row[1] = (row[1] ?? 0) + (yes ?? 0) * (1 - p);
+      if (produce.has(ex.id)) up[1] = (up[1] ?? 0) + ((no ?? 0) + (yes ?? 0)) * p;
+      else {
+        up[0] = (up[0] ?? 0) + (no ?? 0) * p;
+        up[1] = (up[1] ?? 0) + (yes ?? 0) * p;
+      }
+    }
+    dist = next;
+  }
+  return dist.slice(need).reduce((a, d) => a + (d[1] ?? 0), 0);
+};
 
 const measure = (view: CourseView) => {
   const nodes = lessonNodes(view);
@@ -167,6 +187,8 @@ const measure = (view: CourseView) => {
   let probed = 0;
   let closedIntroduced = 0;
   let closedProbed = 0;
+  let decided = 0;
+  let closedDecided = 0;
   for (const block of test.blocks) {
     const intro = [
       ...new Set(
@@ -180,6 +202,10 @@ const measure = (view: CourseView) => {
     probed += intro.filter((p) => carried.has(p)).length;
     closedIntroduced += intro.filter((p) => closed.has(p)).length;
     closedProbed += intro.filter((p) => closed.has(p) && carried.has(p)).length;
+    // What the probes decide of it (ADR 0180 #280): an answer cannot be right without knowing it.
+    const decides = new Set(block.exercises.flatMap(decidedParts));
+    decided += intro.filter((p) => decides.has(p)).length;
+    closedDecided += intro.filter((p) => closed.has(p) && decides.has(p)).length;
   }
 
   const openWords: Learner = (ex, rng) => {
@@ -252,6 +278,8 @@ const measure = (view: CourseView) => {
     coverage: {
       probed: share(probed, introduced),
       closed: share(closedProbed, closedIntroduced),
+      decided: share(decided, introduced),
+      closedDecided: share(closedDecided, closedIntroduced),
     },
     templates: Object.fromEntries(
       [
@@ -270,6 +298,8 @@ const measure = (view: CourseView) => {
     learners,
     firstK,
     openStop,
+    /** The most often a guesser passes one block of these tests, per cent. */
+    guessedBlock: Math.round(1000 * Math.max(0, ...tests.flatMap((t) => t.blocks.map((b) => guessPass(b, t.pass))))) / 10,
     // The bounds #277 sets: false where placement does not meet them yet.
     meets: {
       guesserPlacesNothing:
@@ -314,13 +344,18 @@ describe("placement: simulated learners (#277)", () => {
         for (const { k, p10 } of r.firstK)
           expect(p10, `k = ${k}`).toBeGreaterThanOrEqual(k);
       });
+      it("lets a guesser pass no block one time in twenty (#281)", () => {
+        expect(r.guessedBlock).toBeLessThan(100 * GUESS_PASS);
+      });
       it("places a guesser nowhere at the median", () => {
         expect(r.learners.guesser.median).toBe(0);
       });
     });
   }
 
-  it("pins what placement does today (golden; `meets` says which of #277's bounds hold)", () => {
-    golden(Object.fromEntries(results));
+  it("pins which of #277's bounds each track meets (golden; NABU_PLACEMENT_REPORT=<file> writes the numbers)", () => {
+    const report = process.env["NABU_PLACEMENT_REPORT"];
+    if (report !== undefined && report !== "") writeFileSync(report, `${JSON.stringify(Object.fromEntries(results), null, 2)}\n`);
+    golden(Object.fromEntries([...results].map(([label, r]) => [label, r.meets])));
   });
 });

@@ -36,6 +36,7 @@ nodes:
   - lexeme:sagla
   - lexeme:thoda
   - lexeme:dusra
+  - lexeme:ainshi
 sentences:
 - id: s.cf07.1
   node: mr.cf07.one-five
@@ -271,3 +272,15 @@ sentences:
   translations:
     en: (This is|This's|He is|He's) (another|the other) friend.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf07.20
+  node: mr.cf07.all-some
+  forms:
+    mr-Deva/standard:
+      text: माझ्याकडे ऐंशी रुपये आहेत.
+      tokens: [{surface: माझ्याकडे, lexemes: [{lexeme: maza, surface: माझ्या, base: true}, {lexeme: m}, {lexeme: obl.sg}, {lexeme: kade, surface: कडे}], readings: {marathi-transcription: mājhyākaḍe}}, {
+          surface: ऐंशी, lexeme: ainshi, readings: {marathi-transcription: aiṁśī}}, {surface: रुपये, lexemes: [{lexeme: rupaya, base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: rupaye}},
+        {surface: आहेत, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3pl}], readings: {marathi-transcription: āhet}}]
+      reverse: माझ्याकडे ऐंशी रुपये आहेत.
+  translations:
+    en: I have eighty rupees.
+  provenance: {author: 'llm:claude@mr-atoms-v2', status: draft}

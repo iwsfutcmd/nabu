@@ -5500,6 +5500,10 @@ export interface SessionCompleted {
    * Placement only (ADR 0111): the parts the placed nodes introduce. The projection gives each that has no card yet a recognize card, as if recalled with ease at the end of the session, so the planner counts them as seen, review brings them back at long intervals and the word list shows them.
    */
   readonly seeded?: readonly PartId[];
+  /**
+   * Placement only (ADR 0180 #282): the seeded parts a question of the test wrote and the learner got right the first time. Where present, the projection seeds these as recalled with ease and the other seeded parts as recalled (Good), so review checks them sooner. Absent (events before #282): every seeded part as recalled with ease.
+   */
+  readonly evidenced?: readonly PartId[];
 }
 /**
  * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema

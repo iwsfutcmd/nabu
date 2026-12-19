@@ -30,6 +30,14 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lex
   change to a main-track unit), then `nabu variants ../courses/grc --write`, then build. gen.py writes the sentence's
   accent sandhi (graves, enclitics, ἔστι, movable ν, οὐκ/οὐχ/ἐξ) and pins readings from the forms' lengths.
 
+## Second words (#225)
+- Class-chosen cells the lessons wrote on one word got a second member (the owner, 2026-12-19): βασιλεύς beside
+  Πειραιεύς, πῦρ beside ἄστυ, χρυσοῦς beside διπλοῦς, ἀληθής beside οἰκογενής, ἄδικος beside βάρβαρος, δέχομαι
+  (a -σ- aorist middle) beside διαιτάομαι, in u10's nodes the-king, golden, i-received; u10.more-forms writes the other
+  cells on words already taught. Written by teach.py from a builder spec (library: nabu/notes/grc/gates). What is left
+  short is cells no merge the course makes reaches (a neuter's nominative, accusative and vocative are dir.sg/dir.pl)
+  or that no word of its part of speech is written in (#225 lists them).
+
 ## Gates (#61)
 - `nabu gates build` writes the same sandhi as data (#226): the polytonic profile's `writing.beside` says which of its
   `spell` statement's `beside` variations a word takes beside its neighbours (grave, enclitic, accented, esti, ouk,
