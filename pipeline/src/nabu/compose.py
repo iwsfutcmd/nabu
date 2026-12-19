@@ -431,10 +431,13 @@ def compose(
     forms: Sequence[FormHeads] | None = None,
     lexical: LexicalSwaps | None = None,
     written: Mapping[tuple[str, str], Sequence[str]] | None = None,
+    pointed: Mapping[str, str] | None = None,
 ) -> list[Composed]:
     """Every sentence of the course in `orth` with each found dependent swapped (`find-heads`,
     then `phrase-swaps`), and each word of a part of speech `lexical` lists given other lexemes
-    (`phrase-puts`, at most `lexical.each` a word), spelled. Story lines are left as they are."""
+    (`phrase-puts`, at most `lexical.each` a word), spelled. Story lines are left as they are.
+    Where the course writes an orthography's marks in its text (`pointed`: the vocalization layer
+    by orthography, hbo's points), a changed word is spelled with them, as the text is."""
     heads = list(find(report, orth, cli) if forms is None else forms)
     texts = _texts(units, orth, written)
     by_text = {"".join(t for _, t in tokens): sid for sid, tokens in texts.items()}
@@ -515,6 +518,7 @@ def compose(
     # word and the words beside it are written only as the course writes them side by side.
     beside: set[str] = beside_ids(profiles.get(orth)) if spells_orth else set()
     pairs: set[tuple[str | None, str | None]] = course_pairs(texts) if beside else set()
+    layer = (pointed or {}).get(orth)
     # Each changed word spelled in the orthography and in each Latin orthography its readings are.
     pending: list[
         tuple[
@@ -570,6 +574,7 @@ def compose(
                             "profile": profile,
                             "notation": notation,
                             "form": w["realisation"]["form"],
+                            **({"layer": layer} if profile == orth and layer else {}),
                         }
                     )
             for w in beside_words or []:
@@ -579,6 +584,7 @@ def compose(
                         "profile": orth,
                         "notation": notation,
                         "form": w["realisation"]["form"],
+                        **({"layer": layer} if layer else {}),
                     }
                 )
     spelled = iter(cli.batch(spells))

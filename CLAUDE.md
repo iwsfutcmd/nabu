@@ -574,7 +574,8 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
 - Templates `transform` and `compose-gloss` (`composedFrom`; no clip; `composedExclusions`). They are part-typed
   (`PART_TYPED`): never a sentence's typing slot.
 - A word the composer makes that the course never writes needs its bound lexemes' order in the rules (`on.outside`);
-  never fix one in the composer.
+  never fix one in the composer. A pointed course's words are spelled with its points (`Compiled.pointed`); a word the
+  course never writes needs every reading scheme all its words pin (hbo's tiberian), else no sentence: never guessed.
 - `lexicalSwaps: {pos, each}` (Proposed): Python picks candidates, core decides (`putsAt`). Never list verbs until rules
   state valency. The composer drops a sentence that says what a gate says.
 - A spelling alternative marked `beside` (profile `spell`; grc's grave, enclitic accents, οὐκ) is chosen by the words

@@ -68,4 +68,8 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lex
   [Person]`. `jus`, `coh` stand for whole stored forms (no person named); a pronoun's person, gender and number
   are its own (stored); demonstratives still choose values (REVIEW).
 - Phrases (issue #64, docs/rules/hbo-phrases.md from packages/core/scripts/hbo-phrases.ts, REVIEW): language.yaml
-  `phrase`. Noun subjects are not found (#249): state `n`, `head`, `rel` where two verbs could take one.
+  `phrase`. Noun subjects are not found (#249): state `n`, `head`, `rel` where two verbs could take one, and where a
+  name in a construct or after אֶת would be found as a verb's subject (`nmod`, `obj`). A construct noun lists `cons`
+  even where its form is the absolute (קוֹל יְהוָה), or a swap puts an absolute in its place.
+- Composed sentences (issue #65): `composed: true`, nouns swapped. The rules make no tiberian reading, so only words the
+  course writes stand in them (with its readings); a sentence needing another is not composed.
