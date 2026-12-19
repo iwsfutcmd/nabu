@@ -91,6 +91,12 @@ correspondences:                   # the lossy part only
   so one typed for the usual spelling is the right sound with the wrong letter (*kasa* for *casa*); but
   `spellings` never offers one in place of a usual spelling, so a word written the usual way has no leftover
   from them, and a word the norm does write with one has (*kilo* offers *quilo*).
+- **`freeIn`** (a `FormCondition`): a fixed correspondence that is free in the words standing in that form, because
+  the norm fixes common words' spelling but not theirs (Marathi names: अमित or अमीत, `freeIn: { pos: [PROPN] }`).
+  A word is free where every form the course stands it in (`Spellings.forms`) is one the condition names. There a
+  place it decides is free: grading accepts the other spelling as a variant, `spellings` offers none (no spelling
+  card, no leftover). Without the word's forms (`sound-compare`, `sound-spellings` called without `forms`) the
+  correspondence is fixed as stated.
 - `sound: { from: reading, scheme }` says a word's sound is its token's pinned reading in that scheme; core
   compiles it as such, and the writing side's operations refuse it. Grading takes the readings the course's
   tokens pin on the expected spelling (`Spellings.readings`), and a typed spelling says the same where the

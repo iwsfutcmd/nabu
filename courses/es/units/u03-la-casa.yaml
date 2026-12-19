@@ -413,6 +413,368 @@ sentences:
     en: |-
       The mango tree is (very|really) (big|large).
       The mango tree's (very|really) (big|large).
+- id: s.u03.37
+  node: es.u03.el-portal
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: La casa de mi abuela es grande.
+      tokens: [{surface: La, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: casa, lexemes: [{lexeme: casa, base: true}, {lexeme: sg}]}, {surface: de, lexeme: de}, {surface: mi,
+          lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser, base: true},
+            {lexeme: pres}, {lexeme: 3sg}]}, {surface: grande, lexemes: [{lexeme: grande, base: true}, {lexeme: fem}, {lexeme: sg}]}]
+      reverse: La casa de mi abuela es grande
+  translations:
+    en: My grandmother's house is big.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u03.38
+  node: es.u03.el-portal
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Yo soy de Hialeah.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: soy, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: de, lexeme: de}, {surface: Hialeah, lexeme: hialeah}]
+      reverse: |-
+        Yo soy de Hialeah
+        soy de Hialeah
+  translations:
+    en: I('m| am) from Hialeah.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u03.39
+  node: es.u03.el-portal
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    es-Latn/standard:
+      text: Dónde vive tu abuela?
+      tokens: [{surface: Dónde, lexeme: dónde}, {surface: vive, lexemes: [{lexeme: vivir, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tu, lexemes: [{lexeme: tu, base: true}, {lexeme: fem}, {
+              lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
+      reverse: Dónde vive tu abuela
+  translations:
+    en: Where does your grandmother live?
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u03.40
+  node: es.u03.el-portal
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ella vive en Miami.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: vive, lexemes: [{lexeme: vivir, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: en, lexeme: en}, {surface: Miami, lexeme: miami}]
+      reverse: |-
+        Ella vive en Miami
+        vive en Miami
+  translations:
+    en: She lives in Miami.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u03.41
+  node: es.u03.el-portal
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ellos viven en Hialeah.
+      tokens: [{surface: Ellos, lexeme: ellos}, {surface: viven, lexemes: [{lexeme: vivir, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: en, lexeme: en}, {surface: Hialeah, lexeme: hialeah}]
+      reverse: |-
+        Ellos viven en Hialeah
+        viven en Hialeah
+  translations:
+    en: They live in Hialeah.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u03.42
+  node: es.u03.el-portal
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Mi abuela está en la cocina.
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: está, lexemes: [{lexeme: estar,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: en, lexeme: en}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: cocina, lexemes: [{lexeme: cocina,
+              base: true}, {lexeme: sg}]}]
+      reverse: Mi abuela está en la cocina
+  translations:
+    en: My grandmother is in the kitchen.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u03.43
+  node: es.u03.el-portal
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Nosotros vivimos en Miami.
+      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: vivimos, lexemes: [{lexeme: vivir, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: en, lexeme: en}, {surface: Miami, lexeme: miami}]
+      reverse: |-
+        Nosotros vivimos en Miami
+        vivimos en Miami
+  translations:
+    en: We live in Miami.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u03.44
+  node: es.u03.el-portal
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Mi abuelo está en la sala.
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}, {surface: está, lexemes: [{lexeme: estar,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: en, lexeme: en}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: sala, lexemes: [{lexeme: sala,
+              base: true}, {lexeme: sg}]}]
+      reverse: Mi abuelo está en la sala
+  translations:
+    en: My grandfather is in the living room.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u03.46
+  node: es.u03.el-portal
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Mi casa es chiquita.
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: casa, lexemes: [{lexeme: casa, base: true}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: chiquita, lexemes: [{lexeme: chiquito, base: true}, {lexeme: fem}, {lexeme: sg}]}]
+      reverse: Mi casa es chiquita
+  translations:
+    en: My house is (small|little).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u03.47
+  node: es.u03.el-portal
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Mis primos viven en Miami.
+      tokens: [{surface: Mis, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: primos, lexemes: [{lexeme: primo, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: viven,
+          lexemes: [{lexeme: vivir, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: en, lexeme: en}, {surface: Miami, lexeme: miami}]
+      reverse: Mis primos viven en Miami
+  translations:
+    en: My cousins live in Miami.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u03.48
+  node: es.u03.el-portal
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Nosotros vivimos en Hialeah.
+      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: vivimos, lexemes: [{lexeme: vivir, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: en, lexeme: en}, {surface: Hialeah, lexeme: hialeah}]
+      reverse: |-
+        Nosotros vivimos en Hialeah
+        vivimos en Hialeah
+  translations:
+    en: We live in Hialeah.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u03.49
+  node: es.u03.el-portal
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Su casa es grande.
+      tokens: [{surface: Su, lexemes: [{lexeme: su, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: casa, lexemes: [{lexeme: casa, base: true}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: grande, lexemes: [{lexeme: grande, base: true}, {lexeme: fem}, {lexeme: sg}]}]
+      reverse: Su casa es grande
+  translations:
+    en: (His|Her|Their|Your) house is big.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u03.51
+  node: es.u03.el-portal
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Yo tengo un ventilador.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: un, lexemes: [{lexeme: un, base: true}, {lexeme: masc}, {lexeme: sg}]},
+        {surface: ventilador, lexemes: [{lexeme: ventilador, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Yo tengo un ventilador
+        tengo un ventilador
+  translations:
+    en: I have a fan.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u03.52
+  node: es.u03.el-portal
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    es-Latn/standard:
+      text: Tus primos viven en Miami?
+      tokens: [{surface: Tus, lexemes: [{lexeme: tu, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: primos, lexemes: [{lexeme: primo, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: viven,
+          lexemes: [{lexeme: vivir, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: en, lexeme: en}, {surface: Miami, lexeme: miami}]
+      reverse: Tus primos viven en Miami
+  translations:
+    en: Do your cousins live in Miami?
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u03.53
+  node: es.u03.el-portal
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    es-Latn/standard:
+      text: Tú vives en Hialeah?
+      tokens: [{surface: Tú, lexeme: tú}, {surface: vives, lexemes: [{lexeme: vivir, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: en, lexeme: en}, {surface: Hialeah, lexeme: hialeah}]
+      reverse: |-
+        Tú vives en Hialeah
+        vives en Hialeah
+  translations:
+    en: Do you live in Hialeah?
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u03.54
+  node: es.u03.el-portal
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ella tiene una casa grande.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: tiene, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: una, lexemes: [{lexeme: un, base: true}, {lexeme: fem}, {
+              lexeme: sg}]}, {surface: casa, lexemes: [{lexeme: casa, base: true}, {lexeme: sg}]}, {surface: grande, lexemes: [{lexeme: grande, base: true}, {lexeme: fem}, {lexeme: sg}]}]
+      reverse: |-
+        Ella tiene una casa grande
+        tiene una casa grande
+  translations:
+    en: She has a big house.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u03.55
+  node: es.u03.el-portal
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    es-Latn/standard:
+      text: Usted vive en Miami?
+      tokens: [{surface: Usted, lexeme: usted}, {surface: vive, lexemes: [{lexeme: vivir, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: en, lexeme: en}, {surface: Miami, lexeme: miami}]
+      reverse: |-
+        Usted vive en Miami
+        vive en Miami
+  translations:
+    en: Do you live in Miami?
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u03.56
+  node: es.u03.el-portal
+  gate: true
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    es-Latn/standard:
+      text: Ustedes viven en Hialeah?
+      tokens: [{surface: Ustedes, lexeme: ustedes}, {surface: viven, lexemes: [{lexeme: vivir, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: en, lexeme: en}, {surface: Hialeah, lexeme: hialeah}]
+      reverse: |-
+        Ustedes viven en Hialeah
+        viven en Hialeah
+  translations:
+    en: Do you (all|guys|) live in Hialeah?
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u03.57
+  node: es.u03.el-portal
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Mi abuela y mi abuelo viven en Cuba.
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: mi,
+          lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}, {surface: viven, lexemes: [{lexeme: vivir, base: true},
+            {lexeme: pres}, {lexeme: 3pl}]}, {surface: en, lexeme: en}, {surface: Cuba, lexeme: cuba}]
+      reverse: Mi abuela y mi abuelo viven en Cuba
+  translations:
+    en: My grandmother and my grandfather live in Cuba.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u03.59
+  node: es.u03.el-portal
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Él vive en Hialeah.
+      tokens: [{surface: Él, lexeme: él}, {surface: vive, lexemes: [{lexeme: vivir, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: en, lexeme: en}, {surface: Hialeah, lexeme: hialeah}]
+      reverse: |-
+        Él vive en Hialeah
+        vive en Hialeah
+  translations:
+    en: He lives in Hialeah.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u03.60
+  node: es.u03.el-portal
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    es-Latn/standard:
+      text: Tú eres de Hialeah?
+      tokens: [{surface: Tú, lexeme: tú}, {surface: eres, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: de, lexeme: de}, {surface: Hialeah, lexeme: hialeah}]
+      reverse: |-
+        Tú eres de Hialeah
+        eres de Hialeah
+  translations:
+    en: Are you from Hialeah?
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u03.61
+  node: es.u03.el-portal
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Mi abuela está en el patio.
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: está, lexemes: [{lexeme: estar,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: en, lexeme: en}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: patio, lexemes: [{lexeme: patio,
+              base: true}, {lexeme: sg}]}]
+      reverse: Mi abuela está en el patio
+  translations:
+    en: My grandmother is in the (yard|patio).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u03.62
+  node: es.u03.el-portal
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ellos también viven en Miami.
+      tokens: [{surface: Ellos, lexeme: ellos}, {surface: también, lexeme: también}, {surface: viven, lexemes: [{lexeme: vivir, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: en, lexeme: en}, {
+          surface: Miami, lexeme: miami}]
+      reverse: |-
+        Ellos también viven en Miami
+        también viven en Miami
+  translations:
+    en: They live in Miami too.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
 stories:
 - id: es.story.u03
   node: es.u03.story

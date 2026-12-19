@@ -390,3 +390,181 @@ sentences:
   provenance:
     author: llm:claude@es-closed-first-v1
     status: draft
+- id: s.cf04.24
+  node: es.cf04.work
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Mi abuelo vive allá.
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}, {surface: vive, lexemes: [{lexeme: vivir,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: allá, lexeme: allá}]
+      reverse: Mi abuelo vive allá
+  translations:
+    en: My grandfather lives (there|over there).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf04.25
+  node: es.cf04.work
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Nosotros trabajamos aquí.
+      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: trabajamos, lexemes: [{lexeme: trabajar, surface: trabaj, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: amos}]}, {surface: aquí, lexeme: aquí}]
+      reverse: |-
+        Nosotros trabajamos aquí
+        trabajamos aquí
+  translations:
+    en: We work here.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf04.26
+  node: es.cf04.work
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Mis abuelos viven en Cuba.
+      tokens: [{surface: Mis, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: abuelos, lexemes: [{lexeme: abuelo, base: true}, {lexeme: pl}]}, {surface: viven, lexemes: [{
+              lexeme: vivir, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: en, lexeme: en}, {surface: Cuba, lexeme: cuba}]
+      reverse: Mis abuelos viven en Cuba
+  translations:
+    en: My grandparents live in Cuba.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf04.27
+  node: es.cf04.work
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Él no habla inglés ni español.
+      tokens: [{surface: Él, lexeme: él}, {surface: 'no', lexeme: 'no'}, {surface: habla, lexemes: [{lexeme: hablar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: inglés, lexemes: [{lexeme: inglés,
+              base: true}, {lexeme: sg}]}, {surface: ni, lexeme: ni}, {surface: español, lexemes: [{lexeme: español, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Él no habla inglés ni español
+        no habla inglés ni español
+  translations:
+    en: He (doesn't|does not) speak English or Spanish.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf04.28
+  node: es.cf04.work
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Nosotros trabajamos en Miami.
+      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: trabajamos, lexemes: [{lexeme: trabajar, surface: trabaj, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: amos}]}, {surface: en, lexeme: en},
+        {surface: Miami, lexeme: miami}]
+      reverse: |-
+        Nosotros trabajamos en Miami
+        trabajamos en Miami
+  translations:
+    en: We work in Miami.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf04.29
+  node: es.cf04.work
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Nosotros también comemos arroz.
+      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: también, lexeme: también}, {surface: comemos, lexemes: [{lexeme: comer, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: arroz, lexemes: [
+            {lexeme: arroz, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Nosotros también comemos arroz
+        también comemos arroz
+  translations:
+    en: We eat rice too.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf04.30
+  node: es.cf04.work
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Él también estudia inglés.
+      tokens: [{surface: Él, lexeme: él}, {surface: también, lexeme: también}, {surface: estudia, lexemes: [{lexeme: estudiar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: inglés, lexemes: [
+            {lexeme: inglés, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Él también estudia inglés
+        también estudia inglés
+  translations:
+    en: He studies English too.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf04.31
+  node: es.cf04.work
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    es-Latn/standard:
+      text: Usted trabaja aquí?
+      tokens: [{surface: Usted, lexeme: usted}, {surface: trabaja, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: aquí, lexeme: aquí}]
+      reverse: |-
+        Usted trabaja aquí
+        trabaja aquí
+  translations:
+    en: Do you work here?
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf04.32
+  node: es.cf04.work
+  gate: true
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    es-Latn/standard:
+      text: Ustedes comen aquí?
+      tokens: [{surface: Ustedes, lexeme: ustedes}, {surface: comen, lexemes: [{lexeme: comer, surface: com, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: en}]}, {surface: aquí, lexeme: aquí}]
+      reverse: |-
+        Ustedes comen aquí
+        comen aquí
+  translations:
+    en: Do you (all|guys|) eat here?
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf04.34
+  node: es.cf04.work
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ella es de Miami.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: de, lexeme: de}, {surface: Miami, lexeme: miami}]
+      reverse: |-
+        Ella es de Miami
+        es de Miami
+  translations:
+    en: She('s| is) from Miami.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf04.35
+  node: es.cf04.work
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    es-Latn/standard:
+      text: Tú estás en la casa?
+      tokens: [{surface: Tú, lexeme: tú}, {surface: estás, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: en, lexeme: en}, {surface: la, lexemes: [{lexeme: el, base: true},
+            {lexeme: fem}, {lexeme: sg}]}, {surface: casa, lexemes: [{lexeme: casa, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Tú estás en la casa
+        estás en la casa
+  translations:
+    en: Are you at home?
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft

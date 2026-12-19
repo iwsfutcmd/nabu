@@ -4,14 +4,17 @@
  * follows the app gets gates. A course joins by shipping gates: no list here. Each track with a pool is
  * simulated until its learner has tried a gate (at most `HORIZON` days); NABU_GATE_DAYS runs every track that
  * many days, for the standings at a given day (`NABU_GATE_DAYS=300 pnpm --filter @nabu/core exec vitest run test/gate.test.ts`).
+ * NABU_GATE_PLACED=<file> also walks each closed-first track from a placement halfway into it and appends to the file
+ * the days until a gate first tests a part the placement placed (ADR 0180 #282): placement supplies nothing to gate
+ * readiness, so those gates wait on reviews and later lessons.
  */
-import { readFileSync } from "node:fs";
+import { appendFileSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import type { LearnerEvent } from "@nabu/schema";
 import { describe, expect, it } from "vitest";
 import { gateAlsoOf, gateMissOf } from "../src/learner/credit.ts";
-import { gateIndex, learnedOf, openGates, readyOf, replay, type LearnerState } from "../src/learner/index.ts";
-import { createGrader, gateSentences, gradeExercise, isCorrect, makeGate, onTrack, solutionOf, promptOf, type CourseView, type GateProduce } from "../src/lesson/index.ts";
+import { gateIndex, learnedOf, openGates, placedParts, readyOf, replay, type LearnerState } from "../src/learner/index.ts";
+import { createGrader, gateSentences, gradeExercise, isCorrect, lessonNodes, makeGate, onTrack, solutionOf, promptOf, targetLexeme, type CourseView, type GateProduce } from "../src/lesson/index.ts";
 import { graphemes, surfaceOf } from "../src/text/index.ts";
 import { loadCourse } from "./learner-fixtures.ts";
 import { simulate } from "./simulator.ts";
@@ -26,7 +29,8 @@ const POOLS = index.courses.flatMap(({ id, orthographies }) => {
   const tracks = [undefined, ...(course.tracks ?? []).map((t) => t.id)];
   return tracks.flatMap((track) => {
     const view = track === undefined ? course : onTrack(course, track);
-    return gateSentences(view).length === 0 ? [] : [{ id, orthography, track, label: `${id}${track === undefined ? "" : `/${track}`}`, view }];
+    const kind = course.tracks?.find((t) => t.id === track)?.kind;
+    return gateSentences(view).length === 0 ? [] : [{ id, orthography, track, kind, label: `${id}${track === undefined ? "" : `/${track}`}`, view }];
   });
 });
 
@@ -181,5 +185,36 @@ describe.each(POOLS)("a learner of $label who follows the app", ({ id, orthograp
     expect(missedAlso["x:two"]?.missed).toBeDefined();
     expect(missedAlso["x:one"]).toBeUndefined();
     expect(missedAlso[any.exercise.gate.target]).toBeUndefined();
+  }, WALK_TIMEOUT);
+});
+
+const PLACED = process.env.NABU_GATE_PLACED;
+
+describe.each(POOLS.filter((p) => p.kind === "closed-first"))("a learner placed halfway into $label (#282)", ({ id, orthography, track, label, view: course }) => {
+  it.skipIf(PLACED === undefined || PLACED === "")("reports the days until a gate tests a part the placement placed", () => {
+    const units = new Set(lessonNodes(course).map((n) => n.unit.id)).size;
+    let placed = new Set<string>();
+    const log: LearnerEvent[] = [];
+    const onEvent = (e: LearnerEvent): void => {
+      log.push(e);
+      if (e.type === "session_completed" && e.mode === "placement") placed = new Set(placedParts(course, e.placed ?? []));
+    };
+    const tested = (state: LearnerState): readonly string[] => Object.keys(state.gates).filter((t) => placed.has(targetLexeme(t) ?? t));
+    const r = simulate(id, orthography, 41, 1.3, onEvent, { days: HORIZON, gates: true, placed: Math.floor(units / 2), until: (state) => tested(state).length > 0, ...(track === undefined ? {} : { track }) });
+    const state = replay(log);
+    const index = gateIndex(course);
+    const targets = [...index.targets.keys()].filter((t) => placed.has(targetLexeme(t) ?? t));
+    const line = {
+      track: label,
+      units,
+      placedParts: placed.size,
+      placedTargets: targets.length,
+      readyAtEnd: targets.filter((t) => readyOf(course, state, t)).length,
+      days: tested(state).length > 0 ? r.days : null,
+      anyGate: gatesTried(state),
+    };
+    console.log(JSON.stringify(line));
+    appendFileSync(PLACED as string, `${JSON.stringify(line)}\n`);
+    expect(placed.size).toBeGreaterThan(0);
   }, WALK_TIMEOUT);
 });

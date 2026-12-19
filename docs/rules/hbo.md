@@ -398,8 +398,9 @@ two shewas at a word's start are hireq and a silent shewa, a hataf before a shew
 - **doubling** (עַם, אֵם, כַּד, הַר): a geminate root's last letter doubles before an ending, a tsere before it hireq,
   and a guttural or resh, never doubled, lengthens the vowel before it (עַמִּי, אִמּוֹ, כַּדָּהּ, הָרִים: §§ 20, 98d). The
   article before an unstressed הָ is הֶ (הֶהָרִים), before a stressed one הָ (הָהָר, הָהָרָה).
-- **qamets-kept** (was `geminate`; רָעָה, יוֹם, בֵּן): a qamets reduction leaves, of a geminate root or long of old
-  (רָעָתָם, יָמֶיךָ, בָּנֶיךָ: §§ 96, 98).
+- **qamets-kept** (was `geminate`; רָעָה): a qamets reduction leaves, of a geminate root (רָעָתָם: §§ 96, 98). יוֹם and
+  בֵּן left the class on 2026-12-19 (issue #241): their plurals' qamets is pretonic before the light suffixes
+  (יָמֶיךָ, בָּנֶיךָ) and reduces in the construct and before the heavy ones (יְמֵי, בְּנֵיהֶם).
 - **plural-im**, **plural-ot** now on עֵץ, הַר, גּוֹרָל and צָבָא (גּוֹרָלוֹת, צְבָאוֹת).
 
 The plural noun's own suffixes (-ay, -êḵā, -ayiḵ, -āw, -êhā, -ênû, -êḵem, -êhem: § 94, P1) are the suffixes'
@@ -719,7 +720,7 @@ Every one REVIEW; vectors `realise/hbo/article/unwritten`, `construct-i/2ms`, `m
   nabu.audio.pointing, the stress corrected where its rules erred (the readings stress what the Codex accents:
   עַבְדֵיהֶם final, בָּנֶ֫יהָ, תִּשְׁמַ֫עְנָה, יָק֫וּמוּ); REVIEW. Atoms on fewer than two lesson words: main 59 → 54,
   closed-first 82 → 62.
-- Forms the rules give wrong, so left out (each a rule to fix, issue #63's follow-up): the construct of עֵץ (עְצֵי for
+- Forms the rules gave wrong, so left out (each a rule to fix, issue #63's follow-up; fixed by issue #241, below): the construct of עֵץ (עְצֵי for
   עֲצֵי: no branch reduces a guttural's tsere), a feminine's construct and suffix forms after a closed syllable (בִּרְכַת for
   בִּרְכַּת, בְּרְכָתוֹ for בִּרְכָתוֹ), a segolate's plural construct (מִלְכֵי for מַלְכֵי), the 3mp suffix on בָּנִים and
   דְּבָרִים (בָּנֵיהֶם, דָּבְרֵיהֶם for בְּנֵיהֶם, דִּבְרֵיהֶם), שֵׁם before -ḵā (שְּׁמֶךָ for שִׁמְךָ), הָלַךְ's 3fp
@@ -727,3 +728,39 @@ Every one REVIEW; vectors `realise/hbo/article/unwritten`, `construct-i/2ms`, `m
 - The gate builder now writes hbo: a course whose text carries its vowel marks (a vocalization layer that spells, no
   vocalization file) gets its words pointed and its reverse sets plain, and the profile's `writing` ends a sentence with
   sof pasuq and binds אֶת, אֶל, עַל, כָּל, מִן to the next word with a maqaf (a `bound` join: no space, outside both tokens).
+
+## Forms the rules gave wrong (issue #241, 2026-12-19)
+
+The nine forms #63's lesson words found. Each is a rule, general and REVIEW, with a vector in
+conformance/realise-hbo.json; `nabu forms`: 3,649 tokens given, 61 listed (3,648 and 62 before), none unaccounted.
+
+- **A guttural's tsere in the construct** (`rule:hbo-construct|pretonic`): hataf patah, not a bare shewa: עֲצֵי (JM §
+  96Ab), as the plural-series prepositions' (`construct/guttural-tsere`).
+- **Three syllables before the stress** (`rule:hbo-reduction|heavy`, before the propretonic): an open qamets or tsere
+  reduces too, so the plural noun's heavy suffixes -êḵem, -êhem take the construct's stem: דִּבְרֵיהֶם, מַלְכֵיהֶם
+  (JM §§ 94, 96; `reduction/heavy`). יוֹם and בֵּן are no longer `qamets-kept`: their plurals reduce in the construct
+  and before the heavy suffixes (בְּנֵיהֶם, יְמֵי; `reduction/heavy-listed`); before the light ones the qamets is
+  pretonic and stays (בָּנֶיךָ) without the class.
+- **Two shewas at a word's start** that a reduction left, outside the construct too (`rule:hbo-reduction|shewa`):
+  hireq and a medial shewa, בִּרְכָתוֹ (JM § 22; `reduction/shewa`); a segolate's first is its old patah
+  (`rule:hbo-reduction|segolate`): מַלְכֵי, נַעֲלֵי, מַלְכֵיהֶם (JM § 96A, Lambdin § 92; `reduction/segolate`). The
+  construct's own `shewa` branch stays for the construct with no prefix; the new one reads past a prefix (לְדִבְרֵי).
+- **A prefix before the closed syllable** (`rule:hbo-preposition|reduced`, `rule:hbo-conjunction|reduced`): בְּ, כְּ,
+  לְ took hireq and וְ shureq before a stem's first shewa (בִּבְרָכָה); where a reduction has since closed that
+  syllable they have their shewa again (בְּבִרְכַּת), the conjunction keeping its shureq before a labial (וּבִרְכַּת).
+  A new notation set, `NLAB`.
+- **The feminine construct's dagesh lene** (`rule:hbo-dagesh-lene|closed` on the construct singular feminine): בִּרְכַּת
+  (Gn 28:4; JM § 97A). The shewa after the closed syllable of a plural or a suffixed form is medial and takes none
+  (דִּבְרֵי, בִּרְכָתוֹ, מַלְכֵי), so the branch holds of the feminine construct singular alone.
+- **A I-yod imperfect before -nâ** (stem templates with `Gender: Fem, Number: Plur`): ē is a, תֵּלַכְנָה, וַתֵּלַכְנָה
+  (Ru 1:7), whose listed form is gone; a III-alef one's segol before its quiescent alef (תֵּצֶאנָה; JM §§ 75, 78; P16).
+- **The 1cs wayyiqtol of a I-alef verb** (a `wayy` template with `Person: 1, Number: Sing`): not shortened, its stress
+  not drawn back, וָאֹמַר (Dt 1:9; JM §§ 47, 73b); in pause still וָאֹמַר (class pause-a) and וָאֹכֵל. The vector
+  `pause/alef-verb` lost its stress step: the pausal ē's mark is where the stress rule would put it.
+- **שֵׁם before -ḵā** was right: the rules give שִׁמְךָ out of pause and שְׁמֶךָ in it. The gate builder had copied the
+  course's pausal שְּׁמֶךָ (u06, its dagesh after מַה־). It now copies no token read in a `context`, and first one
+  written as core spells it (pipeline/src/nabu/gate_builder.py; shared code, every course's builds).
+- **nabu.audio.pointing's stress rules** (where no accent says): the heavy suffixes and the perfect's -tem are final
+  (diḇrêhem, ûšəmartem; the segolate rule had stressed the ê), the weqatal's -tî and -tā final (wəšāmartî), a hollow
+  verb's -û after its long vowel and the -nâ after -ê- not (qû́mû, yāḇṓʾû, təšûḇếnâ). The readings of #63's lines were
+  corrected by hand already; nothing pinned changes. Reading the rules' computed stress instead is not done.

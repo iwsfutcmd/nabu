@@ -277,7 +277,6 @@ own:
       - lexeme:ista
       - lexeme:kop
       - lexeme:lazim
-      - lexeme:munca
       - lexeme:nechuk
       - lexeme:qachan
       - lexeme:qani
@@ -292,6 +291,8 @@ own:
       except:
       - lexeme:ci
       - lexeme:cilik
+      - lexeme:coll
+      - lexeme:daq
       - lexeme:la
       - lexeme:liq
       - lexeme:nisba
@@ -446,6 +447,9 @@ own:
                 Person: '3'
                 Number: Plur
               beside: true
+        binding:
+          reflexive:
+            Reflex: 'Yes'
         notes:
           en: 'A subject pronoun stands before its verb or predicate and marks its person and number on it: män bardim, sän bardiŋ, ular bardilar; män Türkmän, ular yaḫši·durlar. It may be left out where
             its verb or copula says its person (bardim; chg is pro-drop, S 4.3.3); a third person''s -lAr may be left out (ular bardi, S 5.2.1, 6.3.1), and a copula''s person beside the pronoun (män bay,
@@ -542,6 +546,18 @@ own:
           Person: '3'
         notes:
           en: 'A name, as a noun: Bābur bardi.'
+      CCONJ:
+        clause:
+          lacks:
+          - lexeme:wa
+          - lexeme:taqi
+        notes:
+          en: 'A conjunction joining clauses ends the clause before it: in män munda, ammā ul anda·dur each clause has its own subject, so a pronoun of the first is no concern of the second (a reflexive
+            stands only for a referent of its own clause).'
+      SCONJ:
+        clause: true
+        notes:
+          en: 'A subordinator ends the clause it stands in: what is said after kim or eyttike is a clause of its own.'
     rules:
     - id: rule:chg-fleeting-n
       name:

@@ -11,7 +11,7 @@ nodes:
 - {id: hbo.u14.samuel-and-eli, kind: lesson, introduces: ['lexeme:shmuel', 'lexeme:naar']}
 - {id: hbo.u14.you-called-me, kind: lesson, introduces: ['lexeme:eli']}
 - {id: hbo.u14.speak, kind: lesson}
-- {id: hbo.u14.he-stood-and-called, kind: lesson, introduces: ['lexeme:hityatsev', 'lexeme:paam']}
+- {id: hbo.u14.he-stood-and-called, kind: lesson, introduces: ['lexeme:hityatsev', 'lexeme:paam', 'lexeme:navi', 'lexeme:zaqen']}
 - {id: hbo.u14.story, kind: story}
 sentences:
 - id: s.14.1
@@ -372,6 +372,136 @@ sentences:
       reverse: שמואל שמואל
   translations:
     en: Samuel! Samuel!
+- id: s.14.31
+  node: hbo.u14.he-stood-and-called
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנְנִי, אֲדֹנִי׃
+      tokens: [{surface: הִנְנִי, lexemes: [{lexeme: hinneh, surface: הִנְ, base: true}, {lexeme: sfx-1cs, surface: נִי}], readings: {tiberian: hinənî}}, {surface: אֲדֹנִי, lexemes: [{lexeme: adon, surface: אֲדֹנִ,
+              base: true}, {lexeme: sg}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: ʾăḏōnî}}]
+      reverse: הנני, אדני
+  translations:
+    en: Here I am, my lord.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.14.32
+  node: hbo.u14.he-stood-and-called
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנְנִי, אָבִי׃
+      tokens: [{surface: הִנְנִי, lexemes: [{lexeme: hinneh, surface: הִנְ, base: true}, {lexeme: sfx-1cs, surface: נִי}], readings: {tiberian: hinənî}}, {surface: אָבִי, lexemes: [{lexeme: av, surface: אָבִ,
+              base: true}, {lexeme: sg}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: ʾāḇî}}]
+      reverse: הנני, אבי
+  translations:
+    en: Here I am, my father.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.14.33
+  node: hbo.u14.he-stood-and-called
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֵּה הַמַּלְאָךְ הַוְנַעַר׃
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: הַמַּלְאָךְ, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: malakh, surface: מַּלְאָךְ, base: true}, {lexeme: sg}],
+          readings: {tiberian: hammalʾāḵ}}, {surface: הַוְנַעַר, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: we, surface: וְ}, {lexeme: naar, surface: נַעַר, base: true}, {lexeme: sg}], readings: {tiberian: hawnáʿar}}]
+      reverse: הנה המלאך הונער
+  translations:
+    en: Here are the messenger and the boy.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.14.34
+  node: hbo.u14.he-stood-and-called
+  forms:
+    hbo-Hebr/tiberian:
+      text: שְׁמוּאֵל נָבִיא׃
+      tokens: [{surface: שְׁמוּאֵל, lexeme: shmuel, readings: {tiberian: šəmûʾēl}}, {surface: נָבִיא, lexemes: [{lexeme: navi, base: true}, {lexeme: sg}], readings: {tiberian: nāḇîʾ}}]
+      reverse: |-
+        שמואל נביא
+        נביא שמואל
+  translations:
+    en: Samuel is a prophet.
+  provenance:
+    author: llm:claude@hbo-second-words-v2
+    status: draft
+- id: s.14.35
+  node: hbo.u14.he-stood-and-called
+  forms:
+    hbo-Hebr/tiberian:
+      text: עֵלִי זָקֵן מְאֹד׃
+      tokens: [{surface: עֵלִי, lexeme: eli, readings: {tiberian: ʿēlî}}, {surface: זָקֵן, lexemes: [{lexeme: zaqen, base: true}, {lexeme: ms}], readings: {tiberian: zāqēn}}, {surface: מְאֹד, lexeme: meod,
+          readings: {tiberian: məʾōḏ}}]
+      reverse: עלי זקן מאד
+  translations:
+    en: Eli is very old.
+  provenance:
+    author: llm:claude@hbo-second-words-v2
+    status: draft
+- id: s.14.36
+  node: hbo.u14.he-stood-and-called
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֵּה נְבִיאֵי יְהוָה׃
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: נְבִיאֵי, lexemes: [{lexeme: navi, surface: נְבִיאֵ, base: true}, {lexeme: pl, surface: י}, {lexeme: cons}], readings: {
+            tiberian: nəḇîʾê}}, {surface: יְהוָה, lexeme: yhwh, readings: {tiberian: ʾăḏōnāy}}]
+      reverse: הנה נביאי יהוה
+  translations:
+    en: Here are the prophets of the LORD.
+  provenance:
+    author: llm:claude@hbo-gates-v2
+    status: draft
+- id: s.14.37
+  node: hbo.u14.he-stood-and-called
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֵּה נְבִיאָיו׃
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: נְבִיאָיו, lexemes: [{lexeme: navi, surface: נְבִיאָ, base: true}, {lexeme: pl, surface: י}, {lexeme: sfx-3ms, surface: ו}],
+          readings: {tiberian: nəḇîʾāyw}}]
+      reverse: הנה נביאיו
+  translations:
+    en: Here are his prophets.
+  provenance:
+    author: llm:claude@hbo-gates-v2
+    status: draft
+- id: s.14.38
+  node: hbo.u14.he-stood-and-called
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: דִּבֶּר לַנָּבִיא׃
+      tokens: [{surface: דִּבֶּר, lexemes: [{lexeme: dibber, base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: dibber}}, {surface: לַנָּבִיא, lexemes: [{lexeme: le, surface: לַ}, {
+              lexeme: ha}, {lexeme: navi, surface: נָּבִיא, base: true}, {lexeme: sg}], readings: {tiberian: lannāḇîʾ}}]
+      reverse: |-
+        דבר לנביא
+        הוא דבר לנביא
+  translations:
+    en: He spoke to the prophet.
+  provenance:
+    author: llm:claude@hbo-gates-v2
+    status: draft
+- id: s.14.39
+  node: hbo.u14.he-stood-and-called
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: אֵין נָבִיא כָּמוֹךָ׃
+      tokens: [{surface: אֵין, lexeme: eyn, readings: {tiberian: ʾên}}, {surface: נָבִיא, lexemes: [{lexeme: navi, base: true}, {lexeme: sg}], readings: {tiberian: nāḇîʾ}}, {surface: כָּמוֹךָ, lexemes: [
+            {lexeme: kemo, surface: כָּמוֹ, base: true}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: kāmốḵā}}]
+      reverse: אין נביא כמוך
+  translations:
+    en: There is no prophet like you.
+  provenance:
+    author: llm:claude@hbo-gates-v3
+    status: draft
 stories:
 - id: hbo.story.speak-lord
   node: hbo.u14.story

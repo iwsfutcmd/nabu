@@ -331,3 +331,59 @@ sentences:
   provenance:
     author: llm:claude@sk-closed-first-v1
     status: draft
+- id: s.cf10.21
+  node: sk.cf10.so-only
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Robíme veľa.
+      tokens: [{surface: Robíme, lexemes: [{lexeme: robiť, surface: Rob, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: íme}]}, {surface: veľa, lexeme: veľa}]
+      reverse: Robíme veľa
+  translations:
+    en: (We do|We are doing) a lot.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cf10.22
+  node: sk.cf10.so-only
+  gate: true
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    sk-Latn/standard:
+      text: Robíte veľa.
+      tokens: [{surface: Robíte, lexemes: [{lexeme: robiť, surface: Rob, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: íte}]}, {surface: veľa, lexeme: veľa}]
+      reverse: Robíte veľa
+  translations:
+    en: (You do|You are doing) a lot.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cf10.23
+  node: sk.cf10.so-only
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Vidím dedinu.
+      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: dedinu, lexemes: [{lexeme: dedina, surface: dedin, base: true}, {lexeme: acc.sg, surface: u}]}]
+      reverse: Vidím dedinu
+  translations:
+    en: I (see|can see) the village.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cf10.24
+  node: sk.cf10.so-only
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Idem do dediny.
+      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: do, lexeme: do}, {surface: dediny, lexemes: [{lexeme: dedina, surface: dedin, base: true},
+            {lexeme: gen.sg, surface: y}]}]
+      reverse: Idem do dediny
+  translations:
+    en: (I'm|I am) going to the village.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft

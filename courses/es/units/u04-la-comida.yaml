@@ -393,6 +393,207 @@ sentences:
         Nosotras tenemos hambre. ¿Comemos?
   translations:
     en: (We're|We are) hungry. (Shall we eat|Should we eat|Let's eat)?
+- id: s.u04.33
+  node: es.u04.tengo-hambre
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Los sillones están en el portal.
+      tokens: [{surface: Los, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: sillones, lexemes: [{lexeme: sillón, surface: sillon, base: true}, {lexeme: pl, surface: es}]},
+        {surface: están, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: en, lexeme: en}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]},
+        {surface: portal, lexemes: [{lexeme: portal, base: true}, {lexeme: sg}]}]
+      reverse: Los sillones están en el portal
+  translations:
+    en: The rocking chairs are on the porch.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u04.34
+  node: es.u04.tengo-hambre
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Nosotros estamos bien.
+      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: estamos, lexemes: [{lexeme: estar, surface: est, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: amos}]}, {surface: bien, lexeme: bien}]
+      reverse: |-
+        Nosotros estamos bien
+        estamos bien
+  translations:
+    en: We('re| are) (fine|well|good).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u04.35
+  node: es.u04.tengo-hambre
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Yo vivo con mi abuela.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: vivo, lexemes: [{lexeme: vivir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: con, lexeme: con}, {surface: mi, lexemes: [{lexeme: mi, base: true},
+            {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Yo vivo con mi abuela
+        vivo con mi abuela
+  translations:
+    en: I live with my grandmother.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u04.36
+  node: es.u04.tengo-hambre
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: El café está rico.
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: café, lexemes: [{lexeme: café, base: true}, {lexeme: sg}]}, {surface: está, lexemes: [{lexeme: estar,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: rico, lexemes: [{lexeme: rico, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      reverse: El café está rico
+  translations:
+    en: The coffee is (good|delicious|tasty).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u04.37
+  node: es.u04.tengo-hambre
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Este café está muy rico.
+      tokens: [{surface: Este, lexemes: [{lexeme: este, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: café, lexemes: [{lexeme: café, base: true}, {lexeme: sg}]}, {surface: está, lexemes: [{lexeme: estar,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: muy, lexeme: muy}, {surface: rico, lexemes: [{lexeme: rico, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      reverse: Este café está muy rico
+  translations:
+    en: This coffee is very (good|tasty|delicious).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u04.39
+  node: es.u04.tengo-hambre
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Yo tengo muchos primos.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: muchos, lexemes: [{lexeme: mucho, base: true}, {lexeme: masc},
+            {lexeme: pl}]}, {surface: primos, lexemes: [{lexeme: primo, base: true}, {lexeme: masc}, {lexeme: pl}]}]
+      reverse: |-
+        Yo tengo muchos primos
+        tengo muchos primos
+  translations:
+    en: I have (many|a lot of|lots of) cousins.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u04.40
+  node: es.u04.tengo-hambre
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ella toma mucho café.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: toma, lexemes: [{lexeme: tomar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mucho, lexemes: [{lexeme: mucho, base: true}, {lexeme: masc},
+            {lexeme: sg}]}, {surface: café, lexemes: [{lexeme: café, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Ella toma mucho café
+        toma mucho café
+  translations:
+    en: She drinks (a lot of|lots of|much) coffee.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u04.41
+  node: es.u04.tengo-hambre
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Mi abuela no toma café.
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: 'no', lexeme: 'no'}, {
+          surface: toma, lexemes: [{lexeme: tomar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: café, lexemes: [{lexeme: café, base: true}, {lexeme: sg}]}]
+      reverse: Mi abuela no toma café
+  translations:
+    en: My grandmother (doesn't|does not) drink coffee.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u04.42
+  node: es.u04.tengo-hambre
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Yo quiero un café.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: un, lexemes: [{lexeme: un, base: true}, {lexeme: masc}, {lexeme: sg}]},
+        {surface: café, lexemes: [{lexeme: café, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Yo quiero un café
+        quiero un café
+  translations:
+    en: I want a coffee.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u04.43
+  node: es.u04.tengo-hambre
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    es-Latn/standard:
+      text: Qué quieres tú?
+      tokens: [{surface: Qué, lexeme: qué}, {surface: quieres, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: tú, lexeme: tú}]
+      reverse: |-
+        Qué quieres tú
+        Qué quieres
+  translations:
+    en: What do you want?
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u04.44
+  node: es.u04.tengo-hambre
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Qué comen ellos?
+      tokens: [{surface: Qué, lexeme: qué}, {surface: comen, lexemes: [{lexeme: comer, surface: com, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: en}]}, {surface: ellos, lexeme: ellos}]
+      reverse: |-
+        Qué comen ellos
+        Qué comen
+  translations:
+    en: What are they eating?
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u04.45
+  node: es.u04.tengo-hambre
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ella también toma café.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: también, lexeme: también}, {surface: toma, lexemes: [{lexeme: tomar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: café, lexemes: [{lexeme: café,
+              base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Ella también toma café
+        también toma café
+  translations:
+    en: She drinks coffee too.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u04.47
+  node: es.u04.tengo-hambre
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Yo tomo café y leche.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: tomo, lexemes: [{lexeme: tomar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: café, lexemes: [{lexeme: café, base: true}, {lexeme: sg}]}, {
+          surface: y, lexeme: y}, {surface: leche, lexemes: [{lexeme: leche, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Yo tomo café y leche
+        tomo café y leche
+  translations:
+    en: I drink coffee and milk.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
 stories:
 - id: es.story.u04
   node: es.u04.story

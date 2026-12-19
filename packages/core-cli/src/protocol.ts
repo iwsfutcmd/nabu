@@ -6,7 +6,7 @@
  *
  * Request: { id, op, ...args }. Response: { id, ok: true, result } or { id, ok: false, error }.
  */
-import { caseFold, checkTaggedText, glossLabel, segmentSpelling, type Realisation, type RealiseError, type Result, compileProfile, compileSpeller, spell, spelledAs, spellingKey, type Speller, readingProjection, type ReadingProjection, type SpellingProjection, compileAcceptSet, compileGlossary, glossText, glossTokens, glossUnits, gradeReading, gradeVowels, graphemes, grade, lexiconKey, parseExemplarSet, readingSyllables, type CompiledAcceptSet, type CompiledGlossary, type CompiledProfile, type GlossEntry, type LexemeForm, type WordForm } from "@nabu/core";
+import { caseFold, checkTaggedText, glossLabel, segmentSpelling, type Realisation, type RealiseError, type Result, compileProfile, compileSpeller, spell, spelledAs, spellingKey, type Speller, readingProjection, readingScheme, type ReadingProjection, type SpellingProjection, compileAcceptSet, compileGlossary, glossText, glossTokens, glossUnits, gradeReading, gradeVowels, graphemes, grade, lexiconKey, parseExemplarSet, readingSyllables, type CompiledAcceptSet, type CompiledGlossary, type CompiledProfile, type GlossEntry, type LexemeForm, type WordForm } from "@nabu/core";
 import { TONE_SYSTEMS } from "@nabu/core/speech";
 import { directionOf, scriptOf } from "@nabu/i18n";
 import { formKey, homophoneScheme, homophoneTable, otherSpellings, paradigmWords, parseFormKey } from "@nabu/core/lesson";
@@ -92,6 +92,14 @@ const wordForm = (given: unknown): WordForm => {
 };
 
 /** A profile's writing side (ADR 0148): only where its sound is read off its spelling. */
+/** A word's forms (`forms`: each a part of speech and feature values), where given. */
+const wordForms = (args: Args, key = "forms"): readonly WordForm[] | undefined => {
+  const forms = args[key];
+  if (forms === undefined) return undefined;
+  if (!Array.isArray(forms)) throw new Error(`"${key}" must be an array of forms`);
+  return forms as WordForm[];
+};
+
 const spellingProjection = (args: Args): SpellingProjection => {
   const p = profile(args);
   const projection = p.projection;
@@ -112,12 +120,22 @@ const schemeProjection = (args: Args): ReadingProjection => {
  * A profile's `spell` statement (docs/rules-design.md, section 4), compiled with its language's
  * notation (lexicons/<language>/language.yaml): `profile` an id, or a profile object of the vector's
  * own; `notation` the vector's own in place of the language's; `layer` an annotation's statement.
+ * With `scheme` (an id) in place of `profile`: a reading scheme's own `spell` (attic: the spelling
+ * with its vowel lengths), its readings compared exactly.
  */
 const spellers = new Map<string, { readonly speller: Speller; readonly key: (text: string) => string }>();
+/** A reading scheme's `spell` statement as a profile's, for compileSpeller (it reads `id`, `lang` and `spell`). */
+const schemeSource = (id: string): OrthographyProfile => {
+  const scheme = readingScheme(id);
+  if (scheme === undefined) throw new Error(`unknown scheme "${id}"`);
+  if (scheme.spell === undefined) throw new Error(`the scheme ${id} states no spell`);
+  return { id: `scheme:${id}`, lang: scheme.lang ?? scheme.language, spell: scheme.spell } as unknown as OrthographyProfile;
+};
 const spellerFor = (args: Args): { readonly speller: Speller; readonly key: (text: string) => string } => {
-  const given = args["profile"];
+  const scheme = optionalText(args, "scheme");
+  const given = scheme === undefined ? args["profile"] : schemeSource(scheme);
   const layer = optionalText(args, "layer");
-  const cacheKey = JSON.stringify([given, args["notation"] ?? null, layer ?? null]);
+  const cacheKey = JSON.stringify([scheme ?? given, args["notation"] ?? null, layer ?? null]);
   let found = spellers.get(cacheKey);
   if (found === undefined) {
     const compiled = typeof given === "object" && given !== null ? undefined : profile(args);
@@ -313,13 +331,13 @@ const OPS: Readonly<Record<string, (args: Args) => unknown>> = {
   "unicode-set": (a) => parseExemplarSet(text(a, "set")),
   /** What a word's spelling says, site by site, with its syllables and stress where the profile states them (ADR 0148). */
   "sound-read": (a) => spellingProjection(a).read(text(a)),
-  /** Two spellings compared by what they say, and where they differ. */
-  "sound-compare": (a) => spellingProjection(a).compare(text(a, "expected"), text(a, "typed")),
-  /** A word's other spellings of its sound, one place traded for another fixed way of writing it. */
-  "sound-spellings": (a) => spellingProjection(a).spellings(text(a)),
+  /** Two spellings compared by what they say, and where they differ; `forms`, the expected word's (a correspondence's `freeIn`). */
+  "sound-compare": (a) => spellingProjection(a).compare(text(a, "expected"), text(a, "typed"), wordForms(a)),
+  /** A word's other spellings of its sound, one place traded for another fixed way of writing it; `forms`, the word's. */
+  "sound-spellings": (a) => spellingProjection(a).spellings(text(a), wordForms(a)),
   /**
    * Each word's other spellings a spelling card may offer (ADR 0142, 0148: `otherSpellings`), as the
-   * card finds them: `words` are tokens (surface, variants, ruby); `tokens` the course's tokens in the
+   * card finds them: `words` are tokens (surface, variants, ruby), `forms` (optional) each word's forms; `tokens` the course's tokens in the
    * orthography, whose ruby gives the homophone characters where the profile knows them.
    */
   "spelling-others": (a) => {
@@ -330,7 +348,10 @@ const OPS: Readonly<Record<string, (args: Args) => unknown>> = {
     const tokens = a["tokens"];
     if (scheme !== undefined && !Array.isArray(tokens)) throw new Error(`"tokens" must be the course's tokens: ${p.id} knows homophones`);
     const homophones = scheme === undefined ? undefined : homophoneTable(tokens as Token[], scheme);
-    return (words as Token[]).map((w) => otherSpellings(p, w, homophones));
+    // `forms`, where given: each word's forms, in order (a correspondence's `freeIn`: names).
+    const forms = a["forms"];
+    if (forms !== undefined && (!Array.isArray(forms) || forms.length !== words.length)) throw new Error('"forms" must give each word its forms');
+    return (words as Token[]).map((w, i) => otherSpellings(p, w, homophones, (forms as (readonly WordForm[])[] | undefined)?.[i]));
   },
   /**
    * A lexical form spelled by an orthography's `spell` statement (or its layer's): the spelling and

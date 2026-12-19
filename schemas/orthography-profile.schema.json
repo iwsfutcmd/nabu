@@ -120,7 +120,40 @@
           "description": "What is written at the end of a word before the next where no mark stands between them: the first entry whose `before` the word matches and whose `after` the next word matches.",
           "type": "array",
           "items": { "$ref": "#/$defs/WordJoin" }
+        },
+        "beside": {
+          "description": "Which of the `spell` statement's `beside` alternatives (sandhi) a word takes in a sentence, by itself and the words beside it: every entry whose conditions hold takes its variation (`take`) where the word's spelling has it, and the word is written as the spelling that takes those variations, an earlier entry's before every later one's where no spelling takes them all, and no other (grc: a final acute grave before another word, an enclitic's accent, οὐκ before a smooth breathing). The same variations choose the word's readings in a scheme that states `spell`. A variation no entry takes is never written. REVIEW.",
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/BesideWriting" }
         }
+      }
+    },
+    "BesideWriting": {
+      "title": "BesideWriting",
+      "description": "Where a word takes a `beside` variation of its spelling. Every key given must hold.",
+      "type": "object",
+      "required": ["take"],
+      "additionalProperties": false,
+      "properties": {
+        "take": { "description": "The variation: a `beside` alternative's id.", "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+        "enclitic": { "description": "Whether the word itself is enclitic (the lexicon's `enclitic`, on its lexeme or the form it takes), and has taken no `orthotone` variation.", "type": "boolean" },
+        "orthotone": { "description": "Taking it, an enclitic word stands as a word of its own: neither it nor the words beside it read it as enclitic (grc ἔστι). Such an entry reads no word's `enclitic`.", "type": "boolean" },
+        "matches": { "description": "A regular expression the word's own spelling matches (searched; the word and the pattern both decomposed, NFD: a mark stands apart from its letter).", "type": "string", "minLength": 1 },
+        "previous": { "$ref": "#/$defs/BesideWord" },
+        "next": { "$ref": "#/$defs/BesideWord" }
+      }
+    },
+    "BesideWord": {
+      "title": "BesideWord",
+      "description": "What stands before the word (`previous`) or after it (`next`) in its sentence, a word with no mark between or not. Every key given must hold; a key other than `word` holds only of a word.",
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": false,
+      "properties": {
+        "word": { "description": "true: a word stands there with no mark between; false: a mark, or the sentence's start or end.", "type": "boolean" },
+        "enclitic": { "description": "Whether that word is enclitic (the lexicon's `enclitic`).", "type": "boolean" },
+        "matches": { "description": "A regular expression that word's spelling (its own, before the sentence chooses its variations) matches: searched, both decomposed (NFD).", "type": "string", "minLength": 1 }
       }
     },
     "PunctuationWriting": {
@@ -1310,6 +1343,10 @@
           "enum": ["fixed", "free"]
         },
         "when": { "$ref": "#/$defs/CorrespondenceContext" },
+        "freeIn": {
+          "description": "Fixed, but free in the words that stand in this form: no norm picks their spelling, so each is right and none is a leftover (Marathi names: \u0905\u092e\u093f\u0924 or \u0905\u092e\u0940\u0924, {pos: [PROPN]}). A word is free where every form the course stands it in is one this names. A profile's statement only.",
+          "$ref": "#/$defs/FormCondition"
+        },
         "rare": {
           "description": "Ways the sound is also written that the norm keeps for a few words or never uses where `written` stands (Spanish k for the sound of c and qu; Uzbek Cyrillic \u0439\u0430 for \u044f). They are read as the same sound, so one typed for the usual spelling is an orthographic miss; but none is offered in place of a usual spelling, and a word written the usual way has no leftover from them. A word the norm does write with one (kilo) has its leftover: its usual spellings are what a card offers. A profile's statement only.",
           "type": "array",

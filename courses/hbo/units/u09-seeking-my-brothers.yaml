@@ -13,7 +13,7 @@ nodes:
 - {id: hbo.u09.go-and-see, kind: lesson, introduces: ['lexeme:shalom', 'lexeme:sfx-2mp', 'lexeme:shalach', 'lexeme:heshiv']}
 - {id: hbo.u09.he-came-to-shechem, kind: lesson, introduces: ['lexeme:bo', 'lexeme:hevron', 'lexeme:emeq', 'lexeme:shekhem', 'lexeme:dir']}
 - {id: hbo.u09.a-man-found-him, kind: lesson, introduces: ['lexeme:ish', 'lexeme:matsa', 'lexeme:taah', 'lexeme:shaal']}
-- {id: hbo.u09.what-are-you-seeking, kind: lesson, introduces: ['lexeme:biqqesh', 'lexeme:eifoh', 'lexeme:impf-2', 'lexeme:impv.long']}
+- {id: hbo.u09.what-are-you-seeking, kind: lesson, introduces: ['lexeme:biqqesh', 'lexeme:eifoh', 'lexeme:impf-2', 'lexeme:impv.long', 'lexeme:kesef', 'lexeme:mitsri']}
 - {id: hbo.u09.story, kind: story}
 sentences:
 - id: s.09.1
@@ -625,6 +625,777 @@ sentences:
     en: Her house is (big|great).
   provenance:
     author: llm:claude@hbo-atoms-v1
+    status: draft
+- id: s.09.50
+  node: hbo.u09.what-are-you-seeking
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    hbo-Hebr/tiberian:
+      text: וַיִּשְׁמַע יְהוָה אֶת־קוֹלְכֶם׃
+      tokens: [{surface: וַיִּשְׁמַע, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: shama, base: true}, {lexeme: ms.verb}], readings: {tiberian: wayyišmaʿ}}, {surface: יְהוָה, lexeme: yhwh,
+          readings: {tiberian: ʾăḏōnāy}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}}, {surface: קוֹלְכֶם, lexemes: [{lexeme: qol, surface: קוֹלְ, base: true}, {lexeme: sg}, {lexeme: sfx-2mp,
+              surface: כֶם}], readings: {tiberian: qôləḵem}}]
+      reverse: וישמע יהוה את קולכם
+  translations:
+    en: The LORD heard your voice.
+  provenance:
+    author: llm:claude@hbo-second-words-v1
+    status: draft
+- id: s.09.51
+  node: hbo.u09.what-are-you-seeking
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: שָׁלַחְתִּי׃
+      tokens: [{surface: שָׁלַחְתִּי, lexemes: [{lexeme: shalach, surface: שָׁלַחְ, base: true}, {lexeme: qatal}, {lexeme: perf-1cs, surface: תִּי}], readings: {tiberian: šāláḥtî}}]
+      reverse: שלחתי
+  translations:
+    en: I sent.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.09.52
+  node: hbo.u09.what-are-you-seeking
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: תַּעֲשֶׂה׃
+      tokens: [{surface: תַּעֲשֶׂה, lexemes: [{lexeme: impf-2, surface: תַּ}, {lexeme: asah, surface: עֲשֶׂה, base: true}, {lexeme: yiqtol}, {lexeme: ms.verb}], readings: {tiberian: taʿăśeh}}]
+      reverse: תעשה
+  translations:
+    en: You will make.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.09.53
+  node: hbo.u09.what-are-you-seeking
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: תִּתֵּן׃
+      tokens: [{surface: תִּתֵּן, lexemes: [{lexeme: impf-2, surface: תִּ}, {lexeme: natan, surface: תֵּן, base: true}, {lexeme: yiqtol}, {lexeme: ms.verb}], readings: {tiberian: tittēn}}]
+      reverse: תתן
+  translations:
+    en: You will give.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.09.54
+  node: hbo.u09.what-are-you-seeking
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: תָּבוֹא׃
+      tokens: [{surface: תָּבוֹא, lexemes: [{lexeme: impf-3fs, surface: תָּ}, {lexeme: bo, surface: בוֹא, base: true}, {lexeme: yiqtol}], readings: {tiberian: tāḇôʾ}}]
+      reverse: תבוא
+  translations:
+    en: She will come.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.09.55
+  node: hbo.u09.what-are-you-seeking
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: שִׁמְעָה׃
+      tokens: [{surface: שִׁמְעָה, lexemes: [{lexeme: shama, surface: שִׁמְעָ, base: true}, {lexeme: impv}, {lexeme: ms.verb}, {lexeme: impv.long, surface: ה}], readings: {tiberian: šimʿâ}}]
+      reverse: שמעה
+  translations:
+    en: Hear!
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.09.56
+  node: hbo.u09.what-are-you-seeking
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הֵם עֹשִׂים׃
+      tokens: [{surface: הֵם, lexeme: hem, readings: {tiberian: hēm}}, {surface: עֹשִׂים, lexemes: [{lexeme: asah, surface: עֹשִׂ, base: true}, {lexeme: ptc}, {lexeme: mp, surface: ים}], readings: {tiberian: ʿōśîm}}]
+      reverse: הם עשים
+  translations:
+    en: They are making.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.09.57
+  node: hbo.u09.what-are-you-seeking
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: בָּאוּ׃
+      tokens: [{surface: בָּאוּ, lexemes: [{lexeme: bo, base: true}, {lexeme: qatal}, {lexeme: perf-3cp}], readings: {tiberian: bā́ʾû}}]
+      reverse: באו
+  translations:
+    en: They came.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.09.58
+  node: hbo.u09.what-are-you-seeking
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: בָּאָה׃
+      tokens: [{surface: בָּאָה, lexemes: [{lexeme: bo, surface: בָּאָ, base: true}, {lexeme: qatal}, {lexeme: perf-3fs, surface: ה}], readings: {tiberian: bā́ʾâ}}]
+      reverse: באה
+  translations:
+    en: She came.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.09.59
+  node: hbo.u09.what-are-you-seeking
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֵּה עֲבָדַי׃
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: עֲבָדַי, lexemes: [{lexeme: eved, surface: עֲבָדַ, base: true}, {lexeme: pl, surface: י}, {lexeme: sfx-1cs}], readings: {
+            tiberian: ʿăḇāḏay}}]
+      reverse: הנה עבדי
+  translations:
+    en: Here are my servants.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.09.60
+  node: hbo.u09.what-are-you-seeking
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: יִשְׁאָלוּנִי׃
+      tokens: [{surface: יִשְׁאָלוּנִי, lexemes: [{lexeme: impf-3, surface: יִ}, {lexeme: shaal, surface: שְׁאָל, base: true}, {lexeme: yiqtol}, {lexeme: mp.verb, surface: וּ}, {lexeme: sfx-1cs, surface: נִי}],
+          readings: {tiberian: yišʾālû́nî}}]
+      reverse: ישאלוני
+  translations:
+    en: They will ask me.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.09.61
+  node: hbo.u09.what-are-you-seeking
+  gate: true
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    hbo-Hebr/tiberian:
+      text: יִרְעוּךְ׃
+      tokens: [{surface: יִרְעוּךְ, lexemes: [{lexeme: impf-3, surface: יִ}, {lexeme: raah.graze, surface: רְע, base: true}, {lexeme: yiqtol}, {lexeme: mp.verb, surface: וּ}, {lexeme: sfx-2fs, surface: ךְ}],
+          readings: {tiberian: yirʿûḵ}}]
+      reverse: ירעוך
+  translations:
+    en: They will tend you.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.09.62
+  node: hbo.u09.what-are-you-seeking
+  gate: true
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֵּה אַרְצְכֶם׃
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: אַרְצְכֶם, lexemes: [{lexeme: erets, surface: אַרְצְ, base: true}, {lexeme: sg}, {lexeme: sfx-2mp, surface: כֶם}],
+          readings: {tiberian: ʾárṣəḵem}}]
+      reverse: הנה ארצכם
+  translations:
+    en: Here is your land.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.09.63
+  node: hbo.u09.what-are-you-seeking
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֵּה עֲבָדֶיךָ׃
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: עֲבָדֶיךָ, lexemes: [{lexeme: eved, surface: עֲבָדֶ, base: true}, {lexeme: pl, surface: י}, {lexeme: sfx-2ms, surface: ךָ}],
+          readings: {tiberian: ʿăḇāḏếḵā}}]
+      reverse: הנה עבדיך
+  translations:
+    en: Here are your servants.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.09.64
+  node: hbo.u09.what-are-you-seeking
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֵּה אִישָׁהּ׃
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: אִישָׁהּ, lexemes: [{lexeme: ish, surface: אִישָׁ, base: true}, {lexeme: sg}, {lexeme: sfx-3fs, surface: הּ}], readings: {
+            tiberian: ʾîšāh}}]
+      reverse: הנה אישה
+  translations:
+    en: Here is her husband.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.09.65
+  node: hbo.u09.what-are-you-seeking
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֵּה בָּנֶיהָ׃
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: בָּנֶיהָ, lexemes: [{lexeme: ben, surface: בָּנֶי, base: true}, {lexeme: pl}, {lexeme: sfx-3fs, surface: הָ}], readings: {
+            tiberian: bānếhā}}]
+      reverse: הנה בניה
+  translations:
+    en: Here are her sons.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.09.66
+  node: hbo.u09.what-are-you-seeking
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הוּא הָאִישׁ אֲשֶׁר רָאִיתִי׃
+      tokens: [{surface: הוּא, lexeme: hu, readings: {tiberian: hûʾ}}, {surface: הָאִישׁ, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ish, surface: אִישׁ, base: true}, {lexeme: sg}], readings: {tiberian: hāʾîš}},
+        {surface: אֲשֶׁר, lexeme: asher, readings: {tiberian: ʾăšer}}, {surface: רָאִיתִי, lexemes: [{lexeme: raah, base: true}, {lexeme: qatal}, {lexeme: perf-1cs}], readings: {tiberian: rāʾî́ṯî}}]
+      reverse: הוא האיש אשר ראיתי
+  translations:
+    en: He is the man whom I saw.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.09.68
+  node: hbo.u09.what-are-you-seeking
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֵּה אִישׁ אֶחָד׃
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: אִישׁ, lexemes: [{lexeme: ish, base: true}, {lexeme: sg}], readings: {tiberian: ʾîš}}, {surface: אֶחָד, lexeme: ehad,
+          readings: {tiberian: ʾeḥāḏ}}]
+      reverse: הנה איש אחד
+  translations:
+    en: Here is one man.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.09.69
+  node: hbo.u09.what-are-you-seeking
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: אֵיפֹה אַחַי׃
+      tokens: [{surface: אֵיפֹה, lexeme: eifoh, readings: {tiberian: ʾêp̄ōh}}, {surface: אַחַי, lexemes: [{lexeme: ah, surface: אַחַ, base: true}, {lexeme: pl}, {lexeme: sfx-1cs, surface: י}], readings: {
+            tiberian: ʾaḥay}}]
+      reverse: איפה אחי
+  translations:
+    en: Where are my brothers?
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.09.70
+  node: hbo.u09.what-are-you-seeking
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: דִּבֶּר אֵלֶיהָ׃
+      tokens: [{surface: דִּבֶּר, lexemes: [{lexeme: dibber, base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: dibber}}, {surface: אֵלֶיהָ, lexemes: [{lexeme: el, surface: אֵלֶ, base: true},
+            {lexeme: sfx-3fs, surface: יהָ}], readings: {tiberian: ʾēlếhā}}]
+      reverse: דבר אליה
+  translations:
+    en: He spoke to her.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.09.71
+  node: hbo.u09.what-are-you-seeking
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: בָּאוּ אֵלָיו׃
+      tokens: [{surface: בָּאוּ, lexemes: [{lexeme: bo, base: true}, {lexeme: qatal}, {lexeme: perf-3cp}], readings: {tiberian: bā́ʾû}}, {surface: אֵלָיו, lexemes: [{lexeme: el, surface: אֵלָי, base: true},
+            {lexeme: sfx-3ms, surface: ו}], readings: {tiberian: ʾēlāyw}}]
+      reverse: באו אליו
+  translations:
+    en: They came to him.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.09.73
+  node: hbo.u09.what-are-you-seeking
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: הֲרָאִיתָ אֶת־הָאִישׁ׃
+      tokens: [{surface: הֲרָאִיתָ, lexemes: [{lexeme: ha.q, surface: הֲ}, {lexeme: raah, surface: רָאִי, base: true}, {lexeme: qatal}, {lexeme: perf-2ms, surface: תָ}], readings: {tiberian: hărāʾî́ṯā}},
+        {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}}, {surface: הָאִישׁ, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ish, surface: אִישׁ, base: true}, {lexeme: sg}], readings: {tiberian: hāʾîš}}]
+      reverse: הראית את־האיש
+  translations:
+    en: Did you see the man?
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.09.74
+  node: hbo.u09.what-are-you-seeking
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הָיָה אִישׁ טוֹב׃
+      tokens: [{surface: הָיָה, lexemes: [{lexeme: hayah, base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: hāyâ}}, {surface: אִישׁ, lexemes: [{lexeme: ish, base: true}, {lexeme: sg}],
+          readings: {tiberian: ʾîš}}, {surface: טוֹב, lexemes: [{lexeme: tov, base: true}, {lexeme: ms}], readings: {tiberian: ṭôḇ}}]
+      reverse: היה איש טוב
+  translations:
+    en: He was a good man.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.09.75
+  node: hbo.u09.what-are-you-seeking
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הֵם כָּעֵצִים׃
+      tokens: [{surface: הֵם, lexeme: hem, readings: {tiberian: hēm}}, {surface: כָּעֵצִים, lexemes: [{lexeme: ke, surface: כָּ}, {lexeme: ha}, {lexeme: ets, surface: עֵצִ, base: true}, {lexeme: pl, surface: ים}],
+          readings: {tiberian: kāʿēṣîm}}]
+      reverse: הם כעצים
+  translations:
+    en: They are like the trees.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.09.76
+  node: hbo.u09.what-are-you-seeking
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: שָׁמַע כִּי בָּא אָחִיו׃
+      tokens: [{surface: שָׁמַע, lexemes: [{lexeme: shama, base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: šāmaʿ}}, {surface: כִּי, lexeme: ki, readings: {tiberian: kî}}, {surface: בָּא,
+          lexemes: [{lexeme: bo, base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: bāʾ}}, {surface: אָחִיו, lexemes: [{lexeme: ah, surface: אָחִי, base: true}, {lexeme: sg}, {lexeme: sfx-3ms,
+              surface: ו}], readings: {tiberian: ʾāḥîw}}]
+      reverse: שמע כי בא אחיו
+  translations:
+    en: He heard that his brother had come.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.09.77
+  node: hbo.u09.what-are-you-seeking
+  gate: true
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    hbo-Hebr/tiberian:
+      text: נָתַתִּי לָךְ בַּיִת׃
+      tokens: [{surface: נָתַתִּי, lexemes: [{lexeme: natan, surface: נָתַ, base: true}, {lexeme: qatal}, {lexeme: perf-1cs, surface: תִּי}], readings: {tiberian: nāṯáttî}}, {surface: לָךְ, lexemes: [{
+              lexeme: le, surface: לָ, base: true}, {lexeme: sfx-2fs, surface: ךְ}], readings: {tiberian: lāḵ}}, {surface: בַּיִת, lexemes: [{lexeme: bayit, base: true}, {lexeme: sg}], readings: {tiberian: báyiṯ}}]
+      reverse: נתתי לך בית
+  translations:
+    en: I gave you a house.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.09.78
+  node: hbo.u09.what-are-you-seeking
+  gate: true
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    hbo-Hebr/tiberian:
+      text: נָתַן לָכֶם הָאָרֶץ׃
+      tokens: [{surface: נָתַן, lexemes: [{lexeme: natan, base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: nāṯan}}, {surface: לָכֶם, lexemes: [{lexeme: le, surface: לָ, base: true},
+            {lexeme: sfx-2mp, surface: כֶם}], readings: {tiberian: lāḵem}}, {surface: הָאָרֶץ, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: erets, surface: אָרֶץ, base: true}, {lexeme: sg}], readings: {
+            tiberian: hāʾā́reṣ}}]
+      reverse: נתן לכם הארץ
+  translations:
+    en: He gave you the land.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.09.79
+  node: hbo.u09.what-are-you-seeking
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: נָתַן בַּיִת לָאִישׁ׃
+      tokens: [{surface: נָתַן, lexemes: [{lexeme: natan, base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: nāṯan}}, {surface: בַּיִת, lexemes: [{lexeme: bayit, base: true}, {lexeme: sg}],
+          readings: {tiberian: báyiṯ}}, {surface: לָאִישׁ, lexemes: [{lexeme: le, surface: לָ}, {lexeme: ha, surface: ''}, {lexeme: ish, surface: אִישׁ, base: true}, {lexeme: sg}], readings: {tiberian: lāʾîš}}]
+      reverse: נתן בית לאיש
+  translations:
+    en: He gave a house to the man.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.09.80
+  node: hbo.u09.what-are-you-seeking
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: לֹא רָאִיתִי אֶת־הָאִישׁ׃
+      tokens: [{surface: לֹא, lexeme: lo, readings: {tiberian: lōʾ}}, {surface: רָאִיתִי, lexemes: [{lexeme: raah, base: true}, {lexeme: qatal}, {lexeme: perf-1cs}], readings: {tiberian: rāʾî́ṯî}}, {surface: אֶת,
+          lexeme: et, readings: {tiberian: ʾeṯ-}}, {surface: הָאִישׁ, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ish, surface: אִישׁ, base: true}, {lexeme: sg}], readings: {tiberian: hāʾîš}}]
+      reverse: לא ראיתי את־האיש
+  translations:
+    en: I did not see the man.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.09.81
+  node: hbo.u09.what-are-you-seeking
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֵּה אֲנָשִׁים שְׁנַיִם׃
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: אֲנָשִׁים, lexemes: [{lexeme: ish, base: true}, {lexeme: pl}], readings: {tiberian: ʾănāšîm}}, {surface: שְׁנַיִם,
+          lexeme: shnayim, readings: {tiberian: šənáyim}}]
+      reverse: הנה אנשים שנים
+  translations:
+    en: Here are two men.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.09.82
+  node: hbo.u09.what-are-you-seeking
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֵּה הָאִישׁ וְהָאִשָּׁה׃
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: הָאִישׁ, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ish, surface: אִישׁ, base: true}, {lexeme: sg}], readings: {
+            tiberian: hāʾîš}}, {surface: וְהָאִשָּׁה, lexemes: [{lexeme: we, surface: וְ}, {lexeme: ha, surface: הָ}, {lexeme: ishah, surface: אִשָּׁה, base: true}, {lexeme: sg}], readings: {tiberian: wəhāʾiššâ}}]
+      reverse: הנה האיש והאשה
+  translations:
+    en: Here are the man and the woman.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.09.83
+  node: hbo.u09.what-are-you-seeking
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הֵם אֲנָשַׁי׃
+      tokens: [{surface: הֵם, lexeme: hem, readings: {tiberian: hēm}}, {surface: אֲנָשַׁי, lexemes: [{lexeme: ish, base: true}, {lexeme: pl}, {lexeme: sfx-1cs}], readings: {tiberian: ʾănāšay}}]
+      reverse: הם אנשי
+  translations:
+    en: They are my men.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.09.84
+  node: hbo.u09.what-are-you-seeking
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: הֲשִׁיבֵנִי׃
+      tokens: [{surface: הֲשִׁיבֵנִי, lexemes: [{lexeme: heshiv, surface: הֲשִׁיבֵ, base: true}, {lexeme: impv}, {lexeme: ms.verb}, {lexeme: sfx-1cs, surface: נִי}], readings: {tiberian: hăšîḇḗnî}}]
+      reverse: השיבני
+  translations:
+    en: Bring back me!
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.09.85
+  node: hbo.u09.what-are-you-seeking
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: וּבָא׃
+      tokens: [{surface: וּבָא, lexemes: [{lexeme: we, surface: וּ}, {lexeme: bo, surface: בָא, base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: ûḇāʾ}}]
+      reverse: ובא
+  translations:
+    en: And he came.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.09.86
+  node: hbo.u09.what-are-you-seeking
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: וּבָאוּ׃
+      tokens: [{surface: וּבָאוּ, lexemes: [{lexeme: we, surface: וּ}, {lexeme: bo, surface: בָא, base: true}, {lexeme: qatal}, {lexeme: perf-3cp, surface: וּ}], readings: {tiberian: ûḇā́ʾû}}]
+      reverse: ובאו
+  translations:
+    en: And they came.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.09.87
+  node: hbo.u09.what-are-you-seeking
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֵּה כֶּסֶף׃
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: כֶּסֶף, lexemes: [{lexeme: kesef, base: true}, {lexeme: sg}], readings: {tiberian: késep̄}}]
+      reverse: הנה כסף
+  translations:
+    en: Here is silver.
+  provenance:
+    author: llm:claude@hbo-second-words-v2
+    status: draft
+- id: s.09.88
+  node: hbo.u09.what-are-you-seeking
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֵּה אִישׁ מִצְרִי׃
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: אִישׁ, lexemes: [{lexeme: ish, base: true}, {lexeme: sg}], readings: {tiberian: ʾîš}}, {surface: מִצְרִי, lexemes: [
+            {lexeme: mitsri, base: true}, {lexeme: ms}], readings: {tiberian: miṣrî}}]
+      reverse: הנה איש מצרי
+  translations:
+    en: Here is an Egyptian man.
+  provenance:
+    author: llm:claude@hbo-second-words-v2
+    status: draft
+- id: s.09.89
+  node: hbo.u09.what-are-you-seeking
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: טוֹב שֵׁם מִכֶּסֶף׃
+      tokens: [{surface: טוֹב, lexemes: [{lexeme: tov, base: true}, {lexeme: ms}], readings: {tiberian: ṭôḇ}}, {surface: שֵׁם, lexemes: [{lexeme: shem, base: true}, {lexeme: sg}], readings: {tiberian: šēm}},
+        {surface: מִכֶּסֶף, lexemes: [{lexeme: min, surface: מִ}, {lexeme: kesef, surface: כֶּסֶף, base: true}, {lexeme: sg}], readings: {tiberian: mikkésep̄}}]
+      reverse: |-
+        טוב שם מכסף
+        שם טוב מכסף
+  translations:
+    en: A name is better than silver.
+  provenance:
+    author: llm:claude@hbo-gates-v2
+    status: draft
+- id: s.09.90
+  node: hbo.u09.what-are-you-seeking
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: קוּמָה׃
+      tokens: [{surface: קוּמָה, lexemes: [{lexeme: qum, surface: קוּמָ, base: true}, {lexeme: impv}, {lexeme: ms.verb}, {lexeme: impv.long, surface: ה}], readings: {tiberian: qûmâ}}]
+      reverse: קומה
+  translations:
+    en: Arise!
+  provenance:
+    author: llm:claude@hbo-gates-v3
+    status: draft
+- id: s.09.91
+  node: hbo.u09.what-are-you-seeking
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: שָׁמַעְתִּי כִּי בָּא׃
+      tokens: [{surface: שָׁמַעְתִּי, lexemes: [{lexeme: shama, base: true}, {lexeme: qatal}, {lexeme: perf-1cs}], readings: {tiberian: šāmáʿtî}}, {surface: כִּי, lexeme: ki, readings: {tiberian: kî}},
+        {surface: בָּא, lexemes: [{lexeme: bo, base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: bāʾ}}]
+      reverse: |-
+        שמעתי כי בא
+        (אני|אנכי) שמעתי כי בא
+  translations:
+    en: I heard that he had come.
+  provenance:
+    author: llm:claude@hbo-gates-v3
+    status: draft
+- id: s.09.92
+  node: hbo.u09.what-are-you-seeking
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: בָּאתִי הָהָרָה׃
+      tokens: [{surface: בָּאתִי, lexemes: [{lexeme: bo, base: true}, {lexeme: qatal}, {lexeme: perf-1cs}], readings: {tiberian: bā́ʾṯî}}, {surface: הָהָרָה, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: har,
+              surface: הָרָ, base: true}, {lexeme: sg}, {lexeme: dir, surface: ה}], readings: {tiberian: hāhā́râ}}]
+      reverse: |-
+        באתי ההרה
+        (אני|אנכי) באתי ההרה
+  translations:
+    en: I came to the mountain.
+  provenance:
+    author: llm:claude@hbo-gates-v3
+    status: draft
+- id: s.09.93
+  node: hbo.u09.what-are-you-seeking
+  gate: true
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    hbo-Hebr/tiberian:
+      text: שָׁלוֹם בָּכֶם׃
+      tokens: [{surface: שָׁלוֹם, lexemes: [{lexeme: shalom, base: true}, {lexeme: sg}], readings: {tiberian: šālôm}}, {surface: בָּכֶם, lexemes: [{lexeme: be, surface: בָּ, base: true}, {lexeme: sfx-2mp,
+              surface: כֶם}], readings: {tiberian: bāḵem}}]
+      reverse: שלום בכם
+  translations:
+    en: Peace be among you.
+  provenance:
+    author: llm:claude@hbo-gates-v3
+    status: draft
+- id: s.09.94
+  node: hbo.u09.what-are-you-seeking
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: מַה־תַּעֲשֶׂה׃
+      tokens: [{surface: מַה, lexeme: mah, readings: {tiberian: mah-}}, {surface: תַּעֲשֶׂה, lexemes: [{lexeme: impf-2, surface: תַּ}, {lexeme: asah, surface: עֲשֶׂה, base: true}, {lexeme: yiqtol}, {lexeme: ms.verb}],
+          readings: {tiberian: taʿăśeh}}]
+      reverse: מה תעשה
+  translations:
+    en: What will you do?
+  provenance:
+    author: llm:claude@hbo-gates-v3
+    status: draft
+- id: s.09.95
+  node: hbo.u09.what-are-you-seeking
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: קוּם וֶהְיֵה אִישׁ׃
+      tokens: [{surface: קוּם, lexemes: [{lexeme: qum, base: true}, {lexeme: impv}, {lexeme: ms.verb}], readings: {tiberian: qûm}}, {surface: וֶהְיֵה, lexemes: [{lexeme: we, surface: וֶ}, {lexeme: hayah,
+              surface: הְיֵה, base: true}, {lexeme: impv}, {lexeme: ms.verb}], readings: {tiberian: wehyēh}}, {surface: אִישׁ, lexemes: [{lexeme: ish, base: true}, {lexeme: sg}], readings: {tiberian: ʾîš}}]
+      reverse: קום והיה איש
+  translations:
+    en: Arise and be a man!
+  provenance:
+    author: llm:claude@hbo-gates-v3
+    status: draft
+- id: s.09.96
+  node: hbo.u09.what-are-you-seeking
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: יְהוָה בְּתוֹכָהּ׃
+      tokens: [{surface: יְהוָה, lexeme: yhwh, readings: {tiberian: ʾăḏōnāy}}, {surface: בְּתוֹכָהּ, lexemes: [{lexeme: be, surface: בְּ}, {lexeme: tokh, surface: תוֹכָ, base: true}, {lexeme: sg}, {lexeme: sfx-3fs,
+              surface: הּ}], readings: {tiberian: bəṯôḵāh}}]
+      reverse: |-
+        יהוה בתוכה
+        בתוכה יהוה
+  translations:
+    en: The LORD is in her midst.
+  provenance:
+    author: llm:claude@hbo-gates-v3
+    status: draft
+- id: s.09.97
+  node: hbo.u09.what-are-you-seeking
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: שָׁלַח אֹתָם׃
+      tokens: [{surface: שָׁלַח, lexemes: [{lexeme: shalach, base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: šālaḥ}}, {surface: אֹתָם, lexemes: [{lexeme: et, surface: אֹתָ, base: true},
+            {lexeme: sfx-3mp, surface: ם}], readings: {tiberian: ʾōṯām}}]
+      reverse: |-
+        שלח אתם
+        הוא שלח אתם
+  translations:
+    en: He sent them.
+  provenance:
+    author: llm:claude@hbo-gates-v3
+    status: draft
+- id: s.09.98
+  node: hbo.u09.what-are-you-seeking
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: נָתַן כָּסֶף׃
+      tokens: [{surface: נָתַן, lexemes: [{lexeme: natan, base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: nāṯan}}, {surface: כָּסֶף, lexemes: [{lexeme: kesef, base: true}, {lexeme: sg}],
+          readings: {tiberian: kā́sep̄}, context: pause}]
+      reverse: |-
+        נתן כסף
+        הוא נתן כסף
+  translations:
+    en: He gave silver.
+  provenance:
+    author: llm:claude@hbo-gates-v3
+    status: draft
+- id: s.09.99
+  node: hbo.u09.what-are-you-seeking
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הֵם אֲנָשִׁים טוֹבִים׃
+      tokens: [{surface: הֵם, lexeme: hem, readings: {tiberian: hēm}}, {surface: אֲנָשִׁים, lexemes: [{lexeme: ish, base: true}, {lexeme: pl}], readings: {tiberian: ʾănāšîm}}, {surface: טוֹבִים, lexemes: [
+            {lexeme: tov, base: true}, {lexeme: mp}], readings: {tiberian: ṭôḇîm}}]
+      reverse: |-
+        הם אנשים טובים
+        אנשים טובים הם
+  translations:
+    en: They are good men.
+  provenance:
+    author: llm:claude@hbo-gates-v3
+    status: draft
+- id: s.09.100
+  node: hbo.u09.what-are-you-seeking
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: אֵלֶּה הָאֲנָשִׁים׃
+      tokens: [{surface: אֵלֶּה, lexeme: elleh, readings: {tiberian: ʾḗlleh}}, {surface: הָאֲנָשִׁים, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ish, surface: אֲנָשִׁים, base: true}, {lexeme: pl}], readings: {
+            tiberian: hāʾănāšîm}}]
+      reverse: אלה האנשים
+  translations:
+    en: These are the men.
+  provenance:
+    author: llm:claude@hbo-gates-v3
+    status: draft
+- id: s.09.102
+  node: hbo.u09.what-are-you-seeking
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: מִי הָאִישׁ׃
+      tokens: [{surface: מִי, lexeme: mi, readings: {tiberian: mî}}, {surface: הָאִישׁ, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ish, surface: אִישׁ, base: true}, {lexeme: sg}], readings: {tiberian: hāʾîš}}]
+      reverse: מי האיש
+  translations:
+    en: Who is the man?
+  provenance:
+    author: llm:claude@hbo-gates-v3
+    status: draft
+- id: s.09.103
+  node: hbo.u09.what-are-you-seeking
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֵּה הָאִישׁ אֲשֶׁר בָּא׃
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: הָאִישׁ, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ish, surface: אִישׁ, base: true}, {lexeme: sg}], readings: {
+            tiberian: hāʾîš}}, {surface: אֲשֶׁר, lexeme: asher, readings: {tiberian: ʾăšer}}, {surface: בָּא, lexemes: [{lexeme: bo, base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: bāʾ}}]
+      reverse: הנה האיש אשר בא
+  translations:
+    en: Here is the man who came.
+  provenance:
+    author: llm:claude@hbo-gates-v3
+    status: draft
+- id: s.09.104
+  node: hbo.u09.what-are-you-seeking
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: אֵיפֹה הוּא׃
+      tokens: [{surface: אֵיפֹה, lexeme: eifoh, readings: {tiberian: ʾêp̄ōh}}, {surface: הוּא, lexeme: hu, readings: {tiberian: hûʾ}}]
+      reverse: איפה הוא
+  translations:
+    en: Where is he?
+  provenance:
+    author: llm:claude@hbo-gates-v3
     status: draft
 stories:
 - id: hbo.story.seeking-my-brothers

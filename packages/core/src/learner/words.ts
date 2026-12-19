@@ -83,8 +83,9 @@ export interface LearnedWord {
  * The skills a course asks of each of its parts (ADR 0100, 0146). Of a lexeme: recognizing it;
  * producing it where a sentence uses it (a word is produced by typing a sentence); and hearing it
  * where the course plans listening (its facets, ADR 0071; a good voice, ADR 0091) and the word can
- * be heard, in its own clip or in a sentence's. Of a feature value a sentence teaches: reading it
- * off a form, and choosing it where a sentence that has it can be typed. Of anything else (a rule,
+ * be heard, in its own clip or in a sentence's on the view's own track (#205: another track's clips
+ * make no card here). Of a feature value a sentence teaches: reading it off a form, and choosing it
+ * where a sentence that has it can be typed. Of anything else (a rule,
  * a letter, something of a lexeme), none. A skill the learner turned off for good is asked of no
  * word (D41).
  */

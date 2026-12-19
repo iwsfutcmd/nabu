@@ -12,7 +12,7 @@ nodes:
 - {id: hbo.u07.here-i-am, kind: lesson, introduces: ['lexeme:hinneh', 'lexeme:ben']}
 - {id: hbo.u07.take-your-son, kind: lesson, introduces: ['lexeme:laqach', 'lexeme:na', 'lexeme:yahid', 'lexeme:ahav', 'lexeme:yitshaq']}
 - {id: hbo.u07.the-mountain, kind: lesson, introduces: ['lexeme:har', 'lexeme:sham', 'lexeme:olah', 'lexeme:heelah', 'lexeme:moriyyah']}
-- {id: hbo.u07.the-fire-and-the-wood, kind: lesson, introduces: ['lexeme:esh', 'lexeme:seh', 'lexeme:ayyeh', 'lexeme:shnayim', 'lexeme:yahdav']}
+- {id: hbo.u07.the-fire-and-the-wood, kind: lesson, introduces: ['lexeme:esh', 'lexeme:seh', 'lexeme:ayyeh', 'lexeme:shnayim', 'lexeme:yahdav', 'lexeme:ayil', 'lexeme:chamor']}
 - {id: hbo.u07.story, kind: story}
 sentences:
 - id: s.07.1
@@ -461,6 +461,452 @@ sentences:
     en: |-
       [(And|So)] the two of them went [on] together.
       [(And|So)] both of them (walked|went) [on] together.
+- id: s.07.43
+  node: hbo.u07.the-fire-and-the-wood
+  forms:
+    hbo-Hebr/tiberian:
+      text: לָקַח בִּרְכָתִי׃
+      tokens: [{surface: לָקַח, lexemes: [{lexeme: laqach, base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: lāqaḥ}}, {surface: בִּרְכָתִי, lexemes: [{lexeme: berakhah, surface: בִּרְכָתִ,
+              base: true}, {lexeme: sg}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: birḵāṯî}}]
+      reverse: לקח ברכתי
+  translations:
+    en: He took my blessing.
+  provenance:
+    author: llm:claude@hbo-second-words-v1
+    status: draft
+- id: s.07.45
+  node: hbo.u07.the-fire-and-the-wood
+  gate: true
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֵּה אָבִיךְ׃
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: אָבִיךְ, lexemes: [{lexeme: av, surface: אָבִי, base: true}, {lexeme: sg}, {lexeme: sfx-2fs, surface: ךְ}], readings: {
+            tiberian: ʾāḇîḵ}}]
+      reverse: הנה אביך
+  translations:
+    en: Here is your father.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.07.46
+  node: hbo.u07.the-fire-and-the-wood
+  gate: true
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֵּה אָחִיךְ׃
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: אָחִיךְ, lexemes: [{lexeme: ah, surface: אָחִי, base: true}, {lexeme: sg}, {lexeme: sfx-2fs, surface: ךְ}], readings: {
+            tiberian: ʾāḥîḵ}}]
+      reverse: הנה אחיך
+  translations:
+    en: Here is your brother.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.07.48
+  node: hbo.u07.the-fire-and-the-wood
+  gate: true
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֵּה קוֹלֵךְ׃
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: קוֹלֵךְ, lexemes: [{lexeme: qol, surface: קוֹלֵ, base: true}, {lexeme: sg}, {lexeme: sfx-2fs, surface: ךְ}], readings: {
+            tiberian: qôlēḵ}}]
+      reverse: הנה קולך
+  translations:
+    en: Here is your voice.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.07.49
+  node: hbo.u07.the-fire-and-the-wood
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֵּה אָחִיךָ׃
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: אָחִיךָ, lexemes: [{lexeme: ah, surface: אָחִי, base: true}, {lexeme: sg}, {lexeme: sfx-2ms, surface: ךָ}], readings: {
+            tiberian: ʾāḥî́ḵā}}]
+      reverse: הנה אחיך
+  translations:
+    en: Here is your brother.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.07.50
+  node: hbo.u07.the-fire-and-the-wood
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֵּה אָבִיךָ׃
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: אָבִיךָ, lexemes: [{lexeme: av, surface: אָבִי, base: true}, {lexeme: sg}, {lexeme: sfx-2ms, surface: ךָ}], readings: {
+            tiberian: ʾāḇî́ḵā}}]
+      reverse: הנה אביך
+  translations:
+    en: Here is your father.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.07.51
+  node: hbo.u07.the-fire-and-the-wood
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֵּה יוֹמָם׃
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: יוֹמָם, lexemes: [{lexeme: yom, surface: יוֹמָ, base: true}, {lexeme: sg}, {lexeme: sfx-3mp, surface: ם}], readings: {
+            tiberian: yômām}}]
+      reverse: הנה יומם
+  translations:
+    en: Here is their day.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.07.52
+  node: hbo.u07.the-fire-and-the-wood
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֵּה אָחִיו׃
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: אָחִיו, lexemes: [{lexeme: ah, surface: אָחִי, base: true}, {lexeme: sg}, {lexeme: sfx-3ms, surface: ו}], readings: {
+            tiberian: ʾāḥîw}}]
+      reverse: הנה אחיו
+  translations:
+    en: Here is his brother.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.07.53
+  node: hbo.u07.the-fire-and-the-wood
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֵּה אָבִיו׃
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: אָבִיו, lexemes: [{lexeme: av, surface: אָבִי, base: true}, {lexeme: sg}, {lexeme: sfx-3ms, surface: ו}], readings: {
+            tiberian: ʾāḇîw}}]
+      reverse: הנה אביו
+  translations:
+    en: Here is his father.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.07.54
+  node: hbo.u07.the-fire-and-the-wood
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הָלַךְ אַחֲרַי׃
+      tokens: [{surface: הָלַךְ, lexemes: [{lexeme: halakh, base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: hālaḵ}}, {surface: אַחֲרַי, lexemes: [{lexeme: ahar, surface: אַחֲרַ,
+              base: true}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: ʾaḥăray}}]
+      reverse: הלך אחרי
+  translations:
+    en: He went after me.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.07.55
+  node: hbo.u07.the-fire-and-the-wood
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: אַיֵּה אָבִי׃
+      tokens: [{surface: אַיֵּה, lexeme: ayyeh, readings: {tiberian: ʾayyēh}}, {surface: אָבִי, lexemes: [{lexeme: av, surface: אָבִ, base: true}, {lexeme: sg}, {lexeme: sfx-1cs, surface: י}], readings: {
+            tiberian: ʾāḇî}}]
+      reverse: איה אבי
+  translations:
+    en: Where is my father?
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.07.56
+  node: hbo.u07.the-fire-and-the-wood
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: אָמַר אֲלֵיהֶם׃
+      tokens: [{surface: אָמַר, lexemes: [{lexeme: amar, base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: ʾāmar}}, {surface: אֲלֵיהֶם, lexemes: [{lexeme: el, surface: אֲלֵי, base: true},
+            {lexeme: sfx-3mp, surface: הֶם}], readings: {tiberian: ʾălêhem}}]
+      reverse: אמר אליהם
+  translations:
+    en: He said to them.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.07.57
+  node: hbo.u07.the-fire-and-the-wood
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: גָּדוֹל מִמֶּנִּי הוּא׃
+      tokens: [{surface: גָּדוֹל, lexemes: [{lexeme: gadol, base: true}, {lexeme: ms}], readings: {tiberian: gāḏôl}}, {surface: מִמֶּנִּי, lexemes: [{lexeme: min, surface: מִמֶּ, base: true}, {lexeme: energic},
+            {lexeme: sfx-1cs, surface: נִּי}], readings: {tiberian: mimménnî}}, {surface: הוּא, lexeme: hu, readings: {tiberian: hûʾ}}]
+      reverse: גדול ממני הוא
+  translations:
+    en: He is greater than me.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.07.58
+  node: hbo.u07.the-fire-and-the-wood
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: לֹא לָקַחְתִּי מִמֶּנּוּ׃
+      tokens: [{surface: לֹא, lexeme: lo, readings: {tiberian: lōʾ}}, {surface: לָקַחְתִּי, lexemes: [{lexeme: laqach, surface: לָקַחְ, base: true}, {lexeme: qatal}, {lexeme: perf-1cs, surface: תִּי}],
+          readings: {tiberian: lāqáḥtî}}, {surface: מִמֶּנּוּ, lexemes: [{lexeme: min, surface: מִמֶּ, base: true}, {lexeme: energic}, {lexeme: sfx-3ms, surface: נּוּ}], readings: {tiberian: mimménnû}}]
+      reverse: לא לקחתי ממנו
+  translations:
+    en: I did not take from him.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.07.59
+  node: hbo.u07.the-fire-and-the-wood
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: דַּבֵּר נָא׃
+      tokens: [{surface: דַּבֵּר, lexemes: [{lexeme: dibber, base: true}, {lexeme: impv}, {lexeme: ms.verb}], readings: {tiberian: dabbēr}}, {surface: נָא, lexeme: na, readings: {tiberian: nāʾ}}]
+      reverse: דבר נא
+  translations:
+    en: Speak, please!
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.07.60
+  node: hbo.u07.the-fire-and-the-wood
+  gate: true
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    hbo-Hebr/tiberian:
+      text: שִׁמְעוּ נָא׃
+      tokens: [{surface: שִׁמְעוּ, lexemes: [{lexeme: shama, base: true}, {lexeme: impv}, {lexeme: mp.verb}], readings: {tiberian: šimʿû}}, {surface: נָא, lexeme: na, readings: {tiberian: nāʾ}}]
+      reverse: שמעו נא
+  translations:
+    en: Listen, please!
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.07.61
+  node: hbo.u07.the-fire-and-the-wood
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֵּה בָּנִים שְׁנַיִם׃
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: בָּנִים, lexemes: [{lexeme: ben, base: true}, {lexeme: pl}], readings: {tiberian: bānîm}}, {surface: שְׁנַיִם, lexeme: shnayim,
+          readings: {tiberian: šənáyim}}]
+      reverse: הנה בנים שנים
+  translations:
+    en: Here are two sons.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.07.63
+  node: hbo.u07.the-fire-and-the-wood
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֶּנּוּ בַּבַּיִת׃
+      tokens: [{surface: הִנֶּנּוּ, lexemes: [{lexeme: hinneh, surface: הִנֶּ, base: true}, {lexeme: energic}, {lexeme: sfx-3ms, surface: נּוּ}], readings: {tiberian: hinnennû}}, {surface: בַּבַּיִת, lexemes: [
+            {lexeme: be, surface: בַּ}, {lexeme: ha, surface: ''}, {lexeme: bayit, surface: בַּיִת, base: true}, {lexeme: sg}], readings: {tiberian: babbáyiṯ}}]
+      reverse: הננו בבית
+  translations:
+    en: Here he is in the house.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.07.64
+  node: hbo.u07.the-fire-and-the-wood
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֶּנִּי׃
+      tokens: [{surface: הִנֶּנִּי, lexemes: [{lexeme: hinneh, surface: הִנֶּ, base: true}, {lexeme: energic}, {lexeme: sfx-1cs, surface: נִּי}], readings: {tiberian: hinnénnî}}]
+      reverse: הנני
+  translations:
+    en: Here I am.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.07.65
+  node: hbo.u07.the-fire-and-the-wood
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֶּךָּ׃
+      tokens: [{surface: הִנֶּךָּ, lexemes: [{lexeme: hinneh, surface: הִנֶּ, base: true}, {lexeme: energic}, {lexeme: sfx-2ms, surface: ךָּ}], readings: {tiberian: hinnékkā}}]
+      reverse: הנך
+  translations:
+    en: Here you are.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.07.66
+  node: hbo.u07.the-fire-and-the-wood
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: לֹא נִסָּה׃
+      tokens: [{surface: לֹא, lexeme: lo, readings: {tiberian: lōʾ}}, {surface: נִסָּה, lexemes: [{lexeme: nissah, base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: nissâ}}]
+      reverse: לא נסה
+  translations:
+    en: He did not test.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.07.67
+  node: hbo.u07.the-fire-and-the-wood
+  gate: true
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִיא אֲחוֹתֵךְ׃
+      tokens: [{surface: הִיא, lexeme: hi, readings: {tiberian: hîʾ}}, {surface: אֲחוֹתֵךְ, lexemes: [{lexeme: ahot, surface: אֲחוֹתֵ, base: true}, {lexeme: sg}, {lexeme: sfx-2fs, surface: ךְ}], readings: {
+            tiberian: ʾăḥôṯēḵ}}]
+      reverse: היא אחותך
+  translations:
+    en: She is your sister.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.07.68
+  node: hbo.u07.the-fire-and-the-wood
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: וַיִּקַּח׃
+      tokens: [{surface: וַיִּקַּח, lexemes: [{lexeme: wayyiqtol, surface: וַ}, {lexeme: impf-3, surface: יִּ}, {lexeme: laqach, surface: קַּח, base: true}, {lexeme: ms.verb}], readings: {tiberian: wayyiqqaḥ}}]
+      reverse: |-
+        ויקח
+        הוא לקח
+        והוא לקח
+  translations:
+    en: And he took.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.07.69
+  node: hbo.u07.the-fire-and-the-wood
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: וַתִּקַּח׃
+      tokens: [{surface: וַתִּקַּח, lexemes: [{lexeme: wayyiqtol, surface: וַ}, {lexeme: impf-3fs, surface: תִּ}, {lexeme: laqach, surface: קַּח, base: true}], readings: {tiberian: wattiqqaḥ}}]
+      reverse: |-
+        ותקח
+        היא לקחה
+        והיא לקחה
+  translations:
+    en: And she took.
+  provenance:
+    author: llm:claude@hbo-gates-v1
+    status: draft
+- id: s.07.70
+  node: hbo.u07.the-fire-and-the-wood
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֵּה אַיִל׃
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: אַיִל, lexemes: [{lexeme: ayil, base: true}, {lexeme: sg}], readings: {tiberian: ʾáyil}}]
+      reverse: הנה איל
+  translations:
+    en: Here is a ram.
+  provenance:
+    author: llm:claude@hbo-second-words-v2
+    status: draft
+- id: s.07.71
+  node: hbo.u07.the-fire-and-the-wood
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֵּה חֲמוֹר׃
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: חֲמוֹר, lexemes: [{lexeme: chamor, base: true}, {lexeme: sg}], readings: {tiberian: ḥămôr}}]
+      reverse: הנה חמור
+  translations:
+    en: Here is a donkey.
+  provenance:
+    author: llm:claude@hbo-second-words-v2
+    status: draft
+- id: s.07.72
+  node: hbo.u07.the-fire-and-the-wood
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הָאַיִל גָּדוֹל׃
+      tokens: [{surface: הָאַיִל, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ayil, surface: אַיִל, base: true}, {lexeme: sg}], readings: {tiberian: hāʾáyil}}, {surface: גָּדוֹל, lexemes: [{lexeme: gadol,
+              base: true}, {lexeme: ms}], readings: {tiberian: gāḏôl}}]
+      reverse: |-
+        האיל גדול
+        גדול האיל
+  translations:
+    en: The ram is big.
+  provenance:
+    author: llm:claude@hbo-gates-v2
+    status: draft
+- id: s.07.73
+  node: hbo.u07.the-fire-and-the-wood
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֵּה הָאַיִל׃
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: הָאַיִל, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ayil, surface: אַיִל, base: true}, {lexeme: sg}], readings: {
+            tiberian: hāʾáyil}}]
+      reverse: הנה האיל
+  translations:
+    en: Here is the ram.
+  provenance:
+    author: llm:claude@hbo-gates-v2
+    status: draft
+- id: s.07.74
+  node: hbo.u07.the-fire-and-the-wood
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: נָתַתִּי מַיִם לַחֲמוֹר׃
+      tokens: [{surface: נָתַתִּי, lexemes: [{lexeme: natan, surface: נָתַ, base: true}, {lexeme: qatal}, {lexeme: perf-1cs, surface: תִּי}], readings: {tiberian: nāṯáttî}}, {surface: מַיִם, lexemes: [
+            {lexeme: mayim, base: true}, {lexeme: pl}], readings: {tiberian: máyim}}, {surface: לַחֲמוֹר, lexemes: [{lexeme: le, surface: לַ}, {lexeme: chamor, surface: חֲמוֹר, base: true}, {lexeme: sg}],
+          readings: {tiberian: laḥămôr}}]
+      reverse: |-
+        נתתי מים לחמור
+        (אני|אנכי) נתתי מים לחמור
+  translations:
+    en: I gave water to a donkey.
+  provenance:
+    author: llm:claude@hbo-gates-v2
+    status: draft
+- id: s.07.75
+  node: hbo.u07.the-fire-and-the-wood
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: אַיֶּכָּה, בְּנִי׃
+      tokens: [{surface: אַיֶּכָּה, lexemes: [{lexeme: ay, surface: אַיֶּ, base: true}, {lexeme: sfx-2ms, surface: כָּה}], readings: {tiberian: ʾayyekkâ}}, {surface: בְּנִי, lexemes: [{lexeme: ben, surface: בְּנִ,
+              base: true}, {lexeme: sg}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: bənî}}]
+      reverse: איכה בני
+  translations:
+    en: Where are you, my son?
+  provenance:
+    author: llm:claude@hbo-gates-v3
+    status: draft
 stories:
 - id: hbo.story.here-i-am
   node: hbo.u07.story

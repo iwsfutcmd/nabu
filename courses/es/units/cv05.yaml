@@ -28,6 +28,9 @@ nodes:
   - lexeme:fin-de-semana
   - lexeme:visitar
   - lexeme:leer
+  - lexeme:ducharse
+  - lexeme:pensar
+  - lexeme:secar
 - id: es.cv05.story
   kind: story
 sentences:
@@ -329,6 +332,409 @@ sentences:
     en: We (didn't|did not) believe it.
   provenance:
     author: llm:claude@es-atoms-v1
+    status: draft
+- id: s.cv05.22
+  node: es.cv05.week
+  forms:
+    es-Latn/standard:
+      text: Nosotros pensamos ir a la playa.
+      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: pensamos, lexemes: [{lexeme: pensar, surface: pens, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: amos}]}, {surface: ir, lexemes: [
+            {lexeme: ir, base: true}, {lexeme: inf}]}, {surface: a, lexeme: a}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: playa, lexemes: [{lexeme: playa,
+              base: true}, {lexeme: sg}]}]
+      reverse: '[(Nosotros|Nosotras)] pensamos ir a la playa'
+  translations:
+    en: We're thinking of going to the beach.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv05.23
+  node: es.cv05.week
+  forms:
+    es-Latn/standard:
+      text: Ella seca la ropa.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: seca, lexemes: [{lexeme: secar, surface: sec, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: a}]}, {surface: la, lexemes: [{lexeme: el, base: true},
+            {lexeme: fem}, {lexeme: sg}]}, {surface: ropa, lexemes: [{lexeme: ropa, base: true}, {lexeme: sg}]}]
+      reverse: '[Ella] (seca|está secando) la ropa'
+  translations:
+    en: She (dries|is drying) the clothes.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv05.24
+  node: es.cv05.week
+  forms:
+    es-Latn/standard:
+      text: Ella va a ducharse.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: va, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: a, lexeme: a}, {surface: ducharse, lexemes: [{lexeme: ducharse,
+              base: true}, {lexeme: inf}]}]
+      reverse: |-
+        [Ella] va a (ducharse|bañarse)
+        [Ella] se va a (duchar|bañar)
+  translations:
+    en: She's going to (take a shower|shower).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv05.25
+  node: es.cv05.week
+  forms:
+    es-Latn/standard:
+      text: Él no quiere ducharse.
+      tokens: [{surface: Él, lexeme: él}, {surface: 'no', lexeme: 'no'}, {surface: quiere, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: ducharse, lexemes: [{lexeme: ducharse,
+              base: true}, {lexeme: inf}]}]
+      reverse: |-
+        [Él] no quiere (ducharse|bañarse)
+        [Él] no se quiere (duchar|bañar)
+  translations:
+    en: He doesn't want to (take a shower|shower).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv05.26
+  node: es.cv05.week
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    es-Latn/standard:
+      text: Ayer tú creíste a mi abuela.
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: tú, lexeme: tú}, {surface: creíste, lexemes: [{lexeme: creer, surface: cre, base: true}, {lexeme: pret}, {lexeme: 2sg, surface: íste}]}, {surface: a,
+          lexeme: a}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Ayer tú creíste a mi abuela
+        Ayer creíste a mi abuela
+  translations:
+    en: You believed my grandmother yesterday.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv05.27
+  node: es.cv05.week
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Él está creyendo a mi abuela.
+      tokens: [{surface: Él, lexeme: él}, {surface: está, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: creyendo, lexemes: [{lexeme: creer, surface: cre, base: true},
+            {lexeme: ger, surface: yendo}]}, {surface: a, lexeme: a}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true},
+            {lexeme: sg}]}]
+      reverse: |-
+        Él está creyendo a mi abuela
+        está creyendo a mi abuela
+  translations:
+    en: He is believing my grandmother.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv05.28
+  node: es.cv05.week
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ojalá ella desayune temprano.
+      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: ella, lexeme: ella}, {surface: desayune, lexemes: [{lexeme: desayunar, surface: desayun, base: true}, {lexeme: subj}, {lexeme: sg.verb, surface: e}]},
+        {surface: temprano, lexeme: temprano}]
+      reverse: Ojalá ella desayune temprano
+  translations:
+    en: I hope she has breakfast early.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv05.29
+  node: es.cv05.week
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ojalá él descanse en la casa.
+      tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: él, lexeme: él}, {surface: descanse, lexemes: [{lexeme: descansar, surface: descans, base: true}, {lexeme: subj}, {lexeme: sg.verb, surface: e}]},
+        {surface: en, lexeme: en}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: casa, lexemes: [{lexeme: casa, base: true}, {lexeme: sg}]}]
+      reverse: Ojalá él descanse en la casa
+  translations:
+    en: I hope he rests at home.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv05.30
+  node: es.cv05.week
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Yo he traído el libro.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: he, lexemes: [{lexeme: haber, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: traído, lexemes: [{lexeme: traer, surface: tra, base: true}, {lexeme: part,
+              surface: ído}]}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: libro, lexemes: [{lexeme: libro, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Yo he traído el libro
+        he traído el libro
+  translations:
+    en: I've brought the book.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv05.31
+  node: es.cv05.week
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    es-Latn/standard:
+      text: ¿Tú has traído el café?
+      tokens: [{surface: Tú, lexeme: tú}, {surface: has, lexemes: [{lexeme: haber, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: traído, lexemes: [{lexeme: traer, surface: tra, base: true}, {
+              lexeme: part, surface: ído}]}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: café, lexemes: [{lexeme: café, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Tú has traído el café
+        ¿has traído el café
+  translations:
+    en: Have you brought the coffee?
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv05.32
+  node: es.cv05.week
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Nosotros hemos desayunado temprano.
+      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: hemos, lexemes: [{lexeme: haber, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: desayunado, lexemes: [{lexeme: desayunar, surface: desayun,
+              base: true}, {lexeme: part, surface: ado}]}, {surface: temprano, lexeme: temprano}]
+      reverse: |-
+        Nosotros hemos desayunado temprano
+        hemos desayunado temprano
+  translations:
+    en: We have had breakfast early.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv05.33
+  node: es.cv05.week
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Nosotros hemos creído a mi abuela.
+      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: hemos, lexemes: [{lexeme: haber, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: creído, lexemes: [{lexeme: creer, surface: cre, base: true},
+            {lexeme: part, surface: ído}]}, {surface: a, lexeme: a}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true},
+            {lexeme: sg}]}]
+      reverse: |-
+        Nosotros hemos creído a mi abuela
+        hemos creído a mi abuela
+  translations:
+    en: We have believed my grandmother.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv05.34
+  node: es.cv05.week
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Las universidades de Miami son grandes.
+      tokens: [{surface: Las, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: pl}]}, {surface: universidades, lexemes: [{lexeme: universidad, surface: universidad, base: true}, {lexeme: pl,
+              surface: es}]}, {surface: de, lexeme: de}, {surface: Miami, lexeme: miami}, {surface: son, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: grandes, lexemes: [
+            {lexeme: grande, surface: grande, base: true}, {lexeme: fem}, {lexeme: pl, surface: s}]}]
+      reverse: Las universidades de Miami son grandes
+  translations:
+    en: The universities of Miami are big.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv05.35
+  node: es.cv05.week
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ahora me ducho.
+      tokens: [{surface: Ahora, lexeme: ahora}, {surface: me, lexeme: me}, {surface: ducho, lexemes: [{lexeme: ducharse, surface: duch, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: o}]}]
+      reverse: Ahora me ducho
+  translations:
+    en: I'm taking a shower now.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv05.36
+  node: es.cv05.week
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Nosotros nos duchamos temprano.
+      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: nos, lexeme: nos}, {surface: duchamos, lexemes: [{lexeme: ducharse, surface: duch, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: amos}]},
+        {surface: temprano, lexeme: temprano}]
+      reverse: Nosotros nos duchamos temprano
+  translations:
+    en: We shower early.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv05.37
+  node: es.cv05.week
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    es-Latn/standard:
+      text: Sal de aquí.
+      tokens: [{surface: Sal, lexemes: [{lexeme: salir, base: true}, {lexeme: imp}, {lexeme: 2sg}]}, {surface: de, lexeme: de}, {surface: aquí, lexeme: aquí}]
+      reverse: Sal de aquí
+  translations:
+    en: Get out of here.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv05.38
+  node: es.cv05.week
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Yo pienso mucho.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: pienso, lexemes: [{lexeme: pensar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mucho, lexeme: mucho.adv}]
+      reverse: |-
+        Yo pienso mucho
+        pienso mucho
+  translations:
+    en: I think a lot.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv05.39
+  node: es.cv05.week
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    es-Latn/standard:
+      text: ¿Qué piensas tú?
+      tokens: [{surface: Qué, lexeme: qué}, {surface: piensas, lexemes: [{lexeme: pensar, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: tú, lexeme: tú}]
+      reverse: |-
+        Qué piensas tú
+        ¿Qué piensas
+  translations:
+    en: What do you think?
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv05.40
+  node: es.cv05.week
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ella está trayendo el café.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: está, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: trayendo, lexemes: [{lexeme: traer, surface: tra, base: true},
+            {lexeme: ger, surface: yendo}]}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: café, lexemes: [{lexeme: café, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Ella está trayendo el café
+        está trayendo el café
+  translations:
+    en: She's bringing the coffee.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv05.41
+  node: es.cv05.week
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Él descansa cuando llega a la casa.
+      tokens: [{surface: Él, lexeme: él}, {surface: descansa, lexemes: [{lexeme: descansar, surface: descans, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: a}]}, {surface: cuando, lexeme: cuando},
+        {surface: llega, lexemes: [{lexeme: llegar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: a, lexeme: a}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]},
+        {surface: casa, lexemes: [{lexeme: casa, base: true}, {lexeme: sg}]}]
+      reverse: Él descansa cuando llega a la casa
+  translations:
+    en: He rests when he gets home.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv05.42
+  node: es.cv05.week
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Hoy él descansa.
+      tokens: [{surface: Hoy, lexeme: hoy}, {surface: él, lexeme: él}, {surface: descansa, lexemes: [{lexeme: descansar, surface: descans, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: a}]}]
+      reverse: |-
+        Hoy él descansa
+        Hoy descansa
+  translations:
+    en: Today he('s resting| is resting| rests).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv05.43
+  node: es.cv05.week
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Mi primo me visita.
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: primo, lexemes: [{lexeme: primo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: me, lexeme: me},
+        {surface: visita, lexemes: [{lexeme: visitar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
+      reverse: Mi primo me visita
+  translations:
+    en: My cousin (visits|is visiting) me.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv05.44
+  node: es.cv05.week
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Él se levanta tarde.
+      tokens: [{surface: Él, lexeme: él}, {surface: se, lexeme: se}, {surface: levanta, lexemes: [{lexeme: levantarse, surface: levant, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: a}]}, {surface: tarde,
+          lexeme: tarde}]
+      reverse: |-
+        Él se levanta tarde
+        se levanta tarde
+  translations:
+    en: He gets up late.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv05.45
+  node: es.cv05.week
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Él visita a sus abuelos.
+      tokens: [{surface: Él, lexeme: él}, {surface: visita, lexemes: [{lexeme: visitar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: a, lexeme: a}, {surface: sus, lexemes: [{lexeme: su, base: true},
+            {lexeme: masc}, {lexeme: pl}]}, {surface: abuelos, lexemes: [{lexeme: abuelo, base: true}, {lexeme: pl}]}]
+      reverse: |-
+        Él visita a sus abuelos
+        visita a sus abuelos
+  translations:
+    en: He visits his grandparents.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv05.46
+  node: es.cv05.week
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ella se levanta muy tarde.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: se, lexeme: se}, {surface: levanta, lexemes: [{lexeme: levantarse, surface: levant, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: a}]}, {surface: muy,
+          lexeme: muy}, {surface: tarde, lexeme: tarde}]
+      reverse: |-
+        Ella se levanta muy tarde
+        se levanta muy tarde
+  translations:
+    en: She gets up very late.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cv05.47
+  node: es.cv05.week
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Yo desayuno temprano.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: desayuno, lexemes: [{lexeme: desayunar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: temprano, lexeme: temprano}]
+      reverse: |-
+        Yo desayuno temprano
+        desayuno temprano
+  translations:
+    en: I have breakfast early.
+  provenance:
+    author: llm:claude@es-gates-v1
     status: draft
 stories:
 - id: es.story.cv05

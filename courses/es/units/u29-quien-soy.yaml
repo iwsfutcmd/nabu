@@ -15,7 +15,7 @@ nodes:
 - {id: es.u29.la-alfombra, kind: lesson, introduces: ['lexeme:alfombra', 'lexeme:techo', 'lexeme:aspiradora', 'lexeme:carpeta', 'lexeme:rufo', 'lexeme:vacunar']}
 - {id: es.u29.la-entrevista, kind: lesson, introduces: ['lexeme:solicitar', 'lexeme:puesto', 'lexeme:aplicar', 'lexeme:entrevista', 'lexeme:bilingüe', 'lexeme:llenar', 'lexeme:planilla']}
 - {id: es.u29.te-devuelvo, kind: lesson, introduces: ['lexeme:devolver', 'lexeme:atrás', 'lexeme:sentido', 'lexeme:cuenta', 'lexeme:realizar']}
-- {id: es.u29.me-dijo, kind: lesson, introduces: ['lexeme:preguntar', 'lexeme:contar']}
+- {id: es.u29.me-dijo, kind: lesson, introduces: ['lexeme:preguntar', 'lexeme:contar', 'lexeme:traducir', 'lexeme:sonreír', 'lexeme:imagen', 'lexeme:distinguir', 'lexeme:deshacer', 'lexeme:ducharse']}
 - {id: es.u29.story, kind: story}
 sentences:
 - id: s.u29.1
@@ -400,6 +400,583 @@ sentences:
         Mami me pidió que le contase todo de la entrevista
   translations:
     en: (Mom|Mommy|Mum|My mom) asked me to tell her (everything|all) about the interview.
+- id: s.u29.37
+  node: es.u29.me-dijo
+  forms:
+    es-Latn/standard:
+      text: Yo traduje la carta para mi abuela.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: traduje, lexemes: [{lexeme: traducir, surface: traduj, base: true}, {lexeme: pret}, {lexeme: 1sg, surface: e}]}, {surface: la, lexemes: [{lexeme: el,
+              base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: carta, lexemes: [{lexeme: carta, base: true}, {lexeme: sg}]}, {surface: para, lexeme: para}, {surface: mi, lexemes: [{lexeme: mi, base: true},
+            {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        [Yo] traduje la carta para mi abuela
+        [Yo] le traduje la carta a mi abuela
+  translations:
+    en: I translated the letter for my grandmother.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u29.38
+  node: es.u29.me-dijo
+  forms:
+    es-Latn/standard:
+      text: Lili traduce los mensajes de su abuelo.
+      tokens: [{surface: Lili, lexeme: lili}, {surface: traduce, lexemes: [{lexeme: traducir, surface: traduc, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: e}]}, {surface: los, lexemes: [{lexeme: el,
+              base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: mensajes, lexemes: [{lexeme: mensaje, surface: mensaje, base: true}, {lexeme: pl, surface: s}]}, {surface: de, lexeme: de}, {surface: su,
+          lexemes: [{lexeme: su, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}]
+      reverse: Lili traduce los mensajes de su abuelo
+  translations:
+    en: Lili translates her grandfather's messages.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u29.39
+  node: es.u29.me-dijo
+  forms:
+    es-Latn/standard:
+      text: Mi abuela siempre sonríe.
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: siempre, lexeme: siempre},
+        {surface: sonríe, lexemes: [{lexeme: sonreír, surface: sonrí, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: e}]}]
+      reverse: |-
+        Mi abuela siempre (sonríe|está sonriendo)
+        Mi abuela sonríe siempre
+  translations:
+    en: My grandmother (always smiles|is always smiling).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u29.40
+  node: es.u29.me-dijo
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    es-Latn/standard:
+      text: ¿Por qué tú sonríes?
+      tokens: [{surface: Por, lexeme: por}, {surface: qué, lexeme: qué}, {surface: tú, lexeme: tú}, {surface: sonríes, lexemes: [{lexeme: sonreír, surface: sonrí, base: true}, {lexeme: pres}, {lexeme: 2sg,
+              surface: es}]}]
+      reverse: |-
+        Por qué [tú] (sonríes|estás sonriendo)
+        Por qué (sonríes|estás sonriendo) tú
+  translations:
+    en: Why are you smiling?
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u29.41
+  node: es.u29.me-dijo
+  forms:
+    es-Latn/standard:
+      text: Esa imagen es muy linda.
+      tokens: [{surface: Esa, lexemes: [{lexeme: ese, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: imagen, lexemes: [{lexeme: imagen, base: true}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: muy, lexeme: muy}, {surface: linda, lexemes: [{lexeme: lindo, base: true}, {lexeme: fem}, {lexeme: sg}]}]
+      reverse: Esa imagen es muy linda
+  translations:
+    en: That (image|picture) is very (pretty|beautiful|nice).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u29.42
+  node: es.u29.me-dijo
+  forms:
+    es-Latn/standard:
+      text: Mi abuela tiene una imagen de Martí en la sala.
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: tiene, lexemes: [{lexeme: tener,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: una, lexemes: [{lexeme: un, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: imagen, lexemes: [{lexeme: imagen, base: true}, {
+              lexeme: sg}]}, {surface: de, lexeme: de}, {surface: Martí, lexeme: martí}, {surface: en, lexeme: en}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: sala,
+          lexemes: [{lexeme: sala, base: true}, {lexeme: sg}]}]
+      reverse: Mi abuela tiene una imagen de Martí en la sala
+  translations:
+    en: My grandmother has (an image|a picture) of Martí in the living room.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u29.43
+  node: es.u29.me-dijo
+  forms:
+    es-Latn/standard:
+      text: Mi hijo todavía no distingue la derecha de la izquierda.
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: hijo, lexemes: [{lexeme: hijo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: todavía,
+          lexeme: todavía}, {surface: 'no', lexeme: 'no'}, {surface: distingue, lexemes: [{lexeme: distinguir, surface: distingu, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: e}]}, {surface: la,
+          lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: derecha, lexemes: [{lexeme: derecha, base: true}, {lexeme: sg}]}, {surface: de, lexeme: de}, {surface: la, lexemes: [
+            {lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: izquierda, lexemes: [{lexeme: izquierda, base: true}, {lexeme: sg}]}]
+      reverse: Mi hijo todavía no distingue la derecha de la izquierda
+  translations:
+    en: My son (still can't tell|still doesn't know) (right from left|his right from his left).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u29.44
+  node: es.u29.me-dijo
+  forms:
+    es-Latn/standard:
+      text: Marisol deshizo la maleta.
+      tokens: [{surface: Marisol, lexeme: marisol}, {surface: deshizo, lexemes: [{lexeme: deshacer, surface: deshiz, base: true}, {lexeme: pret}, {lexeme: 3sg, surface: o}]}, {surface: la, lexemes: [{lexeme: el,
+              base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: maleta, lexemes: [{lexeme: maleta, base: true}, {lexeme: sg}]}]
+      reverse: Marisol deshizo (la|su) maleta
+  translations:
+    en: Marisol unpacked (the|her) suitcase.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u29.45
+  node: es.u29.me-dijo
+  forms:
+    es-Latn/standard:
+      text: Mañana voy a deshacer la maleta.
+      tokens: [{surface: Mañana, lexeme: mañana}, {surface: voy, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: a, lexeme: a}, {surface: deshacer, lexemes: [{lexeme: deshacer,
+              base: true}, {lexeme: inf}]}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: maleta, lexemes: [{lexeme: maleta, base: true}, {lexeme: sg}]}]
+      reverse: '[Mañana] [yo] voy a deshacer (la|mi) maleta [mañana]'
+  translations:
+    en: Tomorrow I'm going to unpack (the|my) suitcase.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u29.46
+  node: es.u29.me-dijo
+  forms:
+    es-Latn/standard:
+      text: Ella va a ducharse ahora.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: va, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: a, lexeme: a}, {surface: ducharse, lexemes: [{lexeme: ducharse,
+              base: true}, {lexeme: inf}]}, {surface: ahora, lexeme: ahora}]
+      reverse: |-
+        [Ella] va a (ducharse|bañarse) ahora
+        [Ella] se va a (duchar|bañar) ahora
+        Ahora [ella] va a (ducharse|bañarse)
+  translations:
+    en: She's going to (take a shower|shower) now.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u29.47
+  node: es.u29.me-dijo
+  forms:
+    es-Latn/standard:
+      text: Mi hijo no quiere ducharse.
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: hijo, lexemes: [{lexeme: hijo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: 'no', lexeme: 'no'},
+        {surface: quiere, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: ducharse, lexemes: [{lexeme: ducharse, base: true}, {lexeme: inf}]}]
+      reverse: |-
+        Mi hijo no quiere (ducharse|bañarse)
+        Mi hijo no se quiere (duchar|bañar)
+  translations:
+    en: My son doesn't want to (take a shower|shower).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u29.48
+  node: es.u29.me-dijo
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Mi primo tradujo la carta.
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: primo, lexemes: [{lexeme: primo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: tradujo,
+          lexemes: [{lexeme: traducir, surface: traduj, base: true}, {lexeme: pret}, {lexeme: 3sg, surface: o}]}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: carta,
+          lexemes: [{lexeme: carta, base: true}, {lexeme: sg}]}]
+      reverse: Mi primo tradujo la carta
+  translations:
+    en: My cousin translated the letter.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u29.49
+  node: es.u29.me-dijo
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Mi abuela es bilingüe.
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: bilingüe, lexemes: [{lexeme: bilingüe, base: true}, {lexeme: fem}, {lexeme: sg}]}]
+      reverse: Mi abuela es bilingüe
+  translations:
+    en: My grandmother is bilingual.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u29.50
+  node: es.u29.me-dijo
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Mi vecina es americana.
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: vecina, lexemes: [{lexeme: vecino, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: es, lexemes: [
+            {lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: americana, lexemes: [{lexeme: americano, surface: american, base: true}, {lexeme: fem, surface: a}, {lexeme: sg}]}]
+      reverse: Mi vecina es americana
+  translations:
+    en: My neighbour is American.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u29.51
+  node: es.u29.me-dijo
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Yo deshago la maleta.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: deshago, lexemes: [{lexeme: deshacer, surface: deshag, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: o}]}, {surface: la, lexemes: [{lexeme: el,
+              base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: maleta, lexemes: [{lexeme: maleta, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Yo deshago la maleta
+        deshago la maleta
+  translations:
+    en: I'm unpacking the suitcase.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u29.52
+  node: es.u29.me-dijo
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ahora yo deshago mi maleta.
+      tokens: [{surface: Ahora, lexeme: ahora}, {surface: yo, lexeme: yo}, {surface: deshago, lexemes: [{lexeme: deshacer, surface: deshag, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: o}]}, {surface: mi,
+          lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: maleta, lexemes: [{lexeme: maleta, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Ahora yo deshago mi maleta
+        Ahora deshago mi maleta
+  translations:
+    en: Now I'm unpacking my suitcase.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u29.53
+  node: es.u29.me-dijo
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Mi abuelo sonrió.
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}, {surface: sonrió, lexemes: [{lexeme: sonreír,
+              surface: sonri, base: true}, {lexeme: pret}, {lexeme: 3sg, surface: ó}]}]
+      reverse: Mi abuelo sonrió
+  translations:
+    en: My grandfather smiled.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u29.54
+  node: es.u29.me-dijo
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Los niños sonrieron.
+      tokens: [{surface: Los, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: niños, lexemes: [{lexeme: niño, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: sonrieron,
+          lexemes: [{lexeme: sonreír, surface: sonri, base: true}, {lexeme: pret}, {lexeme: 3pl, surface: eron}]}]
+      reverse: Los niños sonrieron
+  translations:
+    en: The children smiled.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u29.55
+  node: es.u29.me-dijo
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ellos tradujeron la carta.
+      tokens: [{surface: Ellos, lexeme: ellos}, {surface: tradujeron, lexemes: [{lexeme: traducir, surface: traduj, base: true}, {lexeme: pret}, {lexeme: 3pl, surface: eron}]}, {surface: la, lexemes: [
+            {lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: carta, lexemes: [{lexeme: carta, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Ellos tradujeron la carta
+        tradujeron la carta
+  translations:
+    en: They translated the letter.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u29.56
+  node: es.u29.me-dijo
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Mis primos tradujeron el mensaje.
+      tokens: [{surface: Mis, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: primos, lexemes: [{lexeme: primo, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: tradujeron,
+          lexemes: [{lexeme: traducir, surface: traduj, base: true}, {lexeme: pret}, {lexeme: 3pl, surface: eron}]}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: mensaje,
+          lexemes: [{lexeme: mensaje, base: true}, {lexeme: sg}]}]
+      reverse: Mis primos tradujeron el mensaje
+  translations:
+    en: My cousins translated the message.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u29.57
+  node: es.u29.me-dijo
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Las imágenes son muy lindas.
+      tokens: [{surface: Las, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: pl}]}, {surface: imágenes, lexemes: [{lexeme: imagen, surface: imágen, base: true}, {lexeme: pl, surface: es}]},
+        {surface: son, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: muy, lexeme: muy}, {surface: lindas, lexemes: [{lexeme: lindo, surface: lind, base: true}, {lexeme: fem,
+              surface: a}, {lexeme: pl, surface: s}]}]
+      reverse: Las imágenes son muy lindas
+  translations:
+    en: The pictures are very pretty.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u29.58
+  node: es.u29.me-dijo
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Mi abuela tiene muchas imágenes de Martí.
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: tiene, lexemes: [{lexeme: tener,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: muchas, lexemes: [{lexeme: mucho, base: true}, {lexeme: fem}, {lexeme: pl}]}, {surface: imágenes, lexemes: [{lexeme: imagen, surface: imágen,
+              base: true}, {lexeme: pl, surface: es}]}, {surface: de, lexeme: de}, {surface: Martí, lexeme: martí}]
+      reverse: Mi abuela tiene muchas imágenes de Martí
+  translations:
+    en: My grandmother has many pictures of Martí.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u29.59
+  node: es.u29.me-dijo
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Yo me ducho temprano.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: me, lexeme: me}, {surface: ducho, lexemes: [{lexeme: ducharse, surface: duch, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: o}]}, {surface: temprano,
+          lexeme: temprano}]
+      reverse: |-
+        Yo me ducho temprano
+        me ducho temprano
+  translations:
+    en: I shower early.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u29.60
+  node: es.u29.me-dijo
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ella se ducha por la noche.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: se, lexeme: se}, {surface: ducha, lexemes: [{lexeme: ducharse, surface: duch, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: a}]}, {surface: por,
+          lexeme: por}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: noche, lexemes: [{lexeme: noche, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Ella se ducha por la noche
+        se ducha por la noche
+  translations:
+    en: She showers at night.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u29.61
+  node: es.u29.me-dijo
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    es-Latn/standard:
+      text: Deshaz la maleta.
+      tokens: [{surface: Deshaz, lexemes: [{lexeme: deshacer, base: true}, {lexeme: imp}, {lexeme: 2sg}]}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: maleta,
+          lexemes: [{lexeme: maleta, base: true}, {lexeme: sg}]}]
+      reverse: Deshaz la maleta
+  translations:
+    en: Unpack the suitcase.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u29.62
+  node: es.u29.me-dijo
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    es-Latn/standard:
+      text: Deshaz la maleta ahora.
+      tokens: [{surface: Deshaz, lexemes: [{lexeme: deshacer, base: true}, {lexeme: imp}, {lexeme: 2sg}]}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: maleta,
+          lexemes: [{lexeme: maleta, base: true}, {lexeme: sg}]}, {surface: ahora, lexeme: ahora}]
+      reverse: Deshaz la maleta ahora
+  translations:
+    en: Unpack the suitcase now.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u29.63
+  node: es.u29.me-dijo
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Yo no distingo la derecha de la izquierda.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: 'no', lexeme: 'no'}, {surface: distingo, lexemes: [{lexeme: distinguir, surface: disting, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: o}]}, {
+          surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: derecha, lexemes: [{lexeme: derecha, base: true}, {lexeme: sg}]}, {surface: de, lexeme: de}, {surface: la,
+          lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: izquierda, lexemes: [{lexeme: izquierda, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Yo no distingo la derecha de la izquierda
+        no distingo la derecha de la izquierda
+  translations:
+    en: I can't tell right from left.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u29.64
+  node: es.u29.me-dijo
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Yo ya distingo la música cubana.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: ya, lexeme: ya}, {surface: distingo, lexemes: [{lexeme: distinguir, surface: disting, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: o}]}, {surface: la,
+          lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: música, lexemes: [{lexeme: música, base: true}, {lexeme: sg}]}, {surface: cubana, lexemes: [{lexeme: cubano, base: true},
+            {lexeme: fem}, {lexeme: sg}]}]
+      reverse: |-
+        Yo ya distingo la música cubana
+        ya distingo la música cubana
+  translations:
+    en: I can tell Cuban music apart now.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u29.65
+  node: es.u29.me-dijo
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Yo deshice la maleta.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: deshice, lexemes: [{lexeme: deshacer, surface: deshic, base: true}, {lexeme: pret}, {lexeme: 1sg, surface: e}]}, {surface: la, lexemes: [{lexeme: el,
+              base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: maleta, lexemes: [{lexeme: maleta, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Yo deshice la maleta
+        deshice la maleta
+  translations:
+    en: I unpacked the suitcase.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u29.66
+  node: es.u29.me-dijo
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ayer yo realicé mi sueño.
+      tokens: [{surface: Ayer, lexeme: ayer}, {surface: yo, lexeme: yo}, {surface: realicé, lexemes: [{lexeme: realizar, surface: realic, base: true}, {lexeme: pret}, {lexeme: 1sg, surface: é}]}, {surface: mi,
+          lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: sueño, lexemes: [{lexeme: sueño, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Ayer yo realicé mi sueño
+        Ayer realicé mi sueño
+  translations:
+    en: Yesterday I made my dream come true.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u29.67
+  node: es.u29.me-dijo
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Mi abuela sonreirá.
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: sonreirá, lexemes: [{
+              lexeme: sonreír, surface: sonreir, base: true}, {lexeme: fut}, {lexeme: 3sg, surface: á}]}]
+      reverse: Mi abuela sonreirá
+  translations:
+    en: My grandmother will smile.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u29.68
+  node: es.u29.me-dijo
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Yo no tomo café ni cerveza.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: 'no', lexeme: 'no'}, {surface: tomo, lexemes: [{lexeme: tomar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: café, lexemes: [{lexeme: café,
+              base: true}, {lexeme: sg}]}, {surface: ni, lexeme: ni}, {surface: cerveza, lexemes: [{lexeme: cerveza, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Yo no tomo café ni cerveza
+        no tomo café ni cerveza
+  translations:
+    en: I (don't|do not) drink coffee or beer.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u29.69
+  node: es.u29.me-dijo
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ella no tiene hermanos ni primos.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: 'no', lexeme: 'no'}, {surface: tiene, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: hermanos, lexemes: [{lexeme: hermano,
+              base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: ni, lexeme: ni}, {surface: primos, lexemes: [{lexeme: primo, base: true}, {lexeme: masc}, {lexeme: pl}]}]
+      reverse: |-
+        Ella no tiene hermanos ni primos
+        no tiene hermanos ni primos
+  translations:
+    en: She has (no brothers or cousins|neither brothers nor cousins).
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u29.70
+  node: es.u29.me-dijo
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Eso es muy caro.
+      tokens: [{surface: Eso, lexemes: [{lexeme: ese, base: true}, {lexeme: neut}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: muy, lexeme: muy},
+        {surface: caro, lexemes: [{lexeme: caro, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      reverse: Eso es muy caro
+  translations:
+    en: That('s| is) very expensive.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u29.71
+  node: es.u29.me-dijo
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Yo no quiero esto.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: 'no', lexeme: 'no'}, {surface: quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: esto, lexemes: [{lexeme: este,
+              base: true}, {lexeme: neut}, {lexeme: sg}]}]
+      reverse: |-
+        Yo no quiero esto
+        no quiero esto
+  translations:
+    en: I (don't|do not) want this.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u29.72
+  node: es.u29.me-dijo
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Mi prima es bilingüe.
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: prima, lexemes: [{lexeme: primo, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: es, lexemes: [
+            {lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: bilingüe, lexemes: [{lexeme: bilingüe, base: true}, {lexeme: fem}, {lexeme: sg}]}]
+      reverse: Mi prima es bilingüe
+  translations:
+    en: My cousin is bilingual.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u29.73
+  node: es.u29.me-dijo
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Nosotros nos duchamos en la playa.
+      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: nos, lexeme: nos}, {surface: duchamos, lexemes: [{lexeme: ducharse, surface: duch, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: amos}]},
+        {surface: en, lexeme: en}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: playa, lexemes: [{lexeme: playa, base: true}, {lexeme: sg}]}]
+      reverse: Nosotros nos duchamos en la playa
+  translations:
+    en: We shower at the beach.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u29.74
+  node: es.u29.me-dijo
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Mi abuelo se ducha temprano.
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}, {surface: se, lexeme: se}, {surface: ducha,
+          lexemes: [{lexeme: ducharse, surface: duch, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: a}]}, {surface: temprano, lexeme: temprano}]
+      reverse: Mi abuelo se ducha temprano
+  translations:
+    en: My grandfather showers early.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
 stories:
 - id: es.story.u29
   node: es.u29.story

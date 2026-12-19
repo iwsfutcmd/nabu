@@ -474,6 +474,136 @@ sentences:
       reverse: (Mi'ja|Mi hija|Mijita) (cómo están tus (padres|papás|puros)|y tus (padres|papás|puros) cómo están)
   translations:
     en: (Sweetie|Honey|Sweetheart|Darling|Dear|My dear), how are your (parents|folks|mom and dad)?
+- id: s.u02.38
+  node: es.u02.los-puros
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    es-Latn/standard:
+      text: Cómo está tu mami?
+      tokens: [{surface: Cómo, lexeme: cómo}, {surface: está, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tu, lexemes: [{lexeme: tu, base: true}, {lexeme: fem}, {lexeme: sg}]},
+        {surface: mami, lexemes: [{lexeme: mami, base: true}, {lexeme: sg}]}]
+      reverse: Cómo está tu mami
+  translations:
+    en: How is your (mom|mother)?
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u02.39
+  node: es.u02.los-puros
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    es-Latn/standard:
+      text: Cómo se llama tu primo?
+      tokens: [{surface: Cómo, lexeme: cómo}, {surface: se, lexeme: se}, {surface: llama, lexemes: [{lexeme: llamarse, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tu, lexemes: [{lexeme: tu,
+              base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: primo, lexemes: [{lexeme: primo, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      reverse: Cómo se llama tu primo
+  translations:
+    en: What is your cousin's name?
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u02.40
+  node: es.u02.los-puros
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ellos son mis primos.
+      tokens: [{surface: Ellos, lexeme: ellos}, {surface: son, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: mis, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {
+              lexeme: pl}]}, {surface: primos, lexemes: [{lexeme: primo, base: true}, {lexeme: masc}, {lexeme: pl}]}]
+      reverse: |-
+        Ellos son mis primos
+        son mis primos
+  translations:
+    en: They('re| are) my cousins.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u02.41
+  node: es.u02.los-puros
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Nosotros somos cubanos.
+      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: somos, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: cubanos, lexemes: [{lexeme: cubano, base: true}, {
+              lexeme: masc}, {lexeme: pl}]}]
+      reverse: |-
+        Nosotros somos cubanos
+        somos cubanos
+  translations:
+    en: We('re| are) Cuban.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u02.42
+  node: es.u02.los-puros
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Nosotros somos de Miami.
+      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: somos, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: de, lexeme: de}, {surface: Miami, lexeme: miami}]
+      reverse: |-
+        Nosotros somos de Miami
+        somos de Miami
+  translations:
+    en: We('re| are) from Miami.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u02.43
+  node: es.u02.los-puros
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    es-Latn/standard:
+      text: Tú eres mi primo.
+      tokens: [{surface: Tú, lexeme: tú}, {surface: eres, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]},
+        {surface: primo, lexemes: [{lexeme: primo, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      reverse: |-
+        Tú eres mi primo
+        eres mi primo
+  translations:
+    en: You('re| are) my cousin.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u02.44
+  node: es.u02.los-puros
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Nosotros somos de Cuba.
+      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: somos, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: de, lexeme: de}, {surface: Cuba, lexeme: cuba}]
+      reverse: |-
+        Nosotros somos de Cuba
+        somos de Cuba
+  translations:
+    en: We('re| are) from Cuba.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u02.45
+  node: es.u02.los-puros
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ellos son de Miami.
+      tokens: [{surface: Ellos, lexeme: ellos}, {surface: son, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: de, lexeme: de}, {surface: Miami, lexeme: miami}]
+      reverse: |-
+        Ellos son de Miami
+        son de Miami
+  translations:
+    en: They('re| are) from Miami.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
 stories:
 - id: es.story.u02
   node: es.u02.story

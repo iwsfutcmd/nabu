@@ -377,6 +377,22 @@ lexemes:
   - {feats: {Tense: Fut}, stem: bud, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
   - {feats: {Tense: Past}, stem: bo, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
   - {feats: {Mood: Imp}, stem: buď, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
+- id: lexeme:báť
+  pos: VERB
+  feats: {Aspect: Imp}
+  classes: [kricat]
+  gloss: {en: '(with sa) to be afraid: báť sa'}
+  notes: {en: 'Said only with sa: báť sa.'}
+  form: bá+ť
+  forms:
+  - {feats: {Tense: Pres}, stem: boj, status: listed, statement: {author: 'llm:claude@sk-second-words-v1', status: draft}}
+  - {feats: {Mood: Imp}, stem: boj, status: listed, statement: {author: 'llm:claude@sk-second-words-v1', status: draft}}
+- id: lexeme:báť-sa
+  pos: VERB
+  gloss: {en: 'to be afraid, to be scared'}
+  notes: {en: 'Bojím sa: I''m afraid. Neboj sa! Don''t be afraid! What one fears is in the genitive.'}
+  lexemes: [lexeme:báť, lexeme:sa]  # a phrase (ADR 0170); REVIEW: the second host of rule:sk-soft|j (boja sa beside stoja; Mistrík p. 84, #232)
+  spelled: {sk-Latn/standard: [báť sa]}
 - id: lexeme:bývať
   pos: VERB
   feats: {Aspect: Imp}
@@ -1928,6 +1944,12 @@ lexemes:
   gloss: {en: (Christmas) wafer}
   notes: {en: Thin wafers eaten with honey at the start of Christmas Eve dinner.}
   form: oblátk+a
+- id: lexeme:ochorieť
+  pos: VERB
+  feats: {Aspect: Perf}
+  gloss: {en: 'to fall ill, to get sick'}
+  notes: {en: 'Perfective: its present says the future (ochorie, will fall ill). Neochorej! Don''t get sick!'}
+  form: ochor+ie+ť  # REVIEW: the second verb of the rozumieť paradigm (ochorejú, ochorej; Mistrík p. 78-80, #232)
 - id: lexeme:od
   pos: ADP
   feats: {Case: Gen}
@@ -2724,6 +2746,10 @@ lexemes:
   pos: ADV
   gloss: {en: together}
   form: spolu
+- id: lexeme:srdce
+  pos: NOUN
+  gloss: {en: heart}
+  form: srdc+e  # REVIEW: the second neuter in -ce (sŕdc beside vajec; Mistrík p. 43-44, #232)
 - id: lexeme:stanica
   pos: NOUN
   gloss: {en: station}
@@ -2756,6 +2782,11 @@ lexemes:
   feats: {Animacy: Inan}
   gloss: {en: (Christmas) tree; little tree}
   form: stromček
+- id: lexeme:strýko
+  pos: NOUN
+  feats: {Animacy: Anim, Gender: Masc}
+  gloss: {en: uncle}
+  form: strýk+o  # REVIEW: the second masculine in -o for a person (strýkami beside dedkami; Mistrík p. 29, #232)
 - id: lexeme:stáť
   pos: VERB
   feats: {Aspect: Imp}
@@ -2909,6 +2940,12 @@ lexemes:
   pos: ADV
   gloss: {en: here}
   form: tu
+- id: lexeme:tunel
+  pos: NOUN
+  feats: {Animacy: Inan}
+  classes: [loc-i]  # REVIEW: a loanword in -el with a fixed vowel, as hotel (v tuneli; Mistrík p. 31, #232)
+  gloss: {en: tunnel}
+  form: tunel
 - id: lexeme:tvoj
   pos: DET
   feats: {Poss: 'Yes', PronType: Prs}
@@ -3119,6 +3156,11 @@ lexemes:
   pos: ADV
   gloss: {en: very; very much}
   form: veľmi
+- id: lexeme:vešať
+  pos: VERB
+  feats: {Aspect: Imp}
+  gloss: {en: 'to hang (up)'}
+  form: veš+a+ť  # REVIEW: the second chytať verb with a soft stem (vešiam beside vraciam; Mistrík p. 78-79, #232)
 - id: lexeme:viac
   pos: ADV
   gloss: {en: 'more'}
