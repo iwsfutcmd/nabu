@@ -96,7 +96,7 @@ commands that were missing, traps, what took longest. Later agents read it.
   "one new host" / "no new host" too, but those are the G stage's pool, not R's: writing a lesson word on the only
   askable host uses that host up for the gate pool. Leave them for G (where they need another lexeme introduced).
 - An atom whose hosts are all closed-class lexemes (uz's acc and gen after men, sen) is not short: it is those
-  lexemes' own, gated anywhere.
+  lexemes' own, gated anywhere. `nabu atoms` marks it `closed` and the R line leaves it out (#231).
 - A rewrite that only fires still needs a branch (uz vowel drop: `drop`); adding one changes the `steps` of every
   realise vector naming the rule: give them the branch (the JSON round-trips with `json.dumps(indent=2,
   ensure_ascii=False)`).
@@ -345,8 +345,9 @@ glụschtn with scht throughout, so it does not take the rule). Sentences have n
   second -ia noun, lotéria, closed it; dedko opened chlap's -ami). Re-list after each batch.
 - The builder copies a spelled variant as the course first writes it (`zo` of z, from *zo Žiliny*), whatever the next
   word, and spells a phrase lexeme whole (`sadla si` for sadnúť-si): fix both by hand and build.
-- A pronoun's case allomorph `else` counts on, ona, ono as askable: their paradigm cells without a number (they
-  `choose` it) give the bare lemma. Its real hosts are sa and si: left as closed words' own (#231, #232).
+- A pronoun's case allomorph `else` counted on, ona, ono as askable: their paradigm cells without a number (they
+  `choose` it) gave the bare lemma. A cell leaving open a value the lexeme chooses is now skipped (#231); its real
+  hosts are sa and si, closed words' own (`closed`, out of the R line: sk 16 / 14 → 10 / 8).
 - sk's Piper voice runs here: `nabu audio generate ../courses/sk` made the new lines' clips in minutes.
 
 **P, sk (#85, 2026-12-18).** phrase no → yes (agrees, as, drop, marks, realises); unsettled 0; 133 vectors.
