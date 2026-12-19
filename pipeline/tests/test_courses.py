@@ -275,6 +275,446 @@ EXPECTED_WARNINGS = {
         ("gate.missing", "rule:sk-soft|ia (closed-first)"),
         ("gate.missing", "rule:sk-soft|j (closed-first)"),
     },
+    "grc": {
+        # Gate targets no gate can test yet (ADR 0173, #359): atoms no lesson on the track
+        # writes, so the builder takes no gate line for them: #225's cells the lessons never
+        # write (a neuter's nom/acc/voc, participle, subjunctive and aorist-2pl endings,
+        # adjective cells no adjective is written in), τάς on main, and πατήρ's Acc,Nom Plur
+        # accent cell.
+        ("gate.missing", "lexeme:1pl|form=ωμεθᾰ (main)"),
+        ("gate.missing", "lexeme:1pl|form=ωμεν (main)"),
+        ("gate.missing", "lexeme:1sg|form=ωμαι (main)"),
+        (
+            "gate.missing",
+            "lexeme:2pl|after.class=root-aorist;after.feats.Mood=Ind;after.feats.Tense=Past (main)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:2pl|after.feats.Mood=Ind;after.feats.Tense=Past;after.pos=VERB"
+            ";base.ends=ομαι (main)",
+        ),
+        ("gate.missing", "lexeme:2pl|form=ᾰτε (main)"),
+        ("gate.missing", "lexeme:3pl|form=ωνται (main)"),
+        ("gate.missing", "lexeme:3pl|form=ωσῐ(ν) (main)"),
+        ("gate.missing", "lexeme:3sg|form=ηται (main)"),
+        ("gate.missing", "lexeme:3sg|form=ῃ (main)"),
+        ("gate.missing", "lexeme:acc.pl|after.class=contracted;after.feats.Gender=Fem (main)"),
+        ("gate.missing", "lexeme:acc.pl|after.class=contracted;after.feats.Gender=Masc (main)"),
+        ("gate.missing", "lexeme:acc.pl|after.class=contracted;after.feats.Gender=Neut (main)"),
+        ("gate.missing", "lexeme:acc.pl|after.class=sigma-stem;after.feats.Gender=Fem,Masc (main)"),
+        ("gate.missing", "lexeme:acc.pl|after.class=sigma-stem;after.feats.Gender=Neut (main)"),
+        ("gate.missing", "lexeme:acc.pl|after.class=two-ending;after.feats.Gender=Fem,Masc (main)"),
+        (
+            "gate.missing",
+            "lexeme:acc.pl|after.feats.Gender=Fem;after.feats.VerbForm=Part;after.pos=VERB"
+            ";base.ends=ω (main)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:acc.pl|after.feats.Gender=Masc;after.feats.VerbForm=Part;after.pos=VERB"
+            ";base.ends=ω (main)",
+        ),
+        ("gate.missing", "lexeme:acc.pl|form=ᾱς;Gender=Fem (main)"),
+        ("gate.missing", "lexeme:acc.sg|after.class=contracted;after.feats.Gender=Fem (main)"),
+        (
+            "gate.missing",
+            "lexeme:acc.sg|after.class=contracted;after.feats.Gender=Masc,Neut (main)",
+        ),
+        ("gate.missing", "lexeme:acc.sg|after.class=sigma-stem;after.feats.Gender=Fem,Masc (main)"),
+        ("gate.missing", "lexeme:acc.sg|after.class=sigma-stem;after.feats.Gender=Neut (main)"),
+        (
+            "gate.missing",
+            "lexeme:acc.sg|after.feats.Gender=Fem;after.feats.VerbForm=Part;after.pos=VERB"
+            ";base.ends=ω (main)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:acc.sg|after.feats.Gender=Masc;after.feats.VerbForm=Part;after.pos=VERB"
+            ";base.ends=ω (main)",
+        ),
+        ("gate.missing", "lexeme:acc.sg|base.ends=ᾰ (main)"),
+        ("gate.missing", "lexeme:dat.pl|after.class=contracted;after.feats.Gender=Fem (main)"),
+        (
+            "gate.missing",
+            "lexeme:dat.pl|after.class=contracted;after.feats.Gender=Masc,Neut (main)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:dat.pl|after.class=sigma-stem;after.feats.Gender=Fem,Masc,Neut (main)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:dat.pl|after.feats.Gender=Fem;after.feats.VerbForm=Part;after.pos=VERB"
+            ";base.ends=ω (main)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:dat.pl|after.feats.Gender=Masc,Neut;after.feats.VerbForm=Part;after.pos=VERB"
+            ";base.ends=ω (main)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:dat.sg|after.feats.Gender=Fem;after.feats.VerbForm=Part;after.pos=VERB"
+            ";base.ends=ω (main)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:dat.sg|after.feats.Gender=Masc,Neut;after.feats.VerbForm=Part;after.pos=VERB"
+            ";base.ends=ω (main)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:dir.pl|after.feats.Gender=Neut;after.feats.VerbForm=Part;after.pos=VERB"
+            ";base.ends=ω (main)",
+        ),
+        ("gate.missing", "lexeme:dir.sg|after.class=third-neuter (main)"),
+        ("gate.missing", "lexeme:dir.sg|after.own.Gender=Neut (main)"),
+        ("gate.missing", "lexeme:dir.sg|base.endsIn={OS}*ν (main)"),
+        (
+            "gate.missing",
+            "lexeme:gen.pl|after.feats.Gender=Fem;after.feats.VerbForm=Part;after.pos=VERB"
+            ";base.ends=ω (main)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:gen.pl|after.feats.Gender=Masc,Neut;after.feats.VerbForm=Part;after.pos=VERB"
+            ";base.ends=ω (main)",
+        ),
+        ("gate.missing", "lexeme:gen.pl|form=ῶν;Gender=Fem,Masc,Neut (main)"),
+        ("gate.missing", "lexeme:gen.sg|after.class=contracted;after.feats.Gender=Fem (main)"),
+        (
+            "gate.missing",
+            "lexeme:gen.sg|after.class=contracted;after.feats.Gender=Masc,Neut (main)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:gen.sg|after.class=sigma-stem;after.feats.Gender=Fem,Masc,Neut (main)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:gen.sg|after.feats.Gender=Fem;after.feats.VerbForm=Part;after.pos=VERB"
+            ";base.ends=ω (main)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:gen.sg|after.feats.Gender=Masc,Neut;after.feats.VerbForm=Part;after.pos=VERB"
+            ";base.ends=ω (main)",
+        ),
+        ("gate.missing", "lexeme:nom.pl|after.class=contracted;after.feats.Gender=Neut (main)"),
+        ("gate.missing", "lexeme:nom.pl|after.class=sigma-stem;after.feats.Gender=Neut (main)"),
+        (
+            "gate.missing",
+            "lexeme:nom.pl|after.feats.Gender=Fem;after.feats.VerbForm=Part;after.pos=VERB"
+            ";base.ends=ω (main)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:nom.pl|after.feats.Gender=Masc;after.feats.VerbForm=Part;after.pos=VERB"
+            ";base.ends=ω (main)",
+        ),
+        ("gate.missing", "lexeme:nom.sg|after.class=contracted;after.feats.Gender=Neut (main)"),
+        ("gate.missing", "lexeme:nom.sg|after.class=sigma-stem;after.feats.Gender=Neut (main)"),
+        ("gate.missing", "lexeme:nom.sg|after.class=two-ending;after.feats.Gender=Fem,Masc (main)"),
+        (
+            "gate.missing",
+            "lexeme:nom.sg|after.feats.Gender=Fem;after.feats.VerbForm=Part;after.pos=VERB"
+            ";base.ends=ω (main)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:nom.sg|after.feats.Gender=Masc;after.feats.VerbForm=Part;after.pos=VERB"
+            ";base.ends=ω (main)",
+        ),
+        ("gate.missing", "lexeme:nom.sg|base.ends=ᾰ (main)"),
+        ("gate.missing", "lexeme:nom.sg|form=ης (main)"),
+        ("gate.missing", "lexeme:nom.sg|form=ον;Gender=Neut (main)"),
+        ("gate.missing", "lexeme:ptcp|after.pos=VERB;base.ends=ω (main)"),
+        ("gate.missing", "lexeme:voc.sg|after.class=contracted;after.feats.Gender=Fem (main)"),
+        ("gate.missing", "lexeme:voc.sg|after.class=contracted;after.feats.Gender=Masc (main)"),
+        ("gate.missing", "lexeme:voc.sg|after.class=contracted;after.feats.Gender=Neut (main)"),
+        ("gate.missing", "lexeme:voc.sg|after.class=pronominal;after.feats.Gender=Neut (main)"),
+        ("gate.missing", "lexeme:voc.sg|after.class=sigma-name (main)"),
+        (
+            "gate.missing",
+            "lexeme:voc.sg|after.class=sigma-stem;after.feats.Gender=Fem,Masc,Neut (main)",
+        ),
+        ("gate.missing", "lexeme:voc.sg|after.class=two-ending;after.feats.Gender=Fem,Masc (main)"),
+        (
+            "gate.missing",
+            "lexeme:voc.sg|after.feats.Gender=Fem;after.feats.VerbForm=Part;after.pos=VERB"
+            ";base.ends=ω (main)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:voc.sg|after.feats.Gender=Masc;after.feats.VerbForm=Part;after.pos=VERB"
+            ";base.ends=ω (main)",
+        ),
+        ("gate.missing", "lexeme:voc.sg|form=ε;Gender=Masc (main)"),
+        ("gate.missing", "lexeme:voc.sg|form=η;Gender=Fem (main)"),
+        ("gate.missing", "lexeme:voc.sg|form=ον;Gender=Neut (main)"),
+        ("gate.missing", "rule:grc-accent|e-grade (main)"),
+        ("gate.missing", "rule:grc-accent|oxytone (main)"),
+        ("gate.missing", "rule:grc-accent|vocative (main)"),
+        ("gate.missing", "rule:grc-attic-future|iz (main)"),
+        ("gate.missing", "rule:grc-augment|elision (main)"),
+        ("gate.missing", "rule:grc-contract-length|long (main)"),
+        ("gate.missing", "rule:grc-contraction|a-o (main)"),
+        ("gate.missing", "rule:grc-contraction|e-i (main)"),
+        ("gate.missing", "rule:grc-third-stem|delta (main)"),
+        ("gate.missing", "rule:grc-third-stem|e-grade (main)"),
+        ("gate.missing", "rule:grc-third-stem|es (main)"),
+        ("gate.missing", "rule:grc-third-stem|mat (main)"),
+        ("gate.missing", "rule:grc-third-stem|short (main)"),
+        ("gate.missing", "lexeme:1pl|form=ωμεθᾰ (closed-first)"),
+        ("gate.missing", "lexeme:1pl|form=ωμεν (closed-first)"),
+        ("gate.missing", "lexeme:1sg|form=ωμαι (closed-first)"),
+        (
+            "gate.missing",
+            "lexeme:2pl|after.class=root-aorist;after.feats.Mood=Ind"
+            ";after.feats.Tense=Past (closed-first)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:2pl|after.feats.Mood=Ind;after.feats.Tense=Past;after.pos=VERB"
+            ";base.ends=ομαι (closed-first)",
+        ),
+        ("gate.missing", "lexeme:2pl|form=ᾰτε (closed-first)"),
+        ("gate.missing", "lexeme:3pl|form=ωνται (closed-first)"),
+        ("gate.missing", "lexeme:3pl|form=ωσῐ(ν) (closed-first)"),
+        ("gate.missing", "lexeme:3sg|form=ηται (closed-first)"),
+        ("gate.missing", "lexeme:3sg|form=ῃ (closed-first)"),
+        (
+            "gate.missing",
+            "lexeme:acc.pl|after.class=contracted;after.feats.Gender=Fem (closed-first)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:acc.pl|after.class=contracted;after.feats.Gender=Masc (closed-first)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:acc.pl|after.class=contracted;after.feats.Gender=Neut (closed-first)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:acc.pl|after.class=sigma-stem;after.feats.Gender=Fem,Masc (closed-first)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:acc.pl|after.class=sigma-stem;after.feats.Gender=Neut (closed-first)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:acc.pl|after.class=two-ending;after.feats.Gender=Fem,Masc (closed-first)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:acc.pl|after.feats.Gender=Fem;after.feats.VerbForm=Part;after.pos=VERB"
+            ";base.ends=ω (closed-first)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:acc.pl|after.feats.Gender=Masc;after.feats.VerbForm=Part;after.pos=VERB"
+            ";base.ends=ω (closed-first)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:acc.sg|after.class=contracted;after.feats.Gender=Fem (closed-first)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:acc.sg|after.class=contracted;after.feats.Gender=Masc,Neut (closed-first)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:acc.sg|after.class=sigma-stem;after.feats.Gender=Fem,Masc (closed-first)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:acc.sg|after.class=sigma-stem;after.feats.Gender=Neut (closed-first)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:acc.sg|after.feats.Gender=Fem;after.feats.VerbForm=Part;after.pos=VERB"
+            ";base.ends=ω (closed-first)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:acc.sg|after.feats.Gender=Masc;after.feats.VerbForm=Part;after.pos=VERB"
+            ";base.ends=ω (closed-first)",
+        ),
+        ("gate.missing", "lexeme:acc.sg|base.ends=ᾰ (closed-first)"),
+        (
+            "gate.missing",
+            "lexeme:dat.pl|after.class=contracted;after.feats.Gender=Fem (closed-first)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:dat.pl|after.class=contracted;after.feats.Gender=Masc,Neut (closed-first)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:dat.pl|after.class=sigma-stem;after.feats.Gender=Fem,Masc,Neut (closed-first)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:dat.pl|after.feats.Gender=Fem;after.feats.VerbForm=Part;after.pos=VERB"
+            ";base.ends=ω (closed-first)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:dat.pl|after.feats.Gender=Masc,Neut;after.feats.VerbForm=Part;after.pos=VERB"
+            ";base.ends=ω (closed-first)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:dat.sg|after.feats.Gender=Fem;after.feats.VerbForm=Part;after.pos=VERB"
+            ";base.ends=ω (closed-first)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:dat.sg|after.feats.Gender=Masc,Neut;after.feats.VerbForm=Part;after.pos=VERB"
+            ";base.ends=ω (closed-first)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:dir.pl|after.feats.Gender=Neut;after.feats.VerbForm=Part;after.pos=VERB"
+            ";base.ends=ω (closed-first)",
+        ),
+        ("gate.missing", "lexeme:dir.sg|after.class=third-neuter (closed-first)"),
+        ("gate.missing", "lexeme:dir.sg|after.own.Gender=Neut (closed-first)"),
+        ("gate.missing", "lexeme:dir.sg|base.endsIn={OS}*ν (closed-first)"),
+        ("gate.missing", "lexeme:fut|form=ε (closed-first)"),
+        (
+            "gate.missing",
+            "lexeme:gen.pl|after.feats.Gender=Fem;after.feats.VerbForm=Part;after.pos=VERB"
+            ";base.ends=ω (closed-first)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:gen.pl|after.feats.Gender=Masc,Neut;after.feats.VerbForm=Part;after.pos=VERB"
+            ";base.ends=ω (closed-first)",
+        ),
+        ("gate.missing", "lexeme:gen.pl|form=ῶν;Gender=Fem,Masc,Neut (closed-first)"),
+        (
+            "gate.missing",
+            "lexeme:gen.sg|after.class=contracted;after.feats.Gender=Fem (closed-first)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:gen.sg|after.class=contracted;after.feats.Gender=Masc,Neut (closed-first)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:gen.sg|after.class=sigma-stem;after.feats.Gender=Fem,Masc,Neut (closed-first)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:gen.sg|after.feats.Gender=Fem;after.feats.VerbForm=Part;after.pos=VERB"
+            ";base.ends=ω (closed-first)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:gen.sg|after.feats.Gender=Masc,Neut;after.feats.VerbForm=Part;after.pos=VERB"
+            ";base.ends=ω (closed-first)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:nom.pl|after.class=contracted;after.feats.Gender=Neut (closed-first)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:nom.pl|after.class=sigma-stem;after.feats.Gender=Neut (closed-first)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:nom.pl|after.feats.Gender=Fem;after.feats.VerbForm=Part;after.pos=VERB"
+            ";base.ends=ω (closed-first)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:nom.pl|after.feats.Gender=Masc;after.feats.VerbForm=Part;after.pos=VERB"
+            ";base.ends=ω (closed-first)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:nom.sg|after.class=contracted;after.feats.Gender=Neut (closed-first)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:nom.sg|after.class=sigma-stem;after.feats.Gender=Neut (closed-first)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:nom.sg|after.class=two-ending;after.feats.Gender=Fem,Masc (closed-first)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:nom.sg|after.feats.Gender=Fem;after.feats.VerbForm=Part;after.pos=VERB"
+            ";base.ends=ω (closed-first)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:nom.sg|after.feats.Gender=Masc;after.feats.VerbForm=Part;after.pos=VERB"
+            ";base.ends=ω (closed-first)",
+        ),
+        ("gate.missing", "lexeme:nom.sg|base.ends=ᾰ (closed-first)"),
+        ("gate.missing", "lexeme:nom.sg|form=ης (closed-first)"),
+        ("gate.missing", "lexeme:nom.sg|form=ον;Gender=Neut (closed-first)"),
+        ("gate.missing", "lexeme:ptcp|after.pos=VERB;base.ends=ω (closed-first)"),
+        (
+            "gate.missing",
+            "lexeme:voc.sg|after.class=contracted;after.feats.Gender=Fem (closed-first)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:voc.sg|after.class=contracted;after.feats.Gender=Masc (closed-first)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:voc.sg|after.class=contracted;after.feats.Gender=Neut (closed-first)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:voc.sg|after.class=pronominal;after.feats.Gender=Neut (closed-first)",
+        ),
+        ("gate.missing", "lexeme:voc.sg|after.class=sigma-name (closed-first)"),
+        (
+            "gate.missing",
+            "lexeme:voc.sg|after.class=sigma-stem;after.feats.Gender=Fem,Masc,Neut (closed-first)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:voc.sg|after.class=two-ending;after.feats.Gender=Fem,Masc (closed-first)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:voc.sg|after.feats.Gender=Fem;after.feats.VerbForm=Part;after.pos=VERB"
+            ";base.ends=ω (closed-first)",
+        ),
+        (
+            "gate.missing",
+            "lexeme:voc.sg|after.feats.Gender=Masc;after.feats.VerbForm=Part;after.pos=VERB"
+            ";base.ends=ω (closed-first)",
+        ),
+        ("gate.missing", "lexeme:voc.sg|form=ε;Gender=Masc (closed-first)"),
+        ("gate.missing", "lexeme:voc.sg|form=η;Gender=Fem (closed-first)"),
+        ("gate.missing", "lexeme:voc.sg|form=ον;Gender=Neut (closed-first)"),
+        ("gate.missing", "rule:grc-accent|e-grade (closed-first)"),
+        ("gate.missing", "rule:grc-accent|oxytone (closed-first)"),
+        ("gate.missing", "rule:grc-accent|vocative (closed-first)"),
+        ("gate.missing", "rule:grc-attic-future|iz (closed-first)"),
+        ("gate.missing", "rule:grc-augment|elision (closed-first)"),
+        ("gate.missing", "rule:grc-contract-length|long (closed-first)"),
+        ("gate.missing", "rule:grc-contraction|a-o (closed-first)"),
+        ("gate.missing", "rule:grc-contraction|e-i (closed-first)"),
+        ("gate.missing", "rule:grc-liquid-aorist|lengthening (closed-first)"),
+        ("gate.missing", "rule:grc-third-stem|delta (closed-first)"),
+        ("gate.missing", "rule:grc-third-stem|e-grade (closed-first)"),
+        ("gate.missing", "rule:grc-third-stem|es (closed-first)"),
+        ("gate.missing", "rule:grc-third-stem|mat (closed-first)"),
+        ("gate.missing", "rule:grc-third-stem|short (closed-first)"),
+    },
 }
 TOOLS = {
     "fa": ["hazm", "icu"],
