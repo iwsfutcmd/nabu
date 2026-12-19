@@ -369,10 +369,13 @@ def compose(
     forms: Sequence[FormHeads] | None = None,
     lexical: LexicalSwaps | None = None,
     written: Mapping[tuple[str, str], Sequence[str]] | None = None,
+    pointed: Mapping[str, str] | None = None,
 ) -> list[Composed]:
     """Every sentence of the course in `orth` with each found dependent swapped (`find-heads`,
     then `phrase-swaps`), and each word of a part of speech `lexical` lists given other lexemes
-    (`phrase-puts`, at most `lexical.each` a word), spelled. Story lines are left as they are."""
+    (`phrase-puts`, at most `lexical.each` a word), spelled. Story lines are left as they are.
+    Where the course writes an orthography's marks in its text (`pointed`: the vocalization layer
+    by orthography, hbo's points), a changed word is spelled with them, as the text is."""
     heads = list(find(report, orth, cli) if forms is None else forms)
     texts = _texts(units, orth, written)
     by_text = {"".join(t for _, t in tokens): sid for sid, tokens in texts.items()}
@@ -466,6 +469,7 @@ def compose(
     # An orthography that states no `spell` (sitelen pona: a logograph is lexical) writes a changed
     # word only as the course writes the same lexemes; a sentence needing another is not composed.
     spells_orth = profiles[orth].spell is not None if orth in profiles else True
+    layer = (pointed or {}).get(orth)
     # Each changed word spelled in the orthography and in each Latin orthography its readings are.
     pending: list[
         tuple[FormHeads, int, str, str, list[dict[str, Any]], list[dict[str, Any]], SwapKind]
@@ -491,6 +495,7 @@ def compose(
                             "profile": profile,
                             "notation": notation,
                             "form": w["realisation"]["form"],
+                            **({"layer": layer} if profile == orth and layer else {}),
                         }
                     )
     spelled = iter(cli.batch(spells))

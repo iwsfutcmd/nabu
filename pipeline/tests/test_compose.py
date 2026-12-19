@@ -295,3 +295,35 @@ def test_a_noun_said_of_the_subject_keeps_its_number(core_cli: CoreCli) -> None:
     made = _sk(core_cli)
     assert made[("s.cf01.3", "ty")].text == "Ty si brat."
     assert ("s.cf01.3", "my") not in made
+
+
+def test_a_pointed_course_composes_its_words_pointed(core_cli: CoreCli) -> None:
+    # hbo writes its points in its text (no vocalization file; the profile's `vocalized` layer
+    # spells): a changed word is spelled in that layer, as the text is (הֲטוֹבָה, never הטובה).
+    _diags, compiled = compiled_course(core_cli, "hbo")
+    assert compiled is not None and compiled.tokens is not None
+    orth = "hbo-Hebr/tiberian"
+    assert compiled.pointed == {orth: "vocalized"}
+    tokens, units, lexicon = compiled.tokens, compiled.units, compiled.lexicon
+    pointed = compose(tokens, units, lexicon, orth, {}, core_cli, pointed=compiled.pointed)
+    made = {(c.item, c.lexeme): c for c in pointed}
+    assert made[("s.cf01.23", "lexeme:ani")].text == "הֲטוֹבָה אֲנִי׃"
+    plain = {(c.item, c.lexeme): c for c in compose(tokens, units, lexicon, orth, {}, core_cli)}
+    assert plain[("s.cf01.23", "lexeme:ani")].text == "הטובה אֲנִי׃"
+
+
+def test_a_composed_word_has_every_reading_the_course_pins(core_cli: CoreCli) -> None:
+    # Every hbo word pins its tiberian reading (from the Codex); the rules make none, so a word
+    # the course never writes (הֲטוֹבָה, s.cf01.23 with אֲנִי) leaves its sentence uncomposed,
+    # and one it writes (טוֹבָה, s.cf01.24) ships with the course's reading.
+    _diags, compiled = compiled_course(core_cli, "hbo")
+    assert compiled is not None
+    composed = {c.id: c for unit in compiled.units for c in unit.composed or []}
+    assert composed
+    assert "s.cf01.23.c2-ani" not in composed
+    assert "s.cf01.24.c3-ani" in composed
+    for c in composed.values():
+        for form in c.forms.values():
+            for t in form.text.tokens:
+                if t.lexemes:
+                    assert t.readings and "tiberian" in t.readings, (c.id, t.surface)
