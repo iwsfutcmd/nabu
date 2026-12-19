@@ -8,8 +8,23 @@
  */
 import type { LearnerEvent } from "@nabu/schema";
 import { creditedParts } from "../src/learner/credit.ts";
-import { applyEvents, dueFacets, emptyLearnerState, paceOf, PERFORMANCE_MODEL, plan, practiceFirst, type LearnerState } from "../src/learner/index.ts";
-import { lessonNodes, onTrack, seededRng, skillOf, type Exercise, type Rng, type TemplateId } from "../src/lesson/index.ts";
+import {
+  applyEvents,
+  dueFacets,
+  emptyLearnerState,
+  languageSkills,
+  paceOf,
+  PERFORMANCE_MODEL,
+  placedParts,
+  placementEvidence,
+  placementOf,
+  placementTest,
+  plan,
+  practiceFirst,
+  type LearnerState,
+} from "../src/learner/index.ts";
+import { lessonNodes, onTrack, runTest, seededRng, skillOf, type Exercise, type Rng, type TemplateId } from "../src/lesson/index.ts";
+import type { CourseView } from "../src/lesson/index.ts";
 import { eventFactory, loadCourse, manifestOf } from "./learner-fixtures.ts";
 
 const DAY = 86_400_000;
@@ -137,9 +152,37 @@ export interface SimulationOptions {
    * every later draw (each part's difficulty, each answer) is the same as without it.
    */
   readonly spread?: number;
+  /**
+   * A learner who already knows the first `placed` units (their parts long remembered) and takes the placement test
+   * before the first day, answering a probe right where they know all its parts (ADR 0180 #282).
+   */
+  readonly placed?: number;
   /** Stops at the end of the first day after which this holds of the learner's state: a check that needs only a start. */
   readonly until?: (state: LearnerState) => boolean;
 }
+
+/** The placement test taken by a learner who knows the first `k` units, logged as the app logs it. */
+const place = (course: CourseView, k: number, seed: number, start: number, events: ReturnType<typeof eventFactory>, truth: Truth, apply: (e: LearnerEvent) => void): void => {
+  const lessons = lessonNodes(course);
+  const units = [...new Set(lessons.map((n) => n.unit.id))];
+  const unitOf = new Map<string, number>();
+  for (const n of lessons) for (const p of n.node.introduces) if (!unitOf.has(p)) unitOf.set(p, units.indexOf(n.unit.id));
+  const known = (part: string): boolean => (unitOf.get(part) ?? -1) < k;
+  const test = placementTest(course, seed);
+  const firstTry = new Map<string, boolean>();
+  for (let run = runTest(test.test, firstTry); !run.done; run = runTest(test.test, firstTry)) for (const ex of run.next) firstTry.set(ex.id, ex.parts.every(known));
+  const placed = placementOf(test, firstTry);
+  const at = new Date(start - 3_600_000).toISOString();
+  events.at(at);
+  events.session();
+  const right = [...firstTry.values()].filter(Boolean).length;
+  const done = events.completed("lesson", undefined, { exercises: firstTry.size, correctFirstTry: right, retries: 0 });
+  const seeded = placedParts(course, placed);
+  const written = new Set(placementEvidence(test, firstTry));
+  apply({ ...done, mode: "placement", placed: [...placed], seeded, evidenced: seeded.filter((p) => written.has(p)) } as LearnerEvent);
+  for (const part of lessons.flatMap((n) => n.node.introduces).filter(known))
+    for (const skill of languageSkills(part)) truth.memory.set(`${part}|${skill}`, { s: 60, last: start });
+};
 
 /** How far learners of one nominal ability differ in their true ability (θ = ability + ABILITY_SD · z). */
 export const ABILITY_SD = 0.2;
@@ -172,6 +215,7 @@ export const simulate = (
   const templates: Record<string, number> = {};
   const byMode: Record<string, { n: number; ok: number; p: number }> = {};
   const start = Date.parse("2026-01-01T00:00:00Z");
+  if (options.placed !== undefined) place(course, options.placed, seed, start, events, truth, apply);
   const hours = options.hours ?? [9, 19];
   let day = 0;
   for (; day < (options.days ?? 30); day++) {
