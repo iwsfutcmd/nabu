@@ -30100,6 +30100,32 @@
       "note": "s.date.2: the course writes 7da3shar. A teen is its unit and -3sh (issue #123), which says its r before a noun (its allomorph `before: {pos: NOUN}`, chosen by the next word); wa7ad stands in its stem حْدَ- before it (a listed form)."
     },
     {
+      "id": "realise/chg/composite/stored-form",
+      "op": "realise-token",
+      "args": {
+        "lang": "chg",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:nachcha",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:ca"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "näččä+čä",
+          "status": "given",
+          "steps": []
+        }
+      },
+      "note": "Issue #263: näččä is ne + the equative -čä (ADR 0179) but stores its own form (its č doubled). A token listing one of its parts beside it merges onto that stored form, as any lexeme with a form does; it is never unpacked into its parts as an apc teen is (realise/apc/allomorph/teen-before-noun), which stores none."
+    },
+    {
       "id": "realise/apc/allomorph/elli",
       "op": "realise-token",
       "args": {
