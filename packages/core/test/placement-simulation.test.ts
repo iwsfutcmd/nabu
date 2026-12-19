@@ -15,9 +15,11 @@
  *   option by its content words, then guesses.
  * - **guesser**: knows nothing.
  *
- * What placement does today is pinned in golden/placement-simulation.json, with `meets`: the bounds #277 names,
- * which placement does not meet yet (#278–#283 are to). A change to placement moves the golden file: rewrite it
- * with UPDATE_GOLDEN=1 and read what moved. The invariants below hold now and must keep holding.
+ * golden/placement-simulation.json pins, per track, `meets`: which of the bounds #277 names placement meets
+ * (#278–#283 are to make them all true). A change to placement that flips one moves the golden file: rewrite it with
+ * UPDATE_GOLDEN=1 and read what moved. The numbers behind them (questions, evidence, coverage, each learner's
+ * spread) change with every course edit, so they are not committed: NABU_PLACEMENT_REPORT=<file> writes them all
+ * there. The invariants below hold now and must keep holding.
  *
  * The learners are crude (a question is right only where every part is known), so real learners pass more often.
  */
@@ -320,7 +322,9 @@ describe("placement: simulated learners (#277)", () => {
     });
   }
 
-  it("pins what placement does today (golden; `meets` says which of #277's bounds hold)", () => {
-    golden(Object.fromEntries(results));
+  it("pins which of #277's bounds each track meets (golden; NABU_PLACEMENT_REPORT=<file> writes the numbers)", () => {
+    const report = process.env["NABU_PLACEMENT_REPORT"];
+    if (report !== undefined && report !== "") writeFileSync(report, `${JSON.stringify(Object.fromEntries(results), null, 2)}\n`);
+    golden(Object.fromEntries([...results].map(([label, r]) => [label, r.meets])));
   });
 });
