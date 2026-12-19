@@ -58,6 +58,9 @@ nodes:
   - lexeme:pandhra
   - lexeme:mahag
   - lexeme:svasta
+  - lexeme:ainshi
+  - lexeme:dhu
+  - lexeme:mag
 - {id: mr.u06.story, kind: story}
 sentences:
 - id: s.u06.1
@@ -577,6 +580,104 @@ sentences:
   translations:
     en: The mango's (colour|color) is yellow.
   provenance: {author: 'llm:claude@mr-atoms-v1', status: draft}
+- id: s.u06.42
+  node: mr.u06.colours
+  forms:
+    mr-Deva/standard:
+      text: हे ऐंशी रुपयांचे आहे.
+      tokens: [{surface: हे, lexemes: [{lexeme: ha, base: true, feats: {Gender: Neut, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: he}}, {surface: ऐंशी, lexeme: ainshi, readings: {
+            marathi-transcription: aiṁśī}}, {surface: रुपयांचे, lexemes: [{lexeme: rupaya, surface: रुपयां, base: true}, {lexeme: obl.pl}, {lexeme: ca, surface: चे}, {lexeme: n}, {lexeme: dir.sg}], readings: {
+            marathi-transcription: rupayāṁce}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: हे ऐंशी रुपयांचे आहे.
+  translations:
+    en: (This costs|This is) eighty rupees.
+  provenance: {author: 'llm:claude@mr-atoms-v2', status: draft}
+- id: s.u06.43
+  node: mr.u06.colours
+  forms:
+    mr-Deva/standard:
+      text: माझ्याकडे ऐंशी रुपये आहेत.
+      tokens: [{surface: माझ्याकडे, lexemes: [{lexeme: maza, surface: माझ्या, base: true}, {lexeme: m}, {lexeme: obl.sg}, {lexeme: kade, surface: कडे}], readings: {marathi-transcription: mājhyākaḍe}}, {
+          surface: ऐंशी, lexeme: ainshi, readings: {marathi-transcription: aiṁśī}}, {surface: रुपये, lexemes: [{lexeme: rupaya, base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: rupaye}},
+        {surface: आहेत, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3pl}], readings: {marathi-transcription: āhet}}]
+      reverse: माझ्याकडे ऐंशी रुपये आहेत.
+  translations:
+    en: I have eighty rupees.
+  provenance: {author: 'llm:claude@mr-atoms-v2', status: draft}
+- id: s.u06.44
+  node: mr.u06.colours
+  forms:
+    mr-Deva/standard:
+      text: राहुल रोज गाडी धुतो.
+      tokens: [{surface: राहुल, lexemes: [{lexeme: rahul, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: rāhul}}, {surface: रोज, lexeme: roj, readings: {marathi-transcription: roj}},
+        {surface: गाडी, lexemes: [{lexeme: gadi, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: gāḍī}}, {surface: धुतो, lexemes: [{lexeme: dhu, surface: धु, base: true}, {lexeme: prs,
+              surface: त}, {lexeme: 3sg, surface: ो}, {lexeme: m}], readings: {marathi-transcription: dhuto}}]
+      reverse: |-
+        राहुल रोज गाडी धुतो.
+        रोज राहुल गाडी धुतो.
+  translations:
+    en: Rahul washes the car every day.
+  provenance: {author: 'llm:claude@mr-atoms-v2', status: draft}
+- id: s.u06.45
+  node: mr.u06.colours
+  forms:
+    mr-Deva/standard:
+      text: आई कपडे धुते.
+      tokens: [{surface: आई, lexemes: [{lexeme: ai, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: āī}}, {surface: कपडे, lexemes: [{lexeme: kapda, base: true}, {lexeme: dir.pl}], readings: {
+            marathi-transcription: kapḍe}}, {surface: धुते, lexemes: [{lexeme: dhu, surface: धु, base: true}, {lexeme: prs, surface: त}, {lexeme: 3sg, surface: े}, {lexeme: f}], readings: {marathi-transcription: dhute}}]
+      reverse: आई कपडे धुते.
+  translations:
+    en: (Mother|Mom) (washes|is washing) the clothes.
+  provenance: {author: 'llm:claude@mr-atoms-v2', status: draft}
+- id: s.u06.46
+  node: mr.u06.colours
+  forms:
+    mr-Deva/standard:
+      text: मुलगा पाणी मागतो.
+      tokens: [{surface: मुलगा, lexemes: [{lexeme: mulga, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: mulgā}}, {surface: पाणी, lexemes: [{lexeme: pani, base: true}, {lexeme: dir.sg}],
+          readings: {marathi-transcription: pāṇī}}, {surface: मागतो, lexemes: [{lexeme: mag, surface: माग, base: true}, {lexeme: prs, surface: त}, {lexeme: 3sg, surface: ो}, {lexeme: m}], readings: {marathi-transcription: māgto}}]
+      reverse: मुलगा पाणी मागतो.
+  translations:
+    en: The boy (asks|is asking) for water.
+  provenance: {author: 'llm:claude@mr-atoms-v2', status: draft}
+- id: s.u06.47
+  node: mr.u06.colours
+  forms:
+    mr-Deva/standard:
+      text: ती पैसे मागते.
+      tokens: [{surface: ती, lexemes: [{lexeme: to, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: tī}}, {surface: पैसे, lexemes: [{lexeme: paisa, base: true},
+            {lexeme: dir.pl}], readings: {marathi-transcription: paise}}, {surface: मागते, lexemes: [{lexeme: mag, surface: माग, base: true}, {lexeme: prs, surface: त}, {lexeme: 3sg, surface: े}, {lexeme: f}],
+          readings: {marathi-transcription: māgte}}]
+      reverse: ती पैसे मागते.
+  translations:
+    en: She (asks|is asking) for money.
+  provenance: {author: 'llm:claude@mr-atoms-v2', status: draft}
+- id: s.u06.48
+  node: mr.u06.colours
+  forms:
+    mr-Deva/standard:
+      text: लोक मोठ्या शहरांत राहतात.
+      tokens: [{surface: लोक, lexemes: [{lexeme: lok, base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: lok}}, {surface: मोठ्या, lexemes: [{lexeme: motha, surface: मोठ, base: true}, {lexeme: obl.pl,
+              surface: ्या}, {lexeme: n}], readings: {marathi-transcription: moṭhyā}}, {surface: शहरांत, lexemes: [{lexeme: shahar, base: true}, {lexeme: obl.pl}, {lexeme: ta}], readings: {marathi-transcription: śaharāṁt}},
+        {surface: राहतात, lexemes: [{lexeme: rah, surface: राह, base: true}, {lexeme: prs, surface: ता}, {lexeme: 3pl, surface: त}], readings: {marathi-transcription: rāhtāt}}]
+      reverse: |-
+        लोक मोठ्या शहरांत राहतात.
+        मोठ्या शहरांत लोक राहतात.
+  translations:
+    en: People live in big cities.
+  provenance: {author: 'llm:claude@mr-atoms-v2', status: draft}
+- id: s.u06.49
+  node: mr.u06.colours
+  forms:
+    mr-Deva/standard:
+      text: मुले चांगल्या शाळांमध्ये शिकतात.
+      tokens: [{surface: मुले, lexemes: [{lexeme: mul, base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: mule}}, {surface: चांगल्या, lexemes: [{lexeme: cangla, surface: चांगल, base: true},
+            {lexeme: obl.pl, surface: ्या}, {lexeme: f}], readings: {marathi-transcription: cāṁglyā}}, {surface: शाळांमध्ये, lexemes: [{lexeme: shala, base: true}, {lexeme: obl.pl}, {lexeme: madhye}], readings: {
+            marathi-transcription: śāḷāṁmadhye}}, {surface: शिकतात, lexemes: [{lexeme: shik, surface: शिक, base: true}, {lexeme: prs, surface: ता}, {lexeme: 3pl, surface: त}], readings: {marathi-transcription: śiktāt}}]
+      reverse: मुले चांगल्या शाळांमध्ये शिकतात.
+  translations:
+    en: (The |)children (study|learn) in good schools.
+  provenance: {author: 'llm:claude@mr-atoms-v2', status: draft}
 stories:
 - id: mr.story.u06
   node: mr.u06.story

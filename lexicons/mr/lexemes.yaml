@@ -86,6 +86,12 @@ lexemes:
   gloss: {en: 'to hear, to listen'}
   notes: {en: Deshpande & Salpekar (1991). REVIEW.}
   form: aik
+- id: lexeme:ainshi
+  pos: NUM
+  feats: {NumType: Card}
+  gloss: {en: eighty}
+  notes: {en: 'ऐंशी रुपये. Added 2026-12-19 (#228) as a second word spelled with ऐ at its start (beside ऐकणे). REVIEW.'}
+  form: aiṁśī
 - id: lexeme:aj
   pos: ADV
   gloss: {en: today}
@@ -206,6 +212,13 @@ lexemes:
   gloss: {en: eight}
   notes: {en: Deshpande & Salpekar (1991). REVIEW.}
   form: āṭh
+- id: lexeme:auto
+  pos: NOUN
+  feats: {Gender: Fem}
+  classes: [invariable]
+  gloss: {en: 'autorickshaw, auto'}
+  notes: {en: 'From English, so invariable before a postposition (ऑटोमध्ये), as ऑफिस. Added 2026-12-19 (#228) as a second word spelled with ऑ at its start (beside ऑफिस). REVIEW: its gender (रिक्षा is feminine).'}
+  form: ôṭo
 - id: lexeme:avad
   pos: VERB
   gloss: {en: 'to be liked (मला … आवडतो: I like …)'}
@@ -387,6 +400,13 @@ lexemes:
   gloss: {en: ten}
   notes: {en: Deshpande & Salpekar (1991). REVIEW.}
   form: dahā
+- id: lexeme:dahi
+  pos: NOUN
+  feats: {Gender: Neut}
+  classes: [mass]
+  gloss: {en: 'yogurt, curd'}
+  notes: {en: 'दह्याचा, दह्याबरोबर: a neuter in -ī takes -या in the oblique, as पाणी (पाण्यात). Added 2026-12-19 (#228) as a second word for that oblique. REVIEW.'}
+  form: dahī
 - id: lexeme:daktar
   pos: NOUN
   feats: {Gender: Masc}
@@ -419,6 +439,13 @@ lexemes:
   gloss: {en: thank you}
   notes: {en: Deshpande & Salpekar (1991). REVIEW.}
   form: dhan_yavād
+- id: lexeme:dhu
+  pos: VERB
+  feats: {Subcat: Tran}
+  classes: [past-t]
+  gloss: {en: to wash}
+  notes: {en: 'धुतला: washed (Dhongade & Wali 2009, p. 81: dhu, ghe are the class). Added 2026-12-19 (#228) as the class''s second verb: the lessons write घेतला, the gates ask धुतला (#167). REVIEW.'}
+  form: dhu
 - id: lexeme:dir
   realises: {Case: Nom}
   'on': {at: after, pos: [PRON]}
@@ -576,6 +603,12 @@ lexemes:
   gloss: {en: village; home town}
   notes: {en: Deshpande & Salpekar (1991). REVIEW.}
   form: gāv
+- id: lexeme:gavayya
+  pos: NOUN
+  feats: {Gender: Masc}
+  gloss: {en: 'singer (of classical music)'}
+  notes: {en: 'गवय्याचे गाणे: the glide of -या is not written twice after its y, as in रुपया (रुपयांना). Added 2026-12-19 (#228) as a second word for that rule. REVIEW.'}
+  form: gavay_yā
 - id: lexeme:ghar
   pos: NOUN
   feats: {Gender: Neut}
@@ -1029,6 +1062,13 @@ lexemes:
   clitic: true
   form: madh_ye
   spelled: {mr-Deva/standard: []}  # never written alone
+- id: lexeme:mag
+  pos: VERB
+  feats: {Subcat: Tran}
+  classes: [past-it]
+  gloss: {en: 'to ask for'}
+  notes: {en: 'मागितला: asked for (Dhongade & Wali 2009, p. 81: saŋ, mag, bәgh). Added 2026-12-19 (#228) as the class''s second verb: the lessons write सांगितला, the gates ask मागितला (#167; बघणे would make every पाहणे line''s accept set take it). REVIEW.'}
+  form: māg
 - id: lexeme:mage
   pos: ADP
   'on': {at: after, pos: [NOUN, PROPN, PRON, DET], has: {Case: Obl}}
@@ -1284,9 +1324,8 @@ lexemes:
   - {form: ṁ, after: {class: invariable}}
   - {form: _yā, after: {pos: ADJ}}
   - {form: _yā, after: {pos: DET}}
-  - {form: _yāṁ, after: {pos: NOUN, own: {Gender: Masc}}, base: {endsIn: ā}}
   - {form: āṁ, after: {pos: NOUN, own: {Gender: Fem}}, base: {endsIn: ā}}
-  - {form: _yāṁ, after: {pos: NOUN, own: {Gender: Neut}}, base: {endsIn: ā}}
+  - {form: _yāṁ, after: {pos: NOUN}, base: {endsIn: ā}}  # a masculine (घोड्यांना); a neuter in -ā would too, but none is taught
   - {form: _yāṁ, after: {pos: NOUN}, base: {endsIn: '{C}ī'}}
   - {form: _yāṁ, after: {pos: NOUN}, base: {endsIn: e}}
   - {form: īṁ, after: {pos: NOUN, class: i-plural}}
@@ -1631,6 +1670,12 @@ lexemes:
   gloss: {en: a hundred}
   notes: {en: Deshpande & Salpekar (1991). REVIEW.}
   form: śaṁbhar
+- id: lexeme:shetkari
+  pos: NOUN
+  feats: {Gender: Masc}
+  gloss: {en: farmer}
+  notes: {en: 'शेतकरी, plural शेतकरी, oblique शेतकऱ्या-: a masculine in a consonant and -ī, as विद्यार्थी. Added 2026-12-19 (#228) as a second word for that plural. REVIEW.'}
+  form: śetkarī
 - id: lexeme:shik
   pos: VERB
   gloss: {en: to learn}
