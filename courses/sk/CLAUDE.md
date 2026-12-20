@@ -34,7 +34,10 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lex
 - Gate pools (#87): `llm:claude@sk-gates-v1`, written by `nabu gates build` from the library's specs
   (`nabu/notes/sk/gates/`: README, gen.py, closed.py, words.py, dump.py, sk.txt, extra*.txt). Rebuild with `nabu gates
   unwrite ... --author llm:claude@sk-gates-v1` and then build again. The specs are the source, not the gate YAML.
-  The targets no gate reaches yet are on #366. Pronouns after prepositions take `@PrepCase=Pre` in the specs.
+  The targets no gate reaches yet are on #366. Lesson lines written for gates (`llm:claude@sk-lessons-366`, library
+  `lessons366.txt`): an ending one track's lessons write, every track's lessons must write (the builder refuses the
+  other track's gates as untaught), so a one-word ending goes on both tracks' lessons or neither. Pronouns after prepositions take `@PrepCase=Pre`
+  in the specs.
 
 ## Closed-first track
 - sk's closed-first track: units/cf01-cf12 and cv01-cv08; docs/rules/sk-closed.md lists every closed lexeme with
