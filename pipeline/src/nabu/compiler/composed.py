@@ -390,7 +390,13 @@ def compose_into(
                     "id": f"{item}.c{first.n}-{short}",
                     "from": item,
                     "node": str(s.node),
-                    "swap": {"replaced": first.replaced, "lexeme": lexeme, "kind": kind},
+                    "swap": {
+                        "replaced": first.replaced,
+                        "lexeme": lexeme,
+                        "kind": kind,
+                        # Known to be absurd in some orthography's phrase (ADR 0186): marked.
+                        **({"absurd": True} if any(c.absurd for c in forms.values()) else {}),
+                    },
                     "forms": built,
                     "parts": parts,
                     **({"tags": [{"register": r} for r in levels]} if levels else {}),

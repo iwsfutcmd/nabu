@@ -2884,6 +2884,19 @@ def _lexicon(ctx: Ctx, course: CourseSource, doc: Doc) -> None:
                 diags.report(
                     "lexicon.undeclared", f"{ident}: {name} is no class the language states", loc
                 )
+        # Semantic classes and a frame's `expects` (ADR 0186): classes the language's
+        # `semanticClasses` states.
+        semantic = set((lang.declared.semanticClasses or {}).keys())
+        named = [str(c) for c in entry.semantic or []] + [
+            str(c) for slot in (entry.frame or {}).values() for c in slot.expects or []
+        ]
+        for name in named:
+            if name not in semantic:
+                diags.report(
+                    "lexicon.undeclared",
+                    f"{ident}: {name} is no semantic class the language states",
+                    loc,
+                )
         own = lang.own_features(entry)
         for feature in entry.chooses or []:
             if feature not in own:

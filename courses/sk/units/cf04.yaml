@@ -450,17 +450,14 @@ sentences:
 - id: s.cf04.27
   node: sk.cf04.go
   gate: true
-  tags:
-  - persons:
-      addressee: pl
   forms:
     sk-Latn/standard:
-      text: Vidím vaše auto.
-      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: vaše, lexemes: [{lexeme: váš, surface: vaš, base: true}, {lexeme: neut}, {lexeme: acc.sg,
+      text: Vidím moje auto.
+      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: moje, lexemes: [{lexeme: môj, surface: moj, base: true}, {lexeme: neut}, {lexeme: acc.sg,
               surface: e}]}, {surface: auto, lexemes: [{lexeme: auto, base: true}, {lexeme: acc.sg}]}]
-      reverse: Vidím vaše auto
+      reverse: Vidím moje auto
   translations:
-    en: I (see|can see) your car.
+    en: I (see|can see) my car.
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
@@ -483,6 +480,20 @@ sentences:
   gate: true
   forms:
     sk-Latn/standard:
+      text: Vidím naše auto.
+      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: naše, lexemes: [{lexeme: náš, surface: naš, base: true}, {lexeme: neut}, {lexeme: acc.sg,
+              surface: e}]}, {surface: auto, lexemes: [{lexeme: auto, base: true}, {lexeme: acc.sg}]}]
+      reverse: Vidím naše auto
+  translations:
+    en: I (see|can see) our car.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cf04.30
+  node: sk.cf04.go
+  gate: true
+  forms:
+    sk-Latn/standard:
       text: Vidím naše mesto.
       tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: naše, lexemes: [{lexeme: náš, surface: naš, base: true}, {lexeme: neut}, {lexeme: acc.sg,
               surface: e}]}, {surface: mesto, lexemes: [{lexeme: mesto, base: true}, {lexeme: acc.sg}]}]
@@ -492,7 +503,24 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cf04.30
+- id: s.cf04.31
+  node: sk.cf04.go
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    sk-Latn/standard:
+      text: Vidím tvoje auto.
+      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: tvoje, lexemes: [{lexeme: tvoj, surface: tvoj, base: true}, {lexeme: neut}, {lexeme: acc.sg,
+              surface: e}]}, {surface: auto, lexemes: [{lexeme: auto, base: true}, {lexeme: acc.sg}]}]
+      reverse: Vidím tvoje auto
+  translations:
+    en: I (see|can see) your car.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cf04.32
   node: sk.cf04.go
   gate: true
   tags:
@@ -509,7 +537,24 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cf04.31
+- id: s.cf04.33
+  node: sk.cf04.go
+  gate: true
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    sk-Latn/standard:
+      text: Vidím vaše auto.
+      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: vaše, lexemes: [{lexeme: váš, surface: vaš, base: true}, {lexeme: neut}, {lexeme: acc.sg,
+              surface: e}]}, {surface: auto, lexemes: [{lexeme: auto, base: true}, {lexeme: acc.sg}]}]
+      reverse: Vidím vaše auto
+  translations:
+    en: I (see|can see) your car.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cf04.34
   node: sk.cf04.go
   gate: true
   tags:

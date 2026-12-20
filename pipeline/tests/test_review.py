@@ -20,15 +20,18 @@ from nabu.compiler.build import Compiled
 from nabu.corecli import CoreCli
 from nabu.review import (
     COMPOSED_REVIEW,
+    MIN_LEXICAL_SAMPLE,
     apply,
     composed_text,
     fingerprint,
     load_composed_review,
     provenance_text,
+    reject,
     sample_of,
     sentence_text,
     shown_of,
     story_text,
+    to_read,
     unit_files,
 )
 from nabu.review.cli import _reviewer_of  # pyright: ignore[reportPrivateUsage]
@@ -537,9 +540,90 @@ def test_apply_records_a_composed_sentence_in_the_courses_sample(tmp_path: Path)
     assert [(e.item, e.shown, e.reviewedBy, e.reviewedAt) for e in review.signoffs] == [
         (lexical.id, shown, "human:ben", "2026-12-15")
     ]
-    # It is the sample a release asks for: one lexical swap, still composed as it was read.
+    # It counts toward the sample a release asks for: one lexical swap, still composed as it was
+    # read, of the twenty needed (ADR 0184).
     sample = sample_of(review, units)
-    assert sample.holds and sample.lexical == [lexical.id]
+    assert sample.lexical == [lexical.id] and not sample.holds
+    assert sample.wanting == MIN_LEXICAL_SAMPLE - 1
     # Again: nothing more to do.
     again = apply(signoffs((lexical.id, shown)), tmp_path, [], units, "llm:x@y", "human:ben")
     assert again.already == [lexical.id] and not again.files
+
+
+def test_a_rejection_is_kept_and_blocks_until_the_sentence_composes_otherwise(
+    tmp_path: Path,
+) -> None:
+    """ADR 0184 (the owner, 2026-12-20, #135): a composed sentence found ungrammatical is kept as a
+    rejection, replacing its sign-off; while the build composes it as it was read, no lexical swap
+    ships; signed off again, the latest reading stands. A top-up offers only what is not yet
+    read."""
+    units = _bundle_units("chg")
+    lexical = sorted(
+        (c for u in units for c in u.composed or [] if c.swap.kind == "lexical"),
+        key=lambda c: c.id,
+    )
+    assert len(lexical) > MIN_LEXICAL_SAMPLE + 2
+    first = lexical[: MIN_LEXICAL_SAMPLE + 1]
+    signoffs = SignOffs.model_validate(
+        {
+            "course": "chg",
+            "signoffs": [
+                {
+                    "item": c.id,
+                    "kind": "composed",
+                    "shown": fingerprint(composed_text(c)),
+                    "at": "2026-12-20T10:00:00Z",
+                }
+                for c in first
+            ],
+        }
+    )
+    out = apply(signoffs, tmp_path, [], units, "llm:x@y", "human:ben")
+    (tmp_path / COMPOSED_REVIEW).write_text(out.files[tmp_path / COMPOSED_REVIEW], "utf-8")
+    review = load_composed_review(tmp_path)
+    assert review is not None and sample_of(review, units).holds
+    # Nothing to top up.
+    assert to_read(review, units, sample_of(review, units).wanting) == []
+
+    text, skipped = reject(
+        tmp_path, "chg", units, [first[0].id, "s.none.c1-x"], "human:ben", "no object", "2026-12-20"
+    )
+    assert [s.item for s in skipped] == ["s.none.c1-x"] and text is not None
+    (tmp_path / COMPOSED_REVIEW).write_text(text, "utf-8")
+    review = load_composed_review(tmp_path)
+    assert review is not None
+    assert [r.item for r in review.rejections or []] == [first[0].id]
+    assert first[0].id not in {e.item for e in review.signoffs}
+    sample = sample_of(review, units)
+    assert sample.rejected == [first[0].id] and not sample.holds
+    assert len(sample.lexical) == MIN_LEXICAL_SAMPLE
+    # The rules change it (a build composing it otherwise): lifted.
+    changed = [
+        u.model_copy(
+            update={
+                "composed": [
+                    c.model_copy(update={"from_": "s.elsewhere"}) if c.id == first[0].id else c
+                    for c in u.composed or []
+                ]
+            }
+        )
+        for u in units
+    ]
+    assert sample_of(review, changed).holds
+    # A top-up never offers a rejected or signed-off one.
+    fresh = to_read(review, units, 5)
+    assert len(fresh) == 5 and not {c.id for c in fresh} & {c.id for c in first}
+    # Signed off again as it is now: the rejection goes.
+    again = apply(
+        SignOffs.model_validate(
+            {"course": "chg", "signoffs": [signoffs.signoffs[0].model_dump(mode="json")]}
+        ),
+        tmp_path,
+        [],
+        units,
+        "llm:x@y",
+        "human:ben",
+    )
+    (tmp_path / COMPOSED_REVIEW).write_text(again.files[tmp_path / COMPOSED_REVIEW], "utf-8")
+    review = load_composed_review(tmp_path)
+    assert review is not None and not review.rejections and sample_of(review, units).holds

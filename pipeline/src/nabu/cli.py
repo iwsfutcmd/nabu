@@ -232,6 +232,7 @@ def build(
                 if release:
                     from nabu.compiler.release import release as release_of
 
+                    full = compiled
                     compiled, report = release_of(compiled)
                     if not compiled.units:
                         typer.echo(f"✗ {course}: nothing reviewed yet, so no release", err=True)
@@ -240,11 +241,26 @@ def build(
                     kept = ", ".join(f"{v} {k}" for k, v in sorted(report.kept.items()))
                     dropped = ", ".join(f"{v} {k}" for k, v in sorted(report.dropped.items()) if v)
                     typer.echo(f"  release: kept {kept}; left out {dropped or 'nothing'}")
+                    lexical = sum(
+                        1 for u in full.units for c in u.composed or [] if c.swap.kind == "lexical"
+                    )
+                    if lexical and not report.lexical:
+                        from nabu.review import MIN_LEXICAL_SAMPLE
+
+                        why = (
+                            f"{len(report.rejected)} rejected sentences still compose as they "
+                            f"were read: {', '.join(report.rejected)}"
+                            if report.rejected
+                            else f"composed-review.yaml signs off {report.signed} of the "
+                            f"{MIN_LEXICAL_SAMPLE} lexical swaps needed (`nabu review sample "
+                            "--top-up`)"
+                        )
+                        typer.echo(f"  release: no lexical swap, since {why}", err=True)
                     if report.stale:
                         typer.echo(
-                            "  release: no lexical swap, since composed-review.yaml names "
-                            f"{len(report.stale)} composed sentences not composed as they were "
-                            f"read: {', '.join(report.stale)}",
+                            f"  release: {len(report.stale)} composed sentences in "
+                            "composed-review.yaml no longer compose as they were read, so do "
+                            f"not count: {', '.join(report.stale)}",
                             err=True,
                         )
                 manifest = write_bundle(

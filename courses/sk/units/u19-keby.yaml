@@ -38,7 +38,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Mohli by ste mi pomôcť?
-      tokens: [{surface: Mohli, lexemes: [{lexeme: môcť, base: true}, {lexeme: pst.pl}]}, {surface: by, lexemes: [{lexeme: by, base: true}, {lexeme: cnd}]}, {surface: ste, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2pl}]}, {surface: mi, lexemes: [{lexeme: ja, base: true}, {lexeme: dat}]}, {surface: pomôcť, lexemes: [{lexeme: pomôcť, base: true}, {lexeme: inf}]}]
+      tokens: [{surface: Mohli, lexemes: [{lexeme: môcť, base: true}, {lexeme: pst.pl}]}, {surface: by, lexemes: [{lexeme: by, base: true}, {lexeme: cnd}]}, {surface: ste, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2pl}]}, {surface: mi, lexemes: [{lexeme: ja, base: true, feats: {Variant: Short}}, {lexeme: dat}]}, {surface: pomôcť, lexemes: [{lexeme: pomôcť, base: true}, {lexeme: inf}]}]
       reverse: (Mohli by ste mi pomôcť|Mohol by si mi pomôcť|Mohla by si mi pomôcť)
   translations:
     en: |-
@@ -212,7 +212,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Prišiel som, aby som ti pomohol.
-      tokens: [{surface: Prišiel, lexemes: [{lexeme: prísť, base: true}, {lexeme: pst.m}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: aby, lexeme: aby}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ti, lexemes: [{lexeme: ty, base: true}, {lexeme: dat}]}, {surface: pomohol, lexemes: [{lexeme: pomôcť, base: true}, {lexeme: pst.m}]}]
+      tokens: [{surface: Prišiel, lexemes: [{lexeme: prísť, base: true}, {lexeme: pst.m}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: aby, lexeme: aby}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ti, lexemes: [{lexeme: ty, base: true, feats: {Variant: Short}}, {lexeme: dat}]}, {surface: pomohol, lexemes: [{lexeme: pomôcť, base: true}, {lexeme: pst.m}]}]
       reverse: Prišiel som aby som ti pomohol
   translations:
     en: |-
@@ -225,7 +225,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Prišla som, aby som ti pomohla.
-      tokens: [{surface: Prišla, lexemes: [{lexeme: prísť, base: true}, {lexeme: pst.f}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: aby, lexeme: aby}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ti, lexemes: [{lexeme: ty, base: true}, {lexeme: dat}]}, {surface: pomohla, lexemes: [{lexeme: pomôcť, base: true}, {lexeme: pst.f}]}]
+      tokens: [{surface: Prišla, lexemes: [{lexeme: prísť, base: true}, {lexeme: pst.f}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: aby, lexeme: aby}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ti, lexemes: [{lexeme: ty, base: true, feats: {Variant: Short}}, {lexeme: dat}]}, {surface: pomohla, lexemes: [{lexeme: pomôcť, base: true}, {lexeme: pst.f}]}]
       reverse: Prišla som aby som ti pomohla
   translations:
     en: |-
@@ -290,20 +290,6 @@ sentences:
   gate: true
   forms:
     sk-Latn/standard:
-      text: Hovoríme o moriach.
-      tokens: [{surface: Hovoríme, lexemes: [{lexeme: hovoriť, surface: Hovor, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: íme}]}, {surface: o, lexeme: o}, {surface: moriach, lexemes: [{lexeme: more,
-              surface: mor, base: true}, {lexeme: loc.pl, surface: iach}]}]
-      reverse: Hovoríme o moriach
-  translations:
-    en: (We're|We are) talking about the seas.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.u19.26
-  node: sk.u19.aby
-  gate: true
-  forms:
-    sk-Latn/standard:
       text: Hovoríme o mori.
       tokens: [{surface: Hovoríme, lexemes: [{lexeme: hovoriť, surface: Hovor, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: íme}]}, {surface: o, lexeme: o}, {surface: mori, lexemes: [{lexeme: more,
               surface: mor, base: true}, {lexeme: loc.sg, surface: i}]}]
@@ -313,7 +299,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u19.27
+- id: s.u19.26
   node: sk.u19.aby
   gate: true
   forms:
@@ -327,7 +313,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u19.28
+- id: s.u19.27
   node: sk.u19.aby
   gate: true
   forms:
@@ -341,7 +327,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u19.29
+- id: s.u19.28
   node: sk.u19.aby
   gate: true
   forms:
@@ -355,7 +341,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u19.30
+- id: s.u19.29
   node: sk.u19.aby
   gate: true
   forms:
@@ -368,7 +354,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u19.31
+- id: s.u19.30
   node: sk.u19.aby
   gate: true
   forms:
@@ -382,7 +368,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u19.32
+- id: s.u19.31
   node: sk.u19.aby
   gate: true
   forms:
@@ -395,7 +381,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u19.33
+- id: s.u19.32
   node: sk.u19.aby
   gate: true
   forms:
@@ -409,7 +395,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u19.34
+- id: s.u19.33
   node: sk.u19.aby
   gate: true
   forms:
@@ -423,7 +409,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u19.35
+- id: s.u19.34
   node: sk.u19.aby
   gate: true
   forms:
@@ -438,7 +424,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u19.36
+- id: s.u19.35
   node: sk.u19.aby
   gate: true
   forms:
@@ -453,7 +439,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u19.37
+- id: s.u19.36
   node: sk.u19.aby
   gate: true
   forms:
@@ -468,7 +454,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u19.38
+- id: s.u19.37
   node: sk.u19.aby
   gate: true
   forms:
@@ -483,7 +469,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u19.39
+- id: s.u19.38
   node: sk.u19.aby
   gate: true
   forms:
@@ -498,7 +484,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u19.40
+- id: s.u19.39
   node: sk.u19.aby
   gate: true
   forms:
@@ -513,7 +499,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u19.41
+- id: s.u19.40
   node: sk.u19.aby
   gate: true
   forms:
@@ -528,7 +514,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u19.42
+- id: s.u19.41
   node: sk.u19.aby
   gate: true
   forms:
@@ -543,7 +529,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u19.43
+- id: s.u19.42
   node: sk.u19.aby
   gate: true
   forms:
@@ -558,7 +544,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u19.44
+- id: s.u19.43
   node: sk.u19.aby
   gate: true
   forms:
@@ -573,7 +559,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u19.45
+- id: s.u19.44
   node: sk.u19.aby
   gate: true
   forms:
@@ -588,7 +574,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u19.46
+- id: s.u19.45
   node: sk.u19.aby
   gate: true
   forms:
