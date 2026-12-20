@@ -493,7 +493,9 @@ some of hbo's own. A walk plans 18 transform and 20 compose-gloss cards on main,
   course's parity record unchanged.
 - Left open: स्टेशनत, -त straight onto an invariable loanword (#306), and *तुम्ही तुला सांगाल*, a subject swap onto the
   object's person in the other number, which the binding guard keys on person and number (#307: a proposal to key it
-  on person alone, which moves chg's vectors).
+  on person alone, which moves chg's vectors). Ruled 2026-12-20 (ADR 0182): the guard is the first person's alone, by
+  person; a second person is never refused (another addressee), so तुम्ही तुला सांगाल stays. Shipped moved: bar
+  1202 → 1208, chg 2413 → 2415, mr 781 → 784, fa 1431 → 1429, uz 1095 → 1094.
 - Walk: main 28 transform, 39 compose-gloss; closed-first 29, 103.
 
 **C, es (#49, 2026-12-18).** composed no → yes, shipped 0 → 1,632; two general fixes. A walk plans 64 transform and
