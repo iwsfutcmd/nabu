@@ -70,6 +70,10 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
   find the open one (`gh api repos/iwsfutcmd/nabu/stacks`), merge its top branch into yours, open your PR on it, then
   append it (`echo '{"pull_requests":[<n>]}' | gh api -X POST repos/iwsfutcmd/nabu/stacks/<stack>/add --input -`).
   With no open stack, base on the newest open PR and create one (`POST …/stacks`, at least two PRs, bottom first).
+  Never start a second stack while one is open (the owner, 2026-12-20; #332: two stacks, each green on its own base, broke main's
+  cross-course goldens once both merged). Check right before opening the PR, not at the session's start: the list also
+  holds merged stacks, so a stack is open while any of its PRs is (`gh api repos/iwsfutcmd/nabu/pulls?state=open`).
+  Append to the open one; finding two open, file an issue. No CI re-runs goldens on main after a merge (not chosen).
   A PR in a stack cannot change its base (`POST …/stacks/<stack>/unstack` first). When a lower branch moves, merge it
   upward branch by branch; never rebase or force-push a pushed branch. Parallel sessions all append to the one stack.
   Target main directly only for a good reason, said in the PR body: an urgent fix the owner wants alone, or work that
