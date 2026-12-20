@@ -5564,7 +5564,7 @@ class Notation(BaseModel):
 
 class Stem(BaseModel):
     """
-    One stem template: a pattern's allomorph (ADR 0145). Digits are the base's radicals; {past} and {present} the short vowel signs of the vowels its Form leaves open, {long past} and {long present} their long vowels (the notation's); everything else is the pattern's own. It fits a base of its Form and class whose radical `radical` is in `in` and whose `vowels` are these, where it says so.
+    One stem template: a pattern's allomorph (ADR 0145). Digits are the base's radicals; {past} and {present} the short vowel signs of the vowels its Form leaves open, {long past} and {long present} their long vowels (the notation's); everything else is the pattern's own. It fits a base of its Form and class whose radical `radical` is in `in` and whose `vowels` are these, where it says so. It has a `template`, or it is `none`.
     """
 
     model_config = ConfigDict(
@@ -5598,7 +5598,13 @@ class Stem(BaseModel):
             description="The token's context it holds in, as a rewrite's `when` reads it (hbo's pausal stems: the vowel before a vowel ending kept, JM § 32d); more specific than a template without one."
         ),
     ] = None
-    template: Annotated[str, Field(min_length=1)]
+    template: Annotated[str | None, Field(min_length=1)] = None
+    none: Annotated[
+        Literal[True] | None,
+        Field(
+            description="true: where it fits, the base has no such stem and the word cannot be made (a gap, as an allomorph's `none`: apc's hollow Form I verbs have no passive participle, Kline 2022 p. 140). It wins as a template would, so a stem choice never falls back past it to its next id; core `realise` gives no-rule, so no paradigm, atom or gate asks the cell. No `template` or `branch`."
+        ),
+    ] = None
     branch: Annotated[
         Branch | None,
         Field(
