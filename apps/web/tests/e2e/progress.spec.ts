@@ -168,7 +168,7 @@ test("placement: a learner who knows the first units starts after them", async (
   const planned = plan(course, emptyLearnerState(), { mode: "placement" }, { now: now.toISOString(), seed: SEED }).placement;
   if (planned === undefined) throw new Error("no placement test");
   const units = planned.test.blocks.map((b) => b.id);
-  const unitOf = new Map(course.units.flatMap((u) => u.sentences.map((s) => [s.id, u.id] as const)));
+  const unitOf = new Map(course.units.flatMap((u) => [...u.sentences, ...(u.gates ?? [])].map((s) => [s.id, u.id] as const)));
   const knows = (e: Exercise): boolean => units.indexOf(unitOf.get(e.item) ?? "") < 2 || !canMiss(e);
   const answers = new Map<string, boolean>();
   const asked: Exercise[] = [];
@@ -219,7 +219,7 @@ test("placement stopped part-way places by the answers so far, and can be taken 
   const planned = plan(course, emptyLearnerState(), { mode: "placement" }, { now: now.toISOString(), seed: SEED }).placement;
   if (planned === undefined) throw new Error("no placement test");
   const units = planned.test.blocks.map((b) => b.id);
-  const unitOf = new Map(course.units.flatMap((u) => u.sentences.map((s) => [s.id, u.id] as const)));
+  const unitOf = new Map(course.units.flatMap((u) => [...u.sentences, ...(u.gates ?? [])].map((s) => [s.id, u.id] as const)));
   // A learner who knows the first two units: their two blocks, then stop.
   const knows = (e: Exercise): boolean => units.indexOf(unitOf.get(e.item) ?? "") < 2;
   const answers = new Map<string, boolean>();
