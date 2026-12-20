@@ -61,6 +61,10 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lex
   spec's prefixes `+be+ha`, never `+ha+be` (#370). What no pool can fill yet is in test_courses `EXPECTED_WARNINGS`. Two starters on main's first node
   (`llm:claude@hbo-gates-v4`, nabu/notes/hbo/gates-v4/starters.spec; the spec's other lines are refused or seen) test
   the article with stress at ready (ADR 0181, #414).
+  Second words v4 (#242, `llm:claude@hbo-second-words-v4`): closed-first lesson node hbo.cv08.second-words copies
+  main-track lines (each Codex-attested) that write an atom on its main-track host; it introduces hirah, hemit, sur.
+  A lesson line on a word a closed-first gate asks uses that host up: check `gate.missing` (לֶאֱכֹל was dropped so
+  `rule:hbo-preposition|hataf` keeps its gate).
 
 ## Closed-first track
 - hbo's closed-first track: units/cf01-cf11 and cv01-cv08, drafted sentences (the owner, 2026-12-01); readings the
