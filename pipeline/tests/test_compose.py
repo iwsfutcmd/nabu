@@ -26,7 +26,7 @@ from nabu.compose import (
 from nabu.lexicon import load_language
 from nabu.schema.models import LexicalSwaps
 
-from .conftest import CoreCli, compiled_course
+from .conftest import ROOT, CoreCli, compiled_course
 
 
 def _chg(core_cli: CoreCli) -> dict[tuple[str, str], Composed]:
@@ -145,6 +145,23 @@ def test_a_noun_given_another_lexeme_ships(core_cli: CoreCli) -> None:
         for f in c.forms.values():
             said = says(f.model_dump(mode="json", by_alias=True, exclude_none=True)["text"])
             assert said not in gated, c.id
+
+
+def test_a_swap_its_verbs_frame_finds_absurd_ships_marked(core_cli: CoreCli) -> None:
+    # yue's verbs state frames (ADR 0186, REVIEW): 搭 takes a vehicle, so 我搭老師返工
+    # (a teacher for the metro) is made, its accept set as any, and marked absurd; a vehicle
+    # put in is not marked.
+    _diags, compiled = compiled_course(core_cli, "yue")
+    assert compiled is not None
+    composed = [c for unit in compiled.units for c in unit.composed or []]
+    absurd = [c for c in composed if c.swap.absurd]
+    assert absurd and all(c.swap.kind == "lexical" for c in absurd)
+    source = yaml.safe_load((ROOT / "lexicons/yue/lexemes.yaml").read_text(encoding="utf-8"))
+    classes = {x["id"]: x.get("semantic") for x in source["lexemes"]}
+    for c in absurd:
+        assert classes[str(c.swap.lexeme)], c.id
+    plain = [c for c in composed if c.swap.kind == "lexical" and not c.swap.absurd]
+    assert plain
 
 
 def test_candidates_are_taught_open_and_in_a_fixed_order(core_cli: CoreCli) -> None:

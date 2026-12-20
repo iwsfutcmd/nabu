@@ -109,6 +109,18 @@
         }
       }
     },
+    "semanticClasses": {
+      "description": "The semantic classes its lexemes' `semantic` and its heads' frames' `expects` name (ADR 0186): person, animal, food, drink, place, time, weather..., each with what it holds. Data, never code; REVIEW.",
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": { "$ref": "common.schema.json#/$defs/Slug" },
+      "additionalProperties": {
+        "type": "object",
+        "required": ["gloss"],
+        "additionalProperties": false,
+        "properties": { "gloss": { "description": "What the class holds, by support language.", "type": "object", "minProperties": 1, "additionalProperties": { "type": "string", "minLength": 1 } } }
+      }
+    },
     "closed": {
       "title": "ClosedClasses",
       "description": "Which lexemes are closed-class (ADR 0162): those of these parts of speech, every bound lexeme (`realises`), and those named in `also` (copulas, have, modals, light verbs, pronominal adverbs: the owner's choice per language), less those in `except`. A closed-first track teaches them before its vocabulary phase.",

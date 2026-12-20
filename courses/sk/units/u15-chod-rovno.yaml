@@ -176,7 +176,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Daj mi to, prosím.
-      tokens: [{surface: Daj, lexemes: [{lexeme: dať, base: true}, {lexeme: imp.2sg}]}, {surface: mi, lexemes: [{lexeme: ja, base: true}, {lexeme: dat}]}, {surface: to, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: acc.sg}]}, {surface: prosím, lexemes: [{lexeme: prosiť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
+      tokens: [{surface: Daj, lexemes: [{lexeme: dať, base: true}, {lexeme: imp.2sg}]}, {surface: mi, lexemes: [{lexeme: ja, base: true, feats: {Variant: Short}}, {lexeme: dat}]}, {surface: to, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: acc.sg}]}, {surface: prosím, lexemes: [{lexeme: prosiť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
       reverse: (Daj mi to|Dajte mi to) prosím
   translations:
     en: |-
@@ -188,7 +188,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Pomôž mi!
-      tokens: [{surface: Pomôž, lexemes: [{lexeme: pomôcť, base: true}, {lexeme: imp.2sg}]}, {surface: mi, lexemes: [{lexeme: ja, base: true}, {lexeme: dat}]}]
+      tokens: [{surface: Pomôž, lexemes: [{lexeme: pomôcť, base: true}, {lexeme: imp.2sg}]}, {surface: mi, lexemes: [{lexeme: ja, base: true, feats: {Variant: Short}}, {lexeme: dat}]}]
       reverse: (Pomôž mi|Pomôžte mi)
   translations:
     en: Help me!
