@@ -395,7 +395,23 @@ sentences:
   provenance:
     author: llm:claude@sk-closed-first-v1
     status: draft
-- id: s.cf12.25
+- id: s.cf12.26
+  node: sk.cf12.numbers
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    sk-Latn/standard:
+      text: Čí stôl vidíš?
+      tokens: [{surface: Čí, lexemes: [{lexeme: čí, surface: Č, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: acc.sg, surface: í}]}, {surface: stôl, lexemes: [{lexeme: stôl, base: true}, {lexeme: acc.sg}]},
+        {surface: vidíš, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
+      reverse: Čí stôl vidíš
+  translations:
+    en: Whose table (do you see|can you see)?
+  provenance:
+    author: llm:claude@sk-lessons-366
+    status: draft
+- id: s.cf12.27
   node: sk.cf12.numbers
   gate: true
   forms:
@@ -409,7 +425,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cf12.26
+- id: s.cf12.28
   node: sk.cf12.numbers
   gate: true
   forms:
@@ -423,7 +439,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cf12.27
+- id: s.cf12.29
   node: sk.cf12.numbers
   gate: true
   tags:
@@ -440,7 +456,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cf12.28
+- id: s.cf12.30
   node: sk.cf12.numbers
   gate: true
   tags:
@@ -457,122 +473,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cf12.29
-  node: sk.cf12.numbers
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Idem k mojim bratom.
-      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: k, lexeme: k}, {surface: mojim, lexemes: [{lexeme: môj, surface: moj, base: true}, {lexeme: masc},
-            {lexeme: anim}, {lexeme: dat.pl, surface: im}]}, {surface: bratom, lexemes: [{lexeme: brat, base: true}, {lexeme: dat.pl}]}]
-      reverse: Idem k mojim bratom
-  translations:
-    en: (I'm|I am) going (to|towards) my brothers.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cf12.30
-  node: sk.cf12.numbers
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Idem k našim bratom.
-      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: k, lexeme: k}, {surface: našim, lexemes: [{lexeme: náš, surface: naš, base: true}, {lexeme: masc},
-            {lexeme: anim}, {lexeme: dat.pl, surface: im}]}, {surface: bratom, lexemes: [{lexeme: brat, base: true}, {lexeme: dat.pl}]}]
-      reverse: Idem k našim bratom
-  translations:
-    en: (I'm|I am) going (to|towards) our brothers.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
 - id: s.cf12.31
-  node: sk.cf12.numbers
-  gate: true
-  tags:
-  - persons:
-      addressee: sg
-  forms:
-    sk-Latn/standard:
-      text: Idem k tvojim bratom.
-      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: k, lexeme: k}, {surface: tvojim, lexemes: [{lexeme: tvoj, surface: tvoj, base: true}, {lexeme: masc},
-            {lexeme: anim}, {lexeme: dat.pl, surface: im}]}, {surface: bratom, lexemes: [{lexeme: brat, base: true}, {lexeme: dat.pl}]}]
-      reverse: Idem k tvojim bratom
-  translations:
-    en: (I'm|I am) going (to|towards) your brothers.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cf12.32
-  node: sk.cf12.numbers
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Idem k dedinám.
-      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: k, lexeme: k}, {surface: dedinám, lexemes: [{lexeme: dedina, surface: dedin, base: true}, {
-              lexeme: dat.pl, surface: ám}]}]
-      reverse: Idem k dedinám
-  translations:
-    en: (I'm|I am) going (to|towards) the villages.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cf12.33
-  node: sk.cf12.numbers
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Idem k izbám.
-      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: k, lexeme: k}, {surface: izbám, lexemes: [{lexeme: izba, surface: izb, base: true}, {lexeme: dat.pl,
-              surface: ám}]}]
-      reverse: Idem k izbám
-  translations:
-    en: (I'm|I am) going (to|towards) the rooms.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cf12.34
-  node: sk.cf12.numbers
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Idem k dvom bratom.
-      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: k, lexeme: k}, {surface: dvom, lexemes: [{lexeme: dva, surface: dv, base: true}, {lexeme: masc},
-            {lexeme: anim}, {lexeme: dat.pl, surface: om}]}, {surface: bratom, lexemes: [{lexeme: brat, base: true}, {lexeme: dat.pl}]}]
-      reverse: Idem k dvom bratom
-  translations:
-    en: (I'm|I am) going (to|towards) two brothers.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cf12.35
-  node: sk.cf12.numbers
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Idem k trom bratom.
-      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: k, lexeme: k}, {surface: trom, lexemes: [{lexeme: tri, surface: tr, base: true}, {lexeme: masc},
-            {lexeme: anim}, {lexeme: dat.pl, surface: om}]}, {surface: bratom, lexemes: [{lexeme: brat, base: true}, {lexeme: dat.pl}]}]
-      reverse: Idem k trom bratom
-  translations:
-    en: (I'm|I am) going (to|towards) three brothers.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cf12.36
-  node: sk.cf12.numbers
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Idem k štyrom bratom.
-      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: k, lexeme: k}, {surface: štyrom, lexemes: [{lexeme: štyri, surface: štyr, base: true}, {lexeme: masc},
-            {lexeme: anim}, {lexeme: dat.pl, surface: om}]}, {surface: bratom, lexemes: [{lexeme: brat, base: true}, {lexeme: dat.pl}]}]
-      reverse: Idem k štyrom bratom
-  translations:
-    en: (I'm|I am) going (to|towards) four brothers.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cf12.37
   node: sk.cf12.numbers
   gate: true
   forms:
@@ -586,7 +487,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cf12.38
+- id: s.cf12.32
   node: sk.cf12.numbers
   gate: true
   forms:
@@ -599,7 +500,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cf12.39
+- id: s.cf12.33
   node: sk.cf12.numbers
   gate: true
   tags:
@@ -615,7 +516,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cf12.40
+- id: s.cf12.34
   node: sk.cf12.numbers
   gate: true
   tags:
@@ -632,7 +533,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cf12.41
+- id: s.cf12.35
   node: sk.cf12.numbers
   gate: true
   tags:
@@ -649,7 +550,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cf12.42
+- id: s.cf12.36
   node: sk.cf12.numbers
   gate: true
   forms:
@@ -663,7 +564,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cf12.43
+- id: s.cf12.37
   node: sk.cf12.numbers
   gate: true
   forms:
@@ -677,7 +578,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cf12.44
+- id: s.cf12.38
   node: sk.cf12.numbers
   gate: true
   forms:
@@ -691,7 +592,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cf12.45
+- id: s.cf12.39
   node: sk.cf12.numbers
   gate: true
   forms:
@@ -705,7 +606,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cf12.46
+- id: s.cf12.40
   node: sk.cf12.numbers
   gate: true
   forms:
@@ -719,7 +620,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cf12.47
+- id: s.cf12.41
   node: sk.cf12.numbers
   gate: true
   forms:
@@ -733,7 +634,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cf12.48
+- id: s.cf12.42
   node: sk.cf12.numbers
   gate: true
   forms:
@@ -747,7 +648,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cf12.49
+- id: s.cf12.43
   node: sk.cf12.numbers
   gate: true
   forms:
@@ -760,7 +661,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cf12.50
+- id: s.cf12.44
   node: sk.cf12.numbers
   gate: true
   forms:
@@ -774,7 +675,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cf12.51
+- id: s.cf12.45
   node: sk.cf12.numbers
   gate: true
   forms:
@@ -787,7 +688,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cf12.52
+- id: s.cf12.46
   node: sk.cf12.numbers
   gate: true
   forms:
@@ -801,7 +702,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cf12.53
+- id: s.cf12.47
   node: sk.cf12.numbers
   gate: true
   forms:
@@ -815,7 +716,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cf12.54
+- id: s.cf12.48
   node: sk.cf12.numbers
   gate: true
   forms:
@@ -829,7 +730,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cf12.55
+- id: s.cf12.49
   node: sk.cf12.numbers
   gate: true
   forms:
@@ -843,21 +744,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cf12.56
-  node: sk.cf12.numbers
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Idem k všetkým bratom.
-      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: k, lexeme: k}, {surface: všetkým, lexemes: [{lexeme: všetok, surface: všetk, base: true}, {
-              lexeme: masc}, {lexeme: anim}, {lexeme: dat.pl, surface: ým}]}, {surface: bratom, lexemes: [{lexeme: brat, base: true}, {lexeme: dat.pl}]}]
-      reverse: Idem k všetkým bratom
-  translations:
-    en: (I'm|I am) going (to|towards) all the brothers.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cf12.57
+- id: s.cf12.50
   node: sk.cf12.numbers
   gate: true
   forms:

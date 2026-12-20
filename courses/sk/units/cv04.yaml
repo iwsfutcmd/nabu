@@ -331,6 +331,34 @@ sentences:
     status: draft
 - id: s.cv04.21
   node: sk.cv04.menu
+  forms:
+    sk-Latn/standard:
+      text: Lucka pije čaj.
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: pije, lexemes: [{lexeme: piť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: čaj, lexemes: [
+            {lexeme: čaj, base: true}, {lexeme: acc.sg}]}]
+      reverse: Lucka pije čaj
+  translations:
+    en: Lucka (drinks|is drinking) tea.
+  provenance:
+    author: llm:claude@sk-lessons-366
+    status: draft
+- id: s.cv04.22
+  node: sk.cv04.menu
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    sk-Latn/standard:
+      text: Piješ vodu?
+      tokens: [{surface: Piješ, lexemes: [{lexeme: piť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: vodu, lexemes: [{lexeme: voda, base: true}, {lexeme: acc.sg}]}]
+      reverse: (Piješ|Ty piješ) vodu
+  translations:
+    en: (Do you drink|Are you drinking) water?
+  provenance:
+    author: llm:claude@sk-lessons-366
+    status: draft
+- id: s.cv04.23
+  node: sk.cv04.menu
   gate: true
   forms:
     sk-Latn/standard:
@@ -342,7 +370,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv04.22
+- id: s.cv04.24
   node: sk.cv04.menu
   gate: true
   forms:
@@ -358,7 +386,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv04.23
+- id: s.cv04.25
   node: sk.cv04.menu
   gate: true
   forms:
@@ -374,7 +402,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv04.24
+- id: s.cv04.26
   node: sk.cv04.menu
   gate: true
   forms:
@@ -387,7 +415,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv04.25
+- id: s.cv04.27
   node: sk.cv04.menu
   gate: true
   tags:
@@ -403,7 +431,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv04.26
+- id: s.cv04.28
   node: sk.cv04.menu
   gate: true
   tags:
@@ -419,7 +447,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv04.27
+- id: s.cv04.29
   node: sk.cv04.menu
   gate: true
   tags:
@@ -435,7 +463,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv04.28
+- id: s.cv04.30
   node: sk.cv04.menu
   gate: true
   tags:
@@ -454,7 +482,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv04.29
+- id: s.cv04.31
   node: sk.cv04.menu
   gate: true
   tags:
@@ -473,7 +501,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv04.30
+- id: s.cv04.32
   node: sk.cv04.menu
   gate: true
   tags:
@@ -489,7 +517,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv04.31
+- id: s.cv04.33
   node: sk.cv04.menu
   gate: true
   tags:
@@ -505,7 +533,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv04.32
+- id: s.cv04.34
   node: sk.cv04.menu
   gate: true
   tags:
@@ -521,7 +549,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv04.33
+- id: s.cv04.35
   node: sk.cv04.menu
   gate: true
   tags:
@@ -538,7 +566,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv04.34
+- id: s.cv04.36
   node: sk.cv04.menu
   gate: true
   tags:
@@ -554,7 +582,63 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv04.35
+- id: s.cv04.37
+  node: sk.cv04.menu
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Lucka a Dominik pijú kávu.
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: a, lexeme: a}, {surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: pijú,
+          lexemes: [{lexeme: piť, surface: pi, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: jú}]}, {surface: kávu, lexemes: [{lexeme: káva, base: true}, {lexeme: acc.sg}]}]
+      reverse: Lucka a Dominik pijú kávu
+  translations:
+    en: (Lucka and Dominik drink|Lucka and Dominik are drinking) coffee.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv04.38
+  node: sk.cv04.menu
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Dominik i Liam pijú mlieko.
+      tokens: [{surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: i, lexeme: i}, {surface: Liam, lexemes: [{lexeme: liam, base: true}, {lexeme: nom.sg}]}, {surface: pijú,
+          lexemes: [{lexeme: piť, surface: pi, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: jú}]}, {surface: mlieko, lexemes: [{lexeme: mlieko, surface: mliek, base: true}, {lexeme: acc.sg, surface: o}]}]
+      reverse: Dominik i Liam pijú mlieko
+  translations:
+    en: Both Dominik and Liam (drink|are drinking) milk.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv04.39
+  node: sk.cv04.menu
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Dominik a Liam pijú kávu.
+      tokens: [{surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: a, lexeme: a}, {surface: Liam, lexemes: [{lexeme: liam, base: true}, {lexeme: nom.sg}]}, {surface: pijú,
+          lexemes: [{lexeme: piť, surface: pi, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: jú}]}, {surface: kávu, lexemes: [{lexeme: káva, base: true}, {lexeme: acc.sg}]}]
+      reverse: Dominik a Liam pijú kávu
+  translations:
+    en: Dominik and Liam (drink|are drinking) coffee.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv04.40
+  node: sk.cv04.menu
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Lucka a Dominik jedia chlieb.
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: a, lexeme: a}, {surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: jedia,
+          lexemes: [{lexeme: jesť, surface: jed, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ia}]}, {surface: chlieb, lexemes: [{lexeme: chlieb, base: true}, {lexeme: acc.sg}]}]
+      reverse: Lucka a Dominik jedia chlieb
+  translations:
+    en: (Lucka and Dominik eat|Lucka and Dominik are eating) bread.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv04.41
   node: sk.cv04.menu
   gate: true
   forms:
@@ -568,21 +652,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv04.36
-  node: sk.cv04.menu
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Lucka a Dominik prosia.
-      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: a, lexeme: a}, {surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: prosia,
-          lexemes: [{lexeme: prosiť, surface: pros, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ia}]}]
-      reverse: Lucka a Dominik prosia
-  translations:
-    en: (Lucka and Dominik ask|Lucka and Dominik are asking).
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cv04.37
+- id: s.cv04.42
   node: sk.cv04.menu
   gate: true
   forms:
@@ -595,7 +665,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv04.38
+- id: s.cv04.43
   node: sk.cv04.menu
   gate: true
   forms:
@@ -608,7 +678,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv04.39
+- id: s.cv04.44
   node: sk.cv04.menu
   gate: true
   forms:
@@ -621,21 +691,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv04.40
-  node: sk.cv04.menu
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Vidím milých bratov.
-      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: milých, lexemes: [{lexeme: milý, surface: mil, base: true}, {lexeme: masc}, {lexeme: anim},
-            {lexeme: acc.pl, surface: ých}]}, {surface: bratov, lexemes: [{lexeme: brat, surface: brat, base: true}, {lexeme: acc.pl, surface: ov}]}]
-      reverse: Vidím milých bratov
-  translations:
-    en: I (see|can see) the kind brothers.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cv04.41
+- id: s.cv04.45
   node: sk.cv04.menu
   gate: true
   forms:
@@ -648,7 +704,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv04.42
+- id: s.cv04.46
   node: sk.cv04.menu
   gate: true
   forms:
@@ -662,7 +718,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv04.43
+- id: s.cv04.47
   node: sk.cv04.menu
   gate: true
   forms:
@@ -675,7 +731,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv04.44
+- id: s.cv04.48
   node: sk.cv04.menu
   gate: true
   forms:
@@ -688,7 +744,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv04.45
+- id: s.cv04.49
   node: sk.cv04.menu
   gate: true
   tags:
@@ -704,7 +760,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv04.46
+- id: s.cv04.50
   node: sk.cv04.menu
   gate: true
   tags:
@@ -720,7 +776,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv04.47
+- id: s.cv04.51
   node: sk.cv04.menu
   gate: true
   forms:
@@ -734,7 +790,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv04.48
+- id: s.cv04.52
   node: sk.cv04.menu
   gate: true
   forms:
@@ -748,7 +804,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv04.49
+- id: s.cv04.53
   node: sk.cv04.menu
   gate: true
   forms:
@@ -762,7 +818,35 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv04.50
+- id: s.cv04.54
+  node: sk.cv04.menu
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Pijem čaj s mäsom.
+      tokens: [{surface: Pijem, lexemes: [{lexeme: piť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: čaj, lexemes: [{lexeme: čaj, base: true}, {lexeme: acc.sg}]}, {surface: s, lexeme: s}, {surface: mäsom,
+          lexemes: [{lexeme: mäso, surface: mäs, base: true}, {lexeme: ins.sg, surface: om}]}]
+      reverse: Pijem čaj s mäsom
+  translations:
+    en: (I'm|I am) drinking tea with the meat.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv04.55
+  node: sk.cv04.menu
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Pijem čaj s pivom.
+      tokens: [{surface: Pijem, lexemes: [{lexeme: piť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: čaj, lexemes: [{lexeme: čaj, base: true}, {lexeme: acc.sg}]}, {surface: s, lexeme: s}, {surface: pivom,
+          lexemes: [{lexeme: pivo, surface: piv, base: true}, {lexeme: ins.sg, surface: om}]}]
+      reverse: Pijem čaj s pivom
+  translations:
+    en: (I'm|I am) drinking tea with the beer.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv04.56
   node: sk.cv04.menu
   gate: true
   forms:
@@ -776,7 +860,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv04.51
+- id: s.cv04.57
   node: sk.cv04.menu
   gate: true
   forms:
@@ -790,7 +874,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv04.52
+- id: s.cv04.58
   node: sk.cv04.menu
   gate: true
   forms:
@@ -804,7 +888,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv04.53
+- id: s.cv04.59
   node: sk.cv04.menu
   gate: true
   forms:
@@ -818,7 +902,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv04.54
+- id: s.cv04.60
   node: sk.cv04.menu
   gate: true
   forms:
@@ -832,7 +916,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv04.55
+- id: s.cv04.61
   node: sk.cv04.menu
   gate: true
   forms:
@@ -846,7 +930,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv04.56
+- id: s.cv04.62
   node: sk.cv04.menu
   gate: true
   forms:
@@ -859,7 +943,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv04.57
+- id: s.cv04.63
   node: sk.cv04.menu
   gate: true
   forms:
@@ -873,7 +957,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv04.58
+- id: s.cv04.64
   node: sk.cv04.menu
   gate: true
   forms:
@@ -887,7 +971,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv04.59
+- id: s.cv04.65
   node: sk.cv04.menu
   gate: true
   forms:
@@ -900,7 +984,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv04.60
+- id: s.cv04.66
   node: sk.cv04.menu
   gate: true
   forms:
@@ -914,7 +998,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv04.61
+- id: s.cv04.67
   node: sk.cv04.menu
   gate: true
   forms:
@@ -928,7 +1012,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv04.62
+- id: s.cv04.68
   node: sk.cv04.menu
   gate: true
   forms:
@@ -942,7 +1026,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv04.63
+- id: s.cv04.69
   node: sk.cv04.menu
   gate: true
   forms:
@@ -956,7 +1040,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv04.64
+- id: s.cv04.70
   node: sk.cv04.menu
   gate: true
   forms:
@@ -970,7 +1054,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv04.65
+- id: s.cv04.71
   node: sk.cv04.menu
   gate: true
   forms:
@@ -984,7 +1068,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv04.66
+- id: s.cv04.72
   node: sk.cv04.menu
   gate: true
   forms:
@@ -998,7 +1082,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv04.67
+- id: s.cv04.73
   node: sk.cv04.menu
   gate: true
   forms:
@@ -1012,7 +1096,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv04.68
+- id: s.cv04.74
   node: sk.cv04.menu
   gate: true
   forms:
@@ -1026,7 +1110,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv04.69
+- id: s.cv04.75
   node: sk.cv04.menu
   gate: true
   forms:
@@ -1039,7 +1123,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv04.70
+- id: s.cv04.76
   node: sk.cv04.menu
   gate: true
   forms:
@@ -1053,7 +1137,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv04.71
+- id: s.cv04.77
   node: sk.cv04.menu
   gate: true
   forms:
@@ -1067,7 +1151,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv04.72
+- id: s.cv04.78
   node: sk.cv04.menu
   gate: true
   forms:
@@ -1081,7 +1165,63 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv04.73
+- id: s.cv04.79
+  node: sk.cv04.menu
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Liam a mama pijú vodu.
+      tokens: [{surface: Liam, lexemes: [{lexeme: liam, base: true}, {lexeme: nom.sg}]}, {surface: a, lexeme: a}, {surface: mama, lexemes: [{lexeme: mama, base: true}, {lexeme: nom.sg}]}, {surface: pijú,
+          lexemes: [{lexeme: piť, surface: pi, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: jú}]}, {surface: vodu, lexemes: [{lexeme: voda, base: true}, {lexeme: acc.sg}]}]
+      reverse: Liam a mama pijú vodu
+  translations:
+    en: Liam and (Mum|Mom) (drink|are drinking) water.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv04.80
+  node: sk.cv04.menu
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Mama a otec pijú mlieko.
+      tokens: [{surface: Mama, lexemes: [{lexeme: mama, base: true}, {lexeme: nom.sg}]}, {surface: a, lexeme: a}, {surface: otec, lexemes: [{lexeme: otec, base: true}, {lexeme: nom.sg}]}, {surface: pijú,
+          lexemes: [{lexeme: piť, surface: pi, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: jú}]}, {surface: mlieko, lexemes: [{lexeme: mlieko, surface: mliek, base: true}, {lexeme: acc.sg, surface: o}]}]
+      reverse: Mama a otec pijú mlieko
+  translations:
+    en: (Mum|Mom) and Dad (drink|are drinking) milk.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv04.81
+  node: sk.cv04.menu
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Otec a babka pijú čaj.
+      tokens: [{surface: Otec, lexemes: [{lexeme: otec, base: true}, {lexeme: nom.sg}]}, {surface: a, lexeme: a}, {surface: babka, lexemes: [{lexeme: babka, base: true}, {lexeme: nom.sg}]}, {surface: pijú,
+          lexemes: [{lexeme: piť, surface: pi, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: jú}]}, {surface: čaj, lexemes: [{lexeme: čaj, base: true}, {lexeme: acc.sg}]}]
+      reverse: Otec a babka pijú čaj
+  translations:
+    en: Dad and Grandma (drink|are drinking) tea.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv04.82
+  node: sk.cv04.menu
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Otec a babka pijú pivo.
+      tokens: [{surface: Otec, lexemes: [{lexeme: otec, base: true}, {lexeme: nom.sg}]}, {surface: a, lexeme: a}, {surface: babka, lexemes: [{lexeme: babka, base: true}, {lexeme: nom.sg}]}, {surface: pijú,
+          lexemes: [{lexeme: piť, surface: pi, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: jú}]}, {surface: pivo, lexemes: [{lexeme: pivo, base: true}, {lexeme: acc.sg}]}]
+      reverse: Otec a babka pijú pivo
+  translations:
+    en: Dad and Grandma (drink|are drinking) beer.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv04.83
   node: sk.cv04.menu
   gate: true
   forms:
@@ -1096,49 +1236,208 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv04.74
+- id: s.cv04.84
   node: sk.cv04.menu
   gate: true
   forms:
     sk-Latn/standard:
-      text: Aj Lucka má chlieb.
-      tokens: [{surface: Aj, lexeme: aj}, {surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
-        {surface: chlieb, lexemes: [{lexeme: chlieb, base: true}, {lexeme: acc.sg}]}]
-      reverse: Aj Lucka má chlieb
+      text: Aj Dominik pije čaj.
+      tokens: [{surface: Aj, lexeme: aj}, {surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: pije, lexemes: [{lexeme: piť, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
+        {surface: čaj, lexemes: [{lexeme: čaj, base: true}, {lexeme: acc.sg}]}]
+      reverse: Aj Dominik pije čaj
   translations:
-    en: Lucka (has bread too|also has bread).
+    en: Dominik (drinks tea too|is drinking tea too|also drinks tea).
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv04.75
+- id: s.cv04.85
   node: sk.cv04.menu
   gate: true
   forms:
     sk-Latn/standard:
-      text: Samko kúpi lampu alebo syr.
-      tokens: [{surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: kúpi, lexemes: [{lexeme: kúpiť, surface: kúp, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: i}]},
-        {surface: lampu, lexemes: [{lexeme: lampa, base: true}, {lexeme: acc.sg}]}, {surface: alebo, lexeme: alebo}, {surface: syr, lexemes: [{lexeme: syr, base: true}, {lexeme: acc.sg}]}]
-      reverse: Samko kúpi lampu alebo syr
+      text: Aj Dominik pije mlieko.
+      tokens: [{surface: Aj, lexeme: aj}, {surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: pije, lexemes: [{lexeme: piť, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
+        {surface: mlieko, lexemes: [{lexeme: mlieko, surface: mliek, base: true}, {lexeme: acc.sg, surface: o}]}]
+      reverse: Aj Dominik pije mlieko
   translations:
-    en: Samko will buy a lamp or cheese.
+    en: Dominik (drinks milk too|is drinking milk too|also drinks milk).
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv04.76
+- id: s.cv04.86
   node: sk.cv04.menu
   gate: true
   forms:
     sk-Latn/standard:
-      text: Samko nemá ani lampu, ani syr.
-      tokens: [{surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: nemá, lexemes: [{lexeme: neg}, {lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: ani,
-          lexeme: ani}, {surface: lampu, lexemes: [{lexeme: lampa, base: true}, {lexeme: acc.sg}]}, {surface: ani, lexeme: ani}, {surface: syr, lexemes: [{lexeme: syr, base: true}, {lexeme: acc.sg}]}]
-      reverse: Samko nemá ani lampu, ani syr
+      text: Aj Dominik pije kofolu.
+      tokens: [{surface: Aj, lexeme: aj}, {surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: pije, lexemes: [{lexeme: piť, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
+        {surface: kofolu, lexemes: [{lexeme: kofola, base: true}, {lexeme: acc.sg}]}]
+      reverse: Aj Dominik pije kofolu
   translations:
-    en: Samko has neither a lamp nor cheese.
+    en: Dominik (drinks Kofola too|is drinking Kofola too|also drinks Kofola).
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv04.77
+- id: s.cv04.87
+  node: sk.cv04.menu
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Mama pije víno, ale otec pije mlieko.
+      tokens: [{surface: Mama, lexemes: [{lexeme: mama, base: true}, {lexeme: nom.sg}]}, {surface: pije, lexemes: [{lexeme: piť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: víno, lexemes: [
+            {lexeme: víno, base: true}, {lexeme: acc.sg}]}, {surface: ale, lexeme: ale}, {surface: otec, lexemes: [{lexeme: otec, base: true}, {lexeme: nom.sg}]}, {surface: pije, lexemes: [{lexeme: piť,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mlieko, lexemes: [{lexeme: mlieko, surface: mliek, base: true}, {lexeme: acc.sg, surface: o}]}]
+      reverse: Mama pije víno, ale otec pije mlieko
+  translations:
+    en: (Mum|Mom) (drinks|is drinking) wine, but Dad (drinks|is drinking) milk.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv04.88
+  node: sk.cv04.menu
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Otec pije vodu, ale babka pije čaj.
+      tokens: [{surface: Otec, lexemes: [{lexeme: otec, base: true}, {lexeme: nom.sg}]}, {surface: pije, lexemes: [{lexeme: piť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: vodu, lexemes: [
+            {lexeme: voda, base: true}, {lexeme: acc.sg}]}, {surface: ale, lexeme: ale}, {surface: babka, lexemes: [{lexeme: babka, base: true}, {lexeme: nom.sg}]}, {surface: pije, lexemes: [{lexeme: piť,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: čaj, lexemes: [{lexeme: čaj, base: true}, {lexeme: acc.sg}]}]
+      reverse: Otec pije vodu, ale babka pije čaj
+  translations:
+    en: Dad (drinks|is drinking) water, but Grandma (drinks|is drinking) tea.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv04.89
+  node: sk.cv04.menu
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Otec pije kofolu, ale babka pije pivo.
+      tokens: [{surface: Otec, lexemes: [{lexeme: otec, base: true}, {lexeme: nom.sg}]}, {surface: pije, lexemes: [{lexeme: piť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: kofolu, lexemes: [
+            {lexeme: kofola, base: true}, {lexeme: acc.sg}]}, {surface: ale, lexeme: ale}, {surface: babka, lexemes: [{lexeme: babka, base: true}, {lexeme: nom.sg}]}, {surface: pije, lexemes: [{lexeme: piť,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: pivo, lexemes: [{lexeme: pivo, base: true}, {lexeme: acc.sg}]}]
+      reverse: Otec pije kofolu, ale babka pije pivo
+  translations:
+    en: Dad (drinks|is drinking) Kofola, but Grandma (drinks|is drinking) beer.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv04.90
+  node: sk.cv04.menu
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Mama pije víno alebo mlieko.
+      tokens: [{surface: Mama, lexemes: [{lexeme: mama, base: true}, {lexeme: nom.sg}]}, {surface: pije, lexemes: [{lexeme: piť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: víno, lexemes: [
+            {lexeme: víno, base: true}, {lexeme: acc.sg}]}, {surface: alebo, lexeme: alebo}, {surface: mlieko, lexemes: [{lexeme: mlieko, surface: mliek, base: true}, {lexeme: acc.sg, surface: o}]}]
+      reverse: Mama pije víno alebo mlieko
+  translations:
+    en: (Mum|Mom) (drinks|is drinking) wine or milk.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv04.91
+  node: sk.cv04.menu
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Otec pije vodu alebo čaj.
+      tokens: [{surface: Otec, lexemes: [{lexeme: otec, base: true}, {lexeme: nom.sg}]}, {surface: pije, lexemes: [{lexeme: piť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: vodu, lexemes: [
+            {lexeme: voda, base: true}, {lexeme: acc.sg}]}, {surface: alebo, lexeme: alebo}, {surface: čaj, lexemes: [{lexeme: čaj, base: true}, {lexeme: acc.sg}]}]
+      reverse: Otec pije vodu alebo čaj
+  translations:
+    en: Dad (drinks|is drinking) water or tea.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv04.92
+  node: sk.cv04.menu
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Otec pije kofolu alebo pivo.
+      tokens: [{surface: Otec, lexemes: [{lexeme: otec, base: true}, {lexeme: nom.sg}]}, {surface: pije, lexemes: [{lexeme: piť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: kofolu, lexemes: [
+            {lexeme: kofola, base: true}, {lexeme: acc.sg}]}, {surface: alebo, lexeme: alebo}, {surface: pivo, lexemes: [{lexeme: pivo, base: true}, {lexeme: acc.sg}]}]
+      reverse: Otec pije kofolu alebo pivo
+  translations:
+    en: Dad (drinks|is drinking) Kofola or beer.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv04.93
+  node: sk.cv04.menu
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Babka pije mlieko alebo kávu.
+      tokens: [{surface: Babka, lexemes: [{lexeme: babka, base: true}, {lexeme: nom.sg}]}, {surface: pije, lexemes: [{lexeme: piť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mlieko, lexemes: [
+            {lexeme: mlieko, surface: mliek, base: true}, {lexeme: acc.sg, surface: o}]}, {surface: alebo, lexeme: alebo}, {surface: kávu, lexemes: [{lexeme: káva, base: true}, {lexeme: acc.sg}]}]
+      reverse: Babka pije mlieko alebo kávu
+  translations:
+    en: Grandma (drinks|is drinking) milk or coffee.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv04.94
+  node: sk.cv04.menu
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Mama nepije ani víno, ani mlieko.
+      tokens: [{surface: Mama, lexemes: [{lexeme: mama, base: true}, {lexeme: nom.sg}]}, {surface: nepije, lexemes: [{lexeme: neg}, {lexeme: piť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: ani,
+          lexeme: ani}, {surface: víno, lexemes: [{lexeme: víno, base: true}, {lexeme: acc.sg}]}, {surface: ani, lexeme: ani}, {surface: mlieko, lexemes: [{lexeme: mlieko, surface: mliek, base: true}, {
+              lexeme: acc.sg, surface: o}]}]
+      reverse: Mama nepije ani víno, ani mlieko
+  translations:
+    en: (Mum|Mom) (drinks neither wine nor milk|doesn't drink wine or milk|does not drink wine or milk).
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv04.95
+  node: sk.cv04.menu
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Otec nepije ani vodu, ani čaj.
+      tokens: [{surface: Otec, lexemes: [{lexeme: otec, base: true}, {lexeme: nom.sg}]}, {surface: nepije, lexemes: [{lexeme: neg}, {lexeme: piť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: ani,
+          lexeme: ani}, {surface: vodu, lexemes: [{lexeme: voda, base: true}, {lexeme: acc.sg}]}, {surface: ani, lexeme: ani}, {surface: čaj, lexemes: [{lexeme: čaj, base: true}, {lexeme: acc.sg}]}]
+      reverse: Otec nepije ani vodu, ani čaj
+  translations:
+    en: Dad (drinks neither water nor tea|doesn't drink water or tea|does not drink water or tea).
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv04.96
+  node: sk.cv04.menu
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Otec nepije ani kofolu, ani pivo.
+      tokens: [{surface: Otec, lexemes: [{lexeme: otec, base: true}, {lexeme: nom.sg}]}, {surface: nepije, lexemes: [{lexeme: neg}, {lexeme: piť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: ani,
+          lexeme: ani}, {surface: kofolu, lexemes: [{lexeme: kofola, base: true}, {lexeme: acc.sg}]}, {surface: ani, lexeme: ani}, {surface: pivo, lexemes: [{lexeme: pivo, base: true}, {lexeme: acc.sg}]}]
+      reverse: Otec nepije ani kofolu, ani pivo
+  translations:
+    en: Dad (drinks neither Kofola nor beer|doesn't drink Kofola or beer|does not drink Kofola or beer).
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv04.97
+  node: sk.cv04.menu
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Babka nepije ani mlieko, ani kávu.
+      tokens: [{surface: Babka, lexemes: [{lexeme: babka, base: true}, {lexeme: nom.sg}]}, {surface: nepije, lexemes: [{lexeme: neg}, {lexeme: piť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: ani,
+          lexeme: ani}, {surface: mlieko, lexemes: [{lexeme: mlieko, surface: mliek, base: true}, {lexeme: acc.sg, surface: o}]}, {surface: ani, lexeme: ani}, {surface: kávu, lexemes: [{lexeme: káva, base: true},
+            {lexeme: acc.sg}]}]
+      reverse: Babka nepije ani mlieko, ani kávu
+  translations:
+    en: Grandma (drinks neither milk nor coffee|doesn't drink milk or coffee|does not drink milk or coffee).
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv04.98
   node: sk.cv04.menu
   gate: true
   forms:
@@ -1152,49 +1451,175 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv04.78
+- id: s.cv04.99
   node: sk.cv04.menu
   gate: true
   forms:
     sk-Latn/standard:
-      text: Lucka dnes kúpi chlieb.
-      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: dnes, lexeme: dnes}, {surface: kúpi, lexemes: [{lexeme: kúpiť, surface: kúp, base: true}, {lexeme: pres},
-            {lexeme: 3sg, surface: i}]}, {surface: chlieb, lexemes: [{lexeme: chlieb, base: true}, {lexeme: acc.sg}]}]
-      reverse: Lucka dnes kúpi chlieb
+      text: Dominik dnes pije čaj.
+      tokens: [{surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: dnes, lexeme: dnes}, {surface: pije, lexemes: [{lexeme: piť, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
+        {surface: čaj, lexemes: [{lexeme: čaj, base: true}, {lexeme: acc.sg}]}]
+      reverse: Dominik dnes pije čaj
   translations:
-    en: Lucka will buy bread today.
+    en: (Dominik drinks tea|Dominik is drinking tea) today.
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv04.79
+- id: s.cv04.100
   node: sk.cv04.menu
   gate: true
   forms:
     sk-Latn/standard:
-      text: Lucka ešte má chlieb.
-      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: ešte, lexeme: ešte}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
-        {surface: chlieb, lexemes: [{lexeme: chlieb, base: true}, {lexeme: acc.sg}]}]
-      reverse: Lucka ešte má chlieb
+      text: Dominik dnes pije mlieko.
+      tokens: [{surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: dnes, lexeme: dnes}, {surface: pije, lexemes: [{lexeme: piť, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
+        {surface: mlieko, lexemes: [{lexeme: mlieko, surface: mliek, base: true}, {lexeme: acc.sg, surface: o}]}]
+      reverse: Dominik dnes pije mlieko
   translations:
-    en: Lucka still has bread.
+    en: (Dominik drinks milk|Dominik is drinking milk) today.
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv04.80
+- id: s.cv04.101
   node: sk.cv04.menu
   gate: true
   forms:
     sk-Latn/standard:
-      text: Lucka má iba chlieb.
-      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: iba, lexeme: iba},
-        {surface: chlieb, lexemes: [{lexeme: chlieb, base: true}, {lexeme: acc.sg}]}]
-      reverse: Lucka má iba chlieb
+      text: Dominik dnes pije kofolu.
+      tokens: [{surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: dnes, lexeme: dnes}, {surface: pije, lexemes: [{lexeme: piť, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
+        {surface: kofolu, lexemes: [{lexeme: kofola, base: true}, {lexeme: acc.sg}]}]
+      reverse: Dominik dnes pije kofolu
   translations:
-    en: Lucka (only has bread|has only bread).
+    en: (Dominik drinks Kofola|Dominik is drinking Kofola) today.
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv04.81
+- id: s.cv04.102
+  node: sk.cv04.menu
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Dominik ešte pije čaj.
+      tokens: [{surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: ešte, lexeme: ešte}, {surface: pije, lexemes: [{lexeme: piť, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
+        {surface: čaj, lexemes: [{lexeme: čaj, base: true}, {lexeme: acc.sg}]}]
+      reverse: Dominik ešte pije čaj
+  translations:
+    en: Dominik is still drinking tea.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv04.103
+  node: sk.cv04.menu
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Dominik ešte pije mlieko.
+      tokens: [{surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: ešte, lexeme: ešte}, {surface: pije, lexemes: [{lexeme: piť, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
+        {surface: mlieko, lexemes: [{lexeme: mlieko, surface: mliek, base: true}, {lexeme: acc.sg, surface: o}]}]
+      reverse: Dominik ešte pije mlieko
+  translations:
+    en: Dominik is still drinking milk.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv04.104
+  node: sk.cv04.menu
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Dominik ešte pije kofolu.
+      tokens: [{surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: ešte, lexeme: ešte}, {surface: pije, lexemes: [{lexeme: piť, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
+        {surface: kofolu, lexemes: [{lexeme: kofola, base: true}, {lexeme: acc.sg}]}]
+      reverse: Dominik ešte pije kofolu
+  translations:
+    en: Dominik is still drinking Kofola.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv04.105
+  node: sk.cv04.menu
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Liam i mama pijú pivo.
+      tokens: [{surface: Liam, lexemes: [{lexeme: liam, base: true}, {lexeme: nom.sg}]}, {surface: i, lexeme: i}, {surface: mama, lexemes: [{lexeme: mama, base: true}, {lexeme: nom.sg}]}, {surface: pijú,
+          lexemes: [{lexeme: piť, surface: pi, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: jú}]}, {surface: pivo, lexemes: [{lexeme: pivo, base: true}, {lexeme: acc.sg}]}]
+      reverse: Liam i mama pijú pivo
+  translations:
+    en: Both Liam and (Mum|Mom) (drink|are drinking) beer.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv04.106
+  node: sk.cv04.menu
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Mama i otec pijú víno.
+      tokens: [{surface: Mama, lexemes: [{lexeme: mama, base: true}, {lexeme: nom.sg}]}, {surface: i, lexeme: i}, {surface: otec, lexemes: [{lexeme: otec, base: true}, {lexeme: nom.sg}]}, {surface: pijú,
+          lexemes: [{lexeme: piť, surface: pi, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: jú}]}, {surface: víno, lexemes: [{lexeme: víno, base: true}, {lexeme: acc.sg}]}]
+      reverse: Mama i otec pijú víno
+  translations:
+    en: Both (Mum|Mom) and Dad (drink|are drinking) wine.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv04.107
+  node: sk.cv04.menu
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Otec i babka pijú vodu.
+      tokens: [{surface: Otec, lexemes: [{lexeme: otec, base: true}, {lexeme: nom.sg}]}, {surface: i, lexeme: i}, {surface: babka, lexemes: [{lexeme: babka, base: true}, {lexeme: nom.sg}]}, {surface: pijú,
+          lexemes: [{lexeme: piť, surface: pi, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: jú}]}, {surface: vodu, lexemes: [{lexeme: voda, base: true}, {lexeme: acc.sg}]}]
+      reverse: Otec i babka pijú vodu
+  translations:
+    en: Both Dad and Grandma (drink|are drinking) water.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv04.108
+  node: sk.cv04.menu
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Otec i babka pijú kofolu.
+      tokens: [{surface: Otec, lexemes: [{lexeme: otec, base: true}, {lexeme: nom.sg}]}, {surface: i, lexeme: i}, {surface: babka, lexemes: [{lexeme: babka, base: true}, {lexeme: nom.sg}]}, {surface: pijú,
+          lexemes: [{lexeme: piť, surface: pi, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: jú}]}, {surface: kofolu, lexemes: [{lexeme: kofola, base: true}, {lexeme: acc.sg}]}]
+      reverse: Otec i babka pijú kofolu
+  translations:
+    en: Both Dad and Grandma (drink|are drinking) Kofola.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv04.109
+  node: sk.cv04.menu
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Samko pije iba mlieko.
+      tokens: [{surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: pije, lexemes: [{lexeme: piť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: iba, lexeme: iba},
+        {surface: mlieko, lexemes: [{lexeme: mlieko, surface: mliek, base: true}, {lexeme: acc.sg, surface: o}]}]
+      reverse: Samko pije iba mlieko
+  translations:
+    en: Samko (only drinks milk|drinks only milk).
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv04.110
+  node: sk.cv04.menu
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Samko pije iba kofolu.
+      tokens: [{surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: pije, lexemes: [{lexeme: piť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: iba, lexeme: iba},
+        {surface: kofolu, lexemes: [{lexeme: kofola, base: true}, {lexeme: acc.sg}]}]
+      reverse: Samko pije iba kofolu
+  translations:
+    en: Samko (only drinks Kofola|drinks only Kofola).
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv04.111
   node: sk.cv04.menu
   gate: true
   forms:
@@ -1210,7 +1635,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv04.82
+- id: s.cv04.112
   node: sk.cv04.menu
   gate: true
   forms:
@@ -1226,7 +1651,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv04.83
+- id: s.cv04.113
   node: sk.cv04.menu
   gate: true
   forms:
@@ -1242,7 +1667,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv04.84
+- id: s.cv04.114
   node: sk.cv04.menu
   gate: true
   forms:
@@ -1256,21 +1681,63 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv04.85
+- id: s.cv04.115
   node: sk.cv04.menu
   gate: true
   forms:
     sk-Latn/standard:
-      text: Lucka má len chlieb.
-      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: len, lexeme: len},
-        {surface: chlieb, lexemes: [{lexeme: chlieb, base: true}, {lexeme: acc.sg}]}]
-      reverse: Lucka má len chlieb
+      text: Kto pije kofolu?
+      tokens: [{surface: Kto, lexemes: [{lexeme: kto, base: true}, {lexeme: nom}]}, {surface: pije, lexemes: [{lexeme: piť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: kofolu, lexemes: [{lexeme: kofola,
+              base: true}, {lexeme: acc.sg}]}]
+      reverse: Kto pije kofolu
   translations:
-    en: Lucka (only has bread|has only bread).
+    en: Who (drinks|is drinking) Kofola?
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv04.86
+- id: s.cv04.116
+  node: sk.cv04.menu
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Dominik pije len kávu.
+      tokens: [{surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: pije, lexemes: [{lexeme: piť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: len, lexeme: len},
+        {surface: kávu, lexemes: [{lexeme: káva, base: true}, {lexeme: acc.sg}]}]
+      reverse: Dominik pije len kávu
+  translations:
+    en: Dominik (only drinks coffee|drinks only coffee).
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv04.117
+  node: sk.cv04.menu
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Dominik pije len pivo.
+      tokens: [{surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: pije, lexemes: [{lexeme: piť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: len, lexeme: len},
+        {surface: pivo, lexemes: [{lexeme: pivo, base: true}, {lexeme: acc.sg}]}]
+      reverse: Dominik pije len pivo
+  translations:
+    en: Dominik (only drinks beer|drinks only beer).
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv04.118
+  node: sk.cv04.menu
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Liam pije len čaj.
+      tokens: [{surface: Liam, lexemes: [{lexeme: liam, base: true}, {lexeme: nom.sg}]}, {surface: pije, lexemes: [{lexeme: piť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: len, lexeme: len},
+        {surface: čaj, lexemes: [{lexeme: čaj, base: true}, {lexeme: acc.sg}]}]
+      reverse: Liam pije len čaj
+  translations:
+    en: Liam (only drinks tea|drinks only tea).
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv04.119
   node: sk.cv04.menu
   gate: true
   forms:
@@ -1284,7 +1751,49 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv04.87
+- id: s.cv04.120
+  node: sk.cv04.menu
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Dominik pije málo vody.
+      tokens: [{surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: pije, lexemes: [{lexeme: piť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: málo, lexeme: málo},
+        {surface: vody, lexemes: [{lexeme: voda, base: true}, {lexeme: gen.sg}]}]
+      reverse: Dominik pije málo vody
+  translations:
+    en: Dominik (drinks little water|doesn't drink much water|does not drink much water).
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv04.121
+  node: sk.cv04.menu
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Dominik pije málo vína.
+      tokens: [{surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: pije, lexemes: [{lexeme: piť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: málo, lexeme: málo},
+        {surface: vína, lexemes: [{lexeme: víno, surface: vín, base: true}, {lexeme: gen.sg, surface: a}]}]
+      reverse: Dominik pije málo vína
+  translations:
+    en: Dominik (drinks little wine|doesn't drink much wine|does not drink much wine).
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv04.122
+  node: sk.cv04.menu
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Liam pije málo kávy.
+      tokens: [{surface: Liam, lexemes: [{lexeme: liam, base: true}, {lexeme: nom.sg}]}, {surface: pije, lexemes: [{lexeme: piť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: málo, lexeme: málo},
+        {surface: kávy, lexemes: [{lexeme: káva, surface: káv, base: true}, {lexeme: gen.sg, surface: y}]}]
+      reverse: Liam pije málo kávy
+  translations:
+    en: Liam (drinks little coffee|doesn't drink much coffee|does not drink much coffee).
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv04.123
   node: sk.cv04.menu
   gate: true
   forms:
@@ -1298,49 +1807,133 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv04.88
+- id: s.cv04.124
   node: sk.cv04.menu
   gate: true
   forms:
     sk-Latn/standard:
-      text: Nie, Lucka nemá chlieb.
-      tokens: [{surface: Nie, lexeme: nie}, {surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: nemá, lexemes: [{lexeme: neg}, {lexeme: mať, base: true}, {lexeme: pres},
-            {lexeme: 3sg}]}, {surface: chlieb, lexemes: [{lexeme: chlieb, base: true}, {lexeme: acc.sg}]}]
-      reverse: Nie, Lucka nemá chlieb
+      text: Nie, Dominik nepije vodu.
+      tokens: [{surface: Nie, lexeme: nie}, {surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: nepije, lexemes: [{lexeme: neg}, {lexeme: piť, base: true}, {lexeme: pres},
+            {lexeme: 3sg}]}, {surface: vodu, lexemes: [{lexeme: voda, base: true}, {lexeme: acc.sg}]}]
+      reverse: Nie, Dominik nepije vodu
   translations:
-    en: No, Lucka (doesn't|does not) have bread.
+    en: No, Dominik (doesn't|does not|isn't|is not) (drink|drinking) water.
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv04.89
+- id: s.cv04.125
   node: sk.cv04.menu
   gate: true
   forms:
     sk-Latn/standard:
-      text: Lucka niekedy kúpi chlieb.
-      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: niekedy, lexeme: niekedy}, {surface: kúpi, lexemes: [{lexeme: kúpiť, surface: kúp, base: true}, {lexeme: pres},
-            {lexeme: 3sg, surface: i}]}, {surface: chlieb, lexemes: [{lexeme: chlieb, base: true}, {lexeme: acc.sg}]}]
-      reverse: Lucka niekedy kúpi chlieb
+      text: Nie, Dominik nepije víno.
+      tokens: [{surface: Nie, lexeme: nie}, {surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: nepije, lexemes: [{lexeme: neg}, {lexeme: piť, base: true}, {lexeme: pres},
+            {lexeme: 3sg}]}, {surface: víno, lexemes: [{lexeme: víno, base: true}, {lexeme: acc.sg}]}]
+      reverse: Nie, Dominik nepije víno
   translations:
-    en: Lucka sometimes buys bread.
+    en: No, Dominik (doesn't|does not|isn't|is not) (drink|drinking) wine.
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv04.90
+- id: s.cv04.126
   node: sk.cv04.menu
   gate: true
   forms:
     sk-Latn/standard:
-      text: Lucka nikdy nekúpi chlieb.
-      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: nikdy, lexeme: nikdy}, {surface: nekúpi, lexemes: [{lexeme: neg, surface: ne}, {lexeme: kúpiť, surface: kúp,
-              base: true}, {lexeme: pres}, {lexeme: 3sg, surface: i}]}, {surface: chlieb, lexemes: [{lexeme: chlieb, base: true}, {lexeme: acc.sg}]}]
-      reverse: Lucka nikdy nekúpi chlieb
+      text: Nie, Liam nepije kávu.
+      tokens: [{surface: Nie, lexeme: nie}, {surface: Liam, lexemes: [{lexeme: liam, base: true}, {lexeme: nom.sg}]}, {surface: nepije, lexemes: [{lexeme: neg}, {lexeme: piť, base: true}, {lexeme: pres},
+            {lexeme: 3sg}]}, {surface: kávu, lexemes: [{lexeme: káva, base: true}, {lexeme: acc.sg}]}]
+      reverse: Nie, Liam nepije kávu
   translations:
-    en: Lucka never buys bread.
+    en: No, Liam (doesn't|does not|isn't|is not) (drink|drinking) coffee.
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv04.91
+- id: s.cv04.127
+  node: sk.cv04.menu
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Dominik niekedy pije čaj.
+      tokens: [{surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: niekedy, lexeme: niekedy}, {surface: pije, lexemes: [{lexeme: piť, base: true}, {lexeme: pres}, {
+              lexeme: 3sg}]}, {surface: čaj, lexemes: [{lexeme: čaj, base: true}, {lexeme: acc.sg}]}]
+      reverse: Dominik niekedy pije čaj
+  translations:
+    en: Dominik sometimes drinks tea.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv04.128
+  node: sk.cv04.menu
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Dominik niekedy pije mlieko.
+      tokens: [{surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: niekedy, lexeme: niekedy}, {surface: pije, lexemes: [{lexeme: piť, base: true}, {lexeme: pres}, {
+              lexeme: 3sg}]}, {surface: mlieko, lexemes: [{lexeme: mlieko, surface: mliek, base: true}, {lexeme: acc.sg, surface: o}]}]
+      reverse: Dominik niekedy pije mlieko
+  translations:
+    en: Dominik sometimes drinks milk.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv04.129
+  node: sk.cv04.menu
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Dominik niekedy pije kofolu.
+      tokens: [{surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: niekedy, lexeme: niekedy}, {surface: pije, lexemes: [{lexeme: piť, base: true}, {lexeme: pres}, {
+              lexeme: 3sg}]}, {surface: kofolu, lexemes: [{lexeme: kofola, base: true}, {lexeme: acc.sg}]}]
+      reverse: Dominik niekedy pije kofolu
+  translations:
+    en: Dominik sometimes drinks Kofola.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv04.130
+  node: sk.cv04.menu
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Samko nikdy nepije vodu.
+      tokens: [{surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: nikdy, lexeme: nikdy}, {surface: nepije, lexemes: [{lexeme: neg}, {lexeme: piť, base: true}, {lexeme: pres},
+            {lexeme: 3sg}]}, {surface: vodu, lexemes: [{lexeme: voda, base: true}, {lexeme: acc.sg}]}]
+      reverse: Samko nikdy nepije vodu
+  translations:
+    en: Samko never drinks water.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv04.131
+  node: sk.cv04.menu
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Samko nikdy nepije víno.
+      tokens: [{surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: nikdy, lexeme: nikdy}, {surface: nepije, lexemes: [{lexeme: neg}, {lexeme: piť, base: true}, {lexeme: pres},
+            {lexeme: 3sg}]}, {surface: víno, lexemes: [{lexeme: víno, base: true}, {lexeme: acc.sg}]}]
+      reverse: Samko nikdy nepije víno
+  translations:
+    en: Samko never drinks wine.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv04.132
+  node: sk.cv04.menu
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Nikto nepije kofolu.
+      tokens: [{surface: Nikto, lexemes: [{lexeme: nikto, base: true}, {lexeme: nom}]}, {surface: nepije, lexemes: [{lexeme: neg}, {lexeme: piť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: kofolu,
+          lexemes: [{lexeme: kofola, base: true}, {lexeme: acc.sg}]}]
+      reverse: Nikto nepije kofolu
+  translations:
+    en: (Nobody|No one) (drinks|is drinking) Kofola.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv04.133
   node: sk.cv04.menu
   gate: true
   forms:
@@ -1354,21 +1947,21 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv04.92
+- id: s.cv04.134
   node: sk.cv04.menu
   gate: true
   forms:
     sk-Latn/standard:
-      text: Prečo Lucka kúpi chlieb?
-      tokens: [{surface: Prečo, lexeme: prečo}, {surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: kúpi, lexemes: [{lexeme: kúpiť, surface: kúp, base: true}, {lexeme: pres},
-            {lexeme: 3sg, surface: i}]}, {surface: chlieb, lexemes: [{lexeme: chlieb, base: true}, {lexeme: acc.sg}]}]
-      reverse: Prečo Lucka kúpi chlieb
+      text: Prečo Samko pije pivo?
+      tokens: [{surface: Prečo, lexeme: prečo}, {surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: pije, lexemes: [{lexeme: piť, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
+        {surface: pivo, lexemes: [{lexeme: pivo, base: true}, {lexeme: acc.sg}]}]
+      reverse: Prečo Samko pije pivo
   translations:
-    en: Why will Lucka buy bread?
+    en: Why (does Samko drink|is Samko drinking) beer?
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv04.93
+- id: s.cv04.135
   node: sk.cv04.menu
   gate: true
   forms:
@@ -1383,7 +1976,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv04.94
+- id: s.cv04.136
   node: sk.cv04.menu
   gate: true
   forms:
@@ -1397,35 +1990,133 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv04.95
+- id: s.cv04.137
   node: sk.cv04.menu
   gate: true
   forms:
     sk-Latn/standard:
-      text: Lucka teraz má chlieb.
-      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: teraz, lexeme: teraz}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
-        {surface: chlieb, lexemes: [{lexeme: chlieb, base: true}, {lexeme: acc.sg}]}]
-      reverse: Lucka teraz má chlieb
+      text: Dominik pije vodu tam.
+      tokens: [{surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: pije, lexemes: [{lexeme: piť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: vodu, lexemes: [
+            {lexeme: voda, base: true}, {lexeme: acc.sg}]}, {surface: tam, lexeme: tam}]
+      reverse: Dominik pije vodu tam
   translations:
-    en: Lucka has bread now.
+    en: Dominik (drinks|is drinking) water there.
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv04.96
+- id: s.cv04.138
   node: sk.cv04.menu
   gate: true
   forms:
     sk-Latn/standard:
-      text: Lucka tiež má chlieb.
-      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: tiež, lexeme: tiež}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
-        {surface: chlieb, lexemes: [{lexeme: chlieb, base: true}, {lexeme: acc.sg}]}]
-      reverse: Lucka tiež má chlieb
+      text: Dominik pije víno tam.
+      tokens: [{surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: pije, lexemes: [{lexeme: piť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: víno, lexemes: [
+            {lexeme: víno, base: true}, {lexeme: acc.sg}]}, {surface: tam, lexeme: tam}]
+      reverse: Dominik pije víno tam
   translations:
-    en: Lucka (also has bread|has bread too).
+    en: Dominik (drinks|is drinking) wine there.
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv04.97
+- id: s.cv04.139
+  node: sk.cv04.menu
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Liam pije kávu tam.
+      tokens: [{surface: Liam, lexemes: [{lexeme: liam, base: true}, {lexeme: nom.sg}]}, {surface: pije, lexemes: [{lexeme: piť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: kávu, lexemes: [
+            {lexeme: káva, base: true}, {lexeme: acc.sg}]}, {surface: tam, lexeme: tam}]
+      reverse: Liam pije kávu tam
+  translations:
+    en: Liam (drinks|is drinking) coffee there.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv04.140
+  node: sk.cv04.menu
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Dominik teraz pije čaj.
+      tokens: [{surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: teraz, lexeme: teraz}, {surface: pije, lexemes: [{lexeme: piť, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
+        {surface: čaj, lexemes: [{lexeme: čaj, base: true}, {lexeme: acc.sg}]}]
+      reverse: Dominik teraz pije čaj
+  translations:
+    en: Dominik is drinking tea now.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv04.141
+  node: sk.cv04.menu
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Dominik teraz pije mlieko.
+      tokens: [{surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: teraz, lexeme: teraz}, {surface: pije, lexemes: [{lexeme: piť, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
+        {surface: mlieko, lexemes: [{lexeme: mlieko, surface: mliek, base: true}, {lexeme: acc.sg, surface: o}]}]
+      reverse: Dominik teraz pije mlieko
+  translations:
+    en: Dominik is drinking milk now.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv04.142
+  node: sk.cv04.menu
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Dominik teraz pije kofolu.
+      tokens: [{surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: teraz, lexeme: teraz}, {surface: pije, lexemes: [{lexeme: piť, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
+        {surface: kofolu, lexemes: [{lexeme: kofola, base: true}, {lexeme: acc.sg}]}]
+      reverse: Dominik teraz pije kofolu
+  translations:
+    en: Dominik is drinking Kofola now.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv04.143
+  node: sk.cv04.menu
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Dominik tiež pije čaj.
+      tokens: [{surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: tiež, lexeme: tiež}, {surface: pije, lexemes: [{lexeme: piť, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
+        {surface: čaj, lexemes: [{lexeme: čaj, base: true}, {lexeme: acc.sg}]}]
+      reverse: Dominik tiež pije čaj
+  translations:
+    en: Dominik (also drinks tea|drinks tea too|is also drinking tea|is drinking tea too).
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv04.144
+  node: sk.cv04.menu
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Dominik tiež pije mlieko.
+      tokens: [{surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: tiež, lexeme: tiež}, {surface: pije, lexemes: [{lexeme: piť, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
+        {surface: mlieko, lexemes: [{lexeme: mlieko, surface: mliek, base: true}, {lexeme: acc.sg, surface: o}]}]
+      reverse: Dominik tiež pije mlieko
+  translations:
+    en: Dominik (also drinks milk|drinks milk too|is also drinking milk|is drinking milk too).
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv04.145
+  node: sk.cv04.menu
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Dominik tiež pije kofolu.
+      tokens: [{surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: tiež, lexeme: tiež}, {surface: pije, lexemes: [{lexeme: piť, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
+        {surface: kofolu, lexemes: [{lexeme: kofola, base: true}, {lexeme: acc.sg}]}]
+      reverse: Dominik tiež pije kofolu
+  translations:
+    en: Dominik (also drinks Kofola|drinks Kofola too|is also drinking Kofola|is drinking Kofola too).
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv04.146
   node: sk.cv04.menu
   gate: true
   forms:
@@ -1438,7 +2129,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv04.98
+- id: s.cv04.147
   node: sk.cv04.menu
   gate: true
   forms:
@@ -1451,35 +2142,161 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv04.99
+- id: s.cv04.148
   node: sk.cv04.menu
   gate: true
   forms:
     sk-Latn/standard:
-      text: Lucka už má chlieb.
-      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: už, lexeme: už}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
-        {surface: chlieb, lexemes: [{lexeme: chlieb, base: true}, {lexeme: acc.sg}]}]
-      reverse: Lucka už má chlieb
+      text: Dominik už pije čaj.
+      tokens: [{surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: už, lexeme: už}, {surface: pije, lexemes: [{lexeme: piť, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
+        {surface: čaj, lexemes: [{lexeme: čaj, base: true}, {lexeme: acc.sg}]}]
+      reverse: Dominik už pije čaj
   translations:
-    en: Lucka already has bread.
+    en: Dominik is already drinking tea.
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv04.100
+- id: s.cv04.149
   node: sk.cv04.menu
   gate: true
   forms:
     sk-Latn/standard:
-      text: Veď Lucka má chlieb!
-      tokens: [{surface: Veď, lexeme: veď}, {surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
-        {surface: chlieb, lexemes: [{lexeme: chlieb, base: true}, {lexeme: acc.sg}]}]
-      reverse: Veď Lucka má chlieb
+      text: Dominik už pije mlieko.
+      tokens: [{surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: už, lexeme: už}, {surface: pije, lexemes: [{lexeme: piť, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
+        {surface: mlieko, lexemes: [{lexeme: mlieko, surface: mliek, base: true}, {lexeme: acc.sg, surface: o}]}]
+      reverse: Dominik už pije mlieko
   translations:
-    en: (But Lucka has bread|Lucka has bread, after all)!
+    en: Dominik is already drinking milk.
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv04.101
+- id: s.cv04.150
+  node: sk.cv04.menu
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Dominik už pije kofolu.
+      tokens: [{surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: už, lexeme: už}, {surface: pije, lexemes: [{lexeme: piť, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
+        {surface: kofolu, lexemes: [{lexeme: kofola, base: true}, {lexeme: acc.sg}]}]
+      reverse: Dominik už pije kofolu
+  translations:
+    en: Dominik is already drinking Kofola.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv04.151
+  node: sk.cv04.menu
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Veď mama pije víno!
+      tokens: [{surface: Veď, lexeme: veď}, {surface: mama, lexemes: [{lexeme: mama, base: true}, {lexeme: nom.sg}]}, {surface: pije, lexemes: [{lexeme: piť, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
+        {surface: víno, lexemes: [{lexeme: víno, base: true}, {lexeme: acc.sg}]}]
+      reverse: Veď mama pije víno
+  translations:
+    en: (But (Mum|Mom) drinks wine|(Mum|Mom) drinks wine, after all|But (Mum|Mom) is drinking wine)!
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv04.152
+  node: sk.cv04.menu
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Veď otec pije vodu!
+      tokens: [{surface: Veď, lexeme: veď}, {surface: otec, lexemes: [{lexeme: otec, base: true}, {lexeme: nom.sg}]}, {surface: pije, lexemes: [{lexeme: piť, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
+        {surface: vodu, lexemes: [{lexeme: voda, base: true}, {lexeme: acc.sg}]}]
+      reverse: Veď otec pije vodu
+  translations:
+    en: (But Dad drinks water|Dad drinks water, after all|But Dad is drinking water)!
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv04.153
+  node: sk.cv04.menu
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Veď otec pije kofolu!
+      tokens: [{surface: Veď, lexeme: veď}, {surface: otec, lexemes: [{lexeme: otec, base: true}, {lexeme: nom.sg}]}, {surface: pije, lexemes: [{lexeme: piť, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
+        {surface: kofolu, lexemes: [{lexeme: kofola, base: true}, {lexeme: acc.sg}]}]
+      reverse: Veď otec pije kofolu
+  translations:
+    en: (But Dad drinks Kofola|Dad drinks Kofola, after all|But Dad is drinking Kofola)!
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv04.154
+  node: sk.cv04.menu
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Veď babka pije mlieko!
+      tokens: [{surface: Veď, lexeme: veď}, {surface: babka, lexemes: [{lexeme: babka, base: true}, {lexeme: nom.sg}]}, {surface: pije, lexemes: [{lexeme: piť, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
+        {surface: mlieko, lexemes: [{lexeme: mlieko, surface: mliek, base: true}, {lexeme: acc.sg, surface: o}]}]
+      reverse: Veď babka pije mlieko
+  translations:
+    en: (But Grandma drinks milk|Grandma drinks milk, after all|But Grandma is drinking milk)!
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv04.155
+  node: sk.cv04.menu
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Dominik pije veľa vody.
+      tokens: [{surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: pije, lexemes: [{lexeme: piť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: veľa, lexeme: veľa},
+        {surface: vody, lexemes: [{lexeme: voda, base: true}, {lexeme: gen.sg}]}]
+      reverse: Dominik pije veľa vody
+  translations:
+    en: Dominik (drinks|is drinking) (a lot of|lots of) water.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv04.156
+  node: sk.cv04.menu
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Dominik pije veľa vína.
+      tokens: [{surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: pije, lexemes: [{lexeme: piť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: veľa, lexeme: veľa},
+        {surface: vína, lexemes: [{lexeme: víno, surface: vín, base: true}, {lexeme: gen.sg, surface: a}]}]
+      reverse: Dominik pije veľa vína
+  translations:
+    en: Dominik (drinks|is drinking) (a lot of|lots of) wine.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv04.157
+  node: sk.cv04.menu
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Liam pije veľa kávy.
+      tokens: [{surface: Liam, lexemes: [{lexeme: liam, base: true}, {lexeme: nom.sg}]}, {surface: pije, lexemes: [{lexeme: piť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: veľa, lexeme: veľa},
+        {surface: kávy, lexemes: [{lexeme: káva, surface: káv, base: true}, {lexeme: gen.sg, surface: y}]}]
+      reverse: Liam pije veľa kávy
+  translations:
+    en: Liam (drinks|is drinking) (a lot of|lots of) coffee.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv04.158
+  node: sk.cv04.menu
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Samko pije viac piva.
+      tokens: [{surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: pije, lexemes: [{lexeme: piť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: viac, lexeme: viac},
+        {surface: piva, lexemes: [{lexeme: pivo, surface: piv, base: true}, {lexeme: gen.sg, surface: a}]}]
+      reverse: Samko pije viac piva
+  translations:
+    en: Samko (drinks|is drinking) more beer.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv04.159
   node: sk.cv04.menu
   gate: true
   forms:
@@ -1493,21 +2310,91 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv04.102
+- id: s.cv04.160
   node: sk.cv04.menu
   gate: true
   forms:
     sk-Latn/standard:
-      text: Lucka vždy kúpi chlieb.
-      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: vždy, lexeme: vždy}, {surface: kúpi, lexemes: [{lexeme: kúpiť, surface: kúp, base: true}, {lexeme: pres},
-            {lexeme: 3sg, surface: i}]}, {surface: chlieb, lexemes: [{lexeme: chlieb, base: true}, {lexeme: acc.sg}]}]
-      reverse: Lucka vždy kúpi chlieb
+      text: Všetci pijú pivo.
+      tokens: [{surface: Všetci, lexemes: [{lexeme: všetok, surface: Všetc, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.pl, surface: i}]}, {surface: pijú, lexemes: [{lexeme: piť, surface: pi,
+              base: true}, {lexeme: pres}, {lexeme: 3pl, surface: jú}]}, {surface: pivo, lexemes: [{lexeme: pivo, base: true}, {lexeme: acc.sg}]}]
+      reverse: Všetci pijú pivo
   translations:
-    en: Lucka always buys bread.
+    en: (Everyone drinks beer|Everybody drinks beer|They all drink beer|All of them drink beer).
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv04.103
+- id: s.cv04.161
+  node: sk.cv04.menu
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Všetci pijú víno.
+      tokens: [{surface: Všetci, lexemes: [{lexeme: všetok, surface: Všetc, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.pl, surface: i}]}, {surface: pijú, lexemes: [{lexeme: piť, surface: pi,
+              base: true}, {lexeme: pres}, {lexeme: 3pl, surface: jú}]}, {surface: víno, lexemes: [{lexeme: víno, base: true}, {lexeme: acc.sg}]}]
+      reverse: Všetci pijú víno
+  translations:
+    en: (Everyone drinks wine|Everybody drinks wine|They all drink wine|All of them drink wine).
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv04.162
+  node: sk.cv04.menu
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Všetci pijú kofolu.
+      tokens: [{surface: Všetci, lexemes: [{lexeme: všetok, surface: Všetc, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.pl, surface: i}]}, {surface: pijú, lexemes: [{lexeme: piť, surface: pi,
+              base: true}, {lexeme: pres}, {lexeme: 3pl, surface: jú}]}, {surface: kofolu, lexemes: [{lexeme: kofola, base: true}, {lexeme: acc.sg}]}]
+      reverse: Všetci pijú kofolu
+  translations:
+    en: (Everyone drinks Kofola|Everybody drinks Kofola|They all drink Kofola|All of them drink Kofola).
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv04.163
+  node: sk.cv04.menu
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Dominik vždy pije čaj.
+      tokens: [{surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: vždy, lexeme: vždy}, {surface: pije, lexemes: [{lexeme: piť, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
+        {surface: čaj, lexemes: [{lexeme: čaj, base: true}, {lexeme: acc.sg}]}]
+      reverse: Dominik vždy pije čaj
+  translations:
+    en: Dominik always drinks tea.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv04.164
+  node: sk.cv04.menu
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Dominik vždy pije mlieko.
+      tokens: [{surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: vždy, lexeme: vždy}, {surface: pije, lexemes: [{lexeme: piť, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
+        {surface: mlieko, lexemes: [{lexeme: mlieko, surface: mliek, base: true}, {lexeme: acc.sg, surface: o}]}]
+      reverse: Dominik vždy pije mlieko
+  translations:
+    en: Dominik always drinks milk.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv04.165
+  node: sk.cv04.menu
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Dominik vždy pije kofolu.
+      tokens: [{surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: vždy, lexeme: vždy}, {surface: pije, lexemes: [{lexeme: piť, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
+        {surface: kofolu, lexemes: [{lexeme: kofola, base: true}, {lexeme: acc.sg}]}]
+      reverse: Dominik vždy pije kofolu
+  translations:
+    en: Dominik always drinks Kofola.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv04.166
   node: sk.cv04.menu
   gate: true
   forms:
@@ -1521,17 +2408,45 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv04.104
+- id: s.cv04.167
   node: sk.cv04.menu
   gate: true
   forms:
     sk-Latn/standard:
-      text: Áno, Lucka má chlieb.
-      tokens: [{surface: Áno, lexeme: áno}, {surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
-        {surface: chlieb, lexemes: [{lexeme: chlieb, base: true}, {lexeme: acc.sg}]}]
-      reverse: Áno, Lucka má chlieb
+      text: Áno, Dominik pije vodu.
+      tokens: [{surface: Áno, lexeme: áno}, {surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: pije, lexemes: [{lexeme: piť, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
+        {surface: vodu, lexemes: [{lexeme: voda, base: true}, {lexeme: acc.sg}]}]
+      reverse: Áno, Dominik pije vodu
   translations:
-    en: Yes, Lucka has bread.
+    en: Yes, Dominik (drinks|is drinking) water.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv04.168
+  node: sk.cv04.menu
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Áno, Dominik pije víno.
+      tokens: [{surface: Áno, lexeme: áno}, {surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: pije, lexemes: [{lexeme: piť, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
+        {surface: víno, lexemes: [{lexeme: víno, base: true}, {lexeme: acc.sg}]}]
+      reverse: Áno, Dominik pije víno
+  translations:
+    en: Yes, Dominik (drinks|is drinking) wine.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv04.169
+  node: sk.cv04.menu
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Áno, Liam pije kávu.
+      tokens: [{surface: Áno, lexeme: áno}, {surface: Liam, lexemes: [{lexeme: liam, base: true}, {lexeme: nom.sg}]}, {surface: pije, lexemes: [{lexeme: piť, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
+        {surface: kávu, lexemes: [{lexeme: káva, base: true}, {lexeme: acc.sg}]}]
+      reverse: Áno, Liam pije kávu
+  translations:
+    en: Yes, Liam (drinks|is drinking) coffee.
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft

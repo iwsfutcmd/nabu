@@ -280,6 +280,31 @@ sentences:
     status: draft
 - id: s.cv03.17
   node: sk.cv03.colours
+  forms:
+    sk-Latn/standard:
+      text: Samko rozumie.
+      tokens: [{surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: rozumie, lexemes: [{lexeme: rozumieť, surface: rozum, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: ie}]}]
+      reverse: Samko rozumie
+  translations:
+    en: Samko understands.
+  provenance:
+    author: llm:claude@sk-lessons-366
+    status: draft
+- id: s.cv03.18
+  node: sk.cv03.colours
+  forms:
+    sk-Latn/standard:
+      text: Bývam v bielom dome.
+      tokens: [{surface: Bývam, lexemes: [{lexeme: bývať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: v, lexeme: v}, {surface: bielom, lexemes: [{lexeme: biely, surface: biel, base: true}, {
+              lexeme: masc}, {lexeme: inan}, {lexeme: loc.sg, surface: om}]}, {surface: dome, lexemes: [{lexeme: dom, base: true}, {lexeme: loc.sg}]}]
+      reverse: (Bývam|Ja bývam) v bielom dome
+  translations:
+    en: I live in a white house.
+  provenance:
+    author: llm:claude@sk-lessons-366
+    status: draft
+- id: s.cv03.19
+  node: sk.cv03.colours
   gate: true
   forms:
     sk-Latn/standard:
@@ -291,7 +316,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.18
+- id: s.cv03.20
   node: sk.cv03.colours
   gate: true
   forms:
@@ -304,7 +329,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.19
+- id: s.cv03.21
   node: sk.cv03.colours
   gate: true
   forms:
@@ -317,7 +342,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.20
+- id: s.cv03.22
   node: sk.cv03.colours
   gate: true
   forms:
@@ -331,7 +356,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.21
+- id: s.cv03.23
   node: sk.cv03.colours
   gate: true
   forms:
@@ -346,7 +371,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.22
+- id: s.cv03.24
   node: sk.cv03.colours
   gate: true
   forms:
@@ -360,7 +385,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.23
+- id: s.cv03.25
   node: sk.cv03.colours
   gate: true
   forms:
@@ -374,7 +399,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.24
+- id: s.cv03.26
   node: sk.cv03.colours
   gate: true
   forms:
@@ -388,7 +413,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.25
+- id: s.cv03.27
   node: sk.cv03.colours
   gate: true
   forms:
@@ -402,7 +427,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.26
+- id: s.cv03.28
   node: sk.cv03.colours
   gate: true
   forms:
@@ -416,7 +441,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.27
+- id: s.cv03.29
   node: sk.cv03.colours
   gate: true
   forms:
@@ -431,7 +456,20 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.28
+- id: s.cv03.30
+  node: sk.cv03.colours
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Mám veľa darčekov.
+      tokens: [{surface: Mám, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: veľa, lexeme: veľa}, {surface: darčekov, lexemes: [{lexeme: darček, base: true}, {lexeme: gen.pl}]}]
+      reverse: Mám veľa darčekov
+  translations:
+    en: I have (a lot of|lots of|many) presents.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv03.31
   node: sk.cv03.colours
   gate: true
   forms:
@@ -445,7 +483,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.29
+- id: s.cv03.32
   node: sk.cv03.colours
   gate: true
   forms:
@@ -459,7 +497,35 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.30
+- id: s.cv03.33
+  node: sk.cv03.colours
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Hovoríme o krásnom aute.
+      tokens: [{surface: Hovoríme, lexemes: [{lexeme: hovoriť, surface: Hovor, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: íme}]}, {surface: o, lexeme: o}, {surface: krásnom, lexemes: [{lexeme: krásny,
+              surface: krásn, base: true}, {lexeme: neut}, {lexeme: loc.sg, surface: om}]}, {surface: aute, lexemes: [{lexeme: auto, surface: aut, base: true}, {lexeme: loc.sg, surface: e}]}]
+      reverse: Hovoríme o krásnom aute
+  translations:
+    en: (We're|We are) talking about the beautiful car.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv03.34
+  node: sk.cv03.colours
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Hovoríme o malom aute.
+      tokens: [{surface: Hovoríme, lexemes: [{lexeme: hovoriť, surface: Hovor, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: íme}]}, {surface: o, lexeme: o}, {surface: malom, lexemes: [{lexeme: malý,
+              surface: mal, base: true}, {lexeme: neut}, {lexeme: loc.sg, surface: om}]}, {surface: aute, lexemes: [{lexeme: auto, surface: aut, base: true}, {lexeme: loc.sg, surface: e}]}]
+      reverse: Hovoríme o malom aute
+  translations:
+    en: (We're|We are) talking about the small car.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv03.35
   node: sk.cv03.colours
   gate: true
   forms:
@@ -473,7 +539,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.31
+- id: s.cv03.36
   node: sk.cv03.colours
   gate: true
   forms:
@@ -487,7 +553,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.32
+- id: s.cv03.37
   node: sk.cv03.colours
   gate: true
   forms:
@@ -500,7 +566,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.33
+- id: s.cv03.38
   node: sk.cv03.colours
   gate: true
   forms:
@@ -514,7 +580,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.34
+- id: s.cv03.39
   node: sk.cv03.colours
   gate: true
   forms:
@@ -528,7 +594,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.36
+- id: s.cv03.41
   node: sk.cv03.colours
   gate: true
   forms:
@@ -541,7 +607,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.37
+- id: s.cv03.42
   node: sk.cv03.colours
   gate: true
   forms:
@@ -554,7 +620,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.38
+- id: s.cv03.43
   node: sk.cv03.colours
   gate: true
   forms:
@@ -568,7 +634,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.39
+- id: s.cv03.44
   node: sk.cv03.colours
   gate: true
   forms:
@@ -583,7 +649,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.40
+- id: s.cv03.45
   node: sk.cv03.colours
   gate: true
   forms:
@@ -597,7 +663,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.41
+- id: s.cv03.46
   node: sk.cv03.colours
   gate: true
   forms:
@@ -611,7 +677,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.42
+- id: s.cv03.47
   node: sk.cv03.colours
   gate: true
   forms:
@@ -625,7 +691,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.43
+- id: s.cv03.48
   node: sk.cv03.colours
   gate: true
   forms:
@@ -639,7 +705,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.44
+- id: s.cv03.49
   node: sk.cv03.colours
   gate: true
   forms:
@@ -653,7 +719,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.45
+- id: s.cv03.50
   node: sk.cv03.colours
   gate: true
   forms:
@@ -667,7 +733,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.46
+- id: s.cv03.51
   node: sk.cv03.colours
   gate: true
   forms:
@@ -681,7 +747,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.47
+- id: s.cv03.52
   node: sk.cv03.colours
   gate: true
   forms:
@@ -695,7 +761,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.48
+- id: s.cv03.53
   node: sk.cv03.colours
   gate: true
   forms:
@@ -709,7 +775,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.49
+- id: s.cv03.54
   node: sk.cv03.colours
   gate: true
   forms:
@@ -723,21 +789,63 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.50
+- id: s.cv03.55
   node: sk.cv03.colours
   gate: true
   forms:
     sk-Latn/standard:
-      text: Všetci lekári sú tu.
-      tokens: [{surface: Všetci, lexemes: [{lexeme: všetok, surface: Všetc, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.pl, surface: i}]}, {surface: lekári, lexemes: [{lexeme: lekár, base: true},
+      text: Traja lekári sú tu.
+      tokens: [{surface: Traja, lexemes: [{lexeme: tri, surface: Tr, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.pl, surface: aja}]}, {surface: lekári, lexemes: [{lexeme: lekár, base: true},
             {lexeme: nom.pl}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: tu, lexeme: tu}]
-      reverse: Všetci lekári sú tu
+      reverse: Traja lekári sú tu
   translations:
-    en: All the doctors are here.
+    en: Three doctors are here.
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.51
+- id: s.cv03.56
+  node: sk.cv03.colours
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Kde sú dvaja lekári?
+      tokens: [{surface: Kde, lexeme: kde}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: dvaja, lexemes: [{lexeme: dva, surface: dv, base: true}, {lexeme: masc},
+            {lexeme: anim}, {lexeme: nom.pl, surface: aja}]}, {surface: lekári, lexemes: [{lexeme: lekár, base: true}, {lexeme: nom.pl}]}]
+      reverse: Kde sú dvaja lekári
+  translations:
+    en: Where are two doctors?
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv03.57
+  node: sk.cv03.colours
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Kde sú traja lekári?
+      tokens: [{surface: Kde, lexeme: kde}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: traja, lexemes: [{lexeme: tri, surface: tr, base: true}, {lexeme: masc},
+            {lexeme: anim}, {lexeme: nom.pl, surface: aja}]}, {surface: lekári, lexemes: [{lexeme: lekár, base: true}, {lexeme: nom.pl}]}]
+      reverse: Kde sú traja lekári
+  translations:
+    en: Where are three doctors?
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv03.58
+  node: sk.cv03.colours
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Čomu nerozumie babka?
+      tokens: [{surface: Čomu, lexemes: [{lexeme: čo, surface: Č, base: true}, {lexeme: dat, surface: omu}]}, {surface: nerozumie, lexemes: [{lexeme: neg, surface: ne}, {lexeme: rozumieť, surface: rozum,
+              base: true}, {lexeme: pres}, {lexeme: 3sg, surface: ie}]}, {surface: babka, lexemes: [{lexeme: babka, base: true}, {lexeme: nom.sg}]}]
+      reverse: Čomu nerozumie babka
+  translations:
+    en: What (doesn't|does not) Grandma understand?
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv03.59
   node: sk.cv03.colours
   gate: true
   forms:
@@ -751,7 +859,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.52
+- id: s.cv03.60
   node: sk.cv03.colours
   gate: true
   forms:
@@ -765,7 +873,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.53
+- id: s.cv03.61
   node: sk.cv03.colours
   gate: true
   forms:
@@ -779,21 +887,21 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.54
+- id: s.cv03.62
   node: sk.cv03.colours
   gate: true
   forms:
     sk-Latn/standard:
-      text: Kde sú všetci lekári?
-      tokens: [{surface: Kde, lexeme: kde}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: všetci, lexemes: [{lexeme: všetok, surface: všetc, base: true},
-            {lexeme: masc}, {lexeme: anim}, {lexeme: nom.pl, surface: i}]}, {surface: lekári, lexemes: [{lexeme: lekár, base: true}, {lexeme: nom.pl}]}]
-      reverse: Kde sú všetci lekári
+      text: Všetci lekári sú tu.
+      tokens: [{surface: Všetci, lexemes: [{lexeme: všetok, surface: Všetc, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.pl, surface: i}]}, {surface: lekári, lexemes: [{lexeme: lekár, base: true},
+            {lexeme: nom.pl}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: tu, lexeme: tu}]
+      reverse: Všetci lekári sú tu
   translations:
-    en: Where are all the doctors?
+    en: All the doctors are here.
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.55
+- id: s.cv03.63
   node: sk.cv03.colours
   gate: true
   forms:
@@ -808,7 +916,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.56
+- id: s.cv03.64
   node: sk.cv03.colours
   gate: true
   forms:
@@ -822,7 +930,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.57
+- id: s.cv03.65
   node: sk.cv03.colours
   gate: true
   forms:
@@ -836,7 +944,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.58
+- id: s.cv03.66
   node: sk.cv03.colours
   gate: true
   forms:
@@ -850,52 +958,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.59
-  node: sk.cv03.colours
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Lucka má stoličku, ale Samko má darček.
-      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: stoličku, lexemes: [
-            {lexeme: stolička, surface: stoličk, base: true}, {lexeme: acc.sg, surface: u}]}, {surface: ale, lexeme: ale}, {surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: má,
-          lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: darček, lexemes: [{lexeme: darček, base: true}, {lexeme: acc.sg}]}]
-      reverse: Lucka má stoličku, ale Samko má darček
-  translations:
-    en: Lucka has a chair, but Samko has a present.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cv03.60
-  node: sk.cv03.colours
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Lucka kúpi stoličku alebo darček.
-      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: kúpi, lexemes: [{lexeme: kúpiť, surface: kúp, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: i}]},
-        {surface: stoličku, lexemes: [{lexeme: stolička, surface: stoličk, base: true}, {lexeme: acc.sg, surface: u}]}, {surface: alebo, lexeme: alebo}, {surface: darček, lexemes: [{lexeme: darček, base: true},
-            {lexeme: acc.sg}]}]
-      reverse: Lucka kúpi stoličku alebo darček
-  translations:
-    en: Lucka will buy a chair or a present.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cv03.61
-  node: sk.cv03.colours
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Lucka nemá ani stoličku, ani darček.
-      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: nemá, lexemes: [{lexeme: neg}, {lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: ani,
-          lexeme: ani}, {surface: stoličku, lexemes: [{lexeme: stolička, surface: stoličk, base: true}, {lexeme: acc.sg, surface: u}]}, {surface: ani, lexeme: ani}, {surface: darček, lexemes: [{lexeme: darček,
-              base: true}, {lexeme: acc.sg}]}]
-      reverse: Lucka nemá ani stoličku, ani darček
-  translations:
-    en: Lucka has neither a chair nor a present.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cv03.62
+- id: s.cv03.67
   node: sk.cv03.colours
   gate: true
   forms:
@@ -909,7 +972,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.63
+- id: s.cv03.68
   node: sk.cv03.colours
   gate: true
   forms:
@@ -923,35 +986,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.64
-  node: sk.cv03.colours
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Lucka dnes kúpi lampu.
-      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: dnes, lexeme: dnes}, {surface: kúpi, lexemes: [{lexeme: kúpiť, surface: kúp, base: true}, {lexeme: pres},
-            {lexeme: 3sg, surface: i}]}, {surface: lampu, lexemes: [{lexeme: lampa, base: true}, {lexeme: acc.sg}]}]
-      reverse: Lucka dnes kúpi lampu
-  translations:
-    en: Lucka will buy a lamp today.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cv03.65
-  node: sk.cv03.colours
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Lucka dnes kúpi stoličku.
-      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: dnes, lexeme: dnes}, {surface: kúpi, lexemes: [{lexeme: kúpiť, surface: kúp, base: true}, {lexeme: pres},
-            {lexeme: 3sg, surface: i}]}, {surface: stoličku, lexemes: [{lexeme: stolička, surface: stoličk, base: true}, {lexeme: acc.sg, surface: u}]}]
-      reverse: Lucka dnes kúpi stoličku
-  translations:
-    en: Lucka will buy a chair today.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cv03.66
+- id: s.cv03.69
   node: sk.cv03.colours
   gate: true
   forms:
@@ -965,21 +1000,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.67
-  node: sk.cv03.colours
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Lucka i Samko sú doma.
-      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: i, lexeme: i}, {surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: sú,
-          lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: doma, lexeme: doma}]
-      reverse: Lucka i Samko sú doma
-  translations:
-    en: Both Lucka and Samko are (at home|home).
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cv03.68
+- id: s.cv03.70
   node: sk.cv03.colours
   gate: true
   forms:
@@ -993,7 +1014,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.69
+- id: s.cv03.71
   node: sk.cv03.colours
   gate: true
   forms:
@@ -1007,7 +1028,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.70
+- id: s.cv03.72
   node: sk.cv03.colours
   gate: true
   tags:
@@ -1024,7 +1045,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.71
+- id: s.cv03.73
   node: sk.cv03.colours
   gate: true
   forms:
@@ -1037,7 +1058,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.72
+- id: s.cv03.74
   node: sk.cv03.colours
   gate: true
   forms:
@@ -1050,7 +1071,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.73
+- id: s.cv03.75
   node: sk.cv03.colours
   gate: true
   forms:
@@ -1063,7 +1084,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.74
+- id: s.cv03.76
   node: sk.cv03.colours
   gate: true
   forms:
@@ -1077,7 +1098,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.75
+- id: s.cv03.77
   node: sk.cv03.colours
   gate: true
   forms:
@@ -1091,7 +1112,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.76
+- id: s.cv03.78
   node: sk.cv03.colours
   gate: true
   forms:
@@ -1105,20 +1126,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.77
-  node: sk.cv03.colours
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: A mama že kde?
-      tokens: [{surface: A, lexeme: a}, {surface: mama, lexemes: [{lexeme: mama, base: true}, {lexeme: nom.sg}]}, {surface: že, lexeme: že.part}, {surface: kde, lexeme: kde}]
-      reverse: A mama že kde
-  translations:
-    en: And where is (Mum|Mom)?
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cv03.78
+- id: s.cv03.79
   node: sk.cv03.colours
   gate: true
   forms:
@@ -1132,7 +1140,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.79
+- id: s.cv03.80
   node: sk.cv03.colours
   gate: true
   forms:
@@ -1146,7 +1154,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.80
+- id: s.cv03.81
   node: sk.cv03.colours
   gate: true
   forms:
@@ -1160,7 +1168,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.81
+- id: s.cv03.82
   node: sk.cv03.colours
   gate: true
   forms:
@@ -1174,7 +1182,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.82
+- id: s.cv03.83
   node: sk.cv03.colours
   gate: true
   forms:
@@ -1188,7 +1196,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.83
+- id: s.cv03.84
   node: sk.cv03.colours
   gate: true
   forms:
@@ -1199,20 +1207,6 @@ sentences:
       reverse: O kom hovorí mama
   translations:
     en: Who is (Mum|Mom) talking about?
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cv03.84
-  node: sk.cv03.colours
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: S kým ide otec?
-      tokens: [{surface: S, lexeme: s}, {surface: kým, lexemes: [{lexeme: kto, surface: k, base: true}, {lexeme: ins, surface: ým}]}, {surface: ide, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres},
-            {lexeme: 3sg}]}, {surface: otec, lexemes: [{lexeme: otec, base: true}, {lexeme: nom.sg}]}]
-      reverse: S kým ide otec
-  translations:
-    en: Who is Dad going with?
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
@@ -1375,11 +1369,12 @@ sentences:
   gate: true
   forms:
     sk-Latn/standard:
-      text: Samko hovorí málo.
-      tokens: [{surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: hovorí, lexemes: [{lexeme: hovoriť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: málo, lexeme: málo}]
-      reverse: Samko hovorí málo
+      text: Píšem o mojom aute.
+      tokens: [{surface: Píšem, lexemes: [{lexeme: písať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: o, lexeme: o}, {surface: mojom, lexemes: [{lexeme: môj, surface: moj, base: true}, {lexeme: neut},
+            {lexeme: loc.sg, surface: om}]}, {surface: aute, lexemes: [{lexeme: auto, surface: aut, base: true}, {lexeme: loc.sg, surface: e}]}]
+      reverse: Píšem o mojom aute
   translations:
-    en: Samko (talks|speaks) little.
+    en: (I'm|I am) writing about my car.
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
@@ -1402,34 +1397,6 @@ sentences:
   gate: true
   forms:
     sk-Latn/standard:
-      text: Lucka niekedy kúpi lampu.
-      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: niekedy, lexeme: niekedy}, {surface: kúpi, lexemes: [{lexeme: kúpiť, surface: kúp, base: true}, {lexeme: pres},
-            {lexeme: 3sg, surface: i}]}, {surface: lampu, lexemes: [{lexeme: lampa, base: true}, {lexeme: acc.sg}]}]
-      reverse: Lucka niekedy kúpi lampu
-  translations:
-    en: Lucka sometimes buys a lamp.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cv03.99
-  node: sk.cv03.colours
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Lucka niekedy kúpi stoličku.
-      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: niekedy, lexeme: niekedy}, {surface: kúpi, lexemes: [{lexeme: kúpiť, surface: kúp, base: true}, {lexeme: pres},
-            {lexeme: 3sg, surface: i}]}, {surface: stoličku, lexemes: [{lexeme: stolička, surface: stoličk, base: true}, {lexeme: acc.sg, surface: u}]}]
-      reverse: Lucka niekedy kúpi stoličku
-  translations:
-    en: Lucka sometimes buys a chair.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cv03.100
-  node: sk.cv03.colours
-  gate: true
-  forms:
-    sk-Latn/standard:
       text: Otec kúpi niečo.
       tokens: [{surface: Otec, lexemes: [{lexeme: otec, base: true}, {lexeme: nom.sg}]}, {surface: kúpi, lexemes: [{lexeme: kúpiť, surface: kúp, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: i}]},
         {surface: niečo, lexemes: [{lexeme: niečo, base: true}, {lexeme: acc}]}]
@@ -1439,7 +1406,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.101
+- id: s.cv03.99
   node: sk.cv03.colours
   gate: true
   forms:
@@ -1453,7 +1420,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.102
+- id: s.cv03.100
   node: sk.cv03.colours
   gate: true
   forms:
@@ -1467,35 +1434,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.103
-  node: sk.cv03.colours
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Lucka nikdy nekúpi lampu.
-      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: nikdy, lexeme: nikdy}, {surface: nekúpi, lexemes: [{lexeme: neg, surface: ne}, {lexeme: kúpiť, surface: kúp,
-              base: true}, {lexeme: pres}, {lexeme: 3sg, surface: i}]}, {surface: lampu, lexemes: [{lexeme: lampa, base: true}, {lexeme: acc.sg}]}]
-      reverse: Lucka nikdy nekúpi lampu
-  translations:
-    en: Lucka never buys a lamp.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cv03.104
-  node: sk.cv03.colours
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Lucka nikdy nekúpi stoličku.
-      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: nikdy, lexeme: nikdy}, {surface: nekúpi, lexemes: [{lexeme: neg, surface: ne}, {lexeme: kúpiť, surface: kúp,
-              base: true}, {lexeme: pres}, {lexeme: 3sg, surface: i}]}, {surface: stoličku, lexemes: [{lexeme: stolička, surface: stoličk, base: true}, {lexeme: acc.sg, surface: u}]}]
-      reverse: Lucka nikdy nekúpi stoličku
-  translations:
-    en: Lucka never buys a chair.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cv03.105
+- id: s.cv03.101
   node: sk.cv03.colours
   gate: true
   forms:
@@ -1509,7 +1448,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.106
+- id: s.cv03.102
   node: sk.cv03.colours
   gate: true
   forms:
@@ -1523,7 +1462,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.107
+- id: s.cv03.103
   node: sk.cv03.colours
   gate: true
   forms:
@@ -1537,7 +1476,21 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.108
+- id: s.cv03.104
+  node: sk.cv03.colours
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Píšem o našom aute.
+      tokens: [{surface: Píšem, lexemes: [{lexeme: písať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: o, lexeme: o}, {surface: našom, lexemes: [{lexeme: náš, surface: naš, base: true}, {lexeme: neut},
+            {lexeme: loc.sg, surface: om}]}, {surface: aute, lexemes: [{lexeme: auto, surface: aut, base: true}, {lexeme: loc.sg, surface: e}]}]
+      reverse: Píšem o našom aute
+  translations:
+    en: (I'm|I am) writing about our car.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv03.105
   node: sk.cv03.colours
   gate: true
   tags:
@@ -1554,7 +1507,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.109
+- id: s.cv03.106
   node: sk.cv03.colours
   gate: true
   forms:
@@ -1568,7 +1521,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.110
+- id: s.cv03.107
   node: sk.cv03.colours
   gate: true
   forms:
@@ -1582,7 +1535,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.111
+- id: s.cv03.108
   node: sk.cv03.colours
   gate: true
   forms:
@@ -1596,7 +1549,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.112
+- id: s.cv03.109
   node: sk.cv03.colours
   gate: true
   forms:
@@ -1609,7 +1562,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.113
+- id: s.cv03.110
   node: sk.cv03.colours
   gate: true
   forms:
@@ -1622,7 +1575,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.114
+- id: s.cv03.111
   node: sk.cv03.colours
   gate: true
   forms:
@@ -1635,7 +1588,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.115
+- id: s.cv03.112
   node: sk.cv03.colours
   gate: true
   forms:
@@ -1650,7 +1603,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.116
+- id: s.cv03.113
   node: sk.cv03.colours
   gate: true
   forms:
@@ -1664,7 +1617,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.117
+- id: s.cv03.114
   node: sk.cv03.colours
   gate: true
   forms:
@@ -1678,7 +1631,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.118
+- id: s.cv03.115
   node: sk.cv03.colours
   gate: true
   forms:
@@ -1692,7 +1645,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.119
+- id: s.cv03.116
   node: sk.cv03.colours
   gate: true
   forms:
@@ -1707,7 +1660,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.120
+- id: s.cv03.117
   node: sk.cv03.colours
   gate: true
   forms:
@@ -1721,7 +1674,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.121
+- id: s.cv03.118
   node: sk.cv03.colours
   gate: true
   forms:
@@ -1735,7 +1688,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.122
+- id: s.cv03.119
   node: sk.cv03.colours
   gate: true
   forms:
@@ -1749,7 +1702,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.123
+- id: s.cv03.120
   node: sk.cv03.colours
   gate: true
   forms:
@@ -1763,7 +1716,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.124
+- id: s.cv03.121
   node: sk.cv03.colours
   gate: true
   forms:
@@ -1777,7 +1730,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.125
+- id: s.cv03.122
   node: sk.cv03.colours
   gate: true
   forms:
@@ -1791,7 +1744,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.126
+- id: s.cv03.123
   node: sk.cv03.colours
   gate: true
   tags:
@@ -1808,7 +1761,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.127
+- id: s.cv03.124
   node: sk.cv03.colours
   gate: true
   tags:
@@ -1825,7 +1778,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.128
+- id: s.cv03.125
   node: sk.cv03.colours
   gate: true
   tags:
@@ -1842,35 +1795,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.129
-  node: sk.cv03.colours
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Prečo Lucka kúpi lampu?
-      tokens: [{surface: Prečo, lexeme: prečo}, {surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: kúpi, lexemes: [{lexeme: kúpiť, surface: kúp, base: true}, {lexeme: pres},
-            {lexeme: 3sg, surface: i}]}, {surface: lampu, lexemes: [{lexeme: lampa, base: true}, {lexeme: acc.sg}]}]
-      reverse: Prečo Lucka kúpi lampu
-  translations:
-    en: Why will Lucka buy a lamp?
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cv03.130
-  node: sk.cv03.colours
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Prečo Lucka kúpi stoličku?
-      tokens: [{surface: Prečo, lexeme: prečo}, {surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: kúpi, lexemes: [{lexeme: kúpiť, surface: kúp, base: true}, {lexeme: pres},
-            {lexeme: 3sg, surface: i}]}, {surface: stoličku, lexemes: [{lexeme: stolička, surface: stoličk, base: true}, {lexeme: acc.sg, surface: u}]}]
-      reverse: Prečo Lucka kúpi stoličku
-  translations:
-    en: Why will Lucka buy a chair?
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cv03.131
+- id: s.cv03.126
   node: sk.cv03.colours
   gate: true
   forms:
@@ -1884,7 +1809,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.132
+- id: s.cv03.127
   node: sk.cv03.colours
   gate: true
   tags:
@@ -1901,7 +1826,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.133
+- id: s.cv03.128
   node: sk.cv03.colours
   gate: true
   forms:
@@ -1915,21 +1840,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.134
-  node: sk.cv03.colours
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Dominik kúpi sa knihu.
-      tokens: [{surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: kúpi, lexemes: [{lexeme: kúpiť, surface: kúp, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: i}]},
-        {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: dat}]}, {surface: knihu, lexemes: [{lexeme: kniha, base: true}, {lexeme: acc.sg}]}]
-      reverse: Dominik kúpi sa knihu
-  translations:
-    en: Dominik will buy himself a book.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cv03.135
+- id: s.cv03.129
   node: sk.cv03.colours
   gate: true
   forms:
@@ -1943,7 +1854,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.136
+- id: s.cv03.130
   node: sk.cv03.colours
   gate: true
   forms:
@@ -1957,7 +1868,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.137
+- id: s.cv03.131
   node: sk.cv03.colours
   gate: true
   forms:
@@ -1970,7 +1881,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.138
+- id: s.cv03.132
   node: sk.cv03.colours
   gate: true
   forms:
@@ -1983,7 +1894,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.139
+- id: s.cv03.133
   node: sk.cv03.colours
   gate: true
   forms:
@@ -1996,7 +1907,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.140
+- id: s.cv03.134
   node: sk.cv03.colours
   gate: true
   forms:
@@ -2010,7 +1921,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.141
+- id: s.cv03.135
   node: sk.cv03.colours
   gate: true
   forms:
@@ -2024,7 +1935,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.142
+- id: s.cv03.136
   node: sk.cv03.colours
   gate: true
   forms:
@@ -2038,7 +1949,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.143
+- id: s.cv03.137
   node: sk.cv03.colours
   gate: true
   forms:
@@ -2052,20 +1963,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.144
-  node: sk.cv03.colours
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Samko ide tam.
-      tokens: [{surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: ide, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tam, lexeme: tam}]
-      reverse: Samko ide tam
-  translations:
-    en: Samko is going there.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cv03.145
+- id: s.cv03.138
   node: sk.cv03.colours
   gate: true
   forms:
@@ -2079,7 +1977,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.146
+- id: s.cv03.139
   node: sk.cv03.colours
   gate: true
   forms:
@@ -2093,7 +1991,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.147
+- id: s.cv03.140
   node: sk.cv03.colours
   gate: true
   forms:
@@ -2107,7 +2005,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.148
+- id: s.cv03.141
   node: sk.cv03.colours
   gate: true
   forms:
@@ -2121,7 +2019,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.149
+- id: s.cv03.142
   node: sk.cv03.colours
   gate: true
   forms:
@@ -2134,7 +2032,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.150
+- id: s.cv03.143
   node: sk.cv03.colours
   gate: true
   forms:
@@ -2148,7 +2046,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.151
+- id: s.cv03.144
   node: sk.cv03.colours
   gate: true
   forms:
@@ -2162,7 +2060,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.152
+- id: s.cv03.145
   node: sk.cv03.colours
   gate: true
   tags:
@@ -2179,7 +2077,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.153
+- id: s.cv03.146
   node: sk.cv03.colours
   gate: true
   forms:
@@ -2193,7 +2091,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.154
+- id: s.cv03.147
   node: sk.cv03.colours
   gate: true
   forms:
@@ -2207,7 +2105,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.155
+- id: s.cv03.148
   node: sk.cv03.colours
   gate: true
   forms:
@@ -2221,48 +2119,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.156
-  node: sk.cv03.colours
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Mama má veľa kníh okolo sa.
-      tokens: [{surface: Mama, lexemes: [{lexeme: mama, base: true}, {lexeme: nom.sg}]}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: veľa, lexeme: veľa},
-        {surface: kníh, lexemes: [{lexeme: kniha, base: true}, {lexeme: gen.pl}]}, {surface: okolo, lexeme: okolo}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: gen}]}]
-      reverse: Mama má veľa kníh okolo sa
-  translations:
-    en: (Mum|Mom) has (a lot of|lots of|many) books around her.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cv03.157
-  node: sk.cv03.colours
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Otec má veľa kníh okolo sa.
-      tokens: [{surface: Otec, lexemes: [{lexeme: otec, base: true}, {lexeme: nom.sg}]}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: veľa, lexeme: veľa},
-        {surface: kníh, lexemes: [{lexeme: kniha, base: true}, {lexeme: gen.pl}]}, {surface: okolo, lexeme: okolo}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: gen}]}]
-      reverse: Otec má veľa kníh okolo sa
-  translations:
-    en: Dad has (a lot of|lots of|many) books around him.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cv03.158
-  node: sk.cv03.colours
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Samko hovorí viac.
-      tokens: [{surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: hovorí, lexemes: [{lexeme: hovoriť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: viac, lexeme: viac}]
-      reverse: Samko hovorí viac
-  translations:
-    en: Samko (talks|speaks) more.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cv03.159
+- id: s.cv03.149
   node: sk.cv03.colours
   gate: true
   tags:
@@ -2279,7 +2136,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.160
+- id: s.cv03.150
   node: sk.cv03.colours
   gate: true
   tags:
@@ -2296,7 +2153,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.161
+- id: s.cv03.151
   node: sk.cv03.colours
   gate: true
   tags:
@@ -2313,7 +2170,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.162
+- id: s.cv03.152
   node: sk.cv03.colours
   gate: true
   tags:
@@ -2330,7 +2187,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.163
+- id: s.cv03.153
   node: sk.cv03.colours
   gate: true
   forms:
@@ -2343,35 +2200,21 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.164
+- id: s.cv03.154
   node: sk.cv03.colours
   gate: true
   forms:
     sk-Latn/standard:
-      text: Lucka vždy kúpi lampu.
-      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: vždy, lexeme: vždy}, {surface: kúpi, lexemes: [{lexeme: kúpiť, surface: kúp, base: true}, {lexeme: pres},
-            {lexeme: 3sg, surface: i}]}, {surface: lampu, lexemes: [{lexeme: lampa, base: true}, {lexeme: acc.sg}]}]
-      reverse: Lucka vždy kúpi lampu
+      text: Idem k všetkým lekárom.
+      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: k, lexeme: k}, {surface: všetkým, lexemes: [{lexeme: všetok, surface: všetk, base: true}, {
+              lexeme: masc}, {lexeme: anim}, {lexeme: dat.pl, surface: ým}]}, {surface: lekárom, lexemes: [{lexeme: lekár, surface: lekár, base: true}, {lexeme: dat.pl, surface: om}]}]
+      reverse: Idem k všetkým lekárom
   translations:
-    en: Lucka always buys a lamp.
+    en: (I'm|I am) going (to|towards) all the doctors.
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.165
-  node: sk.cv03.colours
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Lucka vždy kúpi stoličku.
-      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: vždy, lexeme: vždy}, {surface: kúpi, lexemes: [{lexeme: kúpiť, surface: kúp, base: true}, {lexeme: pres},
-            {lexeme: 3sg, surface: i}]}, {surface: stoličku, lexemes: [{lexeme: stolička, surface: stoličk, base: true}, {lexeme: acc.sg, surface: u}]}]
-      reverse: Lucka vždy kúpi stoličku
-  translations:
-    en: Lucka always buys a chair.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cv03.166
+- id: s.cv03.155
   node: sk.cv03.colours
   gate: true
   forms:
@@ -2385,7 +2228,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.167
+- id: s.cv03.156
   node: sk.cv03.colours
   gate: true
   forms:
@@ -2399,7 +2242,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.168
+- id: s.cv03.157
   node: sk.cv03.colours
   gate: true
   forms:
@@ -2413,7 +2256,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.169
+- id: s.cv03.158
   node: sk.cv03.colours
   gate: true
   forms:
@@ -2428,7 +2271,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv03.170
+- id: s.cv03.159
   node: sk.cv03.colours
   gate: true
   forms:
@@ -2440,47 +2283,6 @@ sentences:
       reverse: Babka je doma bez štyroch bratov
   translations:
     en: Grandma is (at home|home) without four brothers.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cv03.171
-  node: sk.cv03.colours
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Viem, že mama je doma.
-      tokens: [{surface: Viem, lexemes: [{lexeme: vedieť, surface: Vie, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: m}]}, {surface: že, lexeme: že}, {surface: mama, lexemes: [{lexeme: mama, base: true},
-            {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: doma, lexeme: doma}]
-      reverse: Viem, že mama je doma
-  translations:
-    en: I know [that ](Mum|Mom) is (at home|home).
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cv03.172
-  node: sk.cv03.colours
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Viem, že otec je doma.
-      tokens: [{surface: Viem, lexemes: [{lexeme: vedieť, surface: Vie, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: m}]}, {surface: že, lexeme: že}, {surface: otec, lexemes: [{lexeme: otec, base: true},
-            {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: doma, lexeme: doma}]
-      reverse: Viem, že otec je doma
-  translations:
-    en: I know [that ]Dad is (at home|home).
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cv03.173
-  node: sk.cv03.colours
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: A mama že kam?
-      tokens: [{surface: A, lexeme: a}, {surface: mama, lexemes: [{lexeme: mama, base: true}, {lexeme: nom.sg}]}, {surface: že, lexeme: že.part}, {surface: kam, lexeme: kam}]
-      reverse: A mama že kam
-  translations:
-    en: And where is (Mum|Mom) going?
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft

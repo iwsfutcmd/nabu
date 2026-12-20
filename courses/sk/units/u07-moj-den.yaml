@@ -309,6 +309,35 @@ sentences:
     status: draft
 - id: s.u07.29
   node: sk.u07.videt
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    sk-Latn/standard:
+      text: Môžete ísť domov.
+      tokens: [{surface: Môžete, lexemes: [{lexeme: môcť, base: true}, {lexeme: pres}, {lexeme: 2pl}]}, {surface: ísť, lexemes: [{lexeme: ísť, base: true}, {lexeme: inf}]}, {surface: domov, lexeme: domov}]
+      reverse: (Môžete|Vy môžete) ísť domov
+  translations:
+    en: You can go home.
+  provenance:
+    author: llm:claude@sk-lessons-366
+    status: draft
+- id: s.u07.30
+  node: sk.u07.videt
+  forms:
+    sk-Latn/standard:
+      text: Lucka má dvoch bratov.
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dvoch, lexemes: [
+            {lexeme: dva, surface: dv, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: acc.pl, surface: och}]}, {surface: bratov, lexemes: [{lexeme: brat, surface: brat, base: true}, {lexeme: acc.pl,
+              surface: ov}]}]
+      reverse: Lucka má dvoch bratov
+  translations:
+    en: Lucka has two brothers.
+  provenance:
+    author: llm:claude@sk-lessons-366
+    status: draft
+- id: s.u07.31
+  node: sk.u07.videt
   gate: true
   tags:
   - persons:
@@ -323,7 +352,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u07.30
+- id: s.u07.32
   node: sk.u07.videt
   gate: true
   tags:
@@ -339,7 +368,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u07.31
+- id: s.u07.33
   node: sk.u07.videt
   gate: true
   tags:
@@ -355,7 +384,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u07.32
+- id: s.u07.34
   node: sk.u07.videt
   gate: true
   forms:
@@ -369,7 +398,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u07.33
+- id: s.u07.35
   node: sk.u07.videt
   gate: true
   forms:
@@ -383,7 +412,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u07.34
+- id: s.u07.36
   node: sk.u07.videt
   gate: true
   tags:
@@ -400,7 +429,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u07.35
+- id: s.u07.37
   node: sk.u07.videt
   gate: true
   forms:
@@ -413,7 +442,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u07.36
+- id: s.u07.38
   node: sk.u07.videt
   gate: true
   forms:
@@ -427,7 +456,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u07.37
+- id: s.u07.39
   node: sk.u07.videt
   gate: true
   forms:
@@ -440,20 +469,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u07.38
-  node: sk.u07.videt
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Vidím bratov.
-      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: bratov, lexemes: [{lexeme: brat, surface: brat, base: true}, {lexeme: acc.pl, surface: ov}]}]
-      reverse: Vidím bratov
-  translations:
-    en: I (see|can see) the brothers.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.u07.39
+- id: s.u07.40
   node: sk.u07.videt
   gate: true
   forms:
@@ -467,49 +483,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u07.40
-  node: sk.u07.videt
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Vidím dvoch bratov.
-      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: dvoch, lexemes: [{lexeme: dva, surface: dv, base: true}, {lexeme: masc}, {lexeme: anim},
-            {lexeme: acc.pl, surface: och}]}, {surface: bratov, lexemes: [{lexeme: brat, surface: brat, base: true}, {lexeme: acc.pl, surface: ov}]}]
-      reverse: Vidím dvoch bratov
-  translations:
-    en: I (see|can see) two brothers.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
 - id: s.u07.41
-  node: sk.u07.videt
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Vidím troch bratov.
-      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: troch, lexemes: [{lexeme: tri, surface: tr, base: true}, {lexeme: masc}, {lexeme: anim},
-            {lexeme: acc.pl, surface: och}]}, {surface: bratov, lexemes: [{lexeme: brat, surface: brat, base: true}, {lexeme: acc.pl, surface: ov}]}]
-      reverse: Vidím troch bratov
-  translations:
-    en: I (see|can see) three brothers.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.u07.42
-  node: sk.u07.videt
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Vidím štyroch bratov.
-      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: štyroch, lexemes: [{lexeme: štyri, surface: štyr, base: true}, {lexeme: masc}, {lexeme: anim},
-            {lexeme: acc.pl, surface: och}]}, {surface: bratov, lexemes: [{lexeme: brat, surface: brat, base: true}, {lexeme: acc.pl, surface: ov}]}]
-      reverse: Vidím štyroch bratov
-  translations:
-    en: I (see|can see) four brothers.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.u07.43
   node: sk.u07.videt
   gate: true
   forms:
@@ -523,35 +497,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u07.44
-  node: sk.u07.videt
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Vidím dobrých bratov.
-      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: dobrých, lexemes: [{lexeme: dobrý, surface: dobr, base: true}, {lexeme: masc}, {lexeme: anim},
-            {lexeme: acc.pl, surface: ých}]}, {surface: bratov, lexemes: [{lexeme: brat, surface: brat, base: true}, {lexeme: acc.pl, surface: ov}]}]
-      reverse: Vidím dobrých bratov
-  translations:
-    en: I (see|can see) the good brothers.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.u07.45
-  node: sk.u07.videt
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Vidím krásnych bratov.
-      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: krásnych, lexemes: [{lexeme: krásny, surface: krásn, base: true}, {lexeme: masc}, {lexeme: anim},
-            {lexeme: acc.pl, surface: ych}]}, {surface: bratov, lexemes: [{lexeme: brat, surface: brat, base: true}, {lexeme: acc.pl, surface: ov}]}]
-      reverse: Vidím krásnych bratov
-  translations:
-    en: I (see|can see) the beautiful brothers.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.u07.46
+- id: s.u07.42
   node: sk.u07.videt
   gate: true
   forms:
@@ -564,7 +510,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u07.47
+- id: s.u07.43
   node: sk.u07.videt
   gate: true
   forms:
@@ -577,7 +523,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u07.48
+- id: s.u07.44
   node: sk.u07.videt
   gate: true
   forms:
@@ -591,7 +537,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u07.49
+- id: s.u07.45
   node: sk.u07.videt
   gate: true
   forms:
@@ -604,7 +550,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u07.50
+- id: s.u07.46
   node: sk.u07.videt
   gate: true
   forms:
@@ -618,7 +564,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u07.51
+- id: s.u07.47
   node: sk.u07.videt
   gate: true
   forms:
@@ -632,7 +578,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u07.52
+- id: s.u07.48
   node: sk.u07.videt
   gate: true
   forms:
@@ -646,7 +592,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u07.53
+- id: s.u07.49
   node: sk.u07.videt
   gate: true
   forms:
@@ -660,7 +606,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u07.54
+- id: s.u07.50
   node: sk.u07.videt
   gate: true
   forms:
@@ -674,7 +620,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u07.55
+- id: s.u07.51
   node: sk.u07.videt
   gate: true
   forms:
@@ -688,7 +634,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u07.56
+- id: s.u07.52
   node: sk.u07.videt
   gate: true
   forms:
@@ -702,7 +648,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u07.57
+- id: s.u07.53
   node: sk.u07.videt
   gate: true
   forms:
@@ -715,7 +661,33 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u07.58
+- id: s.u07.54
+  node: sk.u07.videt
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Vidím okná.
+      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: okná, lexemes: [{lexeme: okno, surface: okn, base: true}, {lexeme: acc.pl, surface: á}]}]
+      reverse: Vidím okná
+  translations:
+    en: I (see|can see) the windows.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u07.55
+  node: sk.u07.videt
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Vidím mlieka.
+      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mlieka, lexemes: [{lexeme: mlieko, surface: mliek, base: true}, {lexeme: acc.pl, surface: a}]}]
+      reverse: Vidím mlieka
+  translations:
+    en: I (see|can see) the milks.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u07.56
   node: sk.u07.videt
   gate: true
   forms:
@@ -729,7 +701,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u07.59
+- id: s.u07.57
   node: sk.u07.videt
   gate: true
   forms:
@@ -743,7 +715,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u07.60
+- id: s.u07.58
   node: sk.u07.videt
   gate: true
   forms:
@@ -757,7 +729,63 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
+- id: s.u07.59
+  node: sk.u07.videt
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Vidím dvoch bratov.
+      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: dvoch, lexemes: [{lexeme: dva, surface: dv, base: true}, {lexeme: masc}, {lexeme: anim},
+            {lexeme: acc.pl, surface: och}]}, {surface: bratov, lexemes: [{lexeme: brat, surface: brat, base: true}, {lexeme: acc.pl, surface: ov}]}]
+      reverse: Vidím dvoch bratov
+  translations:
+    en: I (see|can see) two brothers.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u07.60
+  node: sk.u07.videt
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Vidím troch bratov.
+      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: troch, lexemes: [{lexeme: tri, surface: tr, base: true}, {lexeme: masc}, {lexeme: anim},
+            {lexeme: acc.pl, surface: och}]}, {surface: bratov, lexemes: [{lexeme: brat, surface: brat, base: true}, {lexeme: acc.pl, surface: ov}]}]
+      reverse: Vidím troch bratov
+  translations:
+    en: I (see|can see) three brothers.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
 - id: s.u07.61
+  node: sk.u07.videt
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Vidím štyroch bratov.
+      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: štyroch, lexemes: [{lexeme: štyri, surface: štyr, base: true}, {lexeme: masc}, {lexeme: anim},
+            {lexeme: acc.pl, surface: och}]}, {surface: bratov, lexemes: [{lexeme: brat, surface: brat, base: true}, {lexeme: acc.pl, surface: ov}]}]
+      reverse: Vidím štyroch bratov
+  translations:
+    en: I (see|can see) four brothers.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u07.62
+  node: sk.u07.videt
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Vidím tých bratov.
+      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: tých, lexemes: [{lexeme: ten, surface: t, base: true}, {lexeme: masc}, {lexeme: anim},
+            {lexeme: acc.pl, surface: ých}]}, {surface: bratov, lexemes: [{lexeme: brat, surface: brat, base: true}, {lexeme: acc.pl, surface: ov}]}]
+      reverse: Vidím tých bratov
+  translations:
+    en: I (see|can see) those brothers.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u07.63
   node: sk.u07.videt
   gate: true
   forms:
@@ -771,7 +799,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u07.62
+- id: s.u07.64
   node: sk.u07.videt
   gate: true
   forms:
@@ -785,7 +813,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u07.63
+- id: s.u07.65
   node: sk.u07.videt
   gate: true
   tags:
@@ -802,7 +830,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u07.64
+- id: s.u07.66
   node: sk.u07.videt
   gate: true
   forms:
@@ -816,7 +844,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u07.65
+- id: s.u07.67
   node: sk.u07.videt
   gate: true
   forms:
@@ -830,7 +858,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u07.66
+- id: s.u07.68
   node: sk.u07.videt
   gate: true
   forms:
@@ -845,7 +873,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u07.67
+- id: s.u07.69
   node: sk.u07.videt
   gate: true
   forms:
@@ -860,7 +888,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u07.68
+- id: s.u07.70
   node: sk.u07.videt
   gate: true
   forms:
@@ -875,7 +903,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u07.69
+- id: s.u07.71
   node: sk.u07.videt
   gate: true
   forms:
@@ -889,7 +917,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u07.70
+- id: s.u07.72
   node: sk.u07.videt
   gate: true
   forms:
@@ -903,7 +931,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u07.71
+- id: s.u07.73
   node: sk.u07.videt
   gate: true
   forms:
@@ -917,7 +945,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u07.72
+- id: s.u07.74
   node: sk.u07.videt
   gate: true
   forms:
@@ -931,7 +959,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u07.73
+- id: s.u07.75
   node: sk.u07.videt
   gate: true
   tags:
@@ -948,7 +976,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u07.74
+- id: s.u07.76
   node: sk.u07.videt
   gate: true
   forms:
@@ -962,7 +990,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u07.75
+- id: s.u07.77
   node: sk.u07.videt
   gate: true
   forms:
@@ -976,7 +1004,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u07.76
+- id: s.u07.78
   node: sk.u07.videt
   gate: true
   forms:
@@ -990,7 +1018,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u07.77
+- id: s.u07.79
   node: sk.u07.videt
   gate: true
   forms:
@@ -1004,7 +1032,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u07.78
+- id: s.u07.80
   node: sk.u07.videt
   gate: true
   forms:
@@ -1018,7 +1046,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u07.79
+- id: s.u07.81
   node: sk.u07.videt
   gate: true
   forms:
@@ -1032,7 +1060,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u07.80
+- id: s.u07.82
   node: sk.u07.videt
   gate: true
   forms:
@@ -1046,7 +1074,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u07.81
+- id: s.u07.83
   node: sk.u07.videt
   gate: true
   forms:
@@ -1060,7 +1088,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u07.82
+- id: s.u07.84
   node: sk.u07.videt
   gate: true
   forms:
@@ -1074,7 +1102,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u07.83
+- id: s.u07.85
   node: sk.u07.videt
   gate: true
   forms:
@@ -1088,7 +1116,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u07.84
+- id: s.u07.86
   node: sk.u07.videt
   gate: true
   forms:
@@ -1102,7 +1130,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u07.85
+- id: s.u07.87
   node: sk.u07.videt
   gate: true
   forms:
@@ -1116,7 +1144,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u07.86
+- id: s.u07.88
   node: sk.u07.videt
   gate: true
   forms:
@@ -1130,7 +1158,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u07.87
+- id: s.u07.89
   node: sk.u07.videt
   gate: true
   tags:
@@ -1147,7 +1175,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u07.88
+- id: s.u07.90
   node: sk.u07.videt
   gate: true
   tags:
@@ -1164,7 +1192,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u07.89
+- id: s.u07.91
   node: sk.u07.videt
   gate: true
   tags:

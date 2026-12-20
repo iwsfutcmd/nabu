@@ -331,6 +331,37 @@ sentences:
     status: draft
 - id: s.u16.31
   node: sk.u16.zamena
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    sk-Latn/standard:
+      text: Poznáš môjho brata?
+      tokens: [{surface: Poznáš, lexemes: [{lexeme: poznať, surface: Pozn, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: áš}]}, {surface: môjho, lexemes: [{lexeme: môj, base: true}, {lexeme: masc},
+            {lexeme: anim}, {lexeme: acc.sg}]}, {surface: brata, lexemes: [{lexeme: brat, base: true}, {lexeme: acc.sg}]}]
+      reverse: (Poznáš|Ty poznáš) môjho brata
+  translations:
+    en: Do you know my brother?
+  provenance:
+    author: llm:claude@sk-lessons-366
+    status: draft
+- id: s.u16.32
+  node: sk.u16.zamena
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    sk-Latn/standard:
+      text: Čo robíte?
+      tokens: [{surface: Čo, lexemes: [{lexeme: čo, base: true}, {lexeme: acc}]}, {surface: robíte, lexemes: [{lexeme: robiť, surface: rob, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: íte}]}]
+      reverse: Čo (robíte|vy robíte)
+  translations:
+    en: (What are you doing|What do you do)?
+  provenance:
+    author: llm:claude@sk-lessons-366
+    status: draft
+- id: s.u16.33
+  node: sk.u16.zamena
   gate: true
   forms:
     sk-Latn/standard:
@@ -342,7 +373,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u16.32
+- id: s.u16.34
   node: sk.u16.zamena
   gate: true
   forms:
@@ -356,7 +387,55 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u16.33
+- id: s.u16.35
+  node: sk.u16.zamena
+  gate: true
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    sk-Latn/standard:
+      text: Odbočíte doľava.
+      tokens: [{surface: Odbočíte, lexemes: [{lexeme: odbočiť, surface: Odboč, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: íte}]}, {surface: doľava, lexeme: doľava}]
+      reverse: Odbočíte doľava
+  translations:
+    en: You will turn left.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u16.36
+  node: sk.u16.zamena
+  gate: true
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    sk-Latn/standard:
+      text: Prosíte.
+      tokens: [{surface: Prosíte, lexemes: [{lexeme: prosiť, surface: Pros, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: íte}]}]
+      reverse: Prosíte
+  translations:
+    en: (You ask|You are asking).
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u16.37
+  node: sk.u16.zamena
+  gate: true
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    sk-Latn/standard:
+      text: Riadite auto.
+      tokens: [{surface: Riadite, lexemes: [{lexeme: riadiť, surface: Riad, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ite}]}, {surface: auto, lexemes: [{lexeme: auto, base: true}, {lexeme: acc.sg}]}]
+      reverse: Riadite auto
+  translations:
+    en: (You drive|You are driving) the car.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u16.38
   node: sk.u16.zamena
   gate: true
   forms:
@@ -370,7 +449,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u16.34
+- id: s.u16.39
   node: sk.u16.zamena
   gate: true
   forms:
@@ -384,7 +463,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u16.35
+- id: s.u16.40
   node: sk.u16.zamena
   gate: true
   forms:
@@ -397,7 +476,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u16.36
+- id: s.u16.41
   node: sk.u16.zamena
   gate: true
   forms:
@@ -411,21 +490,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u16.37
-  node: sk.u16.zamena
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Idem k jazeru.
-      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: k, lexeme: k}, {surface: jazeru, lexemes: [{lexeme: jazero, surface: jazer, base: true}, {
-              lexeme: dat.sg, surface: u}]}]
-      reverse: Idem k jazeru
-  translations:
-    en: (I'm|I am) going (to|towards) the lake.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.u16.38
+- id: s.u16.43
   node: sk.u16.zamena
   gate: true
   forms:
@@ -439,7 +504,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u16.39
+- id: s.u16.44
   node: sk.u16.zamena
   gate: true
   forms:
@@ -453,7 +518,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u16.40
+- id: s.u16.45
   node: sk.u16.zamena
   gate: true
   tags:
@@ -469,7 +534,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u16.41
+- id: s.u16.46
   node: sk.u16.zamena
   gate: true
   tags:
@@ -485,7 +550,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u16.42
+- id: s.u16.47
   node: sk.u16.zamena
   gate: true
   forms:
@@ -499,7 +564,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u16.43
+- id: s.u16.48
   node: sk.u16.zamena
   gate: true
   forms:
@@ -513,7 +578,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u16.44
+- id: s.u16.49
   node: sk.u16.zamena
   gate: true
   forms:
@@ -526,7 +591,55 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u16.45
+- id: s.u16.50
+  node: sk.u16.zamena
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    sk-Latn/standard:
+      text: Hľadám tvojho brata.
+      tokens: [{surface: Hľadám, lexemes: [{lexeme: hľadať, surface: Hľad, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: ám}]}, {surface: tvojho, lexemes: [{lexeme: tvoj, surface: tvoj, base: true},
+            {lexeme: masc}, {lexeme: anim}, {lexeme: acc.sg, surface: ho}]}, {surface: brata, lexemes: [{lexeme: brat, base: true}, {lexeme: acc.sg}]}]
+      reverse: Hľadám tvojho brata
+  translations:
+    en: (I'm|I am) looking for your brother.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u16.51
+  node: sk.u16.zamena
+  gate: true
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    sk-Latn/standard:
+      text: Hľadám vášho brata.
+      tokens: [{surface: Hľadám, lexemes: [{lexeme: hľadať, surface: Hľad, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: ám}]}, {surface: vášho, lexemes: [{lexeme: váš, surface: váš, base: true},
+            {lexeme: masc}, {lexeme: anim}, {lexeme: acc.sg, surface: ho}]}, {surface: brata, lexemes: [{lexeme: brat, base: true}, {lexeme: acc.sg}]}]
+      reverse: Hľadám vášho brata
+  translations:
+    en: (I'm|I am) looking for your brother.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u16.52
+  node: sk.u16.zamena
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Vidím môjho kamaráta.
+      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: môjho, lexemes: [{lexeme: môj, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: acc.sg}]},
+        {surface: kamaráta, lexemes: [{lexeme: kamarát, surface: kamarát, base: true}, {lexeme: acc.sg, surface: a}]}]
+      reverse: Vidím môjho kamaráta
+  translations:
+    en: I (see|can see) my friend.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u16.53
   node: sk.u16.zamena
   gate: true
   forms:
@@ -540,7 +653,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u16.46
+- id: s.u16.54
   node: sk.u16.zamena
   gate: true
   forms:
@@ -555,7 +668,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u16.47
+- id: s.u16.55
   node: sk.u16.zamena
   gate: true
   forms:
@@ -569,7 +682,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u16.48
+- id: s.u16.56
   node: sk.u16.zamena
   gate: true
   forms:
@@ -584,7 +697,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u16.49
+- id: s.u16.57
   node: sk.u16.zamena
   gate: true
   forms:
@@ -598,7 +711,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u16.50
+- id: s.u16.58
   node: sk.u16.zamena
   gate: true
   forms:
@@ -612,7 +725,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u16.51
+- id: s.u16.59
   node: sk.u16.zamena
   gate: true
   forms:
@@ -626,7 +739,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u16.52
+- id: s.u16.60
   node: sk.u16.zamena
   gate: true
   forms:
@@ -640,7 +753,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u16.53
+- id: s.u16.61
   node: sk.u16.zamena
   gate: true
   forms:
@@ -654,7 +767,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u16.54
+- id: s.u16.62
   node: sk.u16.zamena
   gate: true
   forms:
@@ -668,7 +781,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u16.55
+- id: s.u16.63
   node: sk.u16.zamena
   gate: true
   forms:
@@ -682,7 +795,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u16.56
+- id: s.u16.64
   node: sk.u16.zamena
   gate: true
   forms:
@@ -696,7 +809,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u16.57
+- id: s.u16.65
   node: sk.u16.zamena
   gate: true
   forms:
@@ -710,7 +823,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u16.58
+- id: s.u16.66
   node: sk.u16.zamena
   gate: true
   forms:
@@ -724,7 +837,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u16.59
+- id: s.u16.67
   node: sk.u16.zamena
   gate: true
   forms:
@@ -738,7 +851,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u16.60
+- id: s.u16.68
   node: sk.u16.zamena
   gate: true
   forms:
@@ -752,7 +865,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u16.61
+- id: s.u16.69
   node: sk.u16.zamena
   gate: true
   forms:
@@ -766,7 +879,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u16.62
+- id: s.u16.70
   node: sk.u16.zamena
   gate: true
   forms:
@@ -780,7 +893,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u16.63
+- id: s.u16.71
   node: sk.u16.zamena
   gate: true
   forms:
@@ -794,7 +907,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u16.64
+- id: s.u16.72
   node: sk.u16.zamena
   gate: true
   forms:
@@ -808,7 +921,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u16.65
+- id: s.u16.73
   node: sk.u16.zamena
   gate: true
   forms:
@@ -822,7 +935,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u16.66
+- id: s.u16.74
   node: sk.u16.zamena
   gate: true
   forms:
@@ -836,7 +949,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u16.67
+- id: s.u16.75
   node: sk.u16.zamena
   gate: true
   forms:
@@ -850,7 +963,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u16.68
+- id: s.u16.76
   node: sk.u16.zamena
   gate: true
   forms:
@@ -864,7 +977,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u16.69
+- id: s.u16.77
   node: sk.u16.zamena
   gate: true
   forms:
@@ -878,7 +991,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u16.70
+- id: s.u16.78
   node: sk.u16.zamena
   gate: true
   forms:
@@ -892,7 +1005,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u16.71
+- id: s.u16.79
   node: sk.u16.zamena
   gate: true
   forms:
@@ -906,7 +1019,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u16.72
+- id: s.u16.80
   node: sk.u16.zamena
   gate: true
   forms:
@@ -920,7 +1033,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u16.73
+- id: s.u16.81
   node: sk.u16.zamena
   gate: true
   forms:
@@ -934,7 +1047,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u16.74
+- id: s.u16.82
   node: sk.u16.zamena
   gate: true
   forms:
@@ -948,7 +1061,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u16.75
+- id: s.u16.83
   node: sk.u16.zamena
   gate: true
   forms:
@@ -962,7 +1075,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u16.76
+- id: s.u16.84
   node: sk.u16.zamena
   gate: true
   forms:
@@ -976,7 +1089,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u16.77
+- id: s.u16.85
   node: sk.u16.zamena
   gate: true
   tags:
@@ -993,7 +1106,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u16.78
+- id: s.u16.86
   node: sk.u16.zamena
   gate: true
   tags:
@@ -1010,7 +1123,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u16.79
+- id: s.u16.87
   node: sk.u16.zamena
   gate: true
   tags:
@@ -1027,7 +1140,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u16.80
+- id: s.u16.88
   node: sk.u16.zamena
   gate: true
   tags:
