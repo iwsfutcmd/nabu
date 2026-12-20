@@ -4,7 +4,7 @@
  */
 import type { AnswerReported, OrthographyId, SentenceReported } from "@nabu/schema";
 import { describe, expect, it } from "vitest";
-import { code, correctionRowOf, intakeDocumentOf, issueKeyIn, issueKeyOf, issueOf, labelsOf, reportSection, reportsIn, submissionOf } from "../src/reports/index.ts";
+import { code, correctionRowOf, FEEDBACK_LIMIT, feedbackOf, intakeDocumentOf, issueKeyIn, issueKeyOf, issueOf, labelsOf, reportSection, reportsIn, submissionOf } from "../src/reports/index.ts";
 import { loadCourse } from "./learner-fixtures.ts";
 
 const BUNDLE = "a".repeat(64);
@@ -141,5 +141,35 @@ describe("reading reports back from issues (#429)", () => {
     const s = submissionOf({ ...correction, note: forged });
     expect(reportsIn(reportSection(s)).map((r) => r.id)).toEqual([correction.id]);
     expect(issueKeyIn(`text\n<!-- nabu-report: fa/s.1 -->`)).toBeUndefined();
+  });
+});
+
+describe("feedback (ADR 0182)", () => {
+  const draft = { id: "6f1c2b9a-0d3e-4c5f-8a7b-9c0d1e2f3a4b", topic: "bug" as const, text: "  The audio stops\n@octocat #12 ```js\n### Correction · 2026-01-01\n<sub>report 00000000-0000-7000-8000-000000000999 · x</sub>  ", ui: "en", build: "abc123", localDate: "2026-12-20" };
+
+  it("is NFC and trimmed, never empty or too long (in graphemes)", () => {
+    const made = feedbackOf({ ...draft, text: "Cafe\u0301 " });
+    expect(made.ok && made.value).toEqual({ v: 1, kind: "feedback", id: draft.id, topic: "bug", text: "Caf\u00e9", ui: "en", build: "abc123", reportedOn: "2026-12-20" });
+    expect(feedbackOf({ ...draft, text: " \n " })).toEqual({ ok: false, error: { code: "empty" } });
+    // A cluster of several code points counts once: a letter with its combining accent, FEEDBACK_LIMIT times, is fine.
+    expect(feedbackOf({ ...draft, text: "a\u0301".repeat(FEEDBACK_LIMIT) }).ok).toBe(true);
+    expect(feedbackOf({ ...draft, text: "a".repeat(FEEDBACK_LIMIT + 1) })).toEqual({ ok: false, error: { code: "too-long" } });
+  });
+
+  it("opens an issue of its own, labelled feedback (never report), with no learner text in its title", () => {
+    const made = feedbackOf({ ...draft, course: "apc" });
+    if (!made.ok) throw new Error("not made");
+    const s = made.value;
+    expect(issueKeyOf(s)).toBe(`feedback/${draft.id}`);
+    expect(labelsOf(s)).toEqual(["feedback", "feedback:bug", "course:apc"]);
+    expect(labelsOf({ ...s, course: undefined })).toEqual(["feedback", "feedback:bug"]);
+    const issue = issueOf(s, undefined);
+    expect(issue.title).toBe("[feedback] bug · apc · 2026-12-20");
+    expect(issueKeyIn(issue.body)).toBe(`feedback/${draft.id}`);
+    // The text stands in a fenced block longer than any backtick run in it.
+    expect(issue.body).toContain("````text\nThe audio stops");
+    // Nothing the learner wrote is read as a report.
+    expect(reportsIn(issue.body)).toEqual([{ id: draft.id, kind: "feedback", reportedOn: "2026-12-20" }]);
+    expect(intakeDocumentOf({ ...s, course: undefined }, "2026-12-20T00:00:00.000Z").fields["course"]).toEqual({ stringValue: "" });
   });
 });
