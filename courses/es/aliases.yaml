@@ -2219,7 +2219,11 @@ aliases:
   sense:gustar: {part: 'lexeme:gustar'}
   sense:mucho: {part: 'lexeme:mucho'}
   sense:plátano: {part: 'lexeme:plátano'}
-  sense:maduro: {part: 'lexeme:maduro'}
+  sense:maduro:  # split 2026-12-20 (#293): ripe, the adjective; the story's maduros, the dish (maduro.noun)
+    part: 'lexeme:maduro'
+    byItem:
+      es.story.u04#2: ['lexeme:maduro.noun']
+      es.story.u04#3: ['lexeme:maduro.noun']
   sense:tostón: {part: 'lexeme:tostón'}
   sense:querer: {part: 'lexeme:querer'}
   sense:agua: {part: 'lexeme:agua'}
