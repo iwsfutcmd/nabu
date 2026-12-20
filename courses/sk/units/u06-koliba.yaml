@@ -175,7 +175,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Idem s tebou.
-      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: s, lexeme: s}, {surface: tebou, lexemes: [{lexeme: ty, base: true}, {lexeme: ins}]}]
+      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: s, lexeme: s}, {surface: tebou, lexemes: [{lexeme: ty, base: true, feats: {PrepCase: Pre}}, {lexeme: ins}]}]
       reverse: (Idem|Ja idem) s (tebou|vami)
   translations:
     en: |-
@@ -195,7 +195,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Ideš so mnou?
-      tokens: [{surface: Ideš, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: so, lexeme: s}, {surface: mnou, lexemes: [{lexeme: ja, base: true}, {lexeme: ins}]}]
+      tokens: [{surface: Ideš, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: so, lexeme: s}, {surface: mnou, lexemes: [{lexeme: ja, base: true, feats: {PrepCase: Pre}}, {lexeme: ins}]}]
       reverse: (Ideš|Ty ideš|Idete|Vy idete) so mnou
   translations:
     en: |-
@@ -701,20 +701,6 @@ sentences:
   gate: true
   forms:
     sk-Latn/standard:
-      text: Som tu s Tóthovou.
-      tokens: [{surface: Som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: tu, lexeme: tu}, {surface: s, lexeme: s}, {surface: Tóthovou, lexemes: [{lexeme: tóthová, surface: Tóthov,
-              base: true}, {lexeme: ins.sg, surface: ou}]}]
-      reverse: Som tu s Tóthovou
-  translations:
-    en: (I'm|I am) here with Tóthová.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.u06.62
-  node: sk.u06.pozvat
-  gate: true
-  forms:
-    sk-Latn/standard:
       text: Som tu s Angličanom.
       tokens: [{surface: Som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: tu, lexeme: tu}, {surface: s, lexeme: s}, {surface: Angličanom, lexemes: [{lexeme: angličan,
               surface: Angličan, base: true}, {lexeme: ins.sg, surface: om}]}]
@@ -724,7 +710,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u06.63
+- id: s.u06.62
   node: sk.u06.pozvat
   gate: true
   forms:
@@ -738,7 +724,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u06.64
+- id: s.u06.63
   node: sk.u06.pozvat
   gate: true
   forms:
@@ -753,7 +739,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u06.65
+- id: s.u06.64
   node: sk.u06.pozvat
   gate: true
   forms:
@@ -767,7 +753,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u06.66
+- id: s.u06.65
   node: sk.u06.pozvat
   gate: true
   forms:
@@ -781,7 +767,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u06.67
+- id: s.u06.66
   node: sk.u06.pozvat
   gate: true
   forms:
@@ -795,7 +781,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u06.68
+- id: s.u06.67
   node: sk.u06.pozvat
   gate: true
   forms:
@@ -809,7 +795,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u06.69
+- id: s.u06.68
   node: sk.u06.pozvat
   gate: true
   forms:
@@ -823,7 +809,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u06.70
+- id: s.u06.69
   node: sk.u06.pozvat
   gate: true
   forms:
@@ -837,7 +823,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u06.71
+- id: s.u06.70
   node: sk.u06.pozvat
   gate: true
   forms:
@@ -850,7 +836,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u06.72
+- id: s.u06.71
   node: sk.u06.pozvat
   gate: true
   forms:
@@ -863,7 +849,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u06.73
+- id: s.u06.72
   node: sk.u06.pozvat
   gate: true
   forms:
@@ -877,7 +863,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u06.74
+- id: s.u06.73
   node: sk.u06.pozvat
   gate: true
   forms:
@@ -891,7 +877,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u06.75
+- id: s.u06.74
   node: sk.u06.pozvat
   gate: true
   forms:
@@ -905,7 +891,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u06.76
+- id: s.u06.75
   node: sk.u06.pozvat
   gate: true
   forms:
@@ -919,7 +905,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u06.77
+- id: s.u06.76
   node: sk.u06.pozvat
   gate: true
   forms:
@@ -933,7 +919,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u06.78
+- id: s.u06.77
   node: sk.u06.pozvat
   gate: true
   forms:
@@ -947,7 +933,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u06.79
+- id: s.u06.78
   node: sk.u06.pozvat
   gate: true
   forms:
@@ -961,7 +947,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u06.80
+- id: s.u06.79
   node: sk.u06.pozvat
   gate: true
   forms:
@@ -975,7 +961,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u06.81
+- id: s.u06.80
   node: sk.u06.pozvat
   gate: true
   forms:
@@ -989,7 +975,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u06.82
+- id: s.u06.81
   node: sk.u06.pozvat
   gate: true
   forms:
@@ -1004,7 +990,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u06.83
+- id: s.u06.82
   node: sk.u06.pozvat
   gate: true
   forms:
@@ -1019,7 +1005,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u06.84
+- id: s.u06.83
   node: sk.u06.pozvat
   gate: true
   forms:
@@ -1034,7 +1020,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u06.85
+- id: s.u06.84
   node: sk.u06.pozvat
   gate: true
   forms:
@@ -1049,7 +1035,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u06.86
+- id: s.u06.85
   node: sk.u06.pozvat
   gate: true
   forms:
@@ -1063,7 +1049,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u06.87
+- id: s.u06.86
   node: sk.u06.pozvat
   gate: true
   forms:
@@ -1077,7 +1063,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u06.88
+- id: s.u06.87
   node: sk.u06.pozvat
   gate: true
   forms:
@@ -1091,7 +1077,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u06.89
+- id: s.u06.88
   node: sk.u06.pozvat
   gate: true
   forms:
@@ -1105,7 +1091,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u06.90
+- id: s.u06.89
   node: sk.u06.pozvat
   gate: true
   forms:
@@ -1119,7 +1105,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u06.91
+- id: s.u06.90
   node: sk.u06.pozvat
   gate: true
   forms:
@@ -1133,7 +1119,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u06.92
+- id: s.u06.91
   node: sk.u06.pozvat
   gate: true
   forms:
@@ -1147,7 +1133,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u06.93
+- id: s.u06.92
   node: sk.u06.pozvat
   gate: true
   forms:
@@ -1158,6 +1144,20 @@ sentences:
       reverse: Samko chce piť pivo
   translations:
     en: Samko wants to drink beer.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u06.93
+  node: sk.u06.pozvat
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Lucka je doma so mnou.
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: doma, lexeme: doma},
+        {surface: so, lexeme: s}, {surface: mnou, lexemes: [{lexeme: ja, base: true, feats: {PrepCase: Pre}}, {lexeme: ins}]}]
+      reverse: Lucka je doma so mnou
+  translations:
+    en: Lucka is (at home|home) with me.
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
@@ -1488,6 +1488,34 @@ sentences:
   gate: true
   forms:
     sk-Latn/standard:
+      text: Lucka je doma s ním.
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: doma, lexeme: doma},
+        {surface: s, lexeme: s}, {surface: ním, lexemes: [{lexeme: 'on', base: true, feats: {Number: Sing, Animacy: Anim, PrepCase: Pre}}, {lexeme: ins}]}]
+      reverse: Lucka je doma s ním
+  translations:
+    en: Lucka is (at home|home) with him.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u06.119
+  node: sk.u06.pozvat
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Lucka je doma s ňou.
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: doma, lexeme: doma},
+        {surface: s, lexeme: s}, {surface: ňou, lexemes: [{lexeme: ona, base: true, feats: {Number: Sing, PrepCase: Pre}}, {lexeme: ins}]}]
+      reverse: Lucka je doma s ňou
+  translations:
+    en: Lucka is (at home|home) with her.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u06.120
+  node: sk.u06.pozvat
+  gate: true
+  forms:
+    sk-Latn/standard:
       text: Lopta je pod stolom.
       tokens: [{surface: Lopta, lexemes: [{lexeme: lopta, surface: Lopt, base: true}, {lexeme: nom.sg, surface: a}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
         {surface: pod, lexeme: pod}, {surface: stolom, lexemes: [{lexeme: stôl, base: true}, {lexeme: ins.sg}]}]
@@ -1497,7 +1525,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u06.119
+- id: s.u06.121
   node: sk.u06.pozvat
   gate: true
   forms:
@@ -1511,7 +1539,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u06.121
+- id: s.u06.123
   node: sk.u06.pozvat
   gate: true
   forms:
@@ -1525,75 +1553,63 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u06.122
-  node: sk.u06.pozvat
-  gate: true
-  tags:
-  - persons:
-      addressee: sg
-  forms:
-    sk-Latn/standard:
-      text: Lucka je doma s tebou.
-      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: doma, lexeme: doma},
-        {surface: s, lexeme: s}, {surface: tebou, lexemes: [{lexeme: ty, base: true}, {lexeme: ins}]}]
-      reverse: Lucka je doma s tebou
-  translations:
-    en: Lucka is (at home|home) with you.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.u06.123
-  node: sk.u06.pozvat
-  gate: true
-  tags:
-  - persons:
-      addressee: sg
-  forms:
-    sk-Latn/standard:
-      text: Samko je doma s tebou.
-      tokens: [{surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: doma, lexeme: doma},
-        {surface: s, lexeme: s}, {surface: tebou, lexemes: [{lexeme: ty, base: true}, {lexeme: ins}]}]
-      reverse: Samko je doma s tebou
-  translations:
-    en: Samko is (at home|home) with you.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
 - id: s.u06.124
   node: sk.u06.pozvat
   gate: true
-  tags:
-  - persons:
-      addressee: sg
   forms:
     sk-Latn/standard:
-      text: Simona je doma s tebou.
-      tokens: [{surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: doma, lexeme: doma},
-        {surface: s, lexeme: s}, {surface: tebou, lexemes: [{lexeme: ty, base: true}, {lexeme: ins}]}]
-      reverse: Simona je doma s tebou
+      text: Samko je doma so mnou.
+      tokens: [{surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: doma, lexeme: doma},
+        {surface: so, lexeme: s}, {surface: mnou, lexemes: [{lexeme: ja, base: true, feats: {PrepCase: Pre}}, {lexeme: ins}]}]
+      reverse: Samko je doma so mnou
   translations:
-    en: Simona is (at home|home) with you.
+    en: Samko is (at home|home) with me.
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
 - id: s.u06.125
   node: sk.u06.pozvat
   gate: true
-  tags:
-  - persons:
-      addressee: sg
   forms:
     sk-Latn/standard:
-      text: Dominik je doma s tebou.
-      tokens: [{surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: doma, lexeme: doma},
-        {surface: s, lexeme: s}, {surface: tebou, lexemes: [{lexeme: ty, base: true}, {lexeme: ins}]}]
-      reverse: Dominik je doma s tebou
+      text: Simona je doma so mnou.
+      tokens: [{surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: doma, lexeme: doma},
+        {surface: so, lexeme: s}, {surface: mnou, lexemes: [{lexeme: ja, base: true, feats: {PrepCase: Pre}}, {lexeme: ins}]}]
+      reverse: Simona je doma so mnou
   translations:
-    en: Dominik is (at home|home) with you.
+    en: Simona is (at home|home) with me.
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
 - id: s.u06.126
+  node: sk.u06.pozvat
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Dominik je doma so mnou.
+      tokens: [{surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: doma, lexeme: doma},
+        {surface: so, lexeme: s}, {surface: mnou, lexemes: [{lexeme: ja, base: true, feats: {PrepCase: Pre}}, {lexeme: ins}]}]
+      reverse: Dominik je doma so mnou
+  translations:
+    en: Dominik is (at home|home) with me.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u06.127
+  node: sk.u06.pozvat
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Liam je doma so mnou.
+      tokens: [{surface: Liam, lexemes: [{lexeme: liam, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: doma, lexeme: doma},
+        {surface: so, lexeme: s}, {surface: mnou, lexemes: [{lexeme: ja, base: true, feats: {PrepCase: Pre}}, {lexeme: ins}]}]
+      reverse: Liam je doma so mnou
+  translations:
+    en: Liam is (at home|home) with me.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u06.128
   node: sk.u06.pozvat
   gate: true
   forms:
@@ -1607,7 +1623,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u06.127
+- id: s.u06.129
   node: sk.u06.pozvat
   gate: true
   forms:
@@ -1621,7 +1637,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u06.128
+- id: s.u06.130
   node: sk.u06.pozvat
   gate: true
   forms:
@@ -1635,7 +1651,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u06.129
+- id: s.u06.131
   node: sk.u06.pozvat
   gate: true
   forms:
@@ -1649,7 +1665,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u06.130
+- id: s.u06.132
   node: sk.u06.pozvat
   gate: true
   forms:
@@ -1663,7 +1679,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u06.131
+- id: s.u06.133
   node: sk.u06.pozvat
   gate: true
   forms:
@@ -1677,7 +1693,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u06.132
+- id: s.u06.134
   node: sk.u06.pozvat
   gate: true
   forms:
@@ -1691,7 +1707,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u06.133
+- id: s.u06.135
   node: sk.u06.pozvat
   gate: true
   forms:
@@ -1705,7 +1721,24 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u06.134
+- id: s.u06.136
+  node: sk.u06.pozvat
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    sk-Latn/standard:
+      text: Lucka je doma s tebou.
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: doma, lexeme: doma},
+        {surface: s, lexeme: s}, {surface: tebou, lexemes: [{lexeme: ty, base: true, feats: {PrepCase: Pre}}, {lexeme: ins}]}]
+      reverse: Lucka je doma s tebou
+  translations:
+    en: Lucka is (at home|home) with you.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u06.137
   node: sk.u06.pozvat
   gate: true
   tags:
@@ -1722,7 +1755,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u06.135
+- id: s.u06.138
   node: sk.u06.pozvat
   gate: true
   forms:
@@ -1736,7 +1769,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u06.136
+- id: s.u06.139
   node: sk.u06.pozvat
   gate: true
   forms:
@@ -1750,7 +1783,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u06.137
+- id: s.u06.140
   node: sk.u06.pozvat
   gate: true
   forms:
@@ -1764,7 +1797,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u06.138
+- id: s.u06.141
   node: sk.u06.pozvat
   gate: true
   forms:
@@ -1778,7 +1811,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u06.139
+- id: s.u06.142
   node: sk.u06.pozvat
   gate: true
   forms:
@@ -1792,7 +1825,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u06.140
+- id: s.u06.143
   node: sk.u06.pozvat
   gate: true
   forms:
@@ -1806,7 +1839,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u06.141
+- id: s.u06.144
   node: sk.u06.pozvat
   gate: true
   forms:
@@ -1820,7 +1853,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u06.142
+- id: s.u06.145
   node: sk.u06.pozvat
   gate: true
   forms:

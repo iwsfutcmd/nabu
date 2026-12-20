@@ -653,9 +653,9 @@ export interface PhraseSwap {
  * lexemes, and the one merge across words makes the head mark the new values (kättim for män, kättilär for ular).
  * Only a word that depends on a head marking something for it, in a phrase with no reflexive (a role's `binding`
  * `reflexive`, else UD Reflex=Yes: its antecedent, perhaps in a clause above, the merge does not join yet); never a
- * first or second person of the person and number of a personal pronoun that is no head's dependent in its clause (an
- * object: it would need a reflexive; `clausesOf`, where a role states `binding`, else the whole phrase) where the base
- * was not one already; never a clitic (a lexeme with `on`) for a free word or a free word for a clitic; a lexeme the
+ * first person, in either number, where a first-person personal pronoun is no head's dependent in its clause (an
+ * object: we are I and others, so it would need a reflexive; `clausesOf`, where a role states `binding`, else the
+ * whole phrase) and the base was not a first person already (ADR 0183: a second person may be another addressee); never a clitic (a lexeme with `on`) for a free word or a free word for a clitic; a lexeme the
  * merge refuses there is left out. In the lexicon's order. The words are a phrase whole, with their relations (the course's, or those `findHeads` found).
  */
 export const swapsAt = (lang: CompiledLanguage, words: readonly PhraseWord[], n: number, options: Pick<RealiseOptions, "blocking" | "pinned" | "spellings"> = {}): Result<readonly PhraseSwap[], PhraseError> => {
@@ -713,16 +713,18 @@ export const swapsAt = (lang: CompiledLanguage, words: readonly PhraseWord[], n:
       const sides = new Set([e, ...counterpartsOf(lang, e)].map((l) => { const v = valueOf(l, to); return v !== undefined && only.includes(v); }));
       return sides.size > 1;
     });
-  // Binding (issues #104, #118): a first or second person (UD Person 1, 2: the speaker, the one spoken to) names one
-  // referent, so a subject of the same person and number as a personal pronoun that is no head's dependent in its
-  // clause (an object, a postposition's complement: chg män sän učun kälämän) would be that pronoun's antecedent, which
-  // needs a reflexive (özüŋ učun) the merge does not make. Such a lexeme is not put in. A third person names anyone
-  // (ular ular bilä kätädurlar: they left with them). Where the language states `binding`, the domain is the swapped
-  // word's clause (`clausesOf`) and the pronouns those of a binding part of speech: män mundä, ammā män anda·män is
-  // made, its first män in another clause. Unstated, the phrase stands for the clause, every pronoun counted.
+  // Binding (issues #104, #118, #307; ADR 0183): the first person (UD Person 1) names the speaker, one referent in
+  // either number (we are I and others), so a first-person subject beside a first-person personal pronoun that is no
+  // head's dependent in its clause (an object, a postposition's complement: chg ul män učun kälür) would include that
+  // pronoun's referent, which needs a reflexive (özüm učun) the merge does not make: *we will tell me*, *I will tell
+  // us*. Such a lexeme is not put in. A second person may be another addressee (you, pointing, hit you, pointing at
+  // someone else: siz sän učun kälürsiz), and a third person names anyone (ular ular bilä kätädurlar): neither is
+  // refused. Where the language states `binding`, the domain is the swapped word's clause (`clausesOf`) and the
+  // pronouns those of a binding part of speech: män mundä, ammā män anda·män is made, its first män in another clause.
+  // Unstated, the phrase stands for the clause, every pronoun counted.
   const deictic = (l: Lexeme): string | undefined => {
     const feats = lang.own.get(l.id) ?? l.feats ?? {};
-    return feats["PronType"] === "Prs" && (feats["Person"] === "1" || feats["Person"] === "2") ? `${feats["Person"]}|${feats["Number"] ?? ""}` : undefined;
+    return feats["PronType"] === "Prs" && feats["Person"] === "1" ? "1" : undefined;
   };
   const clauses = binders.length === 0 ? undefined : clausesOf(lang, words);
   const domain = clauses === undefined ? words : words.filter((w) => clauses.get(w.n) === clauses.get(n));
@@ -741,7 +743,7 @@ export const swapsAt = (lang: CompiledLanguage, words: readonly PhraseWord[], n:
     // me, te) never takes the place of one that does not (nosotros, yo), nor the other way (es #49: Nos volvimos).
     if ((other.on === undefined) !== (entry.on === undefined)) continue;
     // Only a swap that makes the coreference: one the sentence has already (jv kula … rencang kula, my friend) is its
-    // author's, kept with a subject of the same person and number (kula → aku).
+    // author's, kept with a first-person subject in either number (kula → aku).
     const referent = deictic(other);
     if (referent !== undefined && bound.has(referent) && referent !== deictic(entry)) continue;
     const crosses = honour.filter((h) => {
