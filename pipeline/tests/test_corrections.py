@@ -511,6 +511,29 @@ def test_what_cannot_be_applied_is_listed_with_why_and_where(
     assert "### Not applied" in text
 
 
+def test_a_composed_sentence_is_listed_with_its_source_never_applied(
+    courses: Path, core_cli: CoreCli
+) -> None:
+    """A report of a sentence the rules composed (ADR 0171) has no unit text to edit: it is named
+    as composed, at the sentence it was made from, with the learner's note and suggestion."""
+    shown = {"forms": {FA: {"text": "سلام مریم!"}}}
+    suggestion = {"forms": {FA: {"text": "سلام علی!"}}}
+    rows = [
+        row("fa", "s.6.c1-ali", shown, suggestion, notes=["this swap is ungrammatical"]),
+        row("fa", "s.9999.c1-ali", shown, {}, notes=["no source"]),
+    ]
+    before = unit(courses, "fa")
+    outcome = apply(rows, courses, core_cli)
+    assert not outcome.applied and not outcome.files
+    assert unit(courses, "fa") == before
+    first, second = outcome.skipped
+    assert first.reason.startswith("a sentence the rules composed from s.6 (ADR 0171)")
+    assert first.where == "courses/fa/units/intro.yaml:71"
+    assert second.reason == "s.9999.c1-ali is not in the course source"
+    text = summary(outcome)
+    assert "this swap is ungrammatical" in text and "سلام علی!" in text
+
+
 def test_the_command_writes_checks_compiles_and_summarizes(courses: Path, tmp_path: Path) -> None:
     export = tmp_path / "corrections.jsonl"
     shown = {"forms": {"uz-Latn/standard": {"text": "Rahmat!"}}, "translation": "Thank you!"}
