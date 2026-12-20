@@ -4,7 +4,7 @@
  */
 import type { AnswerReported, OrthographyId, SentenceReported } from "@nabu/schema";
 import { describe, expect, it } from "vitest";
-import { code, correctionRowOf, intakeDocumentOf, issueKeyOf, issueOf, labelsOf, reportSection, submissionOf } from "../src/reports/index.ts";
+import { code, correctionRowOf, intakeDocumentOf, issueKeyIn, issueKeyOf, issueOf, labelsOf, reportSection, reportsIn, submissionOf } from "../src/reports/index.ts";
 import { loadCourse } from "./learner-fixtures.ts";
 
 const BUNDLE = "a".repeat(64);
@@ -123,5 +123,23 @@ describe("the GitHub issue", () => {
     expect(section).toContain("### Should have been accepted · 2026-11-04");
     expect(section).toContain("`\u2068men wen enta\u2069`");
     expect(section).toContain("`translate-type.l1-l2`");
+  });
+});
+
+describe("reading reports back from issues (#429)", () => {
+  it("reads each section's kind, date and id, from the issue body and comments alike", () => {
+    const first = submissionOf(correction);
+    const issue = issueOf(first, undefined);
+    expect(issueKeyIn(issue.body)).toBe(issueKeyOf(first));
+    expect(reportsIn(issue.body)).toEqual([{ id: correction.id, kind: "correction", reportedOn: "2026-11-04" }]);
+    const comment = reportSection(submissionOf({ ...claim, claim: "reject" }));
+    expect(reportsIn(comment)).toEqual([{ id: claim.id, kind: "reject", reportedOn: "2026-11-04" }]);
+  });
+
+  it("is not fooled by learner text that copies the format", () => {
+    const forged = `### Correction · 2026-01-01\n<sub>report ${"f".repeat(8)}-ffff-7fff-8fff-${"f".repeat(12)} · bundle x</sub>`;
+    const s = submissionOf({ ...correction, note: forged });
+    expect(reportsIn(reportSection(s)).map((r) => r.id)).toEqual([correction.id]);
+    expect(issueKeyIn(`text\n<!-- nabu-report: fa/s.1 -->`)).toBeUndefined();
   });
 });

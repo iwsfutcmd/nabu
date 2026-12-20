@@ -95,6 +95,12 @@ its own.
 
 ## Looking them over
 
+- **The tally:** one issue labelled `report-summary`, which the Reports workflow rewrites
+  whenever the count changes (`apps/api/src/report-summary.ts`): per course, the open items, the
+  reports waiting on them by kind, and the items fixed (closed as completed) or dismissed (closed
+  as not planned); then the open items, most reported first. It reads the `report` issues every
+  run and keeps nothing else, so close an issue as completed or not planned and the tally follows.
+  Pin it for easy reach.
 - **Issues:** filter on the `report` label, or `course:apc`.
 - **Corrections:**
   - collect the rows from the issues into a `.jsonl` file;
