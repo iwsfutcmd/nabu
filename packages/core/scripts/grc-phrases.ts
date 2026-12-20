@@ -339,7 +339,7 @@ const FOUND = [
   ["s.01.22", "*ego,nom *eimi,pres,1sg", "a pronoun subject before its verb"],
   [
     "s.10.27",
-    "*ego,nom de hosper oun ou *oida,pres,1sg oude *oiomai,pres,1sg",
+    "*ego,nom de hosper oun ou *oida,perf,1sg oude *oiomai,pres,1sg",
     "a subject two verbs would take: unsettled",
   ],
   [
