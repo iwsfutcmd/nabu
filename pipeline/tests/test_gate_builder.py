@@ -561,6 +561,9 @@ hemera+nom.sg ou eimi+pres+3sg . | It is not day.
 nyx+nom.sg eimi+pres+3sg kai hemera+nom.sg . | There is night and day.
 eimi+pres+3sg nyx+nom.sg . | It is night.
 kai ou hemera+nom.sg . | And not day.
+ou eimi+pres+1sg . | I am not.
+hemera+nom.sg de eti eimi+pres+3sg . | But it is still day.
+nyx+nom.sg de eimi+pres+3sg . | But it is night.
 """
 
 
@@ -590,7 +593,14 @@ def test_grc_lines_take_graves_enclitic_accents_and_attic_readings(
         "νύξ ἐστι καὶ ἡμέρα.",
         "ἔστι νύξ.",
         "καὶ οὐχ ἡμέρα.",
+        # CGCG 24.39 (#355): an unaccented proclitic takes an acute before an enclitic.
+        "οὔκ εἰμι.",
+        # Elision (#339): δέ before a vowel; a reverse set takes the full form too; a two-syllable
+        # enclitic after an elided word keeps its acute (24.41).
+        "ἡμέρα δ’ ἔτι ἐστίν.",
+        "νὺξ δ’ ἐστίν.",
     ]
+    assert forms[6]["reverse"].split("\n") == ["ἡμέρα δ’ ἔτι ἐστίν", "ἡμέρα δὲ ἔτι ἐστίν"]
     readings = [[t.get("readings", {}).get("attic") for t in f["tokens"]] for f in forms]
     assert readings[2] == ["νῠ́ξ", "ἐστῐ", "καὶ", "ἡμέρᾱ"]
     assert readings[3] == ["ἔστῐ", "νῠ́ξ"]

@@ -43,8 +43,10 @@ its spelling, which also reads each new word (nabu.audio.pointing; a draft, REVI
 Where the profile states `writing.beside` (grc's sandhi), each word is then written as its
 neighbours call for (`Words.sandhi`): of core's spellings of it, the one taking the `beside`
 variations whose entries hold there; a word the course writes so is copied, else made afresh.
-A new word's readings in a scheme the course's tokens pin that states its own `spell` (grc's
-attic) are spelled by it (core-cli `spell` with `scheme`), taking the same variations.
+A variation whose entry is `optional` (grc's elision) is written, and the reverse set also takes
+the line written without it (ἀλλὰ ἐγώ beside ἀλλ’ ἐγώ). A new word's readings in a scheme the
+course's tokens pin that states its own `spell` (grc's attic) are spelled by it (core-cli `spell`
+with `scheme`), taking the same variations.
 """
 
 from __future__ import annotations
@@ -379,21 +381,25 @@ def unmarked(profile: OrthographyProfile, text: str) -> str:
 
 
 def reversed_line(
-    profile: OrthographyProfile, orth: str, words: Sequence[Word], tokens: Sequence[Token]
+    profile: OrthographyProfile,
+    orth: str,
+    words: Sequence[Word],
+    tokens: Sequence[Token],
+    unvaried: bool = False,
 ) -> str:
     """A wording as a reverse set writes it: where the course's text carries its vowel marks
     (hbo), each word as its text writes it, without them (issue #370: the text's letters, never
-    the plain spelling core gives, which may write a vowel letter the text leaves out)."""
-    return assemble(
-        profile,
-        words,
-        [
-            unmarked(profile, str(t.by_orth[orth]["surface"]))
-            if orth in t.plain
-            else str(t.by_orth[orth]["surface"])
-            for t in tokens
-        ],
-    ).text
+    the plain spelling core gives, which may write a vowel letter the text leaves out). With
+    `unvaried`, each word that took an `optional` sandhi variation written without it (grc's
+    elision: ἀλλὰ for ἀλλ’, #339)."""
+
+    def surface(t: Token) -> str:
+        if unvaried and orth in t.unvaried:
+            return t.unvaried[orth]
+        written = str(t.by_orth[orth]["surface"])
+        return unmarked(profile, written) if orth in t.plain else written
+
+    return assemble(profile, words, [surface(t) for t in tokens]).text
 
 
 def unpunctuated(text: str) -> str:
@@ -437,6 +443,9 @@ class Token:
     reading_spellings: dict[str, dict[str, dict[str, Any]]] = field(default_factory=lambda: {})
     #: What core realised (its lexemes as listed, its form, its result): to write it again.
     made: tuple[list[dict[str, Any]], str, dict[str, Any]] | None = None
+    #: Orthography → the word written without the `optional` sandhi variations it took there
+    #: (grc's elision): what its reverse set also takes.
+    unvaried: dict[str, str] = field(default_factory=lambda: {})
 
 
 @dataclass
@@ -1272,10 +1281,20 @@ class Words:
             e and not (c is not None and orthotone & set(c[1]))
             for e, c in zip(own, chose, strict=True)
         ]
+        optional = {e.take for e in entries if e.optional}
         for t, takes in zip(tokens, wanted(settled), strict=True):
             picked = _choose(t.spellings.get(orth), takes, ids)
+            t.unvaried.pop(orth, None)
             if picked is not None:
                 self._write(orth, t, picked[0], picked[1], ids)
+                if optional & set(picked[1]):
+                    # The word without them is right too (grc's elision, #339): the reverse set
+                    # takes the line so written.
+                    plain = _choose(
+                        t.spellings.get(orth), [x for x in takes if x not in optional], ids
+                    )
+                    if plain is not None and plain[0] != picked[0]:
+                        t.unvaried[orth] = plain[0]
 
     def _write(self, orth: str, t: Token, surface: str, by: Sequence[str], ids: set[str]) -> None:
         """The token written `surface` (core's spelling with the variations `by`) in `orth`: as
@@ -1586,6 +1605,11 @@ def build(
             keep = orth in course.keeps_marks
             first = reversed_line(profile, orth, ws, ts_here)
             reverse = [first if keep else unpunctuated(first)]
+            if any(orth in t.unvaried for t in ts_here):
+                plain = reversed_line(profile, orth, ws, ts_here, unvaried=True)
+                plain = plain if keep else unpunctuated(plain)
+                if plain not in reverse:
+                    reverse.append(plain)
             for other in others:
                 alt = reversed_line(
                     profile, orth, [w for w, _ in other[orth]], [tk for _, tk in other[orth]]

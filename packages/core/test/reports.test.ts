@@ -106,6 +106,17 @@ describe("the GitHub issue", () => {
     expect(issue.body).not.toContain("Accepted answers");
   });
 
+  it("a composed sentence's issue says what it was made from and the swap, with its accept set (ADR 0171)", () => {
+    const apc = loadCourse("apc");
+    const made = apc.units.flatMap((u) => u.composed ?? [])[0];
+    if (made === undefined) throw new Error("apc composes sentences");
+    const s = submissionOf({ ...correction, course: "apc", orthography: "apc-Arab/standard" as OrthographyId, item: made.id, shown: { forms: {} }, correction: {}, note: "ungrammatical" });
+    const issue = issueOf(s, apc);
+    expect(issue.body).toContain(`composed from **${made.from}** (ADR 0171): a ${made.swap.kind} swap`);
+    expect(issue.body).toContain("Accepted answers in apc-Arab/standard");
+    expect(issue.body).not.toContain("The current bundle has no");
+  });
+
   it("says so when the bundle no longer has the item", () => {
     const issue = issueOf(submissionOf({ ...correction, item: "s.gone" }), loadCourse("fa"));
     expect(issue.body).toContain("The current bundle has no s.gone in fa");

@@ -24,25 +24,33 @@ writing:
   #  - grave: a final acute before another word, not an enclitic and with no mark between (24.2).
   #  - enclitic: a word with an acute on its third syllable from the end, or a circumflex on its second, takes a second
   #    acute before an enclitic (24.38).
-  #  - accented: a proclitic or an enclitic takes its acute before an enclitic (εἴ τις, ἐστί τις: 24.37); an enclitic
+  #  - accented: a proclitic or an enclitic takes its acute before an enclitic (εἴ τις, οὔκ ἐσμεν, ἐστί τις: 24.38-24.39;
+  #    the enclitic after a proclitic stays unaccented, #355); an enclitic
   #    first in its clause, or after a word with an acute on its second syllable from the end (λόγου ἐστίν, 24.38:
   #    every enclitic the course writes with the notation's grave has two syllables); a proclitic at a pause (οὔ).
   #  - esti: ἔστι(ν) first in its clause, or after οὐ(κ), μή, καί, ἀλλά, εἰ (24.34 n.1), no enclitic then
   #    (`orthotone`). Entries stated first win where two take variations of one place (ἔστι over ἐστί, οὐκ over οὔ).
   #  - ouk, oukh: οὐκ before a smooth breathing, οὐχ before a rough one; ek: ἐξ before a vowel (1.42).
   #  - nu: the movable ν left out before a consonant (1.39); written before a vowel and at a pause.
-  # Elision is left as the course writes it: the builder never elides.
+  #  - elision (1.34-1.36, 24.40-24.41): a final short vowel elided before a vowel, where Attic prose editions elide it:
+  #    ἀλλά, δέ, γε, τε, οὐδέ, μηδέ, οὔτε, μήτε and the prepositions that elide (never περί, πρό, ὅτι; 1.36), before a
+  #    smooth breathing; before a rough one only those whose consonant takes no aspirate (ἀφ’, καθ’ are not spelled).
+  #    `optional`: a builder's reverse set takes the full form too (the owner, 2026-12-20, #339). A two-syllable
+  #    enclitic after an elided word keeps its acute (24.41: δ’ ἐσμέν).
   beside:
     - { take: esti, orthotone: true, previous: { word: false } }
     - { take: esti, orthotone: true, previous: { matches: "^(ου\u0313|μη\u0301|και\u0301|α\u0313λλα\u0301|ει\u0313)$" } }
     - { take: ouk, next: { matches: "^[αεηιουωΑΕΗΙΟΥΩ]{1,2}\u0313" } }
     - { take: oukh, next: { matches: "^[αεηιουωΑΕΗΙΟΥΩ]{1,2}\u0314" } }
     - { take: ek, next: { matches: "^[αεηιουωΑΕΗΙΟΥΩ]" } }
+    - { take: elision, optional: true, matches: "^(α\u0313λλα\u0301|δε\u0301|γε|τε|ου\u0313δε\u0301|μηδε\u0301|ου\u0313\u0301τε|μη\u0301τε|α\u0313πο\u0301|ε\u0313πι\u0301|κατα\u0301|μετα\u0301|παρα\u0301|δια\u0301|υ\u0314πο\u0301|α\u0313ντι\u0301|α\u0313μφι\u0301)$", next: { word: true, matches: "^[αεηιουωΑΕΗΙΟΥΩ]{1,2}\u0313" } }
+    - { take: elision, optional: true, matches: "^(α\u0313λλα\u0301|δε\u0301|γε|ου\u0313δε\u0301|μηδε\u0301|παρα\u0301|δια\u0301)$", next: { word: true, matches: "^[αεηιουωΑΕΗΙΟΥΩ]{1,2}\u0314" } }
     - { take: grave, next: { word: true, enclitic: false }, matches: "^(?!τι\u0301ς?$)" }
     - { take: enclitic, next: { enclitic: true } }
     - { take: accented, next: { enclitic: true } }
     - { take: accented, enclitic: true, previous: { word: false } }
     - { take: accented, enclitic: true, previous: { matches: "\u0301[^αεηιουω]*[αεηιουω][\u0300-\u036f]*([ιυ][\u0300-\u036f]*)?[^αεηιουω\u0300-\u036f]*$" } }
+    - { take: accented, enclitic: true, matches: "^[αεηιουωΑΕΗΙΟΥΩ]{1,2}\u0313", previous: { matches: "^(α\u0313λλα\u0301|δε\u0301|γε|τε|ου\u0313δε\u0301|μηδε\u0301|ου\u0313\u0301τε|μη\u0301τε|α\u0313πο\u0301|ε\u0313πι\u0301|κατα\u0301|μετα\u0301|παρα\u0301|δια\u0301|υ\u0314πο\u0301|α\u0313ντι\u0301|α\u0313μφι\u0301)$" } }
     - { take: accented, enclitic: false, next: { word: false } }
     - { take: nu, next: { word: true, matches: "^[βγδζθκλμνξπρσςτφχψΒΓΔΖΘΚΛΜΝΞΠΡΣΤΦΧΨ]" } }
 normalize:
@@ -118,10 +126,11 @@ spell:
   rules:
     # The augment's place (the notation's "-") is not written.
     - {find: "-", to: ""}
-    # Words of the course written otherwise before what follows them (CGCG 24.34-24.36): οὐ as οὐκ before a smooth
+    # Words of the course written otherwise before what follows them (CGCG 24.34-24.36; its grave kept for rule 6, so
+    # οὐκ takes its acute before an enclitic, οὔκ ἐσμεν, as οὐ does: 24.39): οὐ as οὐκ before a smooth
     # breathing, οὐχ before a rough one; ἐκ as ἐξ before a vowel; ἐστι(ν) as ἔστι(ν) where it begins its clause or
     # means "there is" (24.34 n.1); ἐνταῦθα and ἐνταυθοῖ (thither) are one lexeme of the course (REVIEW: two words).
-    - {find: "^οὒ$", to: "οὒ", alternatives: [{id: ouk, to: "οὐκ", beside: true}, {id: oukh, to: "οὐχ", beside: true}]}
+    - {find: "^οὒ$", to: "οὒ", alternatives: [{id: ouk, to: "οὒκ", beside: true}, {id: oukh, to: "οὒχ", beside: true}]}
     - {find: "^ἐκ$", to: "ἐκ", alternatives: [{id: ek, to: "ἐξ", beside: true}]}
     - {find: "^ἐστῐ̀\\(ν\\)$", to: "ἐστῐ̀(ν)", alternatives: [{id: esti, to: "ἔστῐ(ν)", beside: true}]}
     - {find: "^ἐνταῦθᾰ$", to: "ἐνταῦθᾰ", alternatives: [{id: entauthoi, to: "ἐνταυθοῖ"}]}
@@ -136,8 +145,9 @@ spell:
     # A vowel's length is not written.
     - {find: "[\u0304\u0306]", to: ""}
     # Before an enclitic, a word with an acute on its third syllable from the end, or a circumflex on its second, takes
-    # an acute on its last too (CGCG 24.38).
-    - {find: "{V}", after: "(\u0301{M}*{C}*{V}{M}*({V}{M}*)?{C}{C}*({V}{M}*)?|\u0342{M}*{C}*({V}{M}*)?)", before: "{NV}*$", to: "{V}", alternatives: [{id: enclitic, to: "{V}\u0301", beside: true}]}
+    # an acute on its last too (CGCG 24.38). Its last two syllables may meet with no consonant between, where the first
+    # ends in ι or υ and the next vowel is no second half of a diphthong with it (οἰκίδιόν, αἴτιός, δίκαιοί; #355).
+    - {find: "{V}", after: "(\u0301{M}*{C}*{V}{M}*({V}{M}*)?{C}{C}*({V}{M}*)?|\u0301{M}*{C}*({V}{M}*)?[ιυ]{M}*({V}{M}*)?|\u0342{M}*{C}*({V}{M}*)?)", before: "{NV}*$", to: "{V}", alternatives: [{id: enclitic, to: "{V}\u0301", beside: true}]}
     # A final acute is written grave before another word (CGCG 24.2).
     - {find: "\u0301", before: "{NV}*$", to: "\u0301", alternatives: [{id: grave, to: "\u0300", beside: true}]}
     # A σ that ends a word is written ς, wherever the σ came from: an affix's (the aorist's σ) as a stored one.

@@ -7455,6 +7455,10 @@ export interface BesideWriting {
    */
   readonly orthotone?: boolean;
   /**
+   * The word written without this variation is right too: a reverse set the gate builder writes takes the line so written as well (grc's elision: ἀλλὰ ἐγώ beside ἀλλ’ ἐγώ; the owner, 2026-12-20, #339).
+   */
+  readonly optional?: true;
+  /**
    * A regular expression the word's own spelling matches (searched; the word and the pattern both decomposed, NFD: a mark stands apart from its letter).
    */
   readonly matches?: string;
