@@ -25,8 +25,11 @@ lexical:
   NOUN: [Animacy, Gender]
   PROPN: [Animacy, Gender]
   # A pronoun's person, gender, number and animacy are its own (ja, my; on, ona, ono), stored or chosen on its tokens; its
-  # case is a lexeme merged with it (the owner, 2026-12-08). REVIEW.
-  PRON: [Animacy, Gender, Number, Person]
+  # case is a lexeme merged with it (the owner, 2026-12-08). REVIEW. PrepCase (UD's, as UD's Slovak and Czech treebanks
+  # have it): Pre is the form a personal pronoun takes after a preposition, chosen on its tokens there: the third
+  # person's forms in n- (k nemu, od nej, pre ňu, s nimi), and ja's and ty's long forms, never the clitics (ku mne, pre
+  # teba; Mistrík 1988, pp. 55-56). Where a pronoun has no form of its own for it, its other form stands. REVIEW.
+  PRON: [Animacy, Gender, Number, Person, PrepCase]
   VERB: [Aspect]
 citation:
   NOUN: {Case: Nom, Number: Sing}
@@ -77,6 +80,7 @@ features:
   Number: [Plur, Sing]
   Person: ['1', '2', '3']
   Polarity: [Neg]
+  PrepCase: [Npr, Pre]
   Poss: ['Yes']
   PronType: [Dem, Ind, Int, Neg, Prs, Rel, Tot]
   Reflex: ['Yes']
@@ -335,7 +339,7 @@ phrase:
       at: before
       pos: [NOUN, PROPN, PRON, ADJ, DET, NUM]
       agrees: [Case]
-    notes: {en: 'A preposition stands before its noun or pronoun, which takes the case it governs (its own Case, as UD gives one; Mistrík p. 99-105): bez, do, od, okolo, u, vedľa, z the genitive; k the dative; cez, pre the accusative; o, po, pri the locative (o and po the accusative too); s the instrumental; v and na the locative for where, the accusative for where to and when; medzi, nad, pod, pred, za the instrumental for where, the accusative for where to.'}
+    notes: {en: 'A preposition stands before its noun or pronoun, which takes the case it governs (its own Case, as UD gives one; Mistrík p. 99-105): bez, do, od, okolo, u, vedľa, z the genitive; k the dative; cez, pre the accusative; o, po, pri the locative (o and po the accusative too); s the instrumental; v and na the locative for where, the accusative for where to and when; medzi, nad, pod, pred, za the instrumental for where, the accusative for where to. A personal pronoun after it takes its PrepCase=Pre form, chosen on its token (k nemu, pre ňu, ku mne; Mistrík p. 55-56); s, z, v, k and those ending in a consonant before ja are vocalized by the next word, as the profile writes them (so mnou, odo mňa; p. 98). REVIEW.'}
 # What a learner is shown for each rule and its branches (core `gateNames`, ADR 0173): every rewrite of `phonology`
 # by id and branch. Names drafted from Mistrík (1988), pages as the rewrites give them. REVIEW.
 rules:

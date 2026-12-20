@@ -7,7 +7,7 @@ title:
 cefr: A1
 nodes:
 - {id: es.u04.arroz-con-pollo, kind: lesson, introduces: ['lexeme:comer', 'lexeme:arroz', 'lexeme:con', 'lexeme:pollo', 'lexeme:frijol', 'lexeme:negro', 'lexeme:congrí']}
-- {id: es.u04.me-gusta, kind: lesson, introduces: ['lexeme:gustar', 'lexeme:mucho.adv', 'lexeme:plátano', 'lexeme:maduro', 'lexeme:tostón']}
+- {id: es.u04.me-gusta, kind: lesson, introduces: ['lexeme:gustar', 'lexeme:mucho.adv', 'lexeme:plátano', 'lexeme:maduro', 'lexeme:maduro.noun', 'lexeme:tostón']}
 - {id: es.u04.que-tu-quieres, kind: lesson, introduces: ['lexeme:querer', 'lexeme:agua', 'lexeme:por-favor', 'lexeme:rico', 'lexeme:fruta-bomba']}
 - {id: es.u04.cafecito, kind: lesson, introduces: ['lexeme:cafecito', 'lexeme:tomar', 'lexeme:leche', 'lexeme:colada', 'lexeme:inf', 'lexeme:mucho']}
 - {id: es.u04.tengo-hambre, kind: lesson, introduces: ['lexeme:hambre', 'lexeme:cerveza']}
@@ -142,13 +142,27 @@ sentences:
   forms:
     es-Latn/standard:
       text: Me gustan los plátanos maduros.
-      tokens: [{surface: Me, lexeme: me}, {surface: gustan, lexemes: [{lexeme: gustar, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: los, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: plátanos, lexemes: [{lexeme: plátano, base: true, n: 4}, {lexeme: pl}]}, {surface: maduros, lexemes: [{lexeme: maduro, base: true}, {lexeme: pl}]}]
+      tokens: [{surface: Me, lexeme: me}, {surface: gustan, lexemes: [{lexeme: gustar, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: los, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: plátanos, lexemes: [{lexeme: plátano, base: true, n: 4}, {lexeme: pl}]}, {surface: maduros, lexemes: [{lexeme: maduro, base: true, n: 5, head: 4, rel: amod}, {lexeme: masc}, {lexeme: pl}]}]
       reverse: '[A mí] me gustan los (plátanos maduros|maduros)'
   translations:
     en: |-
       I like (sweet plantains|ripe plantains|maduros).
       I like the (sweet plantains|ripe plantains|maduros).
       I like [the] (fried sweet plantains|fried ripe plantains).
+- id: s.u04.48
+  node: es.u04.me-gusta
+  forms:
+    es-Latn/standard:
+      text: Me gustan los maduros.
+      tokens: [{surface: Me, lexeme: me}, {surface: gustan, lexemes: [{lexeme: gustar, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: los, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: maduros, lexemes: [{lexeme: maduro.noun, base: true, n: 4}, {lexeme: pl}]}]
+      reverse: '[A mí] me gustan los (maduros|plátanos maduros)'
+  translations:
+    en: |-
+      I like (maduros|sweet plantains|fried sweet plantains|fried ripe plantains).
+      I like the (maduros|sweet plantains|fried sweet plantains|fried ripe plantains).
+  provenance:
+    author: llm:claude@es-maduro-293
+    status: draft
 - id: s.u04.12
   node: es.u04.me-gusta
   tags:
@@ -634,7 +648,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Tengo arroz con pollo, congrí y maduros.
-          tokens: [{surface: Tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}, {surface: con, lexeme: con, n: 3, head: 4, rel: case}, {surface: pollo, lexemes: [{lexeme: pollo, base: true, n: 4}, {lexeme: sg}]}, {surface: congrí, lexemes: [{lexeme: congrí, base: true}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: maduros, lexemes: [{lexeme: maduro, base: true}, {lexeme: pl}]}]
+          tokens: [{surface: Tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}, {surface: con, lexeme: con, n: 3, head: 4, rel: case}, {surface: pollo, lexemes: [{lexeme: pollo, base: true, n: 4}, {lexeme: sg}]}, {surface: congrí, lexemes: [{lexeme: congrí, base: true}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: maduros, lexemes: [{lexeme: maduro.noun, base: true}, {lexeme: pl}]}]
       translations:
         en: I have chicken and rice, congrí and sweet plantains.
   - line:
@@ -642,7 +656,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¿Maduros? ¡Me gustan mucho los maduros!
-          tokens: [{surface: Maduros, lexemes: [{lexeme: maduro, base: true}, {lexeme: pl}]}, {surface: Me, lexeme: me}, {surface: gustan, lexemes: [{lexeme: gustar, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: mucho, lexeme: mucho.adv}, {surface: los, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: maduros, lexemes: [{lexeme: maduro, base: true, n: 6}, {lexeme: pl}]}]
+          tokens: [{surface: Maduros, lexemes: [{lexeme: maduro.noun, base: true}, {lexeme: pl}]}, {surface: Me, lexeme: me}, {surface: gustan, lexemes: [{lexeme: gustar, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: mucho, lexeme: mucho.adv}, {surface: los, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: maduros, lexemes: [{lexeme: maduro.noun, base: true, n: 6}, {lexeme: pl}]}]
       translations:
         en: Maduros? I really like maduros!
   - choose:
