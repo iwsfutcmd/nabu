@@ -39,7 +39,7 @@ export interface ReportItem {
 }
 
 const KINDS: readonly FiledReport["kind"][] = ["correction", "accept", "reject"];
-const KIND_NAME: Readonly<Record<FiledReport["kind"], string>> = { correction: "correction", accept: "should accept", reject: "should reject" };
+const KIND_NAME: Readonly<Record<FiledReport["kind"], string>> = { correction: "correction", accept: "should accept", reject: "should reject", feedback: "feedback" };
 
 const courseOf = (key: string): string => key.split("/")[0] ?? key;
 const itemOf = (key: string): string => key.slice(courseOf(key).length + 1);
