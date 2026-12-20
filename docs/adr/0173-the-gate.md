@@ -9,6 +9,8 @@
   yet reach every target learned (Open). Gate records under chg's and jv's target names from before ADR 0172's atoms
   by sound (#102) are not upgraded (issue #124): no learner's log held a gate then, so no upgrade step is kept.
 - Date: 2026-12-10
+- Amended by: [0181](0181-gate-cycles-in-course-order.md) (§6: a cycle is read in course order, a target stuck at
+  a node standing at ready in the gates on or before it)
 - Builds on [0172](0172-knowing-a-rule.md) (atoms; shown on a new pair; established on two hosts; a lexeme's full
   knowledge derived), [0100](0100-known-words.md) (known: a first try right on a later local date),
   [0105](0105-learning-pace.md) (the pace bands), [0171](0171-composed-sentences.md) (composed sentences), 0085

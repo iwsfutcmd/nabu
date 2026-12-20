@@ -576,7 +576,8 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
   missed. One pass counts for every open target its sentence tests (`gateAlsoOf`).
 - Gate sentences (`gate: true`) ship in a unit's `gates`, never `sentences`, never shown outside a gate. They teach
   nothing (`gate.new-part`) and repeat nothing seen (`gate.seen`). The compiler analyses the pool (`gate.missing`,
-  `gate.circular`); `nabu gates ../courses/<id>` measures what a pool must hold.
+  `gate.circular`; cycles read in course order, ADR 0181: a target no gate on or before a node opens is `ready` there);
+  `nabu gates ../courses/<id>` measures what a pool must hold.
 - An atom is an ending as it sounds (core `allomorphAtom`, `atomInventory`; `nabu atoms`). Every atom is written on two
   words of each track's lessons; where a track has only two words for it, lessons write one and gates ask the other.
 - One builder: `nabu gates build ../courses/<id> <specs> [--write] [--at node]` (nabu/gate_builder.py docstring has the

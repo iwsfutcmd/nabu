@@ -43,15 +43,14 @@ describe("gate pools", () => {
 });
 
 /**
- * The longest a learner may take to be offered gates. The owner wants the first gate within 14 days on every track
- * (#160); since lessons give the nearest gates' skills slots of their own (`GATE.pullSlots`, 2026-12-20) the slowest
- * walk is yue/closed-first's (day 25; grc/closed-first 19, uz/closed-first 15), every other track's within 14. Lower
- * this to 14 once those are.
+ * The longest a learner may take to be offered gates: the owner wants the first gate within 14 days on every track
+ * (#160). Met since lessons give the nearest gates' skills slots of their own (`GATE.pullSlots`) and cycles are read in
+ * course order (ADR 0181, #414): the slowest walk is uz/closed-first's (day 12, seed 41, 2026-12-20).
  */
-const HORIZON = 45;
+const HORIZON = 14;
 /** A placed learner's walk (#282) waits on reviews and later lessons for a placed part: as long as the walks once were. */
 const PLACED_HORIZON = 240;
-// A walk runs until its learner first tries a gate (yue/closed-first's on day 25; once lzh/closed-first's on day 56, some 110 s in CI), so a walk
+// A walk runs until its learner first tries a gate (within 14 days; once lzh/closed-first's on day 56, some 110 s in CI), so a walk
 // has more than the suite's 120 s.
 const WALK_TIMEOUT = 300_000;
 const FULL = process.env.NABU_GATE_DAYS === undefined ? undefined : Number(process.env.NABU_GATE_DAYS);
