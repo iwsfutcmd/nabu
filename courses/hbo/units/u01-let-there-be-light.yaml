@@ -394,6 +394,34 @@ sentences:
       [(And|So)] there was evening and there was morning, one day.
       [(And|So)] there was evening and there was morning, (day one|the first day).
       [(And|So)] evening came and morning came, (one day|day one|the first day).
+- id: s.01.36
+  node: hbo.u01.the-day
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הָעֶרֶב טוֹב׃
+      tokens: [{surface: הָעֶרֶב, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: erev, surface: עֶרֶב, base: true}, {lexeme: sg}], readings: {tiberian: hāʿéreḇ}}, {surface: טוֹב, lexemes: [{lexeme: tov,
+              base: true}, {lexeme: ms}], readings: {tiberian: ṭôḇ}}]
+      reverse: הערב טוב
+  translations:
+    en: The evening is good.
+  provenance:
+    author: llm:claude@hbo-gates-v4
+    status: draft
+- id: s.01.37
+  node: hbo.u01.the-day
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הַלַּיְלָה טוֹב׃
+      tokens: [{surface: הַלַּיְלָה, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: layla, surface: לַּיְלָה, base: true}, {lexeme: sg}], readings: {tiberian: halláylâ}}, {surface: טוֹב, lexemes: [{lexeme: tov,
+              base: true}, {lexeme: ms}], readings: {tiberian: ṭôḇ}}]
+      reverse: הלילה טוב
+  translations:
+    en: The night is good.
+  provenance:
+    author: llm:claude@hbo-gates-v4
+    status: draft
 stories:
 - id: hbo.story.let-there-be-light
   node: hbo.u01.story

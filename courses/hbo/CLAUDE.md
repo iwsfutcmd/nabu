@@ -58,7 +58,9 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lex
   hosts. A third (`llm:claude@hbo-gates-v3`, nabu/notes/hbo/gates-v3/) brings both tracks to their minimum, with lesson
   lines giving one-word atoms a second host (`llm:claude@hbo-second-words-v3`, the owner's ruling of 2026-12-19); its
   pausal gate words are put in pause by hand after building (`context: pause`, the reading's pausal stress); write a
-  spec's prefixes `+be+ha`, never `+ha+be` (#370). What no pool can fill yet is in test_courses `EXPECTED_WARNINGS`.
+  spec's prefixes `+be+ha`, never `+ha+be` (#370). What no pool can fill yet is in test_courses `EXPECTED_WARNINGS`. Two starters on main's first node
+  (`llm:claude@hbo-gates-v4`, nabu/notes/hbo/gates-v4/starters.spec; the spec's other lines are refused or seen) test
+  the article with stress at ready (ADR 0181, #414).
 
 ## Closed-first track
 - hbo's closed-first track: units/cf01-cf11 and cv01-cv08, drafted sentences (the owner, 2026-12-01); readings the

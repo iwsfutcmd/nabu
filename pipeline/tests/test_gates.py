@@ -14,7 +14,13 @@ from nabu import yamlio
 from nabu.analyzers import analyzers_by_tool
 from nabu.compiler import compile_course, load_profiles
 from nabu.compiler.release import release
-from nabu.gates import Found, GateSentence, _unmatched  # pyright: ignore[reportPrivateUsage]
+from nabu.gates import (
+    Found,
+    GateSentence,
+    Needs,
+    _settle,  # pyright: ignore[reportPrivateUsage]
+    _unmatched,  # pyright: ignore[reportPrivateUsage]
+)
 
 from .conftest import FIXTURES, CoreCli
 
@@ -196,3 +202,26 @@ def test_a_sentence_serves_one_gate() -> None:
     assert _unmatched(
         [g("1", "A", production=False), g("2", "A", production=False)], ["A"], both
     ) == [("A", 1, 2)]
+
+
+def test_cycles_are_read_in_course_order() -> None:
+    """ADR 0181 (the owner, 2026-12-20, #414): a target no gate on or before a node can open is
+    stuck there, so the gates there list it in `ready`. S is taken by every sentence and tested
+    only at node 5: the node-0 gate of A may open with S ready, the node-5 gate of S takes
+    nothing else. The whole pool has no cycle."""
+
+    def g(i: str, at: int, tested: str, *others: str) -> GateSentence:
+        return GateSentence(
+            i, "main", True, [Found(tested, "rule")], {tested, *others}, position=at
+        )
+
+    a, s = g("1", 0, "A", "S"), g("2", 5, "S")
+    found = _settle([a, s], Needs("x", ["production"], []), {"main": {"A": "rule", "S": "rule"}})
+    assert a.tests[0].ready == ["S"]
+    assert s.tests[0].ready == []
+    assert found.circular == []
+    # Both on one node: a cycle of the whole pool, each ready for the other, as before.
+    a, s = g("1", 0, "A", "S"), g("2", 0, "S", "A")
+    found = _settle([a, s], Needs("x", ["production"], []), {"main": {"A": "rule", "S": "rule"}})
+    assert (a.tests[0].ready, s.tests[0].ready) == (["S"], ["A"])
+    assert found.circular == [("main", "A"), ("main", "S")]

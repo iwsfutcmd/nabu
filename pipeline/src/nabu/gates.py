@@ -36,7 +36,7 @@ Nothing here realises or spells: the atoms report asked core."""
 from __future__ import annotations
 
 from collections import Counter, defaultdict
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 from typing import Any, cast
 
@@ -247,6 +247,8 @@ class GateSentence:
     involved: set[str]
     #: Each with the word it stands on (the base of its token): what the bundle ships as `atoms`.
     pairs: set[tuple[str, str]] = field(default_factory=lambda: set())
+    #: Where its node stands in its track's lesson order (ADR 0181: cycles read in course order).
+    position: int = 0
 
 
 @dataclass
@@ -291,6 +293,14 @@ def analyse(
         checks[c.site.item.split("#", 1)[0]].append(c)
     gates: list[GateSentence] = []
     asks: list[tuple[int, str, dict[str, Any]]] = []
+    # Each node's place in its track's lesson order (units in path order, nodes in unit order).
+    position: dict[str, int] = {}
+    placed: Counter[str] = Counter()
+    for u in units:
+        track = str(u.track) if u.track else MAIN
+        for node in u.nodes:
+            position[str(node.id)] = placed[track]
+            placed[track] += 1
     for u in units:
         track = str(u.track) if u.track else MAIN
         mine = targets.get(track, {})
@@ -348,7 +358,11 @@ def analyse(
                     take(m, None, True)
                 take(host, None, True)
             n = len(gates)
-            gates.append(GateSentence(s.id, track, bool(s.production), [], involved, pairs))
+            gates.append(
+                GateSentence(
+                    s.id, track, bool(s.production), [], involved, pairs, position.get(s.node, 0)
+                )
+            )
             gates[-1].tests = list(found.values())
             # Readings at new sites: the sentence's pinned readings against their spellings.
             for orth, form in s.forms.items():
@@ -434,33 +448,49 @@ def _unmatched(
     return [(t, got[t], need) for t in targets if got[t] < need]
 
 
+def _learnable(
+    gates: Sequence[GateSentence], gated: set[str], start: set[str] | None = None
+) -> set[str]:
+    """The targets these gates can open, by a fixed point from `start` (what fewer of them
+    could open already): a gate opens its target once every other gated target its sentence
+    takes is learnable."""
+    testing: dict[str, list[GateSentence]] = defaultdict(list)
+    for g in gates:
+        for f in g.tests:
+            testing[f.target].append(g)
+    learnable: set[str] = set(start or ())
+    changed = True
+    while changed:
+        changed = False
+        for target in sorted(set(testing) - learnable):
+            if any((g.involved & gated) - {target} <= learnable for g in testing[target]):
+                learnable.add(target)
+                changed = True
+    return learnable
+
+
 def _settle(
     gates: list[GateSentence], needs: Needs, targets: Mapping[str, Mapping[str, str]]
 ) -> Analysis:
-    """The cycles (§6), then what the pool lacks (§7)."""
+    """The cycles (§6, read in course order: ADR 0181), then what the pool lacks (§7).
+
+    A target is stuck at a node when no gate on or before that node can open it; each test of a
+    gate there lists the stuck targets its sentence takes (`ready`), which may stand at ready.
+    The cycles reported (`gate.circular`) are the whole pool's: no gate anywhere opens them."""
     circular: list[tuple[str, str]] = []
     for track in targets:
         mine = [g for g in gates if g.track == track]
-        testing: dict[str, list[GateSentence]] = defaultdict(list)
+        gated = {f.target for g in mine for f in g.tests}
+        circular += [(track, t) for t in sorted(gated - _learnable(mine, gated))]
+        stuck_at: dict[int, set[str]] = {}
+        learnable: set[str] = set()
+        for at in sorted({g.position for g in mine}):
+            before = [g for g in mine if g.position <= at]
+            learnable = _learnable(before, gated, learnable)
+            stuck_at[at] = gated - learnable
         for g in mine:
             for f in g.tests:
-                testing[f.target].append(g)
-        gated = set(testing)
-        learnable: set[str] = set()
-        changed = True
-        while changed:
-            changed = False
-            for target in sorted(gated - learnable):
-                if any((g.involved & gated) - {target} <= learnable for g in testing[target]):
-                    learnable.add(target)
-                    changed = True
-        stuck = gated - learnable
-        for target in sorted(stuck):
-            circular.append((track, target))
-            for g in testing[target]:
-                for f in g.tests:
-                    if f.target == target:
-                        f.ready = sorted((g.involved & stuck) - {target})
+                f.ready = sorted((g.involved & stuck_at[g.position]) - {f.target})
     missing: list[tuple[str, str, int, int]] = []
     if gates:
         for track, mine in targets.items():
