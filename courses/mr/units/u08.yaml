@@ -357,7 +357,9 @@ sentences:
       tokens: [{surface: राहुलने, lexemes: [{lexeme: rahul, surface: राहुल, base: true}, {lexeme: obl.sg}, {lexeme: ne, surface: ने}], readings: {marathi-transcription: rāhulne}}, {surface: मला, lexemes: [{lexeme: mi, surface: म, base: true}, {lexeme: obl}, {lexeme: la, surface: ला}], readings: {marathi-transcription: malā}}, {surface: सांगितले, lexemes: [{lexeme: sang, base: true}, {lexeme: pst},
             {lexeme: n}, {lexeme: 3sg}], readings: {marathi-transcription: sāṁgitle}}, {surface: की, lexeme: ki, readings: {marathi-transcription: kī}}, {surface: तो, lexemes: [{lexeme: to, base: true, feats: {Gender: Masc, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: to}}, {surface: आजारी, lexeme: ajari, readings: {marathi-transcription: ājārī}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs},
             {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
-      reverse: राहुलने मला सांगितले की तो आजारी आहे.
+      reverse: |-
+        राहुलने मला सांगितले की तो आजारी आहे.
+        राहुलने मला सांगितले की आजारी आहे.
   translations:
     en: Rahul told me [that] he (is|was) (ill|sick).
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -548,7 +550,9 @@ sentences:
       tokens: [{surface: तो, lexemes: [{lexeme: to, base: true, feats: {Gender: Masc, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: to}}, {surface: शहरात, lexemes: [{lexeme: shahar,
               base: true}, {lexeme: obl.sg}, {lexeme: ta}], readings: {marathi-transcription: śaharāt}}, {surface: राहिला, lexemes: [{lexeme: rah, surface: राह, base: true}, {lexeme: pst, surface: िल},
             {lexeme: 3sg, surface: ा}, {lexeme: m}], readings: {marathi-transcription: rāhilā}}]
-      reverse: तो शहरात राहिला.
+      reverse: |-
+        तो शहरात राहिला.
+        शहरात राहिला.
   translations:
     en: He lived in the city.
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -563,7 +567,9 @@ sentences:
       tokens: [{surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: मांजरींना, lexemes: [{lexeme: manjar, base: true}, {lexeme: obl.pl}, {
               lexeme: la}], readings: {marathi-transcription: māṁjarīṁnā}}, {surface: गाणे, lexemes: [{lexeme: gane, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: gāṇe}}, {surface: म्हणते,
           lexemes: [{lexeme: mhan, surface: म्हण, base: true}, {lexeme: prs, surface: त}, {lexeme: 1sg, surface: े}, {lexeme: f}], readings: {marathi-transcription: mhaṇte}}]
-      reverse: मी मांजरींना गाणे म्हणते.
+      reverse: |-
+        मी मांजरींना गाणे म्हणते.
+        मांजरींना गाणे म्हणते.
   translations:
     en: (I sing a song to the cats|I sing the cats a song|I am singing a song to the cats).
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -613,7 +619,9 @@ sentences:
       tokens: [{surface: ती, lexemes: [{lexeme: to, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: tī}}, {surface: मुंबईत, lexemes: [{lexeme: mumbai,
               surface: मुंबई, base: true}, {lexeme: obl.sg}, {lexeme: ta, surface: त}], readings: {marathi-transcription: muṁbaīt}}, {surface: राहिली, lexemes: [{lexeme: rah, surface: राह, base: true},
             {lexeme: pst, surface: िल}, {lexeme: 3sg, surface: ी}, {lexeme: f}], readings: {marathi-transcription: rāhilī}}]
-      reverse: ती मुंबईत राहिली.
+      reverse: |-
+        ती मुंबईत राहिली.
+        मुंबईत राहिली.
   translations:
     en: She lived in Mumbai.
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -628,7 +636,9 @@ sentences:
       tokens: [{surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: मुलींना, lexemes: [{lexeme: mulgi, surface: मुलीं, base: true}, {lexeme: obl.pl},
             {lexeme: la, surface: ना}], readings: {marathi-transcription: mulīṁnā}}, {surface: गाणे, lexemes: [{lexeme: gane, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: gāṇe}}, {
           surface: म्हणते, lexemes: [{lexeme: mhan, surface: म्हण, base: true}, {lexeme: prs, surface: त}, {lexeme: 1sg, surface: े}, {lexeme: f}], readings: {marathi-transcription: mhaṇte}}]
-      reverse: मी मुलींना गाणे म्हणते.
+      reverse: |-
+        मी मुलींना गाणे म्हणते.
+        मुलींना गाणे म्हणते.
   translations:
     en: (I sing a song to the girls|I sing the girls a song|I am singing a song to the girls).
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -728,7 +738,9 @@ sentences:
       tokens: [{surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: मुलांना, lexemes: [{lexeme: mul, base: true}, {lexeme: obl.pl}, {lexeme: la}],
           readings: {marathi-transcription: mulāṁnā}}, {surface: गाणे, lexemes: [{lexeme: gane, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: gāṇe}}, {surface: म्हणते, lexemes: [{lexeme: mhan,
               surface: म्हण, base: true}, {lexeme: prs, surface: त}, {lexeme: 1sg, surface: े}, {lexeme: f}], readings: {marathi-transcription: mhaṇte}}]
-      reverse: मी मुलांना गाणे म्हणते.
+      reverse: |-
+        मी मुलांना गाणे म्हणते.
+        मुलांना गाणे म्हणते.
   translations:
     en: (I sing a song to the children|I sing the children a song|I am singing a song to the children).
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -743,7 +755,9 @@ sentences:
       tokens: [{surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: चित्रपट, lexemes: [{lexeme: chitrapat, base: true}, {lexeme: dir.pl}],
           readings: {marathi-transcription: citrapaṭ}}, {surface: पाहतो, lexemes: [{lexeme: pah, surface: पाह, base: true}, {lexeme: prs, surface: त}, {lexeme: 1sg, surface: ो}, {lexeme: m}], readings: {
             marathi-transcription: pāhto}}]
-      reverse: मी चित्रपट पाहतो.
+      reverse: |-
+        मी चित्रपट पाहतो.
+        चित्रपट पाहतो.
   translations:
     en: I see (the films|films).
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -921,7 +935,9 @@ sentences:
             {lexeme: sang, base: true}, {lexeme: pst}, {lexeme: n}, {lexeme: 3sg}], readings: {marathi-transcription: sāṁgitle}}, {surface: की, lexeme: ki, readings: {marathi-transcription: kī}}, {surface: ती,
           lexemes: [{lexeme: to, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: tī}}, {surface: घरी, lexeme: ghari, readings: {marathi-transcription: gharī}},
         {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
-      reverse: सीमाने सांगितले की ती घरी आहे.
+      reverse: |-
+        सीमाने सांगितले की ती घरी आहे.
+        सीमाने सांगितले की घरी आहे.
   translations:
     en: Seema said [that] she (is|was) (at home|home)
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}

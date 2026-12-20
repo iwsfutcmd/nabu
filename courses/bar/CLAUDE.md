@@ -29,6 +29,11 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lex
   An attributive adjective also merges its article's definiteness (`ind`, or `def` after der, di, 's: the weak endings, #179).
   The possessives mei, dei, sei take their n back before an ending's vowel (`rule:bar-poss-n`: meine, meiner; #252),
   and the feminine dative after koan and the possessives is -er (koaner, meiner; REVIEW, Moser lists none).
+  The participle's g- is not written before b, d, g, k, p, t, z (`rule:bar-ge|plosive`; REVIEW, #222). Moser (2015,
+  entry ge-) says the g- fuses with such a sound only in some dialects, varying by region; the course writes those
+  dialects (kemmen, brocht, kaft, so betn's participle is betet). His gebeitet [beitn, to lend] is from a dialect that
+  keeps it, not an exception, and he names no valley for it. Weiß (1998) is a syntax and says nothing on it; the
+  Tiroler Sprachatlas, which maps it, is not in the library.
   Leit's singular and olle's (class `plural-det`) are `none`. The clitic 's in a fused token (geat's) is `es.it` + `nom`,
   the article's n (afn, mitn) `der` + `ms` + the case; PRON requires a case (wos, nix `acc`). A new bar token lists its lexemes, never `feats` on its base.
 

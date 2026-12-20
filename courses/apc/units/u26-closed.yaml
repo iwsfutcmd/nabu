@@ -428,6 +428,60 @@ sentences:
   provenance:
     author: llm:claude@apc-gates-v1
     status: draft
+- id: s.closed.28
+  node: apc.closed.open
+  forms:
+    apc-Arab/standard:
+      text: الطاولة مأخودة؟
+      tokens: [{surface: الطاولة, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: tawle, surface: طاولة, base: true, n: 2}, {lexeme: sg}]}, {surface: مأخودة, lexemes: [{lexeme: akhad, base: true}, {lexeme: ptcp}, {lexeme: fs}, {lexeme: pass}]}]
+      reverse: الطاولة مأخودة
+    apc-Latn/arabizi:
+      text: el tawle ma2khude?
+      tokens: [{surface: el, lexeme: el, n: 1, head: 2, rel: det}, {surface: tawle, lexemes: [{lexeme: tawle, base: true, n: 2}, {lexeme: sg}]}, {surface: ma2khude, lexemes: [{lexeme: akhad, base: true}, {lexeme: ptcp}, {lexeme: fs}, {lexeme: pass}]}]
+      reverse: el tawle ma2khude
+  translations:
+    en: Is the table taken?
+  provenance:
+    author: llm:claude@apc-345-hamza-v1
+    status: draft
+- id: s.closed.29
+  node: apc.closed.was
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: الخبز مأكول.
+      tokens: [{surface: الخبز, lexemes: [{lexeme: el, surface: ال}, {lexeme: khebz, surface: خبز, base: true}, {lexeme: sg}]}, {surface: مأكول, lexemes: [{lexeme: akal, base: true}, {lexeme: ptcp}, {lexeme: ms},
+            {lexeme: pass}], vocalized: مَأْكول}]
+      reverse: الخبز مأكول
+    apc-Latn/arabizi:
+      text: el khebz ma2kul.
+      tokens: [{surface: el, lexeme: el}, {surface: khebz, lexemes: [{lexeme: khebz, base: true}, {lexeme: sg}]}, {surface: ma2kul, lexemes: [{lexeme: akal, base: true}, {lexeme: ptcp}, {lexeme: ms}, {
+              lexeme: pass}]}]
+      reverse: el khebz ma2kul
+  translations:
+    en: The bread (has been|is) eaten.
+  provenance:
+    author: llm:claude@apc-345-gates-v1
+    status: draft
+- id: s.closed.30
+  node: apc.closed.was
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: الجبنة مأكولة؟
+      tokens: [{surface: الجبنة, lexemes: [{lexeme: el, surface: ال}, {lexeme: jebne, surface: جبنة, base: true}, {lexeme: sg}], vocalized: الجِّبْنِة}, {surface: مأكولة, lexemes: [{lexeme: akal, surface: مأكول,
+              base: true}, {lexeme: ptcp}, {lexeme: fs, surface: ة}, {lexeme: pass}], vocalized: مَأْكولِة}]
+      reverse: الجبنة مأكولة
+    apc-Latn/arabizi:
+      text: el jebne ma2kule?
+      tokens: [{surface: el, lexeme: el}, {surface: jebne, lexemes: [{lexeme: jebne, base: true}, {lexeme: sg}]}, {surface: ma2kule, lexemes: [{lexeme: akal, surface: ma2kule, base: true}, {lexeme: fs},
+            {lexeme: ptcp}, {lexeme: pass}]}]
+      reverse: el jebne ma2kule
+  translations:
+    en: (Has|Is) the cheese (been )?eaten?
+  provenance:
+    author: llm:claude@apc-345-gates-v1
+    status: draft
 stories:
 - id: apc.story.closed
   node: apc.closed.story

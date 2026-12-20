@@ -181,7 +181,7 @@ merge does not join yet. Nor is a first person, in either number, put in where a
 marks (an object, a postposition's complement) stands: we are I and others, so the subject would take in its referent,
 which needs a reflexive (ul män učun kälür never becomes biz män učun kälämiz, which would want özümiz). A second person
 may be another addressee, so it is put in (män sän učun kälämän becomes sän sän učun käläsän: you, for you over there;
-the same addressee's line is the authored özüŋ učun; ADR 0182, the owner's ruling of 2026-12-20). Only a pronoun of the subject's own
+the same addressee's line is the authored özüŋ učun; ADR 0183, the owner's ruling of 2026-12-20). Only a pronoun of the subject's own
 clause counts (the PRON role's \`binding\`; core \`clausesOf\`): a conjunction joining clauses (\`clause\`: ammā, kim,
 -ke; not wa or taqi, which join words as well, so a clause they join is not split) ends one, so män munda, ammā ul
 anda·dur becomes män munda, ammā män anda·män. Each row is a course sentence, its subject found by the merge, swapped
@@ -195,8 +195,8 @@ const SWAPS = [
   ["s.cf05.1", "*man,nom>3:nsubj *pichaq,acc *ach,pres,p1s", "the Present-Future, an object between"],
   ["s.cf01.2", "*man,nom>2:nsubj *ini,nom,cop.1s", "a predicate's copula"],
   ["s.09.9", "*ul,nom>4:nsubj *oz,nom *kitab,poss3,acc *oqu,past,p3", "a reflexive: no swap"],
-  ["s.cf06.7", "*man,nom>4:nsubj *san,nom ucun *kal,pres,p1s", "a postposition's second person: sän too (another addressee, ADR 0182)"],
-  ["s.cf05.19", "*ular,nom>3:nsubj *biz,dat *kal,pres,p3.dur,p3pl", "a first-person object: never män, biz or bizlär (we are I and others, ADR 0182)"],
+  ["s.cf06.7", "*man,nom>4:nsubj *san,nom ucun *kal,pres,p1s", "a postposition's second person: sän too (another addressee, ADR 0183)"],
+  ["s.cf05.19", "*ular,nom>3:nsubj *biz,dat *kal,pres,p3.dur,p3pl", "a first-person object: never män, biz or bizlär (we are I and others, ADR 0183)"],
   ["apart", "*ul,nom>4:nsubj *alma,nom *san,dat *bar.give,past,p3", "a second-person object not beside its subject: sän too (another addressee)"],
   ["s.cf04.26", "*man,nom *bu,loc amma *ul,nom>5:nsubj *ul,loc,dur", "at 4, across clauses: män in the first clause is no concern of the second, so män is put in", 4],
   ["clause", "*man,nom *bu,loc amma *ul,nom>7:nsubj *alma,nom *man,dat *bar.give,past,p3", "at 4, a first-person object in the subject's own clause after ammā: never män, biz or bizlär", 4],

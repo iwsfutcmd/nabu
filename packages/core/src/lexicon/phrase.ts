@@ -236,7 +236,12 @@ export const realisePhrase = (lang: CompiledLanguage, words: readonly PhraseWord
         const verdict = hostVerdict(headBase.value, base.value, host.conditions, others, others, new Set(), blocking);
         judged.push({ host, kind: verdict.kind, ...(verdict.kind === "refuses" && { error: verdict.error }), ...(verdict.kind === "waits" && { waits: verdict.features }) });
       }
-      const takes = judged.find((j) => j.kind === "takes");
+      // Of the hosts that take it, the first whose government (`as`) the word's own values agree with: mr's object with
+      // -ला, in the oblique, is the neutral past's (त्याने मुलाला पाहिले), never the object a past verb agrees with, in
+      // the direct case. None agreeing, the first that takes, whose `as` the merge then refuses.
+      const own = written(word);
+      const governs = (h: Host): boolean => Object.entries(h.conditions.as ?? {}).every(([f, v]) => own[f] === undefined || own[f] === v || v.split(",").includes(own[f] ?? ""));
+      const takes = judged.find((j) => j.kind === "takes" && governs(j.host)) ?? judged.find((j) => j.kind === "takes");
       if (takes !== undefined) return ok(takes.host);
       const waits = judged.find((j) => j.kind === "waits");
       if (waits !== undefined) return err({ kind: "incomplete", n: head.n, missing: waits.waits ?? [] });
@@ -650,7 +655,7 @@ export interface PhraseSwap {
  * `reflexive`, else UD Reflex=Yes: its antecedent, perhaps in a clause above, the merge does not join yet); never a
  * first person, in either number, where a first-person personal pronoun is no head's dependent in its clause (an
  * object: we are I and others, so it would need a reflexive; `clausesOf`, where a role states `binding`, else the
- * whole phrase) and the base was not a first person already (ADR 0182: a second person may be another addressee); never a clitic (a lexeme with `on`) for a free word or a free word for a clitic; a lexeme the
+ * whole phrase) and the base was not a first person already (ADR 0183: a second person may be another addressee); never a clitic (a lexeme with `on`) for a free word or a free word for a clitic; a lexeme the
  * merge refuses there is left out. In the lexicon's order. The words are a phrase whole, with their relations (the course's, or those `findHeads` found).
  */
 export const swapsAt = (lang: CompiledLanguage, words: readonly PhraseWord[], n: number, options: Pick<RealiseOptions, "blocking" | "pinned" | "spellings"> = {}): Result<readonly PhraseSwap[], PhraseError> => {
@@ -708,7 +713,7 @@ export const swapsAt = (lang: CompiledLanguage, words: readonly PhraseWord[], n:
       const sides = new Set([e, ...counterpartsOf(lang, e)].map((l) => { const v = valueOf(l, to); return v !== undefined && only.includes(v); }));
       return sides.size > 1;
     });
-  // Binding (issues #104, #118, #307; ADR 0182): the first person (UD Person 1) names the speaker, one referent in
+  // Binding (issues #104, #118, #307; ADR 0183): the first person (UD Person 1) names the speaker, one referent in
   // either number (we are I and others), so a first-person subject beside a first-person personal pronoun that is no
   // head's dependent in its clause (an object, a postposition's complement: chg ul män učun kälür) would include that
   // pronoun's referent, which needs a reflexive (özüm učun) the merge does not make: *we will tell me*, *I will tell
@@ -889,7 +894,9 @@ export const phraseVariants = (lang: CompiledLanguage, words: readonly PhraseWor
     const values: Record<string, string> = { ...(lang.own.get(entry.id) ?? entry.feats ?? {}), ...(r.realisation.feats ?? {}) };
     for (const d of r.phrase) values[d.feature] = d.value;
     // A value of `where` may be several (UD's multi-value, grc's Person: '1,2'): the word has one of them.
-    const fits = (where: UdFeatures | undefined): boolean => Object.entries(where ?? {}).every(([f, v]) => values[f] === v || v.split(",").includes(values[f] ?? ""));
+    // A list (mr's drop: a personal pronoun, or the distal तो) is fitted where any one of its entries is.
+    const fits = (where: UdFeatures | readonly UdFeatures[] | undefined): boolean =>
+      Array.isArray(where) ? where.some((w: UdFeatures) => fits(w)) : Object.entries(where ?? {}).every(([f, v]) => values[f] === v || v.split(",").includes(values[f] ?? ""));
     const leaves = (c.unmarked ?? []).filter((u) => fits(u.where));
     // Said in the same speech levels too (a lexeme's own `scope`, ADR 0175): jv panjenengané is ngoko's, panjenenganipun
     // krama's, the same pronoun otherwise.

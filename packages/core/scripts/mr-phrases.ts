@@ -105,7 +105,10 @@ subject marks its gender too (मुलगा आला, मुलगी आल�
 own (who speaks and who listens is the sentence's \`persons\` tag), and a demonstrative chooses its own on its token, so
 the verb keeps the gender it is written with. A verb that takes an object (\`Subcat: Tran\`, stored on the verb) agrees
 in the past with its object in the direct case (\`obj\`), whatever its subject (मी आंबा खाल्ला, मी पोळी खाल्ली; the
-subject takes -ने, or none: मी, आम्ही); in the present and future it agrees with its subject as any verb does. An
+subject takes -ने, or none: मी, आम्ही); in the present and future it agrees with its subject as any verb does. Where the
+object takes -ला (an animate or definite one, in the oblique) or is left unsaid, the past verb agrees with neither: it is
+neutral, the neuter third person singular (त्याने मुलाला पाहिले, मी खाल्ले: Dhongade & Wali 2009, pp. 179-182), so a
+-ला object (\`obj\` in the oblique) merges only onto a neutral verb. An
 adjective in -ā, a possessive or a determiner before its noun takes its gender, number and case (\`agrees\`: मोठा घोडा,
 मोठ्या घरात, माझी बहीण). A noun or a name heads a third person's phrase. Dhongade & Wali (2009), pp. 91-93; Pandharipande
 (2007). Every form is REVIEW.
@@ -133,6 +136,16 @@ const TABLES = [
       ["mangoes", "*mi,dir>3:nsubj *amba,dir.pl>3:obj *kha,pst,m,1sg", "I ate mangoes"],
       ["she-chapati", "*to@Gender=Fem&Number=Sing,obl,ne>3:nsubj *poli,dir.sg>3:obj *kha,pst,m,3sg", "she ate a chapati (तिने)"],
       ["rahul-book", "*rahul,obl.sg,ne>3:nsubj *pustak,dir.sg>3:obj *vac,pst,m,3sg", "Rahul read the book"],
+    ],
+  ],
+  [
+    "neutral",
+    "pāhile, saw: a past verb whose object takes -ला agrees with neither (the neutral form, -e)",
+    [
+      ["he-boy", "*to@Gender=Masc&Number=Sing,obl,ne>3:nsubj *mulga,obl.sg,la>3:obj *pah,pst,n,3sg", "he saw the boy (त्याने मुलाला)"],
+      ["i-rahul", "*mi,dir>3:nsubj *rahul,obl.sg,la>3:obj *pah,pst,n,3sg", "I saw Rahul (मी: no -ने)"],
+      ["seema-me", "*sima,obl.sg,ne>3:nsubj *mi,obl,la>3:obj *pah,pst,n,3sg", "Seema saw me (मला)"],
+      ["unsaid", "*mi,dir>2:nsubj *kha,pst,n,3sg", "I ate (its object unsaid: neutral too)"],
     ],
   ],
   [
@@ -170,6 +183,7 @@ const refused = [
   ["oblique", "*mi,obl>2:nsubj *ja,prs,m,1sg", "A subject in the oblique (मला): a subject is in the direct case (`as`)."],
   ["two-subjects", "*mi,dir>3:nsubj *tu,dir>3:nsubj *ja,prs,m,1sg", "Two subjects marking two persons on one verb."],
   ["adjective-gender", "*motha,m,dir.sg>2:amod *ghar,dir.sg", "An adjective in another gender than its noun's (मोठा घर)."],
+  ["object-la-agrees", "*mi,dir>3:nsubj *mulga,obl.sg,la>3:obj *pah,pst,m,3sg", "A past verb agreeing with an object that takes -ला (मी मुलाला पाहिला): the verb is neutral."],
 ] as const;
 for (const [key, spec, why] of refused) out += `| ${phrase(`refused/${key}`, spec).text} | ${why} |\n`;
 
@@ -211,10 +225,13 @@ for (const [id, spec, why] of FOUND) {
 out += `
 ## Left out
 
-What the prompt does not decide, the learner may choose (ADR 0085): a personal pronoun subject may be left out, since the
-verb's ending says its person (\`drop: {where: {PronType: Prs}}\`: जातो for मी जातो); a demonstrative (तो, ती, हा), which
-says which one is meant, and a noun subject never are. \`nabu variants ../courses/mr --write\` adds them to the accept
-sets. Every row is REVIEW.
+What the prompt does not decide, the learner may choose (ADR 0085): a subject pronoun may be left out where the verb's
+ending says its person and number: Marathi leaves a pronoun subject out freely, its verb's agreement keeping who is
+meant (Dhongade & Wali 2009, pp. 202, 272): a personal pronoun, or the distal तो, ती, ते, Marathi's third person pronoun
+(p. 49; \`drop: {where:
+[{PronType: Prs}, {PronType: Dem, Deixis: Remt}]}\`: जातो for मी जातो, गेला for तो गेला). The proximal हा, ही, हे says this
+one, which a prompt with *this* decides; a noun subject, and a subject with -ने, whose verb says only its object, never
+are. \`nabu variants ../courses/mr --write\` adds them to the accept sets. Every row is REVIEW.
 
 | phrase | the variants |
 |---|---|
@@ -222,7 +239,10 @@ sets. Every row is REVIEW.
 const VARIANTS = [
   ["drop-mi", "*mi,dir>2:nsubj *ja,prs,m,1sg", "the ending says I"],
   ["drop-tumhi", "*tumhi,dir>2:nsubj *ja,pst,2pl", "the ending says you"],
-  ["keep-to", "*to@Gender=Masc&Number=Sing,dir>2:nsubj *ja,pst,m,3sg", "a demonstrative stays"],
+  ["drop-to", "*to@Gender=Masc&Number=Sing,dir>2:nsubj *ja,pst,m,3sg", "the ending says he"],
+  ["drop-transitive", "*mi,dir>3:nsubj *amba,dir.sg *kha,prs,m,1sg", "the ending says I, an object beside it"],
+  ["keep-ha", "*ha@Gender=Masc&Number=Sing,dir>3:nsubj *rahul,dir.sg *as,prs,3sg", "this one: the proximal stays"],
+  ["keep-ergative", "*to@Gender=Masc&Number=Sing,obl,ne>3:nsubj *pustak,dir.sg>3:obj *vac,pst,n,3sg", "the verb says the book, not who read it"],
   ["keep-noun", "*mulgi,dir.sg>2:nsubj *ye,pst,f,3sg", "a noun stays"],
 ] as const;
 for (const [id, spec, why] of VARIANTS) {
