@@ -289,26 +289,33 @@ def align(
     course: Annotated[Path, typer.Argument(exists=True, help="Course directory.")],
     voice_id: Annotated[
         str | None,
-        typer.Option("--voice", help="Which voice of the cast (its id); default the first."),
+        typer.Option("--voice", help="Only this voice of the cast (its id); default every voice."),
     ] = None,
 ) -> None:
     """Word timings by forced alignment for clips their voice gave none (speech group).
 
     OmniVoice, Navoiy and Piper report no word onsets; aligned, their sentences highlight word
     by word and their words can be tapped. Phones come from eSpeak NG, in the voice the
-    orthography's profile names or its language's (ADR 0116).
+    orthography's profile names or its language's (ADR 0116). Every voice of the cast is
+    aligned in turn (#334); a voice whose clips all have timings aligns none.
     """
     from nabu.audio.course import align_course
 
     course_dir, source, units, written = _compiled(course)
     voices: list[AudioVoice] = list(source.audio.voices or []) if source.audio is not None else []
-    voice = next((v for v in voices if voice_id in (None, v.id)), None)
-    if voice is None:
+    chosen = voices_to_align(voices, voice_id)
+    if not chosen:
         typer.echo(f"✗ {source.id}: no voice {voice_id or ''} in the cast", err=True)
         raise typer.Exit(code=1)
-    phonemes = phonemes_of(voice.orthography)
-    done = align_course(course_dir, units, voice, phonemes, written, voices=voices)
-    typer.echo(f"✓ {source.id}: {done} clips aligned (eSpeak NG {phonemes} phones)")
+    for voice in chosen:
+        phonemes = phonemes_of(voice.orthography)
+        done = align_course(course_dir, units, voice, phonemes, written, voices=voices)
+        typer.echo(f"✓ {source.id} {voice.id}: {done} clips aligned (eSpeak NG {phonemes} phones)")
+
+
+def voices_to_align(voices: list[AudioVoice], voice_id: str | None) -> list[AudioVoice]:
+    """The voices `align` aligns: the one named, else every voice of the cast, in cast order."""
+    return [v for v in voices if voice_id in (None, v.id)]
 
 
 @app.command("check")
