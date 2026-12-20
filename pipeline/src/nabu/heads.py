@@ -90,7 +90,9 @@ def stated_heads(sites: list[Site]) -> dict[int, tuple[int, str]]:
     out: dict[int, tuple[int, str]] = {}
     for w, site in enumerate(sites, 1):
         for _, head, rel in site.relations:
-            if head is not None and rel is not None and head in word_of_lexeme:
+            # A relation between two lexemes of one word (apc's article on its noun, written as one
+            # token in Arabic script) joins no words: the word states no head by it.
+            if head is not None and rel is not None and head in word_of_lexeme and word_of_lexeme[head] != w:
                 out[w] = (word_of_lexeme[head], rel)
     return out
 

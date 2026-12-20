@@ -414,7 +414,10 @@ export const realisePhrase = (lang: CompiledLanguage, words: readonly PhraseWord
     const next = words[at + 1];
     const nextBase = next === undefined ? undefined : baseOf(next);
     const realiseOptions = { ...optionsOf(word), ...(nextBase !== undefined && { next: lexemeId(nextBase.lexeme) }) };
-    const missingValues = agrees.filter((d) => given[d.feature] === undefined);
+    // A value it shares that its own part of speech's `default` gives is had where no lexeme brings one (apc: an adjective
+    // with no article after a noun with none, both indefinite; a lexeme brings only the article's Def).
+    const ownDefault = baseEntry.pos === undefined ? undefined : roles[baseEntry.pos]?.default;
+    const missingValues = agrees.filter((d) => given[d.feature] === undefined && ownDefault?.[d.feature] !== d.value);
     if (missingValues.length === 0 && !marking) {
       const realised = realiseToken(lang, word.lexemes, realiseOptions);
       if (!realised.ok) return err({ kind: "word", n, error: realised.error });

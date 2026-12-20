@@ -107,10 +107,11 @@ noun it owns, which takes no article (the construct: bet Rami); a pronoun owner 
 \`Person[psor]\`, \`Number[psor]\` and \`Gender[psor]\` onto its noun, never the noun's own person (ADR 0166). The object
 suffixes bring \`Person[obj]\` and the rest likewise.
 
-Not stated yet (REVIEW): an attributive adjective after a definite noun takes the article too (el bet el kbir), a predicate
-does not (el bet kbir); with no definiteness value, a predicate after a definite noun is found as an attribute (the
-agreement is the same), and the course states such subjects on their tokens. A plural that names no person may take a
-feminine singular verb or adjective (deflected agreement); the phrase states only the plural.
+Definiteness (#261, Kline 2022, pp. 11-12; REVIEW): the article (el, hal) is a lexeme that brings \`Definite=Def\`; a noun
+or an adjective without it is indefinite (its role's \`default\`). An attributive adjective shares its noun's definiteness
+(\`agrees\`): el bet el kbir, bet kbir. So an adjective without the article after a definite noun is no attribute but its
+predicate (el bet kbir, the house is big), and \`findHeads\` finds the noun its subject. Not stated yet: a plural that names
+no person may take a feminine singular verb or adjective (deflected agreement, #474); the phrase states only the plural.
 
 To try one, open the phrase explorer in debug mode (the course's Data pages link it), or write the phrase in this page's
 shorthand into its address: \`#/apc/apc-Arab/standard/phrases/w=ana>2:nsubj *ra7,perf-3ms\` (words apart by spaces, each
@@ -130,6 +131,7 @@ const NOUNS = [
   ["bent", "a daughter, little: the feminine", "*bent,sg *zghir,fs>1:amod"],
   ["wlad", "children, well: the plural", "*wlad,pl.noun *mni7,pl>1:amod"],
   ["poss", "Rami's house: the construct", "*bet,sg rami>1:nmod:poss"],
+  ["definite", "the big house: the article on both", "el,*bet,sg el,*kbir,ms>1:amod"],
 ] as const;
 for (const [key, gloss, spec] of NOUNS) {
   const r = phrase(`noun/${key}`, spec);
@@ -140,6 +142,7 @@ const refused = [
   ["agreement", "*siyyara,sg *kbir,ms>1:amod", "An adjective that does not agree: a car is feminine, kbir masculine."],
   ["adjective-before", "*kbir,ms>2:amod *bet,sg", "An adjective before its noun: it follows it (`at: after`)."],
   ["two-subjects", "ana>3:nsubj enta>3:nsubj *ra7,perf-3ms", "Two subjects marking two persons on one verb: the person is marked twice."],
+  ["bare-definite", "*bet,sg el,*kbir,ms>1:amod", "An attribute with the article after a noun without it: a house is indefinite."],
 ] as const;
 for (const [key, spec, why] of refused) out += `| ${phrase(`refused/${key}`, spec).text} | ${why} |\n`;
 
@@ -149,7 +152,8 @@ out += `
 A course's tokens may state no head: core \`findHeads\` finds them by the same merge. A word attaches onto another by a
 relation of its part of speech's \`on\` only where the two, merged, are what the sentence writes and the head marks a value
 the word decides. Where two heads would take a word (two predicates joined by w or aw, a subject in two clauses, a name
-called beside a pronoun: Rami, enta jou3an?), the course states it on its token (\`n\`, \`head\`, \`rel\`). Each row is a
+called beside a pronoun: Rami, enta jou3an?, a time or place noun beside the subject: el ta2s 7elo el yom), the course
+states it on its token (\`n\`, \`head\`, \`rel\`; the time or place noun \`obl\`, an ordinal's noun \`nmod\`). Each row is a
 course sentence's tokens.
 
 | sentence | the words | found | unsettled |
@@ -161,6 +165,8 @@ const FOUND = [
   ["hiyye-lebneniyye", "hiyye *lebnene,fs", "a predicate's gender and number mark its subject"],
   ["bet-kbir", "*bet,sg *kbir,ms", "a noun and an adjective that could head each other: neither is found"],
   ["ebn-ra7", "*ebn,sg *ra7,perf-3ms", "a noun beside a verb that may leave its subject out: not proven"],
+  ["el-bet-kbir", "el,*bet,sg *kbir,ms", "a bare adjective after a definite noun: its predicate, the noun its subject"],
+  ["el-bet-el-kbir", "el,*bet,sg el,*kbir,ms", "the article on both: an attribute, or a definite predicate (the house is the big one): neither is found"],
 ] as const;
 for (const [id, spec, why] of FOUND) {
   const words = parsePhrase(spec);

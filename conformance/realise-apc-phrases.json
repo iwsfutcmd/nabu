@@ -3127,6 +3127,69 @@
    "note": "*bet,sg rami>1:nmod:poss."
   },
   {
+   "id": "realise/apc/phrase/noun/definite",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "apc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:el"
+       },
+       {
+        "lexeme": "lexeme:bet",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sg"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:el"
+       },
+       {
+        "lexeme": "lexeme:kbir",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:ms"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "ا۟ل+بٜيت"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "ا۟ل+كْبِير"
+      }
+     }
+    ]
+   },
+   "note": "el,*bet,sg el,*kbir,ms>1:amod."
+  },
+  {
    "id": "realise/apc/phrase/refused/agreement",
    "op": "realise-phrase",
    "args": {
@@ -3281,6 +3344,60 @@
     }
    },
    "note": "ana>3:nsubj enta>3:nsubj *ra7,perf-3ms: word."
+  },
+  {
+   "id": "realise/apc/phrase/refused/bare-definite",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "apc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:bet",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sg"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:el"
+       },
+       {
+        "lexeme": "lexeme:kbir",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:ms"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": false,
+    "error": {
+     "kind": "word",
+     "n": 2,
+     "error": {
+      "kind": "twice",
+      "feature": "Definite",
+      "lexemes": [
+       "lexeme:el",
+       "lexeme:bet"
+      ]
+     }
+    }
+   },
+   "note": "*bet,sg el,*kbir,ms>1:amod: word."
   },
   {
    "id": "find-heads/apc/s.past.1",
@@ -3483,6 +3600,105 @@
     }
    },
    "note": "ebn-ra7: a noun beside a verb that may leave its subject out: not proven."
+  },
+  {
+   "id": "find-heads/apc/el-bet-kbir",
+   "op": "find-heads",
+   "args": {
+    "lang": "apc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:el"
+       },
+       {
+        "lexeme": "lexeme:bet",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sg"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kbir",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:ms"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "found": [
+      {
+       "n": 1,
+       "head": 2,
+       "rel": "nsubj"
+      }
+     ],
+     "unsettled": []
+    }
+   },
+   "note": "el-bet-kbir: a bare adjective after a definite noun: its predicate, the noun its subject."
+  },
+  {
+   "id": "find-heads/apc/el-bet-el-kbir",
+   "op": "find-heads",
+   "args": {
+    "lang": "apc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:el"
+       },
+       {
+        "lexeme": "lexeme:bet",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sg"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:el"
+       },
+       {
+        "lexeme": "lexeme:kbir",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:ms"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "found": [],
+     "unsettled": []
+    }
+   },
+   "note": "el-bet-el-kbir: the article on both: an attribute, or a definite predicate (the house is the big one): neither is found."
   },
   {
    "id": "phrase-variants/apc/drop-past",
