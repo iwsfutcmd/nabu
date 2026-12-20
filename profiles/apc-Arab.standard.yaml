@@ -130,6 +130,9 @@ annotations:
         - {find: "آ\u065C", to: "آ"}
         # The fathatan after its alef seat (شُكْراً).
         - {find: "\u064Bا", to: "ا\u064B"}
+        # REVIEW (#313): a vowel ending after a final long a is said with it and not marked: the alif keeps no mark
+        # (غَداه, ghada + -o; مَساي, masa + -i), and the fatha before it then goes as before any length alif.
+        - {find: "{V}", after: "[\u064E\u065C]ا", to: ""}
         # A consonant before its length letter carries no sign: long e and o are not told from long a, i and u.
         - {find: "[\u064E\u065C]", before: "({L}\u06DF)*ا({L}|$)", to: ""}  # not before the article's silent alef: عَالبيت, هَالجِمْعَة (the course)
         - {find: "\u064E", before: "({L}\u06DF)*ى", to: ""}
