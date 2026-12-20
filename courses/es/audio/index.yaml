@@ -37173,8 +37173,8 @@ clips:
     status: pass
 - item: lexeme:enviar
   speed: normal
-  file: clips/36d0de39f0f621f3.mp3
-  sha256: fc96dbcc6ec62ed749b4fbc1895369593700b5a1b32c441b3e49066922e82202
+  file: clips/aaf65d1b8d6319b6.mp3
+  sha256: 2cd261f80e0dd938f333f45197786212a57a2ccaa8869f5a8e1b816932785b01
   durationMs: 1540
   license: CC-BY-NC-4.0
   provenance:
@@ -37193,21 +37193,18 @@ clips:
       guidanceScale: 2.0
       dtype: bfloat16
       reference: 22d8cd1a6eb6cd2bc30178717a017d454c41c6f7a49c4c1e006eb817f55d65c1
-    inputHash: 36d0de39f0f621f338422eede42720bf0106c81b01e1ba992cc973f16b262f7d
+    take: 1
+    inputHash: aaf65d1b8d6319b61426b7b425726f6533cf4f06d4ccc36f112dfbaf067efaf9
   timings:
   - token: 0
-    startMs: 81
-    endMs: 365
+    startMs: 1033
+    endMs: 1479
   timingSource: alignment
   qa:
     asrModel: whisper-large-v3-turbo
-    asrText: Gracias.
-    cer: 0.833
-    status: fail
-  rejected:
-    by: human:ben
-    at: '2026-12-20'
-    note: just noise
+    asrText: Enviar
+    cer: 0.167
+    status: review
 - item: lexeme:escoger
   speed: normal
   file: clips/e67fbdc51a4512dc.mp3
@@ -41564,6 +41561,39 @@ clips:
     asrText: maduro
     cer: 0.0
     status: pass
+- item: lexeme:maduro.noun
+  speed: normal
+  file: clips/72df5c0e8ca64139.mp3
+  sha256: 69f95e61ed14dca1f4d36b1044929b10b47efca120f1fbb12f483e6fd2645407
+  durationMs: 1420
+  license: CC-BY-NC-4.0
+  provenance:
+    author: generated:omnivoice@k2-fsa/OmniVoice#c5fdb5ccb189668d56333f77ba2629f4cd7535f4+omnivoice-0.2.1
+    status: draft
+  synthetic: true
+  synthesis:
+    provider: omnivoice
+    version: k2-fsa/OmniVoice#c5fdb5ccb189668d56333f77ba2629f4cd7535f4+omnivoice-0.2.1
+    voice: zapata-f
+    input: maduro.
+    rate: 1.0
+    settings:
+      language: es
+      numStep: 32
+      guidanceScale: 2.0
+      dtype: bfloat16
+      reference: 0390b18182f756545356def36ab29b788492028ea43415bcc87f022914ba708f
+    inputHash: 72df5c0e8ca641395a4ab4ef4ca14451b14e8b9b7e6a625ef07b73ec4f89d316
+  timings:
+  - token: 0
+    startMs: 325
+    endMs: 771
+  timingSource: alignment
+  qa:
+    asrModel: whisper-large-v3-turbo
+    asrText: maduro
+    cer: 0.0
+    status: pass
 - item: lexeme:mal
   speed: normal
   file: clips/ae812e730530dbdf.mp3
@@ -43246,6 +43276,39 @@ clips:
     asrModel: whisper-large-v3-turbo
     asrText: Morit
     cer: 0.4
+    status: review
+- item: lexeme:morirse
+  speed: normal
+  file: clips/2145f9222ff88868.mp3
+  sha256: 5eb0ce4137b2abf9dfdb708ad0c22633602b52cea07aba8200b1657c6dd87cdc
+  durationMs: 1620
+  license: CC-BY-NC-4.0
+  provenance:
+    author: generated:omnivoice@k2-fsa/OmniVoice#c5fdb5ccb189668d56333f77ba2629f4cd7535f4+omnivoice-0.2.1
+    status: draft
+  synthetic: true
+  synthesis:
+    provider: omnivoice
+    version: k2-fsa/OmniVoice#c5fdb5ccb189668d56333f77ba2629f4cd7535f4+omnivoice-0.2.1
+    voice: coral-m
+    input: morirse.
+    rate: 1.0
+    settings:
+      language: es
+      numStep: 32
+      guidanceScale: 2.0
+      dtype: bfloat16
+      reference: 22d8cd1a6eb6cd2bc30178717a017d454c41c6f7a49c4c1e006eb817f55d65c1
+    inputHash: 2145f9222ff88868a473dc1eddd858604bafd2e0cc71de7f090d2caf6ef7a4b6
+  timings:
+  - token: 0
+    startMs: 810
+    endMs: 1336
+  timingSource: alignment
+  qa:
+    asrModel: whisper-large-v3-turbo
+    asrText: y morirte
+    cer: 0.286
     status: review
 - item: lexeme:morro
   speed: normal
@@ -80575,6 +80638,48 @@ clips:
     asrModel: whisper-large-v3-turbo
     asrText: como arroz con frijoles negros.
     cer: 0.038
+    status: pass
+- item: s.u04.48
+  speed: normal
+  file: clips/2837feb8509ba4dd.mp3
+  sha256: 33fa9e00266aae57753b0bbd5529440a44b745dbc32ca3b4394878f0f322d814
+  durationMs: 1340
+  license: CC-BY-NC-4.0
+  provenance:
+    author: generated:omnivoice@k2-fsa/OmniVoice#c5fdb5ccb189668d56333f77ba2629f4cd7535f4+omnivoice-0.2.1
+    status: draft
+  synthetic: true
+  synthesis:
+    provider: omnivoice
+    version: k2-fsa/OmniVoice#c5fdb5ccb189668d56333f77ba2629f4cd7535f4+omnivoice-0.2.1
+    voice: coral-m
+    input: Me gustan los maduros.
+    rate: 1.0
+    settings:
+      language: es
+      numStep: 32
+      guidanceScale: 2.0
+      dtype: bfloat16
+      reference: 22d8cd1a6eb6cd2bc30178717a017d454c41c6f7a49c4c1e006eb817f55d65c1
+    inputHash: 2837feb8509ba4dd8d501ca9dc8c8f408a4465120111c77eb93d7b80be5368e5
+  timings:
+  - token: 0
+    startMs: 102
+    endMs: 203
+  - token: 2
+    startMs: 203
+    endMs: 650
+  - token: 4
+    startMs: 650
+    endMs: 832
+  - token: 6
+    startMs: 832
+    endMs: 1320
+  timingSource: alignment
+  qa:
+    asrModel: whisper-large-v3-turbo
+    asrText: Me gustan los maduros.
+    cer: 0.0
     status: pass
 - item: s.u04.5
   speed: normal
@@ -123250,6 +123355,93 @@ clips:
     asrModel: whisper-large-v3-turbo
     asrText: Martín nació en La Habana y murió en Dos Ríos.
     cer: 0.029
+    status: pass
+- item: s.u27.46
+  speed: normal
+  file: clips/7a97ee76a7f31783.mp3
+  sha256: 4e1d2789dbbc16c8fe5378bffb00ea054e5341517321e8805b6a3f568b86a282
+  durationMs: 1860
+  license: CC-BY-NC-4.0
+  provenance:
+    author: generated:omnivoice@k2-fsa/OmniVoice#c5fdb5ccb189668d56333f77ba2629f4cd7535f4+omnivoice-0.2.1
+    status: draft
+  synthetic: true
+  synthesis:
+    provider: omnivoice
+    version: k2-fsa/OmniVoice#c5fdb5ccb189668d56333f77ba2629f4cd7535f4+omnivoice-0.2.1
+    voice: zapata-f
+    input: ¡Me muero de hambre!
+    rate: 1.0
+    settings:
+      language: es
+      numStep: 32
+      guidanceScale: 2.0
+      dtype: bfloat16
+      reference: 0390b18182f756545356def36ab29b788492028ea43415bcc87f022914ba708f
+    inputHash: 7a97ee76a7f31783119b4ee8ad52871de6254d84c25a662a20b2836a1fffa244
+  timings:
+  - token: 1
+    startMs: 546
+    endMs: 708
+  - token: 3
+    startMs: 708
+    endMs: 1213
+  - token: 5
+    startMs: 1213
+    endMs: 1396
+  - token: 7
+    startMs: 1396
+    endMs: 1759
+  timingSource: alignment
+  qa:
+    asrModel: whisper-large-v3-turbo
+    asrText: ¡Me muero de hambre!
+    cer: 0.0
+    status: pass
+- item: s.u27.47
+  speed: normal
+  file: clips/afef86bdf3e7ff65.mp3
+  sha256: a7fa18b7a4e0d0b1f8db888d368d95cd17bfbc8bfed67ef94858d336e1988716
+  durationMs: 2570
+  license: CC-BY-NC-4.0
+  provenance:
+    author: generated:omnivoice@k2-fsa/OmniVoice#c5fdb5ccb189668d56333f77ba2629f4cd7535f4+omnivoice-0.2.1
+    status: draft
+  synthetic: true
+  synthesis:
+    provider: omnivoice
+    version: k2-fsa/OmniVoice#c5fdb5ccb189668d56333f77ba2629f4cd7535f4+omnivoice-0.2.1
+    voice: coral-m
+    input: Mi abuelo no quiere morirse.
+    rate: 1.0
+    settings:
+      language: es
+      numStep: 32
+      guidanceScale: 2.0
+      dtype: bfloat16
+      reference: 22d8cd1a6eb6cd2bc30178717a017d454c41c6f7a49c4c1e006eb817f55d65c1
+    inputHash: afef86bdf3e7ff65bb290110c6fd213ea1756cc361b6bee705ad25f7312084c6
+  timings:
+  - token: 0
+    startMs: 944
+    endMs: 1014
+  - token: 2
+    startMs: 1014
+    endMs: 1446
+  - token: 4
+    startMs: 1446
+    endMs: 1596
+  - token: 6
+    startMs: 1596
+    endMs: 1837
+  - token: 8
+    startMs: 1837
+    endMs: 2329
+  timingSource: alignment
+  qa:
+    asrModel: whisper-large-v3-turbo
+    asrText: ¡Mi abuelo no quiere morirse!
+    cer: 0.0
     status: pass
 - item: s.u27.5
   speed: normal
