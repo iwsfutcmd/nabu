@@ -49,10 +49,11 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lex
   qatal with or without its pronoun (ברח, הוא ברח, והוא ברח; never וברח), a weqatal's yiqtol, a pronoun before a plain
   qatal/yiqtol; only Codex-attested forms; vav forms only where every English line has its "and".
 - The gate builder writes hbo's words pointed and its reverse sets plain, sof pasuq at the end, maqaf after אֶת, אֶל, עַל,
-  כָּל, מִן, and after מַה before a begadkefat with dagesh (the profile's `writing`); it pins no reading: fill them with
-  `nabu readings ../courses/hbo --scheme tiberian --fill` (#341: each word's stress where the rules put it, core-cli
-  `stress-from-end`; a pinned reading is kept, a pausal word left to you) and review each: a qamets before a shewa
-  (gadol or qatan) is pointing's guess. Write a spec's prefixes after their base (`sadeh+sg+be+ha`). Lesson lines of issue #63: `llm:claude@hbo-atoms-v1`.
+  כָּל, מִן, and after מַה before a begadkefat with dagesh (the profile's `writing`); a new word's reading is drafted
+  from its points by nabu.audio.pointing (the tiberian scheme's `drafted` plug-in, #370), bound or not as the maqaf
+  says. `nabu readings ../courses/hbo --scheme tiberian --fill` (#341) pins readings with each word's stress where the
+  rules put it (core-cli `stress-from-end`) on tokens that have none, keeping pinned ones and leaving pausal words to
+  you. Review each: a qamets before a shewa (gadol or qatan) is pointing's guess. Write a spec's prefixes after their base (`sadeh+sg+be+ha`). Lesson lines of issue #63: `llm:claude@hbo-atoms-v1`.
   Second words of #357 (`llm:claude@hbo-second-words-v2`): new nouns taught bare (no article, prefix or plural) so
   the gates have hosts for those atoms; keep them so in lessons.
 - Gate pools (#66): `llm:claude@hbo-gates-v1`, specs and generator in the library at nabu/notes/hbo/gates-v1/ (its README

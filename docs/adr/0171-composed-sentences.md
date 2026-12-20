@@ -2,6 +2,8 @@
 
 - Status: Accepted (the owner, 2026-12-14); its amendment of 2026-12-14 (another lexeme in a noun's place) accepted for
   every course on 2026-12-15 (issue #34; Rulings of 2026-12-15, at the end)
+- Amended by [0183](0183-binding-guard-first-person.md) (Proposed, 2026-12-20, issue #307): the binding guard of #104
+  is the first person's, by person alone; a second person is never refused
 - Date: 2026-12-08
 - The owner asked for recombination: cards on sentences no one wrote, made by the rules, "chg first". Their rulings
   (2026-12-03 to 2026-12-08): glosses stand in for a composed sentence's English; an absurd but grammatical sentence

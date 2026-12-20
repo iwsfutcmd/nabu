@@ -4,7 +4,10 @@ Learners report problems in the app:
 - **"This sentence is wrong"**, **"This word is wrong"** or, under match-the-pairs, **"One of these
   is wrong"**: a correction (ADR 0051, 0057);
 - **"My answer should have been accepted"** or **"This should have been wrong"**: a claim
-  (ADR 0052).
+  (ADR 0052);
+- **Send feedback**, at the foot of Preferences: about the app or a course as a whole, not one
+  card ([ADR 0182](adr/0182-feedback-through-the-intake.md)). It is offered only where there is
+  an intake.
 
 With a report intake configured, each report reaches the course's reviewers as a GitHub issue
 in this repository, with no account needed ([ADR 0055](adr/0055-report-intake.md)):
@@ -19,6 +22,9 @@ in this repository, with no account needed ([ADR 0055](adr/0055-report-intake.md
      accepted answers (a word: its forms and its meaning). The first report opens the issue; later ones are comments, and a closed
      issue is reopened.
    - **Labels:** `report`, `course:<id>`, and `correction`, `should-accept` or `should-reject`.
+   - **Feedback** opens an issue of its own each time, labelled `feedback`, `feedback:<topic>`
+     (`bug`, `idea`, `content`, `other`) and `course:<id>` if the learner named one. It is never a
+     `report`, so the tally leaves it out.
    - **Applying a correction.** A correction's comment holds the row
      `nabu corrections apply` reads.
 3. **The report is marked `filed`** with its issue number. A malformed one is marked

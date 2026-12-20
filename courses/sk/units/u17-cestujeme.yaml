@@ -171,7 +171,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Rak a kačica idú s ním.
-      tokens: [{surface: Rak, lexemes: [{lexeme: rak, base: true}, {lexeme: nom.sg}]}, {surface: a, lexeme: a}, {surface: kačica, lexemes: [{lexeme: kačica, base: true}, {lexeme: nom.sg}]}, {surface: idú, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: s, lexeme: s}, {surface: ním, lexemes: [{lexeme: ono, base: true, feats: {Number: Sing}}, {lexeme: ins}]}]
+      tokens: [{surface: Rak, lexemes: [{lexeme: rak, base: true}, {lexeme: nom.sg}]}, {surface: a, lexeme: a}, {surface: kačica, lexemes: [{lexeme: kačica, base: true}, {lexeme: nom.sg}]}, {surface: idú, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: s, lexeme: s}, {surface: ním, lexemes: [{lexeme: ono, base: true, feats: {Number: Sing, PrepCase: Pre}}, {lexeme: ins}]}]
       reverse: Rak a kačica idú s ním
   translations:
     en: The crayfish and the duck go with it.
@@ -1185,12 +1185,12 @@ sentences:
   gate: true
   forms:
     sk-Latn/standard:
-      text: Ono je vo škole.
-      tokens: [{surface: Ono, lexemes: [{lexeme: ono, base: true, feats: {Number: Sing}}, {lexeme: nom}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: vo,
+      text: Ono je v škole.
+      tokens: [{surface: Ono, lexemes: [{lexeme: ono, base: true, feats: {Number: Sing}}, {lexeme: nom}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: v,
           lexeme: v}, {surface: škole, lexemes: [{lexeme: škola, base: true}, {lexeme: loc.sg}]}]
       reverse: |-
-        Ono je vo škole
-        je vo škole
+        Ono je v škole
+        je v škole
   translations:
     en: It is at school.
   provenance:
@@ -1367,7 +1367,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: „A veď ani ja nechcem byť horší od teba; pôjdem i ja!“
-          tokens: [{surface: A, lexeme: a}, {surface: veď, lexeme: veď}, {surface: ani, lexeme: ani, n: 3, head: 4, rel: advmod}, {surface: ja, lexemes: [{lexeme: ja, base: true, n: 4, head: 5, rel: nsubj}, {lexeme: nom}]}, {surface: nechcem, lexemes: [{lexeme: neg}, {lexeme: chcieť, base: true, n: 5}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: byť, lexemes: [{lexeme: byť, base: true}, {lexeme: inf}]}, {surface: horší, lexemes: [{lexeme: zlý, base: true}, {lexeme: cmp}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.sg}]}, {surface: od, lexeme: od}, {surface: teba, lexemes: [{lexeme: ty, base: true}, {lexeme: gen}]}, {surface: pôjdem, lexemes: [{lexeme: ísť, base: true, n: 10}, {lexeme: fut}, {lexeme: 1sg}]}, {surface: i, lexeme: i, n: 11, head: 12, rel: advmod}, {surface: ja, lexemes: [{lexeme: ja, base: true, n: 12, head: 10, rel: nsubj}, {lexeme: nom}]}]
+          tokens: [{surface: A, lexeme: a}, {surface: veď, lexeme: veď}, {surface: ani, lexeme: ani, n: 3, head: 4, rel: advmod}, {surface: ja, lexemes: [{lexeme: ja, base: true, n: 4, head: 5, rel: nsubj}, {lexeme: nom}]}, {surface: nechcem, lexemes: [{lexeme: neg}, {lexeme: chcieť, base: true, n: 5}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: byť, lexemes: [{lexeme: byť, base: true}, {lexeme: inf}]}, {surface: horší, lexemes: [{lexeme: zlý, base: true}, {lexeme: cmp}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.sg}]}, {surface: od, lexeme: od}, {surface: teba, lexemes: [{lexeme: ty, base: true, feats: {PrepCase: Pre}}, {lexeme: gen}]}, {surface: pôjdem, lexemes: [{lexeme: ísť, base: true, n: 10}, {lexeme: fut}, {lexeme: 1sg}]}, {surface: i, lexeme: i, n: 11, head: 12, rel: advmod}, {surface: ja, lexemes: [{lexeme: ja, base: true, n: 12, head: 10, rel: nsubj}, {lexeme: nom}]}]
       translations:
         en: '"Well, I don''t want to be worse than you either; I''ll come too!"'
   - choose:

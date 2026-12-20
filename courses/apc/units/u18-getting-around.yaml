@@ -535,6 +535,48 @@ sentences:
   provenance:
     author: llm:claude@apc-gates-v1
     status: draft
+- id: s.road.41
+  node: apc.road.directions
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: هنّ بيقعدوا بالضيعة.
+      tokens: [{surface: هنّ, lexeme: henne}, {surface: بيقعدوا, lexemes: [{lexeme: ind, surface: ب}, {lexeme: impf-3, surface: ي}, {lexeme: 2a3ed, surface: قعد, base: true}, {lexeme: pl.verb, surface: وا}],
+          vocalized: بْيِقْعْدوا}, {surface: بالضيعة, lexemes: [{lexeme: b, surface: ب}, {lexeme: el, surface: ال}, {lexeme: day3a, surface: ضيعة, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        هنّ بيقعدوا بالضيعة
+        بيقعدوا بالضيعة
+    apc-Latn/arabizi:
+      text: henne bye23do bel day3a.
+      tokens: [{surface: henne, lexeme: henne}, {surface: bye23do, lexemes: [{lexeme: ind, surface: b}, {lexeme: impf-3, surface: ye}, {lexeme: 2a3ed, surface: 23do, base: true}, {lexeme: pl.verb}]}, {
+          surface: bel, lexemes: [{lexeme: b, surface: b, base: true}, {lexeme: el, surface: el}]}, {surface: day3a, lexemes: [{lexeme: day3a, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        henne bye23do bel day3a
+        bye23do bel day3a
+  translations:
+    en: They (stay|are staying) in the village.
+  provenance:
+    author: llm:claude@apc-gates-373
+    status: draft
+- id: s.road.42
+  node: apc.road.directions
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: مايا بتقعد بالبيت.
+      tokens: [{surface: مايا, lexeme: maya}, {surface: بتقعد, lexemes: [{lexeme: ind, surface: ب}, {lexeme: impf-3fs, surface: ت}, {lexeme: 2a3ed, surface: قعد, base: true}], vocalized: بْتِقْعُد}, {surface: بالبيت,
+          lexemes: [{lexeme: b, surface: ب}, {lexeme: el, surface: ال}, {lexeme: bet, surface: بيت, base: true}, {lexeme: sg}]}]
+      reverse: مايا بتقعد بالبيت
+    apc-Latn/arabizi:
+      text: Maya bte23od bel bet.
+      tokens: [{surface: Maya, lexeme: maya}, {surface: bte23od, lexemes: [{lexeme: ind, surface: b}, {lexeme: impf-3fs, surface: te}, {lexeme: 2a3ed, surface: 23od, base: true}]}, {surface: bel, lexemes: [
+            {lexeme: b, surface: b, base: true}, {lexeme: el, surface: el}]}, {surface: bet, lexemes: [{lexeme: bet, base: true}, {lexeme: sg}]}]
+      reverse: Maya bte23od bel bet
+  translations:
+    en: Maya (stays|is staying) (at home|home).
+  provenance:
+    author: llm:claude@apc-gates-373
+    status: draft
 stories:
 - id: apc.story.service
   node: apc.road.story

@@ -4,7 +4,7 @@
  * for later reports (reopening a closed one), and rejects what does not match the schema.
  */
 import { createVerify, generateKeyPairSync } from "node:crypto";
-import { submissionOf } from "@nabu/core/reports";
+import { feedbackOf, submissionOf } from "@nabu/core/reports";
 import type { AnswerReported, OrthographyId, SentenceReported } from "@nabu/schema";
 import { describe, expect, it } from "vitest";
 import { createCourses } from "../src/ai/courses.ts";
@@ -120,6 +120,15 @@ describe("filing the report intake", () => {
       { status: { stringValue: "filed" }, issue: { integerValue: "41" } },
     ]);
     expect(marked[0]?.url).toContain("updateMask.fieldPaths=status&updateMask.fieldPaths=issue");
+  });
+
+  it("opens an issue of its own for each piece of feedback (ADR 0182)", async () => {
+    const made = [1, 2].map((n) => feedbackOf({ id: `6f1c2b9a-0d3e-4c5f-8a7b-9c0d1e2f3a4${String(n)}`, topic: "idea", text: "Dark mode for the word list", ui: "en", localDate: "2026-12-20" }));
+    const { calls, fetch } = fakes(made.flatMap((m) => (m.ok ? [{ id: m.value.id, payload: JSON.stringify(m.value) }] : [])));
+    expect(await fileReports(env, deps(fetch))).toEqual({ opened: 2, commented: 0, rejected: 0 });
+    const opened = calls.filter((c) => c.method === "POST" && c.url.endsWith("/repos/iwsfutcmd/nabu/issues")).map((c) => c.body as { title: string; labels: string[] });
+    expect(opened.map((o) => o.title)).toEqual(["[feedback] idea · 2026-12-20", "[feedback] idea · 2026-12-20"]);
+    expect(opened[0]?.labels).toEqual(["feedback", "feedback:idea"]);
   });
 
   it("rejects what is not a report, and files nothing for it", async () => {
