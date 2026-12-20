@@ -205,11 +205,13 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
   navigation goes ahead. Leave with `leave()`, never `location.hash =`. Sessions are keyed by route and visit
   (`routeVisit`). A reload resumes: the plan is kept until it ends (open-session.ts) and core `resume` folds logged
   answers through the player. Never re-plan a session under way.
-- Placement (ADR 0039, 0077, 0108, 0111, 0180) says what it does before and what it placed after; stopped part-way it
+- Placement (ADR 0039, 0077, 0108, 0111, 0180, 0185) says what it does before and what it placed after; stopped part-way it
   still places what the answers placed (D9). Offered until every node is done; it only adds nodes. A finished placement
   seeds what the placed nodes introduce (`seeded`, `placedParts`), with ease only what its right answers wrote
   (`evidenced`). It is adaptive (a block per unit, its probes covering what the unit introduces, gallop then bisect,
   skipped units confirmed by evidence or a check, then node steps); `placement: {production: typed}` types production.
+  A unit's gate sentences probe first (ADR 0185: once, no hint, `gate.placement`); a pass there is a gate pass, and
+  nothing else of it is kept (its sentence stays fresh, a miss waits for nothing).
   The test is data and `runTest` pure. test/placement-simulation.test.ts measures it on simulated learners: every track
   meets #277's bounds (`BOUNDS`, properties, never pinned numbers; `UNMET` excuses with a reason, #404);
   NABU_PLACEMENT_REPORT=<file> writes the numbers.
@@ -596,7 +598,7 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
 - With `composed: true` the compiler ships sentences the rules make by swapping a subject (`nabu.compiler.composed`, as
   `nabu compose`), kept only where every orthography makes it, nothing untaught is needed, no authored sentence has its
   text, and its accept set takes it. Provenance `generated:compose@1`. Release builds keep grammatical swaps, and
-  lexical ones only while the course's read sample holds (composed-review.yaml via `nabu review apply`/`sample`).
+  lexical ones only while the course's read sample holds (composed-review.yaml via `nabu review apply`/`sample`/`reject`: 20 read as still composed, no rejection standing; ADR 0184).
 - Templates `transform` and `compose-gloss` (`composedFrom`; no clip; `composedExclusions`). They are part-typed
   (`PART_TYPED`): never a sentence's typing slot.
 - A word the composer makes that the course never writes needs its bound lexemes' order in the rules (`on.outside`);
