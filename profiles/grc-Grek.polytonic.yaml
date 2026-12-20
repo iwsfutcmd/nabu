@@ -33,7 +33,8 @@ writing:
   #    (24.34 n. 1, 26.10), no enclitic then (`orthotone`). Entries stated first win where two take variations of
   #    one place (ἔστι over ἐστί, οὐκ over οὔ).
   #  - ouk, oukh: οὐκ before a smooth breathing, οὐχ before a rough one; ek: ἐξ before a vowel (1.42).
-  #  - nu: the movable ν left out before a consonant (1.39); written before a vowel and at a pause.
+  #  - nu: the movable ν left out before a consonant (1.39); written before a vowel and at a pause. `optional`:
+  #    a reverse set takes it before a consonant too, as many editions print it (the owner, 2026-12-20, #339).
   #  - elision (1.34-1.36, 24.40-24.41): a final short vowel elided before a vowel, where Attic prose editions elide it:
   #    ἀλλά, δέ, γε, τε, οὐδέ, μηδέ, οὔτε, μήτε and the prepositions that elide (never περί, πρό, ὅτι; 1.36), before a
   #    smooth breathing; before a rough one only those whose consonant takes no aspirate (ἀφ’, καθ’ are not spelled).
@@ -55,7 +56,7 @@ writing:
     - { take: accented, enclitic: true, previous: { matches: "\u0301[^αεηιουω]*[αεηιουω][\u0300-\u036f]*([ιυ][\u0300-\u036f]*)?[^αεηιουω\u0300-\u036f]*$" } }
     - { take: accented, enclitic: true, matches: "^[αεηιουωΑΕΗΙΟΥΩ]{1,2}\u0313", previous: { matches: "^(α\u0313λλα\u0301|δε\u0301|γε|τε|ου\u0313δε\u0301|μηδε\u0301|ου\u0313\u0301τε|μη\u0301τε|α\u0313πο\u0301|ε\u0313πι\u0301|κατα\u0301|μετα\u0301|παρα\u0301|δια\u0301|υ\u0314πο\u0301|α\u0313ντι\u0301|α\u0313μφι\u0301)$" } }
     - { take: accented, enclitic: false, next: { word: false } }
-    - { take: nu, next: { word: true, matches: "^[βγδζθκλμνξπρσςτφχψΒΓΔΖΘΚΛΜΝΞΠΡΣΤΦΧΨ]" } }
+    - { take: nu, optional: true, next: { word: true, matches: "^[βγδζθκλμνξπρσςτφχψΒΓΔΖΘΚΛΜΝΞΠΡΣΤΦΧΨ]" } }
 normalize:
   - nfc
   # The elision mark (ἀλλ’, δ’) as editions and keyboards have it: modifier apostrophe, koronis, psili, the
