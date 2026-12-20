@@ -232,7 +232,9 @@ sentences:
       tokens: [{surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: बाजारातून, lexemes: [{lexeme: bajar, surface: बाजारा, base: true}, {lexeme: obl.sg}, {lexeme: tun,
               surface: तून}], readings: {marathi-transcription: bājārātūn}}, {surface: भाजी, lexemes: [{lexeme: bhaji, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: bhājī}}, {surface: विकत,
           lexeme: vikat, readings: {marathi-transcription: vikat}}, {surface: घेते, lexemes: [{lexeme: ghe, base: true}, {lexeme: prs}, {lexeme: f}, {lexeme: 1sg}], readings: {marathi-transcription: ghete}}]
-      reverse: मी बाजारातून भाजी विकत घेते.
+      reverse: |-
+        मी बाजारातून भाजी विकत घेते.
+        बाजारातून भाजी विकत घेते.
   translations:
     en: I buy vegetables (at|from) the market.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -247,6 +249,7 @@ sentences:
         ते आंबे विकतात.
         त्या आंबे विकतात.
         ती आंबे विकतात.
+        आंबे विकतात.
   translations:
     en: They sell mangoes.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -261,6 +264,7 @@ sentences:
       reverse: |-
         आम्ही दुकानातून दूध विकत घेतो.
         आपण दुकानातून दूध विकत घेतो.
+        दुकानातून दूध विकत घेतो.
   translations:
     en: We buy milk (from|at) the (shop|store).
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -272,7 +276,9 @@ sentences:
       tokens: [{surface: तो, lexemes: [{lexeme: to, base: true, feats: {Gender: Masc, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: to}}, {surface: दुकानात, lexemes: [{lexeme: dukan, surface: दुकाना, base: true},
             {lexeme: obl.sg}, {lexeme: ta, surface: त}], readings: {marathi-transcription: dukānāt}}, {surface: कपडे, lexemes: [{lexeme: kapda, base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: kapḍe}},
         {surface: विकतो, lexemes: [{lexeme: vik, base: true}, {lexeme: prs}, {lexeme: m}, {lexeme: 3sg}], readings: {marathi-transcription: vikto}}]
-      reverse: तो दुकानात कपडे विकतो.
+      reverse: |-
+        तो दुकानात कपडे विकतो.
+        दुकानात कपडे विकतो.
   translations:
     en: He sells clothes (in|at) the (shop|store).
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -349,7 +355,9 @@ sentences:
       text: तो मला पैसे देतो.
       tokens: [{surface: तो, lexemes: [{lexeme: to, base: true, feats: {Gender: Masc, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: to}}, {surface: मला, lexemes: [{lexeme: mi, surface: म, base: true}, {lexeme: obl}, {lexeme: la, surface: ला}], readings: {marathi-transcription: malā}}, {surface: पैसे, lexemes: [{lexeme: paisa, base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: paise}}, {surface: देतो,
           lexemes: [{lexeme: de, base: true}, {lexeme: prs}, {lexeme: m}, {lexeme: 3sg}], readings: {marathi-transcription: deto}}]
-      reverse: तो मला पैसे देतो.
+      reverse: |-
+        तो मला पैसे देतो.
+        मला पैसे देतो.
   translations:
     en: He gives me money.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -390,7 +398,9 @@ sentences:
       text: बरं, मी पाणी आणतो.
       tokens: [{surface: बरं, lexeme: bara, readings: {marathi-transcription: baraṁ}}, {surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: पाणी, lexemes: [{lexeme: pani,
               base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: pāṇī}}, {surface: आणतो, lexemes: [{lexeme: an, base: true}, {lexeme: prs}, {lexeme: m}, {lexeme: 1sg}], readings: {marathi-transcription: āṇto}}]
-      reverse: बरं, मी पाणी आणतो.
+      reverse: |-
+        बरं, मी पाणी आणतो.
+        बरं, पाणी आणतो.
   translations:
     en: (All right|OK|Okay), (I'll|I will) bring (|some )water.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -651,7 +661,9 @@ sentences:
       tokens: [{surface: ती, lexemes: [{lexeme: to, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: tī}}, {surface: पैसे, lexemes: [{lexeme: paisa, base: true},
             {lexeme: dir.pl}], readings: {marathi-transcription: paise}}, {surface: मागते, lexemes: [{lexeme: mag, surface: माग, base: true}, {lexeme: prs, surface: त}, {lexeme: 3sg, surface: े}, {lexeme: f}],
           readings: {marathi-transcription: māgte}}]
-      reverse: ती पैसे मागते.
+      reverse: |-
+        ती पैसे मागते.
+        पैसे मागते.
   translations:
     en: She (asks|is asking) for money.
   provenance: {author: 'llm:claude@mr-atoms-v2', status: draft}
@@ -1045,7 +1057,9 @@ sentences:
       tokens: [{surface: तू, lexemes: [{lexeme: tu, base: true}, {lexeme: dir}], readings: {marathi-transcription: tū}}, {surface: पोळ्या, lexemes: [{lexeme: poli, surface: पोळ, base: true}, {lexeme: dir.pl,
               surface: ्या}], readings: {marathi-transcription: poḷyā}}, {surface: मागतेस, lexemes: [{lexeme: mag, surface: माग, base: true}, {lexeme: prs, surface: ते}, {lexeme: f}, {lexeme: 2sg, surface: स}],
           readings: {marathi-transcription: māgtes}}]
-      reverse: तू पोळ्या मागतेस.
+      reverse: |-
+        तू पोळ्या मागतेस.
+        पोळ्या मागतेस.
   translations:
     en: (You ask for (the chapatis|chapatis)|You are asking for (the chapatis|chapatis)).
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -1072,7 +1086,9 @@ sentences:
       tokens: [{surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: शिक्षिकेला, lexemes: [{lexeme: shikshika, base: true}, {lexeme: obl.sg},
             {lexeme: la}], readings: {marathi-transcription: śikṣikelā}}, {surface: पुस्तक, lexemes: [{lexeme: pustak, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: pustak}}, {surface: देतो,
           lexemes: [{lexeme: de, surface: दे, base: true}, {lexeme: prs, surface: त}, {lexeme: 1sg, surface: ो}, {lexeme: m}], readings: {marathi-transcription: deto}}]
-      reverse: मी शिक्षिकेला पुस्तक देतो.
+      reverse: |-
+        मी शिक्षिकेला पुस्तक देतो.
+        शिक्षिकेला पुस्तक देतो.
   translations:
     en: (I give the book to the teacher|I give the teacher the book|I am giving the book to the teacher|I'm giving the book to the teacher).
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -1177,7 +1193,9 @@ sentences:
       tokens: [{surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: विद्यार्थ्याला, lexemes: [{lexeme: vidyarthi, base: true}, {lexeme: obl.sg},
             {lexeme: la}], readings: {marathi-transcription: vidyārthyālā}}, {surface: पत्र, lexemes: [{lexeme: patra, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: patra}}, {surface: लिहिते,
           lexemes: [{lexeme: lih, surface: लिहि, base: true}, {lexeme: prs, surface: त}, {lexeme: 1sg, surface: े}, {lexeme: f}], readings: {marathi-transcription: lihite}}]
-      reverse: मी विद्यार्थ्याला पत्र लिहिते.
+      reverse: |-
+        मी विद्यार्थ्याला पत्र लिहिते.
+        विद्यार्थ्याला पत्र लिहिते.
   translations:
     en: (I write a letter to the student|I write the student a letter|I am writing a letter to the student|I'm writing a letter to the student).
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
