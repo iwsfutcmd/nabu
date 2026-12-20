@@ -4,7 +4,7 @@
  */
 import type { LearnerEvent, SentenceReported } from "@nabu/schema";
 import { describe, expect, it } from "vitest";
-import { correctable, correctablesByUnit, correctablesOf, correctionKey, correctionOf, correctionRows, draftFrom, jsonLines, latestCorrections, sentenceReportedOf, shownOf, CORRECTION_LIMITS } from "../src/corrections/index.ts";
+import { correctable, correctablesByUnit, correctablesOf, correctionKey, correctionOf, correctionRows, correctionStatus, draftFrom, jsonLines, latestCorrections, sentenceReportedOf, shownOf, CORRECTION_LIMITS } from "../src/corrections/index.ts";
 import { applyEvents, replay, type EventMeta } from "../src/learner/index.ts";
 import { loadCourse } from "./learner-fixtures.ts";
 
@@ -99,6 +99,38 @@ describe("a word can be corrected (ADR 0057)", () => {
     expect(correctablesOf(apc, { template: "select-image", item: "lexeme:salon", parts: ["lexeme:salon"] }).map((c) => c.item)).toEqual(["lexeme:salon"]);
     const pairs = ["lexeme:fi", "lexeme:ghorfe", "lexeme:matbakh", "lexeme:salon", "lexeme:7ammem"];
     expect(correctablesOf(apc, { template: "match-pairs", item: "lexeme:fi", parts: pairs }).map((c) => c.item)).toEqual(pairs);
+  });
+});
+
+describe("a composed sentence can be reported (ADR 0171)", () => {
+  const made = apc.units.flatMap((u) => u.composed ?? [])[0];
+  if (made === undefined) throw new Error("apc composes sentences");
+
+  it("shows its text in every orthography and no translation", () => {
+    const c = correctable(apc, made.id);
+    expect(c?.kind).toBe("composed");
+    expect(c === undefined ? undefined : shownOf(c)).toEqual({ forms: Object.fromEntries(Object.entries(made.forms).map(([o, f]) => [o, { text: f.text.tokens.map((t) => t.surface).join("") }])) });
+  });
+
+  it("a card asking it offers its source sentence and it", () => {
+    expect(correctablesOf(apc, { template: "transform", item: made.from, parts: made.parts, composed: made.id }).map((c) => [c.kind, c.item])).toEqual([
+      ["sentence", made.from],
+      ["composed", made.id],
+    ]);
+  });
+
+  it("a note alone is a report, and a sentence composed otherwise since is changed", () => {
+    const c = correctable(apc, made.id);
+    if (c === undefined) throw new Error("found above");
+    const shown = shownOf(c);
+    const made2 = correctionOf(shown, { ...draftFrom(shown), note: "ungrammatical" });
+    if (!made2.ok) throw new Error("a note is enough");
+    const report = sentenceReportedOf(apc, c, shown, made2.value, meta(1));
+    expect(report.item).toBe(made.id);
+    expect(correctionStatus(apc, report)).toBe("pending");
+    const [o] = Object.keys(shown.forms ?? {});
+    if (o === undefined) throw new Error("a form");
+    expect(correctionStatus(apc, { ...report, shown: { forms: { ...shown.forms, [o]: { text: "x" } } } })).toBe("changed");
   });
 });
 
