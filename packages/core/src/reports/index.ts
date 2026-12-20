@@ -9,15 +9,18 @@
  *
  * - **What came of them** (`reportsOf`, status.ts, ADR 0115): each of a device's reports compared
  *   with the course its bundle has now, on the device.
+ * - **Feedback** (`feedbackOf`, ADR 0182): about the app or a course as a whole, not one card. It is
+ *   no learner event: one issue each, labelled `feedback`, never `report`.
  *
  * Learner text goes into issues inside code spans, so it cannot mention anyone, link an issue or
  * inject markup. Language data is bidi-isolated (FSI…PDI), so right-to-left text stays readable in
  * left-to-right Markdown.
  */
-import type { AnswerReported, AnswerSubmission, CorrectionFields, CorrectionSubmission, ReportSubmission, SentenceCorrection, SentenceReported } from "@nabu/schema";
+import type { AnswerReported, AnswerSubmission, CorrectionFields, CorrectionSubmission, FeedbackSubmission, ReportSubmission, SentenceCorrection, SentenceReported } from "@nabu/schema";
 import { correctable } from "../corrections/index.ts";
 import { allSentences, type CourseView } from "../lesson/course.ts";
-import { graphemes } from "../text/graphemes.ts";
+import { err, ok, type Result } from "../result.ts";
+import { graphemeCount, graphemes } from "../text/graphemes.ts";
 import { surfaceOf } from "../text/tagged-text.ts";
 
 /** The Firestore collection the app writes reports to. */
@@ -57,12 +60,51 @@ type Value = { readonly stringValue: string } | { readonly integerValue: string 
  * submission as JSON. `createdAt` is the device's clock at sending (the rules hold it to a day of
  * the server's).
  */
+/** What the feedback form holds. */
+export interface FeedbackDraft {
+  /** A random id (crypto.randomUUID): an event's v7 id would carry the time. */
+  readonly id: string;
+  readonly topic: FeedbackSubmission["topic"];
+  readonly text: string;
+  /** The interface's locale. */
+  readonly ui: string;
+  readonly build?: string | undefined;
+  readonly course?: string | undefined;
+  /** The learner's local date. */
+  readonly localDate: string;
+}
+
+export type FeedbackError = { readonly code: "empty" } | { readonly code: "too-long" };
+
+/** Longest feedback, in graphemes (what a learner sees). */
+export const FEEDBACK_LIMIT = 1000;
+/** The schema's maxLength, in code points: a UTF-16 length within it keeps every submission valid. */
+const FEEDBACK_STORAGE = 2000;
+
+/** The feedback a draft sends: its text NFC and trimmed, never empty or too long. */
+export const feedbackOf = (draft: FeedbackDraft): Result<FeedbackSubmission, FeedbackError> => {
+  const text = draft.text.normalize("NFC").trim();
+  if (text === "") return err({ code: "empty" });
+  if (graphemeCount(text) > FEEDBACK_LIMIT || text.length > FEEDBACK_STORAGE) return err({ code: "too-long" });
+  return ok({
+    v: 1,
+    kind: "feedback",
+    id: draft.id,
+    topic: draft.topic,
+    text,
+    ui: draft.ui,
+    ...(draft.build === undefined || draft.build === "" ? {} : { build: draft.build.slice(0, 64) }),
+    ...(draft.course === undefined ? {} : { course: draft.course }),
+    reportedOn: draft.localDate,
+  });
+};
+
 export const intakeDocumentOf = (s: ReportSubmission, createdAt: string): { readonly fields: Readonly<Record<string, Value>> } => ({
   fields: {
     v: { integerValue: "1" },
     status: { stringValue: "new" },
     kind: { stringValue: s.kind },
-    course: { stringValue: s.course },
+    course: { stringValue: s.course ?? "" },
     payload: { stringValue: JSON.stringify(s) },
     createdAt: { timestampValue: createdAt },
   },
@@ -96,12 +138,17 @@ const block = (text: string): string => {
 };
 
 /** One issue per sentence or story line. */
-export const issueKeyOf = (s: ReportSubmission): string => `${s.course}/${s.item}${s.kind === "correction" && s.step !== undefined ? `#${String(s.step)}` : ""}`;
+export const issueKeyOf = (s: ReportSubmission): string =>
+  s.kind === "feedback" ? `feedback/${s.id}` : `${s.course}/${s.item}${s.kind === "correction" && s.step !== undefined ? `#${String(s.step)}` : ""}`;
 
-const KIND_LABEL: Readonly<Record<ReportSubmission["kind"], string>> = { correction: "correction", accept: "should-accept", reject: "should-reject" };
+const KIND_LABEL: Readonly<Record<Exclude<ReportSubmission["kind"], "feedback">, string>> = { correction: "correction", accept: "should-accept", reject: "should-reject" };
 
-/** The labels an issue gets for a report. */
-export const labelsOf = (s: ReportSubmission): readonly string[] => ["report", `course:${s.course}`, KIND_LABEL[s.kind]];
+/** The labels an issue gets for a report; feedback is never a `report` (the tally counts those). */
+export const labelsOf = (s: ReportSubmission): readonly string[] =>
+  s.kind === "feedback" ? ["feedback", `feedback:${s.topic}`, ...(s.course === undefined ? [] : [`course:${s.course}`])] : ["report", `course:${s.course}`, KIND_LABEL[s.kind]];
+
+/** A report about one item: a correction or a claim, never feedback. */
+type ItemReport = Exclude<ReportSubmission, FeedbackSubmission>;
 
 /** What the bundle says about the item: each orthography's text, the translation, the accept sets. */
 interface ItemContext {
@@ -113,7 +160,7 @@ interface ItemContext {
   readonly accept?: string | undefined;
 }
 
-const contextOf = (course: CourseView | undefined, s: ReportSubmission): ItemContext | undefined => {
+const contextOf = (course: CourseView | undefined, s: ItemReport): ItemContext | undefined => {
   if (course === undefined) return undefined;
   const step = s.kind === "correction" ? s.step : undefined;
   const found = correctable(course, s.item, step);
@@ -129,10 +176,16 @@ const contextOf = (course: CourseView | undefined, s: ReportSubmission): ItemCon
   };
 };
 
-const where = (s: ReportSubmission): string => (s.kind === "correction" && s.step !== undefined ? `${s.item}, step ${String(s.step)}` : s.item);
+const where = (s: ItemReport): string => (s.kind === "correction" && s.step !== undefined ? `${s.item}, step ${String(s.step)}` : s.item);
 
 /** The issue for the first report of an item. `course` is the bundle's view, when it has the course. */
 export const issueOf = (s: ReportSubmission, course: CourseView | undefined): { readonly title: string; readonly body: string; readonly labels: readonly string[] } => {
+  if (s.kind === "feedback") {
+    // No learner text in the title: titles render issue references.
+    const about = s.course === undefined ? "" : ` · ${s.course}`;
+    const lines = [`<!-- nabu-report: ${issueKeyOf(s)} -->`, `A learner's feedback${s.course === undefined ? "" : ` about the **${s.course}** course`}, sent from the app (ADR 0182).`, "", reportSection(s)];
+    return { title: `[feedback] ${s.topic}${about} · ${s.reportedOn}`, body: lines.join("\n"), labels: labelsOf(s) };
+  }
   const context = contextOf(course, s);
   const quote = context?.forms[s.orthography] ?? (s.kind === "correction" ? s.shown.forms?.[s.orthography]?.text : undefined);
   const clusters = quote === undefined ? [] : graphemes(quote);
@@ -168,14 +221,25 @@ export interface FiledReport {
 
 /**
  * The reports an issue's body or comment holds, read back from `reportSection` (#429): each
- * section's heading and the id line under it. Both are matched at the start of a line, where no
- * learner text stands (that is in code spans on lines of its own).
+ * section's heading and the id line under it. Both are matched at the start of a line outside a
+ * fenced block, where no learner text stands (that is in code spans or fenced blocks).
  */
 export const reportsIn = (text: string): readonly FiledReport[] => {
   const kinds = new Map(Object.entries(HEADINGS).map(([k, h]) => [h, k as ReportSubmission["kind"]]));
   const out: FiledReport[] = [];
   let open: { kind: ReportSubmission["kind"]; reportedOn: string } | undefined;
+  // Inside a fenced block (`block`: feedback, accept sets) nothing is read.
+  let fence: string | undefined;
   for (const line of text.split("\n")) {
+    const run = /^(`{3,})/u.exec(line)?.[1];
+    if (fence !== undefined) {
+      if (run !== undefined && run.length >= fence.length && line.trim() === run) fence = undefined;
+      continue;
+    }
+    if (run !== undefined) {
+      fence = run;
+      continue;
+    }
     const heading = /^### (.+) · (\d{4}-\d{2}-\d{2})$/u.exec(line);
     const kind = heading === null ? undefined : kinds.get(heading[1] ?? "");
     if (heading !== null && kind !== undefined) {
@@ -226,11 +290,20 @@ const HEADINGS: Readonly<Record<ReportSubmission["kind"], string>> = {
   correction: "Correction",
   accept: "Should have been accepted",
   reject: "Should have been wrong",
+  feedback: "Feedback",
 };
 
 /** One report, as a section of the issue or as a comment on it. */
 export const reportSection = (s: ReportSubmission): string => {
   const lines = [`### ${HEADINGS[s.kind]} · ${s.reportedOn}`, ""];
+  if (s.kind === "feedback") {
+    lines.push(`- topic: ${s.topic}`);
+    if (s.course !== undefined) lines.push(`- course: ${code(s.course)}`);
+    lines.push(`- interface: ${code(s.ui)}`);
+    if (s.build !== undefined) lines.push(`- build: ${code(s.build)}`);
+    lines.push("", block(s.text), "", `<sub>report ${s.id} · feedback</sub>`);
+    return lines.join("\n");
+  }
   if (s.kind === "correction") {
     const made = changes(s.shown, s.correction);
     lines.push(...(made.length === 0 ? ["*No change to the text: see the note.*"] : made));

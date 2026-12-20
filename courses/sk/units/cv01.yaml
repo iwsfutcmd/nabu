@@ -1144,26 +1144,29 @@ sentences:
       addressee: sg
   forms:
     sk-Latn/standard:
-      text: Liam ide k ti.
-      tokens: [{surface: Liam, lexemes: [{lexeme: liam, base: true}, {lexeme: nom.sg}]}, {surface: ide, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: k, lexeme: k}, {surface: ti,
-          lexemes: [{lexeme: ty, base: true}, {lexeme: dat}]}]
-      reverse: Liam ide k ti
+      text: Dominik ide k tebe.
+      tokens: [{surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: ide, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: k, lexeme: k},
+        {surface: tebe, lexemes: [{lexeme: ty, base: true, feats: {PrepCase: Pre}}, {lexeme: dat}]}]
+      reverse: Dominik ide k tebe
   translations:
-    en: Liam is coming to you.
+    en: Dominik is coming to you.
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
 - id: s.cv01.80
   node: sk.cv01.study
   gate: true
+  tags:
+  - persons:
+      addressee: sg
   forms:
     sk-Latn/standard:
-      text: Dominik ide k nám.
-      tokens: [{surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: ide, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: k, lexeme: k},
-        {surface: nám, lexemes: [{lexeme: my, base: true}, {lexeme: dat}]}]
-      reverse: Dominik ide k nám
+      text: Liam ide k tebe.
+      tokens: [{surface: Liam, lexemes: [{lexeme: liam, base: true}, {lexeme: nom.sg}]}, {surface: ide, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: k, lexeme: k}, {surface: tebe,
+          lexemes: [{lexeme: ty, base: true, feats: {PrepCase: Pre}}, {lexeme: dat}]}]
+      reverse: Liam ide k tebe
   translations:
-    en: Dominik is coming to us.
+    en: Liam is coming to you.
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
@@ -1425,7 +1428,7 @@ sentences:
     sk-Latn/standard:
       text: Dominik hovorí o tebe.
       tokens: [{surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: hovorí, lexemes: [{lexeme: hovoriť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: o, lexeme: o},
-        {surface: tebe, lexemes: [{lexeme: ty, base: true}, {lexeme: loc}]}]
+        {surface: tebe, lexemes: [{lexeme: ty, base: true, feats: {PrepCase: Pre}}, {lexeme: loc}]}]
       reverse: Dominik hovorí o tebe
   translations:
     en: Dominik is talking about you.
@@ -1442,7 +1445,7 @@ sentences:
     sk-Latn/standard:
       text: Liam hovorí o tebe.
       tokens: [{surface: Liam, lexemes: [{lexeme: liam, base: true}, {lexeme: nom.sg}]}, {surface: hovorí, lexemes: [{lexeme: hovoriť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: o, lexeme: o},
-        {surface: tebe, lexemes: [{lexeme: ty, base: true}, {lexeme: loc}]}]
+        {surface: tebe, lexemes: [{lexeme: ty, base: true, feats: {PrepCase: Pre}}, {lexeme: loc}]}]
       reverse: Liam hovorí o tebe
   translations:
     en: Liam is talking about you.
@@ -1450,62 +1453,6 @@ sentences:
     author: llm:claude@sk-gates-v1
     status: draft
 - id: s.cv01.101
-  node: sk.cv01.study
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Liam hovorí o ňom.
-      tokens: [{surface: Liam, lexemes: [{lexeme: liam, base: true}, {lexeme: nom.sg}]}, {surface: hovorí, lexemes: [{lexeme: hovoriť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: o, lexeme: o},
-        {surface: ňom, lexemes: [{lexeme: 'on', base: true, feats: {Animacy: Anim, Number: Sing}}, {lexeme: loc}]}]
-      reverse: Liam hovorí o ňom
-  translations:
-    en: Liam is talking about him.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cv01.102
-  node: sk.cv01.study
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Liam hovorí o nej.
-      tokens: [{surface: Liam, lexemes: [{lexeme: liam, base: true}, {lexeme: nom.sg}]}, {surface: hovorí, lexemes: [{lexeme: hovoriť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: o, lexeme: o},
-        {surface: nej, lexemes: [{lexeme: ona, base: true, feats: {Number: Sing}}, {lexeme: loc}]}]
-      reverse: Liam hovorí o nej
-  translations:
-    en: Liam is talking about her.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cv01.103
-  node: sk.cv01.study
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Lucka hovorí o nich.
-      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: hovorí, lexemes: [{lexeme: hovoriť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: o, lexeme: o},
-        {surface: nich, lexemes: [{lexeme: 'on', base: true, feats: {Number: Plur, Animacy: Anim}}, {lexeme: loc}]}]
-      reverse: Lucka hovorí o nich
-  translations:
-    en: Lucka is talking about them.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cv01.104
-  node: sk.cv01.study
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Dominik hovorí o nich.
-      tokens: [{surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: hovorí, lexemes: [{lexeme: hovoriť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: o, lexeme: o},
-        {surface: nich, lexemes: [{lexeme: 'on', base: true, feats: {Number: Plur, Animacy: Anim}}, {lexeme: loc}]}]
-      reverse: Dominik hovorí o nich
-  translations:
-    en: Dominik is talking about them.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cv01.105
   node: sk.cv01.study
   gate: true
   forms:
@@ -1519,7 +1466,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv01.106
+- id: s.cv01.102
   node: sk.cv01.study
   gate: true
   forms:
@@ -1533,7 +1480,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv01.107
+- id: s.cv01.103
   node: sk.cv01.study
   gate: true
   forms:
@@ -1547,7 +1494,24 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv01.108
+- id: s.cv01.104
+  node: sk.cv01.study
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    sk-Latn/standard:
+      text: Dominik je doma s tebou.
+      tokens: [{surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: doma, lexeme: doma},
+        {surface: s, lexeme: s}, {surface: tebou, lexemes: [{lexeme: ty, base: true, feats: {PrepCase: Pre}}, {lexeme: ins}]}]
+      reverse: Dominik je doma s tebou
+  translations:
+    en: Dominik is (at home|home) with you.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv01.105
   node: sk.cv01.study
   gate: true
   tags:
@@ -1557,42 +1521,14 @@ sentences:
     sk-Latn/standard:
       text: Liam je doma s tebou.
       tokens: [{surface: Liam, lexemes: [{lexeme: liam, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: doma, lexeme: doma},
-        {surface: s, lexeme: s}, {surface: tebou, lexemes: [{lexeme: ty, base: true}, {lexeme: ins}]}]
+        {surface: s, lexeme: s}, {surface: tebou, lexemes: [{lexeme: ty, base: true, feats: {PrepCase: Pre}}, {lexeme: ins}]}]
       reverse: Liam je doma s tebou
   translations:
     en: Liam is (at home|home) with you.
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv01.109
-  node: sk.cv01.study
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Dominik je doma s nami.
-      tokens: [{surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: doma, lexeme: doma},
-        {surface: s, lexeme: s}, {surface: nami, lexemes: [{lexeme: my, base: true}, {lexeme: ins}]}]
-      reverse: Dominik je doma s nami
-  translations:
-    en: Dominik is (at home|home) with us.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cv01.110
-  node: sk.cv01.study
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Liam je doma s nami.
-      tokens: [{surface: Liam, lexemes: [{lexeme: liam, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: doma, lexeme: doma},
-        {surface: s, lexeme: s}, {surface: nami, lexemes: [{lexeme: my, base: true}, {lexeme: ins}]}]
-      reverse: Liam je doma s nami
-  translations:
-    en: Liam is (at home|home) with us.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cv01.111
+- id: s.cv01.106
   node: sk.cv01.study
   gate: true
   forms:
@@ -1607,7 +1543,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv01.112
+- id: s.cv01.107
   node: sk.cv01.study
   gate: true
   forms:
@@ -1621,7 +1557,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv01.113
+- id: s.cv01.108
   node: sk.cv01.study
   gate: true
   forms:
@@ -1635,7 +1571,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv01.114
+- id: s.cv01.109
   node: sk.cv01.study
   gate: true
   forms:
@@ -1648,7 +1584,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv01.115
+- id: s.cv01.110
   node: sk.cv01.study
   gate: true
   forms:
@@ -1663,7 +1599,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv01.116
+- id: s.cv01.111
   node: sk.cv01.study
   gate: true
   forms:
@@ -1677,7 +1613,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv01.117
+- id: s.cv01.112
   node: sk.cv01.study
   gate: true
   forms:
@@ -1690,7 +1626,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv01.118
+- id: s.cv01.113
   node: sk.cv01.study
   gate: true
   forms:
@@ -1703,7 +1639,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv01.119
+- id: s.cv01.114
   node: sk.cv01.study
   gate: true
   forms:
@@ -1717,7 +1653,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv01.120
+- id: s.cv01.115
   node: sk.cv01.study
   gate: true
   forms:
@@ -1731,7 +1667,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv01.121
+- id: s.cv01.116
   node: sk.cv01.study
   gate: true
   forms:
@@ -1745,7 +1681,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv01.122
+- id: s.cv01.117
   node: sk.cv01.study
   gate: true
   forms:
@@ -1759,7 +1695,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv01.123
+- id: s.cv01.118
   node: sk.cv01.study
   gate: true
   forms:
@@ -1773,7 +1709,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv01.124
+- id: s.cv01.119
   node: sk.cv01.study
   gate: true
   forms:
@@ -1787,7 +1723,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv01.125
+- id: s.cv01.120
   node: sk.cv01.study
   gate: true
   forms:
@@ -1801,7 +1737,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv01.126
+- id: s.cv01.121
   node: sk.cv01.study
   gate: true
   forms:
@@ -1815,7 +1751,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv01.127
+- id: s.cv01.122
   node: sk.cv01.study
   gate: true
   forms:
@@ -1829,7 +1765,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv01.128
+- id: s.cv01.123
   node: sk.cv01.study
   gate: true
   forms:
@@ -1843,7 +1779,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv01.129
+- id: s.cv01.124
   node: sk.cv01.study
   gate: true
   forms:
@@ -1857,7 +1793,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv01.130
+- id: s.cv01.125
   node: sk.cv01.study
   gate: true
   forms:
@@ -1870,7 +1806,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv01.131
+- id: s.cv01.126
   node: sk.cv01.study
   gate: true
   forms:
@@ -1884,7 +1820,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv01.132
+- id: s.cv01.127
   node: sk.cv01.study
   gate: true
   forms:
@@ -1897,7 +1833,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv01.133
+- id: s.cv01.128
   node: sk.cv01.study
   gate: true
   forms:
@@ -1910,7 +1846,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv01.134
+- id: s.cv01.129
   node: sk.cv01.study
   gate: true
   forms:
@@ -1924,7 +1860,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv01.135
+- id: s.cv01.130
   node: sk.cv01.study
   gate: true
   forms:
@@ -1938,7 +1874,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv01.136
+- id: s.cv01.131
   node: sk.cv01.study
   gate: true
   forms:
@@ -1952,7 +1888,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv01.137
+- id: s.cv01.132
   node: sk.cv01.study
   gate: true
   forms:
@@ -1966,7 +1902,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv01.138
+- id: s.cv01.133
   node: sk.cv01.study
   gate: true
   forms:
@@ -1980,7 +1916,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv01.139
+- id: s.cv01.134
   node: sk.cv01.study
   gate: true
   forms:
@@ -1994,7 +1930,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv01.140
+- id: s.cv01.135
   node: sk.cv01.study
   gate: true
   forms:
@@ -2008,7 +1944,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv01.141
+- id: s.cv01.136
   node: sk.cv01.study
   gate: true
   forms:
@@ -2021,7 +1957,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv01.142
+- id: s.cv01.137
   node: sk.cv01.study
   gate: true
   forms:

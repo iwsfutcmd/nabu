@@ -177,9 +177,11 @@ out += `
 A composed sentence (recombination, docs/rules/chg.md) puts in a subject's place each lexeme that differs from it only in
 what a head marks for it (core \`swapsAt\`; chg's personal pronouns, never kim or öz), and the one merge makes the head
 again. A phrase with a reflexive (UD Reflex=Yes: öz) is not swapped: the reflexive agrees with its antecedent, which the
-merge does not join yet. Nor is a first or second person put in where a personal pronoun no head marks (an object, a
-postposition's complement) has its person and number: the subject would be its antecedent, which needs a reflexive
-(män sän učun kälämän never becomes sän sän učun, which would mean özüŋ učun). Only a pronoun of the subject's own
+merge does not join yet. Nor is a first person, in either number, put in where a first-person personal pronoun no head
+marks (an object, a postposition's complement) stands: we are I and others, so the subject would take in its referent,
+which needs a reflexive (ul män učun kälür never becomes biz män učun kälämiz, which would want özümiz). A second person
+may be another addressee, so it is put in (män sän učun kälämän becomes sän sän učun käläsän: you, for you over there;
+the same addressee's line is the authored özüŋ učun; ADR 0183, the owner's ruling of 2026-12-20). Only a pronoun of the subject's own
 clause counts (the PRON role's \`binding\`; core \`clausesOf\`): a conjunction joining clauses (\`clause\`: ammā, kim,
 -ke; not wa or taqi, which join words as well, so a clause they join is not split) ends one, so män munda, ammā ul
 anda·dur becomes män munda, ammā män anda·män. Each row is a course sentence, its subject found by the merge, swapped
@@ -193,11 +195,11 @@ const SWAPS = [
   ["s.cf05.1", "*man,nom>3:nsubj *pichaq,acc *ach,pres,p1s", "the Present-Future, an object between"],
   ["s.cf01.2", "*man,nom>2:nsubj *ini,nom,cop.1s", "a predicate's copula"],
   ["s.09.9", "*ul,nom>4:nsubj *oz,nom *kitab,poss3,acc *oqu,past,p3", "a reflexive: no swap"],
-  ["s.cf06.7", "*man,nom>4:nsubj *san,nom ucun *kal,pres,p1s", "a postposition's pronoun: never sän (its antecedent, a reflexive's place)"],
-  ["s.cf05.19", "*ular,nom>3:nsubj *biz,dat *kal,pres,p3.dur,p3pl", "an object pronoun: never biz or bizlär"],
-  ["apart", "*ul,nom>4:nsubj *alma,nom *san,dat *bar.give,past,p3", "an object pronoun not beside its subject: never sän"],
+  ["s.cf06.7", "*man,nom>4:nsubj *san,nom ucun *kal,pres,p1s", "a postposition's second person: sän too (another addressee, ADR 0183)"],
+  ["s.cf05.19", "*ular,nom>3:nsubj *biz,dat *kal,pres,p3.dur,p3pl", "a first-person object: never män, biz or bizlär (we are I and others, ADR 0183)"],
+  ["apart", "*ul,nom>4:nsubj *alma,nom *san,dat *bar.give,past,p3", "a second-person object not beside its subject: sän too (another addressee)"],
   ["s.cf04.26", "*man,nom *bu,loc amma *ul,nom>5:nsubj *ul,loc,dur", "at 4, across clauses: män in the first clause is no concern of the second, so män is put in", 4],
-  ["clause", "*man,nom *bu,loc amma *ul,nom>7:nsubj *alma,nom *man,dat *bar.give,past,p3", "at 4, an object pronoun in the subject's own clause after ammā: never män", 4],
+  ["clause", "*man,nom *bu,loc amma *ul,nom>7:nsubj *alma,nom *man,dat *bar.give,past,p3", "at 4, a first-person object in the subject's own clause after ammā: never män, biz or bizlär", 4],
 ] as const;
 for (const [id, spec, why, at = 1] of SWAPS as readonly (readonly [string, string, string, number?])[]) {
   const words = parsePhrase(spec);

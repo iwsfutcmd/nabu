@@ -145,6 +145,10 @@ class Plugins:
     #: rules give it), and whether it is bound to the next word (the scheme's `bound`). What
     #: `nabu readings --fill` pins for a token with no reading yet (Tiberian: #341).
     stressed: Callable[[str, int, bool], str] | None = None
+    #: A word's reading drafted from its spelling (Tiberian: the pointed word, `bound` to the next
+    #: by the scheme's binding mark, nabu.audio.pointing), where the scheme's readings are not
+    #: spelled from the form: what the gate builder pins on a word it writes (a draft, REVIEW).
+    drafted: Callable[[str, bool], str] | None = None
 
 
 @cache
@@ -162,7 +166,10 @@ def plugins(name: str) -> Plugins:
             read=jyutping.of_characters,
         ),
         "tiberian": Plugins(
-            espeak=tiberian.espeak, piper=tiberian.piper, stressed=pointing.stressed
+            espeak=tiberian.espeak,
+            piper=tiberian.piper,
+            drafted=_pointed,
+            stressed=pointing.stressed,
         ),
         "lasina": Plugins(espeak=toki_pona.espeak),
         "attic": Plugins(
@@ -174,6 +181,12 @@ def plugins(name: str) -> Plugins:
         ),
     }
     return registry.get(name, Plugins())
+
+
+def _pointed(word: str, bound: bool) -> str:
+    from nabu.audio.pointing import reading
+
+    return reading(word, bound=bound).text
 
 
 def reader(language: str) -> str | None:

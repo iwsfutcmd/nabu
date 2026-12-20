@@ -113,7 +113,11 @@ sentences:
       tokens: [{surface: ती, lexemes: [{lexeme: to, base: true, n: 1, head: 3, rel: nsubj, feats: {Gender: Fem, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: tī}}, {surface: इथे, lexeme: ithe, readings: {marathi-transcription: ithe}}, {surface: नाही,
           lexemes: [{lexeme: nahi, base: true, n: 3}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: nāhī}}, {surface: कारण, lexeme: karan, readings: {marathi-transcription: kāraṇ}}, {surface: ती, lexemes: [{lexeme: to, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: tī}}, {surface: मुंबईला, lexemes: [{lexeme: mumbai, surface: मुंबई, base: true}, {lexeme: obl.sg},
             {lexeme: la, surface: ला}], readings: {marathi-transcription: muṁbaīlā}}, {surface: गेली, lexemes: [{lexeme: ja, base: true}, {lexeme: pst}, {lexeme: f}, {lexeme: 3sg}], readings: {marathi-transcription: gelī}}]
-      reverse: ती इथे नाही कारण ती मुंबईला गेली.
+      reverse: |-
+        ती इथे नाही कारण ती मुंबईला गेली.
+        ती इथे नाही कारण मुंबईला गेली.
+        इथे नाही कारण ती मुंबईला गेली.
+        इथे नाही कारण मुंबईला गेली.
   translations:
     en: (She is not|She's not|She isn't) here because she (went|has gone) to Mumbai.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -131,6 +135,8 @@ sentences:
       reverse: |-
         ती माझी मैत्रीण आहे, म्हणून मी तिच्याकडे जातो.
         ती माझी मैत्रीण आहे, म्हणून तिच्याकडे जातो.
+        माझी मैत्रीण आहे, म्हणून मी तिच्याकडे जातो.
+        माझी मैत्रीण आहे, म्हणून तिच्याकडे जातो.
   translations:
     en: (She is|She's) my friend, so I go to her (place|house).
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -143,7 +149,9 @@ sentences:
         {surface: सांगितले, lexemes: [{lexeme: sang, base: true}, {lexeme: pst}, {lexeme: n}, {lexeme: 3sg}], readings: {marathi-transcription: sāṁgitle}}, {surface: की, lexeme: ki, readings: {marathi-transcription: kī}},
         {surface: तो, lexemes: [{lexeme: to, base: true, feats: {Gender: Masc, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: to}}, {surface: येईल, lexemes: [{lexeme: ye, base: true}, {lexeme: fut}, {lexeme: 3sg}],
           readings: {marathi-transcription: yeīl}}]
-      reverse: त्याने सांगितले की तो येईल.
+      reverse: |-
+        त्याने सांगितले की तो येईल.
+        त्याने सांगितले की येईल.
   translations:
     en: He said [that] (he would|he'd|he will|he'll) come.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -156,7 +164,9 @@ sentences:
           lexemes: [{lexeme: sang, base: true}, {lexeme: pst}, {lexeme: n}, {lexeme: 3sg}], readings: {marathi-transcription: sāṁgitle}}, {surface: की, lexeme: ki, readings: {marathi-transcription: kī}},
         {surface: ती, lexemes: [{lexeme: to, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: tī}}, {surface: आजारी, lexeme: ajari, readings: {marathi-transcription: ājārī}}, {surface: आहे,
           lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
-      reverse: तिने सांगितले की ती आजारी आहे.
+      reverse: |-
+        तिने सांगितले की ती आजारी आहे.
+        तिने सांगितले की आजारी आहे.
   translations:
     en: She said [that] (she is|she's|she was) (ill|sick).
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -189,6 +199,8 @@ sentences:
       reverse: |-
         जर तो इथे असेल तर मी जाईन.
         जर तो इथे असेल तर जाईन.
+        जर इथे असेल तर मी जाईन.
+        जर इथे असेल तर जाईन.
   translations:
     en: If (he is|he's) here, (I will|I'll) go.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -280,7 +292,9 @@ sentences:
       text: ती तिथे थांबेल.
       tokens: [{surface: ती, lexemes: [{lexeme: to, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: tī}}, {surface: तिथे, lexeme: tithe, readings: {marathi-transcription: tithe}},
         {surface: थांबेल, lexemes: [{lexeme: thamb, surface: थांबे, base: true}, {lexeme: fut}, {lexeme: 3sg, surface: ल}], readings: {marathi-transcription: thāṁbel}}]
-      reverse: ती तिथे थांबेल.
+      reverse: |-
+        ती तिथे थांबेल.
+        तिथे थांबेल.
   translations:
     en: (She will wait there|She'll wait there).
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -380,7 +394,9 @@ sentences:
       text: तो तिथे थांबला.
       tokens: [{surface: तो, lexemes: [{lexeme: to, base: true, feats: {Gender: Masc, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: to}}, {surface: तिथे, lexeme: tithe, readings: {marathi-transcription: tithe}},
         {surface: थांबला, lexemes: [{lexeme: thamb, surface: थांब, base: true}, {lexeme: pst, surface: ल}, {lexeme: 3sg, surface: ा}, {lexeme: m}], readings: {marathi-transcription: thāṁblā}}]
-      reverse: तो तिथे थांबला.
+      reverse: |-
+        तो तिथे थांबला.
+        तिथे थांबला.
   translations:
     en: He waited there.
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -392,7 +408,9 @@ sentences:
       text: ती इथे थांबेल.
       tokens: [{surface: ती, lexemes: [{lexeme: to, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: tī}}, {surface: इथे, lexeme: ithe, readings: {marathi-transcription: ithe}},
         {surface: थांबेल, lexemes: [{lexeme: thamb, surface: थांबे, base: true}, {lexeme: fut}, {lexeme: 3sg, surface: ल}], readings: {marathi-transcription: thāṁbel}}]
-      reverse: ती इथे थांबेल.
+      reverse: |-
+        ती इथे थांबेल.
+        इथे थांबेल.
   translations:
     en: (She will wait here|She'll wait here).
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -404,7 +422,9 @@ sentences:
       text: तो इथे थांबला.
       tokens: [{surface: तो, lexemes: [{lexeme: to, base: true, feats: {Gender: Masc, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: to}}, {surface: इथे, lexeme: ithe, readings: {marathi-transcription: ithe}},
         {surface: थांबला, lexemes: [{lexeme: thamb, surface: थांब, base: true}, {lexeme: pst, surface: ल}, {lexeme: 3sg, surface: ा}, {lexeme: m}], readings: {marathi-transcription: thāṁblā}}]
-      reverse: तो इथे थांबला.
+      reverse: |-
+        तो इथे थांबला.
+        इथे थांबला.
   translations:
     en: He waited here.
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -448,7 +468,9 @@ sentences:
       text: तो इथे थांबेल.
       tokens: [{surface: तो, lexemes: [{lexeme: to, base: true, feats: {Gender: Masc, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: to}}, {surface: इथे, lexeme: ithe, readings: {marathi-transcription: ithe}},
         {surface: थांबेल, lexemes: [{lexeme: thamb, surface: थांबे, base: true}, {lexeme: fut}, {lexeme: 3sg, surface: ल}], readings: {marathi-transcription: thāṁbel}}]
-      reverse: तो इथे थांबेल.
+      reverse: |-
+        तो इथे थांबेल.
+        इथे थांबेल.
   translations:
     en: (He will wait here|He'll wait here).
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -624,7 +646,9 @@ sentences:
             {lexeme: 3sg}], readings: {marathi-transcription: ālī}}, {surface: नाही, lexemes: [{lexeme: nahi, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: nāhī}}, {surface: कारण,
           lexeme: karan, readings: {marathi-transcription: kāraṇ}}, {surface: ती, lexemes: [{lexeme: to, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: tī}},
         {surface: आजारी, lexeme: ajari, readings: {marathi-transcription: ājārī}}, {surface: होती, lexemes: [{lexeme: as, base: true}, {lexeme: pst}, {lexeme: f}, {lexeme: 3sg}], readings: {marathi-transcription: hotī}}]
-      reverse: सीमा आली नाही कारण ती आजारी होती.
+      reverse: |-
+        सीमा आली नाही कारण ती आजारी होती.
+        सीमा आली नाही कारण आजारी होती.
   translations:
     en: Seema (didn't|did not) come because she was (ill|sick)
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -638,7 +662,9 @@ sentences:
           lexemes: [{lexeme: sang, base: true}, {lexeme: pst}, {lexeme: n}, {lexeme: 3sg}], readings: {marathi-transcription: sāṁgitle}}, {surface: की, lexeme: ki, readings: {marathi-transcription: kī}},
         {surface: ती, lexemes: [{lexeme: to, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: tī}}, {surface: उद्या, lexeme: udya, readings: {marathi-transcription: udyā}},
         {surface: जाईल, lexemes: [{lexeme: ja, surface: जा, base: true}, {lexeme: fut}, {lexeme: 3sg, surface: ईल}], readings: {marathi-transcription: jāīl}}]
-      reverse: प्रियाने सांगितले की ती उद्या जाईल.
+      reverse: |-
+        प्रियाने सांगितले की ती उद्या जाईल.
+        प्रियाने सांगितले की उद्या जाईल.
   translations:
     en: Priya said [that] she (would|will) go tomorrow
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -678,7 +704,9 @@ sentences:
           lexemes: [{lexeme: to, base: true, feats: {Gender: Masc, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: to}}, {surface: शाळेत, lexemes: [{lexeme: shala, surface: शाळे, base: true},
             {lexeme: obl.sg}, {lexeme: ta, surface: त}], readings: {marathi-transcription: śāḷet}}, {surface: जातो, lexemes: [{lexeme: ja, base: true}, {lexeme: prs}, {lexeme: m}, {lexeme: 3sg}], readings: {
             marathi-transcription: jāto}}]
-      reverse: राहुल आजारी आहे, पण तो शाळेत जातो.
+      reverse: |-
+        राहुल आजारी आहे, पण तो शाळेत जातो.
+        राहुल आजारी आहे, पण शाळेत जातो.
   translations:
     en: Rahul is (ill|sick), but he goes to school
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -723,6 +751,8 @@ sentences:
       reverse: |-
         जर मी आले तर ती येईल.
         जर आले तर ती येईल.
+        जर मी आले तर येईल.
+        जर आले तर येईल.
   translations:
     en: If I come, (she will|she'll) come
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}

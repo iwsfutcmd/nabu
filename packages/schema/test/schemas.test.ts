@@ -166,6 +166,7 @@ const EXAMPLES: readonly (readonly [string, string])[] = [
   ["bundle", ID("bundle.schema.json")],
   ["bundle-lexicon", `${ID("bundle.schema.json")}#/$defs/BundleLexicon`],
   ["bundle-unit", `${ID("bundle.schema.json")}#/$defs/BundleUnit`],
+  ["report", `${ID("report.schema.json")}#/$defs/ReportSubmission`],
 ];
 
 describe("examples", () => {
