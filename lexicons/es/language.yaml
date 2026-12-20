@@ -101,13 +101,13 @@ phrase:
       or:
       - rel: xcomp
         pos: [AUX]
-        notClass: group
+        notSemantic: group
         agrees: [Number]
       - rel: xcomp
         pos: [AUX]
-        class: group
+        semantic: group
     realises: {Person: '3'}
-    notes: {en: 'A noun heads a third person''s phrase: as a subject its verb takes the third person and its number (el niño juega, los niños juegan). It stands before or after its verb, so its side is not stated. A noun said of the subject after ser or estar takes its number (nosotros somos hermanos), unless it names a group (class `group`: somos familia; the owner on #453, 2026-12-20; REVIEW); a subject swapped remakes it (#318). Stated on its token (`xcomp` of the copula: a departure from UD, which makes the noun the head and ser its `cop`, as the phrase makes ser its subject''s head), and so far only where a pronoun subject says who (a sentence the composer swaps); its gender is its own.'}
+    notes: {en: 'A noun heads a third person''s phrase: as a subject its verb takes the third person and its number (el niño juega, los niños juegan). It stands before or after its verb, so its side is not stated. A noun said of the subject after ser or estar takes its number (nosotros somos hermanos), unless it names a group (semantic class `group`: somos familia; the owner on #453, 2026-12-20; REVIEW); a subject swapped remakes it (#318). Stated on its token (`xcomp` of the copula: a departure from UD, which makes the noun the head and ser its `cop`, as the phrase makes ser its subject''s head), and so far only where a pronoun subject says who (a sentence the composer swaps); its gender is its own.'}
   PROPN:
     'on':
       rel: nsubj
@@ -217,6 +217,11 @@ labels:
 - {feats: {Gender: Fem, Number: Sing, Tense: Past, VerbForm: Part}, gloss: {en: 'past participle (hablado, comido, hecho; he hablado)'}, notes: {en: '-ado for -ar verbs, -ido for -er and -ir verbs: jugado, comido, vivido. Cubans often drop the d (jugao, comío, ponchao); it is always written. Irregular: visto, hecho, dicho, vuelto, puesto, escrito. Hecho (done) has an h; echo (I throw) has none. After haber it never changes: Lili ha jugado, ellas han jugado.'}, was: 'form:part'}
 - {feats: {PrepCase: Pre}, pos: PRON, gloss: {en: 'after a preposition: mí, ti'}, notes: {en: 'Yo and tú after a preposition: para mí, a ti, sin mí. Mí has its accent (mi is my); ti never has one. The other pronouns stay as they are: para él, para usted.'}}
 - {feats: {Case: Com}, pos: PRON, gloss: {en: 'with: conmigo, contigo'}, notes: {en: 'Con with mí or ti is one word: conmigo, contigo. Never con mí, con ti.'}}
+# REVIEW (the owner on #453, 2026-12-20; ADR 0186): a class of meaning, read by the phrase alone (`notSemantic` on the
+# predicate noun's host). Marked: familia, gente, pueblo, club; pareja is not
+# marked: in the course it is a partner, a person (ustedes son mis parejas). Each noun marked is REVIEW.
+semanticClasses:
+  group: {gloss: {en: 'a group noun: said of several, it keeps its own number (somos familia, never somos familias)'}}
 # Classes: lexical features the allomorphs and rewrites read and no form gives (ADR 0145). Every one is REVIEW. Spanish's verbs
 # are -ar, -er or -ir by their infinitive's ending, which the rules read off the form: that is no class.
 classes:
@@ -233,7 +238,6 @@ classes:
 - {id: oy, pos: VERB, gloss: {en: '-oy for I in the present: estoy (doy, voy, soy are listed)'}, notes: {en: 'The present''s -o for I is -oy (estar, estoy).'}}
 - {id: end-stress, pos: VERB, gloss: {en: 'the present stressed on its ending: estás, está, están, esté (estar)'}, notes: {en: 'Estar''s present, subjunctive and commands stress the ending, not the stem, so an ending of one vowel, alone or before s or n, is written with its accent (estás, está, están; esté, estés, estén); estamos, estáis, estemos as any -ar verb.'}}
 - {id: short-imperative, pos: VERB, gloss: {en: 'a short command for tú: ten, pon, ven, sal, haz'}, notes: {en: 'REVIEW: the command for tú without its -e (decir''s di is listed: no rule gives it).'}}
-- {id: group, pos: NOUN, gloss: {en: 'a group noun: said of several, it keeps its own number (somos familia, never somos familias)'}, notes: {en: 'REVIEW: a class of meaning, read by the phrase alone (`notClass` on the predicate noun''s host; the owner on #453, 2026-12-20): a noun said of a plural subject after ser takes its number (somos estudiantes) unless it names a group (familia, gente, pueblo, club). Pareja is not marked: in the course it is a partner, a person (ustedes son mis parejas). Each noun marked is REVIEW.'}}
 - {id: short-masculine, pos: DET, gloss: {en: 'a masculine singular that is not the -o form: este, ese, un (estos, esto, unos)'}, notes: {en: 'REVIEW: its other forms are those of a word in -o: esta, estos, estas, esto; una, unos, unas.'}}
 - {id: article, pos: DET, gloss: {en: 'el and un: the masculine form before a feminine noun that begins with a stressed a (el agua, un alma)'}, notes: {en: 'REVIEW: the Ortografía and the NGLE (el alma, un ave; but la a, la árabe, and esta agua, mucha hambre). Only right before the noun, and only in the singular: las almas, la misma alma.'}}
 - {id: stressed-a, pos: NOUN, gloss: {en: 'a feminine noun that begins with a stressed a or ha (agua, alma, ave, hambre): el agua, un alma'}, notes: {en: 'REVIEW: the stress is not written in the lemma (agua), so the class says it.'}}

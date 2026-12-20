@@ -180,6 +180,10 @@ labels:
 - {feats: {Degree: Cmp}, gloss: {en: 'comparative: -ší, -ejší (lepší, krajší)'}, notes: {en: 'Väčší (bigger), krajší (more beautiful), lepší (better): dobrý, lepší.'}}
 - {feats: {Degree: Sup}, gloss: {en: 'superlative: naj- (najlepší)'}, notes: {en: 'Naj- before the comparative: najväčší, najkrajší, najlepší.'}}
 - {feats: {Voice: Pass}, gloss: {en: 'passive participle: -ný, -tý (postavený)'}, notes: {en: 'Dom bol postavený v roku 1907: the house was built in 1907.'}}
+# REVIEW (the owner on #453, 2026-12-20; ADR 0186): a class of meaning, read by the phrase alone (`notSemantic` on the
+# predicate noun's host). Marked: rodina, tím. Each noun marked is REVIEW.
+semanticClasses:
+  group: {gloss: {en: 'a group noun: said of several, it keeps its own number (sme rodina, never sme rodiny)'}}
 # Classes a rule reads and no form gives (ADR 0148: stated, never counted; each a part to learn, ADR 0146). A
 # lexeme's gender and animacy, and the ending of its lemma, choose its declension; a class only where they do not.
 # Every class is REVIEW: Mistrík (1988), by page.
@@ -193,7 +197,6 @@ classes:
 - {id: pl-ia, pos: NOUN, gloss: {en: 'the plural of men in -ia (bratia)'}, notes: {en: 'REVIEW: Mistrík p. 29 (bratia, ľudia, hostia, susedia); -an and -teľ take it by their ending.'}}
 - {id: pl-ovia, pos: NOUN, gloss: {en: 'the plural of men in -ovia (otcovia)'}, notes: {en: 'REVIEW: Mistrík p. 29 (synovia, Petrovia); names and nouns in -o take it by their ending.'}}
 - {id: kost, pos: NOUN, gloss: {en: 'a feminine in a consonant that declines as kosť (jar, jari)'}, notes: {en: 'REVIEW: Mistrík p. 39 (jar, zver, chuť, pamäť). The -sť, -c, -s, -p, -v nouns would take it by their ending; the course has none yet, so no rule says so.'}}
-- {id: group, pos: NOUN, gloss: {en: 'a group noun: said of several, it keeps its own number (sme rodina, never sme rodiny)'}, notes: {en: 'REVIEW: a class of meaning, read by the phrase alone (`notClass` on the predicate noun''s host; the owner on #453, 2026-12-20): a noun said of a plural subject after byť takes its number (sme bratia) unless it names a group (rodina, tím). Each noun marked is REVIEW.'}}
 - {id: plural-only, pos: NOUN, gloss: {en: 'a noun with no singular (narodeniny, Vianoce)'}, notes: {en: 'REVIEW: Mistrík p. 27 (pluralia tantum: Košice, Tatry, Vianoce, …). Halušky and korčule have singulars (haluška, korčuľa) and are not in it.'}}
 - {id: ten, pos: DET, gloss: {en: 'ten, tá, to: the stem t- and the pronominal endings (toho, tomu, tým, tí)'}, notes: {en: 'Mistrík p. 59 (ten, tamten, henten; tento is ten with -to after the ending, tohto: listed).'}}
 - {id: pronominal-soft, pos: DET, gloss: {en: 'môj, tvoj, náš, váš: soft pronominal endings, the stem''s long vowel short before a vowel (môjho, mojom; nášho, našom)'}, notes: {en: 'Mistrík p. 58 (tvoj, svoj, náš, váš follow môj); the instrumental keeps naším long (p. 60: the rhythmic rule does not apply to it).'}}
@@ -278,13 +281,13 @@ phrase:
         marks: {Person: Person, Number: Number}
       - rel: xcomp
         pos: [AUX]
-        notClass: group
+        notSemantic: group
         agrees: [Number]
       - rel: xcomp
         pos: [AUX]
-        class: group
+        semantic: group
     realises: {Person: '3'}
-    notes: {en: 'A noun heads a third person''s phrase: as a subject it is nominative and its verb takes the third person and its number (brat robí, bratia robia), in the past its gender and number (brat robil, sestra robila, mesto bolo). A noun said of the subject after byť is in its number (ja som brat, my sme bratia; REVIEW, no page cited yet), and a subject swapped remakes it (ja som brat, my sme bratia: the owner on #318 and #453), unless it names a group (class `group`: sme rodina, keeping its own number). A polite vy takes a singular (vy ste brat), which this does not state: ja som brat swapped for vy is made vy ste bratia, the plural vy''s. Stated on its tokens (`xcomp` of byť: a departure from UD, which makes the noun the head and byť its `cop`, as sk''s phrase makes byť its subject''s head); a name is not (my sme Lucka is absurd, not ungrammatical).'}
+    notes: {en: 'A noun heads a third person''s phrase: as a subject it is nominative and its verb takes the third person and its number (brat robí, bratia robia), in the past its gender and number (brat robil, sestra robila, mesto bolo). A noun said of the subject after byť is in its number (ja som brat, my sme bratia; REVIEW, no page cited yet), and a subject swapped remakes it (ja som brat, my sme bratia: the owner on #318 and #453), unless it names a group (semantic class `group`: sme rodina, keeping its own number). A polite vy takes a singular (vy ste brat), which this does not state: ja som brat swapped for vy is made vy ste bratia, the plural vy''s. Stated on its tokens (`xcomp` of byť: a departure from UD, which makes the noun the head and byť its `cop`, as sk''s phrase makes byť its subject''s head); a name is not (my sme Lucka is absurd, not ungrammatical).'}
   PROPN:
     'on':
       rel: nsubj

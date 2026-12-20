@@ -347,11 +347,11 @@ export type UdFeatures3 = Readonly<Record<string, string>>;
  */
 export type UdRelation = string;
 /**
- * In a phrase, only a word whose own base is of this class of its language (language.yaml `classes`): read off the word that merges, never its host, and with blocking off too, since a class a phrase reads is one of meaning (the owner on #453, 2026-12-20: es familia and sk rodina, nouns of the class `group`, keep their own number as a predicate). Another word is refused this host.
+ * In a phrase, only a word whose own base is of this semantic class (its lexicon `semantic`, language.yaml `semanticClasses`, ADR 0186): read off the word that merges, never its host (the owner on #453, 2026-12-20: es familia and sk rodina, nouns of the semantic class `group`, keep their own number as a predicate). Another word is refused this host.
  */
 export type Slug1 = string;
 /**
- * In a phrase, only a word whose own base is not of this class (`class`, the other way): sk's predicate noun takes its subject's number unless it is a group noun (sme bratia, but sme rodina).
+ * In a phrase, only a word whose own base is not of this semantic class (`semantic`, the other way): sk's predicate noun takes its subject's number unless it is a group noun (sme bratia, but sme rodina).
  */
 export type Slug2 = string;
 /**
@@ -3009,8 +3009,8 @@ export interface MergeOn {
      * @minItems 1
      */
     readonly agrees?: readonly string[];
-    readonly class?: Slug;
-    readonly notClass?: Slug;
+    readonly semantic?: Slug;
+    readonly notSemantic?: Slug;
     readonly as?: UdFeatures1;
     readonly listed?: "classifiers";
     /**
@@ -3033,8 +3033,8 @@ export interface MergeOn {
    * @minItems 1
    */
   readonly agrees?: readonly string[];
-  readonly class?: Slug1;
-  readonly notClass?: Slug2;
+  readonly semantic?: Slug1;
+  readonly notSemantic?: Slug2;
   /**
    * In a phrase, the host's base lists this word's base under this key of its lexicon entry (government by lexeme, the owner on #97: a yue classifier merges onto a noun that lists it under `classifiers`). Another word is refused.
    */

@@ -233,16 +233,17 @@ export const realisePhrase = (lang: CompiledLanguage, words: readonly PhraseWord
       // A word some host of whose relation marks its head reads every host of it off the head as written: the head's
       // phrase waits on what this word marks (mr's subject of a past verb with an object, which marks nothing there).
       const marksAny = all.some((h) => h.conditions.marks !== undefined);
-      // A host for words of a class, or of none (`class`, `notClass`): read off this word's own base, with blocking off
-      // too, since a phrase reads a class of meaning (the owner on #453: es familia, sk rodina keep their own number).
-      const classes = base.value.classes ?? [];
+      // A host for words of a semantic class, or of none (`semantic`, `notSemantic`; ADR 0186): read off this word's own
+      // base (the owner on #453: es familia, sk rodina, of the class group, keep their own number).
+      const classes = base.value.semantic ?? [];
       for (const host of all) {
         if (host.conditions.at !== undefined && host.conditions.at !== side) {
           judged.push({ host, kind: "refuses", error: { kind: "attach", lexeme: base.value.id, at: host.conditions.at } });
           continue;
         }
-        if ((host.conditions.class !== undefined && !classes.includes(host.conditions.class)) || (host.conditions.notClass !== undefined && classes.includes(host.conditions.notClass))) {
-          judged.push({ host, kind: "refuses", error: { kind: "attach", lexeme: base.value.id, ...(host.conditions.class !== undefined && { class: host.conditions.class }), ...(host.conditions.notClass !== undefined && { notClass: host.conditions.notClass }) } });
+        const { semantic, notSemantic } = host.conditions;
+        if ((semantic !== undefined && !classes.includes(semantic)) || (notSemantic !== undefined && classes.includes(notSemantic))) {
+          judged.push({ host, kind: "refuses", error: { kind: "attach", lexeme: base.value.id, ...(semantic !== undefined && { semantic }), ...(notSemantic !== undefined && { notSemantic }) } });
           continue;
         }
         const others: Record<string, string> = {};
@@ -892,7 +893,7 @@ const swapFindings = (lang: CompiledLanguage, before: readonly PhraseWord[], aft
  * for it (chg: man for ular as a subject, both PronType=Prs; never kim, an interrogative): the word keeps its other
  * lexemes, and the one merge across words makes the head mark the new values (kättim for män, kättilär for ular), and
  * remakes what agrees with what changed (`remake`: sk ja som brat, my sme bratia; a group noun keeps its number where
- * its role says so, `notClass`: my sme rodina).
+ * its role says so, `notSemantic`: my sme rodina).
  * Only a word that depends on a head marking something for it, in a phrase with no reflexive (a role's `binding`
  * `reflexive`, else UD Reflex=Yes: its antecedent, perhaps in a clause above, the merge does not join yet); never a
  * first person, in either number, where a first-person personal pronoun is no head's dependent in its clause (an

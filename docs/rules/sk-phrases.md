@@ -191,8 +191,8 @@ Each is given bare: the merge finds its gender, animacy, number and case.
 ## A noun said of the subject, and a subject swapped
 
 A noun said of the subject after byť is stated on its token (`xcomp` of byť) and takes its subject's number
-(`agrees: [Number]`): *my sme bratia*. A group noun (language.yaml's class `group`: rodina, tím) keeps its own number
-(`notClass: group` on the agreeing host; another host for the class agrees in nothing): *my sme rodina*. The owner's
+(`agrees: [Number]`): *my sme bratia*. A group noun (language.yaml's semantic class `group`: rodina, tím) keeps its own number
+(`notSemantic: group` on the agreeing host; another host for the class agrees in nothing): *my sme rodina*. The owner's
 ruling on #453 (2026-12-20). Written so, a singular after a plural subject is refused, so the compiler catches the slip.
 A subject swapped (core `swapsAt`, ADR 0171) remakes its verb and what agrees with the phrase that changed: the noun's
 number is taken away and found again (#318), but a group noun's is its own.

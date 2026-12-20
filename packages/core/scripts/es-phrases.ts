@@ -139,7 +139,7 @@ for (const [noun, number, gloss] of NOUNS) {
   }
 }
 
-out += `\n## Said of the subject\n\nA noun or an adjective said of the subject after ser or estar is stated on its token (\`xcomp\` of the copula) and takes\nthe number the copula marks (\`agrees: [Number]\`), unless it is a group noun (class \`group\`, \`notClass\` on the agreeing host;\nthe owner on #453): REVIEW.\n\n| | |\n|---|---|\n`;
+out += `\n## Said of the subject\n\nA noun or an adjective said of the subject after ser or estar is stated on its token (\`xcomp\` of the copula) and takes\nthe number the copula marks (\`agrees: [Number]\`), unless it is a group noun (semantic class \`group\`, \`notSemantic\` on the agreeing host;\nthe owner on #453): REVIEW.\n\n| | |\n|---|---|\n`;
 const PREDICATES = [
   ["nosotros-cubanos", "nosotros>2:nsubj *ser,pres,1pl *cubano,masc,pl>2:xcomp", "an adjective in its subject's number"],
   ["nosotros-hermanos", "nosotros>2:nsubj *ser,pres,1pl *hermano,masc,pl>2:xcomp", "a noun in its subject's number"],
@@ -261,7 +261,7 @@ writeFileSync(
   `${JSON.stringify(
     {
       $comment:
-        "Cuban Spanish subjects marking their person and number on their verb, determiners and adjectives agreeing with their noun (merging across words: `marks`, `agrees`), a noun or adjective said of the subject taking its number unless it is a group noun (`notClass`), heads found by the merge (`find-heads`), and a pronoun subject left out, never one with words of its own (`phrase-variants`, `drop`), and a subject swapped, never for a clitic, remaking what is said of it (`phrase-swaps`); docs/rules/es-phrases.md, written with these by packages/core/scripts/es-phrases.ts. Every form is REVIEW.",
+        "Cuban Spanish subjects marking their person and number on their verb, determiners and adjectives agreeing with their noun (merging across words: `marks`, `agrees`), a noun or adjective said of the subject taking its number unless it is a group noun (`notSemantic`), heads found by the merge (`find-heads`), and a pronoun subject left out, never one with words of its own (`phrase-variants`, `drop`), and a subject swapped, never for a clitic, remaking what is said of it (`phrase-swaps`); docs/rules/es-phrases.md, written with these by packages/core/scripts/es-phrases.ts. Every form is REVIEW.",
       vectors,
     },
     null,

@@ -199,8 +199,8 @@ out += `
 ## A noun said of the subject, and a subject swapped
 
 A noun said of the subject after byť is stated on its token (\`xcomp\` of byť) and takes its subject's number
-(\`agrees: [Number]\`): *my sme bratia*. A group noun (language.yaml's class \`group\`: rodina, tím) keeps its own number
-(\`notClass: group\` on the agreeing host; another host for the class agrees in nothing): *my sme rodina*. The owner's
+(\`agrees: [Number]\`): *my sme bratia*. A group noun (language.yaml's semantic class \`group\`: rodina, tím) keeps its own number
+(\`notSemantic: group\` on the agreeing host; another host for the class agrees in nothing): *my sme rodina*. The owner's
 ruling on #453 (2026-12-20). Written so, a singular after a plural subject is refused, so the compiler catches the slip.
 A subject swapped (core \`swapsAt\`, ADR 0171) remakes its verb and what agrees with the phrase that changed: the noun's
 number is taken away and found again (#318), but a group noun's is its own.
@@ -313,7 +313,7 @@ writeFileSync(
   `${JSON.stringify(
     {
       $comment:
-        "Slovak subjects marking their person and number (and in the past their gender) on their verb, demonstratives, possessives, adjectives and dva agreeing with their noun, prepositions governing its case (merging across words: `marks`, `agrees`, `as`), a noun said of the subject taking its number unless it is a group noun (`notClass`), a subject swapped remaking it (`phrase-swaps`), heads found by the merge (`find-heads`), and the subject pronoun left out but before sa or si or where a particle is about it (`phrase-variants`, `drop` with `notBefore`); docs/rules/sk-phrases.md, written with these by packages/core/scripts/sk-phrases.ts. Every form is REVIEW.",
+        "Slovak subjects marking their person and number (and in the past their gender) on their verb, demonstratives, possessives, adjectives and dva agreeing with their noun, prepositions governing its case (merging across words: `marks`, `agrees`, `as`), a noun said of the subject taking its number unless it is a group noun (`notSemantic`), a subject swapped remaking it (`phrase-swaps`), heads found by the merge (`find-heads`), and the subject pronoun left out but before sa or si or where a particle is about it (`phrase-variants`, `drop` with `notBefore`); docs/rules/sk-phrases.md, written with these by packages/core/scripts/sk-phrases.ts. Every form is REVIEW.",
       vectors,
     },
     null,

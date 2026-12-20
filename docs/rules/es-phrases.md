@@ -109,7 +109,7 @@ Each is given bare: the merge finds its gender and number.
 ## Said of the subject
 
 A noun or an adjective said of the subject after ser or estar is stated on its token (`xcomp` of the copula) and takes
-the number the copula marks (`agrees: [Number]`), unless it is a group noun (class `group`, `notClass` on the agreeing host;
+the number the copula marks (`agrees: [Number]`), unless it is a group noun (semantic class `group`, `notSemantic` on the agreeing host;
 the owner on #453): REVIEW.
 
 | | |

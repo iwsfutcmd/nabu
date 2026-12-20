@@ -190,10 +190,10 @@ an agreement slip (`twice`).
 
 The owner's ruling on #453 (option 2): a predicate noun takes its subject's number too, unless it names a group (es
 *familia*, sk *rodina*), which keeps its own (*somos familia*, *sme rodina*). The group is a class of meaning in the
-lexicon, never a list in code: a language states the class (language.yaml `classes`, `group`) and marks its nouns
-(`classes: [group]`), and a phrase role reads it off the word that merges (`on.class`, `on.notClass`, with blocking off
-too). es and sk state the predicate as `xcomp` of the copula, agreeing in number unless `notClass: group`; another host
-for the class agrees in nothing. The predicate's relation is stated on its tokens (as sk did, #86), in es so far only
+lexicon, never a list in code: it is one of a language's semantic classes (ADR 0186, language.yaml `semanticClasses`),
+its nouns state it (`semantic: [group]`), and a phrase role reads it off the word that merges (`on.semantic`,
+`on.notSemantic`). es and sk state the predicate as `xcomp` of the copula, agreeing in number unless
+`notSemantic: group`; another host for the class agrees in nothing. The predicate's relation is stated on its tokens (as sk did, #86), in es so far only
 where a pronoun subject says who. Every class, marking and role is REVIEW. es's predicate gender waits on its pronouns'
 gender (#465). The other composing courses whose predicates do not depend on the copula (apc and hbo, where the
 predicate heads its clause; grc's `amod` on the subject) take `remake` with no change of statement.
