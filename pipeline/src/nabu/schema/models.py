@@ -7765,6 +7765,13 @@ class Lexeme(BaseModel):
         ),
     ] = None
     form: LexicalForm | None = None
+    cells: Annotated[
+        list[UdFeatures] | None,
+        Field(
+            description="A defective paradigm (the owner on #368, 2026-12-20): the cells it has, where it lacks some of its category's. A complete word on it stands only where its values hold one of these (it has every value an entry names), or where a form or stem it stores (`forms`) stands; any other is no cell of it (core `realise`: no-rule), so no paradigm, atom or gate asks it. es hay, impersonal: its third person singular only (hay, habrá; había listed), never 1sg, 2sg, 1pl, 3pl or sg.verb's empty endings. REVIEW per lexeme.",
+            min_length=1,
+        ),
+    ] = None
     citation: Annotated[
         UdFeatures | None,
         Field(
