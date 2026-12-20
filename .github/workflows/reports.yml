@@ -39,6 +39,12 @@ jobs:
           NABU_FIREBASE_PROJECT: ${{ vars.NABU_FIREBASE_PROJECT }}
           GITHUB_TOKEN: ${{ github.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
+      # The issue that tallies the reports (#429): rewritten from the `report` issues when it changes.
+      - name: Update the tally
+        run: node apps/api/scripts/report-summary.ts
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
       # Whether the intake is filing (#431): a failed run opens one `intake-down` issue, a run that
       # succeeds closes it. The script imports nothing, so it runs even when the install failed.
       - name: Open or close the intake-down issue

@@ -156,6 +156,41 @@ export const issueOf = (s: ReportSubmission, course: CourseView | undefined): { 
   return { title: `[${s.course}] ${where(s)}${excerpt}`, body: lines.join("\n"), labels: labelsOf(s) };
 };
 
+/** The item an issue is about: the key its body's first line names (`issueOf`), if it has one. */
+export const issueKeyIn = (body: string): string | undefined => /^<!-- nabu-report: (\S+) -->/u.exec(body)?.[1];
+
+/** A report as an issue or comment shows it (`reportSection`). */
+export interface FiledReport {
+  readonly id: string;
+  readonly kind: ReportSubmission["kind"];
+  readonly reportedOn: string;
+}
+
+/**
+ * The reports an issue's body or comment holds, read back from `reportSection` (#429): each
+ * section's heading and the id line under it. Both are matched at the start of a line, where no
+ * learner text stands (that is in code spans on lines of its own).
+ */
+export const reportsIn = (text: string): readonly FiledReport[] => {
+  const kinds = new Map(Object.entries(HEADINGS).map(([k, h]) => [h, k as ReportSubmission["kind"]]));
+  const out: FiledReport[] = [];
+  let open: { kind: ReportSubmission["kind"]; reportedOn: string } | undefined;
+  for (const line of text.split("\n")) {
+    const heading = /^### (.+) · (\d{4}-\d{2}-\d{2})$/u.exec(line);
+    const kind = heading === null ? undefined : kinds.get(heading[1] ?? "");
+    if (heading !== null && kind !== undefined) {
+      open = { kind, reportedOn: heading[2] ?? "" };
+      continue;
+    }
+    const sub = /^<sub>report ([0-9a-f-]{36}) · /u.exec(line);
+    if (sub !== null && open !== undefined) {
+      out.push({ id: sub[1] ?? "", ...open });
+      open = undefined;
+    }
+  }
+  return out;
+};
+
 const changes = (shown: CorrectionFields, made: CorrectionFields): readonly string[] => {
   const out: string[] = [];
   for (const [o, f] of Object.entries(made.forms ?? {})) {
