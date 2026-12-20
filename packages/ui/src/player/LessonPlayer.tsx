@@ -458,6 +458,12 @@ const PlayerView = (props: LessonPlayerProps & { readonly profile: OrthographyPr
         {active.tag === "feedback" && gate && <GateFeedback ex={ex} outcome={active.outcome} course={course} revised={active.revised} />}
         {active.tag === "feedback" && !gate && <Feedback ex={ex} outcome={active.outcome} response={active.response} course={course} ruby={ruby} marks={ex.template === "vocalize" || ex.template === "vocalize-build" || marks !== "hide" ? "show" : "hide"} glossing={glossing} held={props.judging?.(ex, active.outcome) === true} />}
       </div>
+      {/* A composed sentence known to be absurd (ADR 0186) says so once answered: the silliness is meant. */}
+      {active.tag === "feedback" && (ex.template === "transform" || ex.template === "compose-gloss") && ex.absurd === true && (
+        <p className={styles.absurd} data-absurd="">
+          {t.format("player.composed.absurd")}
+        </p>
+      )}
       {active.tag === "feedback" && !gate && <NewWordsAnswered course={course} template={ex.template} lexemes={fresh} ruby={ruby} marks={marks} />}
       {/*
         Claims and reports. A gate's (ADR 0173 §2) can be claimed right and nothing else: the caller offers no
