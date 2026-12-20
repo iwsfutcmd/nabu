@@ -43,13 +43,15 @@ describe("gate pools", () => {
 });
 
 /**
- * The longest a learner may take to be offered gates: jv's first came on day 55 (main) and 80 (closed-first), chg's within
- * 45 (2026-12-15); yue's on day 142 and 206 (2026-12-16: its open words wait for listening too, and its sentences hold
- * several closed lexemes, so a gate opens late; since #97 a classifier written with its demonstrative or number is a
- * lexeme of its own to learn, which moved them from day 121 and 140).
+ * The longest a learner may take to be offered gates. The owner wants the first gate within 14 days on every track
+ * (#160); since lessons give the nearest gates' skills slots of their own (`GATE.pullSlots`, 2026-12-20) the slowest
+ * walk is yue/closed-first's (day 25; grc/closed-first 19, uz/closed-first 15), every other track's within 14. Lower
+ * this to 14 once those are.
  */
-const HORIZON = 240;
-// A walk runs until its learner first tries a gate: lzh/closed-first's tries one on day 56, some 110 s in CI, so a walk
+const HORIZON = 45;
+/** A placed learner's walk (#282) waits on reviews and later lessons for a placed part: as long as the walks once were. */
+const PLACED_HORIZON = 240;
+// A walk runs until its learner first tries a gate (yue/closed-first's on day 25; once lzh/closed-first's on day 56, some 110 s in CI), so a walk
 // has more than the suite's 120 s.
 const WALK_TIMEOUT = 300_000;
 const FULL = process.env.NABU_GATE_DAYS === undefined ? undefined : Number(process.env.NABU_GATE_DAYS);
@@ -200,7 +202,7 @@ describe.each(POOLS.filter((p) => p.kind === "closed-first"))("a learner placed 
       if (e.type === "session_completed" && e.mode === "placement") placed = new Set(placedParts(course, e.placed ?? []));
     };
     const tested = (state: LearnerState): readonly string[] => Object.keys(state.gates).filter((t) => placed.has(targetLexeme(t) ?? t));
-    const r = simulate(id, orthography, 41, 1.3, onEvent, { days: HORIZON, gates: true, placed: Math.floor(units / 2), until: (state) => tested(state).length > 0, ...(track === undefined ? {} : { track }) });
+    const r = simulate(id, orthography, 41, 1.3, onEvent, { days: PLACED_HORIZON, gates: true, placed: Math.floor(units / 2), until: (state) => tested(state).length > 0, ...(track === undefined ? {} : { track }) });
     const state = replay(log);
     const index = gateIndex(course);
     const targets = [...index.targets.keys()].filter((t) => placed.has(targetLexeme(t) ?? t));

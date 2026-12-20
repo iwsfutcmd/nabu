@@ -15,4 +15,11 @@ export const GATE = {
    * week or two). REVIEW: tuned only against the simulation.
    */
   pull: 3,
+  /**
+   * Cards a lesson or review gives those gates' skills, whether or not the session could afford them otherwise
+   * (issue #160): one card in two of these slots is enough for a gate's word to show a skill a day sooner.
+   * REVIEW: tuned only against the simulation (2 brought every wave-18 track to its first gate by day 14; more
+   * changed nothing).
+   */
+  pullSlots: 2,
 } as const;

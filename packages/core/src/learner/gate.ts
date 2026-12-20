@@ -325,10 +325,14 @@ export const nearestGates = (course: CourseView, state: LearnerState, options: G
       if (!lexical(kind) && !readyOf(course, state, test.target, facetsOff)) continue;
       const atCycle = new Set(test.ready ?? []);
       const others = new Set((sentence.atoms ?? []).map((a) => a.atom).filter((a) => a !== test.target));
-      if ([...others].some((o) => !(learnedOf(state, o) || (atCycle.has(o) && readyOf(course, state, o, facetsOff))))) continue;
+      // Another target may stand at ready (a cycle): one that is a lexeme's own waits only on its lexeme being known,
+      // so its skills count with the rest; any other must be ready already.
+      const waitsOnSkills = (o: string): boolean => atCycle.has(o) && lexical(index.targets.get(o)) && targetLexeme(o) !== undefined;
+      if ([...others].some((o) => !(learnedOf(state, o) || (atCycle.has(o) && readyOf(course, state, o, facetsOff)) || waitsOnSkills(o)))) continue;
       const gated = new Set([...others, test.target].flatMap((t) => targetLexeme(t) ?? []));
       const keys = new Set(sentence.parts.filter((p) => !gated.has(p)).flatMap(lacking));
       if (lexical(kind) && lexeme !== undefined) for (const k of lacking(lexeme)) keys.add(k);
+      for (const o of others) if (!learnedOf(state, o) && waitsOnSkills(o)) for (const k of lacking(targetLexeme(o) as string)) keys.add(k);
       if (keys.size === 0) {
         openable.add(test.target);
         nearest.delete(test.target);
