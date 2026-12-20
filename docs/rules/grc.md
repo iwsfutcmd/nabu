@@ -58,10 +58,11 @@ the clitic accented (ἥ once, before an enclitic in the story not-one-woman); �
 
 **The statement** (`profiles/grc-Grek.polytonic.yaml`, `spell`, `decompose: true`, 12 rules; the compiler strips it
 from the shipped profile): (1) `-` is not written; (2-5) four words the course writes otherwise before what follows,
-as whole-word alternatives: οὐ / οὐκ / οὐχ, ἐκ / ἐξ, ἐστι(ν) / ἔστι(ν), ἐνταῦθα / ἐνταυθοῖ; (6) the clitic's grave:
+as whole-word alternatives: οὐ / οὐκ / οὐχ (keeping the grave for rule 6: οὔκ before an enclitic, 24.39), ἐκ / ἐξ, ἐστι(ν) / ἔστι(ν), ἐνταῦθα / ἐνταυθοῖ; (6) the clitic's grave:
 nothing, or an acute; (7, 8) a final short ε, ο, ᾰ, ῐ elided (’); (9) the movable ν written or not; (10) length marks
 not written; (11) the acute a word takes on its last syllable before an enclitic (an acute on the third syllable
-from the end, or a circumflex on the second: Ἀθηναῖός, οἴεταί; 24.38); (12) the final acute's grave. Alternatives
+from the end, or a circumflex on the second: Ἀθηναῖός, οἴεταί; its last two syllables in hiatus after ι or υ too:
+οἰκίδιόν; 24.38); (12) the final acute's grave. Alternatives
 are read only by the compiler's token check; grading reads the profile's correspondences, as before. They
 over-generate a little (ἐξέρχομαὶ: the enclitic's acute then made grave), which only loosens the token check.
 

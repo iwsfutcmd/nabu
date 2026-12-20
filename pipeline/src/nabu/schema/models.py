@@ -6934,6 +6934,12 @@ class BesideWriting(BaseModel):
             description="Taking it, an enclitic word stands as a word of its own: neither it nor the words beside it read it as enclitic (grc ἔστι). Such an entry reads no word's `enclitic`."
         ),
     ] = None
+    optional: Annotated[
+        Literal[True] | None,
+        Field(
+            description="The word written without this variation is right too: a reverse set the gate builder writes takes the line so written as well (grc's elision: ἀλλὰ ἐγώ beside ἀλλ’ ἐγώ; the owner, 2026-12-20, #339)."
+        ),
+    ] = None
     matches: Annotated[
         str | None,
         Field(
