@@ -79,3 +79,62 @@ def canonical_map(line: str) -> tuple[str, list[tuple[int, int] | None]]:
         )
         spans.append((group[0][1], group[-1][2]) if plain and group else None)
     return text, spans
+
+
+def segments(line: str) -> list[str] | None:
+    """One accept-set line cut into its words: the runs between white space outside any group,
+    escapes kept (a group and the text it touches are one word: `(a|b)c`). None where a group
+    holds white space (`(a b|c)`: its words are not the line's), the line is a comment or it
+    carries a weight. Joined with single spaces, the words are the line again."""
+    body = line.strip()
+    if not body or body.startswith("#") or WEIGHT.search(body) is not None:
+        return None
+    out: list[str] = []
+    word: list[str] = []
+    depth = 0
+    i = 0
+    while i < len(body):
+        c = body[i]
+        if c == "\\" and i + 1 < len(body):
+            word.append(body[i : i + 2])
+            i += 2
+            continue
+        if c in "([":
+            depth += 1
+        elif c in ")]":
+            depth -= 1
+        if c.isspace():
+            if depth > 0:
+                return None
+            if word:
+                out.append("".join(word))
+                word = []
+        else:
+            word.append(c)
+        i += 1
+    if word:
+        out.append("".join(word))
+    return out if depth == 0 else None
+
+
+def unbracketed(word: str) -> str:
+    """A word of a line (`segments`) that is one optional group whole (`[Yo]`) as its inside, which
+    the word is when it stands: an accept set of its own may not be empty. Any other word as it
+    is."""
+    if not (word.startswith("[") and word.endswith("]")):
+        return word
+    depth = 0
+    i = 0
+    while i < len(word):
+        c = word[i]
+        if c == "\\":
+            i += 2
+            continue
+        if c in "([":
+            depth += 1
+        elif c in ")]":
+            depth -= 1
+            if depth == 0 and i < len(word) - 1:
+                return word
+        i += 1
+    return word[1:-1]
