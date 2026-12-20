@@ -15,15 +15,20 @@
  *   option by its content words, then guesses.
  * - **guesser**: knows nothing.
  *
- * golden/placement-simulation.json pins, per track, `meets`: which of the bounds #277 names placement meets
- * (#278–#283 are to make them all true). A change to placement that flips one moves the golden file: rewrite it with
- * UPDATE_GOLDEN=1 and read what moved. The numbers behind them (questions, evidence, coverage, each learner's
- * spread) change with every course edit, so they are not committed: NABU_PLACEMENT_REPORT=<file> writes them all
- * there. The invariants below hold now and must keep holding.
+ * Each track must meet the bounds #277 names that placement meets on every track (`BOUNDS`): a guesser places
+ * nowhere, the holes learner rarely places whole, the open-words learner stops by the first closed unit, and the
+ * first-k learner places exactly k. They are properties, not pins (#404): a lesson edit moves the numbers behind
+ * them, never a bound that holds. A track that fails one is a placement weakness on that course: make the probes
+ * decide what its units teach, or, only where it cannot, list it in `UNMET` with the reason.
+ *
+ * Half evidenced (`halfEvidenced`: at least half of what a perfect run places appears in a question asked) is a
+ * goal, not yet a bound: it holds on some tracks and hovers near half on others, flipping with lesson edits, so it
+ * is reported, not asserted. NABU_PLACEMENT_REPORT=<file> writes every track's numbers (questions, evidence,
+ * coverage, each learner's spread, `meets`) there.
  *
  * The learners are crude (a question is right only where every part is known), so real learners pass more often.
  */
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { chanceOf, decidedParts, GUESS_PASS, placementTest } from "../src/learner/placement.ts";
@@ -34,7 +39,6 @@ import { seededRng, type Rng } from "../src/lesson/rng.ts";
 import { loadCourse } from "./learner-fixtures.ts";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
-const GOLDEN = join(import.meta.dirname, "golden", "placement-simulation.json");
 const index = JSON.parse(
   readFileSync(join(ROOT, "apps/web/public/bundles/index.json"), "utf8"),
 ) as { courses: readonly { id: string; orthographies: readonly string[] }[] };
@@ -312,16 +316,13 @@ const measure = (view: CourseView) => {
   };
 };
 
-const golden = (value: unknown): void => {
-  const text = `${JSON.stringify(value, null, 2)}\n`;
-  if (process.env["UPDATE_GOLDEN"] === "1") writeFileSync(GOLDEN, text);
-  // A missing golden fails: written here, a deleted one would pass unnoticed.
-  else if (!existsSync(GOLDEN))
-    throw new Error(
-      "no golden file placement-simulation.json: write it with UPDATE_GOLDEN=1 and review it",
-    );
-  expect(text).toBe(readFileSync(GOLDEN, "utf8"));
-};
+type Bound = keyof ReturnType<typeof measure>["meets"];
+
+/** #277's bounds that placement meets on every track: each track must keep meeting them. */
+const BOUNDS: readonly Bound[] = ["guesserPlacesNothing", "holesRarelyWhole", "openWordsStop", "firstKExact"];
+
+/** Tracks excused from a bound, with the reason (an issue to fix it). None now. */
+const UNMET: Readonly<Record<string, Partial<Record<Bound, string>>>> = {};
 
 describe("placement: simulated learners (#277)", () => {
   const results = new Map(
@@ -350,12 +351,27 @@ describe("placement: simulated learners (#277)", () => {
       it("places a guesser nowhere at the median", () => {
         expect(r.learners.guesser.median).toBe(0);
       });
+      for (const bound of BOUNDS) {
+        const excused = UNMET[label]?.[bound];
+        it(`meets #277's bound ${bound}${excused === undefined ? "" : ` (excused: ${excused})`}`, () => {
+          if (excused === undefined) expect(r.meets[bound], bound).toBe(true);
+          // An excused bound that now holds is stale: take it out of UNMET.
+          else expect(r.meets[bound], `${bound} holds now: take ${label} out of UNMET`).toBe(false);
+        });
+      }
     });
   }
 
-  it("pins which of #277's bounds each track meets (golden; NABU_PLACEMENT_REPORT=<file> writes the numbers)", () => {
+  it("excuses only tracks and bounds that exist", () => {
+    for (const [label, bounds] of Object.entries(UNMET)) {
+      expect(results.has(label), label).toBe(true);
+      for (const bound of Object.keys(bounds)) expect(BOUNDS, `${label}: ${bound}`).toContain(bound);
+    }
+  });
+
+  it("writes every track's numbers where NABU_PLACEMENT_REPORT says", () => {
     const report = process.env["NABU_PLACEMENT_REPORT"];
     if (report !== undefined && report !== "") writeFileSync(report, `${JSON.stringify(Object.fromEntries(results), null, 2)}\n`);
-    golden(Object.fromEntries([...results].map(([label, r]) => [label, r.meets])));
+    expect(results.size).toBe(TRACKS.length);
   });
 });
