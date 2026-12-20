@@ -854,6 +854,9 @@ interface VariantChoice {
   readonly give?: Readonly<Record<string, string>>;
 }
 
+/** A `drop.where` given as a list of value sets (mr: a personal pronoun, or the distal तो), any one fitting. */
+const isFeatureList = (where: UdFeatures | readonly UdFeatures[]): where is readonly UdFeatures[] => Array.isArray(where);
+
 /**
  * Every other way the phrase may be said by its words' hosts (ADR 0085: what the prompt does not decide, the learner may
  * choose), each made by the one merge: for each word whose host marks something for it (head-marking), the word left out
@@ -893,8 +896,8 @@ export const phraseVariants = (lang: CompiledLanguage, words: readonly PhraseWor
     for (const d of r.phrase) values[d.feature] = d.value;
     // A value of `where` may be several (UD's multi-value, grc's Person: '1,2'): the word has one of them.
     // A list (mr's drop: a personal pronoun, or the distal तो) is fitted where any one of its entries is.
-    const fits = (where: UdFeatures | readonly UdFeatures[] | undefined): boolean =>
-      Array.isArray(where) ? where.some((w: UdFeatures) => fits(w)) : Object.entries(where ?? {}).every(([f, v]) => values[f] === v || v.split(",").includes(values[f] ?? ""));
+    const fitsOne = (where: UdFeatures): boolean => Object.entries(where).every(([f, v]) => values[f] === v || v.split(",").includes(values[f] ?? ""));
+    const fits = (where: UdFeatures | readonly UdFeatures[] | undefined): boolean => (where === undefined ? true : isFeatureList(where) ? where.some(fitsOne) : fitsOne(where));
     const leaves = (c.unmarked ?? []).filter((u) => fits(u.where));
     // Said in the same speech levels too (a lexeme's own `scope`, ADR 0175): jv panjenengané is ngoko's, panjenenganipun
     // krama's, the same pronoun otherwise.
