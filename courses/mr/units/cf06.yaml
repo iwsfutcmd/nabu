@@ -53,7 +53,9 @@ sentences:
       tokens: [{surface: ती, lexemes: [{lexeme: to, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: tī}}, {surface: पुण्याला, lexemes: [{lexeme: pune, surface: पुण्या, base: true},
             {lexeme: obl.sg}, {lexeme: la, surface: ला}], readings: {marathi-transcription: puṇyālā}}, {surface: जाते, lexemes: [{lexeme: ja, base: true}, {lexeme: prs}, {lexeme: f}, {lexeme: 3sg}], readings: {
             marathi-transcription: jāte}}]
-      reverse: ती पुण्याला जाते.
+      reverse: |-
+        ती पुण्याला जाते.
+        पुण्याला जाते.
   translations:
     en: She goes to Pune.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -124,7 +126,9 @@ sentences:
       tokens: [{surface: तो, lexemes: [{lexeme: to, base: true, feats: {Gender: Masc, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: to}}, {surface: मुंबईतून, lexemes: [{lexeme: mumbai, surface: मुंबई, base: true},
             {lexeme: obl.sg}, {lexeme: tun, surface: तून}], readings: {marathi-transcription: muṁbaītūn}}, {surface: येतो, lexemes: [{lexeme: ye, base: true}, {lexeme: prs}, {lexeme: m}, {lexeme: 3sg}],
           readings: {marathi-transcription: yeto}}]
-      reverse: तो मुंबईतून येतो.
+      reverse: |-
+        तो मुंबईतून येतो.
+        मुंबईतून येतो.
   translations:
     en: He comes from Mumbai.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -140,6 +144,7 @@ sentences:
         ते पुण्यातून येतात.
         त्या पुण्यातून येतात.
         ती पुण्यातून येतात.
+        पुण्यातून येतात.
   translations:
     en: They come from Pune.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -265,6 +270,7 @@ sentences:
       reverse: |-
         तो आमच्याबरोबर येतो.
         तो आपल्याबरोबर येतो.
+        आमच्याबरोबर येतो.
   translations:
     en: He comes with us.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -405,7 +411,9 @@ sentences:
       text: तो इथे येतो.
       tokens: [{surface: तो, lexemes: [{lexeme: to, base: true, feats: {Gender: Masc, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: to}}, {surface: इथे, lexeme: ithe, readings: {marathi-transcription: ithe}},
         {surface: येतो, lexemes: [{lexeme: ye, base: true}, {lexeme: prs}, {lexeme: m}, {lexeme: 3sg}], readings: {marathi-transcription: yeto}}]
-      reverse: तो इथे येतो.
+      reverse: |-
+        तो इथे येतो.
+        इथे येतो.
   translations:
     en: (He comes here|He is coming here).
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -513,7 +521,9 @@ sentences:
       tokens: [{surface: ती, lexemes: [{lexeme: to, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: tī}}, {surface: शाळेत, lexemes: [{lexeme: shala, surface: शाळे,
               base: true}, {lexeme: obl.sg}, {lexeme: ta, surface: त}], readings: {marathi-transcription: śāḷet}}, {surface: जाते, lexemes: [{lexeme: ja, base: true}, {lexeme: prs}, {lexeme: f}, {lexeme: 3sg}],
           readings: {marathi-transcription: jāte}}]
-      reverse: ती शाळेत जाते.
+      reverse: |-
+        ती शाळेत जाते.
+        शाळेत जाते.
   translations:
     en: (She goes to school|She is going to school).
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
