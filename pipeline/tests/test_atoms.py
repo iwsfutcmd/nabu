@@ -220,3 +220,35 @@ def test_a_cell_leaving_a_chosen_value_open_is_no_cell_of_the_lexeme(core_cli: C
     for case in ("gen", "dat", "loc", "ins"):
         for h in r.atoms["allomorph"][f"lexeme:{case}|else"].values():
             assert not {"lexeme:on", "lexeme:ona", "lexeme:ono"} & h.askable, case
+
+
+def test_an_atom_no_lesson_writes_is_no_gate_target() -> None:
+    """#359: an allomorph or rule branch the track's lessons and stories write on no word (grc's
+    neuter nom/acc cells) is the rules' debt, never a gate's: the builder places a gate only where
+    its track has written every atom it takes, so `gate.missing` could never go silent for it."""
+    from nabu.atoms import Hosts, Report
+    from nabu.gates import measure
+    from nabu.schema.models import BundleLexicon
+
+    dat, nom = "lexeme:dat|else", "lexeme:nom|else"
+    written, unwritten = Hosts(), Hosts()
+    written.written["lexeme:kniha"].add("s.1")
+    written.askable |= {"lexeme:kniha", "lexeme:skola"}
+    unwritten.askable |= {"lexeme:kniha", "lexeme:skola"}
+    r = Report(
+        "zz",
+        [MAIN],
+        {"allomorph": {dat: {MAIN: written}, nom: {MAIN: unwritten}}},
+        {},
+        [],
+        [],
+        {MAIN: {"lexeme:dat", "lexeme:nom"}},
+        bound={"lexeme:dat", "lexeme:nom"},
+    )
+    lexicon = BundleLexicon.model_construct(lexemes=[])
+    [t] = measure(r, lexicon, None).tracks
+    assert [x.atom for x in t.rules] == [dat]
+    # A story writing it is enough: the track has met it.
+    unwritten.stories["lexeme:kniha"].add("st.1")
+    [t] = measure(r, lexicon, None).tracks
+    assert [x.atom for x in t.rules] == [dat, nom]
