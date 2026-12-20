@@ -20,6 +20,10 @@ comments and formatting stay:
   and stories that write the word are listed to check, not changed. A word's reading comes from
   the sentences that pin it, so a reading correction is left for a person.
 
+A composed sentence (ADR 0171, its id `<source>.c<n>-<lexeme>`) has no source to edit: a report of
+one is listed, with the sentence it was made from, for a person to look at the swap or the rules
+that made it (lexicalSwaps, language.yaml), never applied.
+
 Every edit first checks that the source still says what the learner saw (`shown`); if not, the
 correction is skipped with the reason, never applied to text it was not about. Nothing is dropped
 silently: every row is either applied or listed with why not.
@@ -44,6 +48,8 @@ from nabu.vocalization import remark, unmarker, word_mark
 from nabu.yamlio import INVISIBLE, FlowList, dump
 
 WORDISH = regex.compile(r"[\p{L}\p{M}\p{N}]")
+#: A composed sentence's id (ADR 0171, composed-review.schema.json): its source's, `.c<n>-<lexeme>`.
+COMPOSED_ID = regex.compile(r"^(?P<source>.+)\.c[0-9]+-[^.]+$")
 
 
 # ------------------------------------------------------------------------------------- reading
@@ -628,7 +634,16 @@ def apply(rows: list[SentenceCorrection], courses: Path, cli: Any) -> Outcome:
         if entry is None and row.step is None:
             entry = _locate_word(courses / row.course, row.item, texts)
         if entry is None:
-            out.skipped.append(Skipped(row, f"{_label(row)} is not in the course source"))
+            composed = COMPOSED_ID.match(row.item) if row.step is None else None
+            source = None if composed is None else locate(units, texts, composed["source"], None)
+            if composed is not None and source is not None:
+                reason = (
+                    f"a sentence the rules composed from {composed['source']} (ADR 0171): no"
+                    " source to edit; look at the swap or the rules that made it"
+                )
+                out.skipped.append(Skipped(row, reason, source.where(root)))
+            else:
+                out.skipped.append(Skipped(row, f"{_label(row)} is not in the course source"))
             continue
         where = entry.where(root)
         try:
