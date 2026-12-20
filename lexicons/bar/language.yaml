@@ -260,7 +260,7 @@ phonology:  # in order, each once over the whole form
 - {id: 'rule:bar-ablaut', branch: o, when: {class: ablaut-iii, feats: {VerbForm: Part}}, find: e, before: l, to: o}  # helf, holf (the course: gholfn)
 - {id: 'rule:bar-third-fusion', branch: b, when: {class: e-i, feats: {Number: Sing, Person: '3', Tense: Pres}}, find: b+t, to: p+}  # gib+t, gip (Moser: gip)
 - {id: 'rule:bar-third-fusion', branch: m, when: {class: e-i, feats: {Number: Sing, Person: '3', Tense: Pres}}, find: mm+t, to: mp+}  # kimm+t, kimp (Moser: kimp)
-- {id: 'rule:bar-ge', branch: plosive, find: g+, at: start, before: '{GE}', to: ''}  # REVIEW: no g- before b, d, g, k, p, t, z (Moser: ge-: buntn, pfiffn; the course: kemmen, trunkn, kaft, brocht, gongen)
+- {id: 'rule:bar-ge', branch: plosive, find: g+, at: start, before: '{GE}', to: ''}  # REVIEW: no g- before b, d, g, k, p, t, z (Moser: ge-: buntn, pfiffn, the fusion of some dialects, varying by region; his gebeitet [beitn] is a dialect keeping it, #222; the course: kemmen, trunkn, kaft, brocht, gongen)
 - {id: 'rule:bar-ge', branch: ver, find: g+, at: start, before: ver, to: ''}  # REVIEW: none before the unstressed ver- (Claude's, as in German)
 - {id: 'rule:bar-nasal', branch: en, when: {feats: {VerbForm: 'Fin,Inf,Part'}}, find: +n, after: ['{N}', ng], to: +en}  # REVIEW: -en after a nasal (Moser: kemmen; the course: lernen, wohnen, singen, kinnen)
 - {id: 'rule:bar-assimilation', branch: m, find: +n, after: b, to: +m}  # REVIEW: -n is -m after b (Moser: Fachausdrücke, Assimilation: gloubm; hobm, gebm)

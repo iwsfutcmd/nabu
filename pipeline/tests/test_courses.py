@@ -37,11 +37,8 @@ EXPECTED_WARNINGS = {
         ("form.spelling-script", "\u0640وصل"),
         ("form.spelling-script", "\u0640وصلي"),
         ("form.spelling-script", "\u0640وصلوا"),
-        # The hamza (#345: how Arabizi writes it is the owner's spelling ruling) and q, whose one
-        # site no lesson writes is 2a3ed's passive participle, a form the intransitive verb lacks
-        # (#373): gates the pools leave out.
-        ("gate.missing", "spell:apc-Latn/arabizi|find={C}:\u0621 (main)"),
-        ("gate.missing", "spell:apc-Latn/arabizi|find={C}:\u0621 (closed-first)"),
+        # Arabizi q, whose one site no lesson writes is 2a3ed's passive participle, a form the
+        # intransitive verb lacks (#373): a gate the pool leaves out.
         ("gate.missing", "spell:apc-Latn/arabizi|find={C}:\u0642 (main)"),
     },
     "yue": {
