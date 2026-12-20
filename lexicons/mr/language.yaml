@@ -78,6 +78,7 @@ features:
   Aspect: [Imp]
   Case: [Nom, Obl]
   Clusivity: [Ex, In]
+  Deixis: [Prox, Remt]
   Gender: [Masc, Fem, Neut]
   Mood: [Imp]
   NumType: [Card, Ord]
@@ -113,8 +114,11 @@ principalParts:
 # person, number and gender on its finite verb (मी जातो, ती गेली, ते आले); a verb that takes an object (`Subcat: Tran`,
 # stored on the verb) agrees in the past with its object in the direct case instead, whatever its subject (मी आंबा
 # खाल्ला, तिने पोळी खाल्ली: Dhongade & Wali 2009, pp. 91-93; Pandharipande 2007), and with neither where the object
-# takes -ला (the neuter singular: त्याने मुलाला पाहिले). An adjective, a possessive or a demonstrative before its noun
-# takes its gender, number and case (मोठा घोडा, मोठ्या घरात, माझी बहीण). REVIEW, every one.
+# takes -ला or is left unsaid: the neutral form, the neuter singular (त्याने मुलाला पाहिले, मी खाल्ले; D&W pp. 179-182),
+# so an object in the oblique merges only onto a neutral past. A subject pronoun is left out where its verb says its
+# person (D&W pp. 202, 272): a personal one, or the distal तो, ती, ते, the third person pronoun (p. 49); never the
+# proximal हा (this one). An adjective, a possessive or a demonstrative before its noun takes its gender, number and
+# case (मोठा घोडा, मोठ्या घरात, माझी बहीण). REVIEW, every one.
 phrase:
   PRON:
     'on':
@@ -124,18 +128,20 @@ phrase:
       lacks: [Subcat]
       as: {Case: Nom}
       marks: {Person: Person, Number: Number}
-      drop: {where: {PronType: Prs}}
+      drop: {where: [{PronType: Prs}, {PronType: Dem, Deixis: Remt}]}
       or:
       - rel: nsubj
         pos: [VERB]
         has: {Subcat: Tran, Tense: 'Pres,Fut'}
         as: {Case: Nom}
         marks: {Person: Person, Number: Number}
+        drop: {where: [{PronType: Prs}, {PronType: Dem, Deixis: Remt}]}
       - rel: nsubj
         pos: [VERB]
         has: {Subcat: Tran, Mood: Imp}
         as: {Case: Nom}
         marks: {Person: Person, Number: Number}
+        drop: {where: [{PronType: Prs}, {PronType: Dem, Deixis: Remt}]}
       - rel: nsubj
         pos: [VERB]
         has: {Tense: Past, Subcat: Tran}
@@ -144,7 +150,11 @@ phrase:
         has: {Tense: Past, Subcat: Tran}
         as: {Case: Nom}
         marks: {Person: Person, Number: Number}
-    notes: {en: 'A subject pronoun in the direct case stands before its verb and marks its person and number there (मी जातो, तू जातोस, आम्ही जातो, ते जातात); it may be left out, since the ending says the person. Its gender is not marked: मी and तू have none of their own (the speaker''s and the listener''s gender is the sentence''s `persons` tag), and a demonstrative''s is chosen on its token (ती गेली), so the verb keeps the gender it is written with. In the past of a verb with an object, the verb takes its object''s values instead (मी आंबा खाल्ला).'}
+      - rel: obj
+        pos: [VERB]
+        has: {Tense: Past, Subcat: Tran, Gender: Neut, Number: Sing, Person: '3'}
+        as: {Case: Obl}
+    notes: {en: 'A subject pronoun in the direct case stands before its verb and marks its person and number there (मी जातो, तू जातोस, आम्ही जातो, ते जातात); it may be left out, since the ending says the person (a personal pronoun, or the distal तो, ती, ते; never हा, this one). Its gender is not marked: मी and तू have none of their own (the speaker''s and the listener''s gender is the sentence''s `persons` tag), and a demonstrative''s is chosen on its token (ती गेली), so the verb keeps the gender it is written with. In the past of a verb with an object, the verb takes its object''s values instead (मी आंबा खाल्ला); an object pronoun with -ला (मला) leaves it neutral (सीमाने मला पाहिले).'}
   NOUN:
     'on':
       rel: nsubj
@@ -172,8 +182,12 @@ phrase:
         has: {Tense: Past, Subcat: Tran}
         as: {Case: Nom}
         marks: {Person: Person, Number: Number, Gender: Gender}
+      - rel: obj
+        pos: [VERB]
+        has: {Tense: Past, Subcat: Tran, Gender: Neut, Number: Sing, Person: '3'}
+        as: {Case: Obl}
     realises: {Person: '3'}
-    notes: {en: 'A noun heads a third person''s phrase: as a subject in the direct case it marks the third person, its number and its gender on its verb (मुलगा आला, मुलगी आली, मुले आली); as the object of a past verb that takes one, the same (मी आंबा खाल्ला, मी पोळी खाल्ली).'}
+    notes: {en: 'A noun heads a third person''s phrase: as a subject in the direct case it marks the third person, its number and its gender on its verb (मुलगा आला, मुलगी आली, मुले आली); as the object of a past verb that takes one, the same (मी आंबा खाल्ला, मी पोळी खाल्ली); with -ला, in the oblique, it marks nothing and the verb is neutral (त्याने मुलाला पाहिले).'}
   PROPN:
     'on':
       rel: nsubj
@@ -201,6 +215,10 @@ phrase:
         has: {Tense: Past, Subcat: Tran}
         as: {Case: Nom}
         marks: {Person: Person, Number: Number, Gender: Gender}
+      - rel: obj
+        pos: [VERB]
+        has: {Tense: Past, Subcat: Tran, Gender: Neut, Number: Sing, Person: '3'}
+        as: {Case: Obl}
     realises: {Person: '3'}
     notes: {en: 'A name, as a noun: राहुल आला, सीमा आली.'}
   ADJ:

@@ -112,7 +112,9 @@ sentences:
       tokens: [{surface: ती, lexemes: [{lexeme: to, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: tī}}, {surface: पुस्तक, lexemes: [{lexeme: pustak, base: true}, {lexeme: dir.sg}],
           readings: {marathi-transcription: pustak}}, {surface: वाचायला, lexemes: [{lexeme: vac, base: true}, {lexeme: sup}], readings: {marathi-transcription: vācāylā}}, {surface: आली, lexemes: [{lexeme: ye,
               base: true}, {lexeme: pst}, {lexeme: f}, {lexeme: 3sg}], readings: {marathi-transcription: ālī}}]
-      reverse: ती पुस्तक वाचायला आली.
+      reverse: |-
+        ती पुस्तक वाचायला आली.
+        पुस्तक वाचायला आली.
   translations:
     en: She came to read (a|the) book.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -151,7 +153,9 @@ sentences:
       tokens: [{surface: तो, lexemes: [{lexeme: to, base: true, feats: {Gender: Masc, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: to}}, {surface: काय, lexemes: [{lexeme: kay, base: true}, {lexeme: dir}], readings: {marathi-transcription: kāy}},
         {surface: करत, lexemes: [{lexeme: kar, base: true}, {lexeme: ipfv}], readings: {marathi-transcription: karat}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}],
           readings: {marathi-transcription: āhe}}]
-      reverse: तो काय करत आहे?
+      reverse: |-
+        तो काय करत आहे?
+        काय करत आहे?
   translations:
     en: (What is|What's) he doing?
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -191,7 +195,9 @@ sentences:
       tokens: [{surface: तो, lexemes: [{lexeme: to, base: true, feats: {Gender: Masc, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: to}}, {surface: मुंबईला, lexemes: [{lexeme: mumbai, surface: मुंबई, base: true},
             {lexeme: obl.sg}, {lexeme: la, surface: ला}], readings: {marathi-transcription: muṁbaīlā}}, {surface: जाऊन, lexemes: [{lexeme: ja, base: true}, {lexeme: cvb}], readings: {marathi-transcription: jāūn}},
         {surface: आला, lexemes: [{lexeme: ye, base: true}, {lexeme: pst}, {lexeme: m}, {lexeme: 3sg}], readings: {marathi-transcription: ālā}}]
-      reverse: तो मुंबईला जाऊन आला.
+      reverse: |-
+        तो मुंबईला जाऊन आला.
+        मुंबईला जाऊन आला.
   translations:
     en: He (went to Mumbai and came back|has been to Mumbai|went to Mumbai and back).
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -202,7 +208,9 @@ sentences:
       text: तो शिक्षक झाला.
       tokens: [{surface: तो, lexemes: [{lexeme: to, base: true, feats: {Gender: Masc, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: to}}, {surface: शिक्षक, lexemes: [{lexeme: shikshak, base: true}, {lexeme: dir.sg}],
           readings: {marathi-transcription: śikṣak}}, {surface: झाला, lexemes: [{lexeme: ho, base: true}, {lexeme: pst}, {lexeme: m}, {lexeme: 3sg}], readings: {marathi-transcription: jhālā}}]
-      reverse: तो शिक्षक झाला.
+      reverse: |-
+        तो शिक्षक झाला.
+        शिक्षक झाला.
   translations:
     en: He became a teacher.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -261,7 +269,9 @@ sentences:
       tokens: [{surface: ती, lexemes: [{lexeme: to, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: tī}}, {surface: आंबा, lexemes: [{lexeme: amba, base: true},
             {lexeme: dir.sg}], readings: {marathi-transcription: āṁbā}}, {surface: खात, lexemes: [{lexeme: kha, surface: खा, base: true}, {lexeme: ipfv, surface: त}], readings: {marathi-transcription: khāt}},
         {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
-      reverse: ती आंबा खात आहे.
+      reverse: |-
+        ती आंबा खात आहे.
+        आंबा खात आहे.
   translations:
     en: (She is eating (the mango|a mango)|She's eating (the mango|a mango)).
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -313,7 +323,9 @@ sentences:
       tokens: [{surface: ती, lexemes: [{lexeme: to, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: tī}}, {surface: शाळेत, lexemes: [{lexeme: shala, surface: शाळे,
               base: true}, {lexeme: obl.sg}, {lexeme: ta, surface: त}], readings: {marathi-transcription: śāḷet}}, {surface: जाईल, lexemes: [{lexeme: ja, surface: जा, base: true}, {lexeme: fut}, {lexeme: 3sg,
               surface: ईल}], readings: {marathi-transcription: jāīl}}]
-      reverse: ती शाळेत जाईल.
+      reverse: |-
+        ती शाळेत जाईल.
+        शाळेत जाईल.
   translations:
     en: (She will go to school|She'll go to school).
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -571,7 +583,9 @@ sentences:
       text: ती नंतर जाईल.
       tokens: [{surface: ती, lexemes: [{lexeme: to, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: tī}}, {surface: नंतर, lexeme: nantar, readings: {marathi-transcription: naṁtar}},
         {surface: जाईल, lexemes: [{lexeme: ja, surface: जा, base: true}, {lexeme: fut}, {lexeme: 3sg, surface: ईल}], readings: {marathi-transcription: jāīl}}]
-      reverse: ती नंतर जाईल.
+      reverse: |-
+        ती नंतर जाईल.
+        नंतर जाईल.
   translations:
     en: (She will|She'll) go later
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
