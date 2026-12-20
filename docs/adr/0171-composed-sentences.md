@@ -4,6 +4,10 @@
   every course on 2026-12-15 (issue #34; Rulings of 2026-12-15, at the end)
 - Amended by [0183](0183-binding-guard-first-person.md) (Proposed, 2026-12-20, issue #307): the binding guard of #104
   is the first person's, by person alone; a second person is never refused
+- Amended by [0184](0184-lexical-swap-sample-rule.md) (Proposed, 2026-12-20, issue #135): a release keeps lexical
+  swaps with at least 20 read as still composed, stale entries dropped, rejections kept and blocking
+- Amended by [0186](0186-valency-frames.md) (Proposed, 2026-12-20, issue #161): a lexeme's valency frame blocks a swap
+  that breaks its grammar and marks one that breaks only its sense (`absurd`, shipped with a note)
 - Date: 2026-12-08
 - The owner asked for recombination: cards on sentences no one wrote, made by the rules, "chg first". Their rulings
   (2026-12-03 to 2026-12-08): glosses stand in for a composed sentence's English; an absurd but grammatical sentence
@@ -125,7 +129,8 @@ and made again by the merge on the new stem.
   sign-offs of kind `composed` (each pins the sha256 of core `composedSignoffText`: id, source, swap, forms, levels;
   `nabu review sample` prints a spread of lexical swaps to read and writes their sign-offs). `release` keeps a
   course's lexical swaps while the sample signs off at least one lexical swap and every sentence it names is still
-  composed as it was read; how large a sample must be is not ruled (one is enough, for now).
+  composed as it was read; how large a sample must be is not ruled (one is enough, for now). Superseded by ADR 0184
+  (2026-12-20): twenty, stale entries dropped, rejections kept.
 - Two composer faults the explainer found: a noun swap that gives a word the noun the sentence already has (*ini ini
   tilädi* from *ini pičaq tilädi*), and a subject swap onto the object's person where a reflexive must stand (*sän sän
   učun käläsän* from *män sän učun kälämän*: *özüŋ učun*). Rules data, never a special case in the composer.
@@ -164,3 +169,12 @@ A phrase with a reflexive anywhere is still not swapped: a Turkic reflexive may 
 above (long-distance *öz*), which the merge does not join. chg states both (REVIEW): *män munda, ammā män anda·män*
 composes again, the eight bindings beside their subjects stay refused (conformance/realise-chg-phrases.json, a
 vector across clauses and one with the pronoun in the second clause).
+
+Note (2026-12-20, issue #442; the owner's way 1, an implementation note that changes no statement above): a conjunction
+whose token states `head` and `rel: cc` is read as UD reads it, whatever its role's `clause` says. A cc attaches to the
+conjunct after it, so it joins clauses where that conjunct is a predicate (a VERB or AUX, a word with a copula among
+its lexemes, or a word with an `nsubj` or `cop` dependent) and words where it is not. With no head stated the role
+decides, as above, so #118's choice stands wherever no token places the conjunction. chg's CCONJ role states
+`on: {rel: cc, at: before}` (any host: a cc attaches to a conjunct of any category), so the merge takes the relation;
+it marks nothing, so `findHeads` never finds one and tokens state it. chg marks its clause-joining wa and taqi so
+(Eckmann 1966 §137a, §164; REVIEW).

@@ -83,6 +83,9 @@ class Composed:
     #: its head merges with (`phrase-swaps`: a subject); `lexical`, another lexeme of another
     #: meaning in a word's place (`phrase-puts`, `lexicalSwaps`). A release keeps them apart.
     kind: SwapKind = "grammatical"
+    #: Known to be absurd (ADR 0186): core's swap says the lexeme put in has semantic classes,
+    #: none of which its head's frame expects in its slot. Shipped all the same, marked.
+    absurd: bool = False
 
 
 def _taught(units: Sequence[BundleUnit]) -> dict[str, tuple[str, set[str]]]:
@@ -753,6 +756,7 @@ def compose(
             list[dict[str, Any]],
             SwapKind,
             list[dict[str, Any]] | None,
+            bool,
         ]
     ] = []
     spells: list[dict[str, Any]] = []
@@ -839,7 +843,17 @@ def compose(
                     }
                     beside_words = [w for w in swap["words"] if int(w["n"]) in adjacent]
             pending.append(
-                (f, n, base, str(swap["lexeme"]), changed, swap["words"], kind, beside_words)
+                (
+                    f,
+                    n,
+                    base,
+                    str(swap["lexeme"]),
+                    changed,
+                    swap["words"],
+                    kind,
+                    beside_words,
+                    swap.get("absurd") is True,
+                )
             )
             for w in changed:
                 for profile in [orth, *latin] if spells_orth else latin:
@@ -865,7 +879,7 @@ def compose(
     spelled = iter(cli.batch(spells))
     out: list[Composed] = []
     phrases: list[tuple[str, list[str], list[dict[str, Any]]]] = []
-    for f, n, base, lexeme, changed, whole, kind, beside_words in pending:
+    for f, n, base, lexeme, changed, whole, kind, beside_words, absurd in pending:
         tokens: list[ComposedToken] = []
         differs: list[tuple[str, list[str]]] = []
         unwritten = False
@@ -1084,6 +1098,7 @@ def compose(
                 by_text.get(text),
                 differs,
                 kind=kind,
+                absurd=absurd,
             )
         )
     # The variants' words, by their lexemes alone (`course_writes`).

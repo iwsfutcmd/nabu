@@ -327,7 +327,7 @@ describe("player", () => {
   it("asks an adaptive test as its answers decide (placement, ADR 0077)", () => {
     const test = placementTest(course, 4).test;
     const units = test.blocks.map((b) => b.id);
-    const unitOf = new Map(course.units.flatMap((u) => u.sentences.map((x) => [x.id, u.id] as const)));
+    const unitOf = new Map(course.units.flatMap((u) => [...u.sentences, ...(u.gates ?? [])].map((x) => [x.id, u.id] as const)));
     // A learner who knows the first two units.
     const knows = (ex: Exercise): boolean => units.indexOf(unitOf.get(ex.item) ?? "") < 2;
     const [s0] = start("placement", runTest(test, new Map()).next, { adaptive: test });

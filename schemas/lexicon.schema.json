@@ -19,6 +19,20 @@
     }
   },
   "$defs": {
+    "FrameSlot": {
+      "title": "FrameSlot",
+      "description": "One slot of a head's frame (ADR 0186): who stands in it (`pos`, `at`), what it must have or lack of its own to be grammatical (`has`, `lacks`), whether the clause needs it (`required`), and the semantic classes that make sense in it (`expects`).",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "pos": { "description": "The parts of speech that stand in it; absent, any.", "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "common.schema.json#/$defs/PartOfSpeech" } },
+        "at": { "description": "Where it stands, before or after its head; absent, either.", "enum": ["before", "after"] },
+        "has": { "description": "Values of its own the word in it must have (grammatical: animacy where the language marks it).", "$ref": "common.schema.json#/$defs/UdFeatures" },
+        "lacks": { "description": "Features the word in it must have no value of its own for.", "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "pattern": "^[A-Z][A-Za-z0-9]*(\\[[a-z0-9]+\\])?$" } },
+        "required": { "description": "The clause is ungrammatical without it (*The man sent.).", "const": true },
+        "expects": { "description": "The semantic classes that make sense in it (its language's `semanticClasses`): a word with classes, none of them these, is absurd there, never refused.", "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "common.schema.json#/$defs/Slug" } }
+      }
+    },
     "Lexeme": {
       "title": "Lexeme",
       "description": "One lexeme. What kind it is shows in what it has: a part of speech (casa, tener); `realises`, a value head, a feature value with a meaning (PAST, uz -ga); `head`, a function head (AGENT, a participle's pattern). An entry has one of the three, but a word of its own that merges onto a host (a clitic, ADR 0166) may have a part of speech and `realises` both. A lexeme that merges onto a base (ADR 0158) may say what it merges onto (`on`), what the word then requires (`requires`) and which stem it makes the base take (`selects`: a stem id, several, the first the base has a template for, or a pattern's templates; of several lexemes that select, the last in the token wins: apc's perfect takes the perfect stem, its 1sg ending the short one).",
@@ -126,6 +140,20 @@
         "enclitic": {
           "description": "It has no accent of its own: it leans on the word before it, whose accent it may change, and takes one only where the sentence calls for it (grc τις, γε: CGCG 24.33-24.39). A form of it may be enclitic alone (`LexemeForm.enclitic`). Read only by the pipeline: a profile's `writing.beside` writes a word, and the words beside it, by it (`nabu gates build`). REVIEW.",
           "const": true
+        },
+        "semantic": {
+          "description": "The semantic classes it belongs to (ADR 0186: person, animal, food, drink, place, time, weather...), from its language's `semanticClasses`; REVIEW. A head's frame says which classes make sense in each of its slots (`expects`); a composed sentence that puts a noun outside them is marked absurd, never refused.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "common.schema.json#/$defs/Slug" }
+        },
+        "frame": {
+          "description": "What it takes as a head (ADR 0186: a verb, a predicate, an adposition), by UD relation: its valency; REVIEW. A slot licenses the relation for the words that fit it (core `realisePhrase`, `findHeads`); what it requires grammatically blocks a swap that breaks it (`putsAt`, `swapsAt`); what it `expects` only marks one absurd.",
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": { "$ref": "common.schema.json#/$defs/UdRelation" },
+          "additionalProperties": { "$ref": "#/$defs/FrameSlot" }
         },
         "classifiers": {
           "description": "The classifiers and measure words a noun takes (government by lexeme, the owner on #97, 2026-12-16: yue 書 takes 本, 鞋 對 and 隻, 咖啡 杯): a phrase's `listed: classifiers` reads them, so a classifier merges onto a noun that lists it. The first is the noun's usual one.",

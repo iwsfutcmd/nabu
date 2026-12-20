@@ -14,11 +14,15 @@
  * longer reads: test/frozen.test.ts says so), then update the visual baselines in the pinned image and review
  * every changed PNG:
  *   node scripts/freeze-data.ts
+ * Where the new format only adds what frozen units leave out (format 23: a composed sentence's `absurd`, and frozen
+ * units keep no composed sentences), restamp instead: the manifests move to it as they are, and no baseline moves:
+ *   node scripts/freeze-data.ts --restamp
  */
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
+import { BUNDLE_FORMAT } from "@nabu/core/lesson";
 import type { BundleManifest } from "@nabu/schema";
 import { parse } from "yaml";
 
@@ -47,6 +51,15 @@ const writeJson = (path: string, value: unknown): { bytes: number; sha256: strin
 };
 /** Every lexeme id a JSON value names anywhere. */
 const lexemesNamed = (text: string): Set<string> => new Set(text.match(/"lexeme:[^"|+]+"/gu)?.map((m) => m.slice(1, -1)) ?? []);
+
+if (process.argv.includes("--restamp")) {
+  for (const { id } of FROZEN) {
+    const path = join(OUT, "bundles", id, "manifest.json");
+    writeJson(path, { ...(readJson(path) as BundleManifest), formatVersion: BUNDLE_FORMAT });
+    console.log(`${id}: format ${String(BUNDLE_FORMAT)}`);
+  }
+  process.exit(0);
+}
 
 rmSync(OUT, { recursive: true, force: true });
 for (const { id, opens, profiles } of FROZEN) {

@@ -156,6 +156,22 @@ describe("properties", () => {
   });
 });
 
+describe("a stem that is a gap (none, #445)", () => {
+  it("gives the doubled class no perfect: no-rule, the sound class's template untouched", () => {
+    const lang = compiled({ ...DECLARED, stems: [...(DECLARED.stems ?? []).filter((s) => s.class === undefined), { id: "perfect", form: "I", class: "doubled", none: true }] });
+    expect(formOf(lang, "lexeme:katab", { Aspect: "Perf", Person: "1" })).toBe(`ك${FATHA}ت${FATHA}ب${SUKUN}+ت`);
+    const gap = realise(lang, "lexeme:7abb", { Aspect: "Perf", Person: "1" });
+    expect(gap.ok ? undefined : gap.error.kind).toBe("no-rule");
+  });
+
+  it("is a template or none, never both, and has no branch", () => {
+    const both = compileLanguage({ ...DECLARED, stems: [{ id: "perfect", form: "I", template: "123", none: true }] }, LEXICON);
+    const neither = compileLanguage({ ...DECLARED, stems: [{ id: "perfect", form: "I" }] }, LEXICON);
+    const branch = compileLanguage({ ...DECLARED, stems: [{ id: "perfect", form: "I", none: true, branch: "gap" }] }, LEXICON);
+    for (const made of [both, neither, branch]) expect(made.ok).toBe(false);
+  });
+});
+
 describe("apc's rules", () => {
   it("compile, with the notation and every pattern", () => {
     const declared = parse(readFileSync(resolve(ROOT, "lexicons/apc/language.yaml"), "utf8")) as LanguageDeclaration;
