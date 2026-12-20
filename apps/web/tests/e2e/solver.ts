@@ -337,7 +337,21 @@ export const canMiss = (ex: Exercise): boolean =>
   ex.template === "listen-select" ||
   ex.template === "minimal-pair";
 
+/** A gate card is typed (ADR 0173): it is missed by typing what no sentence of the course says. */
+export const canMissGate = (ex: Exercise): boolean => ex.template === "gate-produce" || ex.template === "gate-understand";
+
 const miss = async (page: Page, ex: Exercise, mode: Mode): Promise<void> => {
+  if (canMissGate(ex)) {
+    if (mode === "keyboard") {
+      await page.keyboard.type("qqqq");
+      await page.keyboard.press("Enter");
+    } else {
+      await page.locator("[data-answer-input]").tap();
+      await page.keyboard.insertText("qqqq");
+      await page.locator("[data-action=check]").tap();
+    }
+    return;
+  }
   if (!canMiss(ex) || !("answer" in ex) || !("options" in ex)) throw new Error(`cannot miss ${ex.template}`);
   await choose(page, mode, (ex.answer + 1) % ex.options.length);
 };
@@ -347,7 +361,7 @@ export const graded = (exercises: readonly Exercise[]): number => exercises.filt
 
 /** Feedback must say "right" (or, for a self-rating, nothing either way); then move on the same way the learner answered. */
 /** A gate card's feedback is its own (`GateFeedback`, ADR 0173): it never shows the answer, so it has no verdict. */
-const isGate = (ex: Exercise): boolean => ex.template === "gate-produce" || ex.template === "gate-understand";
+const isGate = canMissGate;
 
 export const expectRightAndContinue = async (page: Page, mode: Mode, ex: Exercise): Promise<void> => {
   if (isGate(ex)) {
@@ -411,9 +425,12 @@ export const playSession = async (page: Page, exercises: readonly Exercise[], mo
     if (options.axe === true) violations.push(...(await seriousAxeViolations(page)).map((v) => `${id}: ${v}`));
     if (options.miss?.has(id) === true) {
       await miss(page, ex, mode);
-      const feedback = page.locator("[data-feedback]");
-      await expect(feedback).toBeVisible();
-      expect(await feedback.getAttribute("data-verdict"), id).toBe("WRONG");
+      if (isGate(ex)) await expect(page.locator("[data-gate-feedback]"), id).toHaveAttribute("data-gate-feedback", /^missed/u);
+      else {
+        const feedback = page.locator("[data-feedback]");
+        await expect(feedback).toBeVisible();
+        expect(await feedback.getAttribute("data-verdict"), id).toBe("WRONG");
+      }
       await next(page, mode);
       continue;
     }
