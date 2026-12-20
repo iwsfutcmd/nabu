@@ -139,6 +139,7 @@
         "take": { "description": "The variation: a `beside` alternative's id.", "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
         "enclitic": { "description": "Whether the word itself is enclitic (the lexicon's `enclitic`, on its lexeme or the form it takes), and has taken no `orthotone` variation.", "type": "boolean" },
         "orthotone": { "description": "Taking it, an enclitic word stands as a word of its own: neither it nor the words beside it read it as enclitic (grc ἔστι). Such an entry reads no word's `enclitic`.", "type": "boolean" },
+        "optional": { "description": "The word written without this variation is right too: a reverse set the gate builder writes takes the line so written as well (grc's elision: ἀλλὰ ἐγώ beside ἀλλ’ ἐγώ; the owner, 2026-12-20, #339).", "const": true },
         "matches": { "description": "A regular expression the word's own spelling matches (searched; the word and the pattern both decomposed, NFD: a mark stands apart from its letter).", "type": "string", "minLength": 1 },
         "previous": { "$ref": "#/$defs/BesideWord" },
         "next": { "$ref": "#/$defs/BesideWord" }
