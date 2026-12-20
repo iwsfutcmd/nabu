@@ -2,7 +2,37 @@
   "$comment": "Spelling a lexical form (docs/rules-design.md, stage 1): a profile's `spell` statement (and its vocalization layer's) run by @nabu/core over a lexeme's form in its language's notation (lexicons/apc/language.yaml). `spelling` is every rule's `to`; `alternatives` the free spellings, each with the variations (`by`) it took. With `expected`, whether that is the spelling, an alternative or neither (null), as the profile keys a word (a layer exactly). One vector or more per rule of apc's three statements, from the course's lexemes or, where no lemma has it, a word of the course as the prototype drafts it (docs/lexical-forms/apc.yaml); a few constructed forms where the course has no word for a rule (said in the note); a realised form, whose boundaries (+) are dropped first (stage 2); a statement and notation of a vector's own for the pattern language; and the errors.",
   "vectors": [
     {
-      "id": "spell/apc-arab/rule-01/3a",
+      "id": "spell/apc-arab/rule-01/ma2khud",
+      "op": "spell",
+      "args": {
+        "profile": "apc-Arab/standard",
+        "form": "مَءْخُود",
+        "expected": "مأخود"
+      },
+      "expected": {
+        "spelling": "مأخود",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "Rule 1 (ء after a fatha, before a sukun → أ: a hamza with no vowel after a sits on alef; the owner, 2026-12-20, #345): lexeme:akhad's passive participle."
+    },
+    {
+      "id": "spell/apc-arab/rule-01/ma2kule",
+      "op": "spell",
+      "args": {
+        "profile": "apc-Arab/standard",
+        "form": "مَءْكُول+ة",
+        "expected": "مأكولة"
+      },
+      "expected": {
+        "spelling": "مأكولة",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "Rule 1 (ء after a fatha, before a sukun → أ: a hamza with no vowel after a sits on alef; the owner, 2026-12-20, #345): lexeme:akal's passive participle, feminine, a realised form."
+    },
+    {
+      "id": "spell/apc-arab/rule-02/3a",
       "op": "spell",
       "args": {
         "profile": "apc-Arab/standard",
@@ -14,10 +44,10 @@
         "alternatives": [],
         "expected": "spelling"
       },
-      "note": "Rule 1 ([U+064B-U+0652U+065CU+065DU+06DF] → nothing): lexeme:3a."
+      "note": "Rule 2 ([U+064B-U+0652U+065CU+065DU+06DF] → nothing): lexeme:3a."
     },
     {
-      "id": "spell/apc-arab/rule-02/englize",
+      "id": "spell/apc-arab/rule-03/englize",
       "op": "spell",
       "args": {
         "profile": "apc-Arab/standard",
@@ -29,10 +59,10 @@
         "alternatives": [],
         "expected": "spelling"
       },
-      "note": "Rule 2 ([گپڤ] mapped): lexeme:englize."
+      "note": "Rule 3 ([گپڤ] mapped): lexeme:englize."
     },
     {
-      "id": "spell/apc-arab/rule-03/ahla-w-sahla",
+      "id": "spell/apc-arab/rule-04/ahla-w-sahla",
       "op": "spell",
       "args": {
         "profile": "apc-Arab/standard",
@@ -44,10 +74,26 @@
         "alternatives": [],
         "expected": "spelling"
       },
-      "note": "Rule 3 (a space after a lone و → nothing: the conjunction is written onto the word after it): lexeme:ahla-w-sahla."
+      "note": "Rule 4 (a space after a lone و → nothing: the conjunction is written onto the word after it): lexeme:ahla-w-sahla."
     },
     {
-      "id": "spell/apc-marked/rule-01/walla",
+      "id": "spell/apc-marked/rule-01/ma2khud",
+      "op": "spell",
+      "args": {
+        "profile": "apc-Arab/standard",
+        "form": "مَءْخُود",
+        "layer": "vocalized",
+        "expected": "مَأْخود"
+      },
+      "expected": {
+        "spelling": "مَأْخود",
+        "alternatives": [],
+        "expected": "spelling"
+      },
+      "note": "Rule 1 (ء after a fatha, before a sukun → أ: a hamza with no vowel after a sits on alef; the owner, 2026-12-20, #345): lexeme:akhad's passive participle, its marks kept."
+    },
+    {
+      "id": "spell/apc-marked/rule-02/walla",
       "op": "spell",
       "args": {
         "profile": "apc-Arab/standard",
@@ -60,10 +106,10 @@
         "alternatives": [],
         "expected": "spelling"
       },
-      "note": "Rule 1 (لْلَه + U+06DF at a word's end → لله, no marks): lexeme:walla."
+      "note": "Rule 2 (لْلَه + U+06DF at a word's end → لله, no marks): lexeme:walla."
     },
     {
-      "id": "spell/apc-marked/rule-02/huwwe",
+      "id": "spell/apc-marked/rule-03/huwwe",
       "op": "spell",
       "args": {
         "profile": "apc-Arab/standard",
@@ -76,10 +122,10 @@
         "alternatives": [],
         "expected": "spelling"
       },
-      "note": "Rule 2 (a final kasra after a shadda → nothing): lexeme:huwwe."
+      "note": "Rule 3 (a final kasra after a shadda → nothing): lexeme:huwwe."
     },
     {
-      "id": "spell/apc-marked/rule-03/allah",
+      "id": "spell/apc-marked/rule-04/allah",
       "op": "spell",
       "args": {
         "profile": "apc-Arab/standard",
@@ -92,10 +138,10 @@
         "alternatives": [],
         "expected": "spelling"
       },
-      "note": "Rule 3 (the name of God, alone, with no marks): the first word of lexeme:allah-ybarek."
+      "note": "Rule 4 (the name of God, alone, with no marks): the first word of lexeme:allah-ybarek."
     },
     {
-      "id": "spell/apc-marked/rule-04/eljabal",
+      "id": "spell/apc-marked/rule-05/eljabal",
       "op": "spell",
       "args": {
         "profile": "apc-Arab/standard",
@@ -115,10 +161,10 @@
         ],
         "expected": "alternative"
       },
-      "note": "Rule 4 (ج after the article doubled, or not: alternative jim-moon): the course marks it both ways."
+      "note": "Rule 5 (ج after the article doubled, or not: alternative jim-moon): the course marks it both ways."
     },
     {
-      "id": "spell/apc-marked/rule-05/3omr",
+      "id": "spell/apc-marked/rule-06/3omr",
       "op": "spell",
       "args": {
         "profile": "apc-Arab/standard",
@@ -131,10 +177,10 @@
         "alternatives": [],
         "expected": "spelling"
       },
-      "note": "Rule 5 (U+0652 → U+064F): lexeme:3omr."
+      "note": "Rule 6 (U+0652 → U+064F): lexeme:3omr."
     },
     {
-      "id": "spell/apc-marked/rule-06/3end",
+      "id": "spell/apc-marked/rule-07/3end",
       "op": "spell",
       "args": {
         "profile": "apc-Arab/standard",
@@ -147,10 +193,10 @@
         "alternatives": [],
         "expected": "spelling"
       },
-      "note": "Rule 6 (U+0652 → U+0650): lexeme:3end."
+      "note": "Rule 7 (U+0652 → U+0650): lexeme:3end."
     },
     {
-      "id": "spell/apc-marked/rule-07/beton",
+      "id": "spell/apc-marked/rule-08/beton",
       "op": "spell",
       "args": {
         "profile": "apc-Arab/standard",
@@ -163,10 +209,10 @@
         "alternatives": [],
         "expected": "spelling"
       },
-      "note": "Rule 7 ([U+064FU+065D]هU+06DF → U+0652هU+064F): word|u11-people:s.ppl.31."
+      "note": "Rule 8 ([U+064FU+065D]هU+06DF → U+0652هU+064F): word|u11-people:s.ppl.31."
     },
     {
-      "id": "spell/apc-marked/rule-08/el7amdella",
+      "id": "spell/apc-marked/rule-09/el7amdella",
       "op": "spell",
       "args": {
         "profile": "apc-Arab/standard",
@@ -179,10 +225,10 @@
         "alternatives": [],
         "expected": "spelling"
       },
-      "note": "Rule 8 (U+0652 → nothing): lexeme:el7amdella."
+      "note": "Rule 9 (U+0652 → nothing): lexeme:el7amdella."
     },
     {
-      "id": "spell/apc-marked/rule-09/akal-form",
+      "id": "spell/apc-marked/rule-10/akal-form",
       "op": "spell",
       "args": {
         "profile": "apc-Arab/standard",
@@ -195,10 +241,10 @@
         "alternatives": [],
         "expected": "spelling"
       },
-      "note": "Rule 9 (آU+065C → آ): lexeme:akal|Aspect=Imp;Mood=Sub;Number=Sing;Person=1."
+      "note": "Rule 10 (آU+065C → آ): lexeme:akal|Aspect=Imp;Mood=Sub;Number=Sing;Person=1."
     },
     {
-      "id": "spell/apc-marked/rule-10/abadan",
+      "id": "spell/apc-marked/rule-11/abadan",
       "op": "spell",
       "args": {
         "profile": "apc-Arab/standard",
@@ -211,10 +257,10 @@
         "alternatives": [],
         "expected": "spelling"
       },
-      "note": "Rule 10 (U+064Bا → اU+064B): lexeme:abadan."
+      "note": "Rule 11 (U+064Bا → اU+064B): lexeme:abadan."
     },
     {
-      "id": "spell/apc-marked/rule-11/ma",
+      "id": "spell/apc-marked/rule-12/ma",
       "op": "spell",
       "args": {
         "profile": "apc-Arab/standard",
@@ -227,10 +273,10 @@
         "alternatives": [],
         "expected": "spelling"
       },
-      "note": "Rule 11 ([U+064EU+065C] → nothing): lexeme:ma."
+      "note": "Rule 12 ([U+064EU+065C] → nothing): lexeme:ma."
     },
     {
-      "id": "spell/apc-marked/rule-11/3al",
+      "id": "spell/apc-marked/rule-12/3al",
       "op": "spell",
       "args": {
         "profile": "apc-Arab/standard",
@@ -243,10 +289,10 @@
         "alternatives": [],
         "expected": "spelling"
       },
-      "note": "Rule 11 ([U+064E U+065C] → nothing before a length letter, not before the article's silent alef): 3a + el + bet."
+      "note": "Rule 12 ([U+064E U+065C] → nothing before a length letter, not before the article's silent alef): 3a + el + bet."
     },
     {
-      "id": "spell/apc-marked/rule-12/a7la",
+      "id": "spell/apc-marked/rule-13/a7la",
       "op": "spell",
       "args": {
         "profile": "apc-Arab/standard",
@@ -259,10 +305,10 @@
         "alternatives": [],
         "expected": "spelling"
       },
-      "note": "Rule 12 (U+064E → nothing): lexeme:a7la."
+      "note": "Rule 13 (U+064E → nothing): lexeme:a7la."
     },
     {
-      "id": "spell/apc-marked/rule-13/fi",
+      "id": "spell/apc-marked/rule-14/fi",
       "op": "spell",
       "args": {
         "profile": "apc-Arab/standard",
@@ -275,10 +321,10 @@
         "alternatives": [],
         "expected": "spelling"
       },
-      "note": "Rule 13 ([U+0650U+065C] → nothing): lexeme:fi."
+      "note": "Rule 14 ([U+0650U+065C] → nothing): lexeme:fi."
     },
     {
-      "id": "spell/apc-marked/rule-14/shu",
+      "id": "spell/apc-marked/rule-15/shu",
       "op": "spell",
       "args": {
         "profile": "apc-Arab/standard",
@@ -291,10 +337,10 @@
         "alternatives": [],
         "expected": "spelling"
       },
-      "note": "Rule 14 ([U+064FU+065D] → nothing): lexeme:shu."
+      "note": "Rule 15 ([U+064FU+065D] → nothing): lexeme:shu."
     },
     {
-      "id": "spell/apc-marked/rule-15/mit",
+      "id": "spell/apc-marked/rule-16/mit",
       "op": "spell",
       "args": {
         "profile": "apc-Arab/standard",
@@ -307,10 +353,10 @@
         "alternatives": [],
         "expected": null
       },
-      "note": "Rule 15 (ةU+0652 → ة): word|u05-numbers:s.num.18."
+      "note": "Rule 16 (ةU+0652 → ة): word|u05-numbers:s.num.18."
     },
     {
-      "id": "spell/apc-marked/rule-16/sene",
+      "id": "spell/apc-marked/rule-17/sene",
       "op": "spell",
       "args": {
         "profile": "apc-Arab/standard",
@@ -323,10 +369,10 @@
         "alternatives": [],
         "expected": "spelling"
       },
-      "note": "Rule 16 (U+065C → U+0650): lexeme:sene."
+      "note": "Rule 17 (U+065C → U+0650): lexeme:sene."
     },
     {
-      "id": "spell/apc-marked/rule-17/enno",
+      "id": "spell/apc-marked/rule-18/enno",
       "op": "spell",
       "args": {
         "profile": "apc-Arab/standard",
@@ -339,10 +385,10 @@
         "alternatives": [],
         "expected": "spelling"
       },
-      "note": "Rule 17 (U+06DF → nothing): lexeme:enno."
+      "note": "Rule 18 (U+06DF → nothing): lexeme:enno."
     },
     {
-      "id": "spell/apc-marked/rule-18/englize",
+      "id": "spell/apc-marked/rule-19/englize",
       "op": "spell",
       "args": {
         "profile": "apc-Arab/standard",
@@ -355,10 +401,10 @@
         "alternatives": [],
         "expected": "spelling"
       },
-      "note": "Rule 18 ([گپڤ] mapped): lexeme:englize."
+      "note": "Rule 19 ([گپڤ] mapped): lexeme:englize."
     },
     {
-      "id": "spell/apc-marked/rule-19/kell-sene",
+      "id": "spell/apc-marked/rule-20/kell-sene",
       "op": "spell",
       "args": {
         "profile": "apc-Arab/standard",
@@ -371,7 +417,7 @@
         "alternatives": [],
         "expected": "spelling"
       },
-      "note": "Rule 19 (a space after a lone و → nothing): lexeme:kell-sene, a phrase spelled word by word."
+      "note": "Rule 20 (a space after a lone و → nothing): lexeme:kell-sene, a phrase spelled word by word."
     },
     {
       "id": "spell/apc-arabizi/rule-01/bus",

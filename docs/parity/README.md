@@ -627,7 +627,9 @@ the library (`nabu/notes/sk/gates/`). `gate.missing` went from 516 to 118: those
 closed-first (minimum 440). They are drafted by `llm:claude@apc-gates-v1` and marked REVIEW. Six new words have 21
 lesson sentences (`llm:claude@apc-39-hosts-v1`) and clips from Kaggle. The generator, `select.py` and the specs are in
 the library (`nabu/notes/apc/gates/`). `gate.missing` is 3, all in `EXPECTED_WARNINGS`:
-- the Arabizi hamza on both tracks, pending the owner's spelling ruling (#345);
+- the Arabizi hamza on both tracks, pending the owner's spelling ruling (#345). Since ruled (2026-12-20: مأخود, the
+  hamza on alef after a fatha, a `spell` rule in apc-Arab.standard): a lesson writes ma2khude on each track, two gates
+  each ask ma2kul(e), and `gate.missing` is 1;
 - Arabizi q on main. Its only site no lesson writes is 2a3ed's passive participle, which an intransitive verb lacks (#373).
 
 What I learned:
