@@ -2,13 +2,14 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://nabu.invalid/schemas/v0/composed-review.schema.json",
   "title": "ComposedReview",
-  "description": "A course's read sample of composed sentences (ADR 0171, Rulings of 2026-12-15): courses/<id>/composed-review.yaml, written by `nabu review apply` from sign-offs of kind composed, never by hand. A release build keeps the course's lexical swaps only while this sample holds: it signs off at least one lexical swap, and every sentence it names is still composed as it was read.",
+  "description": "A course's read sample of composed sentences (ADR 0171, Rulings of 2026-12-15; ADR 0184): courses/<id>/composed-review.yaml, written by `nabu review apply` from sign-offs of kind composed and by `nabu review reject`, never by hand. A release build keeps the course's lexical swaps only while this sample holds: at least 20 of its sign-offs are lexical swaps still composed as they were read (an entry no longer composed so is dropped, not counted), and no rejection names a sentence still composed as it was read.",
   "type": "object",
   "required": ["course", "signoffs"],
   "additionalProperties": false,
   "properties": {
     "course": { "description": "The course id.", "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
-    "signoffs": { "type": "array", "items": { "$ref": "#/$defs/ComposedSignOff" } }
+    "signoffs": { "type": "array", "items": { "$ref": "#/$defs/ComposedSignOff" } },
+    "rejections": { "description": "Composed sentences a reviewer read and found ungrammatical (ADR 0184): kept, never deleted. One still composed as it was read keeps the course's lexical swaps out of a release until the rules or the composer change it.", "type": "array", "items": { "$ref": "#/$defs/ComposedRejection" } }
   },
   "$defs": {
     "ComposedSignOff": {
@@ -22,6 +23,20 @@
         "shown": { "description": "sha256 of what the reviewer saw (composedSignoffText in @nabu/core/corrections). It holds only while the build composes the same.", "type": "string", "pattern": "^[0-9a-f]{64}$" },
         "reviewedBy": { "description": "Who read it, as provenance names a person.", "type": "string", "pattern": "^human:[^\\s@]+$" },
         "reviewedAt": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" }
+      }
+    },
+    "ComposedRejection": {
+      "title": "ComposedRejection",
+      "description": "One composed sentence a reviewer read and found wrong (ungrammatical; an absurd sentence is not wrong), as it was shown, and why.",
+      "type": "object",
+      "required": ["item", "shown", "reviewedBy", "reviewedAt", "reason"],
+      "additionalProperties": false,
+      "properties": {
+        "item": { "description": "The composed sentence's id.", "type": "string", "minLength": 1 },
+        "shown": { "description": "sha256 of what the reviewer saw (composedSignoffText). The rejection blocks while the build composes the same; once it composes otherwise (or not at all), it is lifted.", "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "reviewedBy": { "type": "string", "pattern": "^human:[^\\s@]+$" },
+        "reviewedAt": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "reason": { "description": "What is ungrammatical, for whoever fixes the rules.", "type": "string", "minLength": 1 }
       }
     }
   }

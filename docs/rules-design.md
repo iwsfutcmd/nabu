@@ -77,7 +77,11 @@ order:
    language's **stem templates**, chosen by its Form, its **root class** (computed from the radicals by the
    language's conditions, never stored) and the stem the cell selects (apc: the perfect's long and short
    stems, the imperfect stem). A template is a pattern's allomorph: digits for radicals, the pattern's own
-   letters and vowels around them, `{past}` and `{present}` for the vowels the Form leaves open.
+   letters and vowels around them, `{past}` and `{present}` for the vowels the Form leaves open. A template may
+   instead be a gap (`none`, #445): where it fits, the base has no such stem and the cell is no-rule (apc's hollow
+   Form I verbs have no passive participle). A stem choice of several ids takes the first the base has a template
+   for, a gap included, so it never falls back past a gap; a Form with no template of an id falls back to the next
+   (apc's Form VII: its passive participle is the participle `ptcp` selected before `pass`).
 3. **Affix blocks**, in order. Each block is a list of exponents keyed by feature values; the most specific
    whose values the cell has applies (Pāṇini; Stump's blocks), and at most one per block. An exponent may
    also select the stem (apc: the short perfect stem for first and second persons).
