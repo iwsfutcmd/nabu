@@ -346,7 +346,15 @@ const miss = async (page: Page, ex: Exercise, mode: Mode): Promise<void> => {
 export const graded = (exercises: readonly Exercise[]): number => exercises.filter((e) => e.template !== "speak.tier-0").length;
 
 /** Feedback must say "right" (or, for a self-rating, nothing either way); then move on the same way the learner answered. */
+/** A gate card's feedback is its own (`GateFeedback`, ADR 0173): it never shows the answer, so it has no verdict. */
+const isGate = (ex: Exercise): boolean => ex.template === "gate-produce" || ex.template === "gate-understand";
+
 export const expectRightAndContinue = async (page: Page, mode: Mode, ex: Exercise): Promise<void> => {
+  if (isGate(ex)) {
+    await expect(page.locator("[data-gate-feedback]"), ex.id).toHaveAttribute("data-gate-feedback", /^(passed|right)$/u);
+    await next(page, mode);
+    return;
+  }
   const feedback = page.locator("[data-feedback]");
   await expect(feedback, ex.id).toBeVisible();
   expect(await feedback.getAttribute("data-verdict"), `${ex.id}: ${await feedback.innerText()}`).toMatch(/^(CORRECT|SELF_RATED$)/u);
@@ -410,7 +418,7 @@ export const playSession = async (page: Page, exercises: readonly Exercise[], mo
       continue;
     }
     await answer(page, ex, mode);
-    await expect(page.locator("[data-feedback]")).toBeVisible();
+    await expect(page.locator(isGate(ex) ? "[data-gate-feedback]" : "[data-feedback]")).toBeVisible();
     if (options.axe === true) violations.push(...(await seriousAxeViolations(page)).map((v) => `${id} feedback: ${v}`));
     await expectRightAndContinue(page, mode, ex);
   }
