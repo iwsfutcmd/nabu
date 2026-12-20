@@ -23,7 +23,8 @@ A spec file (UTF-8 text) holds header lines and sentence lines:
 
 A word is its lexemes joined by `+`, the base first, each `id` or `id@Feat=Val,Feat=Val` (values
 the token chooses there), and may end in `~context`: the token's `context`, a sense the profile's
-`writing.beside` may read (grc's existential ἔστι: `eimi+pres+3sg~existential`). Punctuation (`. , ; : ? ! ¿ ¡` and quotes or brackets) stands apart or
+`writing.beside` may read (grc's existential ἔστι: `eimi+pres+3sg~existential`). Punctuation
+(`. , ; : ? ! ¿ ¡` and quotes or brackets) stands apart or
 at a word's start or end, as the spec's marks: each orthography writes them by its profile's
 `writing` (none given: the mark itself). With no closing mark the sentence ends with `?` or `!`
 where its English does, else `.`. Tags: `addressee=sg`, `speaker=f`, `address=polite` (persons),

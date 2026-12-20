@@ -701,7 +701,9 @@ def test_grc_a_proclitic_or_properispomenon_takes_an_acute_before_an_enclitic(
     atoms = c.atoms or report("grc", c.tokens, c.units, c.lexicon, core_cli, *scheme_relations())
     src = gb.read_course(course, c, PROFILES)
     words = gb.Words(core_cli, c.lang, PROFILES, src)
-    res = gb.build(gb.parse_spec(GRC_PROCLITIC_SPEC), src, words, gb.placing(c, atoms), c.lang, None)
+    res = gb.build(
+        gb.parse_spec(GRC_PROCLITIC_SPEC), src, words, gb.placing(c, atoms), c.lang, None
+    )
     assert not res.refused, res.refused
     forms = [b.sentence["forms"]["grc-Grek/polytonic"] for b in res.built]
     authored = {
@@ -767,7 +769,9 @@ def test_grc_the_existential_esti_is_accented_wherever_it_stands(
     atoms = c.atoms or report("grc", c.tokens, c.units, c.lexicon, core_cli, *scheme_relations())
     src = gb.read_course(course, c, PROFILES)
     words = gb.Words(core_cli, c.lang, PROFILES, src)
-    res = gb.build(gb.parse_spec(GRC_EXISTENTIAL_SPEC), src, words, gb.placing(c, atoms), c.lang, None)
+    res = gb.build(
+        gb.parse_spec(GRC_EXISTENTIAL_SPEC), src, words, gb.placing(c, atoms), c.lang, None
+    )
     assert not res.refused, res.refused
     forms = [b.sentence["forms"]["grc-Grek/polytonic"] for b in res.built]
     authored = {
