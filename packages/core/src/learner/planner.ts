@@ -33,6 +33,7 @@ import { runTest } from "../lesson/adaptive.ts";
 import { placementTest, type PlacementTest } from "./placement.ts";
 import { cardKey, meanRetrievability, parseCardKey, readingSkill, retrievability, sameQuestion, type LearnerState } from "./state.ts";
 import { gateCards, gateNeeds } from "./gate.ts";
+import { GATE } from "./gate-settings.ts";
 import { PACE, type PaceBand } from "./pacing.ts";
 import { NONE_OFF, skillsAsked } from "./words.ts";
 import { cardCrediting, creditedKeys, dueFacets, sentencesCarrying } from "./due.ts";
@@ -290,6 +291,36 @@ const reviewSentences = (
   return picked;
 };
 
+/**
+ * The earlier sentences a lesson also brings back for the gates nearest to opening (issue #160): for each
+ * skill they wait on (`pull`) whose word no sentence already brought back carries, the earlier sentence
+ * carrying the most such words, the shortest on a tie, so the session has a card that can show it.
+ */
+const gateSentencesFor = (
+  past: readonly BundleSentence[],
+  seen: ReadonlySet<string>,
+  taken: readonly BundleSentence[],
+  pull: ReadonlySet<string>,
+): readonly BundleSentence[] => {
+  const carried = new Set(taken.flatMap((s) => kept(s.parts)));
+  const left = new Set([...pull].map((k) => parseCardKey(k).part).filter((part) => !carried.has(part)));
+  const out: BundleSentence[] = [];
+  const pool = past.filter((s) => !taken.includes(s) && kept(s.parts).length > 0 && allSeen(s.parts, seen));
+  while (left.size > 0) {
+    let best: BundleSentence | undefined;
+    let most = 0;
+    for (const s of pool) {
+      if (out.includes(s)) continue;
+      const n = new Set(kept(s.parts).filter((part) => left.has(part))).size;
+      if (n > most || (n === most && n > 0 && best !== undefined && s.parts.length < best.parts.length)) [best, most] = [s, n];
+    }
+    if (best === undefined) break;
+    out.push(best);
+    for (const part of kept(best.parts)) left.delete(part);
+  }
+  return out;
+};
+
 /** Pronunciation cards (ADR 0054): a word's vowel marks or its reading. */
 const PRONOUNCE: ReadonlySet<TemplateId> = new Set<TemplateId>(["vocalize", "vocalize-build", "transcribe"]);
 
@@ -454,7 +485,8 @@ export const plan = (course: CourseView, state: LearnerState, request: SessionRe
     const lessons = lessonNodes(course);
     const past = lessons.slice(0, lessons.indexOf(found)).flatMap((n) => sentencesOf(course, n.unit, n.node));
     const picked = reviewSentences(past, seen, due, needs, desired, REVIEW_SENTENCES, pull);
-    const earlier = [...picked, ...wellKnownSentences(past, picked, seen, recall)];
+    const pulledBack = gateSentencesFor(past, seen, picked, pull);
+    const earlier = [...picked, ...pulledBack, ...wellKnownSentences(past, [...picked, ...pulledBack], seen, recall)];
     for (const s of earlier) reviewItems.add(s.id);
     // Earlier words to be heard (ADR 0101): a word's own clip is the gentlest way to show it.
     const unheard = lexemesInOrder(course).filter((k) => needs.has(key(k.id, "listen")) && !node.introduces.includes(k.id));
@@ -568,6 +600,11 @@ export const plan = (course: CourseView, state: LearnerState, request: SessionRe
   // pick, below. Then one built word a session has a slot of its own, where a form met before today
   // has yet to be produced and the session can afford the card, as it affords a typed sentence.
   let builtWordsWait = false;
+  // The skills the gates nearest to opening wait on (issue #160) have slots of their own, after the skills' quotas
+  // and the built word's: `GATE.pullSlots` cards a session, each showing one not yet covered, taken while one can be.
+  const pulls = (c: Candidate): boolean => !selfRated(c) && keysOf(c).some((k) => pull.has(k) && !covered.has(k));
+  const pullSlots = pull.size > 0 ? GATE.pullSlots : 0;
+  let pulled = 0;
   const buildSlots = candidates.some(builds) ? 1 : 0;
   let built = 0;
   const allowed = (c: Candidate): boolean => {
@@ -653,9 +690,10 @@ export const plan = (course: CourseView, state: LearnerState, request: SessionRe
       : undefined;
     // The built word's own slot: once the sentences' slots are settled (filled, or none left to fill).
     const building = !mustPresent && owed === undefined && built < buildSlots && !builtWordsWait && affordableOf(builds, remaining);
+    const pulling = !mustPresent && owed === undefined && !building && pulled < pullSlots && remaining.some((c) => allowed(c) && pulls(c));
     // A review's next card is for a due facet not yet exercised, while one has a card the session
     // can take and still come near its target (as a typing slot is taken, `affordableOf`).
-    const unaimed = aiming && owed === undefined && !building ? new Set(dueKeys.filter((k) => !covered.has(k))) : undefined;
+    const unaimed = aiming && owed === undefined && !building && !pulling ? new Set(dueKeys.filter((k) => !covered.has(k))) : undefined;
     const aims = (c: Candidate): boolean => unaimed !== undefined && keysOf(c).some((k) => unaimed.has(k));
     const aimNow = unaimed !== undefined && unaimed.size > 0 && affordableOf(aims, remaining);
     // Self-rated speaking moves no verdict (L6): it can always be afforded.
@@ -667,6 +705,7 @@ export const plan = (course: CourseView, state: LearnerState, request: SessionRe
       if (mustPresent && !presents(c).some((part) => missing.includes(part))) continue;
       if (owed !== undefined && !shows(c, owed.facet)) continue;
       if (building && !builds(c)) continue;
+      if (pulling && !pulls(c)) continue;
       if (aimNow && !aims(c)) continue;
       if (aimSpoken && !(selfRated(c) && aims(c))) continue;
       const s = score(c);
@@ -683,6 +722,7 @@ export const plan = (course: CourseView, state: LearnerState, request: SessionRe
         q.picked += 1;
         showing.add(pick);
       }
+    if (pulling) pulled += 1;
     if (builds(pick)) {
       built += 1;
       showing.add(pick);

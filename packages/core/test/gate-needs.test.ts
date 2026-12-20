@@ -7,8 +7,9 @@
 import type { LearnerEvent } from "@nabu/schema";
 import { describe, expect, it } from "vitest";
 import { GATE } from "../src/learner/gate-settings.ts";
-import { emptyLearnerState, gateIndex, gateNeeds, nearestGates, PACE, replay, type LearnerState, type NearGate } from "../src/learner/index.ts";
-import { onTrack } from "../src/lesson/index.ts";
+import { creditedKeys } from "../src/learner/due.ts";
+import { cardKey, emptyLearnerState, gateIndex, gateNeeds, knownPart, learnedOf, nearestGates, PACE, plan, readyOf, replay, skillsAsked, type LearnerState, type NearGate } from "../src/learner/index.ts";
+import { lessonNodes, onTrack, targetLexeme } from "../src/lesson/index.ts";
 import { loadCourse } from "./learner-fixtures.ts";
 import { simulate } from "./simulator.ts";
 
@@ -43,6 +44,42 @@ describe("nearestGates", () => {
       expect(n.keys.length).toBeGreaterThan(0);
       for (const k of n.keys) expect(state.shown[k], k).toBeUndefined();
     }
+  });
+
+  it("counts the skills of another target its sentence lets stand at ready, where that target is a lexeme's own", () => {
+    // Such a target is ready once its lexeme is known: its skills stand between the gate and opening as the rest do.
+    const index = gateIndex(course);
+    const asked = skillsAsked(course);
+    let cases = 0;
+    for (const n of near) {
+      const sentence = pool.get(n.sentence);
+      const test = sentence?.tests?.find((t) => t.target === n.target);
+      for (const { atom } of sentence?.atoms ?? []) {
+        if (atom === n.target || learnedOf(state, atom) || readyOf(course, state, atom)) continue;
+        expect(test?.ready ?? [], `${n.sentence} ${atom}`).toContain(atom);
+        const kind = index.targets.get(atom);
+        expect(kind === "closed" || kind === "own", `${n.sentence} ${atom}`).toBe(true);
+        const lexeme = targetLexeme(atom) as string;
+        expect(knownPart(course, state, lexeme)).toBe(false);
+        cases++;
+        for (const skill of asked(lexeme)) {
+          const k = cardKey(lexeme, skill, course.orthography);
+          if (state.shown[k] === undefined) expect(n.keys, `${n.sentence} ${k}`).toContain(k);
+        }
+      }
+    }
+    // This walk has one such target (seed 41, day 8), so the check is exercised.
+    expect(cases).toBeGreaterThan(0);
+  });
+
+  it("has a lesson planned with the gates give its skills a card (GATE.pullSlots)", () => {
+    const node = lessonNodes(course).find((n) => !state.completedNodes.includes(n.node.id))?.node.id as string;
+    const needs = gateNeeds(course, state, { today });
+    const next = plan(course, state, { mode: "lesson", node }, { now: `${today}T12:00:00.000Z`, today, seed: 7, gates: true });
+    // Skills of words met today wait for a later day (ADR 0100): only the rest can be shown now.
+    const showable = [...needs].filter((k) => state.missed[k] !== today);
+    expect(showable.length).toBeGreaterThan(0);
+    expect(next.exercises.some((ex) => creditedKeys(course, ex).some((k) => showable.includes(k)))).toBe(true);
   });
 
   it("is what gateNeeds asks for", () => {
