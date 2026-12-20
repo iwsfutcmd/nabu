@@ -311,7 +311,7 @@ notation:
     NG: "[בגדזטיכלמנספצקשתךםןףץ]"
     # Every letter but the gutturals (resh with them).
     NGU: "[בגדוזטיכלמנסעפצקרשתךםןףץ]"
-    BGD: "[בגדכפת]"
+    BGD: "[בגדכךפףת]"
     LAB: "[במפ]"
     # Every letter but the labials.
     NLAB: "[אגדהוזחטיכךלםןנסעףצץקרשת]"
@@ -734,6 +734,10 @@ phonology:
 - {id: 'rule:hbo-geminate', branch: patah, when: {class: doubling}, find: "{L}{QAM}{NG}*+", to: "{L}\u05B7{NG}\u05BC+"}  # a qamets before the doubled letter is patah, the syllable closed (גְּמַלִּים, Gn 24:10: the doubling JM § 20; REVIEW)
 - {id: 'rule:hbo-geminate', branch: noun, when: {class: doubling}, find: "{NG}*+", after: "{L}*", to: "{NG}\u05BC+"}
 - {id: 'rule:hbo-geminate', branch: compensatory, when: {class: doubling}, find: "{L}{PAT}{GR}*+", to: "{L}\u05B8{GR}+"}
+# Before a suffix that begins with a consonant (-ḵā, -ḵem), a verb's last guttural takes hataf patah and the patah before
+# it, now open and pretonic, lengthens (וְאֶשְׁלָחֲךָ: JM § 22b, 69): before dagesh lene, which the hataf's open syllable
+# keeps from the suffix's kaf.
+- {id: 'rule:hbo-heavy-suffix', branch: guttural, when: {pos: VERB}, find: "{L}{PAT}{G}*+", before: "[ךכ]*", to: "{L}\u05B8{G}\u05B2+"}
 # A begadkefat after a silent shewa (after a short vowel) has its dagesh lene: יִשְׁכַּב, שָׁמַרְתָּ, לִשְׁתּוֹת (JM § 19);
 # in a verb only (a noun's form writes its own)
 - {id: 'rule:hbo-dagesh-lene', branch: closed, when: {pos: VERB}, find: "{BGD}*", after: [".{SHORT}{L}{SHVND}+", ".{SHORT}+{L}{SHVND}"], to: "{BGD}\u05BC"}
@@ -860,10 +864,9 @@ phonology:
 # syllables before the stress, in an open syllable, reduces to shewa (a guttural's to hataf patah): דָּבָר, דְּבָרִים;
 # גָּדוֹל, גְּדוֹלִים. Never a prefix's (no boundary is crossed). REVIEW.
 # Before a suffix that begins with a consonant (-ḵā, -ḵem) the imperfect's last syllable is closed and unstressed: its
-# tsere is segol (יְבָרֶכְךָ, יְסַגֶּרְךָ: JM § 61d, 62; P2 p. 620); a guttural that closes it takes hataf patah and the
-# patah before it, now open and pretonic, lengthens (וְאֶשְׁלָחֲךָ: JM § 22b, 69).
+# tsere is segol (יְבָרֶכְךָ, יְסַגֶּרְךָ: JM § 61d, 62; P2 p. 620); a guttural that closes it: rule:hbo-heavy-suffix|guttural,
+# before dagesh lene.
 - {id: 'rule:hbo-heavy-suffix', branch: segol, when: {pos: VERB}, find: "{L}{TSE}{L}*+", before: "[ךכ]*", to: "{L}\u05B6{L}+"}
-- {id: 'rule:hbo-heavy-suffix', branch: guttural, when: {pos: VERB}, find: "{L}{PAT}{G}*+", before: "[ךכ]*", to: "{L}\u05B8{G}\u05B2+"}
 # Three syllables before the stress (the plural noun's heavy suffixes -êḵem, -êhem: the stem the construct's, JM § 94, 96;
 # Lambdin § 74), an open qamets or tsere reduces too, before the propretonic does: דִּבְרֵיהֶם, בְּנֵיהֶם. REVIEW.
 - {id: 'rule:hbo-reduction', branch: heavy, when: {pos: NOUN, notClass: qamets-kept}, beforeStress: 3, find: "{G}{QAM}", before: [".{FULL}", ".ו\u05B9", ".ו\u05BC"], to: "{G}\u05B2"}
