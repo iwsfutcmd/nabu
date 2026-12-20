@@ -395,23 +395,7 @@ sentences:
   provenance:
     author: llm:claude@sk-closed-first-v1
     status: draft
-- id: s.cf12.26
-  node: sk.cf12.numbers
-  tags:
-  - persons:
-      addressee: sg
-  forms:
-    sk-Latn/standard:
-      text: Čí stôl vidíš?
-      tokens: [{surface: Čí, lexemes: [{lexeme: čí, surface: Č, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: acc.sg, surface: í}]}, {surface: stôl, lexemes: [{lexeme: stôl, base: true}, {lexeme: acc.sg}]},
-        {surface: vidíš, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
-      reverse: Čí stôl vidíš
-  translations:
-    en: Whose table (do you see|can you see)?
-  provenance:
-    author: llm:claude@sk-lessons-366
-    status: draft
-- id: s.cf12.27
+- id: s.cf12.25
   node: sk.cf12.numbers
   gate: true
   forms:
@@ -425,7 +409,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cf12.28
+- id: s.cf12.26
   node: sk.cf12.numbers
   gate: true
   forms:
@@ -439,7 +423,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cf12.29
+- id: s.cf12.27
   node: sk.cf12.numbers
   gate: true
   tags:
@@ -456,7 +440,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cf12.30
+- id: s.cf12.28
   node: sk.cf12.numbers
   gate: true
   tags:
@@ -473,17 +457,47 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
+- id: s.cf12.29
+  node: sk.cf12.numbers
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    sk-Latn/standard:
+      text: Napíš to!
+      tokens: [{surface: Napíš, lexemes: [{lexeme: napísať, base: true}, {lexeme: imp.2sg}]}, {surface: to, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: acc.sg}]}]
+      reverse: Napíš to
+  translations:
+    en: Write it!
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cf12.30
+  node: sk.cf12.numbers
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Hovoríme o dedinách.
+      tokens: [{surface: Hovoríme, lexemes: [{lexeme: hovoriť, surface: Hovor, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: íme}]}, {surface: o, lexeme: o}, {surface: dedinách, lexemes: [{lexeme: dedina,
+              surface: dedin, base: true}, {lexeme: loc.pl, surface: ách}]}]
+      reverse: Hovoríme o dedinách
+  translations:
+    en: (We're|We are) talking about the villages.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
 - id: s.cf12.31
   node: sk.cf12.numbers
   gate: true
   forms:
     sk-Latn/standard:
-      text: Idem k dobrým bratom.
-      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: k, lexeme: k}, {surface: dobrým, lexemes: [{lexeme: dobrý, surface: dobr, base: true}, {lexeme: masc},
-            {lexeme: anim}, {lexeme: dat.pl, surface: ým}]}, {surface: bratom, lexemes: [{lexeme: brat, base: true}, {lexeme: dat.pl}]}]
-      reverse: Idem k dobrým bratom
+      text: Hovoríme o bratoch.
+      tokens: [{surface: Hovoríme, lexemes: [{lexeme: hovoriť, surface: Hovor, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: íme}]}, {surface: o, lexeme: o}, {surface: bratoch, lexemes: [{lexeme: brat,
+              surface: brat, base: true}, {lexeme: loc.pl, surface: och}]}]
+      reverse: Hovoríme o bratoch
   translations:
-    en: (I'm|I am) going (to|towards) the good brothers.
+    en: (We're|We are) talking about the brothers.
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
@@ -503,154 +517,6 @@ sentences:
 - id: s.cf12.33
   node: sk.cf12.numbers
   gate: true
-  tags:
-  - persons:
-      addressee: sg
-  forms:
-    sk-Latn/standard:
-      text: Napíš to!
-      tokens: [{surface: Napíš, lexemes: [{lexeme: napísať, base: true}, {lexeme: imp.2sg}]}, {surface: to, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: acc.sg}]}]
-      reverse: Napíš to
-  translations:
-    en: Write it!
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cf12.34
-  node: sk.cf12.numbers
-  gate: true
-  tags:
-  - persons:
-      addressee: pl
-  forms:
-    sk-Latn/standard:
-      text: Som tu s vašimi bratmi.
-      tokens: [{surface: Som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: tu, lexeme: tu}, {surface: s, lexeme: s}, {surface: vašimi, lexemes: [{lexeme: váš, surface: vaš,
-              base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: ins.pl, surface: imi}]}, {surface: bratmi, lexemes: [{lexeme: brat, base: true}, {lexeme: ins.pl}]}]
-      reverse: Som tu s vašimi bratmi
-  translations:
-    en: (I'm|I am) here with your brothers.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cf12.35
-  node: sk.cf12.numbers
-  gate: true
-  tags:
-  - persons:
-      addressee: pl
-  forms:
-    sk-Latn/standard:
-      text: Hovoríme o vašich bratoch.
-      tokens: [{surface: Hovoríme, lexemes: [{lexeme: hovoriť, surface: Hovor, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: íme}]}, {surface: o, lexeme: o}, {surface: vašich, lexemes: [{lexeme: váš,
-              surface: vaš, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: loc.pl, surface: ich}]}, {surface: bratoch, lexemes: [{lexeme: brat, surface: brat, base: true}, {lexeme: loc.pl, surface: och}]}]
-      reverse: Hovoríme o vašich bratoch
-  translations:
-    en: (We're|We are) talking about your brothers.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cf12.36
-  node: sk.cf12.numbers
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Píšem o mojich bratoch.
-      tokens: [{surface: Píšem, lexemes: [{lexeme: písať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: o, lexeme: o}, {surface: mojich, lexemes: [{lexeme: môj, surface: moj, base: true}, {lexeme: masc},
-            {lexeme: anim}, {lexeme: loc.pl, surface: ich}]}, {surface: bratoch, lexemes: [{lexeme: brat, surface: brat, base: true}, {lexeme: loc.pl, surface: och}]}]
-      reverse: Píšem o mojich bratoch
-  translations:
-    en: (I'm|I am) writing about my brothers.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cf12.37
-  node: sk.cf12.numbers
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Píšem o našich bratoch.
-      tokens: [{surface: Píšem, lexemes: [{lexeme: písať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: o, lexeme: o}, {surface: našich, lexemes: [{lexeme: náš, surface: naš, base: true}, {lexeme: masc},
-            {lexeme: anim}, {lexeme: loc.pl, surface: ich}]}, {surface: bratoch, lexemes: [{lexeme: brat, surface: brat, base: true}, {lexeme: loc.pl, surface: och}]}]
-      reverse: Píšem o našich bratoch
-  translations:
-    en: (I'm|I am) writing about our brothers.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cf12.38
-  node: sk.cf12.numbers
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Hovoríme o dedinách.
-      tokens: [{surface: Hovoríme, lexemes: [{lexeme: hovoriť, surface: Hovor, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: íme}]}, {surface: o, lexeme: o}, {surface: dedinách, lexemes: [{lexeme: dedina,
-              surface: dedin, base: true}, {lexeme: loc.pl, surface: ách}]}]
-      reverse: Hovoríme o dedinách
-  translations:
-    en: (We're|We are) talking about the villages.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cf12.39
-  node: sk.cf12.numbers
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Píšem o dvoch bratoch.
-      tokens: [{surface: Píšem, lexemes: [{lexeme: písať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: o, lexeme: o}, {surface: dvoch, lexemes: [{lexeme: dva, surface: dv, base: true}, {lexeme: masc},
-            {lexeme: anim}, {lexeme: loc.pl, surface: och}]}, {surface: bratoch, lexemes: [{lexeme: brat, surface: brat, base: true}, {lexeme: loc.pl, surface: och}]}]
-      reverse: Píšem o dvoch bratoch
-  translations:
-    en: (I'm|I am) writing about two brothers.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cf12.40
-  node: sk.cf12.numbers
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Píšem o troch bratoch.
-      tokens: [{surface: Píšem, lexemes: [{lexeme: písať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: o, lexeme: o}, {surface: troch, lexemes: [{lexeme: tri, surface: tr, base: true}, {lexeme: masc},
-            {lexeme: anim}, {lexeme: loc.pl, surface: och}]}, {surface: bratoch, lexemes: [{lexeme: brat, surface: brat, base: true}, {lexeme: loc.pl, surface: och}]}]
-      reverse: Píšem o troch bratoch
-  translations:
-    en: (I'm|I am) writing about three brothers.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cf12.41
-  node: sk.cf12.numbers
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Píšem o štyroch bratoch.
-      tokens: [{surface: Píšem, lexemes: [{lexeme: písať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: o, lexeme: o}, {surface: štyroch, lexemes: [{lexeme: štyri, surface: štyr, base: true},
-            {lexeme: masc}, {lexeme: anim}, {lexeme: loc.pl, surface: och}]}, {surface: bratoch, lexemes: [{lexeme: brat, surface: brat, base: true}, {lexeme: loc.pl, surface: och}]}]
-      reverse: Píšem o štyroch bratoch
-  translations:
-    en: (I'm|I am) writing about four brothers.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cf12.42
-  node: sk.cf12.numbers
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Hovoríme o bratoch.
-      tokens: [{surface: Hovoríme, lexemes: [{lexeme: hovoriť, surface: Hovor, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: íme}]}, {surface: o, lexeme: o}, {surface: bratoch, lexemes: [{lexeme: brat,
-              surface: brat, base: true}, {lexeme: loc.pl, surface: och}]}]
-      reverse: Hovoríme o bratoch
-  translations:
-    en: (We're|We are) talking about the brothers.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cf12.43
-  node: sk.cf12.numbers
-  gate: true
   forms:
     sk-Latn/standard:
       text: Napíšme!
@@ -661,7 +527,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cf12.44
+- id: s.cf12.34
   node: sk.cf12.numbers
   gate: true
   forms:
@@ -675,7 +541,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cf12.45
+- id: s.cf12.35
   node: sk.cf12.numbers
   gate: true
   forms:
@@ -688,21 +554,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cf12.46
-  node: sk.cf12.numbers
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Som tu s inými bratmi.
-      tokens: [{surface: Som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: tu, lexeme: tu}, {surface: s, lexeme: s}, {surface: inými, lexemes: [{lexeme: iný, surface: in,
-              base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: ins.pl, surface: ými}]}, {surface: bratmi, lexemes: [{lexeme: brat, base: true}, {lexeme: ins.pl}]}]
-      reverse: Som tu s inými bratmi
-  translations:
-    en: (I'm|I am) here with other brothers.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cf12.47
+- id: s.cf12.36
   node: sk.cf12.numbers
   gate: true
   forms:
@@ -716,7 +568,21 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cf12.48
+- id: s.cf12.37
+  node: sk.cf12.numbers
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Čí je ten stôl?
+      tokens: [{surface: Čí, lexemes: [{lexeme: čí, surface: Č, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg, surface: í}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres},
+            {lexeme: 3sg}]}, {surface: ten, lexemes: [{lexeme: ten, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}, {surface: stôl, lexemes: [{lexeme: stôl, base: true}, {lexeme: nom.sg}]}]
+      reverse: Čí je ten stôl
+  translations:
+    en: Whose table is (that|this)?
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cf12.38
   node: sk.cf12.numbers
   gate: true
   forms:
@@ -730,7 +596,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cf12.49
+- id: s.cf12.39
   node: sk.cf12.numbers
   gate: true
   forms:
@@ -744,7 +610,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cf12.50
+- id: s.cf12.40
   node: sk.cf12.numbers
   gate: true
   forms:

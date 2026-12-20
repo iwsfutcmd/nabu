@@ -198,22 +198,6 @@ sentences:
   provenance:
     author: llm:claude@sk-atoms-v1
     status: draft
-- id: s.u20.19
-  node: sk.u20.treba
-  tags:
-  - persons:
-      addressee: pl
-  forms:
-    sk-Latn/standard:
-      text: Viete, kde je Lucka?
-      tokens: [{surface: Viete, lexemes: [{lexeme: vedieť, surface: Vie, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: te}]}, {surface: kde, lexeme: kde}, {surface: je, lexemes: [{lexeme: byť, base: true},
-            {lexeme: pres}, {lexeme: 3sg}]}, {surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}]
-      reverse: (Viete|Vy viete), kde je Lucka
-  translations:
-    en: Do you know where Lucka is?
-  provenance:
-    author: llm:claude@sk-lessons-366
-    status: draft
 - id: s.u20.20
   node: sk.u20.treba
   forms:
@@ -303,20 +287,6 @@ sentences:
   gate: true
   forms:
     sk-Latn/standard:
-      text: Idem k Dobšinským.
-      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: k, lexeme: k}, {surface: Dobšinským, lexemes: [{lexeme: dobšinský, surface: Dobšinsk, base: true},
-            {lexeme: dat.pl, surface: ým}]}]
-      reverse: Idem k Dobšinským
-  translations:
-    en: (I'm|I am) going (to|towards) the Dobšinskýs.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.u20.27
-  node: sk.u20.treba
-  gate: true
-  forms:
-    sk-Latn/standard:
       text: Rozprávajme rozprávku!
       tokens: [{surface: Rozprávajme, lexemes: [{lexeme: rozprávať, surface: Rozpráv, base: true}, {lexeme: imp.1pl, surface: ajme}]}, {surface: rozprávku, lexemes: [{lexeme: rozprávka, surface: rozprávk,
               base: true}, {lexeme: acc.sg, surface: u}]}]
@@ -326,7 +296,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u20.28
+- id: s.u20.27
   node: sk.u20.treba
   gate: true
   forms:
@@ -339,7 +309,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u20.29
+- id: s.u20.28
   node: sk.u20.treba
   gate: true
   forms:
@@ -353,7 +323,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u20.30
+- id: s.u20.29
   node: sk.u20.treba
   gate: true
   tags:
@@ -369,7 +339,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u20.31
+- id: s.u20.30
   node: sk.u20.treba
   gate: true
   forms:
@@ -383,7 +353,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u20.32
+- id: s.u20.31
   node: sk.u20.treba
   gate: true
   forms:
@@ -397,7 +367,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u20.33
+- id: s.u20.32
   node: sk.u20.treba
   gate: true
   forms:
@@ -411,91 +381,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u20.34
-  node: sk.u20.treba
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Komu ďakuje Lucka?
-      tokens: [{surface: Komu, lexemes: [{lexeme: kto, surface: K, base: true}, {lexeme: dat, surface: omu}]}, {surface: ďakuje, lexemes: [{lexeme: ďakovať, surface: ďakuj, base: true}, {lexeme: pres},
-            {lexeme: 3sg, surface: e}]}, {surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}]
-      reverse: Komu ďakuje Lucka
-  translations:
-    en: Who is Lucka thanking?
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.u20.35
-  node: sk.u20.treba
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Komu ďakuje Samko?
-      tokens: [{surface: Komu, lexemes: [{lexeme: kto, surface: K, base: true}, {lexeme: dat, surface: omu}]}, {surface: ďakuje, lexemes: [{lexeme: ďakovať, surface: ďakuj, base: true}, {lexeme: pres},
-            {lexeme: 3sg, surface: e}]}, {surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}]
-      reverse: Komu ďakuje Samko
-  translations:
-    en: Who is Samko thanking?
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.u20.36
-  node: sk.u20.treba
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Od koho je ten darček?
-      tokens: [{surface: Od, lexeme: od}, {surface: koho, lexemes: [{lexeme: kto, surface: k, base: true}, {lexeme: gen, surface: oho}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres},
-            {lexeme: 3sg}]}, {surface: ten, lexemes: [{lexeme: ten, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}, {surface: darček, lexemes: [{lexeme: darček, base: true}, {lexeme: nom.sg}]}]
-      reverse: Od koho je ten darček
-  translations:
-    en: Who is (that|the) present from?
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.u20.37
-  node: sk.u20.treba
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: S kým ide Lucka?
-      tokens: [{surface: S, lexeme: s}, {surface: kým, lexemes: [{lexeme: kto, surface: k, base: true}, {lexeme: ins, surface: ým}]}, {surface: ide, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres},
-            {lexeme: 3sg}]}, {surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}]
-      reverse: S kým ide Lucka
-  translations:
-    en: Who is Lucka going with?
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.u20.38
-  node: sk.u20.treba
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: S kým ide Samko?
-      tokens: [{surface: S, lexeme: s}, {surface: kým, lexemes: [{lexeme: kto, surface: k, base: true}, {lexeme: ins, surface: ým}]}, {surface: ide, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres},
-            {lexeme: 3sg}]}, {surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}]
-      reverse: S kým ide Samko
-  translations:
-    en: Who is Samko going with?
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.u20.39
-  node: sk.u20.treba
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: S kým ide Simona?
-      tokens: [{surface: S, lexeme: s}, {surface: kým, lexemes: [{lexeme: kto, surface: k, base: true}, {lexeme: ins, surface: ým}]}, {surface: ide, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres},
-            {lexeme: 3sg}]}, {surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}]
-      reverse: S kým ide Simona
-  translations:
-    en: Who is Simona going with?
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.u20.40
+- id: s.u20.33
   node: sk.u20.treba
   gate: true
   forms:
@@ -509,7 +395,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u20.41
+- id: s.u20.34
   node: sk.u20.treba
   gate: true
   forms:
@@ -523,7 +409,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u20.42
+- id: s.u20.35
   node: sk.u20.treba
   gate: true
   forms:
@@ -537,7 +423,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u20.43
+- id: s.u20.36
   node: sk.u20.treba
   gate: true
   forms:
@@ -551,7 +437,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u20.44
+- id: s.u20.37
   node: sk.u20.treba
   gate: true
   forms:
@@ -565,7 +451,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u20.45
+- id: s.u20.38
   node: sk.u20.treba
   gate: true
   forms:
@@ -579,7 +465,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u20.46
+- id: s.u20.39
   node: sk.u20.treba
   gate: true
   forms:
@@ -593,7 +479,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u20.47
+- id: s.u20.40
   node: sk.u20.treba
   gate: true
   forms:
@@ -607,7 +493,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u20.48
+- id: s.u20.41
   node: sk.u20.treba
   gate: true
   forms:
@@ -621,7 +507,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u20.49
+- id: s.u20.42
   node: sk.u20.treba
   gate: true
   forms:
@@ -635,7 +521,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u20.50
+- id: s.u20.43
   node: sk.u20.treba
   gate: true
   forms:
@@ -649,7 +535,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u20.51
+- id: s.u20.44
   node: sk.u20.treba
   gate: true
   forms:
@@ -663,7 +549,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u20.52
+- id: s.u20.45
   node: sk.u20.treba
   gate: true
   forms:
@@ -677,7 +563,21 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u20.53
+- id: s.u20.46
+  node: sk.u20.treba
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Od koho je ten darček?
+      tokens: [{surface: Od, lexeme: od}, {surface: koho, lexemes: [{lexeme: kto, surface: k, base: true}, {lexeme: gen, surface: oho}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres},
+            {lexeme: 3sg}]}, {surface: ten, lexemes: [{lexeme: ten, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}, {surface: darček, lexemes: [{lexeme: darček, base: true}, {lexeme: nom.sg}]}]
+      reverse: Od koho je ten darček
+  translations:
+    en: Who is (that|the) present from?
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u20.47
   node: sk.u20.treba
   gate: true
   forms:
@@ -690,7 +590,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u20.54
+- id: s.u20.48
   node: sk.u20.treba
   gate: true
   forms:
@@ -704,7 +604,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u20.55
+- id: s.u20.49
   node: sk.u20.treba
   gate: true
   forms:
@@ -717,7 +617,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u20.56
+- id: s.u20.50
   node: sk.u20.treba
   gate: true
   forms:
@@ -731,7 +631,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u20.57
+- id: s.u20.51
   node: sk.u20.treba
   gate: true
   forms:
@@ -745,7 +645,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u20.58
+- id: s.u20.52
   node: sk.u20.treba
   gate: true
   forms:
@@ -759,7 +659,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u20.59
+- id: s.u20.53
   node: sk.u20.treba
   gate: true
   forms:
@@ -773,7 +673,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u20.60
+- id: s.u20.54
   node: sk.u20.treba
   gate: true
   forms:
@@ -788,7 +688,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u20.61
+- id: s.u20.55
   node: sk.u20.treba
   gate: true
   forms:
@@ -802,7 +702,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u20.62
+- id: s.u20.56
   node: sk.u20.treba
   gate: true
   forms:
@@ -816,7 +716,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u20.63
+- id: s.u20.57
   node: sk.u20.treba
   gate: true
   forms:
@@ -830,7 +730,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u20.64
+- id: s.u20.58
   node: sk.u20.treba
   gate: true
   forms:
