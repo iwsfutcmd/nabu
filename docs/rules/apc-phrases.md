@@ -120,7 +120,8 @@ course sentence's tokens.
 | s.past.1: a verb with no subject: nothing to find | <bdi lang="apc-Arab" dir="rtl">رحت</bdi> | none |  |
 | ana-ra7t: the verb's ending marks its subject | <bdi lang="apc-Arab" dir="rtl">أنا رحت</bdi> | 1 → 2 nsubj |  |
 | hiyye-lebneniyye: a predicate's gender and number mark its subject | <bdi lang="apc-Arab" dir="rtl">هي لبنانية</bdi> | 1 → 2 nsubj |  |
-| bet-kbir: an attribute marks nothing on its noun: the course states it (amod) | <bdi lang="apc-Arab" dir="rtl">بيت كبير</bdi> | none |  |
+| bet-kbir: a noun and an adjective that could head each other: neither is found | <bdi lang="apc-Arab" dir="rtl">بيت كبير</bdi> | none |  |
+| ebn-ra7: a noun beside a verb that may leave its subject out: not proven | <bdi lang="apc-Arab" dir="rtl">إبن راح</bdi> | none |  |
 
 ## Left out
 

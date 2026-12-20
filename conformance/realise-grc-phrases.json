@@ -5520,11 +5520,198 @@
    "expected": {
     "ok": true,
     "value": {
-     "found": [],
+     "found": [
+      {
+       "n": 2,
+       "head": 4,
+       "rel": "nsubj"
+      }
+     ],
      "unsettled": []
     }
    },
-   "note": "s.02.20: a noun subject: not found."
+   "note": "s.02.20: a noun subject, its case and number in one lexeme."
+  },
+  {
+   "id": "find-heads/grc/s.08.28",
+   "op": "find-heads",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ho"
+       },
+       {
+        "lexeme": "lexeme:masc"
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:asklepios",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:theos",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:eimi",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:3sg"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "found": [],
+     "unsettled": [
+      {
+       "n": 2,
+       "heads": [
+        {
+         "head": 4,
+         "rel": "nsubj"
+        }
+       ]
+      },
+      {
+       "n": 3,
+       "heads": [
+        {
+         "head": 4,
+         "rel": "nsubj"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "note": "s.08.28: two nominatives beside one verb: unsettled."
+  },
+  {
+   "id": "find-heads/grc/s.10.43",
+   "op": "find-heads",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ho"
+       },
+       {
+        "lexeme": "lexeme:fem"
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:meter",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ho"
+       },
+       {
+        "lexeme": "lexeme:neut"
+       },
+       {
+        "lexeme": "lexeme:dir.sg"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:paidion",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dir.sg"
+       }
+      ]
+     },
+     {
+      "n": 5,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:thelazo",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:aor"
+       },
+       {
+        "lexeme": "lexeme:3sg"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "found": [
+      {
+       "n": 2,
+       "head": 5,
+       "rel": "nsubj"
+      }
+     ],
+     "unsettled": []
+    }
+   },
+   "note": "s.10.43: a nominative beside a neuter's Acc,Nom,Voc: the nominative alone is the subject."
   },
   {
    "id": "phrase-variants/grc/ego",

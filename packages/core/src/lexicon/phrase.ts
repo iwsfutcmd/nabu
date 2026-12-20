@@ -536,9 +536,13 @@ export interface HeadSearch {
  * of its part of speech's `on` where the two, merged, are what the sentence writes (neither word gains or loses a
  * lexeme) and the head as written marks the word (`marks`: chg's verb its subject's person), so the merge proves the
  * relation; so does a head whose entry lists the word (`listed`: government by lexeme, a yue noun its classifier). A word that more than one head would take, or a head that would take more than one such word by the same
- * relation, settles none of them (`unsettled`): the merge cannot tell (chg ul at aldi, both third persons). A word
- * marked itself (its lexemes bring what a head marks: a predicate with its copula) heads its clause. Words that
- * state a head or a relation keep it, and the found relations are checked once more with them, the phrase whole.
+ * relation, settles none of them (`unsettled`): the merge cannot tell (chg ul at aldi, both third persons), unless the
+ * head marks more of one (a pronoun's person beside a name's number) or one's governed case is its alone. A word
+ * marked itself (its lexemes bring what a head of its part of speech is marked for: a predicate with its copula) heads
+ * its clause; a value its part of speech requires that no host of it is marked for is its own (a noun's number, #249).
+ * Agreement proves nothing beside a head that could leave such a word out (pro-drop) unless the word brings its
+ * governed case itself, nor where the two words could as well be joined the other way round. Words that state a head
+ * or a relation keep it, and the found relations are checked once more with them, the phrase whole.
  */
 export const findHeads = (lang: CompiledLanguage, words: readonly PhraseWord[], options: Pick<RealiseOptions, "blocking" | "pinned" | "spellings"> = {}): Result<HeadSearch, PhraseError> => {
   const roles = lang.declared.phrase ?? {};
@@ -546,12 +550,74 @@ export const findHeads = (lang: CompiledLanguage, words: readonly PhraseWord[], 
     const base = baseOf(w);
     return base === undefined ? undefined : lang.lexemes.get(lexemeId(base.lexeme))?.pos;
   };
-  // What a head marks for its dependents: a word whose own lexemes bring one of these is marked itself, the head of
-  // its clause (chg inimän "I am a brother", with its copula), and is searched as no one's dependent.
-  const marked = new Set<string>();
-  for (const role of Object.values(roles)) for (const c of role.on === undefined ? [] : [role.on, ...(role.on.or ?? [])]) for (const f of Object.values(c.marks ?? {})) marked.add(f);
-  const marksItself = (w: PhraseWord): boolean => w.lexemes.some((l) => l.base !== true && Object.keys(lang.lexemes.get(lexemeId(l.lexeme))?.realises ?? {}).some((f) => marked.has(f)));
-  const takes = new Map<number, { head: number; rel: string }[]>();
+  // What a head marks for its dependents, by the head's part of speech: a word of such a part of speech whose own lexemes
+  // bring one of these is marked itself, the head of its clause (chg inimän "I am a brother", with its copula), and is
+  // searched as no one's dependent. A value a part of speech no host marks is its word's own: a noun's case ending
+  // bringing its number (grc nom.sg, bar sg) leaves it a subject to be found (#249).
+  const markedOn = new Map<string, Set<string>>();
+  for (const role of Object.values(roles)) {
+    for (const c of role.on === undefined ? [] : [role.on, ...(role.on.or ?? [])]) {
+      // A host of any part of speech (no `pos`) is filed under "*".
+      for (const p of c.pos ?? ["*"]) for (const f of Object.values(c.marks ?? {})) (markedOn.get(p) ?? markedOn.set(p, new Set()).get(p))?.add(f);
+    }
+  }
+  // Every value some host marks, and what each part of speech requires (language.yaml `requires`): a word's own values.
+  const anyMarked = new Set([...markedOn.values()].flatMap((m) => [...m]));
+  const required = (lang.declared.requires ?? {}) as Readonly<Record<string, readonly string[] | undefined>>;
+  const marksItself = (w: PhraseWord): boolean => {
+    const pos = posOf(w) ?? "";
+    const markedHere = new Set([...(markedOn.get(pos) ?? []), ...(markedOn.get("*") ?? [])]);
+    const own = new Set(required[pos] ?? []);
+    // Marked itself: it brings a value a host of its part of speech is marked for, or a value some host marks that its
+    // part of speech does not require (mr तिचे, a possessive agreeing with its noun; chg's plural -lAr). A required value
+    // no host of its part of speech is marked for is its own (grc nom.sg, bar sg, hbo and apc's number).
+    return w.lexemes.some((l) => l.base !== true && Object.keys(lang.lexemes.get(lexemeId(l.lexeme))?.realises ?? {}).some((f) => markedHere.has(f) || (anyMarked.has(f) && !own.has(f))));
+  };
+  // A word's values as its own lexemes give them.
+  const writtenOf = (w: PhraseWord): UdFeatures => {
+    const r = realiseToken(lang, w.lexemes, options);
+    return r.ok ? (r.value.feats ?? {}) : {};
+  };
+  const fitsValue = (value: string | undefined, wanted: string): boolean => value !== undefined && value.split(",").some((v) => wanted.split(",").includes(v));
+  // Where the head as written could have a dependent of this relation left out (a `drop` onto it: apc's and hbo's
+  // pro-drop finite verbs), the values it marks may be the unsaid word's, and a noun beside it its object: agreement
+  // proves nothing there. Not where the values left out could not be the head's (grc drops only a first or second person).
+  const dropsOnto = (h: PhraseWord, rel: string): boolean => {
+    const hostPos = posOf(h);
+    const values = writtenOf(h);
+    return Object.values(roles).some((role) =>
+      (role.on === undefined ? [] : [role.on, ...(role.on.or ?? [])]).some((c) => {
+        if (c.drop === undefined || c.rel !== rel || (c.pos !== undefined && (hostPos === undefined || !c.pos.some((p) => p === hostPos)))) return false;
+        if (Object.entries(c.has ?? {}).some(([f, v]) => !fitsValue(values[f], v))) return false;
+        const where = c.drop === true ? {} : (c.drop.where ?? {});
+        return Object.entries(where).every(([f, v]) => {
+          const to = c.marks?.[f];
+          return to === undefined || values[to] === undefined || fitsValue(values[to], v);
+        });
+      }),
+    );
+  };
+  // Whether word j could as well stand under word i, the two merged unchanged by a relation of j's part of speech: then
+  // the merge cannot tell which heads which (apc bet kbir, a big house, never "a house is big"; el bet el kbir), and
+  // proves neither. A head of no part of speech that merges (a verb) never joins back.
+  const joinsBack = (i: number, j: number): boolean => {
+    const w = words[i] as PhraseWord;
+    const h = words[j] as PhraseWord;
+    const hPos = posOf(h);
+    const on = hPos === undefined ? undefined : roles[hPos]?.on;
+    if (on === undefined) return false;
+    const { or, ...first } = on;
+    const side = j < i ? "before" : "after";
+    const wPos = posOf(w);
+    const rels = [...new Set([first, ...(or ?? []).map((c) => ({ ...c, at: on.at }) as MergeOn)].filter((c) => c.rel !== undefined && (c.at === undefined || c.at === side) && (c.pos === undefined || (wPos !== undefined && c.pos.some((p) => p === wPos)))).map((c) => c.rel as string))];
+    return rels.some((rel) => {
+      const dependent: PhraseWord = { n: h.n, lexemes: h.lexemes, head: w.n, rel };
+      const host: PhraseWord = { n: w.n, lexemes: w.lexemes };
+      const back = realisePhrase(lang, j < i ? [dependent, host] : [host, dependent], options);
+      return back.ok && back.value.every((r) => r.added.length === 0 && r.removed.length === 0);
+    });
+  };
+  const takes = new Map<number, { head: number; rel: string; evidence: ReadonlySet<string>; given: ReadonlySet<string> }[]>();
   // Relations proven by a head's list alone (government by lexeme), which a stated word under that head contests.
   const byList = new Set<string>();
   for (const [i, w] of words.entries()) {
@@ -578,26 +644,55 @@ export const findHeads = (lang: CompiledLanguage, words: readonly PhraseWord[], 
         const chosen = mine?.host === undefined ? undefined : conditions[mine.host];
         const given = new Set((mine?.phrase ?? []).filter((d) => d.by === "realises").map((d) => d.feature));
         const evidence = new Set(Object.entries(chosen?.marks ?? {}).filter(([from]) => !given.has(from)).map(([, to]) => to));
-        const marked = made.value.some((r) => r.n === h.n && r.agrees.some((d) => d.by === "marks" && d.from === w.n && evidence.has(d.feature)));
+        // What the word brings itself for the relation (its case, `as`: grc's and bar's nominative) proves it beside a head
+        // that could leave such a word out; agreement alone does not, unless the word is one that may be left out itself.
+        const own = writtenOf(w);
+        const governed = Object.entries(chosen?.as ?? {});
+        const proven = (governed.length > 0 && governed.every(([f, v]) => fitsValue(own[f], v))) || chosen?.drop !== undefined || !dropsOnto(h, rel);
+        const marked = proven && !joinsBack(i, j) && made.value.some((r) => r.n === h.n && r.agrees.some((d) => d.by === "marks" && d.from === w.n && evidence.has(d.feature)));
         // Government by lexeme proves it too: the head lists the word's base (`listed`, #97: yue 書 lists 本).
         const listed = chosen?.listed !== undefined;
-        if (unchanged && (marked || listed)) takes.set(w.n, [...(takes.get(w.n) ?? []), { head: h.n, rel }]);
+        // A governed value the word has alone (grc μήτηρ's nominative) proves more than one it shares with others (the
+        // neuter παιδίον's Acc,Nom,Voc): it is counted with the evidence, to rank rivals.
+        const exact = governed.filter(([f, v]) => own[f] === v).map(([f]) => `as:${f}`);
+        if (unchanged && (marked || listed)) takes.set(w.n, [...(takes.get(w.n) ?? []), { head: h.n, rel, evidence: marked ? new Set([...evidence, ...exact]) : new Set<string>(), given: new Set(Object.entries(chosen?.marks ?? {}).filter(([from]) => given.has(from)).map(([, to]) => to)) }]);
         if (unchanged && listed && !marked) byList.add(`${w.n}>${h.n}:${rel}`);
       }
     }
   }
   const unsettled: UnsettledHead[] = [];
   const single: FoundHead[] = [];
+  const evidenceOf = new Map<number, ReadonlySet<string>>();
+  const givenOf = new Map<number, ReadonlySet<string>>();
   for (const [n, heads] of takes) {
-    if (heads.length === 1) single.push({ n, ...(heads[0] as { head: number; rel: string }) });
-    else unsettled.push({ n, heads });
+    const [only] = heads;
+    if (heads.length === 1 && only !== undefined) {
+      single.push({ n, head: only.head, rel: only.rel });
+      evidenceOf.set(n, only.evidence);
+      givenOf.set(n, only.given);
+    } else unsettled.push({ n, heads: heads.map(({ head, rel }) => ({ head, rel })) });
   }
+  // Of rivals for one head by one relation, one the head marks more of (a pronoun's person beside a noun's number: bar
+  // Sie isch Giulia, the name its predicate), or whose governed value is its alone (grc ἡ μήτηρ τὸ παιδίον ἐθήλασεν,
+  // the neuter's case Acc,Nom,Voc), is its dependent, and the others none of its.
+  const outranks = (a: number, b: number): boolean => {
+    const x = evidenceOf.get(a) ?? new Set<string>();
+    const y = evidenceOf.get(b) ?? new Set<string>();
+    if (x.size > y.size && [...y].every((f) => x.has(f))) return true;
+    // Or it proves a value the other has only by its part of speech (a pronoun's person beside a noun's third person:
+    // mr ती पोळी खाते), and the other proves none it has so.
+    const gx = givenOf.get(a) ?? new Set<string>();
+    const gy = givenOf.get(b) ?? new Set<string>();
+    return [...x].some((f) => gy.has(f)) && ![...y].some((f) => gx.has(f));
+  };
+  const outranked = new Set(single.filter((f) => single.some((o) => o !== f && o.head === f.head && o.rel === f.rel && outranks(o.n, f.n))).map((f) => f.n));
+  const ranked = single.filter((f) => !outranked.has(f.n));
   const found: FoundHead[] = [];
-  for (const f of single) {
+  for (const f of ranked) {
     // Where only the head's list proves it, a word stated under the same head by the same relation is a rival too (yue
     // 嗰架係邊架巴士: 邊架 is stated as 巴士's classifier, so 嗰架 is not found as another). A relation the head marks
     // stands beside a stated one (jv Sapa sing ana: sing is stated, sapa found, both ana's subjects).
-    const rivals = single.filter((o) => o.head === f.head && o.rel === f.rel);
+    const rivals = ranked.filter((o) => o.head === f.head && o.rel === f.rel);
     const stated = byList.has(`${f.n}>${f.head}:${f.rel}`) && words.some((w) => w.n !== f.n && w.head === f.head && w.rel === f.rel);
     if (rivals.length === 1 && !stated) found.push(f);
     else unsettled.push({ n: f.n, heads: [{ head: f.head, rel: f.rel }] });

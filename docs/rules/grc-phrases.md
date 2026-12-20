@@ -164,8 +164,10 @@ A course's tokens may state no head: core `findHeads` finds them by the same mer
 relation of its part of speech's `on` only where the two, merged, are what the sentence writes and the head marks a value
 the word decides: its person and number. So a pronoun subject is found; an article, an adjective or a preposition is not
 (agreement proves no head), and a sentence that needs one states it. A noun's case and number come in one lexeme
-(nom.sg), so a noun brings Number itself and is read as marked, the head of its clause, never searched as a subject:
-grc's noun subjects are not found (#249). A subject two verbs would take (ἐγὼ δέ, ὥσπερ οὖν οὐκ οἶδα, οὐδὲ
+(nom.sg); a value no host marks onto a noun is its own, so a noun subject is found like a pronoun (#249). Of two
+nominatives beside one verb (ὁ Ἀσκληπιὸς θεός ἐστιν, a subject and its predicate) neither is proven, and both stay
+unsettled, unless the verb marks more of one (a pronoun's person beside a noun's number) or one's case is its alone (a
+neuter's dir.sg is Acc,Nom,Voc). A subject two verbs would take (ἐγὼ δέ, ὥσπερ οὖν οὐκ οἶδα, οὐδὲ
 οἴομαι) is stated on its token in the source (`n`, `head`, `rel`), to the main clause's verb. Each row is a course
 sentence's tokens.
 
@@ -174,7 +176,9 @@ sentence's tokens.
 | s.01.16: the verb's ending marks its subject | `tis,masc,nom.sg *eimi,pres,2sg *sy,nom` | 3 → 2 nsubj |  |
 | s.01.22: a pronoun subject before its verb | <bdi lang="grc">ἐγώ εἰμί</bdi> | 1 → 2 nsubj |  |
 | s.10.27: a subject two verbs would take: unsettled | <bdi lang="grc">ἐγώ δέ ὥσπερ οὖν οὐ οἶδα οὐδέ οἴομαι</bdi> | none | 1: 6 nsubj or 8 nsubj |
-| s.02.20: a noun subject: not found | `ho,masc,nom.sg *pater,nom.sg *hyios,acc.sg *echo,pres,3sg` | none |  |
+| s.02.20: a noun subject, its case and number in one lexeme | `ho,masc,nom.sg *pater,nom.sg *hyios,acc.sg *echo,pres,3sg` | 2 → 4 nsubj |  |
+| s.08.28: two nominatives beside one verb: unsettled | `ho,masc,nom.sg *asklepios,nom.sg *theos,nom.sg *eimi,pres,3sg` | none | 2: 4 nsubj; 3: 4 nsubj |
+| s.10.43: a nominative beside a neuter's Acc,Nom,Voc: the nominative alone is the subject | `ho,fem,nom.sg *meter,nom.sg ho,neut,dir.sg *paidion,dir.sg *thelazo,aor,3sg` | 2 → 5 nsubj |  |
 
 ## Left out, and left unmarked
 

@@ -131,13 +131,14 @@ each its lexemes apart by commas, the base marked *, then `>head:rel`).
 
 The course's tokens state few heads: core `findHeads` finds them by the same merge, where the head marks a value the
 word decides (a subject's person and number). A subject before two verbs (मी चहा पिते आणि शाळेत जाते; two clauses: मी
-आलो नाही कारण मी आजारी होतो) is stated on its token in the source (`n`, `head`, `rel`), to the first. Each row is a
-phrase as a course sentence writes it.
+आलो नाही कारण मी आजारी होतो) is stated on its token in the source (`n`, `head`, `rel`), to the first. Of a pronoun and a noun beside a present
+verb (ती पोळी खाते), both in the direct case, the pronoun is the subject: the verb marks its person, which the noun has
+only by its part of speech. Each row is a phrase as a course sentence writes it.
 
 | sentence | the words | found | unsettled |
 |---|---|---|---|
 | subject: a pronoun's person on its verb | <bdi lang="mr-Deva">मी जातो</bdi> | 1 → 2 nsubj |  |
-| noun: a noun subject: its values are its own, no evidence (stated where it matters) | <bdi lang="mr-Deva">मुलगी आली</bdi> | none |  |
+| noun: a noun subject: its case and number are its own, which its part of speech requires (#249) | <bdi lang="mr-Deva">मुलगी आली</bdi> | 1 → 2 nsubj |  |
 | two-verbs: a subject before two verbs: unsettled | <bdi lang="mr-Deva">मी चहा पिते आणि जाते</bdi> | none | 1: 3 nsubj or 5 nsubj |
 
 ## Left out
