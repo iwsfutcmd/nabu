@@ -76,6 +76,23 @@ service-account file into a chat, an issue or a commit: they go only into the se
 The job uses the workflow's own `GITHUB_TOKEN` to write issues, so it needs no GitHub token of
 its own.
 
+## Is it working?
+
+- **A run that fails opens an issue.** The Reports workflow's last step opens one issue labelled
+  `intake-down`, linking the failed run, and no second one while it is open. The next run that
+  succeeds closes it with a comment. Nothing is lost meanwhile: reports wait in Firestore with
+  status `new`.
+- **A half-configured intake fails, never skips.** With `NABU_FIREBASE_PROJECT` set, a missing
+  `FIREBASE_SERVICE_ACCOUNT` fails the run, since the app is sending reports that nothing can
+  file. A missing `NABU_FIREBASE_API_KEY` makes the Pages build warn and write no `reports.json`,
+  so the app says reports go nowhere.
+- **Usual causes:** a rotated or deleted service-account key, the account's role removed, the
+  project id changed, or an outage at Google or GitHub.
+- **What this cannot see:** a schedule that has stopped. GitHub turns off scheduled workflows in
+  a public repository after 60 days without a commit; **Actions → Reports** then shows no recent
+  runs. Removing `NABU_FIREBASE_PROJECT` turns the intake off on purpose, and every run is then
+  `skipped`.
+
 ## Looking them over
 
 - **Issues:** filter on the `report` label, or `course:apc`.
