@@ -1096,6 +1096,7 @@ export interface NabuSchemaIndex {
   readonly ImageAsset: ImageAsset;
   readonly ComposedReview: ComposedReview;
   readonly ComposedSignOff: ComposedSignOff;
+  readonly ComposedRejection: ComposedRejection;
   readonly Corrections: Corrections;
   readonly TokenReading: TokenReading;
   readonly CorrectedForm: CorrectedForm;
@@ -3052,7 +3053,7 @@ export interface ImageAsset {
   readonly source?: string;
 }
 /**
- * A course's read sample of composed sentences (ADR 0171, Rulings of 2026-12-15): courses/<id>/composed-review.yaml, written by `nabu review apply` from sign-offs of kind composed, never by hand. A release build keeps the course's lexical swaps only while this sample holds: it signs off at least one lexical swap, and every sentence it names is still composed as it was read.
+ * A course's read sample of composed sentences (ADR 0171, Rulings of 2026-12-15; ADR 0184): courses/<id>/composed-review.yaml, written by `nabu review apply` from sign-offs of kind composed and by `nabu review reject`, never by hand. A release build keeps the course's lexical swaps only while this sample holds: at least 20 of its sign-offs are lexical swaps still composed as they were read (an entry no longer composed so is dropped, not counted), and no rejection names a sentence still composed as it was read.
  *
  * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
  * via the `definition` "ComposedReview".
@@ -3063,6 +3064,10 @@ export interface ComposedReview {
    */
   readonly course: string;
   readonly signoffs: readonly ComposedSignOff[];
+  /**
+   * Composed sentences a reviewer read and found ungrammatical (ADR 0184): kept, never deleted. One still composed as it was read keeps the course's lexical swaps out of a release until the rules or the composer change it.
+   */
+  readonly rejections?: readonly ComposedRejection[];
 }
 /**
  * One composed sentence a reviewer read and found right, as it was shown.
@@ -3084,6 +3089,28 @@ export interface ComposedSignOff {
    */
   readonly reviewedBy: string;
   readonly reviewedAt: string;
+}
+/**
+ * One composed sentence a reviewer read and found wrong (ungrammatical; an absurd sentence is not wrong), as it was shown, and why.
+ *
+ * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
+ * via the `definition` "ComposedRejection".
+ */
+export interface ComposedRejection {
+  /**
+   * The composed sentence's id.
+   */
+  readonly item: string;
+  /**
+   * sha256 of what the reviewer saw (composedSignoffText). The rejection blocks while the build composes the same; once it composes otherwise (or not at all), it is lifted.
+   */
+  readonly shown: string;
+  readonly reviewedBy: string;
+  readonly reviewedAt: string;
+  /**
+   * What is ungrammatical, for whoever fixes the rules.
+   */
+  readonly reason: string;
 }
 /**
  * Corrections to course content (ADR 0051): a learner marks a sentence or a story line as incorrect and says what it should be. The app records a sentence_reported event; the server queues it for review; `nabu corrections apply` writes reviewed corrections into the course source.
@@ -5265,6 +5292,10 @@ export interface ExerciseRef {
      * The sentence's other tests a pass counts for too (#101): each target ready, its other parts as its test needs, the sentence new for it, as the plan found them. Absent where there are none.
      */
     readonly also?: readonly string[];
+    /**
+     * Asked in a placement test (ADR 0185, the owner's rulings of 2026-12-20 on #283): a pass counts as any gate pass does; its sentence is not seen or used up, and a miss neither waits nor bumps. Absent on a gate a session offered.
+     */
+    readonly placement?: true;
   };
   readonly asks?: Question;
   readonly reading?: SchemeId1;

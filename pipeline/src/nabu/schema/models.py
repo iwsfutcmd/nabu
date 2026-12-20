@@ -1072,6 +1072,30 @@ class ComposedSignOff(BaseModel):
     reviewedAt: Annotated[str, Field(pattern="^[0-9]{4}-[0-9]{2}-[0-9]{2}$")]
 
 
+class ComposedRejection(BaseModel):
+    """
+    One composed sentence a reviewer read and found wrong (ungrammatical; an absurd sentence is not wrong), as it was shown, and why.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    item: Annotated[str, Field(description="The composed sentence's id.", min_length=1)]
+    shown: Annotated[
+        str,
+        Field(
+            description="sha256 of what the reviewer saw (composedSignoffText). The rejection blocks while the build composes the same; once it composes otherwise (or not at all), it is lifted.",
+            pattern="^[0-9a-f]{64}$",
+        ),
+    ]
+    reviewedBy: Annotated[str, Field(pattern="^human:[^\\s@]+$")]
+    reviewedAt: Annotated[str, Field(pattern="^[0-9]{4}-[0-9]{2}-[0-9]{2}$")]
+    reason: Annotated[
+        str, Field(description="What is ungrammatical, for whoever fixes the rules.", min_length=1)
+    ]
+
+
 class Corrections(BaseModel):
     """
     Corrections to course content (ADR 0051): a learner marks a sentence or a story line as incorrect and says what it should be. The app records a sentence_reported event; the server queues it for review; `nabu corrections apply` writes reviewed corrections into the course source.
@@ -2336,6 +2360,12 @@ class Gate(BaseModel):
         list[AlsoItem] | None,
         Field(
             description="The sentence's other tests a pass counts for too (#101): each target ready, its other parts as its test needs, the sentence new for it, as the plan found them. Absent where there are none."
+        ),
+    ] = None
+    placement: Annotated[
+        Literal[True] | None,
+        Field(
+            description="Asked in a placement test (ADR 0185, the owner's rulings of 2026-12-20 on #283): a pass counts as any gate pass does; its sentence is not seen or used up, and a miss neither waits nor bumps. Absent on a gate a session offered."
         ),
     ] = None
 
@@ -5269,7 +5299,7 @@ class MergeOn(BaseModel):
 
 class ComposedReview(BaseModel):
     """
-    A course's read sample of composed sentences (ADR 0171, Rulings of 2026-12-15): courses/<id>/composed-review.yaml, written by `nabu review apply` from sign-offs of kind composed, never by hand. A release build keeps the course's lexical swaps only while this sample holds: it signs off at least one lexical swap, and every sentence it names is still composed as it was read.
+    A course's read sample of composed sentences (ADR 0171, Rulings of 2026-12-15; ADR 0184): courses/<id>/composed-review.yaml, written by `nabu review apply` from sign-offs of kind composed and by `nabu review reject`, never by hand. A release build keeps the course's lexical swaps only while this sample holds: at least 20 of its sign-offs are lexical swaps still composed as they were read (an entry no longer composed so is dropped, not counted), and no rejection names a sentence still composed as it was read.
     """
 
     model_config = ConfigDict(
@@ -5278,6 +5308,12 @@ class ComposedReview(BaseModel):
     )
     course: Annotated[str, Field(description="The course id.", pattern="^[a-z][a-z0-9-]*$")]
     signoffs: list[ComposedSignOff]
+    rejections: Annotated[
+        list[ComposedRejection] | None,
+        Field(
+            description="Composed sentences a reviewer read and found ungrammatical (ADR 0184): kept, never deleted. One still composed as it was read keeps the course's lexical swaps out of a release until the rules or the composer change it."
+        ),
+    ] = None
 
 
 class SourceToken(BaseModel):

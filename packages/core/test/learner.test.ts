@@ -556,7 +556,8 @@ describe("placement (§9.5, ADR 0077)", () => {
   const test = plan(fa, emptyLearnerState(), { mode: "placement" }, { now, seed: 4 });
   const nodes = lessonNodes(fa).map((n) => n.node.id);
   const placement = test.placement as NonNullable<typeof test.placement>;
-  const unitOf = new Map(fa.units.flatMap((u) => u.sentences.map((s) => [s.id, u.id] as const)));
+  // Gate sentences probe too (ADR 0185): a unit's are its own.
+  const unitOf = new Map(fa.units.flatMap((u) => [...u.sentences, ...(u.gates ?? [])].map((s) => [s.id, u.id] as const)));
   const units = [...new Set(lessonNodes(fa).map((n) => n.unit.id))];
   const events0 = eventFactory(fa, faBundle);
   events0.at(now);
@@ -579,8 +580,8 @@ describe("placement (§9.5, ADR 0077)", () => {
       expect(b.exercises.length).toBeLessThanOrEqual(BLOCK_MAX);
       expect(b.exercises.every((e) => unitOf.get(e.item) === b.id)).toBe(true);
       // Into the target (tiles or typed) and out of it.
-      expect(b.exercises.some((e) => e.template.endsWith("l1-l2") || e.template === "complete-translation")).toBe(true);
-      expect(b.exercises.some((e) => e.template === "gap-fill" || e.template === "choose-translation" || e.template === "translate-tap.l2-l1")).toBe(true);
+      expect(b.exercises.some((e) => e.template.endsWith("l1-l2") || e.template === "complete-translation" || e.template === "gate-produce")).toBe(true);
+      expect(b.exercises.some((e) => e.template === "gap-fill" || e.template === "choose-translation" || e.template === "translate-tap.l2-l1" || e.template === "gate-understand")).toBe(true);
       expect(b.steps.map((s) => s.id)).toEqual(lessonNodes(fa).filter((n) => n.unit.id === b.id).map((n) => n.node.id));
     }
     const all = placement.test.blocks.flatMap((b) => [...b.exercises, ...b.steps.map((s) => s.exercise)]);
@@ -609,7 +610,7 @@ describe("placement (§9.5, ADR 0077)", () => {
   it("places inside the first unit not passed, up to the first node missed", () => {
     const fourth = lessonNodes(fa).filter((n) => n.unit.id === units[3]);
     const knownNodes = new Set([...lessonNodes(fa).filter((n) => units.indexOf(n.unit.id) < 3), ...fourth.slice(0, 2)].map((n) => n.node.id));
-    const nodeOf = new Map(fa.units.flatMap((u) => u.sentences.map((s) => [s.id, s.node] as const)));
+    const nodeOf = new Map(fa.units.flatMap((u) => [...u.sentences, ...(u.gates ?? [])].map((s) => [s.id, s.node] as const)));
     const { placed } = take((ex) => knownNodes.has(nodeOf.get(ex.item) ?? ""));
     const passedUnits = pathNodes(fa).filter((n) => units.indexOf(n.unit.id) < 3).map((n) => n.node.id);
     expect(placed).toEqual([...passedUnits, ...fourth.slice(0, 2).map((n) => n.node.id)]);
@@ -622,7 +623,8 @@ describe("placement (§9.5, ADR 0077)", () => {
   it("asks other sentences when taken again with another seed, not the same ones to learn", () => {
     const items = (seed: number): ReadonlySet<string> => {
       const p = plan(fa, emptyLearnerState(), { mode: "placement" }, { now, seed }).placement as NonNullable<typeof test.placement>;
-      return new Set(p.test.blocks.flatMap((b) => [...b.exercises, ...b.steps.map((s) => s.exercise)].map((e) => e.item)));
+      // A gate sentence shows no answer and is not used up (ADR 0185): asked again it teaches nothing to learn by heart.
+      return new Set(p.test.blocks.flatMap((b) => [...b.exercises, ...b.steps.map((s) => s.exercise)].filter((e) => !e.template.startsWith("gate-")).map((e) => e.item)));
     };
     const first = items(4);
     const again = items(5);

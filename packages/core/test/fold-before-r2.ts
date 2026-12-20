@@ -218,11 +218,14 @@ const gated = (d: Draft, e: AnswerSubmitted, correct: boolean, hinted: boolean):
   }
   const gate = e.exercise.gate;
   if (gate === undefined) return;
-  const sentence = (d.gateSentences[item] ??= {});
-  sentence.tried = e.localDate;
-  if (gate.direction === "understanding" || correct) sentence.shown ??= e.localDate;
-  if (correct) sentence.answered ??= e.localDate;
   const record = (target: string): Draft["gates"][string] => (d.gates[target] ??= { production: [], understanding: [] });
+  // In placement (ADR 0185) only a pass is kept, and nothing of the sentence.
+  if (gate.placement !== true) {
+    const sentence = (d.gateSentences[item] ??= {});
+    sentence.tried = e.localDate;
+    if (gate.direction === "understanding" || correct) sentence.shown ??= e.localDate;
+    if (correct) sentence.answered ??= e.localDate;
+  }
   if (correct) {
     const skip = new Set(e.outcome.gate?.alsoUnwritten ?? []);
     const passed = [...(gate.also ?? []).filter((t) => !skip.has(t)), ...(e.outcome.gate?.unwritten === true ? [] : [gate.target])];
@@ -232,6 +235,7 @@ const gated = (d: Draft, e: AnswerSubmitted, correct: boolean, hinted: boolean):
     }
     return;
   }
+  if (gate.placement === true) return;
   if (e.outcome.gate === undefined || e.outcome.gate.tested) record(gate.target).missed = { date: e.localDate, at: e.clientTime };
   for (const target of e.outcome.gate === undefined ? (gate.also ?? []) : (e.outcome.gate.alsoMissed ?? [])) record(target).missed = { date: e.localDate, at: e.clientTime };
   for (const part of e.outcome.gate?.others ?? []) d.suspended[part] = 0;
@@ -240,6 +244,7 @@ const gated = (d: Draft, e: AnswerSubmitted, correct: boolean, hinted: boolean):
 const skipped = (d: Draft, e: ExerciseSkipped): void => {
   if (e.reason !== "skip") return;
   const { template, parts } = e.exercise;
+  if (e.exercise.gate?.placement === true) return;
   if (e.exercise.gate !== undefined) {
     const sentence = (d.gateSentences[e.exercise.item] ??= {});
     sentence.tried = e.localDate;
@@ -326,7 +331,7 @@ const applyOne = (d: Draft, e: LearnerEvent): void => {
       return;
     case "exercise_presented":
       see(d, e);
-      if (e.exercise.gate?.direction === "understanding") (d.gateSentences[e.exercise.item] ??= {}).shown ??= e.localDate;
+      if (e.exercise.gate?.direction === "understanding" && e.exercise.gate.placement !== true) (d.gateSentences[e.exercise.item] ??= {}).shown ??= e.localDate;
       return;
     case "story_line_read":
       see(d, e);
