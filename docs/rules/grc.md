@@ -184,6 +184,8 @@ stem ignored): many are what a learner would over-regularise (βαρβάρα, �
 3. **Participles are VerbForm=Part alone** (βοώντων, ἔχον, εἰδώς): no case, gender, number, tense or voice, so no
    participle rule can be written.
 4. **οἶσθα is Aspect=Perf with no Tense, οἶδα Tense=Pres:** one paradigm, two ways of tagging the perfect-as-present.
+   Settled 2026-12-20 (the owner, #266): both are perfects, tagged by form as the treebanks do (οἶδα
+   `oida+perf+1sg`, Aspect=Perf with no Tense).
 5. **Voice=Mid** is on some tokens only: a deponent's forms carry none (the rules read -ομαι), an active verb's
    middle-passive carries it (`rule:grc-present-mp`).
 6. **ἐνταῦθα and ἐνταυθοῖ** (there; thither) are one lexeme: spelled as a whole-word alternative (REVIEW: two

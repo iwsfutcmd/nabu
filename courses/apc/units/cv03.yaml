@@ -70,8 +70,8 @@ sentences:
   forms:
     apc-Arab/standard:
       text: البيت كبير، في غرفة وصالون.
-      tokens: [{surface: البيت, lexemes: [{lexeme: el, surface: ال}, {lexeme: bet, surface: بيت, base: true}, {lexeme: sg}]}, {surface: كبير, lexemes: [{lexeme: kbir, base: true}, {lexeme: ms}]}, {surface: في,
-          lexeme: fi}, {surface: غرفة, lexemes: [{lexeme: ghorfe, base: true}, {lexeme: sg}]}, {surface: وصالون, lexemes: [{lexeme: w, surface: و}, {lexeme: salon, surface: صالون, base: true}, {lexeme: sg}]}]
+      tokens: [{surface: البيت, lexemes: [{lexeme: el, surface: ال}, {lexeme: bet, surface: بيت, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: sg}]}, {surface: كبير, lexemes: [{lexeme: kbir, base: true, n: 3}, {lexeme: ms}]}, {surface: في,
+          lexeme: fi, n: 4}, {surface: غرفة, lexemes: [{lexeme: ghorfe, base: true}, {lexeme: sg}]}, {surface: وصالون, lexemes: [{lexeme: w, surface: و}, {lexeme: salon, surface: صالون, base: true, n: 7, head: 4, rel: nsubj}, {lexeme: sg}]}]
       reverse: البيت كبير في غرفة وصالون
     apc-Latn/arabizi:
       text: el bet kbir, fi ghorfe w salon.
@@ -321,7 +321,7 @@ sentences:
   forms:
     apc-Arab/standard:
       text: الشارع كبير وبعيد.
-      tokens: [{surface: الشارع, lexemes: [{lexeme: el, surface: ال}, {lexeme: shere3, surface: شارع, base: true}, {lexeme: sg}]}, {surface: كبير, lexemes: [{lexeme: kbir, base: true}, {lexeme: ms}]}, {
+      tokens: [{surface: الشارع, lexemes: [{lexeme: el, surface: ال}, {lexeme: shere3, surface: شارع, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: sg}]}, {surface: كبير, lexemes: [{lexeme: kbir, base: true, n: 3}, {lexeme: ms}]}, {
           surface: وبعيد, lexemes: [{lexeme: w, surface: و}, {lexeme: b3id, surface: بعيد, base: true}, {lexeme: ms}]}]
       reverse: الشارع كبير وبعيد
     apc-Latn/arabizi:

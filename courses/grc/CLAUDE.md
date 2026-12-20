@@ -52,7 +52,11 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lex
   present but εἶ, whose graved free forms a sentence writes). A new word's Attic reading is spelled by the attic
   scheme's own `spell` (its lengths kept), with the same variations. It elides where `elision` says (ἀλλ’, δ’, the prepositions that elide, before a vowel; #339),
   its reverse set taking the full form too (`optional`); an unaccented proclitic takes an acute before an enclitic
-  (οὔκ εἰμι, CGCG 24.39, #355). A lemma whose form lacks a
+  (οὔκ εἰμι, CGCG 24.39, #355). The existential ἔστι (there is, ἔστι μοι, it is possible) is a
+  token's `context: existential` (a spec word's `~existential`), which `writing.beside` writes ἔστι wherever it stands
+  (CGCG 24.34 n. 1, 26.10; #339): annotate every such token, gen.py's cf03 line included when it is rerun. The movable ν is written as CGCG 1.39 has it
+  and accepted both ways before a consonant (#339): a reverse line writes such a word `εἰσι[ν]`, and the builder's
+  `nu` entry is `optional`. A lemma whose form lacks a
   length gets a reading without it: fix the form, not the reading. A length a circumflex hides in the lemma but an
   acute shows elsewhere is marked beside it (Κῡ͂ρος, Κῡ́ρου; -ῑ͂τῐς; νύξ's stem νῠ́κτ: #337).
 

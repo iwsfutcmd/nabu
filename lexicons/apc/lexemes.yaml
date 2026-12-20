@@ -751,6 +751,8 @@ lexemes:
   form: "إِخْت"
 - id: lexeme:el
   pos: DET
+  'on': {pos: [NOUN, ADJ, NUM, PRON, VERB, ADP]}  # onto a noun or an adjective (a participle), or after a preposition in Arabizi's bel, 3al
+  realises: {Definite: Def}
   gloss: {en: the}
   notes: {en: 'Written joined to its noun in Arabic script: الشاي. Before t, d, s, sh, z, n, r… it sounds like the noun''s first letter: esh-shay.'}
   form: "ا\u06dfل"  # the article: its alef written, not said (Kline p. 8: (e/i)l-); its lam before a sun letter: rule:apc-article
@@ -937,6 +939,7 @@ lexemes:
 - id: lexeme:hal
   pos: DET
   'on': {at: before}
+  realises: {Definite: Def}
   feats: {PronType: Dem}
   gloss: {en: this (joined to a noun)}
   notes: {en: 'Written joined in Arabic script: هالجمعة, this week.'}

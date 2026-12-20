@@ -115,8 +115,8 @@ sentences:
   forms:
     apc-Arab/standard:
       text: البيت يلي عالجبل كتير كبير.
-      tokens: [{surface: البيت, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: bet, surface: بيت, base: true, n: 2}, {lexeme: sg}]}, {surface: يلي, lexeme: yalli}, {surface: عالجبل, lexemes: [{lexeme: 3a, surface: ع, n: 4, head: 6, rel: case}, {lexeme: el, surface: ال, n: 5, head: 6, rel: det}, {lexeme: jabal, surface: جبل, base: true, n: 6}, {lexeme: sg}]}, {surface: كتير,
-          lexeme: ktir}, {surface: كبير, lexemes: [{lexeme: kbir, base: true}, {lexeme: ms}]}]
+      tokens: [{surface: البيت, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: bet, surface: بيت, base: true, n: 2, head: 8, rel: nsubj}, {lexeme: sg}]}, {surface: يلي, lexeme: yalli, n: 3}, {surface: عالجبل, lexemes: [{lexeme: 3a, surface: ع, n: 4, head: 6, rel: case}, {lexeme: el, surface: ال, n: 5, head: 6, rel: det}, {lexeme: jabal, surface: جبل, base: true, n: 6, head: 3, rel: obl}, {lexeme: sg}]}, {surface: كتير,
+          lexeme: ktir}, {surface: كبير, lexemes: [{lexeme: kbir, base: true, n: 8}, {lexeme: ms}]}]
       reverse: البيت يلي عالجبل كتير كبير
     apc-Latn/arabizi:
       text: el bet yalli 3al jabal ktir kbir.
@@ -392,7 +392,7 @@ stories:
       forms:
         apc-Arab/standard:
           text: تيتا، الكَهْرَبا مَقْطوعَة؟
-          tokens: [{surface: تيتا, lexemes: [{lexeme: teta, base: true}, {lexeme: sg}]}, {surface: الكَهْرَبا, lexemes: [{lexeme: el, surface: ال, n: 2, head: 3, rel: det}, {lexeme: kahraba, surface: كَهْرَبا, base: true, n: 3}, {lexeme: sg}]}, {surface: مَقْطوعَة, lexemes: [{lexeme: 2ata3, base: true}, {lexeme: ptcp}, {lexeme: fs}, {lexeme: pass}]}]
+          tokens: [{surface: تيتا, lexemes: [{lexeme: teta, base: true, n: 1, head: 4, rel: obl}, {lexeme: sg}]}, {surface: الكَهْرَبا, lexemes: [{lexeme: el, surface: ال, n: 2, head: 3, rel: det}, {lexeme: kahraba, surface: كَهْرَبا, base: true, n: 3, head: 4, rel: nsubj}, {lexeme: sg}]}, {surface: مَقْطوعَة, lexemes: [{lexeme: 2ata3, base: true, n: 4}, {lexeme: ptcp}, {lexeme: fs}, {lexeme: pass}]}]
         apc-Latn/arabizi:
           text: teta, el kahraba ma2tu3a?
           tokens: [{surface: teta, lexemes: [{lexeme: teta, base: true}, {lexeme: sg}]}, {surface: el, lexeme: el, n: 2, head: 3, rel: det}, {surface: kahraba, lexemes: [{lexeme: kahraba, base: true, n: 3}, {lexeme: sg}]}, {surface: ma2tu3a, lexemes: [{lexeme: 2ata3, base: true}, {lexeme: ptcp}, {lexeme: fs}, {lexeme: pass}]}]

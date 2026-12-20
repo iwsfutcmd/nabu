@@ -127,7 +127,7 @@ sentences:
   forms:
     apc-Arab/standard:
       text: البحر بارد، مش دافي.
-      tokens: [{surface: البحر, lexemes: [{lexeme: el, surface: ال}, {lexeme: ba7r, surface: بحر, base: true}, {lexeme: sg}]}, {surface: بارد, lexemes: [{lexeme: bared, base: true}, {lexeme: ms}]}, {surface: مش,
+      tokens: [{surface: البحر, lexemes: [{lexeme: el, surface: ال}, {lexeme: ba7r, surface: بحر, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: sg}]}, {surface: بارد, lexemes: [{lexeme: bared, base: true, n: 3}, {lexeme: ms}]}, {surface: مش,
           lexeme: mish}, {surface: دافي, lexemes: [{lexeme: dafi, base: true}, {lexeme: ms}]}]
       reverse: البحر بارد مش دافي
     apc-Latn/arabizi:
@@ -264,8 +264,8 @@ sentences:
   forms:
     apc-Arab/standard:
       text: بالشتي الطقس بارد.
-      tokens: [{surface: بالشتي, lexemes: [{lexeme: b, surface: ب}, {lexeme: el, surface: ال}, {lexeme: shiti, surface: شتي, base: true}, {lexeme: sg}]}, {surface: الطقس, lexemes: [{lexeme: el, surface: ال},
-            {lexeme: ta2s, surface: طقس, base: true}, {lexeme: sg}]}, {surface: بارد, lexemes: [{lexeme: bared, base: true}, {lexeme: ms}]}]
+      tokens: [{surface: بالشتي, lexemes: [{lexeme: b, surface: ب}, {lexeme: el, surface: ال}, {lexeme: shiti, surface: شتي, base: true, n: 3, head: 6, rel: obl}, {lexeme: sg}]}, {surface: الطقس, lexemes: [{lexeme: el, surface: ال},
+            {lexeme: ta2s, surface: طقس, base: true, n: 5, head: 6, rel: nsubj}, {lexeme: sg}]}, {surface: بارد, lexemes: [{lexeme: bared, base: true, n: 6}, {lexeme: ms}]}]
       reverse: بالشتي الطقس بارد
     apc-Latn/arabizi:
       text: bel sheti el ta2s bared.
@@ -367,8 +367,8 @@ sentences:
   forms:
     apc-Arab/standard:
       text: الضيعة حلوة كتير بالصيفيّة.
-      tokens: [{surface: الضيعة, lexemes: [{lexeme: el, surface: ال}, {lexeme: day3a, surface: ضيعة, base: true}, {lexeme: sg}]}, {surface: حلوة, lexemes: [{lexeme: 7elo, base: true}, {lexeme: fs}]}, {
-          surface: كتير, lexeme: ktir}, {surface: بالصيفيّة, lexemes: [{lexeme: b, surface: ب}, {lexeme: el, surface: ال}, {lexeme: sayfiyye, surface: صيفيّة, base: true}, {lexeme: sg}], vocalized: بِالصَّيْفِيِّة}]
+      tokens: [{surface: الضيعة, lexemes: [{lexeme: el, surface: ال}, {lexeme: day3a, surface: ضيعة, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: sg}]}, {surface: حلوة, lexemes: [{lexeme: 7elo, base: true, n: 3}, {lexeme: fs}]}, {
+          surface: كتير, lexeme: ktir}, {surface: بالصيفيّة, lexemes: [{lexeme: b, surface: ب}, {lexeme: el, surface: ال}, {lexeme: sayfiyye, surface: صيفيّة, base: true, n: 7, head: 3, rel: obl}, {lexeme: sg}], vocalized: بِالصَّيْفِيِّة}]
       reverse: الضيعة حلوة كتير بالصيفيّة
     apc-Latn/arabizi:
       text: el day3a 7elwe ktir bel sayfiyye.
@@ -576,7 +576,7 @@ sentences:
   forms:
     apc-Arab/standard:
       text: البحر سخن، مش دافي.
-      tokens: [{surface: البحر, lexemes: [{lexeme: el, surface: ال}, {lexeme: ba7r, surface: بحر, base: true}, {lexeme: sg}]}, {surface: سخن, lexemes: [{lexeme: sokhn, base: true}, {lexeme: ms}], vocalized: سُخُن},
+      tokens: [{surface: البحر, lexemes: [{lexeme: el, surface: ال}, {lexeme: ba7r, surface: بحر, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: sg}]}, {surface: سخن, lexemes: [{lexeme: sokhn, base: true, n: 3}, {lexeme: ms}], vocalized: سُخُن},
         {surface: مش, lexeme: mish}, {surface: دافي, lexemes: [{lexeme: dafi, base: true}, {lexeme: ms}]}]
       reverse: البحر سخن، مش دافي
     apc-Latn/arabizi:
@@ -1053,9 +1053,9 @@ stories:
       forms:
         apc-Arab/standard:
           text: بالجبل الطقس بارد، وفي تلج.
-          tokens: [{surface: بالجبل, lexemes: [{lexeme: b, surface: ب}, {lexeme: el, surface: ال}, {lexeme: jabal, surface: جبل, base: true}, {lexeme: sg}]}, {surface: الطقس, lexemes: [{lexeme: el, surface: ال},
-                {lexeme: ta2s, surface: طقس, base: true}, {lexeme: sg}]}, {surface: بارد, lexemes: [{lexeme: bared, base: true}, {lexeme: ms}]}, {surface: وفي, lexemes: [{lexeme: w, surface: و}, {lexeme: fi,
-                  surface: في, base: true}]}, {surface: تلج, lexemes: [{lexeme: talj, base: true}, {lexeme: sg}]}]
+          tokens: [{surface: بالجبل, lexemes: [{lexeme: b, surface: ب}, {lexeme: el, surface: ال}, {lexeme: jabal, surface: جبل, base: true, n: 3, head: 6, rel: obl}, {lexeme: sg}]}, {surface: الطقس, lexemes: [{lexeme: el, surface: ال},
+                {lexeme: ta2s, surface: طقس, base: true, n: 5, head: 6, rel: nsubj}, {lexeme: sg}]}, {surface: بارد, lexemes: [{lexeme: bared, base: true, n: 6}, {lexeme: ms}]}, {surface: وفي, lexemes: [{lexeme: w, surface: و}, {lexeme: fi,
+                  surface: في, base: true, n: 8}]}, {surface: تلج, lexemes: [{lexeme: talj, base: true, n: 9, head: 8, rel: nsubj}, {lexeme: sg}]}]
         apc-Latn/arabizi:
           text: bel jabal el ta2s bared, w fi talj.
           tokens: [{surface: bel, lexemes: [{lexeme: b, surface: b, base: true}, {lexeme: el, surface: el}]}, {surface: jabal, lexemes: [{lexeme: jabal, base: true}, {lexeme: sg}]}, {surface: el, lexeme: el},

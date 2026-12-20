@@ -240,8 +240,10 @@ out += `
 
 A course's tokens may state no head: core \`findHeads\` finds them by the same merge, where the head marks a value the
 word decides. A subject pronoun or a name is found; a word two verbs would take is stated on its token in the source
-(\`n\`, \`head\`, \`rel\`). A noun subject is not found yet: its own number lexeme counts as a value marked on it
-(issue #249). Each row is a course sentence's tokens.
+(\`n\`, \`head\`, \`rel\`). A noun's number lexeme is its own (no host marks a value onto a noun, #249), so a noun subject
+is found beside a participle or an adjective. Beside a finite verb, which may leave its subject out, agreement proves no
+noun its subject (the person may be the unsaid pronoun's, the noun its object), and nothing is found. Each row is a
+course sentence's tokens.
 
 | sentence | the words | found | unsettled |
 |---|---|---|---|
@@ -257,6 +259,8 @@ const FOUND = [
     "wayyiqtol,impf-3,*halakh,ms.verb avram ke,*asher *dibber,qatal,perf-3ms *el,sfx-3ms yhwh",
     "two clauses, two subjects: stated in the source",
   ],
+  ["s.02.32", "*ruach,sg,cons *elohim,sg *rachaf,ptc,fs", "a noun subject beside its participle"],
+  ["s.01.17", "impf-3,*hayah,jus,ms.verb *or,sg", "a noun beside a finite verb: not proven"],
 ] as const;
 for (const [id, spec, why] of FOUND) {
   const words = parsePhrase(spec);
