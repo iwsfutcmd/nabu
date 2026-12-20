@@ -59,7 +59,11 @@ order the rules read them, each with its condition.
   keep it, गाऊन). Before -या an s is ś and the glide goes (पैसा, पैशाला; कसा, कशाला: D&W p. 53); s is ś before the feminine's or the oblique's -ई too (कसा, कशी; म्हैस, म्हशी-: D&W
   p. 22); an r not
   joined to the consonant before it is the eyelash ra (दुसरा, दुसऱ्या), as the 1962 spelling rules write it. An
-  invariable noun in a consonant takes -आं in the oblique plural (ऑफिसांत), one in a vowel ं (बाबांना).
+  invariable noun in a consonant takes -आं in the oblique plural (ऑफिसांत), one in a vowel ं (बाबांना). An English
+  loanword in a consonant (ऑफिस, स्टेशन) takes no -आ before a postposition (ऑफिसला: D&W p. 137; डॉक्टरने, सरकारवर:
+  p. 119) but -त and -तून (ऑफिसात, कॉलेजात: D&W p. 304; स्टेशनातून), an allomorph of the oblique `with` them; a
+  neuter one takes the neuter's plural -ए (ऑफिसे, स्टेशने: p. 42 gives it for every neuter in a consonant), its bare
+  plural (दोन ऑफिस, as speech says it) a free variant (#306, REVIEW).
 - **Mass nouns** (class `mass`: दूध, पाणी, चहा, कॉफी, भात, भूक, तहान, थंडी) have no plural (D&W p. 41: abstract
   nouns, and पाणी's plural is rare); dir.pl and obl.pl are `none` after them.
 - **The postpositions** -ला, -त, -ने, -चा, -वर, -मध्ये, -साठी, -कडे, -तून, -पासून, -पर्यंत, -बरोबर, -जवळ, -समोर,

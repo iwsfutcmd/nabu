@@ -79,6 +79,12 @@
           "$ref": "common.schema.json#/$defs/ImageAsset"
         },
         "form": { "$ref": "#/$defs/LexicalForm" },
+        "cells": {
+          "description": "A defective paradigm (the owner on #368, 2026-12-20): the cells it has, where it lacks some of its category's. A complete word on it stands only where its values hold one of these (it has every value an entry names), or where a form or stem it stores (`forms`) stands; any other is no cell of it (core `realise`: no-rule), so no paradigm, atom or gate asks it. es hay, impersonal: its third person singular only (hay, habrá; había listed), never 1sg, 2sg, 1pl, 3pl or sg.verb's empty endings. REVIEW per lexeme.",
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "common.schema.json#/$defs/UdFeatures" }
+        },
         "citation": {
           "description": "The feature values of the form its entry is spelled in (its lemma: what a word card shows), where they are not its category's `citation` (language.yaml): apc's 2a3ed (sitting), a verb the course teaches as its masculine singular participle, not as its he-past.",
           "$ref": "common.schema.json#/$defs/UdFeatures"
