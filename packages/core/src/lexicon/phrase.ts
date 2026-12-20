@@ -694,7 +694,8 @@ export const findHeads = (lang: CompiledLanguage, words: readonly PhraseWord[], 
         const host: PhraseWord = { n: h.n, lexemes: h.lexemes };
         const made = realisePhrase(lang, i < j ? [dependent, host] : [host, dependent], options);
         if (!made.ok || !made.value.every((r) => r.added.length === 0 && r.removed.length === 0)) continue;
-        takes.set(w.n, [...(takes.get(w.n) ?? []), { head: h.n, rel }]);
+        // A frame proves by lexeme, as a list does: no marked value to rank it by.
+        takes.set(w.n, [...(takes.get(w.n) ?? []), { head: h.n, rel, evidence: new Set<string>(), given: new Set<string>() }]);
       }
     }
   }
