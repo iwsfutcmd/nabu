@@ -48,13 +48,16 @@ def _compiled(course: Path) -> tuple[Path, Any, Content, Written]:
     return course_dir, compiled.course, compiled.content, compiled.written
 
 
-def round_trip_of(source: Any) -> Callable[[Item, Clip], dict[str, Any]]:
+def round_trip_of(source: Any) -> Callable[[Item, Clip], dict[str, Any]] | None:
     """The round-trip check, by the recognizer of the orthography the clips say (its profile's
-    `speech.recognizer`, ADR 0116; nabu.audio.qa)."""
-    from nabu.audio.qa import round_trip
+    `speech.recognizer`, ADR 0116; nabu.audio.qa), or None where that recognizer cannot hear
+    the language at all (Whisper has no grc, nor a macrolanguage for it: #360)."""
+    from nabu.audio.qa import hears, round_trip
     from nabu.speech.setup import profiles, recognizer_of
 
     by = recognizer_of(profiles()[_heard(source)])
+    if not hears(by):
+        return None
 
     def round_trip_check(item: Item, clip: Clip) -> dict[str, Any]:
         return round_trip(clip, item.expected, by)
@@ -99,6 +102,12 @@ def generate(
         typer.echo(f"✗ {source.id}: no voice {voice_id!r} in the cast", err=True)
         raise typer.Exit(code=1)
     checker = round_trip_of(source) if check else None
+    if check and checker is None:
+        typer.echo(
+            f"! {source.id}: Whisper cannot hear its language (nor a macrolanguage of it): "
+            "clips are made unchecked, as with --no-check",
+            err=True,
+        )
     try:
         report = synthesize_course(course_dir, units, audio.voices, checker, written, voice_id)
     except (MissingKey, ProviderError, ValueError) as error:
@@ -338,9 +347,14 @@ def recheck(
 
     course_dir, source, units, written = _compiled(course)
     voices: list[AudioVoice] = list(source.audio.voices or []) if source.audio is not None else []
-    counts = check_course(
-        course_dir, units, voices, round_trip_of(source), written, unchecked=unchecked
-    )
+    checker = round_trip_of(source)
+    if checker is None:
+        typer.echo(
+            f"✗ {source.id}: Whisper cannot hear its language (nor a macrolanguage of it)",
+            err=True,
+        )
+        raise typer.Exit(code=1)
+    counts = check_course(course_dir, units, voices, checker, written, unchecked=unchecked)
     by_status = dict(sorted(counts.items()))
     typer.echo(f"✓ {source.id}: {sum(counts.values())} clips checked {by_status}")
 

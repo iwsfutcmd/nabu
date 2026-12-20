@@ -31,7 +31,8 @@ from pathlib import Path
 
 COURSE = "bar"
 # The Whisper round trip (ADR 0060): off where Whisper cannot read the language (bar: it writes
-# Standard German, ADR 0156).
+# Standard German, ADR 0156). Where Whisper has no such language at all (grc), generate skips the
+# check by itself and says so (#360).
 CHECK = False
 # Word timings for every clip without them, once generated (OmniVoice, Navoiy, Piper give none).
 ALIGN = True
