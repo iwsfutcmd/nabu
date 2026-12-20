@@ -57,14 +57,13 @@ const NAMED: readonly (readonly [string, string | undefined, string, readonly st
   // Typed into Persian: the sentence only once answered.
   ["fa", undefined, "translate-type.l1-l2:s.5", [], ["lexeme:na", "lexeme:mamnun"]],
   ["fa", undefined, "translate-tap.l1-l2:s.6", ["lexeme:budan|form:Tense=Pres;VerbForm=Fin", "lexeme:1sg", "lexeme:va", "lexeme:kheyli", "lexeme:maryam", "lexeme:salam"], []],
-  // Akamning ismi Bobur. with akamning marked: its tile is aka's lemma beside the parts offered, the endings among them.
+  // Bu opam. with opam marked: its tile is opa's lemma beside the parts offered, the possessive among them.
   // A word in the nominative is seen in that form since uz merges (its zero is folded into its values: docs/rules/uz.md).
-  ["uz", "uz-Latn/standard", "whole-parts:s.family.12", ["lexeme:aka", "lexeme:poss-1sg", "lexeme:gen", "lexeme:ism|form:Case=Nom", "lexeme:poss-3", "lexeme:bobur|form:Case=Nom", "lexeme:kitob", "lexeme:oqituvchi"], []],
-  // Ismingiz nima? with ismingiz marked: the tile is ism's lemma, the possessive offered beside other words.
-  ["uz", "uz-Latn/standard", "whole-parts:s.26", ["lexeme:ism|form:Case=Nom", "lexeme:poss-2", "lexeme:nima|form:Case=Nom", "lexeme:kitob", "lexeme:ism", "lexeme:talaba"], []],
+  ["uz", "uz-Latn/standard", "whole-parts:s.family.6", ["lexeme:bu|form:Case=Nom", "lexeme:opa|form:Case=Nom", "lexeme:poss-1sg", "lexeme:oila", "lexeme:opa", "lexeme:oqituvchi"], []],
   // A heard word's written options are on the card.
-  ["uz", "uz-Latn/standard", "listen-select:lexeme:ha", ["lexeme:oqituvchi", "lexeme:salom", "lexeme:ha"], []],
-  ["uz", "uz-Latn/standard", "complete-translation:s.5", ["lexeme:rahmat"], ["lexeme:yoq"]],
+  ["uz", "uz-Latn/standard", "listen-select:lexeme:ha", ["lexeme:aziz", "lexeme:mana", "lexeme:ha"], []],
+  // Salom, Aziz! with salom left out.
+  ["uz", "uz-Latn/standard", "complete-translation:s.6", ["lexeme:aziz|form:Case=Nom"], ["lexeme:salom"]],
   // Reading cards: the sentence; its options are readings, never displayed.
   ["yue", undefined, "char-read:s.5:拜拜", ["lexeme:拜拜"], []],
   ["yue", undefined, "transform:s.17.c3-老師", ["lexeme:我", "lexeme:pl", "lexeme:係", "lexeme:學生"], ["lexeme:老師"]],

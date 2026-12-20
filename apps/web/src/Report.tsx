@@ -6,7 +6,9 @@
  *   speech the device scored (ADR 0052): it counts that way for the learner at once;
  * - "This should have been wrong" only after a lenient grade (the caller decides which);
  * - "This sentence is wrong", "This word is wrong", or "One of these is wrong" (match-the-pairs, which
- *   asks which word next) for what the card was built from (ADR 0051, 0057).
+ *   asks which word next) for what the card was built from (ADR 0051, 0057);
+ * - "The changed sentence is wrong" on a card asking a sentence the rules composed (ADR 0171): a swap
+ *   can make a right sentence wrong, and only this reaches the composed sentence itself.
  *
  * A report is a choice two steps away, never a line under every verdict that reads like one.
  */
@@ -67,9 +69,12 @@ export const ReportButton = ({ claim, spoken, claimed, onClaim, correcting, onSe
   const published = useReportsPublic();
   const [choosing, setChoosing] = useState(false);
   const [target, setTarget] = useState<Correctable | undefined>(undefined);
-  const targets = correcting?.targets ?? [];
+  const all = correcting?.targets ?? [];
+  // A composed sentence (ADR 0171) is an option of its own beside its source's.
+  const targets = all.filter((c) => c.kind !== "composed");
+  const composed = all.find((c) => c.kind === "composed");
   const [first] = targets;
-  if (claim === undefined && first === undefined) return null;
+  if (claim === undefined && first === undefined && composed === undefined) return null;
   // A correction still open (ADR 0115): one the course took up or moved past leaves a new one to start afresh.
   const previousOf = (c: Correctable): SentenceReported | undefined => (correcting === undefined ? undefined : openCorrection(correcting.course, correcting.corrections, c.item, c.step));
   const several = targets.length > 1;
@@ -116,6 +121,19 @@ export const ReportButton = ({ claim, spoken, claimed, onClaim, correcting, onSe
                       data-item={several ? undefined : first.item}
                     >
                       {t.format(correction)}
+                    </Button>
+                  )}
+                  {composed !== undefined && (
+                    <Button
+                      className={styles.reportOption}
+                      onPress={() => {
+                        close();
+                        setTarget(composed);
+                      }}
+                      data-action="mark-composed"
+                      data-item={composed.item}
+                    >
+                      {t.format(previousOf(composed) !== undefined ? "corrections.edit" : "corrections.mark.composed")}
                     </Button>
                   )}
                 </div>

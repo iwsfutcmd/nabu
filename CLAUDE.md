@@ -596,7 +596,7 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
 - With `composed: true` the compiler ships sentences the rules make by swapping a subject (`nabu.compiler.composed`, as
   `nabu compose`), kept only where every orthography makes it, nothing untaught is needed, no authored sentence has its
   text, and its accept set takes it. Provenance `generated:compose@1`. Release builds keep grammatical swaps, and
-  lexical ones only while the course's read sample holds (composed-review.yaml via `nabu review apply`/`sample`).
+  lexical ones only while the course's read sample holds (composed-review.yaml via `nabu review apply`/`sample`/`reject`: 20 read as still composed, no rejection standing; ADR 0184).
 - Templates `transform` and `compose-gloss` (`composedFrom`; no clip; `composedExclusions`). They are part-typed
   (`PART_TYPED`): never a sentence's typing slot.
 - A word the composer makes that the course never writes needs its bound lexemes' order in the rules (`on.outside`);

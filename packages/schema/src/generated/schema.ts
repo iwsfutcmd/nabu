@@ -1096,6 +1096,7 @@ export interface NabuSchemaIndex {
   readonly ImageAsset: ImageAsset;
   readonly ComposedReview: ComposedReview;
   readonly ComposedSignOff: ComposedSignOff;
+  readonly ComposedRejection: ComposedRejection;
   readonly Corrections: Corrections;
   readonly TokenReading: TokenReading;
   readonly CorrectedForm: CorrectedForm;
@@ -3052,7 +3053,7 @@ export interface ImageAsset {
   readonly source?: string;
 }
 /**
- * A course's read sample of composed sentences (ADR 0171, Rulings of 2026-12-15): courses/<id>/composed-review.yaml, written by `nabu review apply` from sign-offs of kind composed, never by hand. A release build keeps the course's lexical swaps only while this sample holds: it signs off at least one lexical swap, and every sentence it names is still composed as it was read.
+ * A course's read sample of composed sentences (ADR 0171, Rulings of 2026-12-15; ADR 0184): courses/<id>/composed-review.yaml, written by `nabu review apply` from sign-offs of kind composed and by `nabu review reject`, never by hand. A release build keeps the course's lexical swaps only while this sample holds: at least 20 of its sign-offs are lexical swaps still composed as they were read (an entry no longer composed so is dropped, not counted), and no rejection names a sentence still composed as it was read.
  *
  * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
  * via the `definition` "ComposedReview".
@@ -3063,6 +3064,10 @@ export interface ComposedReview {
    */
   readonly course: string;
   readonly signoffs: readonly ComposedSignOff[];
+  /**
+   * Composed sentences a reviewer read and found ungrammatical (ADR 0184): kept, never deleted. One still composed as it was read keeps the course's lexical swaps out of a release until the rules or the composer change it.
+   */
+  readonly rejections?: readonly ComposedRejection[];
 }
 /**
  * One composed sentence a reviewer read and found right, as it was shown.
@@ -3084,6 +3089,28 @@ export interface ComposedSignOff {
    */
   readonly reviewedBy: string;
   readonly reviewedAt: string;
+}
+/**
+ * One composed sentence a reviewer read and found wrong (ungrammatical; an absurd sentence is not wrong), as it was shown, and why.
+ *
+ * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
+ * via the `definition` "ComposedRejection".
+ */
+export interface ComposedRejection {
+  /**
+   * The composed sentence's id.
+   */
+  readonly item: string;
+  /**
+   * sha256 of what the reviewer saw (composedSignoffText). The rejection blocks while the build composes the same; once it composes otherwise (or not at all), it is lifted.
+   */
+  readonly shown: string;
+  readonly reviewedBy: string;
+  readonly reviewedAt: string;
+  /**
+   * What is ungrammatical, for whoever fixes the rules.
+   */
+  readonly reason: string;
 }
 /**
  * Corrections to course content (ADR 0051): a learner marks a sentence or a story line as incorrect and says what it should be. The app records a sentence_reported event; the server queues it for review; `nabu corrections apply` writes reviewed corrections into the course source.
@@ -4780,7 +4807,7 @@ export interface RootClass {
   };
 }
 /**
- * One stem template: a pattern's allomorph (ADR 0145). Digits are the base's radicals; {past} and {present} the short vowel signs of the vowels its Form leaves open, {long past} and {long present} their long vowels (the notation's); everything else is the pattern's own. It fits a base of its Form and class whose radical `radical` is in `in` and whose `vowels` are these, where it says so.
+ * One stem template: a pattern's allomorph (ADR 0145). Digits are the base's radicals; {past} and {present} the short vowel signs of the vowels its Form leaves open, {long past} and {long present} their long vowels (the notation's); everything else is the pattern's own. It fits a base of its Form and class whose radical `radical` is in `in` and whose `vowels` are these, where it says so. It has a `template`, or it is `none`.
  *
  * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
  * via the `definition` "Stem".
@@ -4802,7 +4829,11 @@ export interface Stem {
    */
   readonly lacks?: readonly string[];
   readonly context?: Slug7;
-  readonly template: string;
+  readonly template?: string;
+  /**
+   * true: where it fits, the base has no such stem and the word cannot be made (a gap, as an allomorph's `none`: apc's hollow Form I verbs have no passive participle, Kline 2022 p. 140). It wins as a template would, so a stem choice never falls back past it to its next id; core `realise` gives no-rule, so no paradigm, atom or gate asks the cell. No `template` or `branch`.
+   */
+  readonly none?: true;
   readonly branch?: Branch;
   readonly notes?: {
     readonly [k: string]: string;
@@ -7454,6 +7485,10 @@ export interface BesideWriting {
    * Taking it, an enclitic word stands as a word of its own: neither it nor the words beside it read it as enclitic (grc ἔστι). Such an entry reads no word's `enclitic`.
    */
   readonly orthotone?: boolean;
+  /**
+   * The word written without this variation is right too: a reverse set the gate builder writes takes the line so written as well (grc's elision: ἀλλὰ ἐγώ beside ἀλλ’ ἐγώ; the owner, 2026-12-20, #339).
+   */
+  readonly optional?: true;
   /**
    * A regular expression the word's own spelling matches (searched; the word and the pattern both decomposed, NFD: a mark stands apart from its letter).
    */

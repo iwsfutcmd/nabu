@@ -23,6 +23,7 @@ from nabu.schema.models import (
     BundleComposed,
     BundleScenario,
     BundleUnit,
+    ComposedRejection,
     ComposedReview,
     ComposedSignOff,
     Provenance,
@@ -350,47 +351,81 @@ def test_a_grammatical_swap_goes_with_its_sentence_unread(core_cli: CoreCli) -> 
 
 
 def test_a_lexical_swap_waits_for_a_signed_off_sample(core_cli: CoreCli) -> None:
-    """ADR 0171 (the owner, 2026-12-15, answer C): a lexical swap ships only once a read sample of
-    the course's lexical swaps has been signed off, and only while the sample still says what was
-    read; a grammatical swap ships either way."""
+    """ADR 0171 (the owner, 2026-12-15, answer C) and ADR 0184 (2026-12-20, #135): a lexical swap
+    ships only once at least 20 lexical swaps are signed off as the build still composes them; a
+    stale sign-off is dropped, not counted; a rejection still composed as read blocks; a
+    grammatical swap ships either way."""
     _diags, compiled = compiled_course(core_cli, "apc")
     assert compiled is not None
     with_composed, composed = _with_composed(compiled, ("grammatical", "lexical"))
     kept = with_composed.units[0].sentences[0].id
+    # Twenty-one more lexical swaps of the kept sentence, to read.
+    more = [_composed(f"{kept}.c{n}-x", kept, "lexical") for n in range(2, 23)]
+    unit = with_composed.units[0]
+    with_composed = replace(
+        with_composed,
+        units=[
+            unit.model_copy(update={"composed": [*(unit.composed or []), *more]}),
+            *with_composed.units[1:],
+        ],
+    )
     grammatical = [f"{kept}.c1-grammatical"]
-    both = [*grammatical, f"{kept}.c1-lexical"]
+    lexical_ids = [f"{kept}.c1-lexical", *(c.id for c in more)]
 
     def shipped(review: ComposedReview | None) -> tuple[list[str], ReleaseReport]:
         out, report = release(replace(with_composed, composed_review=review))
         return [c.id for u in out.units for c in u.composed or []], report
 
+    def read(c: BundleComposed) -> tuple[BundleComposed, str]:
+        return c, fingerprint(composed_text(c))
+
     # No sample: no lexical swap.
     ids, report = shipped(None)
-    assert ids == grammatical
-    assert report.dropped["composed (lexical)"] == 2
-    # A sample of one lexical swap, read as the build composes it: every lexical swap of a kept
-    # sentence ships, the one read and the ones not.
+    assert ids == grammatical and not report.lexical
+    assert report.dropped["composed (lexical)"] == 23
+    # One lexical swap read is no longer enough; nineteen are not either.
     lexical = composed[3]
     assert lexical.swap.kind == "lexical"
-    ids, report = shipped(_review((lexical, fingerprint(composed_text(lexical)))))
-    assert ids == both
-    assert report.kept["composed (lexical)"] == 1 and not report.stale
-    # A sample of grammatical swaps alone is no sample of lexical ones.
+    assert shipped(_review(read(lexical)))[0] == grammatical
+    nineteen = [read(c) for c in more[:18]] + [read(lexical)]
+    ids, report = shipped(_review(*nineteen))
+    assert ids == grammatical and report.signed == 19
+    # Twenty: every lexical swap of a kept sentence ships, read or not.
+    twenty = [*nineteen, read(more[18])]
+    ids, report = shipped(_review(*twenty))
+    assert sorted(ids) == sorted([*grammatical, *lexical_ids])
+    assert report.lexical and report.signed == 20 and not report.stale
+    # Grammatical swaps do not count toward it.
     gram = composed[0]
-    assert shipped(_review((gram, fingerprint(composed_text(gram)))))[0] == grammatical
-    # A sample that names a sentence the build no longer composes as it was read, or no longer
-    # composes at all, holds no more: read it again.
-    ids, report = shipped(
-        _review((lexical, fingerprint(composed_text(lexical))), (gram, fingerprint("other")))
-    )
-    assert ids == grammatical and report.stale == [gram.id]
-    ids, report = shipped(
-        _review(
-            (lexical, fingerprint(composed_text(lexical))),
-            (_composed("s.gone.c1-x", "s.gone", "lexical"), "0" * 64),
+    assert shipped(_review(*nineteen, read(gram)))[0] == grammatical
+    # A stale sign-off (composed otherwise now, or gone) is dropped and the rest counted.
+    gone = _composed("s.gone.c1-x", "s.gone", "lexical")
+    ids, report = shipped(_review(*twenty, (more[19], fingerprint("other")), (gone, "0" * 64)))
+    assert len(ids) == 23 and report.stale == [more[19].id, gone.id] and report.signed == 20
+    ids, report = shipped(_review(*twenty[:-1], (more[18], fingerprint("other"))))
+    assert ids == grammatical and report.signed == 19
+
+    # A rejection still composed as it was read blocks; one composed otherwise now is lifted.
+    def rejected(c: BundleComposed, shown: str) -> ComposedReview:
+        r = _review(*twenty)
+        return r.model_copy(
+            update={
+                "rejections": [
+                    ComposedRejection(
+                        item=c.id,
+                        shown=shown,
+                        reviewedBy="human:ben",
+                        reviewedAt="2026-12-20",
+                        reason="ungrammatical",
+                    )
+                ]
+            }
         )
-    )
-    assert ids == grammatical and report.stale == ["s.gone.c1-x"]
+
+    ids, report = shipped(rejected(more[20], fingerprint(composed_text(more[20]))))
+    assert ids == grammatical and report.rejected == [more[20].id]
+    ids, report = shipped(rejected(more[20], fingerprint("as it was")))
+    assert len(ids) == 23 and not report.rejected
 
 
 def test_a_script_track_alone_makes_no_release_and_may_teach_letters_alone(

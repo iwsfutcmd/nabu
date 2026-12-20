@@ -1072,6 +1072,30 @@ class ComposedSignOff(BaseModel):
     reviewedAt: Annotated[str, Field(pattern="^[0-9]{4}-[0-9]{2}-[0-9]{2}$")]
 
 
+class ComposedRejection(BaseModel):
+    """
+    One composed sentence a reviewer read and found wrong (ungrammatical; an absurd sentence is not wrong), as it was shown, and why.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    item: Annotated[str, Field(description="The composed sentence's id.", min_length=1)]
+    shown: Annotated[
+        str,
+        Field(
+            description="sha256 of what the reviewer saw (composedSignoffText). The rejection blocks while the build composes the same; once it composes otherwise (or not at all), it is lifted.",
+            pattern="^[0-9a-f]{64}$",
+        ),
+    ]
+    reviewedBy: Annotated[str, Field(pattern="^human:[^\\s@]+$")]
+    reviewedAt: Annotated[str, Field(pattern="^[0-9]{4}-[0-9]{2}-[0-9]{2}$")]
+    reason: Annotated[
+        str, Field(description="What is ungrammatical, for whoever fixes the rules.", min_length=1)
+    ]
+
+
 class Corrections(BaseModel):
     """
     Corrections to course content (ADR 0051): a learner marks a sentence or a story line as incorrect and says what it should be. The app records a sentence_reported event; the server queues it for review; `nabu corrections apply` writes reviewed corrections into the course source.
@@ -5269,7 +5293,7 @@ class MergeOn(BaseModel):
 
 class ComposedReview(BaseModel):
     """
-    A course's read sample of composed sentences (ADR 0171, Rulings of 2026-12-15): courses/<id>/composed-review.yaml, written by `nabu review apply` from sign-offs of kind composed, never by hand. A release build keeps the course's lexical swaps only while this sample holds: it signs off at least one lexical swap, and every sentence it names is still composed as it was read.
+    A course's read sample of composed sentences (ADR 0171, Rulings of 2026-12-15; ADR 0184): courses/<id>/composed-review.yaml, written by `nabu review apply` from sign-offs of kind composed and by `nabu review reject`, never by hand. A release build keeps the course's lexical swaps only while this sample holds: at least 20 of its sign-offs are lexical swaps still composed as they were read (an entry no longer composed so is dropped, not counted), and no rejection names a sentence still composed as it was read.
     """
 
     model_config = ConfigDict(
@@ -5278,6 +5302,12 @@ class ComposedReview(BaseModel):
     )
     course: Annotated[str, Field(description="The course id.", pattern="^[a-z][a-z0-9-]*$")]
     signoffs: list[ComposedSignOff]
+    rejections: Annotated[
+        list[ComposedRejection] | None,
+        Field(
+            description="Composed sentences a reviewer read and found ungrammatical (ADR 0184): kept, never deleted. One still composed as it was read keeps the course's lexical swaps out of a release until the rules or the composer change it."
+        ),
+    ] = None
 
 
 class SourceToken(BaseModel):
@@ -5564,7 +5594,7 @@ class Notation(BaseModel):
 
 class Stem(BaseModel):
     """
-    One stem template: a pattern's allomorph (ADR 0145). Digits are the base's radicals; {past} and {present} the short vowel signs of the vowels its Form leaves open, {long past} and {long present} their long vowels (the notation's); everything else is the pattern's own. It fits a base of its Form and class whose radical `radical` is in `in` and whose `vowels` are these, where it says so.
+    One stem template: a pattern's allomorph (ADR 0145). Digits are the base's radicals; {past} and {present} the short vowel signs of the vowels its Form leaves open, {long past} and {long present} their long vowels (the notation's); everything else is the pattern's own. It fits a base of its Form and class whose radical `radical` is in `in` and whose `vowels` are these, where it says so. It has a `template`, or it is `none`.
     """
 
     model_config = ConfigDict(
@@ -5598,7 +5628,13 @@ class Stem(BaseModel):
             description="The token's context it holds in, as a rewrite's `when` reads it (hbo's pausal stems: the vowel before a vowel ending kept, JM § 32d); more specific than a template without one."
         ),
     ] = None
-    template: Annotated[str, Field(min_length=1)]
+    template: Annotated[str | None, Field(min_length=1)] = None
+    none: Annotated[
+        Literal[True] | None,
+        Field(
+            description="true: where it fits, the base has no such stem and the word cannot be made (a gap, as an allomorph's `none`: apc's hollow Form I verbs have no passive participle, Kline 2022 p. 140). It wins as a template would, so a stem choice never falls back past it to its next id; core `realise` gives no-rule, so no paradigm, atom or gate asks the cell. No `template` or `branch`."
+        ),
+    ] = None
     branch: Annotated[
         Branch | None,
         Field(
@@ -6902,6 +6938,12 @@ class BesideWriting(BaseModel):
         bool | None,
         Field(
             description="Taking it, an enclitic word stands as a word of its own: neither it nor the words beside it read it as enclitic (grc ἔστι). Such an entry reads no word's `enclitic`."
+        ),
+    ] = None
+    optional: Annotated[
+        Literal[True] | None,
+        Field(
+            description="The word written without this variation is right too: a reverse set the gate builder writes takes the line so written as well (grc's elision: ἀλλὰ ἐγώ beside ἀλλ’ ἐγώ; the owner, 2026-12-20, #339)."
         ),
     ] = None
     matches: Annotated[
