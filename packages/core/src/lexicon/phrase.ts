@@ -601,11 +601,15 @@ export const findHeads = (lang: CompiledLanguage, words: readonly PhraseWord[], 
       (role.on === undefined ? [] : [role.on, ...(role.on.or ?? [])]).some((c) => {
         if (c.drop === undefined || c.rel !== rel || (c.pos !== undefined && (hostPos === undefined || !c.pos.some((p) => p === hostPos)))) return false;
         if (Object.entries(c.has ?? {}).some(([f, v]) => !fitsValue(values[f], v))) return false;
-        const where = c.drop === true ? {} : (c.drop.where ?? {});
-        return Object.entries(where).every(([f, v]) => {
-          const to = c.marks?.[f];
-          return to === undefined || values[to] === undefined || fitsValue(values[to], v);
-        });
+        // A list (mr's drop: a personal pronoun, or the distal तो) fits where any one of its entries does.
+        const where = c.drop === true ? undefined : c.drop.where;
+        const wheres: readonly UdFeatures[] = where === undefined ? [{}] : isFeatureList(where) ? where : [where];
+        return wheres.some((one) =>
+          Object.entries(one).every(([f, v]) => {
+            const to = c.marks?.[f];
+            return to === undefined || values[to] === undefined || fitsValue(values[to], v);
+          }),
+        );
       }),
     );
   };
