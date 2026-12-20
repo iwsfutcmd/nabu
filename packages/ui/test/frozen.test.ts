@@ -12,7 +12,7 @@ import { describe, expect, it } from "vitest";
 const FROZEN = resolve(import.meta.dirname, "../src/data/frozen/bundles");
 const ROOT = resolve(import.meta.dirname, "../../..");
 const numberingSystems = JSON.parse(readFileSync(join(ROOT, "packages/i18n/src/generated/numbering-systems.json"), "utf8")) as Record<string, string>;
-const REFREEZE = "the frozen courses are older than this build reads: run `pnpm bundles`, then `node scripts/freeze-data.ts` in packages/ui, and update the visual baselines in the pinned image";
+const REFREEZE = "the frozen courses are older than this build reads: run `pnpm bundles`, then `node scripts/freeze-data.ts` in packages/ui, and update the visual baselines in the pinned image (or `--restamp`, where the new format adds only what frozen units leave out)";
 
 describe("frozen courses for the debug pages' stories (#403)", () => {
   const courses = readdirSync(FROZEN);

@@ -131,6 +131,8 @@ const FOUND = [
   ["two-coffees", "我 要 兩 杯 咖啡", "a measure word onto its noun"],
   ["two-nouns", "呢,*個 人 係 我 嘅 同事", "個 onto 人 or 同事: unsettled, stated in the course"],
   ["stated", "嗰,*架 係 邊,*架>4:clf 巴士", "嗰架 stands alone beside 邊架, stated: unsettled"],
+  ["frame-obj", "我 想 飲 咖啡", "咖啡 the object of 飲 by its frame (ADR 0186)"],
+  ["frame-rain", "聽日 會 落 雨", "雨 the object of 落 by its frame (ADR 0186)"],
 ] as const;
 for (const [id, spec, why] of FOUND) {
   const words = parsePhrase(spec);
@@ -152,7 +154,9 @@ out += `
 
 A composed sentence may put another noun in a noun's place (core \`putsAt\`, ADR 0171 amendment, #98). Its classifier
 is governed by lexeme (\`listed\`): where the noun put in does not take the classifier, the classifier becomes the
-first the noun lists (一隻貓 → 一本書, reported as a word changed), and a noun that lists none is not put in. Each row
+first the noun lists (一隻貓 → 一本書, reported as a word changed), and a noun that lists none is not put in. A verb's
+\`frame\` (ADR 0186, REVIEW) names the semantic classes each of its slots expects: a noun put in that has classes and
+none of them is marked absurd (我想飲雞), never refused; only a frame's grammatical slots refuse. Each row
 is a phrase, the noun at the place named, and the nouns offered.
 
 | phrase | offered | the puts |
@@ -161,13 +165,15 @@ is a phrase, the noun at the place named, and the nouns offered.
 const PUTS = [
   ["one-cat", "我 有 一 隻>5:clf 貓", 5, ["lexeme:狗", "lexeme:書", "lexeme:錢"], "狗 keeps 隻, 書 takes 本, 錢 lists none"],
   ["this-cat", "呢,*隻>2:clf 貓 好 高", 2, ["lexeme:書", "lexeme:咖啡"], "the classifier written with its demonstrative changes with it"],
+  ["drink", "我 想 飲 咖啡>3:obj", 4, ["lexeme:茶", "lexeme:雞"], "茶 is a drink; 雞 is put in but marked absurd: 飲's object expects a drink (ADR 0186)"],
+  ["rain", "聽日 會 落 雨>3:obj", 4, ["lexeme:日"], "日 put in for 雨 is marked absurd: 落's object expects weather or a place (ADR 0186)"],
 ] as const;
 for (const [id, spec, n, offered, why] of PUTS) {
   const words = parsePhrase(spec);
   const r = putsAt(lang.value, words, n, offered, { spellings: false });
-  const shown = r.ok ? r.value.map((x) => ({ lexeme: x.lexeme, words: x.words.map((w) => ({ n: w.n, added: w.added, removed: w.removed, realisation: { form: w.realisation.form } })) })) : [];
+  const shown = r.ok ? r.value.map((x) => ({ lexeme: x.lexeme, ...(x.absurd === true && { absurd: true }), words: x.words.map((w) => ({ n: w.n, added: w.added, removed: w.removed, realisation: { form: w.realisation.form } })) })) : [];
   vectors.push({ id: `phrase-puts/yue/${id}`, op: "phrase-puts", args: { lang: "yue", words, n, lexemes: offered, spellings: false }, expected: r.ok ? { ok: true, value: shown } : { ok: false, error: r.error }, note: `${id}: ${why}.` });
-  const text = !r.ok ? `✗ ${r.error.kind}` : r.value.length === 0 ? "none" : r.value.map((x) => spelled(x.words)).join("<br>");
+  const text = !r.ok ? `✗ ${r.error.kind}` : r.value.length === 0 ? "none" : r.value.map((x) => `${spelled(x.words)}${x.absurd === true ? " (absurd)" : ""}`).join("<br>");
   out += `| ${id}: ${why} | ${offered.map((o) => `\`${short(o)}\``).join(", ")} | ${text} |\n`;
 }
 
