@@ -158,7 +158,7 @@ labels:
 - {feats: {Aspect: Perf, Gender: Masc, Number: Sing, Person: '2'}, gloss: {en: '-t: you (past, to a man)'}, notes: {en: 'shu 3melt? What did you do? Spelled like ''I'': re7t, 3melt.'}, was: 'form:past-2ms'}
 - {feats: {Aspect: Perf, Gender: Masc, Number: Sing, Person: '3'}, gloss: {en: 'he (past): the bare verb'}, notes: {en: 'ra7: he went; akal: he ate.'}, was: 'form:past-3ms'}
 - {feats: {Aspect: Perf, Gender: Fem, Number: Sing, Person: '3'}, gloss: {en: '-et: she (past)'}, notes: {en: 'ra7et: she went; kenet: she was. Arabic script: ت at the end (راحت).'}, was: 'form:past-3fs'}
-- {feats: {Aspect: Part, Voice: Pass}, gloss: {en: 'passive participle: done to it (maftou7, open; maksour, broken; msakkar, shut)'}, notes: {en: 'Form I: ma- and a long u (fata7 gives maftou7, kasar maksour); Form II: m- and an a before the last letter (sakkar gives msakkar). It agrees as an adjective does: maftou7a, maftou7in (Kline p. 139-142).'}}
+- {feats: {Aspect: Part, Voice: Pass}, gloss: {en: 'passive participle: done to it (maftou7, open; maksour, broken; msakkar, shut)'}, notes: {en: 'Form I: ma- and a long u (fata7 gives maftou7, kasar maksour); Form II: m- and an a before the last letter (sakkar gives msakkar). A hollow Form I verb (2al, shef) has none, and Form VII''s is its active participle (mnkeser). It agrees as an adjective does: maftou7a, maftou7in (Kline p. 139-143).'}}
 - {feats: {Aspect: Perf, Number: Plur, Person: '1'}, gloss: {en: '-na: we (past)'}, notes: {en: 're7na: we went; akalna: we ate.'}, was: 'form:past-1pl'}
 - {feats: {Aspect: Perf, Gender: Fem, Number: Sing, Person: '2'}, gloss: {en: '-ti: you (past, to a woman)'}, notes: {en: 're7ti: you went; kenti: you were.'}, was: 'form:past-2fs'}
 - {feats: {Aspect: Perf, Number: Plur, Person: '2'}, gloss: {en: '-to: you (past, to several people)'}, notes: {en: 're7to: you went; akalto: you ate. Arabic script: توا (رحتوا).'}, was: 'form:past-2pl'}
@@ -311,6 +311,7 @@ stems:
 - {id: participle, form: I, class: defective, template: "1\u065cا2ِي", branch: defective}  # meshe, 7eke, 2are (Kline p. 123, img)
 - {id: passive, form: I, template: "مَ1ْ2ُو3"}  # maktoub, maksour, ma3rouf; a doubled verb's radicals apart: ma7boub, ma7tout (Kline p. 139-140)
 - {id: passive, form: I, class: defective, template: "مَ1ْ2ِي", branch: defective}  # mashwe, ma7ke (Kline p. 140-141)
+- {id: passive, form: I, class: hollow, none: true}  # a gap: a hollow Form I verb has no passive participle; Form VII's is said instead (Kline p. 140; the owner on #445, 2026-12-20: no transitivity condition, every other Form I verb has one). REVIEW
 - {id: perfect, form: II, template: "1َ2َّ3"}  # jarrab, fakkar, wa22af
 - {id: perfect, form: II, class: defective, template: "1َ2َّى"}  # ghanna
 - {id: imperfect, form: II, template: "1َ2ِّ3"}  # yjarreb, yfakker, ywa22ef
@@ -321,6 +322,11 @@ stems:
 - {id: perfect, form: III, radical: 1, in: "{BACK}", template: "1َا2َ3"}  # 7afaZ (Kline p. 84)
 - {id: imperfect, form: III, template: "1\u065cا2ِ3"}  # ysefir (Kline p. 83)
 - {id: imperfect, form: III, radical: 1, in: "{BACK}", template: "1َا2ِ3"}  # y7afiz (Kline p. 84)
+# Form VII (Kline p. 89-91, 127-128, 143; REVIEW). No passive stem: its passive participle is its active one (Kline
+# p. 143), as `pass` selects `passive` and falls back to the `participle` that `ptcp` before it selected.
+- {id: perfect, form: VII, template: "اِنْ1َ2َ3"}  # nkasar (Kline p. 90), alef written as in Form VIII's eshta8al
+- {id: imperfect, form: VII, template: "نْ1ِ2ِ3"}  # yenkeser (Kline p. 90; he gives yenkatab beside it: the present's vowels vary)
+- {id: participle, form: VII, template: "مِنْ1ِ2ِ3"}  # menfe3el: mnkeser, mnfete7 (Kline p. 127-128)
 - {id: perfect, form: VIII, template: "اِ1ْتَ2َ3"}  # shta8al
 - {id: perfect, form: VIII, class: hollow, template: "ا\u06df1ْت\u065cا3"}  # rte7 (Kline p. 91): no vowel before the cluster, the alef written and not said, as stanna's (REVIEW: the course's eshtara, eshteghel still say it)
 - {id: perfect, form: VIII, class: defective, template: "اِ1ْتَ2َى"}  # shtara
