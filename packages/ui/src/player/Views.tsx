@@ -66,6 +66,7 @@ import {
   useRef,
   useState,
   type JSX,
+  type PointerEvent as ReactPointerEvent,
   type ReactNode,
 } from "react";
 import { Radio, RadioGroup } from "react-aria-components";
@@ -101,6 +102,16 @@ import {
   tileKeys,
   type ViewProps,
 } from "./shared.ts";
+import {
+  dropZone,
+  HOLD_MS,
+  insertionIndex,
+  moveTile,
+  pressStep,
+  previewOrderOf,
+  reorderStep,
+  type DragSource,
+} from "./wordbank-drag.ts";
 
 export interface ViewExtras {
   readonly outcome: Outcome | undefined;
@@ -684,8 +695,9 @@ export const GapFillView = (props: Props<GapFill>): JSX.Element => {
 /**
  * Word bank (§11.6): tap a tile to place it, tap a placed tile to take it back;
  * number keys place tiles (each keeps its number: `tileKeys`) and Backspace takes the last one
- * back; tiles can also be dragged into the answer row. The answer row and bank
- * run in the answer language's direction, and become columns in vertical text.
+ * back; tiles can also be dragged into the answer row, reordered by dragging (or Shift+Arrow
+ * while focused), and dragged back to the bank. The answer row and bank run in the answer
+ * language's direction, and become columns in vertical text.
  */
 /** Where focus goes once the tiles change under it (P10), so it never falls back to the page. */
 type FocusNext =
@@ -693,6 +705,37 @@ type FocusNext =
   | { readonly kind: "placed"; readonly position: number }
   | { readonly kind: "spelled" }
   | { readonly kind: "check" };
+
+interface ActiveDrag {
+  readonly tile: number;
+  readonly source: DragSource;
+  /** Preview insertion index among non-dragged tiles, or null when outside / over the bank. */
+  readonly targetIndex: number | null;
+  /** Placed tile hovering over the bank to be returned. */
+  readonly returning: boolean;
+  /** Dragged tile is over the answer row drop target. */
+  readonly overAnswer: boolean;
+}
+
+interface DragSession {
+  readonly pointerId: number;
+  readonly pointerType: string;
+  readonly tile: number;
+  readonly source: DragSource;
+  readonly startX: number;
+  readonly startY: number;
+  readonly grabFracX: number;
+  readonly grabFracY: number;
+  x: number;
+  y: number;
+  /** A finger has rested on the tile for `HOLD_MS` (touch only): it may drag. */
+  held: boolean;
+  holdTimer: ReturnType<typeof setTimeout> | undefined;
+  active: boolean;
+  targetIndex: number | null;
+  returning: boolean;
+  overAnswer: boolean;
+}
 
 /**
  * The answer row and the bank of tiles (translate-tap, listen-tap, story-arrange, word-write).
@@ -719,12 +762,22 @@ const WordBank = ({
   const t = useTranslator();
   const number = new Intl.NumberFormat(t.formattingLocale);
   const removeHint = useId();
+  const reorderHint = useId();
   const region = useRef<HTMLDivElement>(null);
+  const overlayRef = useRef<HTMLDivElement>(null);
+  const ghostRef = useRef<HTMLDivElement>(null);
   const focusNext = useRef<FocusNext | null>(null);
+  const dragSession = useRef<DragSession | null>(null);
+  const dragCleanup = useRef<(() => void) | null>(null);
+  const suppressClick = useRef(false);
+  const [drag, setDrag] = useState<ActiveDrag | null>(null);
+  // A tile moved by Shift+Arrow, said by the status line (a screen reader hears the move).
+  const [moved, setMoved] = useState<{ readonly n: number; readonly position: number } | null>(null);
   const order = props.draft.tag === "tiles" ? props.draft.order : [];
   const placed = new Set(order);
   const answerProfile = useOrthography(ex.canonical.orthography);
   const intoTarget = ex.template !== "translate-tap.l2-l1";
+  const targetDir = directionOf(ex.canonical.lang);
   // A script that is only ever vertical (Manchu) sets each tile upright on its own (<T>'s
   // `data-vertical`), in rows read left to right as its columns are: a vertical region that wraps
   // its tiles into columns is sized unreliably by browsers, and its tiles overlapped.
@@ -738,6 +791,9 @@ const WordBank = ({
     if (!locked)
       dispatch({ tag: "input", draft: { tag: "tiles", order: next } });
   };
+  // Latest values for window-level pointer listeners attached during a drag.
+  const latest = useRef({ order, locked, spelling, targetDir, mode, set });
+  latest.current = { order, locked, spelling, targetDir, mode, set };
   const has = (selector: string): boolean =>
     document.activeElement !== null &&
     document.activeElement === region.current?.querySelector(selector);
@@ -769,6 +825,235 @@ const WordBank = ({
             : { kind: "placed", position: Math.min(position, order.length - 2) }
           : { kind: "bank", tile };
     set(order.filter((_, p) => p !== position));
+  };
+  const positionGhost = (x: number, y: number, session: DragSession): void => {
+    const overlay = overlayRef.current;
+    const ghost = ghostRef.current;
+    if (overlay === null || ghost === null) return;
+    const overlayRect = overlay.getBoundingClientRect();
+    const ghostRect = ghost.getBoundingClientRect();
+    const tx = x - session.grabFracX * ghostRect.width - overlayRect.left;
+    const ty = y - session.grabFracY * ghostRect.height - overlayRect.top;
+    ghost.style.setProperty("--nabu-drag-x", `${String(tx)}px`);
+    ghost.style.setProperty("--nabu-drag-y", `${String(ty)}px`);
+  };
+  const cancelDrag = (): void => {
+    clearTimeout(dragSession.current?.holdTimer);
+    dragCleanup.current?.();
+    dragCleanup.current = null;
+    dragSession.current = null;
+    setDrag(null);
+  };
+  // A finger resting on a tile would open the context menu (Android) where it lifts the tile.
+  const holdMenu = (e: { preventDefault: () => void }): void => {
+    if (dragSession.current !== null) e.preventDefault();
+  };
+  // A lifted tile follows the finger, not the page: once a drag is under way its touchmoves never
+  // scroll. Registered up front and not passive, so the browser waits for it before it pans.
+  useEffect(() => {
+    const root = region.current;
+    if (root === null) return;
+    const onTouchMove = (e: TouchEvent): void => {
+      if (dragSession.current?.active === true) e.preventDefault();
+    };
+    root.addEventListener("touchmove", onTouchMove, { passive: false });
+    return () => root.removeEventListener("touchmove", onTouchMove);
+  }, []);
+  // Cancel any in-progress drag if the card locks, changes, or unmounts.
+  useEffect(() => {
+    cancelDrag();
+  }, [ex.id]);
+  useEffect(() => {
+    if (locked) cancelDrag();
+  }, [locked]);
+  useEffect(() => () => {
+    clearTimeout(dragSession.current?.holdTimer);
+    dragCleanup.current?.();
+    dragCleanup.current = null;
+    dragSession.current = null;
+  }, []);
+  // Position the floating ghost immediately on the frame it mounts, before paint.
+  useLayoutEffect(() => {
+    const session = dragSession.current;
+    if (drag !== null && session !== null) positionGhost(session.x, session.y, session);
+  }, [drag]);
+  const startDrag = (
+    e: ReactPointerEvent<HTMLButtonElement>,
+    tile: number,
+    source: DragSource,
+    position: number,
+  ): void => {
+    if (locked || !e.isPrimary || e.button !== 0 || dragSession.current !== null) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const clamp01 = (v: number): number => Math.max(0, Math.min(1, v));
+    const session: DragSession = {
+      pointerId: e.pointerId,
+      pointerType: e.pointerType,
+      tile,
+      source,
+      startX: e.clientX,
+      startY: e.clientY,
+      grabFracX: rect.width > 0 ? clamp01((e.clientX - rect.left) / rect.width) : 0.5,
+      grabFracY: rect.height > 0 ? clamp01((e.clientY - rect.top) / rect.height) : 0.5,
+      x: e.clientX,
+      y: e.clientY,
+      held: false,
+      holdTimer: undefined,
+      active: false,
+      targetIndex: source === "placed" ? position : null,
+      returning: false,
+      overAnswer: source === "placed",
+    };
+    dragSession.current = session;
+
+    const updateTarget = (clientX: number, clientY: number, forceSync: boolean): void => {
+      const root = region.current;
+      const answerEl = root?.querySelector<HTMLElement>("[data-answer-row]");
+      const bankEl = root?.querySelector<HTMLElement>("[data-word-bank]");
+      if (answerEl === null || answerEl === undefined || bankEl === null || bankEl === undefined) return;
+      const cur = latest.current;
+      const zone = dropZone(
+        { x: clientX, y: clientY },
+        answerEl.getBoundingClientRect(),
+        bankEl.getBoundingClientRect(),
+        session.source,
+        cur.targetDir,
+        cur.mode,
+      );
+      let nextTarget: number | null = null;
+      let nextReturning = false;
+      let nextOver = false;
+      if (cur.spelling) {
+        nextOver = zone === "answer";
+      } else if (zone === "answer") {
+        const items = [...answerEl.querySelectorAll<HTMLElement>("[data-placed-tile], [data-drag-placeholder]")];
+        const placeholderIdx = items.findIndex(
+          (el) =>
+            el.hasAttribute("data-drag-placeholder") ||
+            (session.source === "placed" && el.getAttribute("data-placed-tile") === String(session.tile)),
+        );
+        const rects = items.map((el) => el.getBoundingClientRect());
+        nextTarget = insertionIndex(
+          rects,
+          { x: clientX, y: clientY },
+          cur.targetDir,
+          cur.mode,
+          placeholderIdx >= 0 ? placeholderIdx : undefined,
+        );
+        nextOver = true;
+      } else if (zone === "bank") {
+        nextReturning = true;
+      }
+      if (
+        forceSync ||
+        session.targetIndex !== nextTarget ||
+        session.returning !== nextReturning ||
+        session.overAnswer !== nextOver
+      ) {
+        session.targetIndex = nextTarget;
+        session.returning = nextReturning;
+        session.overAnswer = nextOver;
+        setDrag({
+          tile: session.tile,
+          source: session.source,
+          targetIndex: nextTarget,
+          returning: nextReturning,
+          overAnswer: nextOver,
+        });
+      }
+    };
+
+    const detach = (): void => {
+      clearTimeout(session.holdTimer);
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerup", onUp);
+      window.removeEventListener("pointercancel", onCancel);
+      window.removeEventListener("keydown", onKeyDown, true);
+    };
+
+    const armSuppressClick = (): void => {
+      suppressClick.current = true;
+      setTimeout(() => {
+        suppressClick.current = false;
+      }, 0);
+    };
+
+    const onMove = (ev: PointerEvent): void => {
+      const s = dragSession.current;
+      if (s === null || ev.pointerId !== s.pointerId) return;
+      s.x = ev.clientX;
+      s.y = ev.clientY;
+      let justActivated = false;
+      if (!s.active) {
+        const step = pressStep(s.pointerType, s.held, Math.hypot(ev.clientX - s.startX, ev.clientY - s.startY));
+        if (step === "wait") return;
+        if (step === "abandon") {
+          // A swipe that started on a tile: the page scrolls, and the tile was never dragged.
+          detach();
+          dragCleanup.current = null;
+          dragSession.current = null;
+          return;
+        }
+        s.active = true;
+        justActivated = true;
+      }
+      positionGhost(ev.clientX, ev.clientY, s);
+      updateTarget(ev.clientX, ev.clientY, justActivated);
+    };
+
+    const onUp = (ev: PointerEvent): void => {
+      const s = dragSession.current;
+      if (s === null || ev.pointerId !== s.pointerId) return;
+      detach();
+      dragCleanup.current = null;
+      dragSession.current = null;
+      if (!s.active) return;
+      armSuppressClick();
+      setDrag(null);
+      const cur = latest.current;
+      if (cur.locked) return;
+      if (cur.spelling) {
+        if (s.overAnswer && !cur.order.includes(s.tile)) cur.set([...cur.order, s.tile]);
+        return;
+      }
+      const next = previewOrderOf(cur.order, s.tile, s.targetIndex);
+      if (next !== cur.order) cur.set(next);
+    };
+
+    const onCancel = (ev: PointerEvent): void => {
+      const s = dragSession.current;
+      if (s === null || ev.pointerId !== s.pointerId) return;
+      detach();
+      dragCleanup.current = null;
+      dragSession.current = null;
+      if (s.active) armSuppressClick();
+      setDrag(null);
+    };
+
+    const onKeyDown = (ev: globalThis.KeyboardEvent): void => {
+      const s = dragSession.current;
+      if (ev.key !== "Escape" || s === null || !s.active) return;
+      ev.preventDefault();
+      ev.stopPropagation();
+      detach();
+      dragCleanup.current = null;
+      dragSession.current = null;
+      setDrag(null);
+    };
+
+    if (session.pointerType === "touch")
+      session.holdTimer = setTimeout(() => {
+        if (dragSession.current !== session) return;
+        // Held: the tile lifts where the finger rests, before it moves.
+        session.held = true;
+        session.active = true;
+        updateTarget(session.x, session.y, true);
+      }, HOLD_MS);
+    dragCleanup.current = detach;
+    window.addEventListener("pointermove", onMove);
+    window.addEventListener("pointerup", onUp);
+    window.addEventListener("pointercancel", onCancel);
+    window.addEventListener("keydown", onKeyDown, true);
   };
   useLayoutEffect(() => {
     const next = focusNext.current;
@@ -806,10 +1091,13 @@ const WordBank = ({
   useShortcuts(
     props,
     (k) => {
+      // A number key or Backspace mid-drag would change the order under the drag: ignored.
+      if (dragSession.current !== null) return;
       const tile = keys.indexOf(k);
       if (tile >= 0) add(tile, "check");
     },
-    () =>
+    () => {
+      if (dragSession.current !== null) return;
       remove(
         order.length - 1,
         has(
@@ -817,7 +1105,8 @@ const WordBank = ({
             ? "[data-spelled-word]"
             : `[data-placed-tile="${order.at(-1) ?? -1}"]`,
         ),
-      ),
+      );
+    },
   );
   const tileRuby = intoTarget ? props.ruby : false;
   // Once answered, a tile of the language being learned is a word to look up (P1): a tap opens its
@@ -831,32 +1120,32 @@ const WordBank = ({
     if (text !== undefined && token !== undefined) glossing?.onTap({ key: tileKey(i), text, token });
   };
   const looked = (i: number): boolean | undefined => (glossable ? glossing?.tapped?.key === tileKey(i) : undefined);
+  const displayOrder = drag !== null && !spelling ? previewOrderOf(order, drag.tile, drag.targetIndex) : order;
   // Every tile alike (ADR 0132): a new word's tile would stand out from the rest by its reading.
   return (
     <ChoiceWords texts={ex.tiles}>
       <div
         ref={region}
         className={styles.target}
-        dir={directionOf(ex.canonical.lang)}
+        dir={targetDir}
         data-target-region=""
         data-writing-mode={mode}
+        data-dragging={drag !== null ? "" : undefined}
       >
         <div
           className={styles.answerRow}
           role="group"
           aria-label={t.format("player.wordbank.answer-label")}
           data-answer-row=""
-          onDragOver={(e) => e.preventDefault()}
-          onDrop={(e) => {
-            e.preventDefault();
-            const i = Number(e.dataTransfer.getData("text/plain"));
-            if (Number.isInteger(i)) add(i, false);
-          }}
+          data-drop-active={drag !== null && drag.overAnswer ? "" : undefined}
         >
           <span id={removeHint} hidden>
             {t.format(
               spelling ? "player.wordbank.remove-last" : "player.wordbank.remove",
             )}
+          </span>
+          <span id={reorderHint} hidden>
+            {t.format("player.wordbank.reorder")}
           </span>
           {spelling && order.length > 0 && (
             <button
@@ -881,25 +1170,63 @@ const WordBank = ({
             </button>
           )}
           {!spelling &&
-            order.map((tileIndex, position) => (
-              <button
-                key={`${tileIndex}`}
-                type="button"
-                className={styles.tile}
-                disabled={locked && !glossable}
-                aria-describedby={locked ? undefined : removeHint}
-                aria-pressed={looked(tileIndex)}
-                data-ink-container="tile"
-                data-placed-tile={tileIndex}
-                onClick={() => (glossable ? lookUp(tileIndex) : remove(position, true))}
-              >
-                <T
-                  text={ex.tiles[tileIndex] as TaggedText}
-                  ruby={tileRuby}
-                  marks={props.marks}
-                />
-              </button>
-            ))}
+            displayOrder.map((tileIndex, position) =>
+              drag !== null && tileIndex === drag.tile ? (
+                <span
+                  key={`${tileIndex}`}
+                  className={`${styles.tile} ${styles.tilePlaceholder}`}
+                  aria-hidden="true"
+                  data-drag-placeholder={tileIndex}
+                >
+                  <span className={styles.tilePlaceholderInner}>
+                    <T
+                      text={ex.tiles[tileIndex] as TaggedText}
+                      ruby={tileRuby}
+                      marks={props.marks}
+                    />
+                  </span>
+                </span>
+              ) : (
+                <button
+                  key={`${tileIndex}`}
+                  type="button"
+                  className={styles.tile}
+                  disabled={locked && !glossable}
+                  aria-describedby={locked ? undefined : `${removeHint} ${reorderHint}`}
+                  aria-pressed={looked(tileIndex)}
+                  data-ink-container="tile"
+                  data-placed-tile={tileIndex}
+                  data-draggable={!locked ? "" : undefined}
+                  onPointerDown={(e) => startDrag(e, tileIndex, "placed", position)}
+                  onContextMenu={holdMenu}
+                  onKeyDown={(e) => {
+                    if (locked || !e.shiftKey || e.altKey || e.ctrlKey || e.metaKey) return;
+                    const delta = reorderStep(e.key, targetDir, mode);
+                    if (delta === 0) return;
+                    const dest = position + delta;
+                    if (dest < 0 || dest >= order.length) return;
+                    e.preventDefault();
+                    focusNext.current = { kind: "placed", position: dest };
+                    set(moveTile(order, position, dest));
+                    setMoved((m) => ({ n: (m?.n ?? 0) + 1, position: dest }));
+                  }}
+                  onClick={() => {
+                    if (suppressClick.current) {
+                      suppressClick.current = false;
+                      return;
+                    }
+                    if (glossable) lookUp(tileIndex);
+                    else remove(position, true);
+                  }}
+                >
+                  <T
+                    text={ex.tiles[tileIndex] as TaggedText}
+                    ruby={tileRuby}
+                    marks={props.marks}
+                  />
+                </button>
+              ),
+            )}
         </div>
         <div
           className={styles.bank}
@@ -924,22 +1251,32 @@ const WordBank = ({
             );
             // A placed tile stays as the same button, hidden (`tileSlot`: unseen, unfocusable, out of
             // the accessibility tree, disabled), so the bank keeps its exact shape and never reflows.
-            const out = placed.has(i);
+            const out = placed.has(i) || (drag?.source === "bank" && drag.tile === i);
+            const returning = drag?.source === "placed" && drag.returning && drag.tile === i;
             return (
               <button
                 key={i}
                 type="button"
                 className={out ? `${styles.tile} ${styles.tileSlot}` : styles.tile}
                 disabled={out || (locked && !glossable)}
-                draggable={!out && !locked}
                 autoFocus={i === remaining[0] && order.length === 0}
                 aria-pressed={out ? undefined : looked(i)}
                 data-ink-container={out ? undefined : "tile"}
                 data-tile={out ? undefined : i}
-                onDragStart={(e) =>
-                  e.dataTransfer.setData("text/plain", String(i))
-                }
-                onClick={() => (glossable ? lookUp(i) : add(i, true))}
+                data-draggable={!out && !locked ? "" : undefined}
+                data-return-slot={returning ? "" : undefined}
+                onPointerDown={(e) => {
+                  if (!out) startDrag(e, i, "bank", -1);
+                }}
+                onContextMenu={holdMenu}
+                onClick={() => {
+                  if (suppressClick.current) {
+                    suppressClick.current = false;
+                    return;
+                  }
+                  if (glossable) lookUp(i);
+                  else add(i, true);
+                }}
               >
                 {tileNumber}
                 <T text={tile} ruby={tileRuby} marks={props.marks} />
@@ -947,6 +1284,29 @@ const WordBank = ({
             );
           })}
         </div>
+        {drag !== null && (
+          <div ref={overlayRef} className={styles.dragOverlay} dir="ltr" aria-hidden="true">
+            <div ref={ghostRef} className={styles.dragGhost} data-drag-ghost={drag.tile}>
+              <div
+                className={`${styles.tile} ${styles.dragGhostTile}`}
+                dir={targetDir}
+                data-writing-mode={mode}
+              >
+                <T text={ex.tiles[drag.tile] as TaggedText} ruby={tileRuby} marks={props.marks} />
+              </div>
+            </div>
+          </div>
+        )}
+        <p className={styles.spokenName} role="status" data-wordbank-moved="">
+          {moved !== null && (
+            <span key={moved.n}>
+              {t.format("player.wordbank.moved", {
+                position: moved.position + 1,
+                count: order.length,
+              })}
+            </span>
+          )}
+        </p>
       </div>
     </ChoiceWords>
   );

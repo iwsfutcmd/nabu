@@ -3350,6 +3350,10 @@
       "message": "Your answer",
       "description": "Accessible label of the row where the chosen tiles go."
     },
+    "player.wordbank.moved": {
+      "message": ".input {$position :integer}\n.input {$count :integer}\n{{Moved to place {$position} of {$count}.}}",
+      "description": "Said by screen readers (a status line) when a learner moves a placed word-bank tile with Shift and an arrow key. $position is its new place in the answer, counted from 1 in reading order; $count is how many tiles are placed."
+    },
     "player.wordbank.remove": {
       "message": "Press to take it back out of your answer.",
       "description": "Read by screen readers after the word of a tile already placed in the answer row: pressing the tile puts it back in the word bank."
@@ -3357,6 +3361,10 @@
     "player.wordbank.remove-last": {
       "message": "Press to take its last letter back out of your answer.",
       "description": "Read by screen readers after the word a learner is building from letter tiles (the letters placed so far, shown joined as one word): pressing it takes back the last letter placed."
+    },
+    "player.wordbank.reorder": {
+      "message": "Shift and an arrow key move it earlier or later.",
+      "description": "Read by screen readers after a tile placed in the answer row: holding Shift and pressing an arrow key moves the tile one place earlier or later in the answer (arrows follow the reading direction; up and down in vertical text)."
     },
     "preferences.back": {
       "message": "Back to your courses",

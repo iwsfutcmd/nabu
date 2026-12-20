@@ -567,6 +567,10 @@
   border-block-end: 2px solid var(--nabu-color-line);
 }
 
+.answerRow[data-drop-active] {
+  border-block-end-color: var(--nabu-color-accent);
+}
+
 .tile {
   min-block-size: 2.75rem;
   padding-block: var(--nabu-space-1);
@@ -577,6 +581,74 @@
   border: 2px solid var(--nabu-color-tile-border);
   border-radius: var(--nabu-radius-tile);
   cursor: pointer;
+}
+
+.tile[data-draggable] {
+  cursor: grab;
+  /* No touch-action: a swipe that starts on a tile still scrolls the page; a finger lifts a tile
+     only after resting on it (HOLD_MS), and the drag then stops the page panning itself. */
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.target[data-dragging] {
+  cursor: grabbing;
+  user-select: none;
+}
+
+/* Landing slot in the answer row while dragging a tile: keeps the exact size of the tile. */
+.tilePlaceholder {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--nabu-color-track);
+  border-color: var(--nabu-color-accent);
+  border-style: dashed;
+  cursor: grabbing;
+}
+
+.tilePlaceholderInner {
+  visibility: hidden;
+}
+
+/* Fixed viewport layer for the floating dragged tile; dir="ltr" and horizontal-tb keep origin at (0, 0). */
+.dragOverlay {
+  position: fixed;
+  inset: 0;
+  writing-mode: horizontal-tb;
+  font-size: 1.25rem;
+  pointer-events: none;
+  z-index: 100;
+}
+
+.dragGhost {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  margin: 0;
+  writing-mode: horizontal-tb;
+  pointer-events: none;
+  transform: translate3d(var(--nabu-drag-x, 0px), var(--nabu-drag-y, 0px), 0);
+}
+
+.dragGhostTile {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-color: var(--nabu-color-accent);
+  box-shadow: 0 6px 18px var(--nabu-color-backdrop);
+}
+
+.dragGhostTile[data-writing-mode="vertical-rl"] {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+.dragGhostTile[data-writing-mode="vertical-lr"] {
+  writing-mode: vertical-lr;
+  text-orientation: mixed;
 }
 
 /* Letters placed to build a word (word-write) show as the word they spell, one run of text, so a
@@ -709,6 +781,18 @@
 
 /* A placed tile leaves its shape behind, so the bank never reflows. */
 .tileSlot {
+  visibility: hidden;
+}
+
+/* Highlight the bank slot a placed tile will return to when dragged back over the bank. */
+.tileSlot[data-return-slot] {
+  visibility: visible;
+  background-color: var(--nabu-color-track);
+  border-color: var(--nabu-color-accent);
+  border-style: dashed;
+}
+
+.tileSlot[data-return-slot] > * {
   visibility: hidden;
 }
 

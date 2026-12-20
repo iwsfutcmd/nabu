@@ -168,7 +168,7 @@ describe("what a screen reader hears as a card opens (P10)", () => {
     expect(label("reading-disambiguation")).toBe("Text to read");
   });
 
-  it("numbers the bank's tiles for their keys, and says a placed tile can be taken back", () => {
+  it("numbers the bank's tiles for their keys, and says a placed tile can be taken back or moved", () => {
     const course = loadCourse("apc", "apc-Arab/standard");
     const ex = cardOf(course, "translate-tap.l1-l2");
     if (ex.template !== "translate-tap.l1-l2") throw new Error("not tiles");
@@ -182,9 +182,12 @@ describe("what a screen reader hears as a card opens (P10)", () => {
     expect([...html.matchAll(/data-tile-key="(\d)"/gu)].map((m) => Number(m[1]))).toEqual(
       ex.tiles.slice(1, 9).map((_, i) => i + 2).concat(ex.tiles.length > 9 ? [1] : []),
     );
-    const hint = /<button[^>]*aria-describedby="([^"]+)"[^>]*data-placed-tile="0"/u.exec(html)?.[1];
-    expect(hint).toBeDefined();
-    expect(html).toContain(`id="${hint ?? ""}" hidden="">Press to take it back out of your answer.</span>`);
+    // Described by "take it back" and by how Shift and an arrow move it (#379).
+    const hints = /<button[^>]*aria-describedby="([^"]+)"[^>]*data-placed-tile="0"/u.exec(html)?.[1]?.split(" ");
+    expect(hints).toHaveLength(2);
+    const [remove, reorder] = hints ?? [];
+    expect(html).toContain(`id="${remove ?? ""}" hidden="">Press to take it back out of your answer.</span>`);
+    expect(html).toContain(`id="${reorder ?? ""}" hidden="">Shift and an arrow key move it earlier or later.</span>`);
   });
 });
 
