@@ -158,6 +158,8 @@ interface ItemContext {
   readonly translation?: string | undefined;
   readonly reverse: Readonly<Record<string, string>>;
   readonly accept?: string | undefined;
+  /** A sentence the rules composed (ADR 0171): what it was made from and the swap that made it. */
+  readonly composed?: { readonly from: string; readonly kind: string; readonly replaced: string; readonly lexeme: string } | undefined;
 }
 
 const contextOf = (course: CourseView | undefined, s: ItemReport): ItemContext | undefined => {
@@ -166,13 +168,15 @@ const contextOf = (course: CourseView | undefined, s: ItemReport): ItemContext |
   const found = correctable(course, s.item, step);
   if (found === undefined) return undefined;
   const sentence = step === undefined ? allSentences(course).find((x) => x.id === s.item) : undefined;
-  const reverse = Object.fromEntries(Object.entries(sentence?.forms ?? {}).flatMap(([o, f]) => (f.reverse === undefined ? [] : [[o, f.reverse]])));
+  const made = found.kind === "composed" ? course.units.flatMap((u) => u.composed ?? []).find((c) => c.id === s.item) : undefined;
+  const reverse = Object.fromEntries(Object.entries(made?.forms ?? sentence?.forms ?? {}).flatMap(([o, f]) => (f.reverse === undefined ? [] : [[o, f.reverse]])));
   return {
     word: found.kind === "word",
     forms: Object.fromEntries(Object.entries(found.forms).map(([o, t]) => [o, surfaceOf(t)])),
     translation: found.translation === undefined ? undefined : surfaceOf(found.translation),
     reverse,
     accept: sentence?.translations[course.supportKey]?.accept,
+    ...(made === undefined ? {} : { composed: { from: made.from, kind: made.swap.kind, replaced: made.swap.replaced, lexeme: made.swap.lexeme } }),
   };
 };
 
@@ -198,6 +202,9 @@ export const issueOf = (s: ReportSubmission, course: CourseView | undefined): { 
   if (context === undefined) {
     lines.push(`*The current bundle has no ${where(s)} in ${s.course}: the course may have changed since.*`, "");
   } else {
+    const c = context.composed;
+    if (c !== undefined)
+      lines.push(`A sentence the course's rules composed from **${c.from}** (ADR 0171): a ${c.kind} swap putting ${code(c.lexeme)} in place of ${code(c.replaced)}. It has no source to edit: look at the swap or the rules that made it.`, "");
     lines.push("**As the course has it now:**", "");
     for (const [o, text] of Object.entries(context.forms)) lines.push(`- ${o}: ${code(text)}`);
     if (context.translation !== undefined) lines.push(`- ${context.word ? "meaning" : "translation"}: ${code(context.translation)}`);

@@ -509,6 +509,11 @@ export const compileLanguage = (declared: LanguageDeclaration, lexicon: Lexicon)
     };
   });
   const stemIds = new Set(stems.map((s) => s.source.id));
+  // A stem is a template or a gap (`none`), never both; a gap is no branch a learner gets right.
+  for (const s of declared.stems ?? []) {
+    if ((s.template === undefined) === (s.none !== true)) errors.push(`stems ${s.id} (${s.form}${s.class === undefined ? "" : `, ${s.class}`}): a stem has \`template\` or is \`none\`, one of the two`);
+    if (s.none === true && s.branch !== undefined) errors.push(`stems ${s.id} (${s.form}${s.class === undefined ? "" : `, ${s.class}`}): a stem that is none has no branch`);
+  }
 
   const patterns = new Map<string, Pattern>();
   const conditionPatterns = (where: string, c: Condition | undefined): void => {
@@ -828,7 +833,9 @@ const fillTemplate = (lang: CompiledLanguage, template: string, base: RadicalFor
 };
 
 /**
- * The stem of a base for a stem choice: the first of its ids the base has a template for. A class the lexeme states
+ * The stem of a base for a stem choice: the first of its ids the base has a template for. A template that is a gap
+ * (`none`: apc's hollow Form I passive participle) wins as any would, and the word has no such cell (no-rule): the
+ * choice never falls back past it to its next id. A class the lexeme states
  * (`classes`, passed over with blocking off) counts as its root class does, and a template of it before one of the
  * class its radicals give: a verb that is of a weak class without its letters (hbo לָקַח, a I-nun verb: JM § 72j).
  * A template that names a `context` holds only in it, before one that names none (hbo's pausal stems: JM § 32d).
@@ -845,7 +852,7 @@ const stemOf = (lang: CompiledLanguage, choice: StemChoice, base: RadicalForm, c
   }
   const ids = typeof choice === "string" ? [choice] : (choice as readonly string[]);
   for (const id of ids) {
-    let best: { readonly template: string; readonly score: number; readonly branch: string | undefined } | undefined;
+    let best: { readonly template: string | undefined; readonly score: number; readonly branch: string | undefined } | undefined;
     for (const s of lang.stems) {
       if (s.source.id !== id || s.source.form !== base.form) continue;
       const ofStated = s.source.class !== undefined && stated.includes(s.source.class);
@@ -858,6 +865,7 @@ const stemOf = (lang: CompiledLanguage, choice: StemChoice, base: RadicalForm, c
       if (best === undefined || score > best.score) best = { template: s.source.template, score, branch: s.source.branch };
     }
     if (best !== undefined) {
+      if (best.template === undefined) return err({ kind: "no-rule", cell });
       const filled = fillTemplate(lang, best.template, base);
       if (filled === undefined) return err({ kind: "template", stem: id, root: root ?? "" });
       return ok(best.branch === undefined ? { text: filled } : { text: filled, branch: best.branch });

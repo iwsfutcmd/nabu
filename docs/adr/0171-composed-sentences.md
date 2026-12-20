@@ -4,6 +4,8 @@
   every course on 2026-12-15 (issue #34; Rulings of 2026-12-15, at the end)
 - Amended by [0183](0183-binding-guard-first-person.md) (Proposed, 2026-12-20, issue #307): the binding guard of #104
   is the first person's, by person alone; a second person is never refused
+- Amended by [0184](0184-lexical-swap-sample-rule.md) (Proposed, 2026-12-20, issue #135): a release keeps lexical
+  swaps with at least 20 read as still composed, stale entries dropped, rejections kept and blocking
 - Date: 2026-12-08
 - The owner asked for recombination: cards on sentences no one wrote, made by the rules, "chg first". Their rulings
   (2026-12-03 to 2026-12-08): glosses stand in for a composed sentence's English; an absurd but grammatical sentence
@@ -125,7 +127,8 @@ and made again by the merge on the new stem.
   sign-offs of kind `composed` (each pins the sha256 of core `composedSignoffText`: id, source, swap, forms, levels;
   `nabu review sample` prints a spread of lexical swaps to read and writes their sign-offs). `release` keeps a
   course's lexical swaps while the sample signs off at least one lexical swap and every sentence it names is still
-  composed as it was read; how large a sample must be is not ruled (one is enough, for now).
+  composed as it was read; how large a sample must be is not ruled (one is enough, for now). Superseded by ADR 0184
+  (2026-12-20): twenty, stale entries dropped, rejections kept.
 - Two composer faults the explainer found: a noun swap that gives a word the noun the sentence already has (*ini ini
   tilädi* from *ini pičaq tilädi*), and a subject swap onto the object's person where a reflexive must stand (*sän sän
   učun käläsän* from *män sän učun kälämän*: *özüŋ učun*). Rules data, never a special case in the composer.
