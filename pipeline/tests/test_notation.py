@@ -83,3 +83,26 @@ def test_the_canonical_answer_is_the_one_core_takes(core_cli: CoreCli, line: str
     for g, span in zip(text, spans, strict=True):
         if span is not None:
             assert line[span[0] : span[1]] == g
+
+
+def test_a_line_is_cut_into_its_words_outside_its_groups() -> None:
+    from nabu.notation import segments
+
+    assert segments("(אנכי|אנוכי) ידעתי את האיש") == ["(אנכי|אנוכי)", "ידעתי", "את", "האיש"]
+    assert segments("  [Yo] soy  cubano ") == ["[Yo]", "soy", "cubano"]
+    assert segments("I('m| am) here") is None
+    assert segments(r"a\ b c") == [r"a\ b", "c"]
+    # A group holding a space, a comment and a weighted line are not cut.
+    assert segments("(a b|c) d") is None
+    assert segments("# a note") is None
+    assert segments("a b @2") is None
+
+
+def test_an_optional_word_stands_as_its_inside() -> None:
+    from nabu.notation import unbracketed
+
+    assert unbracketed("[Yo]") == "Yo"
+    assert unbracketed("[a](b|c)") == "[a](b|c)"
+    assert unbracketed("[a][b]") == "[a][b]"
+    assert unbracketed("[a [b]]") == "a [b]"
+    assert unbracketed("Yo") == "Yo"
