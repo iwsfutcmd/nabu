@@ -198,6 +198,13 @@ def reading(
     return Reading(text + ("-" if bound else ""), how)
 
 
+def stressed(word: str, stress: int, bound: bool = False) -> str:
+    """The reading of a pointed word with no accents, its stress `stress` syllables from the end
+    (full vowels counted, as the realiser's nuclei are): what the rules' computed stress gives a
+    word no Codex accent says (#341). `bound`: joined by maqaf to the next word (unstressed)."""
+    return reading(word, bound=bound, stress=stress).text
+
+
 def _vowel_letters(us: list[_Unit]) -> None:
     """Shureq and holem vav as vowels; yod and final he as silent maters."""
     n = len(us)

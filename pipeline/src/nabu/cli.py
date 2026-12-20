@@ -439,6 +439,13 @@ def readings_command(
     check: Annotated[
         bool, typer.Option("--check", help="Change nothing; fail if a unit is not up to date.")
     ] = False,
+    fill: Annotated[
+        bool,
+        typer.Option(
+            "--fill",
+            help="Only tokens with no reading yet, as the scheme's `stressed` plug-in reads them.",
+        ),
+    ] = False,
 ) -> None:
     """Pin every token's reading in a scheme spelled from its lexical form (fa's transcription).
 
@@ -446,6 +453,12 @@ def readings_command(
     scheme as a reading layer gets, in its `readings`, what that orthography spells from the form
     the rules give the token (the compiler's token check; core-cli spells it). After a change to a
     form, a rule or the spelling, run it again: the compiler reports a stale one (`form.reading`).
+
+    `--fill` (a scheme with a `stressed` plug-in: hbo's tiberian, #341): each token with no reading
+    in the scheme yet gets one read off its written word, its stress where the rules put it
+    (core-cli `stress-from-end` on the token's form); a pinned reading is kept, and a token in a
+    context of its own (pause, nesiga) is left to the text. Run it after `nabu gates build`, then
+    review.
     """
     from nabu.analyzers import analyzers_by_tool
     from nabu.compiler import compile_course, load_profiles
@@ -475,7 +488,7 @@ def readings_command(
             typer.echo(f"✗ {course} does not compile, or its language has no rules", err=True)
             raise typer.Exit(code=1)
         try:
-            files = rewrite_course(course, scheme, compiled.tokens, profiles, cli)
+            files = rewrite_course(course, scheme, compiled.tokens, profiles, cli, fill)
         except ValueError as e:
             typer.echo(f"✗ {course}: {e}", err=True)
             raise typer.Exit(code=1) from e
