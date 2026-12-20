@@ -1110,6 +1110,7 @@ lexemes:
 - id: lexeme:ja
   pos: PRON
   feats: {Number: Sing, Person: '1', PronType: Prs}
+  chooses: [PrepCase]
   gloss: {en: I; me}
   notes: {en: 'Usually left out: the verb says who (som, I am). Said for emphasis or contrast.'}
   form: ja
@@ -1118,8 +1119,10 @@ lexemes:
   - {feats: {Case: Gen, Number: Sing}, form: mňa, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
   - {feats: {Case: Dat, Number: Sing}, form: mne, status: listed, free: true, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
   - {feats: {Case: Dat, Number: Sing}, form: mi, status: listed, free: true, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
+  - {feats: {Case: Dat, Number: Sing, PrepCase: Pre}, form: mne, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
   - {feats: {Case: Acc, Number: Sing}, form: mňa, status: listed, free: true, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
   - {feats: {Case: Acc, Number: Sing}, form: ma, status: listed, free: true, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
+  - {feats: {Case: Acc, Number: Sing, PrepCase: Pre}, form: mňa, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
   - {feats: {Case: Loc, Number: Sing}, form: mne, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
   - {feats: {Case: Ins, Number: Sing}, form: mnou, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
 - id: lexeme:jablko
@@ -1204,7 +1207,6 @@ lexemes:
   gloss: {en: 'to, towards (a person)'}
   notes: {en: 'With the dative: k babke, to Grandma''s. Ku before k and g: ku Kováčovi.'}
   form: k
-  spelled: {sk-Latn/standard: [k, ku]}
 - id: lexeme:kam
   pos: ADV
   feats: {PronType: Int}
@@ -1989,68 +1991,70 @@ lexemes:
 - id: lexeme:on
   pos: PRON
   feats: {Gender: Masc, Person: '3', PronType: Prs}
-  chooses: [Animacy, Number]
+  chooses: [Animacy, Number, PrepCase]
   gloss: {en: he; it (masculine)}
   form: 'on'
   forms:
   - {feats: {Case: Gen, Gender: Masc, Number: Sing}, form: jeho, status: listed, free: true, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
   - {feats: {Case: Gen, Gender: Masc, Number: Sing}, form: ho, status: listed, free: true, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
-  - {feats: {Case: Gen, Gender: Masc, Number: Sing}, form: neho, status: listed, free: true, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
+  - {feats: {Case: Gen, Gender: Masc, Number: Sing, PrepCase: Pre}, form: neho, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
   - {feats: {Case: Dat, Gender: Masc, Number: Sing}, form: jemu, status: listed, free: true, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
   - {feats: {Case: Dat, Gender: Masc, Number: Sing}, form: mu, status: listed, free: true, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
-  - {feats: {Case: Dat, Gender: Masc, Number: Sing}, form: nemu, status: listed, free: true, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
+  - {feats: {Case: Dat, Gender: Masc, Number: Sing, PrepCase: Pre}, form: nemu, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
   - {feats: {Animacy: Anim, Case: Acc, Gender: Masc, Number: Sing}, form: jeho, status: listed, free: true, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
   - {feats: {Animacy: Anim, Case: Acc, Gender: Masc, Number: Sing}, form: ho, status: listed, free: true, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
-  - {feats: {Animacy: Anim, Case: Acc, Gender: Masc, Number: Sing}, form: neho, status: listed, free: true, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
+  - {feats: {Animacy: Anim, Case: Acc, Gender: Masc, Number: Sing, PrepCase: Pre}, form: neho, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
+  - {feats: {Animacy: Inan, Case: Acc, Gender: Masc, Number: Sing, PrepCase: Pre}, form: neho, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
   - {feats: {Case: Loc, Gender: Masc, Number: Sing}, form: ňom, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
   - {feats: {Case: Ins, Gender: Masc, Number: Sing}, form: ním, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
   - {feats: {Animacy: Inan, Case: Acc, Gender: Masc, Number: Sing}, form: ho, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
   - {feats: {Case: Nom, Gender: Masc, Number: Plur}, form: oni, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
-  - {feats: {Case: Gen, Gender: Masc, Number: Plur}, form: ich, status: listed, free: true, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
-  - {feats: {Case: Gen, Gender: Masc, Number: Plur}, form: nich, status: listed, free: true, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
-  - {feats: {Case: Dat, Gender: Masc, Number: Plur}, form: im, status: listed, free: true, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
-  - {feats: {Case: Dat, Gender: Masc, Number: Plur}, form: nim, status: listed, free: true, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
-  - {feats: {Case: Acc, Gender: Masc, Number: Plur}, form: ich, status: listed, free: true, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
-  - {feats: {Case: Acc, Gender: Masc, Number: Plur}, form: nich, status: listed, free: true, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
+  - {feats: {Case: Gen, Gender: Masc, Number: Plur}, form: ich, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
+  - {feats: {Case: Gen, Gender: Masc, Number: Plur, PrepCase: Pre}, form: nich, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
+  - {feats: {Case: Dat, Gender: Masc, Number: Plur}, form: im, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
+  - {feats: {Case: Dat, Gender: Masc, Number: Plur, PrepCase: Pre}, form: nim, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
+  - {feats: {Case: Acc, Gender: Masc, Number: Plur}, form: ich, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
+  - {feats: {Animacy: Anim, Case: Acc, Gender: Masc, Number: Plur, PrepCase: Pre}, form: nich, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
+  - {feats: {Animacy: Inan, Case: Acc, Gender: Masc, Number: Plur, PrepCase: Pre}, form: ne, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
   - {feats: {Case: Loc, Gender: Masc, Number: Plur}, form: nich, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
   - {feats: {Case: Ins, Gender: Masc, Number: Plur}, form: nimi, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
 - id: lexeme:ona
   pos: PRON
   feats: {Gender: Fem, Person: '3', PronType: Prs}
-  chooses: [Number]
+  chooses: [Number, PrepCase]
   gloss: {en: she; it (feminine)}
   form: ona
   forms:
-  - {feats: {Case: Gen, Gender: Fem, Number: Sing}, form: jej, status: listed, free: true, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
-  - {feats: {Case: Gen, Gender: Fem, Number: Sing}, form: nej, status: listed, free: true, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
-  - {feats: {Case: Dat, Gender: Fem, Number: Sing}, form: jej, status: listed, free: true, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
-  - {feats: {Case: Dat, Gender: Fem, Number: Sing}, form: nej, status: listed, free: true, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
-  - {feats: {Case: Acc, Gender: Fem, Number: Sing}, form: ju, status: listed, free: true, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
-  - {feats: {Case: Acc, Gender: Fem, Number: Sing}, form: ňu, status: listed, free: true, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
+  - {feats: {Case: Gen, Gender: Fem, Number: Sing}, form: jej, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
+  - {feats: {Case: Gen, Gender: Fem, Number: Sing, PrepCase: Pre}, form: nej, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
+  - {feats: {Case: Dat, Gender: Fem, Number: Sing}, form: jej, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
+  - {feats: {Case: Dat, Gender: Fem, Number: Sing, PrepCase: Pre}, form: nej, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
+  - {feats: {Case: Acc, Gender: Fem, Number: Sing}, form: ju, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
+  - {feats: {Case: Acc, Gender: Fem, Number: Sing, PrepCase: Pre}, form: ňu, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
   - {feats: {Case: Loc, Gender: Fem, Number: Sing}, form: nej, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
   - {feats: {Case: Ins, Gender: Fem, Number: Sing}, form: ňou, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
   - {feats: {Case: Nom, Gender: Fem, Number: Plur}, form: ony, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
-  - {feats: {Case: Gen, Gender: Fem, Number: Plur}, form: ich, status: listed, free: true, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
-  - {feats: {Case: Gen, Gender: Fem, Number: Plur}, form: nich, status: listed, free: true, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
-  - {feats: {Case: Dat, Gender: Fem, Number: Plur}, form: im, status: listed, free: true, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
-  - {feats: {Case: Dat, Gender: Fem, Number: Plur}, form: nim, status: listed, free: true, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
-  - {feats: {Case: Acc, Gender: Fem, Number: Plur}, form: ich, status: listed, free: true, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
-  - {feats: {Case: Acc, Gender: Fem, Number: Plur}, form: ne, status: listed, free: true, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
+  - {feats: {Case: Gen, Gender: Fem, Number: Plur}, form: ich, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
+  - {feats: {Case: Gen, Gender: Fem, Number: Plur, PrepCase: Pre}, form: nich, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
+  - {feats: {Case: Dat, Gender: Fem, Number: Plur}, form: im, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
+  - {feats: {Case: Dat, Gender: Fem, Number: Plur, PrepCase: Pre}, form: nim, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
+  - {feats: {Case: Acc, Gender: Fem, Number: Plur}, form: ich, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
+  - {feats: {Case: Acc, Gender: Fem, Number: Plur, PrepCase: Pre}, form: ne, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
   - {feats: {Case: Loc, Gender: Fem, Number: Plur}, form: nich, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
   - {feats: {Case: Ins, Gender: Fem, Number: Plur}, form: nimi, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
 - id: lexeme:ono
   pos: PRON
   feats: {Gender: Neut, Person: '3', PronType: Prs}
-  chooses: [Number]
+  chooses: [Number, PrepCase]
   gloss: {en: it (neuter)}
   form: ono
   forms:
   - {feats: {Case: Gen, Gender: Neut, Number: Sing}, form: jeho, status: listed, free: true, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
   - {feats: {Case: Gen, Gender: Neut, Number: Sing}, form: ho, status: listed, free: true, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
-  - {feats: {Case: Gen, Gender: Neut, Number: Sing}, form: neho, status: listed, free: true, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
+  - {feats: {Case: Gen, Gender: Neut, Number: Sing, PrepCase: Pre}, form: neho, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
   - {feats: {Case: Dat, Gender: Neut, Number: Sing}, form: jemu, status: listed, free: true, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
   - {feats: {Case: Dat, Gender: Neut, Number: Sing}, form: mu, status: listed, free: true, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
-  - {feats: {Case: Dat, Gender: Neut, Number: Sing}, form: nemu, status: listed, free: true, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
+  - {feats: {Case: Dat, Gender: Neut, Number: Sing, PrepCase: Pre}, form: nemu, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
   - {feats: {Case: Acc, Gender: Neut, Number: Sing}, form: ho, status: listed, free: true, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
   - {feats: {Case: Acc, Gender: Neut, Number: Sing}, form: ne, status: listed, free: true, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
   - {feats: {Case: Loc, Gender: Neut, Number: Sing}, form: ňom, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
@@ -2599,7 +2603,6 @@ lexemes:
   gloss: {en: with}
   notes: {en: 'With the instrumental: s Luckou, with Lucka; so mnou, with me (so before s, z, š, ž and mnou).'}
   form: s
-  spelled: {sk-Latn/standard: [s, so]}
 - id: lexeme:sa
   pos: PRON
   feats: {PronType: Prs, Reflex: 'Yes'}  # its tokens merge `acc`: sa is the reflexive's short accusative (and genitive), si its dative (Mistrík 1988, p. 56)
@@ -2955,6 +2958,7 @@ lexemes:
 - id: lexeme:ty
   pos: PRON
   feats: {Number: Sing, Person: '2', PronType: Prs}
+  chooses: [PrepCase]
   gloss: {en: you (one person you know well)}
   notes: {en: 'To family, friends, children and young people of your age. To anyone else, vy.'}
   form: ty
@@ -2963,8 +2967,10 @@ lexemes:
   - {feats: {Case: Gen, Number: Sing}, form: teba, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
   - {feats: {Case: Dat, Number: Sing}, form: tebe, status: listed, free: true, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
   - {feats: {Case: Dat, Number: Sing}, form: ti, status: listed, free: true, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
+  - {feats: {Case: Dat, Number: Sing, PrepCase: Pre}, form: tebe, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
   - {feats: {Case: Acc, Number: Sing}, form: teba, status: listed, free: true, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
   - {feats: {Case: Acc, Number: Sing}, form: ťa, status: listed, free: true, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
+  - {feats: {Case: Acc, Number: Sing, PrepCase: Pre}, form: teba, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
   - {feats: {Case: Loc, Number: Sing}, form: tebe, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
   - {feats: {Case: Ins, Number: Sing}, form: tebou, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
 - id: lexeme:tím
@@ -3069,7 +3075,6 @@ lexemes:
   gloss: {en: in; at; on (a day)}
   notes: {en: 'Where, with the locative: v Žiline, in Žilina. When, with the accusative: v pondelok, on Monday. Vo before v and f: vo vlaku.'}
   form: v
-  spelled: {sk-Latn/standard: [v, vo]}
 - id: lexeme:vajce
   pos: NOUN
   gloss: {en: egg}
@@ -3346,7 +3351,6 @@ lexemes:
   gloss: {en: from; out of}
   notes: {en: 'With the genitive: z Poľska, from Poland. Zo before s, z, š, ž and some clusters: zo Slovenska.'}
   form: z
-  spelled: {sk-Latn/standard: [z, zo]}
 - id: lexeme:za
   pos: ADP
   feats: {Case: 'Acc,Ins'}
