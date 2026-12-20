@@ -1,0 +1,510 @@
+# What grc declares beside its lexicon (schemas/language.schema.json): its dimensions, features,
+# defaults, labels and named rules.
+id: grc
+license: CC-BY-SA-4.0
+provenance: {author: 'llm:claude@e3d16bf90e73', status: draft}
+varieties: [grc]
+registers: [neutral]
+dimensions:
+  VERB: [Mood, Tense, Aspect, Voice, Person, Number, VerbForm]
+  AUX: [Mood, Tense, Aspect, Person, Number, VerbForm]
+  NOUN: [Case, Number]
+  PROPN: [Case, Number]
+  ADJ: [Gender, Case, Number, Degree]
+  DET: [Gender, Case, Number]
+  PRON: [Gender, Case, Number]
+# The closed classes (ADR 0162; docs/rules/grc-closed.md): the article, the pronouns, prepositions, numerals,
+# conjunctions, particles and εἰμί, every bound lexeme, and the words counted with them: the pronominal and
+# correlative adverbs (ποῦ, ποῖ, πόθεν, πηνίκα; ἐνταῦθα, ἔνθα, δεῦρο, τηνικάδε: CGCG 8.1-8.2), the local adverbs
+# ἄνω, κάτω, ὄπισθεν (6.9-6.13), the adverbs of time and degree (νῦν, ἤδη, ἔτι, χθές, τάχα; πάνυ, σφόδρα,
+# μάλιστα), the particles the course tags ADV (μέν, δή, γε, οὖν: ch. 59), ναί and ὦ, ἄλλος (29.48-29.50), and ἔχω
+# (to have), as fa's have is (the owner, 2026-11-29). REVIEW.
+closed:
+  pos: [ADP, AUX, CCONJ, DET, NUM, PART, PRON, SCONJ]
+  also: ['lexeme:allos', 'lexeme:ano', 'lexeme:chthes', 'lexeme:de-indeed', 'lexeme:deuro', 'lexeme:echo', 'lexeme:ede', 'lexeme:entautha', 'lexeme:entha', 'lexeme:eti', 'lexeme:ge', 'lexeme:kato', 'lexeme:malista', 'lexeme:men', 'lexeme:nai', 'lexeme:nyn', 'lexeme:o', 'lexeme:opisthen', 'lexeme:oun', 'lexeme:pany', 'lexeme:penika', 'lexeme:poi', 'lexeme:pothen', 'lexeme:pou', 'lexeme:sphodra', 'lexeme:tacha', 'lexeme:tenikade']
+lexical:
+  NOUN: [Gender]
+  PROPN: [Gender]
+citation:
+  NOUN: {Gender: Masc, Case: Nom, Number: Sing}
+  PROPN: {Gender: Masc, Case: Nom, Number: Sing}
+  ADJ: {Gender: Masc, Case: Nom, Number: Sing}
+  DET: {Gender: Masc, Case: Nom, Number: Sing}
+  PRON: {Gender: Masc, Case: Nom, Number: Sing}
+  VERB: {Mood: Ind, Tense: Pres, Person: '1', Number: Sing, VerbForm: Fin}
+  AUX: {Mood: Ind, Tense: Pres, Person: '1', Number: Sing, VerbForm: Fin}
+bare:
+  NOUN: {Gender: Masc, Case: Nom, Number: Sing}
+  PROPN: {Gender: Masc, Case: Nom, Number: Sing}
+  ADJ: {Gender: Masc, Case: Nom, Number: Sing}
+  DET: {Gender: Masc, Case: Nom, Number: Sing}
+  PRON: {Gender: Masc, Case: Nom, Number: Sing}
+  VERB: {Mood: Ind, Tense: Pres, Person: '1', Number: Sing, VerbForm: Fin}
+# What a word must have before it is written (ADR 0158): a verb its form (VerbForm), and a finite one, whose tense
+# lexeme brings it (pres, impf, aor, fut …), its person and number; a noun, a name or a pronoun its case and number;
+# an adjective and a determiner their gender too, which a zero brings (masc, fem, neut). τί is τίς's neuter (CGCG
+# 7.24: one pronoun of two endings), so its tokens are τίς + neut + dir.sg, as the indefinite τι is. Every token lists
+# the lexemes that bring its values (docs/rules/grc.md); the personal pronouns (ἐγώ, σύ, ἡμεῖς, ὑμεῖς) merge their
+# case alone, their number their own (the owner, 2026-12-08). REVIEW.
+requires:
+  VERB: [VerbForm]
+  AUX: [VerbForm]
+  NOUN: [Case, Number]
+  PROPN: [Case, Number]
+  ADJ: [Gender, Case, Number]
+  DET: [Gender, Case, Number]
+  PRON: [Case, Number]
+# A verb is shown with its aorist and future after its present, the first of the principal parts CGCG lists (22.1:
+# λέγω, εἶπον, ἐρῶ); the rules give them for every verb with a stem of each (docs/rules/grc.md). The aorist is
+# Aspect=Perf, Tense=Past (UD's PROIEL treebank; the owner, 2026-12-04), the imperfect Aspect=Imp, Tense=Past, the
+# perfect Aspect=Perf with no Tense (a departure: PROIEL tags it as the aorist). The passives are not taught. REVIEW.
+principalParts:
+  VERB: [{Aspect: Perf, Mood: Ind, Tense: Past, Person: '1', Number: Sing, VerbForm: Fin}, {Mood: Ind, Tense: Fut, Person: '1', Number: Sing, VerbForm: Fin}]
+features:
+  Aspect: [Imp, Perf]
+  Case: [Acc, Dat, Gen, Nom, Voc]
+  Degree: [Cmp]
+  Gender: [Fem, Masc, Neut]
+  Mood: [Imp, Ind, Sub]
+  NumType: [Card, Ord]
+  Number: [Plur, Sing]
+  PartType: [Int]
+  Person: ['1', '2', '3']
+  Polarity: [Neg]
+  Poss: ['Yes']
+  PronType: [Dem, Ind, Int, Neg, Prs, Tot]
+  Tense: [Fut, Past, Pres]
+  VerbForm: [Fin, Inf, Part]
+  Voice: [Mid]
+defaults:
+- {id: gender-os, when: {ends: ος}, gives: {Gender: Masc}}
+- {id: gender-es, when: {ends: ης}, gives: {Gender: Masc}}
+- {id: gender-e, when: {ends: η}, gives: {Gender: Fem}}
+- {id: gender-a, when: {ends: α}, gives: {Gender: Fem}}
+- {id: gender-is, when: {ends: ις}, gives: {Gender: Fem}}
+- {id: gender-on, when: {ends: ον}, gives: {Gender: Neut}}
+- {id: gender-ma, when: {ends: μα}, gives: {Gender: Neut}}
+# Where a UD value means the other of its two meanings here (ADR 0164): the Leipzig line's label.
+glossLabels:
+  Aspect=Perf: {label: PRF, why: 'grc''s perf is the Greek perfect, not a perfective'}
+  Tense=Past+Aspect=Perf: {label: AOR, why: 'the aorist is Tense=Past with Aspect=Perf, as UD''s PROIEL treebank tags it; its perfect has no Tense'}
+labels:
+- {feats: {Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}, gloss: {en: 'the imperative, to one person: do!'}, was: 'form:impv-2s'}
+- {feats: {Mood: Imp, Number: Plur, Person: '2', VerbForm: Fin}, gloss: {en: 'the imperative, to several people: do!'}, was: 'form:impv-2p'}
+- {feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}, gloss: {en: 'the present, I: I do, I am doing'}, was: 'form:pres-1s'}
+- {feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}, gloss: {en: 'the present, you (one person): you do, you are doing'}, was: 'form:pres-2s'}
+- {feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}, gloss: {en: 'the present, he, she, it: does, is doing'}, was: 'form:pres-3s'}
+- {feats: {Aspect: Perf, Mood: Ind, Number: Sing, Person: '2', VerbForm: Fin}, gloss: {en: 'the perfect, you (one person): you have done (and so it stands)'}, was: 'form:perf-2s'}
+- {feats: {Case: Nom, Gender: Fem, Number: Sing}, gloss: {en: 'feminine, as subject: ἡ μήτηρ, the mother; νεωτέρα, younger (of a woman)'}, was: 'form:f'}
+- {feats: {Case: Voc, Gender: Fem, Number: Sing}, gloss: {en: 'feminine vocative: calling a woman (ὦ Ξανθίππη); in -η and -α as the subject form'}, was: 'form:f-voc'}
+- {feats: {Case: Voc, Gender: Masc, Number: Sing}, gloss: {en: 'the vocative (masculine): the form for calling someone (Σώκρατες, from Σωκράτης)'}, was: 'form:voc'}
+- {feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}, gloss: {en: 'the present, they: they do, they are doing'}, was: 'form:pres-3p'}
+- {feats: {Case: Acc, Gender: Fem, Number: Sing}, gloss: {en: 'feminine accusative: the object (ἀδελφὴν ἔχω, I have a sister; εἰς τὴν ἀγοράν)'}, was: 'form:f-acc'}
+- {feats: {Case: Gen, Gender: Fem, Number: Sing}, gloss: {en: 'feminine genitive: of, from (ἐκ τῆς οἰκίας, out of the house; Παρυσάτιδος, of Parysatis)'}, was: 'form:f-gen'}
+- {feats: {Case: Acc, Gender: Fem, Number: Plur}, gloss: {en: 'feminine accusative plural: the objects (ἀδελφὰς, sisters)'}, was: 'form:f-acc-pl'}
+- {feats: {Case: 'Acc,Nom,Voc', Gender: Neut, Number: Sing}, gloss: {en: 'neuter: one form as subject, as object and when called (τὸ τέκνον, the child; ἐπὶ τὸ ὄρος, onto the mountain)'}, was: 'form:n'}
+- {feats: {Case: Acc, Gender: Masc, Number: Sing}, gloss: {en: 'the accusative (masculine; also με, σε): the object of a verb (ἀδελφὸν ἔχω, I have a brother)'}, was: 'form:acc'}
+- {feats: {Case: Gen, Gender: Masc, Number: Sing}, gloss: {en: 'the genitive (masculine): of, ''s (Δαρείου, of Darius)'}, was: 'form:gen'}
+- {feats: {Case: 'Nom,Voc', Gender: Masc, Number: Plur}, gloss: {en: 'the plural (masculine; also ἡμεῖς, ὑμεῖς), as subject or called: -οι, -ες (ἀδελφοί, brothers)'}, was: 'form:pl'}
+- {feats: {Case: Acc, Gender: Masc, Number: Plur}, gloss: {en: 'the accusative plural (masculine; also ἡμᾶς, ὑμᾶς): the objects (παῖδας, children)'}, was: 'form:acc-pl'}
+- {feats: {Case: Dat, Gender: Fem, Number: Sing}, gloss: {en: 'feminine dative: to, for; on (a day); after ἐν, in (ἐν τῇ ἀγορᾷ, in the market place)'}, was: 'form:f-dat'}
+- {feats: {Case: Gen, Gender: Neut, Number: Sing}, gloss: {en: 'neuter genitive: of; after ἔξω, outside (ἔξω τείχους, outside the wall)'}, was: 'form:n-gen'}
+- {feats: {Case: Dat, Gender: Neut, Number: Sing}, gloss: {en: 'neuter dative: to, for; after ἐν, in (ἐν τῷ ἄστει, in the town)'}, was: 'form:n-dat'}
+- {feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}, gloss: {en: 'the present, we: we do, we are doing'}, was: 'form:pres-1p'}
+- {feats: {Mood: Ind, Number: Plur, Person: '2', Tense: Pres, VerbForm: Fin}, gloss: {en: 'the present, you (several people): you do, you are doing'}, was: 'form:pres-2p'}
+- {feats: {Aspect: Perf, Mood: Ind, Number: Sing, Person: '1', Tense: Past, VerbForm: Fin}, gloss: {en: 'the aorist, I: I did (once, in the past)'}, was: 'form:aor-1s'}
+- {feats: {Aspect: Imp, Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}, gloss: {en: 'the imperfect, he, she, it: was doing, did'}, was: 'form:impf-3s'}
+- {feats: {VerbForm: Inf}, gloss: {en: 'the infinitive: to do (κελεύει περιμεῖναι, he tells (you) to wait)'}, was: 'form:inf'}
+- {feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Fut, VerbForm: Fin}, gloss: {en: 'the future, we: we will do'}, was: 'form:fut-1p'}
+- {feats: {Case: 'Nom,Voc', Gender: Fem, Number: Plur}, gloss: {en: 'feminine plural, as subject or called: αἱ γυναῖκες, the women'}, was: 'form:f-pl'}
+- {feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin, Voice: Mid}, gloss: {en: 'the present, they, with middle endings: -ονται (πορεύονται, they go)'}, was: 'form:pres-3p-mid'}
+- {feats: {VerbForm: Part}, gloss: {en: 'the participle: -ing (βοώντων, shouting)'}, was: 'form:ptc'}
+- {feats: {Aspect: Imp, Mood: Ind, Number: Plur, Person: '3', Tense: Past, VerbForm: Fin}, gloss: {en: 'the imperfect, they: they were doing, they did'}, was: 'form:impf-3p'}
+- {feats: {Case: Dat, Gender: Masc, Number: Sing}, gloss: {en: 'the dative (masculine; also μοι, σοι): to, for (τῷ Ἀσκληπιῷ, to Asclepius; ὄνομά μοι, my name is)'}, was: 'form:dat'}
+- {feats: {Case: Gen, Gender: Masc, Number: Plur}, gloss: {en: 'the genitive plural (masculine): of (the) … (τῶν στρατιωτῶν, of the soldiers); also after ἀκούω, hear'}, was: 'form:gen-pl'}
+- {feats: {Aspect: Perf, Mood: Sub, Number: Plur, Person: '2', Tense: Past, VerbForm: Fin}, gloss: {en: 'the aorist subjunctive, you (several): after μή, "don''t (do it)!"'}, was: 'form:aor-subj-2p'}
+- {feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Fut, VerbForm: Fin}, gloss: {en: 'the future, he, she, it: will do, will be'}, was: 'form:fut-3s'}
+- {feats: {Case: 'Acc,Nom', Gender: Neut, Number: Plur}, gloss: {en: 'neuter plural: one form as subject and as object, in -α (τὰ ἄνω, the upstairs; ταῦτα, these things)'}, was: 'form:n-pl'}
+- {feats: {Aspect: Perf, Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}, gloss: {en: 'the aorist, he, she, it: did (once, in the past)'}, was: 'form:aor-3s'}
+- {feats: {Aspect: Imp, Mood: Ind, Number: Sing, Person: '1', Tense: Past, VerbForm: Fin}, gloss: {en: 'the imperfect, I: I was doing, I used to do'}, was: 'form:impf-1s'}
+- {feats: {Case: Dat, Gender: Neut, Number: Plur}, gloss: {en: 'neuter dative plural: to, for (τοῖς κάτω, to the downstairs rooms)'}, was: 'form:n-dat-pl'}
+- {feats: {Case: Dat, Gender: Masc, Number: Plur}, gloss: {en: 'the dative plural (masculine; also ἡμῖν): to, for (ἡμῖν, to us)'}, was: 'form:dat-pl'}
+- {feats: {Case: Nom, Degree: Cmp, Gender: Masc, Number: Sing}, gloss: {en: 'the comparative: more …, -er (σοφώτερος, wiser); the one compared in the genitive (than)'}, was: 'form:comp'}
+- {feats: {Case: Nom, Degree: Cmp, Gender: Fem, Number: Sing}, gloss: {en: 'the comparative, feminine: more …, -er (σοφωτέρα, wiser, of a woman)'}, was: 'form:comp-f'}
+- {feats: {Case: 'Nom,Voc', Number: Plur}, gloss: {en: 'the plural (masculine; also ἡμεῖς, ὑμεῖς), as subject or called: -οι, -ες (ἀδελφοί, brothers)'}, was: 'form:pl'}
+- {feats: {Case: Acc, Number: Plur}, gloss: {en: 'the accusative plural (masculine; also ἡμᾶς, ὑμᾶς): the objects (παῖδας, children)'}, was: 'form:acc-pl'}
+- {feats: {Case: Acc, Number: Sing}, gloss: {en: 'the accusative (masculine; also με, σε): the object of a verb (ἀδελφὸν ἔχω, I have a brother)'}, was: 'form:acc'}
+- {feats: {Case: Dat, Number: Sing}, gloss: {en: 'the dative (masculine; also μοι, σοι): to, for (τῷ Ἀσκληπιῷ, to Asclepius; ὄνομά μοι, my name is)'}, was: 'form:dat'}
+- {feats: {Case: Dat, Number: Plur}, gloss: {en: 'the dative plural (masculine; also ἡμῖν): to, for (ἡμῖν, to us)'}, was: 'form:dat-pl'}
+- {feats: {Case: Nom, Number: Sing}, gloss: {en: 'the nominative: the subject (ὁ ἀδελφός, the brother; σοφός, wise)'}}
+- {feats: {Case: Voc, Number: Sing}, gloss: {en: 'the vocative: the form for calling someone (ὦ παῖ, child!)'}}
+- {feats: {Case: Gen, Number: Sing}, gloss: {en: 'the genitive: of, ''s (τοῦ παιδός, of the child)'}}
+- {feats: {Case: Gen, Number: Plur}, gloss: {en: 'the genitive plural: of (the) … (τῶν ἀδελφῶν, of the brothers, or of the sisters)'}}
+- {feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Fut, VerbForm: Fin}, gloss: {en: 'the future, I: I will do (ἀκούσομαι, I will hear)'}}
+# Merging across words (ADR 0158 carried to phrases; docs/rules/grc-phrases.md): a word merges onto its head's phrase
+# by its part of speech's `on`. Drafted 2026-12-18 (#59) from CGCG chapters 26-27 and 31; every ruling REVIEW.
+phrase:
+  PRON:
+    'on':
+      rel: nsubj
+      pos: [VERB, AUX]
+      as: {Case: Nom}
+      marks: {Person: Person, Number: Number}
+      drop: {where: {Person: '1,2'}}
+      or:
+      - {rel: det, pos: [NOUN, PROPN], agrees: [Gender, Number, Case]}
+    notes: {en: 'A subject pronoun is nominative and its verb takes its person and number: ἐγὼ λέγω, σὺ λέγεις, ἡμεῖς λέγομεν. The first and second persons are mostly left out, since the ending says who is meant (CGCG 29.1); a third person''s pronoun (οὗτος, αὐτός) says more than the ending and stays. A demonstrative beside a noun takes its gender, number and case (οὗτος ὁ ἀνήρ: CGCG 29.32).'}
+  NOUN:
+    'on':
+      rel: nsubj
+      pos: [VERB, AUX]
+      as: {Case: Nom}
+      marks: {Person: Person, Number: Number}
+      unmarked:
+      - {leave: [Number], where: {Gender: Neut, Number: Plur}, beside: true}
+      or:
+      - {rel: 'nmod:poss', pos: [NOUN, PROPN], as: {Case: Gen}}
+    realises: {Person: '3'}
+    notes: {en: 'A noun heads a third person''s phrase: as a subject it is nominative and its verb takes the third person and its number (ὁ παῖς γράφει, οἱ στρατιῶται βοῶσιν). A neuter plural subject takes a singular verb (τὰ ζῷα τρέχει: CGCG 27.2); a plural verb is not wrong where the things are persons or many apart. An owner beside a noun is genitive (ἡ Κύρου μήτηρ: CGCG 30.28).'}
+  PROPN:
+    'on':
+      rel: nsubj
+      pos: [VERB, AUX]
+      as: {Case: Nom}
+      marks: {Person: Person, Number: Number}
+      or:
+      - {rel: 'nmod:poss', pos: [NOUN, PROPN], as: {Case: Gen}}
+    realises: {Person: '3'}
+    notes: {en: 'A name, as a noun: Σωκράτης λέγει; ἡ Κύρου μήτηρ.'}
+  DET:
+    'on':
+      rel: det
+      pos: [NOUN, PROPN, ADJ, PRON]
+      agrees: [Gender, Number, Case]
+    notes: {en: 'The article and a possessive take their noun''s gender, number and case: ὁ πατήρ, τὴν μητέρα, τοῦ παιδός, τὰ ὄρη (CGCG 28.1). The article also makes a noun of an adjective (οἱ σοφοί).'}
+  ADJ:
+    'on':
+      rel: amod
+      pos: [NOUN, PROPN, PRON]
+      agrees: [Gender, Number, Case]
+    notes: {en: 'An adjective takes its noun''s gender, number and case, beside it (ὁ σοφὸς ἀνήρ) or as what is said of it (ὁ παῖς σοφώτερός ἐστι: CGCG 26.1, 26.8). The course hangs a predicate adjective on its subject (`amod`), where UD would make it the head.'}
+  ADP:
+    'on':
+      rel: case
+      at: before
+      pos: [NOUN, PROPN, PRON, ADJ]
+      agrees: [Case]
+    notes: {en: 'A preposition stands before its noun or pronoun, which takes the case it governs (its own Case, as UD gives one): εἰς, πρός, κατά the accusative; ἐκ, μετά, ἔξω, πλήν the genitive; ἐν the dative; ἐπί and παρά either, by meaning (CGCG 31.8).'}
+rules:
+- {id: 'rule:esti-moi', gloss: {en: 'ἔστι μοι + a noun: I have (word for word, there is to me)'}, was: 'construction:esti-moi'}
+# What a learner is shown for each rewrite and realisation rule (core gateNames), as chg's. Drafted 2026-12-18 (#58),
+# REVIEW: a rule's name says what it is for; a branch's says where it acts. CGCG sections as the rules' comments give.
+- id: 'rule:grc-accent'
+  name: {en: "where a word's accent falls"}
+  branches: {recessive: {en: "a verb: as far from the end as the last syllable allows (παιδεύω, ἐπαίδευον)"}, aorist-infinitive: {en: "the aorist infinitive in -σαι and -σθαι: on the next-to-last syllable (παιδεῦσαι)"}, second-aorist-infinitive: {en: "the thematic aorist infinitive: on its ending (λαβεῖν, εἰπεῖν)"}, participle-feminine: {en: "a feminine participle's genitive plural: on its ending"}, comparative: {en: "a comparative: as far from the end as it can (σοφώτερος)"}, vocative: {en: "a name in -ης called by name: as far from the end as it can (Σώκρατες)"}, mobile: {en: "a one-syllable stem's genitive and dative: on the ending (νυκτός, παισί)"}, e-grade: {en: "πατήρ, μήτηρ, θυγάτηρ outside the nominative singular: on the syllable before the ending (πατέρα)"}, syncopated: {en: "πατήρ, μήτηρ, θυγάτηρ in the genitive and dative singular: on the ending (πατρός)"}, genitive-dative: {en: "a word accented on its last syllable, in the genitive and dative: a circumflex there (θεοῦ, τιμῇ)"}, oxytone: {en: "a word accented on its last syllable: there in every case (ἀδελφός, ἀδελφόν)"}, persistent: {en: "a noun or adjective: where the lemma has it, as long as the ending allows (ἄνθρωπος, ἀνθρώπου)"}}
+- id: 'rule:grc-alpha'
+  name: {en: "the first declension's long α"}
+  branches: {pure: {en: "after ε, ι or ρ (χώρᾱ, χώρᾱς)"}}
+- id: 'rule:grc-attic-future'
+  name: {en: "the future of a verb in -ίζω"}
+  branches: {iz: {en: "a stem in ζ before the future's ε (νομίζω, νομιῶ)"}}
+- id: 'rule:grc-augment'
+  name: {en: "the past tenses' augment"}
+  branches: {syllabic: {en: "a verb beginning with a consonant (παιδεύω, ἐπαίδευον)"}, temporal: {en: "a verb beginning with a vowel or diphthong (ἀκούω, ἤκουον; οἰκέω, ᾤκουν)"}, elision: {en: "after a prefix ending in a vowel (καταβαίνω, κατέβην)"}}
+- id: 'rule:grc-comparative'
+  name: {en: "the comparative of an adjective in -ος"}
+  branches: {omega: {en: "after a short syllable (σοφός, σοφώτερος)"}}
+- id: 'rule:grc-contract-length'
+  name: {en: "a contract verb's stem in the future and aorist"}
+  branches: {long: {en: "before σ (ποιέω, ποιήσω; τῑμάω, τῑμήσω)"}}
+- id: 'rule:grc-contraction'
+  name: {en: "contraction: a stem's vowel meeting an ending's"}
+  branches: {a-ein: {en: "α before the infinitive's -ειν (ὁρᾶν)"}, a-o: {en: "α before ο, ου or ω (ὁρῶ, ὁρῶμεν)"}, a-ei: {en: "α before ει or ῃ (ὁρᾷς)"}, a-e: {en: "α before ε or η (ὁρᾶτε)"}, e-e: {en: "ε before ε or ει (ποιεῖτε, ποιεῖς)"}, e-o: {en: "ε before ο or ου (ποιοῦμεν)"}, e-long: {en: "ε before ω, η or ῃ (ποιῶ)"}, e-a: {en: "a σ-stem's ε before α (γένη)"}, e-i: {en: "a σ-stem's ε before ι (γένει)"}, eta: {en: "a root aorist's η in the subjunctive (βῶ, χαρῶ)"}}
+- id: 'rule:grc-final-stop'
+  name: {en: "a word's end when called by name"}
+  branches: {drop: {en: "a stem ending in a stop with no ending after it (παῖ)"}}
+- id: 'rule:grc-first-vocative'
+  name: {en: "the vocative of a masculine noun in -της"}
+  branches: {short-a: {en: "a noun in -της called by name (πολίτης, ὦ πολῖτα)"}}
+- id: 'rule:grc-liquid-aorist'
+  name: {en: "the aorist of a stem in λ, μ, ν or ρ"}
+  branches: {lengthening: {en: "its last ε before the stem's consonant (μένω, ἔμεινα)"}}
+- id: 'rule:grc-sigma'
+  name: {en: "a stem's last consonant before σ"}
+  branches: {dental: {en: "a dental: τ, δ, θ or ζ (ἐλπίς, ἐλπίσι)"}, labial: {en: "a labial: π, β or φ (πέμπω, πέμψω)"}, velar: {en: "a velar: κ, γ or χ (φύλαξ; ἄγω, ἄξω)"}, nasal: {en: "ν in a noun or adjective (δαίμοσι)"}}
+- id: 'rule:grc-third-stem'
+  name: {en: "a third-declension noun's stem"}
+  branches: {delta: {en: "a stem in δ before an ending (ἐλπίς, ἐλπίδος)"}, delta-nu: {en: "a stem in δ before the accusative's -ν (χάρις, χάριν)"}, kappa: {en: "a stem in κ before an ending (φύλαξ, φύλακος)"}, short: {en: "a stem in ν, outside the nominative (δαίμων, δαίμονος)"}, zero-grade: {en: "πατήρ, μήτηρ, θυγάτηρ in the genitive and dative singular (πατρός)"}, e-grade: {en: "πατήρ, μήτηρ, θυγάτηρ before another ending (πατέρα)"}, mat: {en: "a neuter in -μα before an ending (ὄνομα, ὀνόματος)"}, es: {en: "a neuter in -ος before an ending (γένος, γένους)"}}
+- id: 'rule:grc-verb'
+  name: {en: "a verb's stem"}
+- id: 'rule:grc-verb-middle'
+  name: {en: "the stem of a verb with middle endings"}
+- id: 'rule:grc-o-stem'
+  name: {en: "the stem of a noun or adjective in -ος"}
+- id: 'rule:grc-first'
+  name: {en: "the stem of a noun in -η or -ᾱ"}
+- id: 'rule:grc-first-short'
+  name: {en: "the stem of a noun in short -ᾰ"}
+- id: 'rule:grc-first-masculine'
+  name: {en: "the stem of a noun or adjective in -ης or -ᾱς"}
+- id: 'rule:grc-second-neuter'
+  name: {en: "the stem of a neuter in -ον"}
+- id: 'rule:grc-contracted'
+  name: {en: "the stem of a contracted adjective in -οῦς"}
+- id: 'rule:grc-third'
+  name: {en: "a third-declension noun's lemma"}
+- id: 'rule:grc-third-neuter'
+  name: {en: "a third-declension neuter's lemma"}
+# Rules in a lexicon (docs/rules-design.md; docs/rules/grc.md): what grc's lexical forms are, and the rules that realise
+# them, read by @nabu/core (`realise`, `spell`), never shipped. Every branch is REVIEW until the owner signs it off.
+# Sources: van Emde Boas et al., The Cambridge Grammar of Classical Greek (2019), by section (CGCG 4.3 is chapter 4,
+# section 3); the course where it writes a form the rules do not give (said so).
+classes:
+- {id: third, pos: NOUN, gloss: {en: 'third declension: the stem shows in the genitive (νύξ, νυκτός)'}, notes: {en: 'REVIEW: CGCG 4.31-4.91. Masculine and feminine nouns and names; the stem is listed on each (its genitive''s), and the nominative is the lemma.'}}
+- {id: third-neuter, pos: NOUN, gloss: {en: 'third declension, neuter: one form as subject, object and when called (ὄνομα, ὀνόματος)'}, notes: {en: 'REVIEW: CGCG 4.40-4.41 (stems in ματ), 4.65 (stems in σ).'}}
+- {id: long-nominative, pos: NOUN, gloss: {en: 'a stem in ν whose vowel is long only in the nominative (ἀλεκτρυών, ἀλεκτρυόνος; δαίμων, δαίμονος)'}, notes: {en: 'CGCG 4.50-4.51 (1.54). A stem in ν without it keeps the nominative''s vowel (Κρίτων, Κρίτωνος; Ἕλλην, Ἕλληνος).'}}
+- {id: delta-stem, pos: NOUN, gloss: {en: 'a stem in δ: the nominative''s ς stands for it (ἐλπίς, ἐλπίδος; παῖς, παιδός)'}, notes: {en: 'CGCG 4.41-4.44; a barytone in -ις takes -ιν in the accusative (4.43), and the vocative loses the δ (4.44).'}}
+- {id: kappa-stem, pos: NOUN, gloss: {en: 'a stem in κ: the nominative''s ξ is κ and σ (φύλαξ, φύλακος)'}, notes: {en: 'CGCG 4.35-4.37.'}}
+- {id: mobile, pos: NOUN, gloss: {en: 'a one-syllable stem: the genitive and dative take the accent on the ending (νυκτός, παισί)'}, notes: {en: 'REVIEW: CGCG 24.23-24.24. παῖς''s genitive plural παίδων is listed (24.23 n.1).'}}
+- {id: syncopated, pos: NOUN, gloss: {en: 'πατήρ, μήτηρ, θυγάτηρ: no ε in the genitive and dative singular, which take the accent on the ending (πατρός, μητρί)'}, notes: {en: 'REVIEW: CGCG 4.62-4.63. The stems are listed on each noun.'}}
+- {id: contract, pos: VERB, gloss: {en: 'a contract stem: its last vowel merges with an ending''s (ὁράω, ὁρῶ; ἀμελέω, ἀμελῶ)'}, notes: {en: 'REVIEW: CGCG 12.15-12.17, 1.58-1.63. Also the third-declension stems in σ, which lose it before a vowel (τείχε-ος, τείχους: 4.65), and a verb whose future stem contracts (μενῶ, ἐρῶ, ἑλληνιῶ: 15.32).'}}
+- {id: second-aorist, pos: VERB, gloss: {en: 'a thematic (second) aorist: the endings of the imperfect on a stem of its own (εἶπον, ἔσχον, ἦλθον)'}, notes: {en: 'REVIEW: CGCG 13.27-13.38. The stem is listed on each verb.'}}
+- {id: second-aorist-middle, pos: VERB, gloss: {en: 'a thematic aorist in the middle (ἐγενόμην, ἀφικόμην)'}, notes: {en: 'REVIEW: CGCG 13.28. Not every middle verb''s aorist is middle: ἔρχομαι''s is ἦλθον (22.9, no. 66), πορεύομαι''s ἐπορεύθην.'}}
+- {id: root-aorist, pos: VERB, gloss: {en: 'an aorist on a long-vowel stem with the endings -ν, -ς, -, -μεν, -τε, -σαν (κατέβην, ἐχάρην, ἐπορεύθην)'}, notes: {en: 'REVIEW: CGCG 13.39-13.50 (root aorists), 14 (the passive-form aorists of χαίρω, οἴομαι, πορεύομαι, which have the same endings).'}}
+- {id: liquid-aorist, pos: VERB, gloss: {en: 'an aorist with no σ: a stem in λ, μ, ν or ρ lengthens its vowel instead (ἔμεινα)'}, notes: {en: 'REVIEW: CGCG 13.24-13.26 (pseudo-sigmatic aorists).'}}
+- {id: future-middle, pos: VERB, gloss: {en: 'an active verb whose future is middle (ἀκούω, ἀκούσομαι)'}, notes: {en: 'REVIEW: CGCG 15.14, 15.40.'}}
+- {id: preposition, pos: ADP, gloss: {en: 'a preposition: one form, whose case is the case it governs (πρός + the accusative)'}, notes: {en: 'REVIEW (#59): a preposition stores the case it governs (UD''s convention), so the phrase can read it; the class keeps the nominal stems'' rules, which read a word''s Case, off it (πρός is no o-stem).'}}
+- {id: attic-future, pos: VERB, gloss: {en: 'a future with no σ, contracted (μενῶ, ἐρῶ, ἑλληνιῶ)'}, notes: {en: 'REVIEW: CGCG 15.32-15.38; the stem is listed on each verb.'}}
+- {id: attic-future-middle, pos: VERB, gloss: {en: 'a contracted future, and middle (βαδιοῦμαι)'}, notes: {en: 'REVIEW: CGCG 15.36, 15.40.'}}
+- {id: pronominal, pos: PRON, gloss: {en: 'declined as an adjective, but the neuter singular ends in -ο (αὐτό, ἄλλο, τό)'}, notes: {en: 'REVIEW: CGCG 7.10; the article (3.1) and ἄλλος (an adjective, its neuter ἄλλο) too.'}}
+- {id: two-ending, pos: ADJ, gloss: {en: 'one form for masculine and feminine (ὁ καὶ ἡ βάρβαρος)'}, notes: {en: 'REVIEW: CGCG 5.7-5.10.'}}
+- {id: sigma-stem, pos: ADJ, gloss: {en: 'a stem in σ: -ής, -ές, genitive -οῦς (ἀληθής, οἰκογενής)'}, notes: {en: 'REVIEW: CGCG 5.28-5.29; the contracted endings as the grammar gives them.'}}
+- {id: sigma-name, pos: PROPN, gloss: {en: 'a name in -ης on a stem in σ: genitive -ους, vocative -ες (Σωκράτης, Σωκράτους, Σώκρατες)'}, notes: {en: 'REVIEW: CGCG 4.65-4.66 (no plural), 24.26 (recessive: the vocative shows it).'}}
+- {id: contracted, pos: ADJ, gloss: {en: 'contracted: -οῦς, -ῆ, -οῦν (διπλοῦς, χρυσοῦς)'}, notes: {en: 'REVIEW: CGCG 5.5-5.6. The forms after ε, ι, ρ (ἀργυροῦς, -ᾶ) are not written: no lexeme of the course has them.'}}
+- {id: comparable, pos: ADJ, gloss: {en: 'compared with -ότερος, -ώτερος (σοφώτερος)'}, notes: {en: 'REVIEW: CGCG 5.36-5.38. An adjective not stated comparable has no comparative here (ordinals, ethnics, comparatives themselves): `cmp` has no form after it.'}}
+# How grc writes a lexical form. A lexeme's form is its lemma as its Attic reading writes it (profiles/schemes/attic.yaml):
+# every α, ι, υ outside a diphthong marked long (ᾱ) or short (ᾰ) unless a circumflex or the iota subscript settles it,
+# the accents as the lemma has them (an acute where the course writes a grave). Three signs of the notation's own:
+# - "-" in a verb: where the augment goes (first, or after a compound's preverb: περῐ-μένω); a recessive accent goes no
+#   further back than the syllable before it (CGCG 24.19). Never spelled.
+# - "(ν)": the movable ν (ν ἐφελκυστικόν, CGCG 1.39), written or not.
+# - a grave (U+0300): the accent an enclitic or proclitic takes only where the sentence calls for it (εἰμὶ, οὒ: CGCG
+#   24.33-24.39); spelled as none, or as an acute.
+# `order`: a letter's marks in the order the readings write them (length, diaeresis, breathing, accent, subscript).
+notation:
+  order: "[\u0304 \u0306 \u0308 \u0313 \u0314 \u0301 \u0342 \u0300 \u0345]"
+  # What the accent rules (`phonology` entries with `accent`) read: a syllable's nucleus is a vowel, or a diphthong (a
+  # vowel and ι or υ written with no length mark or diaeresis, in one morpheme); η, ω and a vowel with a macron, the
+  # iota subscript or a circumflex are long; final -αι and -οι count short (CGCG 24.7-24.10).
+  prosody:
+    vowels: "[αεηιουωΑΕΗΙΟΥΩ]"
+    long: "[ηωΗΩ]"
+    lengthen: "[\u0304 \u0345]"
+    diphthongs: "[{αι}{ει}{οι}{υι}{αυ}{ευ}{ηυ}{ου}{Αι}{Ει}{Οι}{Αυ}{Ευ}{Ου}]"
+    apart: "[\u0304 \u0306 \u0308]"
+    shortAtEnd: "[{αι}{οι}]"
+    acute: "\u0301"
+    circumflex: "\u0342"
+    limit: "-"
+  sets:
+    # C a consonant; LAB, VEL, DEN the labial, velar and dental stops (ζ with them: CGCG 1.91); STOP any stop.
+    C: "[βγδζθκλμνξπρσςτφχψῥ]"
+    LAB: "[πβφ]"
+    VEL: "[κγχ]"
+    DEN: "[τδθζ]"
+    STOP: "[πβφτδθκγχ]"
+    # ER the letters after which a first-declension ending has ᾱ for η (CGCG 4.5), as a stem's last letter is written.
+    ER: "[εέὲιίὶῖῐῑϊρ]"
+    # FA a first-declension lemma's last vowel (η, ᾱ); OS a second-declension one's (ο); SH a short vowel (for
+    # -ώτερος: CGCG 5.38); EA a contract stem's vowel (ε, ᾰ).
+    FA: "[ηήᾱ]"
+    OS: "[οό]"
+    E: "[εέ]"
+    SH: "[εέὲοόὸᾰῐῠ]"
+    EA: "[εέᾰ]"
+realisation:
+# The stems (ADR 0158). A word's endings are the lexemes merged with its stem (lexemes.yaml: a verb's tense, then its
+# person and number, pres + 1sg; a nominal's gender, if it agrees, then its case and number, fem + gen.sg; the
+# comparative, cmp), each chosen by the stem's class and by the ending its lemma is cited with (an allomorph's
+# `base`). A lemma is cited with an ending: these rules take it off (`strip`) and add nothing. A stem listed on the
+# lexeme (a second aorist's, a third declension's genitive) stands for the stem. Every rule is REVIEW.
+- id: 'rule:grc-verb-middle'  # a verb cited in -ομαι (CGCG 12.4: παιδεύομαι, παιδευ-)
+  when: {pos: VERB, ends: ομαι, feats: {VerbForm: 'Fin,Inf,Part'}}
+  strip: [ομαι]
+  blocks: []
+- id: 'rule:grc-verb'  # a verb cited in -ω (CGCG 12.3: παιδεύω, παιδευ-)
+  when: {pos: VERB, feats: {VerbForm: 'Fin,Inf,Part'}}
+  strip: [ω]
+  blocks: []
+- id: 'rule:grc-third'  # CGCG 4.31-4.35: the nominative is the lemma, the other stems are listed; nothing taken off
+  when: {class: third, feats: {Case: 'Acc,Dat,Gen,Nom,Voc'}}
+  blocks: []
+- id: 'rule:grc-third-neuter'  # CGCG 4.40 (πρᾶγμα), 4.65 (γένος): as the third declension's
+  when: {class: third-neuter, feats: {Case: 'Acc,Dat,Gen,Nom,Voc'}}
+  blocks: []
+- id: 'rule:grc-contracted'  # CGCG 5.5-5.6: χρυσοῦς, χρυσ-
+  when: {class: contracted, feats: {Case: 'Acc,Dat,Gen,Nom,Voc'}}
+  strip: [οῦς]
+  blocks: []
+- id: 'rule:grc-o-stem'  # -ος: the second declension (CGCG 4.19-4.22: λόγος, λογ-), an adjective's (5.1-5.3: σοφός), a pronoun's (7.10: αὐτός)
+  when: {notClass: preposition, feats: {Case: 'Acc,Dat,Gen,Nom,Voc'}, endsIn: '{OS}*ς'}
+  strip: [ος, ός]
+  blocks: []
+- id: 'rule:grc-first'  # CGCG 4.3-4.6: τύχη, χώρᾱ
+  when: {notClass: preposition, feats: {Case: 'Acc,Dat,Gen,Nom,Voc'}, endsIn: '{FA}*'}
+  strip: [η, ή, ᾱ, ᾱ́]
+  blocks: []
+- id: 'rule:grc-first-short'  # CGCG 4.3-4.5: θάλαττᾰ
+  when: {notClass: preposition, feats: {Case: 'Acc,Dat,Gen,Nom,Voc'}, ends: ᾰ}
+  strip: [ᾰ]
+  blocks: []
+- id: 'rule:grc-first-masculine'  # CGCG 4.8-4.12: πολίτης, νεανίᾱς; and the σ-stems in -ής, -ης (5.28: ἀληθής; 4.65: Σωκράτης)
+  when: {notClass: preposition, feats: {Case: 'Acc,Dat,Gen,Nom,Voc'}, endsIn: '{FA}*ς'}
+  strip: [ης, ής, ᾱς]
+  blocks: []
+- id: 'rule:grc-second-neuter'  # CGCG 4.24: δῶρον, δωρ-
+  when: {notClass: preposition, feats: {Case: 'Acc,Dat,Gen,Nom,Voc'}, endsIn: '{OS}*ν'}
+  strip: [ον, όν]
+  blocks: []
+phonology:  # in order, each once over the whole form
+# The augment, in the indicative of the past tenses (CGCG 11.35-11.40), where the form's "-" is: ε- before a
+# consonant; a vowel or diphthong lengthened (11.37-11.38). After a compound's preverb first (11.51), with no breathing
+# inside the word; then a simplex's, first in the word, with its breathing. The "-" stays after the augment, which a
+# recessive accent then goes no further back than (24.19).
+- {id: 'rule:grc-augment', branch: syllabic, when: {pos: VERB, feats: {Mood: Ind, Tense: Past}}, find: '-{C}', after: '.', to: '+ε-{C}'}
+- {id: 'rule:grc-augment', branch: temporal, when: {pos: VERB, feats: {Mood: Ind, Tense: Past}}, find: '-{E}', after: '.', to: '+η-'}
+- {id: 'rule:grc-augment', branch: temporal, when: {pos: VERB, feats: {Mood: Ind, Tense: Past}}, find: '-{OS}', after: '.', to: '+ω-'}
+- {id: 'rule:grc-augment', branch: temporal, when: {pos: VERB, feats: {Mood: Ind, Tense: Past}}, find: '-ῐ', after: '.', to: '+ῑ-'}
+- {id: 'rule:grc-augment', branch: temporal, when: {pos: VERB, feats: {Mood: Ind, Tense: Past}}, find: '-α[ιί]', after: '.', to: '+ῃ-'}
+- {id: 'rule:grc-augment', branch: temporal, when: {pos: VERB, feats: {Mood: Ind, Tense: Past}}, find: '-ε[ιί]', after: '.', to: '+ῃ-'}
+- {id: 'rule:grc-augment', branch: temporal, when: {pos: VERB, feats: {Mood: Ind, Tense: Past}}, find: '-ο[ιί]', after: '.', to: '+ῳ-'}
+- {id: 'rule:grc-augment', branch: syllabic, when: {pos: VERB, feats: {Mood: Ind, Tense: Past}}, find: '-{C}', at: start, to: '+ἐ-{C}'}
+- {id: 'rule:grc-augment', branch: temporal, when: {pos: VERB, feats: {Mood: Ind, Tense: Past}}, find: '-ἐ', at: start, to: '+ἠ-'}
+- {id: 'rule:grc-augment', branch: temporal, when: {pos: VERB, feats: {Mood: Ind, Tense: Past}}, find: '-ἑ', at: start, to: '+ἡ-'}
+- {id: 'rule:grc-augment', branch: temporal, when: {pos: VERB, feats: {Mood: Ind, Tense: Past}}, find: '-ᾰ̓', at: start, to: '+ἠ-'}
+- {id: 'rule:grc-augment', branch: temporal, when: {pos: VERB, feats: {Mood: Ind, Tense: Past}}, find: '-ᾰ̔', at: start, to: '+ἡ-'}
+- {id: 'rule:grc-augment', branch: temporal, when: {pos: VERB, feats: {Mood: Ind, Tense: Past}}, find: '-ὀ', at: start, to: '+ὠ-'}
+- {id: 'rule:grc-augment', branch: temporal, when: {pos: VERB, feats: {Mood: Ind, Tense: Past}}, find: '-ὁ', at: start, to: '+ὡ-'}
+- {id: 'rule:grc-augment', branch: temporal, when: {pos: VERB, feats: {Mood: Ind, Tense: Past}}, find: '-ῐ̓', at: start, to: '+ῑ̓-'}
+- {id: 'rule:grc-augment', branch: temporal, when: {pos: VERB, feats: {Mood: Ind, Tense: Past}}, find: '-ῐ̔', at: start, to: '+ῑ̔-'}
+- {id: 'rule:grc-augment', branch: temporal, when: {pos: VERB, feats: {Mood: Ind, Tense: Past}}, find: '-α[ἰἴ]', at: start, to: '+ᾐ-'}
+- {id: 'rule:grc-augment', branch: temporal, when: {pos: VERB, feats: {Mood: Ind, Tense: Past}}, find: '-ε[ἰἴ]', at: start, to: '+ᾐ-'}
+- {id: 'rule:grc-augment', branch: temporal, when: {pos: VERB, feats: {Mood: Ind, Tense: Past}}, find: '-ο[ἰἴ]', at: start, to: '+ᾠ-'}
+# A preverb's last vowel goes before the augment (κατ-έ-βην, ἀπ-έ-δωκα), but περι's and προ's (CGCG 11.51).
+- {id: 'rule:grc-augment', branch: elision, when: {pos: VERB, feats: {Mood: Ind, Tense: Past}}, find: 'ᾰ+ε-', to: '+ε-'}
+- {id: 'rule:grc-augment', branch: elision, when: {pos: VERB, feats: {Mood: Ind, Tense: Past}}, find: 'ο+ε-', to: '+ε-'}
+# A third-declension stem from its nominative, before an ending (CGCG 4.33-4.67), where the class or the lemma says it:
+# a stem in δ or κ (4.37, 4.42), the nominative's ς or ξ standing for it and σ; a long nominative's vowel short
+# (4.51); a neuter in -μα a stem in -ματ (4.41-4.42); a neuter in -ος one in -εσ, its σ lost between vowels (4.66-4.67).
+- {id: 'rule:grc-third-stem', branch: delta, when: {class: delta-stem}, find: 'ς+', before: '[ᾰοῐεωσ]', to: 'δ+'}
+- {id: 'rule:grc-third-stem', branch: delta, when: {class: delta-stem, feats: {Case: Voc}}, find: 'ς', at: end, to: 'δ'}
+- {id: 'rule:grc-third-stem', branch: delta-nu, when: {class: delta-stem}, find: 'ς+ν', to: '+ν'}
+- {id: 'rule:grc-third-stem', branch: kappa, when: {class: kappa-stem}, find: 'ξ+', before: '[ᾰοῐεωσ]', to: 'κ+'}
+- {id: 'rule:grc-third-stem', branch: short, when: {class: long-nominative}, find: '[ωώηή]', before: ['ν+[ᾰοῐεω]', 'ν+σ'], map: {ω: ο, ώ: ό, η: ε, ή: έ}}
+# The -τηρ nouns' three grades (CGCG 4.63): the lemma's long η in the nominative, ε before an ending, nothing in the
+# genitive and dative singular (πατήρ, πατέρα, πατρός). The dative plural and the vocative are listed.
+- {id: 'rule:grc-third-stem', branch: zero-grade, when: {class: syncopated, feats: {Case: 'Dat,Gen', Number: Sing}}, find: '[ηή]', before: 'ρ+', to: ''}
+- {id: 'rule:grc-third-stem', branch: e-grade, when: {class: syncopated}, find: 'ή', before: 'ρ+[ᾰοῐεω]', to: 'έ'}
+- {id: 'rule:grc-third-stem', branch: e-grade, when: {class: syncopated}, find: 'η', before: 'ρ+[ᾰοῐεω]', to: 'ε'}
+- {id: 'rule:grc-third-stem', branch: mat, when: {class: third-neuter}, find: 'μᾰ+', before: '[ᾰοῐεω]', to: 'μᾰτ+'}
+- {id: 'rule:grc-third-stem', branch: es, when: {class: third-neuter}, find: 'ος+', before: '[ᾰοῐεωσ]', to: 'ε+'}
+# The Attic future (CGCG 15.32-15.33): a stem in -ιδ- (-ίζω) loses its ζ before the future's ε (βαδιοῦμαι).
+- {id: 'rule:grc-attic-future', branch: iz, when: {feats: {Tense: Fut}}, find: 'ζ+ε', to: '+ε'}
+# A liquid aorist lengthens its stem's ε to ει (CGCG 13.24: μένω, ἔμεινα).
+- {id: 'rule:grc-liquid-aorist', branch: lengthening, when: {class: liquid-aorist, feats: {Aspect: Perf, Tense: Past}}, find: 'έ', before: '{C}+', to: 'εί'}
+- {id: 'rule:grc-liquid-aorist', branch: lengthening, when: {class: liquid-aorist, feats: {Aspect: Perf, Tense: Past}}, find: 'ε', before: '{C}+', to: 'ει'}
+# A stop before σ (CGCG 1.91, 4.37, 4.42): a dental (and ζ) goes; a labial and σ are ψ, a velar and σ ξ. ν goes before
+# the dative plural's σ (4.51).
+- {id: 'rule:grc-sigma', branch: dental, find: '{DEN}+σ', to: '+σ'}
+- {id: 'rule:grc-sigma', branch: labial, find: '{LAB}+σ', to: '+ψ'}
+- {id: 'rule:grc-sigma', branch: velar, find: '{VEL}+σ', to: '+ξ'}
+- {id: 'rule:grc-sigma', branch: nasal, when: {feats: {Case: 'Acc,Dat,Gen,Nom,Voc'}}, find: 'ν+σ', to: '+σ'}
+# A contract stem's vowel is long before σ: ποιησ-, τιμησ- (CGCG 13.16, 15.16). Not written yet: ᾱ after ε, ι, ρ.
+- {id: 'rule:grc-contract-length', branch: long, when: {pos: VERB, class: contract}, find: '{EA}*', before: '+σ', map: {ε: η, έ: η, ᾰ: η}}
+# ᾱ for η after ε, ι or ρ in a first-declension ending (CGCG 4.5, 4.9, 5.3).
+- {id: 'rule:grc-alpha', branch: pure, when: {feats: {Case: 'Acc,Dat,Gen,Nom,Voc'}}, find: '+η', after: '{ER}*', to: '+ᾱ'}
+- {id: 'rule:grc-alpha', branch: pure, when: {feats: {Case: 'Acc,Dat,Gen,Nom,Voc'}}, find: '+ῃ', after: '{ER}*', to: '+ᾳ'}
+# A masculine in -της is called with -ᾰ (πολῖτᾰ: CGCG 4.12).
+- {id: 'rule:grc-first-vocative', branch: short-a, when: {feats: {Case: Voc}, endsIn: 'τ{FA}*ς'}, find: '+η', at: end, to: '+ᾰ'}
+# -ώτερος after a short syllable (a short vowel and one consonant): σοφώτερος, but δεινότερος (CGCG 5.38).
+- {id: 'rule:grc-comparative', branch: omega, when: {feats: {Degree: Cmp}}, find: '+ο', after: '{SH}*{C}', before: 'τερ', to: '+ω'}
+# The accent (CGCG 24): a finite verb's is recessive (24.16-24.19), and so are comparatives (24.32); a noun's,
+# an adjective's, a pronoun's and the article's persistent (24.14, 24.21), on the ending in the genitive and dative of
+# an oxytone of the first and second declension (a circumflex: 24.22) and of a one-syllable stem (24.23); an oxytone
+# whose cited ending gave way to another takes the acute on the new one (only such a lemma: an enclitic, τις, has none).
+# A name is recessive (24.26), which shows in a σ-stem's vocative (Σώκρατες).
+- {id: 'rule:grc-accent', branch: recessive, accent: recessive, when: {pos: VERB}}
+# The aorist infinitive is accented on its second-to-last syllable (CGCG 24.18: παιδεῦσαι, μεῖναι, γενέσθαι,
+# βῆναι), but the sigmatic middle's (παιδεύσασθαι, recessive); a second aorist's -εῖν on its last (ἐλθεῖν).
+- {id: 'rule:grc-accent', branch: aorist-infinitive, accent: penult, when: {pos: VERB, ends: ω, feats: {VerbForm: Inf, Aspect: Perf}}}
+- {id: 'rule:grc-accent', branch: aorist-infinitive, accent: penult, when: {pos: VERB, class: second-aorist-middle, feats: {VerbForm: Inf, Aspect: Perf}}}
+- {id: 'rule:grc-accent', branch: second-aorist-infinitive, accent: ultima, when: {pos: VERB, class: second-aorist, feats: {VerbForm: Inf, Aspect: Perf}}}
+# A participle's feminine genitive plural is first-declension: -ουσῶν (CGCG 24.24, 5.17).
+- {id: 'rule:grc-accent', branch: participle-feminine, accent: ultima, when: {pos: VERB, feats: {VerbForm: Part, Gender: Fem, Case: Gen, Number: Plur}}}
+- {id: 'rule:grc-accent', branch: comparative, accent: recessive, when: {feats: {Degree: Cmp}}}
+- {id: 'rule:grc-accent', branch: vocative, accent: recessive, when: {class: sigma-name, feats: {Case: Voc}}}
+- {id: 'rule:grc-accent', branch: mobile, accent: ultima, when: {class: mobile, feats: {Case: 'Dat,Gen'}}}
+- {id: 'rule:grc-accent', branch: e-grade, accent: penult, when: {class: syncopated, feats: {Case: Acc, Number: Sing}}}
+- {id: 'rule:grc-accent', branch: e-grade, accent: penult, when: {class: syncopated, feats: {Case: 'Acc,Gen,Nom,Voc', Number: Plur}}}
+- {id: 'rule:grc-accent', branch: syncopated, accent: ultima, when: {class: syncopated, feats: {Case: 'Dat,Gen', Number: Sing}}}
+- {id: 'rule:grc-accent', branch: genitive-dative, accent: ultima, when: {ends: ός, feats: {Case: 'Dat,Gen'}}}
+- {id: 'rule:grc-accent', branch: genitive-dative, accent: ultima, when: {ends: όν, feats: {Case: 'Dat,Gen'}}}
+- {id: 'rule:grc-accent', branch: genitive-dative, accent: ultima, when: {ends: ή, feats: {Case: 'Dat,Gen'}}}
+- {id: 'rule:grc-accent', branch: genitive-dative, accent: ultima, when: {ends: ᾱ́, feats: {Case: 'Dat,Gen'}}}
+- {id: 'rule:grc-accent', branch: genitive-dative, accent: ultima, when: {ends: ὁ, feats: {Case: 'Dat,Gen'}}}
+- {id: 'rule:grc-accent', branch: oxytone, accent: oxytone, when: {ends: ός, feats: {Case: 'Acc,Dat,Gen,Nom,Voc'}}}
+- {id: 'rule:grc-accent', branch: oxytone, accent: oxytone, when: {ends: όν, feats: {Case: 'Acc,Dat,Gen,Nom,Voc'}}}
+- {id: 'rule:grc-accent', branch: oxytone, accent: oxytone, when: {ends: ή, feats: {Case: 'Acc,Dat,Gen,Nom,Voc'}}}
+- {id: 'rule:grc-accent', branch: oxytone, accent: oxytone, when: {ends: ᾱ́, feats: {Case: 'Acc,Dat,Gen,Nom,Voc'}}}
+- {id: 'rule:grc-accent', branch: oxytone, accent: oxytone, when: {ends: ὁ, feats: {Case: 'Acc,Dat,Gen,Nom,Voc'}}}
+- {id: 'rule:grc-accent', branch: oxytone, accent: oxytone, when: {ends: ής, feats: {Case: 'Acc,Dat,Gen,Nom,Voc'}}}
+- {id: 'rule:grc-accent', branch: persistent, accent: persistent, when: {feats: {Case: 'Acc,Dat,Gen,Nom,Voc'}}}
+# Contraction (CGCG 1.58-1.63, 12.15-12.17), the accent as it stood (24.12): on the first vowel, a circumflex on the
+# result; on the second, an acute; on neither, none. A stem's ᾰ with e-sounds is ᾱ, with genuine ει or ῃ ᾳ, with
+# o-sounds ω; ε with ε or ει is ει, with ο or ου ου, and goes into a long vowel. The infinitive's ει is spurious: ᾶν.
+# εε and εει contract in every verb (θεῖς, of θέω: 12.17); the rest only in a contract stem (class contract).
+- {id: 'rule:grc-contraction', branch: a-ein, when: {pos: VERB, class: contract, feats: {VerbForm: Inf}}, find: 'ᾰ́+ειν', to: '+ᾶν'}
+- {id: 'rule:grc-contraction', branch: a-ein, when: {pos: VERB, class: contract, feats: {VerbForm: Inf}}, find: 'ᾰ+ειν', to: '+ᾱν'}
+- {id: 'rule:grc-contraction', branch: a-o, when: {class: contract}, find: 'ᾰ́+ου', to: '+ῶ'}
+- {id: 'rule:grc-contraction', branch: a-o, when: {class: contract}, find: 'ᾰ+ου', to: '+ω'}
+- {id: 'rule:grc-contraction', branch: a-o, when: {class: contract}, find: 'ᾰ́+[οω]', to: '+ῶ'}
+- {id: 'rule:grc-contraction', branch: a-o, when: {class: contract}, find: 'ᾰ+[όώ]', to: '+ώ'}
+- {id: 'rule:grc-contraction', branch: a-o, when: {class: contract}, find: 'ᾰ+[οω]', to: '+ω'}
+- {id: 'rule:grc-contraction', branch: a-ei, when: {class: contract}, find: 'ᾰ́+ει', to: '+ᾷ'}
+- {id: 'rule:grc-contraction', branch: a-ei, when: {class: contract}, find: 'ᾰ+ει', to: '+ᾳ'}
+- {id: 'rule:grc-contraction', branch: a-ei, when: {class: contract}, find: 'ᾰ́+ῃ', to: '+ᾷ'}
+- {id: 'rule:grc-contraction', branch: a-ei, when: {class: contract}, find: 'ᾰ+ῃ', to: '+ᾳ'}
+# A 3sg's -ε(ν) contracted takes no movable ν (ἐτίμα, ἐποίει: CGCG 1.39, 12.3).
+- {id: 'rule:grc-contraction', branch: a-e, when: {class: contract}, find: 'ᾰ́+ε(ν)', to: '+ᾶ'}
+- {id: 'rule:grc-contraction', branch: a-e, when: {class: contract}, find: 'ᾰ+ε(ν)', to: '+ᾱ'}
+- {id: 'rule:grc-contraction', branch: a-e, when: {class: contract}, find: 'ᾰ́+[εη]', to: '+ᾶ'}
+- {id: 'rule:grc-contraction', branch: a-e, when: {class: contract}, find: 'ᾰ+[εη]', to: '+ᾱ'}
+- {id: 'rule:grc-contraction', branch: e-e, when: {pos: VERB}, find: 'έ+ε(ν)', to: '+εῖ'}
+- {id: 'rule:grc-contraction', branch: e-e, when: {pos: VERB}, find: 'ε+ε(ν)', to: '+ει'}
+- {id: 'rule:grc-contraction', branch: e-e, when: {pos: VERB}, find: 'έ+ει', to: '+εῖ'}
+- {id: 'rule:grc-contraction', branch: e-e, when: {pos: VERB}, find: 'ε+ει', to: '+ει'}
+- {id: 'rule:grc-contraction', branch: e-e, when: {pos: VERB}, find: 'έ+ε', to: '+εῖ'}
+- {id: 'rule:grc-contraction', branch: e-e, when: {pos: VERB}, find: 'ε+ε', to: '+ει'}
+- {id: 'rule:grc-contraction', branch: e-o, when: {class: contract}, find: 'έ+ου', to: '+οῦ'}
+- {id: 'rule:grc-contraction', branch: e-o, when: {class: contract}, find: 'ε+ου', to: '+ου'}
+- {id: 'rule:grc-contraction', branch: e-o, when: {class: contract}, find: 'έ+ο', to: '+οῦ'}
+- {id: 'rule:grc-contraction', branch: e-o, when: {class: contract}, find: 'ε+ό', to: '+ού'}
+- {id: 'rule:grc-contraction', branch: e-o, when: {class: contract}, find: 'ε+ο', to: '+ου'}
+- {id: 'rule:grc-contraction', branch: e-long, when: {class: contract}, find: 'έ+ω', to: '+ῶ'}
+- {id: 'rule:grc-contraction', branch: e-long, when: {class: contract}, find: 'ε+ώ', to: '+ώ'}
+- {id: 'rule:grc-contraction', branch: e-long, when: {class: contract}, find: 'ε+ω', to: '+ω'}
+- {id: 'rule:grc-contraction', branch: e-long, when: {class: contract}, find: 'έ+ῃ', to: '+ῇ'}
+- {id: 'rule:grc-contraction', branch: e-long, when: {class: contract}, find: 'ε+ῃ', to: '+ῃ'}
+- {id: 'rule:grc-contraction', branch: e-long, when: {class: contract}, find: 'έ+η', to: '+ῆ'}
+- {id: 'rule:grc-contraction', branch: e-long, when: {class: contract}, find: 'ε+η', to: '+η'}
+# A stem in σ that lost it (τείχε-, ὄρε-: CGCG 4.65-4.66): ε with ᾰ is η, with ῐ ει (and with ο ου, ω ω, above).
+- {id: 'rule:grc-contraction', branch: e-a, when: {class: contract, feats: {Case: 'Acc,Dat,Gen,Nom,Voc'}}, find: 'ε+ᾰ', to: '+η'}
+- {id: 'rule:grc-contraction', branch: e-i, when: {class: contract, feats: {Case: 'Acc,Dat,Gen,Nom,Voc'}}, find: 'ε+ῐ', to: '+ει'}
+# A root aorist's subjunctive (CGCG 13.40, 24.18): βῶ, βῆτε.
+- {id: 'rule:grc-contraction', branch: eta, when: {class: root-aorist, feats: {Mood: Sub}}, find: 'ή+ω', to: '+ῶ'}
+- {id: 'rule:grc-contraction', branch: eta, when: {class: root-aorist, feats: {Mood: Sub}}, find: 'ή+ῃ', to: '+ῇ'}
+- {id: 'rule:grc-contraction', branch: eta, when: {class: root-aorist, feats: {Mood: Sub}}, find: 'ή+η', to: '+ῆ'}
+- {id: 'rule:grc-contraction', branch: eta, when: {class: root-aorist, feats: {Mood: Sub}}, find: 'η+ώ', to: '+ώ'}
+- {id: 'rule:grc-contraction', branch: eta, when: {class: root-aorist, feats: {Mood: Sub}}, find: 'η+[ωῃη]', to: '+[ωῃη]'}
+# A word ends in no stop but κ (ἐκ, οὐκ): a stem's last stop goes where nothing follows it (παῖ, ἐλπί: CGCG 1.73, 4.44).
+- {id: 'rule:grc-final-stop', branch: drop, when: {feats: {Case: Voc}}, find: '{STOP}', at: end, to: ''}

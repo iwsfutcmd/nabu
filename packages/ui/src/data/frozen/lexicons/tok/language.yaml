@@ -1,0 +1,41 @@
+# What tok declares beside its lexicon (schemas/language.schema.json): its dimensions, features,
+# defaults, labels and named rules.
+id: tok
+license: CC-BY-SA-4.0
+provenance: {author: 'llm:claude@7d391133b373', status: draft}
+varieties: [tok]
+registers: [neutral]
+dimensions: {}
+# Closed classes (ADR 0162): the function words, as lzh's, and the adverbs that work as they do (not, too, but). Toki
+# Pona's content words are a fixed list too, but Nabu counts them open (the owner on #90, 2026-12-16), so the composer
+# swaps them as any course's. REVIEW.
+closed:
+  pos: [ADP, AUX, CCONJ, DET, NUM, PART, PRON, SCONJ]
+  also: ['lexeme:ala', 'lexeme:kin', 'lexeme:taso']
+# What a word requires before it is whole (ADR 0158; docs/rules/tok.md): nothing. Toki Pona does not inflect, so it
+# merges no lexeme into another and every token stands in its citation cell, its lexeme's form. Stated, so that tok
+# is read as the languages that merge are (ADR 0159: lexemes the only parts). REVIEW.
+requires: {}
+features:
+  NumType: [Card]
+  PartType: [Mod]
+  Polarity: [Neg]
+  PronType: [Dem, Int, Prs, Tot]
+rules:
+- {id: 'rule:counting', gloss: {en: 'numbers that add up: tu wan (three), tu tu (four)'}, notes: {en: 'Number words follow the noun and are added: luka (five) and wan make six, soweli luka tu is seven animals. Past that, most speakers just say mute.'}, was: 'construction:counting'}
+- {id: 'rule:la-if', gloss: {en: 'X la Y as a condition: if X, Y; when X, Y'}, notes: {en: 'The la that sets a time also sets a condition: sina wile la mi kama, if you want, I''ll come. A whole sentence can stand before la.'}, was: 'construction:la-if'}
+- {id: 'rule:ni-colon', gloss: {en: 'e ni: before a reported sentence (says that, thinks that)'}, notes: {en: 'ni can point ahead to the next sentence, after a colon: ona li toki e ni: toki pona li pona (she says that Toki Pona is good).'}, was: 'construction:ni-colon'}
+- {id: 'rule:pona-tawa', gloss: {en: 'X li pona tawa Y: Y likes X'}, notes: {en: 'Literally X is good to Y: kili li pona tawa mi, I like fruit. ike tawa says the opposite: ni li ike tawa mi, I don''t like this.'}, was: 'construction:pona-tawa'}
+- {id: 'rule:preverb', gloss: {en: 'a preverb before a verb: mi wile moku (I want to eat)'}, notes: {en: 'wile, ken, kama, awen, sona, lukin, alasa, open and pini can stand right before another verb, with no e: mi ken toki. ala after the preverb negates it: mi ken ala toki.'}, was: 'construction:preverb'}
+- {id: 'rule:x-ala-x', gloss: {en: 'X ala X?: a yes/no question'}, notes: {en: 'Say the first word of the predicate, ala, then the word again: sina moku ala moku? Are you eating? Answer with the word (moku: yes) or with ala (moku ala, or just ala: no).'}, was: 'construction:x-ala-x'}
+# How tok writes a lexical form (docs/rules-design.md, section 3; docs/rules/tok.md): a word as sitelen Lasina
+# spells it, its fourteen letters one sound each, a name with its capital (jan Sonja). Toki Pona does not inflect,
+# so there are no realisation rules: every token stands in its citation cell, its lexeme's form (the compiler's
+# token check runs for a language with a notation and no rules). Sets: L a letter, V a vowel, C a consonant, and
+# K a name's capitals. Read by @nabu/core `compileSpeller` for each profile's `spell`; never shipped.
+notation:
+  sets:
+    L: "[aeijklmnopstuw]"
+    V: "[aeiou]"
+    C: "[jklmnpstw]"
+    K: "[AEIJKLMNOPSTUW]"
