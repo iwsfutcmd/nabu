@@ -227,6 +227,10 @@ taught); the two plurals' feature value is Number=Plur (the label, "command, ust
 - **hay** is a lexeme of its own (haber's impersonal), cited in the present's third person singular, its tokens `pres`
   + `3sg` since issue #106 (it was annotated `{VerbForm: Inf}`); its other tenses (había, habrá) are listed forms of
   hay. Whether it should be haber's impersonal cells instead stays open.
+  Since #368 (the owner, 2026-12-20: a defective paradigm) it states the cells it has (`cells`, lexicon schema; core
+  `realise` refuses a word in any other cell as no-rule, complete or not): the third person singular, and the cells its
+  stored forms stand in (había). So the empty endings 1sg, 2sg, 2pl, 1pl, 3pl and sg.verb had after a bare VERB (hay's
+  alone) wrote no word and are gone; only 3sg's stays. REVIEW.
 - **el alma, el ave**: annotated Fem since 2026-12-03 (the article, above), as UD has them.
 - **agro, tele** (above): clippings as free spellings, or lexemes, or listed forms?
 - **freír's participle** is the regular freído; frito (the commoner) is not listed. **ajíes** (-es after a stressed
@@ -292,7 +296,7 @@ run over the merged word, as before. Every line is REVIEW.
 - **Verbs**: a tense or mood, a zero (`pres`, `impf`, `pret`, `fut`, `cond`, `subj`, `subj.impf`, `imp`), then the
   person's ending (`1sg` … `3pl`, or `sg.verb` where the course leaves the person out), whose allomorphs are what the
   old rules wrote for that person in that tense: a strong past's first (class strong: tuv-e, quis-iera), then by the
-  infinitive's ending (habl-o, habl-aba, habl-é, hablar-é, hablar-ía, habl-e, habl-ara), then hay's nothing. `neg`
+  infinitive's ending (habl-o, habl-aba, habl-é, hablar-é, hablar-ía, habl-e, habl-ara), then hay's nothing (3sg's alone). `neg`
   (a zero, after `imp`) gives the negative command the subjunctive's ending (no hables, no abra); `inf` is a zero (the
   lexical form is the infinitive); `ger` -ando, -iendo; `part` -o, the -ad-, -id- being the rewrites' from the
   infinitive, as before; where the participle agrees, its gender writes the vowel instead (agradecid-a, hech-o-s).
