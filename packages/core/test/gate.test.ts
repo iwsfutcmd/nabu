@@ -5,8 +5,8 @@
  * simulated until its learner has tried a gate (at most `HORIZON` days); NABU_GATE_DAYS runs every track that
  * many days, for the standings at a given day (`NABU_GATE_DAYS=300 pnpm --filter @nabu/core exec vitest run test/gate.test.ts`).
  * NABU_GATE_PLACED=<file> also walks each closed-first track from a placement halfway into it and appends to the file
- * the days until a gate first tests a part the placement placed (ADR 0180 #282): placement supplies nothing to gate
- * readiness, so those gates wait on reviews and later lessons.
+ * the days until a gate first tests a part the placement placed (ADR 0180 #282), and how many placed targets the
+ * placement's own gate probes left learned (ADR 0185: a gate passed in placement counts as a gate pass).
  */
 import { appendFileSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -161,7 +161,7 @@ describe.each(POOLS)("a learner of $label who follows the app", ({ id, orthograp
     // Only a pass uses a sentence up (§4): a missed understanding gate's sentence is shown but never answered, so it
     // may come back for understanding; a passed one is answered.
     for (const e of log) {
-      if (e.type !== "answer_submitted" || e.exercise.gate === undefined) continue;
+      if (e.type !== "answer_submitted" || e.exercise.gate === undefined || e.exercise.gate.placement === true) continue;
       const record = state.gateSentences[e.exercise.item];
       expect(record?.tried, e.exercise.item).toBeDefined();
       if (e.exercise.gate.direction === "understanding") expect(record?.shown).toBeDefined();
@@ -200,17 +200,25 @@ describe.each(POOLS.filter((p) => p.kind === "closed-first"))("a learner placed 
       log.push(e);
       if (e.type === "session_completed" && e.mode === "placement") placed = new Set(placedParts(course, e.placed ?? []));
     };
-    const tested = (state: LearnerState): readonly string[] => Object.keys(state.gates).filter((t) => placed.has(targetLexeme(t) ?? t));
+    // A gate a session offered (its sentence tried; a placement probe leaves none) on a placed target.
+    const pool = gateIndex(course).pool;
+    const tested = (state: LearnerState): readonly string[] =>
+      pool.flatMap(({ sentence }) => (state.gateSentences[sentence.id]?.tried === undefined ? [] : (sentence.tests ?? []).map((t) => t.target))).filter((t) => placed.has(targetLexeme(t) ?? t));
     const r = simulate(id, orthography, 41, 1.3, onEvent, { days: PLACED_HORIZON, gates: true, placed: Math.floor(units / 2), until: (state) => tested(state).length > 0, ...(track === undefined ? {} : { track }) });
     const state = replay(log);
     const index = gateIndex(course);
     const targets = [...index.targets.keys()].filter((t) => placed.has(targetLexeme(t) ?? t));
+    // What the placement itself left (ADR 0185): its gate probes' passes.
+    const atPlacement = replay(log.slice(0, log.findIndex((e) => e.type === "session_completed" && e.mode === "placement") + 1));
     const line = {
       track: label,
       units,
       placedParts: placed.size,
       placedTargets: targets.length,
       readyAtEnd: targets.filter((t) => readyOf(course, state, t)).length,
+      learnedAtEnd: targets.filter((t) => learnedOf(state, t)).length,
+      passedByPlacement: targets.filter((t) => (atPlacement.gates[t]?.production.length ?? 0) + (atPlacement.gates[t]?.understanding.length ?? 0) > 0).length,
+      learnedByPlacement: targets.filter((t) => learnedOf(atPlacement, t)).length,
       days: tested(state).length > 0 ? r.days : null,
       anyGate: gatesTried(state),
     };
