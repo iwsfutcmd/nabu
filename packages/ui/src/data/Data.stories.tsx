@@ -1,31 +1,32 @@
 /**
- * The Data page's browser (debug mode): a fixture course's own data, to read. The toolbar's four
+ * The Data page's browser (debug mode): a course's own data, to read, from the frozen courses (src/data/frozen,
+ * #403: the visual matrix checks layout, so no content change may move these baselines). The toolbar's four
  * courses show suffixes and their carriers (uz), vowel marks and the ezafe (fa), two readings of one
  * script (yue) and clitics (apc). The Lexicon and Language views show fixed courses whatever the
  * toolbar's target: uz (an affix with its allomorphs in two scripts), grc (a word with listed forms), apc
  * (the lexicon filtered down to its dative clitics) and fa's language file, each
- * with the lexicon's own files as the repository has them (lexicons/<lang>/*.yaml, read at build
- * time: the app gets the same files from lexicon-source/ beside it). Small lexicons on purpose: the
+ * with the lexicon's own files as they were frozen (frozen/lexicons/<lang>/*.yaml, read at build
+ * time: the app gets the live files from lexicon-source/ beside it). Small lexicons on purpose: the
  * stories' smoke pass walks every story, and a course of seven hundred lexemes is slow to lay out.
  */
 import { courseData, isLexiconSource, type CourseView, type DataView, type LexiconFilter, type LexiconSource } from "@nabu/core/lesson";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { parse } from "yaml";
-import apcLanguage from "../../../../lexicons/apc/language.yaml?raw";
-import apcLexemes from "../../../../lexicons/apc/lexemes.yaml?raw";
-import faLanguage from "../../../../lexicons/fa/language.yaml?raw";
-import faLexemes from "../../../../lexicons/fa/lexemes.yaml?raw";
-import grcLanguage from "../../../../lexicons/grc/language.yaml?raw";
-import grcLexemes from "../../../../lexicons/grc/lexemes.yaml?raw";
-import uzLanguage from "../../../../lexicons/uz/language.yaml?raw";
-import uzLexemes from "../../../../lexicons/uz/lexemes.yaml?raw";
+import apcLanguage from "./frozen/lexicons/apc/language.yaml?raw";
+import apcLexemes from "./frozen/lexicons/apc/lexemes.yaml?raw";
+import faLanguage from "./frozen/lexicons/fa/language.yaml?raw";
+import faLexemes from "./frozen/lexicons/fa/lexemes.yaml?raw";
+import grcLanguage from "./frozen/lexicons/grc/language.yaml?raw";
+import grcLexemes from "./frozen/lexicons/grc/lexemes.yaml?raw";
+import uzLanguage from "./frozen/lexicons/uz/language.yaml?raw";
+import uzLexemes from "./frozen/lexicons/uz/lexemes.yaml?raw";
 import type { NabuGlobals } from "../../.storybook/toolbar.ts";
 import { CourseUiProvider } from "../context.tsx";
-import { BUNDLES } from "../demo/bundles.ts";
 import { fetchCourse, type LoadedCourse } from "../player/load.ts";
 import { DataBrowser } from "./DataBrowser.tsx";
+import { FROZEN } from "./frozen.ts";
 
-/** Toolbar target → fixture course and orthography (the compiled bundles in apps/web/public/bundles). */
+/** Toolbar target → frozen course and orthography (src/data/frozen, #403). */
 const COURSES: Readonly<Record<NabuGlobals["target"], readonly [string, string]>> = {
   fa: ["fa", "fa-Arab/standard"],
   "yue-Hant-HK": ["yue", "yue-Hant-HK/standard"],
@@ -38,7 +39,7 @@ const meta = {
   loaders: [
     async ({ globals }) => {
       const [id, orthography] = COURSES[(globals as NabuGlobals).target];
-      return { course: await fetchCourse(BUNDLES, id, orthography) };
+      return { course: await fetchCourse(FROZEN, id, orthography) };
     },
   ],
   parameters: { layout: "padded" },
@@ -85,7 +86,7 @@ const SOURCES: Readonly<Record<string, readonly [string, string]>> = { uz: [uzLe
 
 /** A fixed course's Lexicon or Language view, `opened` open and searched for, or filtered by `filter`. */
 const lexiconStory = (id: string, orthography: string, view: DataView, opened?: string, filter?: LexiconFilter): Story => ({
-  loaders: [async () => ({ lexiconCourse: await fetchCourse(BUNDLES, id, orthography) })],
+  loaders: [async () => ({ lexiconCourse: await fetchCourse(FROZEN, id, orthography) })],
   render: (_args, { loaded }) => {
     const { course, imageUrl } = loaded["lexiconCourse"] as LoadedCourse;
     const [lexemes, language] = SOURCES[id] ?? ["", ""];

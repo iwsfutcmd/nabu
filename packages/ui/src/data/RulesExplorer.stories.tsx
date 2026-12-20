@@ -1,7 +1,7 @@
 /**
- * The rules explorer (debug mode), on fixed courses whatever the toolbar's target, with the lexicon's
- * own files and the course's profiles as the repository has them (read at build time: the app gets the
- * same files from lexicon-source/ beside it): apc's shereb merged with the 2fs present's lexemes and the
+ * The rules explorer (debug mode), on fixed courses whatever the toolbar's target, frozen (src/data/frozen,
+ * #403: no content change may move these baselines), with the lexicon's own files and the course's profiles as
+ * they were frozen (read at build time: the app gets the live files from lexicon-source/ beside it): apc's shereb merged with the 2fs present's lexemes and the
  * 1sg object suffix (what they bring, the rewrites, three spellings with Arabizi's free alternatives, how
  * the course writes it, its paradigm); a word with a listed form (grc οἶδα's participle εἰδώς); nothing picked
  * yet; and tok, whose sitelen pona states no spelling. Each story keeps its own request, as the page
@@ -11,20 +11,20 @@ import { isLexiconSource, type ExploreRequest, type LexiconSource } from "@nabu/
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState, type JSX } from "react";
 import { parse } from "yaml";
-import apcLanguage from "../../../../lexicons/apc/language.yaml?raw";
-import apcLexemes from "../../../../lexicons/apc/lexemes.yaml?raw";
-import grcLanguage from "../../../../lexicons/grc/language.yaml?raw";
-import grcLexemes from "../../../../lexicons/grc/lexemes.yaml?raw";
-import tokLanguage from "../../../../lexicons/tok/language.yaml?raw";
-import tokLexemes from "../../../../lexicons/tok/lexemes.yaml?raw";
-import apcArab from "../../../../profiles/apc-Arab.standard.yaml?raw";
-import apcLatn from "../../../../profiles/apc-Latn.arabizi.yaml?raw";
-import grcGrek from "../../../../profiles/grc-Grek.polytonic.yaml?raw";
-import tokLatn from "../../../../profiles/tok-Latn.standard.yaml?raw";
-import tokQaap from "../../../../profiles/tok-Qaap.sitelen-pona.yaml?raw";
+import apcLanguage from "./frozen/lexicons/apc/language.yaml?raw";
+import apcLexemes from "./frozen/lexicons/apc/lexemes.yaml?raw";
+import grcLanguage from "./frozen/lexicons/grc/language.yaml?raw";
+import grcLexemes from "./frozen/lexicons/grc/lexemes.yaml?raw";
+import tokLanguage from "./frozen/lexicons/tok/language.yaml?raw";
+import tokLexemes from "./frozen/lexicons/tok/lexemes.yaml?raw";
+import apcArab from "./frozen/profiles/apc-Arab.standard.yaml?raw";
+import apcLatn from "./frozen/profiles/apc-Latn.arabizi.yaml?raw";
+import grcGrek from "./frozen/profiles/grc-Grek.polytonic.yaml?raw";
+import tokLatn from "./frozen/profiles/tok-Latn.standard.yaml?raw";
+import tokQaap from "./frozen/profiles/tok-Qaap.sitelen-pona.yaml?raw";
 import { CourseUiProvider } from "../context.tsx";
-import { BUNDLES } from "../demo/bundles.ts";
 import { fetchCourse, type LoadedCourse } from "../player/load.ts";
+import { FROZEN } from "./frozen.ts";
 import { RulesExplorer } from "./RulesExplorer.tsx";
 
 const meta = {
@@ -58,7 +58,7 @@ const Explorer = ({ loaded, source, start }: { loaded: LoadedCourse; source: Lex
 };
 
 const explorerStory = (id: string, orthography: string, start: ExploreRequest | undefined): Story => ({
-  loaders: [async () => ({ rulesCourse: await fetchCourse(BUNDLES, id, orthography) })],
+  loaders: [async () => ({ rulesCourse: await fetchCourse(FROZEN, id, orthography) })],
   render: (_args, { loaded }) => <Explorer loaded={loaded["rulesCourse"] as LoadedCourse} source={(SOURCES[id] ?? (() => ({ lexemes: { lexemes: [] } })))()} start={start} />,
 });
 

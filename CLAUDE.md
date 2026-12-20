@@ -110,6 +110,9 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
 - Generated, never hand-edited (CI fails if stale): packages/schema/src/generated, pipeline/src/nabu/schema/models.py,
   packages/i18n/src/generated, **/*.module.d.css.ts.
 - Visual baselines are only valid from the pinned container; never update them from a bare host run.
+- The debug pages' stories (Data, Data/Rules explorer) render frozen courses (packages/ui/src/data/frozen, #403), never
+  live bundles, so content changes never move their baselines. Refreeze (`node scripts/freeze-data.ts` in packages/ui)
+  only when test/frozen.test.ts says the bundle format moved past them, then update the baselines in the pinned image.
 - Lint rules and their fixtures live in packages/lint. A new rule needs a fixture that proves it fires.
 - Write invisible characters (ZWNJ, bidi controls) as \u escapes in source, never literally.
 - Text in another language quoting the taught one (an English form name citing Persian, was (بود-): we) carries it as a

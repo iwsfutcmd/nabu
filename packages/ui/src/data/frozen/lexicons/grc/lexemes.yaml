@@ -1,0 +1,1805 @@
+# The lexicon of grc (schemas/lexicon.schema.json): every lexeme, sorted by id.
+language: grc
+license: CC-BY-SA-4.0
+provenance: {author: 'llm:claude@grc-draft-v1', status: draft}
+lexemes:
+- id: lexeme:1pl
+  realises: {Number: Plur, Person: '1'}
+  'on': {at: after, pos: [VERB, AUX], has: {VerbForm: Fin}, outside: [Voice]}
+  gloss: {en: 'we: the verb''s ending (-ομεν, -ομεθα)'}
+  allomorphs:
+  - {form: ομεθᾰ, after: {pos: VERB, feats: {Aspect: Imp, Tense: Past}}, base: {ends: ομαι}}  # REVIEW: rule:grc-imperfect-middle|1pl (CGCG 11.22-11.30, 12.4)
+  - {form: ομεν, after: {pos: VERB, feats: {Aspect: Imp, Tense: Past}}}  # REVIEW: rule:grc-imperfect|1pl (CGCG 12.3, 12.8)
+  - {form: μεν, after: {class: root-aorist, feats: {Mood: Ind, Tense: Past}}}  # REVIEW: rule:grc-root-aorist|1pl (CGCG 13.39-13.40 (ἔβην), 14.2-14.3 (ἐπαιδεύθην, ἐχάρην))
+  - {form: ωμεν, after: {class: root-aorist, feats: {Mood: Sub, Tense: Past}}}  # REVIEW: rule:grc-root-aorist|sub-1pl (CGCG 13.39-13.40 (ἔβην), 14.2-14.3 (ἐπαιδεύθην, ἐχάρην))
+  - {form: ομεθᾰ, after: {class: second-aorist-middle, feats: {Mood: Ind, Tense: Past}}}  # REVIEW: rule:grc-second-aorist-middle|1pl (CGCG 13.28)
+  - {form: ωμεθᾰ, after: {class: second-aorist-middle, feats: {Mood: Sub, Tense: Past}}}  # REVIEW: rule:grc-second-aorist-middle|sub-1pl (CGCG 13.28)
+  - {form: ομεν, after: {class: second-aorist, feats: {Mood: Ind, Tense: Past}}}  # REVIEW: rule:grc-second-aorist|1pl (CGCG 13.27)
+  - {form: ωμεν, after: {class: second-aorist, feats: {Mood: Sub, Tense: Past}}}  # REVIEW: rule:grc-second-aorist|sub-1pl (CGCG 13.27)
+  - {form: ᾰμεν, after: {class: liquid-aorist, feats: {Mood: Ind, Tense: Past}}}  # REVIEW: rule:grc-liquid-aorist|1pl (CGCG 13.24-13.26)
+  - {form: ωμεν, after: {class: liquid-aorist, feats: {Mood: Sub, Tense: Past}}}  # REVIEW: rule:grc-liquid-aorist|sub-1pl (CGCG 13.24-13.26)
+  - {form: ᾰμεθᾰ, after: {pos: VERB, feats: {Mood: Ind, Tense: Past}}, base: {ends: ομαι}}  # REVIEW: rule:grc-aorist-middle|1pl (CGCG 13.5)
+  - {form: ωμεθᾰ, after: {pos: VERB, feats: {Mood: Sub, Tense: Past}}, base: {ends: ομαι}}  # REVIEW: rule:grc-aorist-middle|sub-1pl (CGCG 13.5)
+  - {form: ᾰμεν, after: {pos: VERB, feats: {Mood: Ind, Tense: Past}}}  # REVIEW: rule:grc-aorist|1pl (CGCG 13.4, 13.6-13.7)
+  - {form: ωμεν, after: {pos: VERB, feats: {Mood: Sub, Tense: Past}}}  # REVIEW: rule:grc-aorist|sub-1pl (CGCG 13.4, 13.6-13.7)
+  - {form: ομεθᾰ, after: {class: attic-future-middle, feats: {Mood: Ind, Tense: Fut}}}  # REVIEW: rule:grc-attic-future-middle|1pl (CGCG 15.32-15.36)
+  - {form: ομεν, after: {class: attic-future, feats: {Mood: Ind, Tense: Fut}}}  # REVIEW: rule:grc-attic-future|1pl (CGCG 15.32-15.36)
+  - {form: ομεθᾰ, after: {pos: VERB, feats: {Mood: Ind, Tense: Fut}}, base: {ends: ομαι}}  # REVIEW: rule:grc-future-middle|1pl (CGCG 15.3)
+  - {form: ομεθᾰ, after: {class: future-middle, feats: {Mood: Ind, Tense: Fut}}}  # REVIEW: rule:grc-middle-future|1pl (CGCG 15.14, 15.40)
+  - {form: ομεν, after: {pos: VERB, feats: {Mood: Ind, Tense: Fut}}}  # REVIEW: rule:grc-future|1pl (CGCG 15.2)
+  - {form: ομεθᾰ, after: {pos: VERB, feats: {Mood: Ind, Tense: Pres}}, base: {ends: ομαι}}  # REVIEW: rule:grc-present-middle|1pl (CGCG 12.4)
+  - {form: ομεθᾰ, after: {pos: VERB, feats: {Mood: Ind, Tense: Pres, Voice: Mid}}}  # REVIEW: rule:grc-present-mp|1pl (CGCG 12.4)
+  - {form: ομεν, after: {pos: VERB, feats: {Mood: Ind, Tense: Pres}}}  # REVIEW: rule:grc-present|1pl (CGCG 12.3, 12.7)
+- id: lexeme:1sg
+  realises: {Number: Sing, Person: '1'}
+  'on': {at: after, pos: [VERB, AUX], has: {VerbForm: Fin}, outside: [Voice]}
+  gloss: {en: 'I: the verb''s ending (-ω, -ομαι; -ον, -ᾰ in the past)'}
+  allomorphs:
+  - {form: ομην, after: {pos: VERB, feats: {Aspect: Imp, Tense: Past}}, base: {ends: ομαι}}  # REVIEW: rule:grc-imperfect-middle|1sg (CGCG 11.22-11.30, 12.4)
+  - {form: ον, after: {pos: VERB, feats: {Aspect: Imp, Tense: Past}}}  # REVIEW: rule:grc-imperfect|1sg (CGCG 12.3, 12.8)
+  - {form: ν, after: {class: root-aorist, feats: {Mood: Ind, Tense: Past}}}  # REVIEW: rule:grc-root-aorist|1sg (CGCG 13.39-13.40 (ἔβην), 14.2-14.3 (ἐπαιδεύθην, ἐχάρην))
+  - {form: ω, after: {class: root-aorist, feats: {Mood: Sub, Tense: Past}}}  # REVIEW: rule:grc-root-aorist|sub-1sg (CGCG 13.39-13.40 (ἔβην), 14.2-14.3 (ἐπαιδεύθην, ἐχάρην))
+  - {form: ομην, after: {class: second-aorist-middle, feats: {Mood: Ind, Tense: Past}}}  # REVIEW: rule:grc-second-aorist-middle|1sg (CGCG 13.28)
+  - {form: ωμαι, after: {class: second-aorist-middle, feats: {Mood: Sub, Tense: Past}}}  # REVIEW: rule:grc-second-aorist-middle|sub-1sg (CGCG 13.28)
+  - {form: ον, after: {class: second-aorist, feats: {Mood: Ind, Tense: Past}}}  # REVIEW: rule:grc-second-aorist|1sg (CGCG 13.27)
+  - {form: ω, after: {class: second-aorist, feats: {Mood: Sub, Tense: Past}}}  # REVIEW: rule:grc-second-aorist|sub-1sg (CGCG 13.27)
+  - {form: ᾰ, after: {class: liquid-aorist, feats: {Mood: Ind, Tense: Past}}}  # REVIEW: rule:grc-liquid-aorist|1sg (CGCG 13.24-13.26)
+  - {form: ω, after: {class: liquid-aorist, feats: {Mood: Sub, Tense: Past}}}  # REVIEW: rule:grc-liquid-aorist|sub-1sg (CGCG 13.24-13.26)
+  - {form: ᾰμην, after: {pos: VERB, feats: {Mood: Ind, Tense: Past}}, base: {ends: ομαι}}  # REVIEW: rule:grc-aorist-middle|1sg (CGCG 13.5)
+  - {form: ωμαι, after: {pos: VERB, feats: {Mood: Sub, Tense: Past}}, base: {ends: ομαι}}  # REVIEW: rule:grc-aorist-middle|sub-1sg (CGCG 13.5)
+  - {form: ᾰ, after: {pos: VERB, feats: {Mood: Ind, Tense: Past}}}  # REVIEW: rule:grc-aorist|1sg (CGCG 13.4, 13.6-13.7)
+  - {form: ω, after: {pos: VERB, feats: {Mood: Sub, Tense: Past}}}  # REVIEW: rule:grc-aorist|sub-1sg (CGCG 13.4, 13.6-13.7)
+  - {form: ομαι, after: {class: attic-future-middle, feats: {Mood: Ind, Tense: Fut}}}  # REVIEW: rule:grc-attic-future-middle|1sg (CGCG 15.32-15.36)
+  - {form: ω, after: {class: attic-future, feats: {Mood: Ind, Tense: Fut}}}  # REVIEW: rule:grc-attic-future|1sg (CGCG 15.32-15.36)
+  - {form: ομαι, after: {pos: VERB, feats: {Mood: Ind, Tense: Fut}}, base: {ends: ομαι}}  # REVIEW: rule:grc-future-middle|1sg (CGCG 15.3)
+  - {form: ομαι, after: {class: future-middle, feats: {Mood: Ind, Tense: Fut}}}  # REVIEW: rule:grc-middle-future|1sg (CGCG 15.14, 15.40)
+  - {form: ω, after: {pos: VERB, feats: {Mood: Ind, Tense: Fut}}}  # REVIEW: rule:grc-future|1sg (CGCG 15.2)
+  - {form: ομαι, after: {pos: VERB, feats: {Mood: Ind, Tense: Pres}}, base: {ends: ομαι}}  # REVIEW: rule:grc-present-middle|1sg (CGCG 12.4)
+  - {form: ομαι, after: {pos: VERB, feats: {Mood: Ind, Tense: Pres, Voice: Mid}}}  # REVIEW: rule:grc-present-mp|1sg (CGCG 12.4)
+  - {form: ω, after: {pos: VERB, feats: {Mood: Ind, Tense: Pres}}}  # REVIEW: rule:grc-present|1sg (CGCG 12.3, 12.7)
+- id: lexeme:2pl
+  realises: {Number: Plur, Person: '2'}
+  'on': {at: after, pos: [VERB, AUX], has: {VerbForm: Fin}, outside: [Voice]}
+  gloss: {en: 'you (several people): the verb''s ending (-ετε, -εσθε)'}
+  allomorphs:
+  - {form: εσθε, after: {pos: VERB, feats: {Aspect: Imp, Tense: Past}}, base: {ends: ομαι}}  # REVIEW: rule:grc-imperfect-middle|2pl (CGCG 11.22-11.30, 12.4)
+  - {form: ετε, after: {pos: VERB, feats: {Aspect: Imp, Tense: Past}}}  # REVIEW: rule:grc-imperfect|2pl (CGCG 12.3, 12.8)
+  - {form: τε, after: {class: root-aorist, feats: {Mood: Ind, Tense: Past}}}  # REVIEW: rule:grc-root-aorist|2pl (CGCG 13.39-13.40 (ἔβην), 14.2-14.3 (ἐπαιδεύθην, ἐχάρην))
+  - {form: ητε, after: {class: root-aorist, feats: {Mood: Sub, Tense: Past}}}  # REVIEW: rule:grc-root-aorist|sub-2pl (CGCG 13.39-13.40 (ἔβην), 14.2-14.3 (ἐπαιδεύθην, ἐχάρην))
+  - {form: εσθε, after: {class: second-aorist-middle, feats: {Mood: Ind, Tense: Past}}}  # REVIEW: rule:grc-second-aorist-middle|2pl (CGCG 13.28)
+  - {form: ησθε, after: {class: second-aorist-middle, feats: {Mood: Sub, Tense: Past}}}  # REVIEW: rule:grc-second-aorist-middle|sub-2pl (CGCG 13.28)
+  - {form: ετε, after: {class: second-aorist, feats: {Mood: Ind, Tense: Past}}}  # REVIEW: rule:grc-second-aorist|2pl (CGCG 13.27)
+  - {form: ητε, after: {class: second-aorist, feats: {Mood: Sub, Tense: Past}}}  # REVIEW: rule:grc-second-aorist|sub-2pl (CGCG 13.27)
+  - {form: ᾰτε, after: {class: liquid-aorist, feats: {Mood: Ind, Tense: Past}}}  # REVIEW: rule:grc-liquid-aorist|2pl (CGCG 13.24-13.26)
+  - {form: ητε, after: {class: liquid-aorist, feats: {Mood: Sub, Tense: Past}}}  # REVIEW: rule:grc-liquid-aorist|sub-2pl (CGCG 13.24-13.26)
+  - {form: ᾰσθε, after: {pos: VERB, feats: {Mood: Ind, Tense: Past}}, base: {ends: ομαι}}  # REVIEW: rule:grc-aorist-middle|2pl (CGCG 13.5)
+  - {form: ησθε, after: {pos: VERB, feats: {Mood: Sub, Tense: Past}}, base: {ends: ομαι}}  # REVIEW: rule:grc-aorist-middle|sub-2pl (CGCG 13.5)
+  - {form: ᾰτε, after: {pos: VERB, feats: {Mood: Ind, Tense: Past}}}  # REVIEW: rule:grc-aorist|2pl (CGCG 13.4, 13.6-13.7)
+  - {form: ητε, after: {pos: VERB, feats: {Mood: Sub, Tense: Past}}}  # REVIEW: rule:grc-aorist|sub-2pl (CGCG 13.4, 13.6-13.7)
+  - {form: εσθε, after: {class: attic-future-middle, feats: {Mood: Ind, Tense: Fut}}}  # REVIEW: rule:grc-attic-future-middle|2pl (CGCG 15.32-15.36)
+  - {form: ετε, after: {class: attic-future, feats: {Mood: Ind, Tense: Fut}}}  # REVIEW: rule:grc-attic-future|2pl (CGCG 15.32-15.36)
+  - {form: εσθε, after: {pos: VERB, feats: {Mood: Ind, Tense: Fut}}, base: {ends: ομαι}}  # REVIEW: rule:grc-future-middle|2pl (CGCG 15.3)
+  - {form: εσθε, after: {class: future-middle, feats: {Mood: Ind, Tense: Fut}}}  # REVIEW: rule:grc-middle-future|2pl (CGCG 15.14, 15.40)
+  - {form: ετε, after: {pos: VERB, feats: {Mood: Ind, Tense: Fut}}}  # REVIEW: rule:grc-future|2pl (CGCG 15.2)
+  - {form: εσθε, after: {pos: VERB, feats: {Mood: Ind, Tense: Pres}}, base: {ends: ομαι}}  # REVIEW: rule:grc-present-middle|2pl (CGCG 12.4)
+  - {form: εσθε, after: {pos: VERB, feats: {Mood: Ind, Tense: Pres, Voice: Mid}}}  # REVIEW: rule:grc-present-mp|2pl (CGCG 12.4)
+  - {form: ετε, after: {pos: VERB, feats: {Mood: Ind, Tense: Pres}}}  # REVIEW: rule:grc-present|2pl (CGCG 12.3, 12.7)
+- id: lexeme:2sg
+  realises: {Number: Sing, Person: '2'}
+  'on': {at: after, pos: [VERB, AUX], has: {VerbForm: Fin}, outside: [Voice]}
+  gloss: {en: 'you (one person): the verb''s ending (-εις, -ῃ; -ες, -ᾰς in the past)'}
+  allomorphs:
+  - {form: ου, after: {pos: VERB, feats: {Aspect: Imp, Tense: Past}}, base: {ends: ομαι}}  # REVIEW: rule:grc-imperfect-middle|2sg (CGCG 11.22-11.30, 12.4)
+  - {form: ες, after: {pos: VERB, feats: {Aspect: Imp, Tense: Past}}}  # REVIEW: rule:grc-imperfect|2sg (CGCG 12.3, 12.8)
+  - {form: ς, after: {class: root-aorist, feats: {Mood: Ind, Tense: Past}}}  # REVIEW: rule:grc-root-aorist|2sg (CGCG 13.39-13.40 (ἔβην), 14.2-14.3 (ἐπαιδεύθην, ἐχάρην))
+  - {form: ῃς, after: {class: root-aorist, feats: {Mood: Sub, Tense: Past}}}  # REVIEW: rule:grc-root-aorist|sub-2sg (CGCG 13.39-13.40 (ἔβην), 14.2-14.3 (ἐπαιδεύθην, ἐχάρην))
+  - {form: ου, after: {class: second-aorist-middle, feats: {Mood: Ind, Tense: Past}}}  # REVIEW: rule:grc-second-aorist-middle|2sg (CGCG 13.28)
+  - {form: ῃ, after: {class: second-aorist-middle, feats: {Mood: Sub, Tense: Past}}}  # REVIEW: rule:grc-second-aorist-middle|sub-2sg (CGCG 13.28)
+  - {form: ες, after: {class: second-aorist, feats: {Mood: Ind, Tense: Past}}}  # REVIEW: rule:grc-second-aorist|2sg (CGCG 13.27)
+  - {form: ῃς, after: {class: second-aorist, feats: {Mood: Sub, Tense: Past}}}  # REVIEW: rule:grc-second-aorist|sub-2sg (CGCG 13.27)
+  - {form: ᾰς, after: {class: liquid-aorist, feats: {Mood: Ind, Tense: Past}}}  # REVIEW: rule:grc-liquid-aorist|2sg (CGCG 13.24-13.26)
+  - {form: ῃς, after: {class: liquid-aorist, feats: {Mood: Sub, Tense: Past}}}  # REVIEW: rule:grc-liquid-aorist|sub-2sg (CGCG 13.24-13.26)
+  - {form: ω, after: {pos: VERB, feats: {Mood: Ind, Tense: Past}}, base: {ends: ομαι}}  # REVIEW: rule:grc-aorist-middle|2sg (CGCG 13.5)
+  - {form: ῃ, after: {pos: VERB, feats: {Mood: Sub, Tense: Past}}, base: {ends: ομαι}}  # REVIEW: rule:grc-aorist-middle|sub-2sg (CGCG 13.5)
+  - {form: ᾰς, after: {pos: VERB, feats: {Mood: Ind, Tense: Past}}}  # REVIEW: rule:grc-aorist|2sg (CGCG 13.4, 13.6-13.7)
+  - {form: ῃς, after: {pos: VERB, feats: {Mood: Sub, Tense: Past}}}  # REVIEW: rule:grc-aorist|sub-2sg (CGCG 13.4, 13.6-13.7)
+  - {form: ῃ, after: {class: attic-future-middle, feats: {Mood: Ind, Tense: Fut}}}  # REVIEW: rule:grc-attic-future-middle|2sg (CGCG 15.32-15.36)
+  - {form: εις, after: {class: attic-future, feats: {Mood: Ind, Tense: Fut}}}  # REVIEW: rule:grc-attic-future|2sg (CGCG 15.32-15.36)
+  - {form: ῃ, after: {pos: VERB, feats: {Mood: Ind, Tense: Fut}}, base: {ends: ομαι}}  # REVIEW: rule:grc-future-middle|2sg (CGCG 15.3)
+  - {form: ῃ, after: {class: future-middle, feats: {Mood: Ind, Tense: Fut}}}  # REVIEW: rule:grc-middle-future|2sg (CGCG 15.14, 15.40)
+  - {form: εις, after: {pos: VERB, feats: {Mood: Ind, Tense: Fut}}}  # REVIEW: rule:grc-future|2sg (CGCG 15.2)
+  - {form: ῃ, after: {pos: VERB, feats: {Mood: Ind, Tense: Pres}}, base: {ends: ομαι}}  # REVIEW: rule:grc-present-middle|2sg (CGCG 12.4)
+  - {form: ῃ, after: {pos: VERB, feats: {Mood: Ind, Tense: Pres, Voice: Mid}}}  # REVIEW: rule:grc-present-mp|2sg (CGCG 12.4)
+  - {form: εις, after: {pos: VERB, feats: {Mood: Ind, Tense: Pres}}}  # REVIEW: rule:grc-present|2sg (CGCG 12.3, 12.7)
+- id: lexeme:3pl
+  realises: {Number: Plur, Person: '3'}
+  'on': {at: after, pos: [VERB, AUX], has: {VerbForm: Fin}, outside: [Voice]}
+  gloss: {en: 'they: the verb''s ending (-ουσι(ν), -ονται; -ον, -ᾰν in the past)'}
+  allomorphs:
+  - {form: οντο, after: {pos: VERB, feats: {Aspect: Imp, Tense: Past}}, base: {ends: ομαι}}  # REVIEW: rule:grc-imperfect-middle|3pl (CGCG 11.22-11.30, 12.4)
+  - {form: ον, after: {pos: VERB, feats: {Aspect: Imp, Tense: Past}}}  # REVIEW: rule:grc-imperfect|3pl (CGCG 12.3, 12.8)
+  - {form: σᾰν, after: {class: root-aorist, feats: {Mood: Ind, Tense: Past}}}  # REVIEW: rule:grc-root-aorist|3pl (CGCG 13.39-13.40 (ἔβην), 14.2-14.3 (ἐπαιδεύθην, ἐχάρην))
+  - {form: ωσῐ(ν), after: {class: root-aorist, feats: {Mood: Sub, Tense: Past}}}  # REVIEW: rule:grc-root-aorist|sub-3pl (CGCG 13.39-13.40 (ἔβην), 14.2-14.3 (ἐπαιδεύθην, ἐχάρην))
+  - {form: οντο, after: {class: second-aorist-middle, feats: {Mood: Ind, Tense: Past}}}  # REVIEW: rule:grc-second-aorist-middle|3pl (CGCG 13.28)
+  - {form: ωνται, after: {class: second-aorist-middle, feats: {Mood: Sub, Tense: Past}}}  # REVIEW: rule:grc-second-aorist-middle|sub-3pl (CGCG 13.28)
+  - {form: ον, after: {class: second-aorist, feats: {Mood: Ind, Tense: Past}}}  # REVIEW: rule:grc-second-aorist|3pl (CGCG 13.27)
+  - {form: ωσῐ(ν), after: {class: second-aorist, feats: {Mood: Sub, Tense: Past}}}  # REVIEW: rule:grc-second-aorist|sub-3pl (CGCG 13.27)
+  - {form: ᾰν, after: {class: liquid-aorist, feats: {Mood: Ind, Tense: Past}}}  # REVIEW: rule:grc-liquid-aorist|3pl (CGCG 13.24-13.26)
+  - {form: ωσῐ(ν), after: {class: liquid-aorist, feats: {Mood: Sub, Tense: Past}}}  # REVIEW: rule:grc-liquid-aorist|sub-3pl (CGCG 13.24-13.26)
+  - {form: ᾰντο, after: {pos: VERB, feats: {Mood: Ind, Tense: Past}}, base: {ends: ομαι}}  # REVIEW: rule:grc-aorist-middle|3pl (CGCG 13.5)
+  - {form: ωνται, after: {pos: VERB, feats: {Mood: Sub, Tense: Past}}, base: {ends: ομαι}}  # REVIEW: rule:grc-aorist-middle|sub-3pl (CGCG 13.5)
+  - {form: ᾰν, after: {pos: VERB, feats: {Mood: Ind, Tense: Past}}}  # REVIEW: rule:grc-aorist|3pl (CGCG 13.4, 13.6-13.7)
+  - {form: ωσῐ(ν), after: {pos: VERB, feats: {Mood: Sub, Tense: Past}}}  # REVIEW: rule:grc-aorist|sub-3pl (CGCG 13.4, 13.6-13.7)
+  - {form: ονται, after: {class: attic-future-middle, feats: {Mood: Ind, Tense: Fut}}}  # REVIEW: rule:grc-attic-future-middle|3pl (CGCG 15.32-15.36)
+  - {form: ουσῐ(ν), after: {class: attic-future, feats: {Mood: Ind, Tense: Fut}}}  # REVIEW: rule:grc-attic-future|3pl (CGCG 15.32-15.36)
+  - {form: ονται, after: {pos: VERB, feats: {Mood: Ind, Tense: Fut}}, base: {ends: ομαι}}  # REVIEW: rule:grc-future-middle|3pl (CGCG 15.3)
+  - {form: ονται, after: {class: future-middle, feats: {Mood: Ind, Tense: Fut}}}  # REVIEW: rule:grc-middle-future|3pl (CGCG 15.14, 15.40)
+  - {form: ουσῐ(ν), after: {pos: VERB, feats: {Mood: Ind, Tense: Fut}}}  # REVIEW: rule:grc-future|3pl (CGCG 15.2)
+  - {form: ονται, after: {pos: VERB, feats: {Mood: Ind, Tense: Pres}}, base: {ends: ομαι}}  # REVIEW: rule:grc-present-middle|3pl (CGCG 12.4)
+  - {form: ονται, after: {pos: VERB, feats: {Mood: Ind, Tense: Pres, Voice: Mid}}}  # REVIEW: rule:grc-present-mp|3pl (CGCG 12.4)
+  - {form: ουσῐ(ν), after: {pos: VERB, feats: {Mood: Ind, Tense: Pres}}}  # REVIEW: rule:grc-present|3pl (CGCG 12.3, 12.7)
+- id: lexeme:3sg
+  realises: {Number: Sing, Person: '3'}
+  'on': {at: after, pos: [VERB, AUX], has: {VerbForm: Fin}, outside: [Voice]}
+  gloss: {en: 'he, she, it: the verb''s ending (-ει, -εται; -ε(ν) in the past)'}
+  allomorphs:
+  - {form: ετο, after: {pos: VERB, feats: {Aspect: Imp, Tense: Past}}, base: {ends: ομαι}}  # REVIEW: rule:grc-imperfect-middle|3sg (CGCG 11.22-11.30, 12.4)
+  - {form: ε(ν), after: {pos: VERB, feats: {Aspect: Imp, Tense: Past}}}  # REVIEW: rule:grc-imperfect|3sg (CGCG 12.3, 12.8)
+  - {form: '', after: {class: root-aorist, feats: {Mood: Ind, Tense: Past}}}  # REVIEW: rule:grc-root-aorist|3sg (CGCG 13.39-13.40 (ἔβην), 14.2-14.3 (ἐπαιδεύθην, ἐχάρην))
+  - {form: ῃ, after: {class: root-aorist, feats: {Mood: Sub, Tense: Past}}}  # REVIEW: rule:grc-root-aorist|sub-3sg (CGCG 13.39-13.40 (ἔβην), 14.2-14.3 (ἐπαιδεύθην, ἐχάρην))
+  - {form: ετο, after: {class: second-aorist-middle, feats: {Mood: Ind, Tense: Past}}}  # REVIEW: rule:grc-second-aorist-middle|3sg (CGCG 13.28)
+  - {form: ηται, after: {class: second-aorist-middle, feats: {Mood: Sub, Tense: Past}}}  # REVIEW: rule:grc-second-aorist-middle|sub-3sg (CGCG 13.28)
+  - {form: ε(ν), after: {class: second-aorist, feats: {Mood: Ind, Tense: Past}}}  # REVIEW: rule:grc-second-aorist|3sg (CGCG 13.27)
+  - {form: ῃ, after: {class: second-aorist, feats: {Mood: Sub, Tense: Past}}}  # REVIEW: rule:grc-second-aorist|sub-3sg (CGCG 13.27)
+  - {form: ε(ν), after: {class: liquid-aorist, feats: {Mood: Ind, Tense: Past}}}  # REVIEW: rule:grc-liquid-aorist|3sg (CGCG 13.24-13.26)
+  - {form: ῃ, after: {class: liquid-aorist, feats: {Mood: Sub, Tense: Past}}}  # REVIEW: rule:grc-liquid-aorist|sub-3sg (CGCG 13.24-13.26)
+  - {form: ᾰτο, after: {pos: VERB, feats: {Mood: Ind, Tense: Past}}, base: {ends: ομαι}}  # REVIEW: rule:grc-aorist-middle|3sg (CGCG 13.5)
+  - {form: ηται, after: {pos: VERB, feats: {Mood: Sub, Tense: Past}}, base: {ends: ομαι}}  # REVIEW: rule:grc-aorist-middle|sub-3sg (CGCG 13.5)
+  - {form: ε(ν), after: {pos: VERB, feats: {Mood: Ind, Tense: Past}}}  # REVIEW: rule:grc-aorist|3sg (CGCG 13.4, 13.6-13.7)
+  - {form: ῃ, after: {pos: VERB, feats: {Mood: Sub, Tense: Past}}}  # REVIEW: rule:grc-aorist|sub-3sg (CGCG 13.4, 13.6-13.7)
+  - {form: εται, after: {class: attic-future-middle, feats: {Mood: Ind, Tense: Fut}}}  # REVIEW: rule:grc-attic-future-middle|3sg (CGCG 15.32-15.36)
+  - {form: ει, after: {class: attic-future, feats: {Mood: Ind, Tense: Fut}}}  # REVIEW: rule:grc-attic-future|3sg (CGCG 15.32-15.36)
+  - {form: εται, after: {pos: VERB, feats: {Mood: Ind, Tense: Fut}}, base: {ends: ομαι}}  # REVIEW: rule:grc-future-middle|3sg (CGCG 15.3)
+  - {form: εται, after: {class: future-middle, feats: {Mood: Ind, Tense: Fut}}}  # REVIEW: rule:grc-middle-future|3sg (CGCG 15.14, 15.40)
+  - {form: ει, after: {pos: VERB, feats: {Mood: Ind, Tense: Fut}}}  # REVIEW: rule:grc-future|3sg (CGCG 15.2)
+  - {form: εται, after: {pos: VERB, feats: {Mood: Ind, Tense: Pres}}, base: {ends: ομαι}}  # REVIEW: rule:grc-present-middle|3sg (CGCG 12.4)
+  - {form: εται, after: {pos: VERB, feats: {Mood: Ind, Tense: Pres, Voice: Mid}}}  # REVIEW: rule:grc-present-mp|3sg (CGCG 12.4)
+  - {form: ει, after: {pos: VERB, feats: {Mood: Ind, Tense: Pres}}}  # REVIEW: rule:grc-present|3sg (CGCG 12.3, 12.7)
+- id: lexeme:acc
+  realises: {Case: Acc}
+  'on': {at: after, pos: [PRON], lacks: [Gender]}
+  gloss: {en: 'the object (accusative): a personal pronoun''s case'}
+  notes: {en: 'ἐγώ, σύ, ἡμεῖς, ὑμεῖς have their number of themselves and no gender, so their case is a lexeme of its own; a pronoun with a gender (αὐτός) takes the nouns'' case and number in one ending. The pronoun''s own forms say it: με, μοι, σέ (CGCG 7.1). REVIEW.'}
+  allomorphs:
+  - {form: ''}  # REVIEW: the pronoun's listed forms hold the case (the owner, 2026-12-08: pronouns merge their case)
+- id: lexeme:acc.pl
+  realises: {Case: Acc, Number: Plur}
+  'on': {at: after, pos: [NOUN, PROPN], outside: [Gender, Degree], or: [{pos: [VERB], has: {VerbForm: Part}, needs: [Gender]}, {pos: [ADJ, DET, PRON], needs: [Gender]}]}
+  gloss: {en: 'the objects, several: its ending (-ους, -ᾱς, -ᾰς)'}
+  allomorphs:
+  - {form: οντᾰς, after: {pos: VERB, feats: {VerbForm: Part, Gender: 'Masc'}}, base: {ends: ω}}  # REVIEW: the present active participle (CGCG 11.15, 5.17-5.18: παιδεύων, -οντος; παιδεύουσα)
+  - {form: ουσᾱς, after: {pos: VERB, feats: {VerbForm: Part, Gender: 'Fem'}}, base: {ends: ω}}  # REVIEW: the present active participle (CGCG 11.15, 5.17-5.18: παιδεύων, -οντος; παιδεύουσα)
+  - {form: ᾰς, after: {class: third}}  # REVIEW: rule:grc-third|acc-pl (CGCG 4.31-4.35)
+  - {form: ᾰ, after: {class: third-neuter}}  # REVIEW: rule:grc-third-neuter|pl (CGCG 4.40 (πρᾶγμα), 4.65 (γένος))
+  - {form: ους, after: {class: comparable, feats: {Degree: Cmp, Gender: Masc}}}  # REVIEW: rule:grc-comparative|acc-pl-m (CGCG 5.36, 5.38)
+  - {form: ᾱς, after: {class: comparable, feats: {Degree: Cmp, Gender: Fem}}}  # REVIEW: rule:grc-comparative|acc-pl-f (CGCG 5.36, 5.38)
+  - {form: ᾰ, after: {class: comparable, feats: {Degree: Cmp, Gender: Neut}}}  # REVIEW: rule:grc-comparative|pl-n (CGCG 5.36, 5.38)
+  - {form: ους, after: {class: pronominal, feats: {Gender: Masc}}}  # REVIEW: rule:grc-pronominal|acc-pl-m (CGCG 7.10 (αὐτός, αὐτή, αὐτό; ἄλλος, ἄλλο as it), 3.1 (the article on its stem τ-))
+  - {form: ᾱς, after: {class: pronominal, feats: {Gender: Fem}}}  # REVIEW: rule:grc-pronominal|acc-pl-f (CGCG 7.10 (αὐτός, αὐτή, αὐτό; ἄλλος, ἄλλο as it), 3.1 (the article on its stem τ-))
+  - {form: ᾰ, after: {class: pronominal, feats: {Gender: Neut}}}  # REVIEW: rule:grc-pronominal|pl-n (CGCG 7.10 (αὐτός, αὐτή, αὐτό; ἄλλος, ἄλλο as it), 3.1 (the article on its stem τ-))
+  - {form: εῖς, after: {class: sigma-stem, feats: {Gender: 'Fem,Masc'}}}  # REVIEW: rule:grc-sigma-adjective|acc-pl-mf (CGCG 5.28-5.29)
+  - {form: ῆ, after: {class: sigma-stem, feats: {Gender: Neut}}}  # REVIEW: rule:grc-sigma-adjective|pl-n (CGCG 5.28-5.29)
+  - {none: true, after: {class: sigma-name}}  # REVIEW: rule:grc-sigma-name held and gave nothing here (CGCG 4.65-4.66)
+  - {form: οῦς, after: {class: contracted, feats: {Gender: Masc}}}  # REVIEW: rule:grc-contracted|acc-pl-m (CGCG 5.5-5.6)
+  - {form: ᾶς, after: {class: contracted, feats: {Gender: Fem}}}  # REVIEW: rule:grc-contracted|acc-pl-f (CGCG 5.5-5.6)
+  - {form: ᾶ, after: {class: contracted, feats: {Gender: Neut}}}  # REVIEW: rule:grc-contracted|pl-n (CGCG 5.5-5.6)
+  - {form: ους, after: {class: two-ending, feats: {Gender: 'Fem,Masc'}}}  # REVIEW: rule:grc-two-ending|acc-pl-mf (CGCG 5.7-5.8)
+  - {form: ᾰ, after: {class: two-ending, feats: {Gender: Neut}}}  # REVIEW: rule:grc-two-ending|pl-n (CGCG 5.7-5.8)
+  - {form: ους, after: {own: {Gender: 'Fem,Masc,Neut'}}, base: {endsIn: '{OS}*ς'}}  # REVIEW: rule:grc-second|acc-pl (CGCG 4.19-4.22)
+  - {form: ους, after: {feats: {Gender: Masc}}, base: {endsIn: '{OS}*ς'}}  # REVIEW: rule:grc-adjective|acc-pl-m (CGCG 5.1-5.3)
+  - {form: ᾱς, after: {feats: {Gender: Fem}}, base: {endsIn: '{OS}*ς'}}  # REVIEW: rule:grc-adjective|acc-pl-f (CGCG 5.1-5.3)
+  - {form: ᾰ, after: {feats: {Gender: Neut}}, base: {endsIn: '{OS}*ς'}}  # REVIEW: rule:grc-adjective|pl-n (CGCG 5.1-5.3)
+  - {form: ᾱς, base: {endsIn: '{FA}*'}}  # REVIEW: rule:grc-first|acc-pl (CGCG 4.3-4.6)
+  - {form: ᾱς, base: {ends: ᾰ}}  # REVIEW: rule:grc-first-short|acc-pl (CGCG 4.3-4.5)
+  - {form: ᾱς, base: {endsIn: '{FA}*ς'}}  # REVIEW: rule:grc-first-masculine|acc-pl (CGCG 4.8-4.12)
+  - {form: ᾰ, base: {endsIn: '{OS}*ν'}}  # REVIEW: rule:grc-second-neuter|pl (CGCG 4.24)
+- id: lexeme:acc.sg
+  realises: {Case: Acc, Number: Sing}
+  'on': {at: after, pos: [NOUN, PROPN], outside: [Gender, Degree], or: [{pos: [VERB], has: {VerbForm: Part}, needs: [Gender]}, {pos: [ADJ, DET, PRON], needs: [Gender]}]}
+  gloss: {en: 'the object, one: its ending (-ον, -ην, -ᾰ)'}
+  allomorphs:
+  - {form: οντᾰ, after: {pos: VERB, feats: {VerbForm: Part, Gender: 'Masc'}}, base: {ends: ω}}  # REVIEW: the present active participle (CGCG 11.15, 5.17-5.18: παιδεύων, -οντος; παιδεύουσα)
+  - {form: ουσᾰν, after: {pos: VERB, feats: {VerbForm: Part, Gender: 'Fem'}}, base: {ends: ω}}  # REVIEW: the present active participle (CGCG 11.15, 5.17-5.18: παιδεύων, -οντος; παιδεύουσα)
+  - {form: ν, after: {class: delta-stem}, base: {ends: ῐς}}  # a barytone -ις takes -ιν (CGCG 4.43)
+  - {form: ᾰ, after: {class: third}}  # REVIEW: rule:grc-third|acc-sg (CGCG 4.31-4.35)
+  - {form: '', after: {class: third-neuter}}  # REVIEW: rule:grc-third-neuter|sg (CGCG 4.40 (πρᾶγμα), 4.65 (γένος))
+  - {form: ον, after: {class: comparable, feats: {Degree: Cmp, Gender: 'Masc,Neut'}}}  # REVIEW: rule:grc-comparative|acc-sg-m,sg-n (CGCG 5.36, 5.38)
+  - {form: ην, after: {class: comparable, feats: {Degree: Cmp, Gender: Fem}}}  # REVIEW: rule:grc-comparative|acc-sg-f (CGCG 5.36, 5.38)
+  - {form: ον, after: {class: pronominal, feats: {Gender: Masc}}}  # REVIEW: rule:grc-pronominal|acc-sg-m (CGCG 7.10 (αὐτός, αὐτή, αὐτό; ἄλλος, ἄλλο as it), 3.1 (the article on its stem τ-))
+  - {form: ην, after: {class: pronominal, feats: {Gender: Fem}}}  # REVIEW: rule:grc-pronominal|acc-sg-f (CGCG 7.10 (αὐτός, αὐτή, αὐτό; ἄλλος, ἄλλο as it), 3.1 (the article on its stem τ-))
+  - {form: ο, after: {class: pronominal, feats: {Gender: Neut}}}  # REVIEW: rule:grc-pronominal|sg-n (CGCG 7.10 (αὐτός, αὐτή, αὐτό; ἄλλος, ἄλλο as it), 3.1 (the article on its stem τ-))
+  - {form: ῆ, after: {class: sigma-stem, feats: {Gender: 'Fem,Masc'}}}  # REVIEW: rule:grc-sigma-adjective|acc-sg-mf (CGCG 5.28-5.29)
+  - {form: ές, after: {class: sigma-stem, feats: {Gender: Neut}}}  # REVIEW: rule:grc-sigma-adjective|sg-n (CGCG 5.28-5.29)
+  - {form: η, after: {class: sigma-name}}  # REVIEW: rule:grc-sigma-name|acc-sg (CGCG 4.65-4.66)
+  - {form: οῦν, after: {class: contracted, feats: {Gender: 'Masc,Neut'}}}  # REVIEW: rule:grc-contracted|acc-sg-m,sg-n (CGCG 5.5-5.6)
+  - {form: ῆν, after: {class: contracted, feats: {Gender: Fem}}}  # REVIEW: rule:grc-contracted|acc-sg-f (CGCG 5.5-5.6)
+  - {form: ον, after: {class: two-ending, feats: {Gender: 'Fem,Masc,Neut'}}}  # REVIEW: rule:grc-two-ending|acc-sg-mf,sg-n (CGCG 5.7-5.8)
+  - {form: ον, after: {own: {Gender: 'Fem,Masc,Neut'}}, base: {endsIn: '{OS}*ς'}}  # REVIEW: rule:grc-second|acc-sg (CGCG 4.19-4.22)
+  - {form: ον, after: {feats: {Gender: 'Masc,Neut'}}, base: {endsIn: '{OS}*ς'}}  # REVIEW: rule:grc-adjective|acc-sg-m,sg-n (CGCG 5.1-5.3)
+  - {form: ην, after: {feats: {Gender: Fem}}, base: {endsIn: '{OS}*ς'}}  # REVIEW: rule:grc-adjective|acc-sg-f (CGCG 5.1-5.3)
+  - {form: ην, base: {endsIn: '{FA}*'}}  # REVIEW: rule:grc-first|acc-sg (CGCG 4.3-4.6)
+  - {form: ᾰν, base: {ends: ᾰ}}  # REVIEW: rule:grc-first-short|acc-sg (CGCG 4.3-4.5)
+  - {form: ην, base: {endsIn: '{FA}*ς'}}  # REVIEW: rule:grc-first-masculine|acc-sg (CGCG 4.8-4.12)
+  - {form: ον, base: {endsIn: '{OS}*ν'}}  # REVIEW: rule:grc-second-neuter|sg (CGCG 4.24)
+- id: lexeme:adelphe
+  pos: NOUN
+  gloss: {en: sister}
+  form: ᾰ̓δελφή
+- id: lexeme:adelphos
+  pos: NOUN
+  gloss: {en: brother}
+  form: ᾰ̓δελφός
+  forms:
+  - {feats: {Case: Voc, Number: Sing}, form: ᾰ̓́δελφε, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+- id: lexeme:adikos
+  pos: ADJ
+  classes: [comparable, two-ending]
+  gloss: {en: 'unjust, wrong; a wrongdoer'}
+  notes: {en: 'REVIEW (#225): a second adjective of two endings beside βάρβαρος (ὁ, ἡ ἄδικος, τὸ ἄδικον: CGCG 5.11).'}
+  form: ᾰ̓́δῐκος
+- id: lexeme:agora
+  pos: NOUN
+  gloss: {en: 'the agora, the market place'}
+  notes: {en: 'The open square at the heart of Athens: market, law courts and meeting place.'}
+  form: ᾰ̓γορᾱ́
+  readings: {attic: ᾰ̓γορᾱ́}
+- id: lexeme:akouo
+  pos: VERB
+  classes: [future-middle]
+  gloss: {en: 'to hear, listen'}
+  form: -ᾰ̓κούω
+- id: lexeme:alektryon
+  pos: NOUN
+  feats: {Gender: Masc}
+  classes: [long-nominative, third]
+  gloss: {en: 'rooster, cock'}
+  form: ᾰ̓λεκτρῠών
+- id: lexeme:alethes
+  pos: ADJ
+  classes: [sigma-stem]
+  gloss: {en: 'true'}
+  notes: {en: 'REVIEW (#225): a second σ-stem adjective beside οἰκογενής (ἀληθής, ἀληθές, ἀληθοῦς: CGCG 5.25-5.27).'}
+  form: ᾰ̓ληθής
+- id: lexeme:alla
+  pos: CCONJ
+  gloss: {en: 'but; (opening a reply or a command) well, then'}
+  form: ᾰ̓λλᾰ́
+  allomorphs:
+  - {spelled: {grc-Grek/polytonic: [ἀλλ’]}}
+- id: lexeme:allos
+  pos: ADJ
+  classes: [pronominal]
+  gloss: {en: 'other, another; (ἄλλο) something else'}
+  form: ᾰ̓́λλος
+- id: lexeme:ameleo
+  pos: VERB
+  classes: [contract]
+  gloss: {en: 'to neglect, forget about'}
+  form: -ᾰ̓μελέω
+- id: lexeme:anabaino
+  pos: VERB
+  classes: [future-middle, root-aorist]
+  gloss: {en: 'to go up (inland, up a mountain, up to Athens)'}
+  notes: {en: 'ἀνέβην, "I went up", is its aorist, as κατέβην is κατα-βαίνω''s; Xenophon''s Ἀνάβασις is its noun. REVIEW: a second verb whose prefix loses its vowel to the augment (#58).'}
+  form: ᾰ̓νᾰ-βαίνω
+  forms:
+  - {feats: {Aspect: Perf, Tense: Past}, stem: ᾰ̓νᾰ-βη, status: listed, statement: {author: 'llm:claude@grc-atoms-v1', status: draft}}
+  - {feats: {Tense: Fut}, stem: ᾰ̓νᾰ-βη, status: listed, statement: {author: 'llm:claude@grc-atoms-v1', status: draft}}
+- id: lexeme:andronitis
+  pos: NOUN
+  classes: [delta-stem, third]
+  gloss: {en: the men's rooms of a house}
+  form: ᾰ̓νδρωνῖτῐς
+- id: lexeme:aner
+  pos: NOUN
+  feats: {Gender: Masc}
+  classes: [mobile, third]
+  gloss: {en: man; husband}
+  notes: {en: 'ὦ ἄνδρες Ἀθηναῖοι, "men of Athens", is how a speaker addressed the Athenian assembly and courts.'}
+  form: ᾰ̓νήρ
+  forms:
+  - {feats: {Case: 'Acc,Dat,Gen', Number: Sing}, stem: ᾰ̓́νδρ, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Number: Plur}, stem: ᾰ̓́νδρ, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Case: Dat, Number: Plur}, form: ᾰ̓νδρᾰ́σῐ(ν), status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Case: Voc, Number: Sing}, form: ᾰ̓́νερ, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+- id: lexeme:ano
+  pos: ADV
+  gloss: {en: up; upstairs}
+  form: ᾰ̓́νω
+- id: lexeme:anthropos
+  pos: NOUN
+  gloss: {en: 'human being, person; man'}
+  form: ᾰ̓́νθρωπος
+- id: lexeme:aor
+  realises: {Aspect: Perf, Mood: Ind, Tense: Past, VerbForm: Fin}
+  'on': {at: after, pos: [VERB, AUX]}
+  requires: [Number, Person]
+  gloss: {en: 'the aorist: did (once): -σ- (ἐπαίδευσα), or a stem of its own (εἶπον, κατέβην)'}
+  notes: {en: 'REVIEW: the aorist indicative, Aspect=Perf and Tense=Past as UD''s PROIEL treebank tags it (the owner, 2026-12-04); the imperfect is Aspect=Imp. A second, root or liquid aorist has its own stem, listed on the verb, and no σ (CGCG 13.4-13.50). Outside the indicative and subjunctive: aor.stem.'}
+  allomorphs:
+  - {form: '', after: {class: root-aorist}}  # REVIEW: rule:grc-root-aorist (CGCG 13.39-13.40 (ἔβην), 14.2-14.3 (ἐπαιδεύθην, ἐχάρην))
+  - {form: '', after: {class: second-aorist-middle}}  # REVIEW: rule:grc-second-aorist-middle (CGCG 13.28)
+  - {form: '', after: {class: second-aorist}}  # REVIEW: rule:grc-second-aorist (CGCG 13.27)
+  - {form: '', after: {class: liquid-aorist}}  # REVIEW: rule:grc-liquid-aorist (CGCG 13.24-13.26)
+  - {form: σ, after: {pos: VERB}}  # REVIEW: rule:grc-aorist|s (CGCG 13.4, 13.6-13.7)
+- id: lexeme:aor.stem
+  realises: {Aspect: Perf, Tense: Past}
+  'on': {at: after, pos: [VERB, AUX], has: {Mood: Imp}, or: [{pos: [VERB, AUX], has: {VerbForm: Inf}}]}
+  gloss: {en: 'the aorist in a command or an infinitive: -σ- (παίδευσον, παιδεῦσαι), or a stem of its own (πρόσελθε, περιμεῖναι)'}
+  notes: {en: 'REVIEW: the aorist''s stem without the augment, for the imperative (imp.2sg, imp.2pl) and the infinitive (inf), which bring the rest (CGCG 13.4, 13.24-13.28, 13.39).'}
+  allomorphs:
+  - {form: '', after: {class: root-aorist}}  # REVIEW: rule:grc-root-aorist (CGCG 13.39-13.40 (ἔβην), 14.2-14.3 (ἐπαιδεύθην, ἐχάρην))
+  - {form: '', after: {class: second-aorist-middle}}  # REVIEW: rule:grc-second-aorist-middle (CGCG 13.28)
+  - {form: '', after: {class: second-aorist}}  # REVIEW: rule:grc-second-aorist (CGCG 13.27)
+  - {form: '', after: {class: liquid-aorist}}  # REVIEW: rule:grc-liquid-aorist (CGCG 13.24-13.26)
+  - {form: σ, after: {pos: VERB}}  # REVIEW: rule:grc-aorist|s (CGCG 13.4, 13.6-13.7)
+- id: lexeme:aor.sub
+  realises: {Aspect: Perf, Mood: Sub, Tense: Past, VerbForm: Fin}
+  'on': {at: after, pos: [VERB, AUX]}
+  requires: [Number, Person]
+  gloss: {en: 'the aorist subjunctive: -σ- with long-vowel endings (μὴ ποιήσητε, don''t do it!)'}
+  notes: {en: 'REVIEW: with μή, a prohibition (CGCG 13.4, 38.34); tagged Tense=Past, as the aorist is.'}
+  allomorphs:
+  - {form: '', after: {class: root-aorist}}  # REVIEW: rule:grc-root-aorist (CGCG 13.39-13.40 (ἔβην), 14.2-14.3 (ἐπαιδεύθην, ἐχάρην))
+  - {form: '', after: {class: second-aorist-middle}}  # REVIEW: rule:grc-second-aorist-middle (CGCG 13.28)
+  - {form: '', after: {class: second-aorist}}  # REVIEW: rule:grc-second-aorist (CGCG 13.27)
+  - {form: '', after: {class: liquid-aorist}}  # REVIEW: rule:grc-liquid-aorist (CGCG 13.24-13.26)
+  - {form: σ, after: {pos: VERB}}  # REVIEW: rule:grc-aorist|s (CGCG 13.4, 13.6-13.7)
+- id: lexeme:aphikneomai
+  pos: VERB
+  classes: [contract, second-aorist-middle]
+  gloss: {en: 'to arrive, come'}
+  notes: {en: 'ἀφῖξαι, "you have come" (you are here), is its perfect: a deed done and its result now.'}
+  form: ᾰ̓φ-ῑκνέομαι
+  readings: {attic: ᾰ̓φῑκνέομαι}
+  forms:
+  - {feats: {Aspect: Perf, Tense: Past}, stem: ᾰ̓φ-ῐκ, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Tense: Fut}, stem: ᾰ̓φ-ῑκ, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Aspect: Perf, Mood: Ind, Number: Sing, Person: '2', VerbForm: Fin}, lacks: [Tense], form: ᾰ̓φῖξαι, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+- id: lexeme:apodidomi
+  pos: VERB
+  gloss: {en: 'to give back, pay (what is owed)'}
+  notes: {en: 'ἀπόδοτε, "pay (it)!" to several people, is its aorist imperative.'}
+  form: ᾰ̓πο-δῐ́δωμι
+  forms:
+  - {feats: {Aspect: Perf, Mood: Imp, Number: Sing, Person: '2', Tense: Past, VerbForm: Fin}, form: ᾰ̓πόδος, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Aspect: Perf, Mood: Imp, Number: Plur, Person: '2', Tense: Past, VerbForm: Fin}, form: ᾰ̓πόδοτε, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+- id: lexeme:ara
+  pos: PART
+  feats: {PartType: Int}
+  gloss: {en: (asks a question that is answered yes or no)}
+  form: ἆρᾰ
+- id: lexeme:ariston
+  pos: PROPN
+  feats: {Gender: Masc}
+  classes: [third]
+  gloss: {en: Ariston (the father of Plato and Glaucon)}
+  form: Ᾰ̓ρῐ́στων
+- id: lexeme:artaxerxes
+  pos: PROPN
+  gloss: {en: 'Artaxerxes (the elder son, king after Darius)'}
+  form: Ᾰ̓ρτᾰξέρξης
+- id: lexeme:asklepios
+  pos: PROPN
+  gloss: {en: Asclepius (the god of healing)}
+  notes: {en: A sick man who got well gave Asclepius a rooster. Socrates' last words are a debt to him.}
+  form: Ᾰ̓σκληπῐός
+- id: lexeme:astu
+  pos: NOUN
+  feats: {Gender: Neut}
+  gloss: {en: 'the town, the city (Athens itself, within the walls)'}
+  notes: {en: 'A neuter noun: τὸ ἄστυ, in the town ἐν τῷ ἄστει.'}
+  form: ᾰ̓́στῠ
+  citation: {Case: 'Acc,Nom,Voc', Number: Sing}
+  forms:
+  - {feats: {Case: Gen, Number: Sing}, form: ᾰ̓́στεως, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Case: Dat, Number: Sing}, form: ᾰ̓́στει, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+- id: lexeme:athenaios
+  pos: ADJ
+  gloss: {en: Athenian; an Athenian}
+  form: Ᾰ̓θηναῖος
+  allomorphs:
+  - {spelled: {grc-Grek/polytonic: [Ἀθηναῖός]}}
+- id: lexeme:autos
+  pos: PRON
+  feats: {Person: '3', PronType: Prs}
+  classes: [pronominal]
+  gloss: {en: 'him, her, it (never first in its clause); self'}
+  form: αὐτός
+- id: lexeme:badizo
+  pos: VERB
+  classes: [attic-future-middle, contract]
+  gloss: {en: 'to walk, go'}
+  form: -βᾰδῐ́ζω
+- id: lexeme:barbaros
+  pos: ADJ
+  classes: [comparable, two-ending]
+  gloss: {en: 'foreign, not Greek; a foreigner'}
+  notes: {en: 'To a Greek a βάρβαρος was anyone whose speech was not Greek ("bar-bar"), Persians and Egyptians included; not yet "savage".'}
+  form: βᾰ́ρβᾰρος
+- id: lexeme:basileus
+  pos: NOUN
+  feats: {Gender: Masc}
+  gloss: {en: king}
+  notes: {en: 'REVIEW (#225): a second noun in -εύς beside Πειραιεύς (βασιλεύς, βασιλέως: CGCG 4.84-4.86); the Persian king is βασιλεύς with no article.'}
+  form: βᾰσῐλεύς
+  forms:
+  - {feats: {Case: Gen, Number: Sing}, form: βᾰσῐλέως, status: listed, statement: {author: 'llm:claude@grc-225-v1', status: draft}}
+  - {feats: {Case: Dat, Number: Sing}, form: βᾰσῐλεῖ, status: listed, statement: {author: 'llm:claude@grc-225-v1', status: draft}}
+  - {feats: {Case: Acc, Number: Sing}, form: βᾰσῐλέᾱ, status: listed, statement: {author: 'llm:claude@grc-225-v1', status: draft}}
+  - {feats: {Case: Voc, Number: Sing}, form: βᾰσῐλεῦ, status: listed, statement: {author: 'llm:claude@grc-225-v1', status: draft}}
+- id: lexeme:bathys
+  pos: ADJ
+  gloss: {en: deep}
+  notes: {en: 'ὄρθρος βαθύς, "deep dawn": the first grey light, long before the sun is up.'}
+  form: βᾰθῠ́ς
+- id: lexeme:boao
+  pos: VERB
+  classes: [contract, future-middle]
+  gloss: {en: 'to shout, cry out'}
+  form: -βοᾰ́ω
+- id: lexeme:chairo
+  pos: VERB
+  classes: [root-aorist]
+  gloss: {en: 'to be glad; χαῖρε, χαίρετε: hello! (also goodbye)'}
+  notes: {en: 'Its imperative is the everyday greeting, on meeting and on parting: χαῖρε to one person, χαίρετε to several.'}
+  form: -χαίρω
+  readings: {attic: χαίρω}
+  forms:
+  - {feats: {Aspect: Perf, Tense: Past}, stem: -χᾰρη, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Tense: Fut}, stem: -χαιρη, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+- id: lexeme:chrysous
+  pos: ADJ
+  classes: [contracted]
+  gloss: {en: 'golden, of gold'}
+  notes: {en: 'REVIEW (#225): a second contracted adjective beside διπλοῦς (χρυσοῦς, χρυσῆ, χρυσοῦν: CGCG 5.5-5.6).'}
+  form: χρῡσοῦς
+- id: lexeme:chthes
+  pos: ADV
+  gloss: {en: yesterday}
+  form: χθές
+- id: lexeme:cmp
+  realises: {Degree: Cmp}
+  'on': {at: after, pos: [ADJ]}
+  gloss: {en: '-ότερος, -ώτερος: more, -er (the comparative: σοφώτερος, wiser)'}
+  notes: {en: 'The one compared with goes in the genitive (than). -ώτερος after a short syllable (σοφώτερος), -ότερος after a long one (δεινότερος): rule:grc-comparative|omega (CGCG 5.36-5.38).'}
+  allomorphs:
+  - {form: οτερ, after: {class: comparable}}  # REVIEW: rule:grc-comparative|cmp (CGCG 5.36, 5.38)
+  - {none: true}  # REVIEW: rule:grc-no-comparative: an adjective not stated comparable has none
+- id: lexeme:dareios
+  pos: PROPN
+  gloss: {en: 'Darius (Darius II, king of Persia, 424–404 BCE)'}
+  form: Δᾱρεῖος
+- id: lexeme:dat
+  realises: {Case: Dat}
+  'on': {at: after, pos: [PRON], lacks: [Gender]}
+  gloss: {en: 'to, for (dative): a personal pronoun''s case'}
+  notes: {en: 'ἐγώ, σύ, ἡμεῖς, ὑμεῖς have their number of themselves and no gender, so their case is a lexeme of its own; a pronoun with a gender (αὐτός) takes the nouns'' case and number in one ending. The pronoun''s own forms say it: με, μοι, σέ (CGCG 7.1). REVIEW.'}
+  allomorphs:
+  - {form: ''}  # REVIEW: the pronoun's listed forms hold the case (the owner, 2026-12-08: pronouns merge their case)
+- id: lexeme:dat.pl
+  realises: {Case: Dat, Number: Plur}
+  'on': {at: after, pos: [NOUN, PROPN], outside: [Gender, Degree], or: [{pos: [VERB], has: {VerbForm: Part}, needs: [Gender]}, {pos: [ADJ, DET, PRON], needs: [Gender]}]}
+  gloss: {en: 'to, for, several: its ending (-οις, -αις, -σι(ν))'}
+  allomorphs:
+  - {form: ουσῐ(ν), after: {pos: VERB, feats: {VerbForm: Part, Gender: 'Masc,Neut'}}, base: {ends: ω}}  # REVIEW: the present active participle (CGCG 11.15, 5.17-5.18: παιδεύων, -οντος; παιδεύουσα)
+  - {form: ουσαις, after: {pos: VERB, feats: {VerbForm: Part, Gender: 'Fem'}}, base: {ends: ω}}  # REVIEW: the present active participle (CGCG 11.15, 5.17-5.18: παιδεύων, -οντος; παιδεύουσα)
+  - {form: σῐ(ν), after: {class: third}}  # REVIEW: rule:grc-third|dat-pl (CGCG 4.31-4.35)
+  - {form: σῐ(ν), after: {class: third-neuter}}  # REVIEW: rule:grc-third-neuter|dat-pl (CGCG 4.40 (πρᾶγμα), 4.65 (γένος))
+  - {form: οις, after: {class: comparable, feats: {Degree: Cmp, Gender: 'Masc,Neut'}}}  # REVIEW: rule:grc-comparative|dat-pl-mn (CGCG 5.36, 5.38)
+  - {form: αις, after: {class: comparable, feats: {Degree: Cmp, Gender: Fem}}}  # REVIEW: rule:grc-comparative|dat-pl-f (CGCG 5.36, 5.38)
+  - {form: οις, after: {class: pronominal, feats: {Gender: 'Masc,Neut'}}}  # REVIEW: rule:grc-pronominal|dat-pl-mn (CGCG 7.10 (αὐτός, αὐτή, αὐτό; ἄλλος, ἄλλο as it), 3.1 (the article on its stem τ-))
+  - {form: αις, after: {class: pronominal, feats: {Gender: Fem}}}  # REVIEW: rule:grc-pronominal|dat-pl-f (CGCG 7.10 (αὐτός, αὐτή, αὐτό; ἄλλος, ἄλλο as it), 3.1 (the article on its stem τ-))
+  - {form: έσῐ(ν), after: {class: sigma-stem, feats: {Gender: 'Fem,Masc,Neut'}}}  # REVIEW: rule:grc-sigma-adjective|dat-pl (CGCG 5.28-5.29)
+  - {none: true, after: {class: sigma-name}}  # REVIEW: rule:grc-sigma-name held and gave nothing here (CGCG 4.65-4.66)
+  - {form: οῖς, after: {class: contracted, feats: {Gender: 'Masc,Neut'}}}  # REVIEW: rule:grc-contracted|dat-pl-mn (CGCG 5.5-5.6)
+  - {form: αῖς, after: {class: contracted, feats: {Gender: Fem}}}  # REVIEW: rule:grc-contracted|dat-pl-f (CGCG 5.5-5.6)
+  - {form: οις, after: {class: two-ending, feats: {Gender: 'Fem,Masc,Neut'}}}  # REVIEW: rule:grc-two-ending|dat-pl (CGCG 5.7-5.8)
+  - {form: οις, after: {own: {Gender: 'Fem,Masc,Neut'}}, base: {endsIn: '{OS}*ς'}}  # REVIEW: rule:grc-second|dat-pl (CGCG 4.19-4.22)
+  - {form: οις, after: {feats: {Gender: 'Masc,Neut'}}, base: {endsIn: '{OS}*ς'}}  # REVIEW: rule:grc-adjective|dat-pl-mn (CGCG 5.1-5.3)
+  - {form: αις, after: {feats: {Gender: Fem}}, base: {endsIn: '{OS}*ς'}}  # REVIEW: rule:grc-adjective|dat-pl-f (CGCG 5.1-5.3)
+  - {form: αις, base: {endsIn: '{FA}*'}}  # REVIEW: rule:grc-first|dat-pl (CGCG 4.3-4.6)
+  - {form: αις, base: {ends: ᾰ}}  # REVIEW: rule:grc-first-short|dat-pl (CGCG 4.3-4.5)
+  - {form: αις, base: {endsIn: '{FA}*ς'}}  # REVIEW: rule:grc-first-masculine|dat-pl (CGCG 4.8-4.12)
+  - {form: οις, base: {endsIn: '{OS}*ν'}}  # REVIEW: rule:grc-second-neuter|dat-pl (CGCG 4.24)
+- id: lexeme:dat.sg
+  realises: {Case: Dat, Number: Sing}
+  'on': {at: after, pos: [NOUN, PROPN], outside: [Gender, Degree], or: [{pos: [VERB], has: {VerbForm: Part}, needs: [Gender]}, {pos: [ADJ, DET, PRON], needs: [Gender]}]}
+  gloss: {en: 'to, for, one: its ending (-ῳ, -ῃ, -ι)'}
+  allomorphs:
+  - {form: οντῐ, after: {pos: VERB, feats: {VerbForm: Part, Gender: 'Masc,Neut'}}, base: {ends: ω}}  # REVIEW: the present active participle (CGCG 11.15, 5.17-5.18: παιδεύων, -οντος; παιδεύουσα)
+  - {form: ουσῃ, after: {pos: VERB, feats: {VerbForm: Part, Gender: 'Fem'}}, base: {ends: ω}}  # REVIEW: the present active participle (CGCG 11.15, 5.17-5.18: παιδεύων, -οντος; παιδεύουσα)
+  - {form: ῐ, after: {class: third}}  # REVIEW: rule:grc-third|dat-sg (CGCG 4.31-4.35)
+  - {form: ῐ, after: {class: third-neuter}}  # REVIEW: rule:grc-third-neuter|dat-sg (CGCG 4.40 (πρᾶγμα), 4.65 (γένος))
+  - {form: ῳ, after: {class: comparable, feats: {Degree: Cmp, Gender: 'Masc,Neut'}}}  # REVIEW: rule:grc-comparative|dat-sg-mn (CGCG 5.36, 5.38)
+  - {form: ῃ, after: {class: comparable, feats: {Degree: Cmp, Gender: Fem}}}  # REVIEW: rule:grc-comparative|dat-sg-f (CGCG 5.36, 5.38)
+  - {form: ῳ, after: {class: pronominal, feats: {Gender: 'Masc,Neut'}}}  # REVIEW: rule:grc-pronominal|dat-sg-mn (CGCG 7.10 (αὐτός, αὐτή, αὐτό; ἄλλος, ἄλλο as it), 3.1 (the article on its stem τ-))
+  - {form: ῃ, after: {class: pronominal, feats: {Gender: Fem}}}  # REVIEW: rule:grc-pronominal|dat-sg-f (CGCG 7.10 (αὐτός, αὐτή, αὐτό; ἄλλος, ἄλλο as it), 3.1 (the article on its stem τ-))
+  - {form: εῖ, after: {class: sigma-stem, feats: {Gender: 'Fem,Masc,Neut'}}}  # REVIEW: rule:grc-sigma-adjective|dat-sg (CGCG 5.28-5.29)
+  - {form: ει, after: {class: sigma-name}}  # REVIEW: rule:grc-sigma-name|dat-sg (CGCG 4.65-4.66)
+  - {form: ῷ, after: {class: contracted, feats: {Gender: 'Masc,Neut'}}}  # REVIEW: rule:grc-contracted|dat-sg-mn (CGCG 5.5-5.6)
+  - {form: ῇ, after: {class: contracted, feats: {Gender: Fem}}}  # REVIEW: rule:grc-contracted|dat-sg-f (CGCG 5.5-5.6)
+  - {form: ῳ, after: {class: two-ending, feats: {Gender: 'Fem,Masc,Neut'}}}  # REVIEW: rule:grc-two-ending|dat-sg (CGCG 5.7-5.8)
+  - {form: ῳ, after: {own: {Gender: 'Fem,Masc,Neut'}}, base: {endsIn: '{OS}*ς'}}  # REVIEW: rule:grc-second|dat-sg (CGCG 4.19-4.22)
+  - {form: ῳ, after: {feats: {Gender: 'Masc,Neut'}}, base: {endsIn: '{OS}*ς'}}  # REVIEW: rule:grc-adjective|dat-sg-mn (CGCG 5.1-5.3)
+  - {form: ῃ, after: {feats: {Gender: Fem}}, base: {endsIn: '{OS}*ς'}}  # REVIEW: rule:grc-adjective|dat-sg-f (CGCG 5.1-5.3)
+  - {form: ῃ, base: {endsIn: '{FA}*'}}  # REVIEW: rule:grc-first|dat-sg (CGCG 4.3-4.6)
+  - {form: ῃ, base: {ends: ᾰ}}  # REVIEW: rule:grc-first-short|dat-sg (CGCG 4.3-4.5)
+  - {form: ῃ, base: {endsIn: '{FA}*ς'}}  # REVIEW: rule:grc-first-masculine|dat-sg (CGCG 4.8-4.12)
+  - {form: ῳ, base: {endsIn: '{OS}*ν'}}  # REVIEW: rule:grc-second-neuter|dat-sg (CGCG 4.24)
+- id: lexeme:de
+  pos: CCONJ
+  postpositive: true
+  gloss: {en: 'and, but (second in its clause; answers μέν)'}
+  notes: {en: 'μέν … δέ sets two things side by side: πρεσβύτερος μὲν Ἀρταξέρξης, νεώτερος δὲ Κῦρος, "Artaxerxes the elder, Cyrus the younger". Neither word comes first in its clause.'}
+  form: δέ
+  allomorphs:
+  - {spelled: {grc-Grek/polytonic: [δ’]}}
+- id: lexeme:de-indeed
+  pos: ADV
+  postpositive: true
+  gloss: {en: 'indeed, now (gives weight to the word before it)'}
+  notes: {en: 'δή leans on the word before it: ποῖ δή, "where, then?". It is not δέ, "and, but".'}
+  form: δή
+- id: lexeme:dechomai
+  pos: VERB
+  gloss: {en: 'to receive, accept; to welcome'}
+  notes: {en: 'REVIEW (#225): a second middle verb with a -σ- aorist beside διαιτάομαι (ἐδεξάμην, I received: CGCG 13.5).'}
+  form: -δέχομαι
+- id: lexeme:deuro
+  pos: ADV
+  feats: {PronType: Dem}
+  gloss: {en: 'here, over here (to this place)'}
+  form: δεῦρο
+- id: lexeme:deuteros
+  pos: ADJ
+  feats: {NumType: Ord}
+  gloss: {en: second}
+  form: δεύτερος
+- id: lexeme:diaitaomai
+  pos: VERB
+  classes: [contract]
+  gloss: {en: 'to live, spend one''s days'}
+  notes: {en: 'διῃτώμην, "I was living", is its imperfect.'}
+  form: δῐ-αιτᾰ́ομαι
+- id: lexeme:diplous
+  pos: ADJ
+  classes: [contracted]
+  gloss: {en: double; (of a house) on two floors}
+  form: δῐπλοῦς
+- id: lexeme:dir.pl
+  realises: {Case: 'Acc,Nom', Number: Plur}
+  'on': {at: after, pos: [NOUN, PROPN, ADJ, DET, PRON], has: {Gender: Neut}, outside: [Gender, Degree], or: [{pos: [VERB], has: {VerbForm: Part, Gender: Neut}}]}
+  gloss: {en: 'a neuter''s one form as subject and object, several (τέκνα, ταῦτα)'}
+  notes: {en: 'REVIEW: the course tags it Acc,Nom (no vocative), where the singular''s is Acc,Nom,Voc.'}
+  allomorphs:
+  - {form: οντᾰ, after: {pos: VERB, feats: {VerbForm: Part, Gender: 'Neut'}}, base: {ends: ω}}  # REVIEW: the present active participle (CGCG 11.15, 5.17-5.18: παιδεύων, -οντος; παιδεύουσα)
+  - {none: true, after: {class: third}}  # REVIEW: rule:grc-third held and gave nothing here (CGCG 4.31-4.35)
+  - {form: ᾰ, after: {class: third-neuter}}  # REVIEW: rule:grc-third-neuter|pl (CGCG 4.40 (πρᾶγμα), 4.65 (γένος))
+  - {form: ᾰ, after: {class: comparable, feats: {Degree: Cmp, Gender: Neut}}}  # REVIEW: rule:grc-comparative|pl-n (CGCG 5.36, 5.38)
+  - {form: ᾰ, after: {class: pronominal, feats: {Gender: Neut}}}  # REVIEW: rule:grc-pronominal|pl-n (CGCG 7.10 (αὐτός, αὐτή, αὐτό; ἄλλος, ἄλλο as it), 3.1 (the article on its stem τ-))
+  - {form: ῆ, after: {class: sigma-stem, feats: {Gender: Neut}}}  # REVIEW: rule:grc-sigma-adjective|pl-n (CGCG 5.28-5.29)
+  - {none: true, after: {class: sigma-name}}  # REVIEW: rule:grc-sigma-name held and gave nothing here (CGCG 4.65-4.66)
+  - {form: ᾶ, after: {class: contracted, feats: {Gender: Neut}}}  # REVIEW: rule:grc-contracted|pl-n (CGCG 5.5-5.6)
+  - {form: ᾰ, after: {class: two-ending, feats: {Gender: Neut}}}  # REVIEW: rule:grc-two-ending|pl-n (CGCG 5.7-5.8)
+  - {none: true, after: {own: {Gender: 'Fem,Masc,Neut'}}, base: {endsIn: '{OS}*ς'}}  # REVIEW: rule:grc-second held and gave nothing here (CGCG 4.19-4.22)
+  - {form: ᾰ, after: {feats: {Gender: Neut}}, base: {endsIn: '{OS}*ς'}}  # REVIEW: rule:grc-adjective|pl-n (CGCG 5.1-5.3)
+  - {none: true, base: {endsIn: '{FA}*'}}  # REVIEW: rule:grc-first held and gave nothing here (CGCG 4.3-4.6)
+  - {none: true, base: {ends: ᾰ}}  # REVIEW: rule:grc-first-short held and gave nothing here (CGCG 4.3-4.5)
+  - {none: true, base: {endsIn: '{FA}*ς'}}  # REVIEW: rule:grc-first-masculine held and gave nothing here (CGCG 4.8-4.12)
+  - {form: ᾰ, base: {endsIn: '{OS}*ν'}}  # REVIEW: rule:grc-second-neuter|pl (CGCG 4.24)
+- id: lexeme:dir.sg
+  realises: {Case: 'Acc,Nom,Voc', Number: Sing}
+  'on': {at: after, pos: [NOUN, PROPN, ADJ, DET, PRON], has: {Gender: Neut}, outside: [Gender, Degree], or: [{pos: [VERB], has: {VerbForm: Part, Gender: Neut}}]}
+  gloss: {en: 'a neuter''s one form as subject, object and when called, one (τέκνον, ὄνομα, τό)'}
+  notes: {en: 'REVIEW: the course tags a neuter''s subject, object and vocative as one case, Acc,Nom,Voc; so it is one lexeme, for neuters alone.'}
+  allomorphs:
+  - {form: ον, after: {pos: VERB, feats: {VerbForm: Part, Gender: 'Neut'}}, base: {ends: ω}}  # REVIEW: the present active participle (CGCG 11.15, 5.17-5.18: παιδεύων, -οντος; παιδεύουσα)
+  - {none: true, after: {class: third}}  # REVIEW: rule:grc-third held and gave nothing here (CGCG 4.31-4.35)
+  - {form: '', after: {class: third-neuter}}  # REVIEW: rule:grc-third-neuter|sg (CGCG 4.40 (πρᾶγμα), 4.65 (γένος))
+  - {form: ον, after: {class: comparable, feats: {Degree: Cmp, Gender: Neut}}}  # REVIEW: rule:grc-comparative|sg-n (CGCG 5.36, 5.38)
+  - {form: ο, after: {class: pronominal, feats: {Gender: Neut}}}  # REVIEW: rule:grc-pronominal|sg-n (CGCG 7.10 (αὐτός, αὐτή, αὐτό; ἄλλος, ἄλλο as it), 3.1 (the article on its stem τ-))
+  - {form: ές, after: {class: sigma-stem, feats: {Gender: Neut}}}  # REVIEW: rule:grc-sigma-adjective|sg-n (CGCG 5.28-5.29)
+  - {none: true, after: {class: sigma-name}}  # REVIEW: rule:grc-sigma-name held and gave nothing here (CGCG 4.65-4.66)
+  - {form: οῦν, after: {class: contracted, feats: {Gender: Neut}}}  # REVIEW: rule:grc-contracted|sg-n (CGCG 5.5-5.6)
+  - {form: ον, after: {class: two-ending, feats: {Gender: Neut}}}  # REVIEW: rule:grc-two-ending|sg-n (CGCG 5.7-5.8)
+  - {none: true, after: {own: {Gender: 'Fem,Masc,Neut'}}, base: {endsIn: '{OS}*ς'}}  # REVIEW: rule:grc-second held and gave nothing here (CGCG 4.19-4.22)
+  - {form: ον, after: {feats: {Gender: Neut}}, base: {endsIn: '{OS}*ς'}}  # REVIEW: rule:grc-adjective|sg-n (CGCG 5.1-5.3)
+  - {none: true, base: {endsIn: '{FA}*'}}  # REVIEW: rule:grc-first held and gave nothing here (CGCG 4.3-4.6)
+  - {none: true, base: {ends: ᾰ}}  # REVIEW: rule:grc-first-short held and gave nothing here (CGCG 4.3-4.5)
+  - {none: true, base: {endsIn: '{FA}*ς'}}  # REVIEW: rule:grc-first-masculine held and gave nothing here (CGCG 4.8-4.12)
+  - {form: ον, base: {endsIn: '{OS}*ν'}}  # REVIEW: rule:grc-second-neuter|sg (CGCG 4.24)
+  - {form: '', after: {own: {Gender: Neut}}}  # REVIEW: the lemma where no declension takes the word (its citation form, as before)
+- id: lexeme:dyo
+  pos: NUM
+  feats: {NumType: Card}
+  gloss: {en: two}
+  form: δῠ́ο
+- id: lexeme:e
+  pos: CCONJ
+  gloss: {en: or}
+  form: ἤ
+- id: lexeme:echo
+  pos: VERB
+  classes: [second-aorist]
+  gloss: {en: to have; to hold}
+  form: -ἔχω
+  forms:
+  - {feats: {Aspect: Perf, Tense: Past}, stem: -σχ, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Tense: Fut}, stem: -ἑχ, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Aspect: Imp, Mood: Ind, Tense: Past}, stem: εἰχ, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+- id: lexeme:ede
+  pos: ADV
+  gloss: {en: already; by now}
+  form: ἤδη
+- id: lexeme:ego
+  pos: PRON
+  feats: {Number: Sing, Person: '1', PronType: Prs}
+  gloss: {en: I}
+  form: ἐγώ
+  forms:
+  - {feats: {Case: Acc, Number: Sing}, form: με, status: listed, enclitic: true, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Case: Dat, Number: Sing}, form: μοι, status: listed, enclitic: true, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Case: Gen, Number: Sing}, form: μου, status: listed, enclitic: true, statement: {author: 'llm:claude@grc-closed-first-v1', status: draft}}  # CGCG 7.1, the enclitic form
+- id: lexeme:ei
+  pos: SCONJ
+  gloss: {en: 'if; (after see, ask) whether'}
+  form: εἲ
+  readings: {attic: εἰ}
+  allomorphs:
+  - {spelled: {grc-Grek/polytonic: [εἴ]}}
+- id: lexeme:eimi
+  pos: AUX
+  gloss: {en: to be}
+  notes: {en: 'εἰμί I am, εἶ you are, ἐστί(ν) he, she, it is. εἰμί and ἐστί lean on the word before them (they are enclitics) and lose their own accent after many words: νύξ ἐστιν; after οὐκ it is ἔστιν.'}
+  form: εἰμῐ́
+  # The enclitic present (CGCG 24.34) cited with its accent, as a grammar's table gives it (12.36: εἰμί, ἐστί(ν),
+  # ἐσμέν, ἐστέ, εἰσί(ν)), and beside each, free, the form whose accent the sentence decides (the notation's grave).
+  forms:
+  - {feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}, form: εἰμῐ́, status: listed, free: true, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}, form: εἰμῐ̀, status: listed, free: true, enclitic: true, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}, form: εἶ, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}, form: ἐστῐ́(ν), status: listed, free: true, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}, form: ἐστῐ̀(ν), status: listed, free: true, enclitic: true, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}, form: ἐσμέν, status: listed, free: true, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}, form: ἐσμὲν, status: listed, free: true, enclitic: true, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Mood: Ind, Number: Plur, Person: '2', Tense: Pres, VerbForm: Fin}, form: ἐστέ, status: listed, free: true, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Mood: Ind, Number: Plur, Person: '2', Tense: Pres, VerbForm: Fin}, form: ἐστὲ, status: listed, free: true, enclitic: true, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}, form: εἰσῐ́(ν), status: listed, free: true, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}, form: εἰσῐ̀(ν), status: listed, free: true, enclitic: true, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Aspect: Imp, Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}, form: ἦν, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Fut, VerbForm: Fin}, form: ἔσται, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  allomorphs:
+  - {spelled: {grc-Grek/polytonic: [εἰμι]}}
+- id: lexeme:eis
+  pos: ADP
+  classes: [preposition]
+  feats: {Case: Acc}
+  gloss: {en: '(with the accusative) into, to'}
+  form: εἰς
+- id: lexeme:ek
+  pos: ADP
+  classes: [preposition]
+  feats: {Case: Gen}
+  gloss: {en: '(with the genitive) out of, from'}
+  notes: {en: 'ἐξ before a vowel: ἐξ ἀγορᾶς.'}
+  form: ἐκ
+  spelled: {grc-Grek/polytonic: [ἐκ, ἐξ]}
+- id: lexeme:emi
+  pos: VERB
+  gloss: {en: 'said (only in ἦ δ’ ὅς, "said he")'}
+  form: ἦ
+  forms:
+  - {feats: {Aspect: Imp, Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}, form: ἦ, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+- id: lexeme:emos
+  pos: DET
+  feats: {Poss: 'Yes', PronType: Prs}
+  gloss: {en: 'my, mine'}
+  form: ἐμός
+- id: lexeme:en
+  pos: ADP
+  classes: [preposition]
+  feats: {Case: Dat}
+  gloss: {en: '(with the dative) in, at, on'}
+  form: ἐν
+- id: lexeme:entautha
+  pos: ADV
+  feats: {PronType: Dem}
+  gloss: {en: 'here, there'}
+  notes: {en: 'ἐνταυθοῖ, "(to) here", is how the women of Aristophanes say it.'}
+  form: ἐνταῦθᾰ
+  spelled: {grc-Grek/polytonic: [ἐνταῦθα, ἐνταυθοῖ]}
+- id: lexeme:entha
+  pos: ADV
+  feats: {PronType: Dem}
+  gloss: {en: there; then}
+  form: ἔνθᾰ
+- id: lexeme:epeide
+  pos: SCONJ
+  gloss: {en: 'when, after; since'}
+  form: ἐπειδή
+- id: lexeme:epi
+  pos: ADP
+  classes: [preposition]
+  feats: {Case: 'Acc,Gen'}
+  gloss: {en: '(with the accusative) to, onto; (with the genitive) on'}
+  form: ἐπῐ́
+- id: lexeme:eti
+  pos: ADV
+  gloss: {en: 'still, yet'}
+  form: ἔτῐ
+- id: lexeme:exerchomai
+  pos: VERB
+  classes: [second-aorist]
+  gloss: {en: 'to come out, go out'}
+  form: ἐξ-έρχομαι
+  forms:
+  - {feats: {Aspect: Perf, Tense: Past}, stem: ἐξ-ελθ, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Fut, VerbForm: Fin}, form: ἔξειμῐ, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Fut, VerbForm: Fin}, form: ἔξῐμεν, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Aspect: Imp, Mood: Ind, Number: Sing, Person: '1', Tense: Past, VerbForm: Fin}, form: ἐξῇᾰ, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Aspect: Imp, Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}, form: ἐξῄει, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Aspect: Imp, Mood: Ind, Number: Plur, Person: '3', Tense: Past, VerbForm: Fin}, form: ἐξῇσᾰν, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}, lacks: [Tense], form: ἔξῐθι, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Mood: Imp, Number: Plur, Person: '2', VerbForm: Fin}, lacks: [Tense], form: ἔξῐτε, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {VerbForm: Inf}, lacks: [Tense], form: ἐξῐέναι, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+- id: lexeme:exo
+  pos: ADP
+  classes: [preposition]
+  feats: {Case: Gen}
+  gloss: {en: (with the genitive) outside}
+  form: ἔξω
+- id: lexeme:fem
+  realises: {Gender: Fem}
+  'on': {at: after, pos: [ADJ, DET, PRON, NOUN], outside: [Degree], or: [{pos: [VERB], has: {VerbForm: Part}}]}
+  gloss: {en: 'feminine: no ending of its own (σοφὴ γυνή, ἡ)'}
+  allomorphs:
+  - {form: ''}  # REVIEW: a zero; the ending after it reads it
+- id: lexeme:fut
+  realises: {Mood: Ind, Tense: Fut, VerbForm: Fin}
+  'on': {at: after, pos: [VERB, AUX]}
+  requires: [Number, Person]
+  gloss: {en: 'the future: will do: -σ- (παιδεύσω); no σ in a contracted future (μενῶ, ἐρῶ)'}
+  notes: {en: 'An active verb whose future is middle (ἀκούω, ἀκούσομαι) is stated so by its class (CGCG 15.2-15.40).'}
+  allomorphs:
+  - {form: ε, after: {class: attic-future-middle}}  # the Attic future's ε, contracted (CGCG 15.32-15.33)
+  - {form: ε, after: {class: attic-future}}  # the Attic future's ε, contracted (CGCG 15.32-15.33)
+  - {form: σ, after: {pos: VERB}}  # REVIEW: rule:grc-future|s (CGCG 15.2)
+- id: lexeme:ge
+  pos: ADV
+  postpositive: true
+  enclitic: true
+  gloss: {en: 'at least, indeed (stresses the word before it)'}
+  notes: {en: 'γε leans on the word before it. πάνυ γε, "yes, certainly", is a common answer.'}
+  form: γε
+  allomorphs:
+  - {spelled: {grc-Grek/polytonic: [γ’]}}
+- id: lexeme:geiton
+  pos: NOUN
+  feats: {Gender: Masc}
+  classes: [long-nominative, third]
+  gloss: {en: 'neighbour (a man)'}
+  notes: {en: 'γείτων, γείτονος (CGCG 4.50-4.51). REVIEW: a second noun whose ω is long only in the nominative, beside ἀλεκτρυών (#58).'}
+  form: γείτων
+- id: lexeme:gen
+  realises: {Case: Gen}
+  'on': {at: after, pos: [PRON], lacks: [Gender]}
+  gloss: {en: 'of (genitive): a personal pronoun''s case'}
+  notes: {en: 'ἐγώ, σύ, ἡμεῖς, ὑμεῖς have their number of themselves and no gender, so their case is a lexeme of its own; a pronoun with a gender (αὐτός) takes the nouns'' case and number in one ending. The pronoun''s own forms say it: με, μοι, σέ (CGCG 7.1). REVIEW.'}
+  allomorphs:
+  - {form: ''}  # REVIEW: the pronoun's listed forms hold the case (the owner, 2026-12-08: pronouns merge their case)
+- id: lexeme:gen.pl
+  realises: {Case: Gen, Number: Plur}
+  'on': {at: after, pos: [NOUN, PROPN], outside: [Gender, Degree], or: [{pos: [VERB], has: {VerbForm: Part}, needs: [Gender]}, {pos: [ADJ, DET, PRON], needs: [Gender]}]}
+  gloss: {en: 'of, several: its ending (-ων)'}
+  allomorphs:
+  - {form: οντων, after: {pos: VERB, feats: {VerbForm: Part, Gender: 'Masc,Neut'}}, base: {ends: ω}}  # REVIEW: the present active participle (CGCG 11.15, 5.17-5.18: παιδεύων, -οντος; παιδεύουσα)
+  - {form: ουσων, after: {pos: VERB, feats: {VerbForm: Part, Gender: 'Fem'}}, base: {ends: ω}}  # REVIEW: the present active participle (CGCG 11.15, 5.17-5.18: παιδεύων, -οντος; παιδεύουσα)
+  - {form: ων, after: {class: third}}  # REVIEW: rule:grc-third|gen-pl (CGCG 4.31-4.35)
+  - {form: ων, after: {class: third-neuter}}  # REVIEW: rule:grc-third-neuter|gen-pl (CGCG 4.40 (πρᾶγμα), 4.65 (γένος))
+  - {form: ων, after: {class: comparable, feats: {Degree: Cmp}}}  # REVIEW: rule:grc-comparative|gen-pl (CGCG 5.36, 5.38)
+  - {form: ων, after: {class: pronominal}}  # REVIEW: rule:grc-pronominal|gen-pl (CGCG 7.10 (αὐτός, αὐτή, αὐτό; ἄλλος, ἄλλο as it), 3.1 (the article on its stem τ-))
+  - {form: ῶν, after: {class: sigma-stem, feats: {Gender: 'Fem,Masc,Neut'}}}  # REVIEW: rule:grc-sigma-adjective|gen-pl (CGCG 5.28-5.29)
+  - {none: true, after: {class: sigma-name}}  # REVIEW: rule:grc-sigma-name held and gave nothing here (CGCG 4.65-4.66)
+  - {form: ῶν, after: {class: contracted, feats: {Gender: 'Fem,Masc,Neut'}}}  # REVIEW: rule:grc-contracted|gen-pl (CGCG 5.5-5.6)
+  - {form: ων, after: {class: two-ending, feats: {Gender: 'Fem,Masc,Neut'}}}  # REVIEW: rule:grc-two-ending|gen-pl (CGCG 5.7-5.8)
+  - {form: ων, after: {own: {Gender: 'Fem,Masc,Neut'}}, base: {endsIn: '{OS}*ς'}}  # REVIEW: rule:grc-second|gen-pl (CGCG 4.19-4.22)
+  - {form: ων, after: {feats: {Gender: 'Fem,Masc,Neut'}}, base: {endsIn: '{OS}*ς'}}  # REVIEW: rule:grc-adjective|gen-pl (CGCG 5.1-5.3)
+  - {form: ῶν, base: {endsIn: '{FA}*'}}  # REVIEW: rule:grc-first|gen-pl (CGCG 4.3-4.6)
+  - {form: ῶν, base: {ends: ᾰ}}  # REVIEW: rule:grc-first-short|gen-pl (CGCG 4.3-4.5)
+  - {form: ῶν, base: {endsIn: '{FA}*ς'}}  # REVIEW: rule:grc-first-masculine|gen-pl (CGCG 4.8-4.12)
+  - {form: ων, base: {endsIn: '{OS}*ν'}}  # REVIEW: rule:grc-second-neuter|gen-pl (CGCG 4.24)
+- id: lexeme:gen.sg
+  realises: {Case: Gen, Number: Sing}
+  'on': {at: after, pos: [NOUN, PROPN], outside: [Gender, Degree], or: [{pos: [VERB], has: {VerbForm: Part}, needs: [Gender]}, {pos: [ADJ, DET, PRON], needs: [Gender]}]}
+  gloss: {en: 'of, one: its ending (-ου, -ης, -ος)'}
+  allomorphs:
+  - {form: οντος, after: {pos: VERB, feats: {VerbForm: Part, Gender: 'Masc,Neut'}}, base: {ends: ω}}  # REVIEW: the present active participle (CGCG 11.15, 5.17-5.18: παιδεύων, -οντος; παιδεύουσα)
+  - {form: ουσης, after: {pos: VERB, feats: {VerbForm: Part, Gender: 'Fem'}}, base: {ends: ω}}  # REVIEW: the present active participle (CGCG 11.15, 5.17-5.18: παιδεύων, -οντος; παιδεύουσα)
+  - {form: ος, after: {class: third}}  # REVIEW: rule:grc-third|gen-sg (CGCG 4.31-4.35)
+  - {form: ος, after: {class: third-neuter}}  # REVIEW: rule:grc-third-neuter|gen-sg (CGCG 4.40 (πρᾶγμα), 4.65 (γένος))
+  - {form: ου, after: {class: comparable, feats: {Degree: Cmp, Gender: 'Masc,Neut'}}}  # REVIEW: rule:grc-comparative|gen-sg-mn (CGCG 5.36, 5.38)
+  - {form: ης, after: {class: comparable, feats: {Degree: Cmp, Gender: Fem}}}  # REVIEW: rule:grc-comparative|gen-sg-f (CGCG 5.36, 5.38)
+  - {form: ου, after: {class: pronominal, feats: {Gender: 'Masc,Neut'}}}  # REVIEW: rule:grc-pronominal|gen-sg-mn (CGCG 7.10 (αὐτός, αὐτή, αὐτό; ἄλλος, ἄλλο as it), 3.1 (the article on its stem τ-))
+  - {form: ης, after: {class: pronominal, feats: {Gender: Fem}}}  # REVIEW: rule:grc-pronominal|gen-sg-f (CGCG 7.10 (αὐτός, αὐτή, αὐτό; ἄλλος, ἄλλο as it), 3.1 (the article on its stem τ-))
+  - {form: οῦς, after: {class: sigma-stem, feats: {Gender: 'Fem,Masc,Neut'}}}  # REVIEW: rule:grc-sigma-adjective|gen-sg (CGCG 5.28-5.29)
+  - {form: ους, after: {class: sigma-name}}  # REVIEW: rule:grc-sigma-name|gen-sg (CGCG 4.65-4.66)
+  - {form: οῦ, after: {class: contracted, feats: {Gender: 'Masc,Neut'}}}  # REVIEW: rule:grc-contracted|gen-sg-mn (CGCG 5.5-5.6)
+  - {form: ῆς, after: {class: contracted, feats: {Gender: Fem}}}  # REVIEW: rule:grc-contracted|gen-sg-f (CGCG 5.5-5.6)
+  - {form: ου, after: {class: two-ending, feats: {Gender: 'Fem,Masc,Neut'}}}  # REVIEW: rule:grc-two-ending|gen-sg (CGCG 5.7-5.8)
+  - {form: ου, after: {own: {Gender: 'Fem,Masc,Neut'}}, base: {endsIn: '{OS}*ς'}}  # REVIEW: rule:grc-second|gen-sg (CGCG 4.19-4.22)
+  - {form: ου, after: {feats: {Gender: 'Masc,Neut'}}, base: {endsIn: '{OS}*ς'}}  # REVIEW: rule:grc-adjective|gen-sg-mn (CGCG 5.1-5.3)
+  - {form: ης, after: {feats: {Gender: Fem}}, base: {endsIn: '{OS}*ς'}}  # REVIEW: rule:grc-adjective|gen-sg-f (CGCG 5.1-5.3)
+  - {form: ης, base: {endsIn: '{FA}*'}}  # REVIEW: rule:grc-first|gen-sg (CGCG 4.3-4.6)
+  - {form: ης, base: {ends: ᾰ}}  # REVIEW: rule:grc-first-short|gen-sg (CGCG 4.3-4.5)
+  - {form: ου, base: {endsIn: '{FA}*ς'}}  # REVIEW: rule:grc-first-masculine|gen-sg (CGCG 4.8-4.12)
+  - {form: ου, base: {endsIn: '{OS}*ν'}}  # REVIEW: rule:grc-second-neuter|gen-sg (CGCG 4.24)
+- id: lexeme:gignomai
+  pos: VERB
+  classes: [second-aorist-middle]
+  gloss: {en: to become; to be born; to happen}
+  form: -γῐ́γνομαι
+  readings: {attic: γῐ́γνομαι}
+  forms:
+  - {feats: {Aspect: Perf, Tense: Past}, stem: -γεν, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Tense: Fut}, stem: -γενη, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+- id: lexeme:glaukon
+  pos: PROPN
+  feats: {Gender: Masc}
+  classes: [third]
+  gloss: {en: Glaucon (Plato's elder brother)}
+  form: Γλαύκων
+- id: lexeme:glotta
+  pos: NOUN
+  gloss: {en: tongue; language}
+  form: γλῶττᾰ
+- id: lexeme:gramma
+  pos: NOUN
+  classes: [third-neuter]
+  gloss: {en: 'a letter (of the alphabet), a written mark'}
+  notes: {en: 'γράμμα, γράμματος (CGCG 4.40). REVIEW: a second neuter in -μα, beside ὄνομα (#58).'}
+  form: γρᾰ́μμᾰ
+- id: lexeme:grapho
+  pos: VERB
+  gloss: {en: to write}
+  form: -γρᾰ́φω
+- id: lexeme:gynaikonitis
+  pos: NOUN
+  classes: [delta-stem, third]
+  gloss: {en: the women's rooms of a house}
+  form: γῠναικωνῖτῐς
+- id: lexeme:gyne
+  pos: NOUN
+  classes: [mobile, third]
+  gloss: {en: woman; wife}
+  notes: {en: 'Its other forms are built on γυναικ-: of the woman τῆς γυναικός, the women αἱ γυναῖκες.'}
+  form: γῠνή
+  forms:
+  - {feats: {Case: 'Acc,Dat,Gen', Number: Sing}, stem: γῠναῖκ, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Number: Plur}, stem: γῠναῖκ, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Case: Voc, Number: Sing}, form: γῠ́ναι, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+- id: lexeme:heis
+  pos: NUM
+  feats: {NumType: Card}
+  gloss: {en: one}
+  notes: {en: 'εἷς for a man or masculine word, μία feminine, ἕν neuter.'}
+  form: εἷς
+- id: lexeme:hellen
+  pos: PROPN
+  feats: {Gender: Masc}
+  classes: [third]
+  gloss: {en: a Greek}
+  notes: {en: 'Of the Greeks: τῶν Ἑλλήνων. A Greek woman is an Ἑλληνίς.'}
+  form: Ἕλλην
+- id: lexeme:hellenizo
+  pos: VERB
+  classes: [attic-future, contract]
+  gloss: {en: to speak Greek}
+  form: -ἑλληνῐ́ζω
+- id: lexeme:hemeis
+  pos: PRON
+  feats: {Number: Plur, Person: '1', PronType: Prs}
+  gloss: {en: we}
+  form: ἡμεῖς
+  citation: {Case: 'Nom,Voc', Number: Plur}
+  forms:
+  - {feats: {Case: Acc, Number: Plur}, form: ἡμᾶς, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Case: Dat, Number: Plur}, form: ἡμῖν, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+- id: lexeme:hemera
+  pos: NOUN
+  gloss: {en: day}
+  image: {file: ../../courses/images/day.svg, license: CC0-1.0, provenance: {author: 'llm:claude@day-2026-12-15', status: draft}, source: Drawn for Nabu (courses/images)}
+  form: ἡμέρᾱ
+- id: lexeme:hetoimos
+  pos: ADJ
+  classes: [comparable]
+  gloss: {en: ready}
+  notes: {en: 'A woman says ἑτοίμη εἰμί, a man ἕτοιμός εἰμι.'}
+  form: ἕτοιμος
+  allomorphs:
+  - {spelled: {grc-Grek/polytonic: [ἕτοιμός]}}
+- id: lexeme:hippokrates
+  pos: PROPN
+  classes: [sigma-name]
+  gloss: {en: 'Hippocrates (a young Athenian who wakes Socrates before dawn, in Plato''s Protagoras)'}
+  notes: {en: 'Ἱπποκράτης, ὦ Ἱππόκρατες (CGCG 4.65). REVIEW: a second name in -κράτης beside Σωκράτης (#58).'}
+  form: Ῐ̔πποκρᾰ́της
+- id: lexeme:ho
+  pos: DET
+  classes: [pronominal]
+  gloss: {en: the}
+  notes: {en: 'ὁ with a man or a masculine word, ἡ with a woman or a feminine one, τό with a neuter one. Greek also puts it with names (ὁ Κῦρος) and where English says "my" or "his" (ὁ πατήρ, "his father").'}
+  form: ὁ
+  forms:
+  - {feats: {Case: Nom, Gender: Masc, Number: Sing}, form: ὁ, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Case: Nom, Gender: Fem, Number: Sing}, form: ἣ, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Case: 'Nom,Voc', Gender: Masc, Number: Plur}, form: οἱ, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Case: 'Nom,Voc', Gender: Fem, Number: Plur}, form: αἱ, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Case: 'Acc,Dat,Gen'}, stem: τ, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Case: 'Acc,Nom,Voc', Gender: Neut}, stem: τ, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+- id: lexeme:hode
+  pos: PRON
+  feats: {Person: '3', PronType: Dem}
+  gloss: {en: this (one) here}
+  notes: {en: 'ὅδε, ἥδε, τόδε point at what is right in front of you: ἥδε ἐξέρχεται, "here she comes out".'}
+  form: ὅδε
+  forms:
+  - {feats: {Case: Nom, Gender: Fem, Number: Sing}, form: ἥδε, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+- id: lexeme:hodos
+  pos: NOUN
+  feats: {Gender: Fem}
+  gloss: {en: 'road, way, street'}
+  notes: {en: 'Feminine, though it ends in -ος: ἡ ὁδός.'}
+  form: ὁδός
+- id: lexeme:horao
+  pos: VERB
+  classes: [contract, future-middle, second-aorist]
+  gloss: {en: 'to see, look'}
+  notes: {en: 'ὅρα, "look!, see!", is its imperative.'}
+  form: -ὁρᾰ́ω
+  forms:
+  - {feats: {Aspect: Perf, Mood: Ind, Tense: Past}, stem: εἰδ, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Aspect: Perf, Tense: Past}, stem: -ἰδ, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Tense: Fut}, stem: -ὀπ, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Aspect: Imp, Mood: Ind, Tense: Past}, stem: ἑωρᾰ, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  allomorphs:
+  - {spelled: {grc-Grek/polytonic: [ὁρῶ]}}
+- id: lexeme:hos
+  pos: PRON
+  feats: {Person: '3', PronType: Prs}
+  gloss: {en: 'he (only in ἦ δ’ ὅς, "said he")'}
+  notes: {en: 'ἦ δ’ ὅς, "said he", is how Plato''s narrators report a speaker: ἀλλὰ περιμενοῦμεν, ἦ δ’ ὃς ὁ Γλαύκων.'}
+  form: ὅς
+- id: lexeme:hosper
+  pos: SCONJ
+  gloss: {en: 'just as, as'}
+  form: ὥσπερ
+- id: lexeme:houtos
+  pos: PRON
+  feats: {Person: '3', PronType: Dem}
+  classes: [pronominal]
+  gloss: {en: 'this, this one; he (here)'}
+  notes: {en: 'οὗτος points: "this man here". Called out, it is "there he is!". Its feminine is αὕτη.'}
+  form: οὗτος
+  forms:
+  - {feats: {Case: Acc, Gender: Fem, Number: Sing}, form: ταύτην, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Case: Acc, Gender: Masc, Number: Sing}, form: τοῦτον, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Case: 'Acc,Nom,Voc', Gender: Neut, Number: Sing}, form: τοῦτο, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Case: Nom, Gender: Fem, Number: Sing}, form: αὕτη, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Case: 'Acc,Nom,Voc', Gender: Neut, Number: Plur}, form: ταῦτᾰ, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Case: Gen, Gender: 'Masc,Neut', Number: Sing}, form: τούτου, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Case: 'Nom,Voc', Gender: Masc, Number: Plur}, form: οὗτοι, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+- id: lexeme:hyios
+  pos: NOUN
+  gloss: {en: son}
+  form: υἱός
+- id: lexeme:hymeis
+  pos: PRON
+  feats: {Number: Plur, Person: '2', PronType: Prs}
+  gloss: {en: you (several people)}
+  form: ῡ̔μεῖς
+  citation: {Case: 'Nom,Voc', Number: Plur}
+  forms:
+  - {feats: {Case: Acc, Number: Plur}, form: ῡ̔μᾶς, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Case: Dat, Number: Plur}, form: ῡ̔μῖν, status: listed, statement: {author: 'llm:claude@grc-closed-first-v1', status: draft}}  # CGCG 7.1
+- id: lexeme:imp.2pl
+  realises: {Mood: Imp, Number: Plur, Person: '2', VerbForm: Fin}
+  'on': {at: after, pos: [VERB, AUX], outside: ['lexeme:aor.stem']}
+  gloss: {en: 'a command to several people: -ετε, -εσθε (λέγετε, πορεύεσθε)'}
+  notes: {en: 'REVIEW: the present''s endings, as imp.2sg''s (CGCG 11.29).'}
+  allomorphs:
+  - {form: τε, after: {class: root-aorist, feats: {Aspect: Perf}}}  # REVIEW: the root aorist's (κατάβητε: CGCG 13.39-13.40)
+  - {form: ετε, after: {class: second-aorist, feats: {Aspect: Perf}}}  # REVIEW: the second aorist's (προσέλθετε: CGCG 13.27)
+  - {form: ᾰτε, after: {class: liquid-aorist, feats: {Aspect: Perf}}}  # REVIEW: the liquid aorist's (μείνατε: CGCG 13.24-13.26)
+  - {form: ᾰσθε, after: {pos: VERB, feats: {Aspect: Perf}}, base: {ends: ομαι}}  # REVIEW: the aorist middle's (παιδεύσασθε: CGCG 13.5)
+  - {form: ᾰτε, after: {pos: VERB, feats: {Aspect: Perf}}}  # REVIEW: the aorist's (παιδεύσατε: CGCG 13.4)
+  - {form: εσθε, after: {pos: VERB}, base: {ends: ομαι}}  # REVIEW: rule:grc-imperative-middle|2pl (CGCG 11.29)
+  - {form: ετε, after: {pos: VERB}}  # REVIEW: rule:grc-imperative|2pl (CGCG 11.29)
+- id: lexeme:imp.2sg
+  realises: {Mood: Imp, Number: Sing, Person: '2', VerbForm: Fin}
+  'on': {at: after, pos: [VERB, AUX], outside: ['lexeme:aor.stem']}
+  gloss: {en: 'a command to one person: -ε, -ου (λέγε, say!; πορεύου, go!)'}
+  notes: {en: 'REVIEW: the present''s endings (CGCG 11.29), and with aor.stem the aorist''s (πρόσελθε, παίδευσον).'}
+  allomorphs:
+  - {form: θῐ, after: {class: root-aorist, feats: {Aspect: Perf}}}  # REVIEW: the root aorist's (κατάβηθι: CGCG 13.39-13.40)
+  - {form: ε, after: {class: second-aorist, feats: {Aspect: Perf}}}  # REVIEW: the second aorist's, the present's ending on the aorist stem (πρόσελθε: CGCG 13.27)
+  - {form: ον, after: {class: liquid-aorist, feats: {Aspect: Perf}}}  # REVIEW: the liquid aorist's (μεῖνον: CGCG 13.24-13.26)
+  - {form: αι, after: {pos: VERB, feats: {Aspect: Perf}}, base: {ends: ομαι}}  # REVIEW: the aorist middle's (παίδευσαι: CGCG 13.5)
+  - {form: ον, after: {pos: VERB, feats: {Aspect: Perf}}}  # REVIEW: the aorist's (παίδευσον: CGCG 13.4)
+  - {form: ου, after: {pos: VERB}, base: {ends: ομαι}}  # REVIEW: rule:grc-imperative-middle|2sg (CGCG 11.29)
+  - {form: ε, after: {pos: VERB}}  # REVIEW: rule:grc-imperative|2sg (CGCG 11.29)
+- id: lexeme:impf
+  realises: {Aspect: Imp, Mood: Ind, Tense: Past, VerbForm: Fin}
+  'on': {at: after, pos: [VERB, AUX]}
+  requires: [Number, Person]
+  gloss: {en: 'the imperfect: was doing, used to do (ἔλεγον); no ending of its own'}
+  notes: {en: 'The augment ἐ- before the stem (ἔλεγον, ἤκουον) is a rule of the past indicative''s (rule:grc-augment), and the past endings say the person (CGCG 11.35-11.40, 12.3).'}
+  allomorphs:
+  - {form: '', after: {pos: VERB}}  # REVIEW: rule:grc-imperfect (CGCG 12.3, 12.8)
+- id: lexeme:inf
+  realises: {VerbForm: Inf}
+  'on': {at: after, pos: [VERB, AUX], outside: ['lexeme:aor.stem']}
+  gloss: {en: 'the infinitive: to do: -ειν, -εσθαι (λέγειν, to say; πορεύεσθαι, to go)'}
+  allomorphs:
+  - {form: ναι, after: {class: root-aorist, feats: {Aspect: Perf}}}  # REVIEW: the root aorist's (καταβῆναι: CGCG 13.39-13.40)
+  - {form: εσθαι, after: {class: second-aorist-middle, feats: {Aspect: Perf}}}  # REVIEW: the second aorist middle's (γενέσθαι: CGCG 13.28)
+  - {form: ειν, after: {class: second-aorist, feats: {Aspect: Perf}}}  # REVIEW: the second aorist's (προσελθεῖν: CGCG 13.27)
+  - {form: αι, after: {class: liquid-aorist, feats: {Aspect: Perf}}}  # REVIEW: the liquid aorist's (περιμεῖναι: CGCG 13.24-13.26)
+  - {form: ᾰσθαι, after: {pos: VERB, feats: {Aspect: Perf}}, base: {ends: ομαι}}  # REVIEW: the aorist middle's (παιδεύσασθαι: CGCG 13.5)
+  - {form: αι, after: {pos: VERB, feats: {Aspect: Perf}}}  # REVIEW: the aorist's (παιδεῦσαι: CGCG 13.4)
+  - {form: εσθαι, after: {pos: VERB}, base: {ends: ομαι}}  # REVIEW: rule:grc-infinitive-middle|present (CGCG 11.32)
+  - {form: ειν, after: {pos: VERB}}  # REVIEW: rule:grc-infinitive|present (CGCG 11.31)
+- id: lexeme:isos
+  pos: ADJ
+  gloss: {en: 'equal, the same (as: with the dative)'}
+  form: ῐ̓́σος
+- id: lexeme:kai
+  pos: CCONJ
+  gloss: {en: 'and; also, too'}
+  form: καί
+- id: lexeme:kalonike
+  pos: PROPN
+  gloss: {en: Calonice (Lysistrata's neighbour)}
+  form: Κᾰλονῑ́κη
+- id: lexeme:kata
+  pos: ADP
+  classes: [preposition]
+  feats: {Case: Acc}
+  gloss: {en: '(with the accusative) by, for, in'}
+  form: κᾰτᾰ́
+- id: lexeme:katabaino
+  pos: VERB
+  classes: [future-middle, root-aorist]
+  gloss: {en: 'to go down (from Athens to the sea, from the hills to the plain)'}
+  notes: {en: 'κατέβην, "I went down", is its aorist: one journey, told as done.'}
+  form: κᾰτᾰ-βαίνω
+  forms:
+  - {feats: {Aspect: Perf, Tense: Past}, stem: κᾰτᾰ-βη, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Tense: Fut}, stem: κᾰτᾰ-βη, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+- id: lexeme:kato
+  pos: ADV
+  gloss: {en: down; downstairs}
+  form: κᾰ́τω
+- id: lexeme:keleuo
+  pos: VERB
+  gloss: {en: 'to order, tell (someone to do something)'}
+  form: -κελεύω
+- id: lexeme:kephalos
+  pos: PROPN
+  gloss: {en: Cephalus (Lysias' father)}
+  form: Κέφᾰλος
+- id: lexeme:kometis
+  pos: NOUN
+  classes: [delta-stem, third]
+  gloss: {en: a woman of the same village or quarter; neighbour}
+  form: κωμῆτῐς
+- id: lexeme:kriton
+  pos: PROPN
+  feats: {Gender: Masc}
+  classes: [third]
+  gloss: {en: 'Crito (Socrates'' friend, of his age)'}
+  form: Κρῐ́των
+- id: lexeme:kyros
+  pos: PROPN
+  gloss: {en: Cyrus (the younger son of Darius II)}
+  form: Κῦρος
+- id: lexeme:lego
+  pos: VERB
+  classes: [attic-future, contract, second-aorist]
+  gloss: {en: 'to say, speak, tell; to mean'}
+  form: -λέγω
+  forms:
+  - {feats: {Aspect: Perf, Tense: Past}, stem: εἰπ, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Tense: Fut}, stem: -ἐρ, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+- id: lexeme:lysias
+  pos: PROPN
+  feats: {Gender: Masc}
+  gloss: {en: 'Lysias (the Athenian speechwriter, son of Cephalus)'}
+  form: Λῡσῐ́ᾱς
+- id: lexeme:lysistrate
+  pos: PROPN
+  gloss: {en: Lysistrata (the Athenian woman of Aristophanes' play)}
+  form: Λῡσῐστρᾰ́τη
+- id: lexeme:malista
+  pos: ADV
+  gloss: {en: 'most, especially; (with a time or a number) about, just'}
+  form: μᾰ́λῐστᾰ
+- id: lexeme:manthano
+  pos: VERB
+  classes: [future-middle, second-aorist]
+  gloss: {en: to learn; to understand}
+  form: -μᾰνθᾰ́νω
+  forms:
+  - {feats: {Aspect: Perf, Tense: Past}, stem: -μᾰθ, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Tense: Fut}, stem: -μᾰθη, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+- id: lexeme:masc
+  realises: {Gender: Masc}
+  'on': {at: after, pos: [ADJ, DET, PRON, NOUN], outside: [Degree], or: [{pos: [VERB], has: {VerbForm: Part}}]}
+  gloss: {en: 'masculine: no ending of its own (σοφὸς ἀνήρ, ὁ)'}
+  notes: {en: 'REVIEW: a word that agrees takes the gender of its noun, and the case ending after it says it: σοφός, σοφή, σοφόν. A noun has its gender of itself; παῖς, a boy or a girl, takes this one (ADR
+      0158, the owner''s answer A).'}
+  allomorphs:
+  - {form: ''}  # REVIEW: a zero; the ending after it reads it
+- id: lexeme:me
+  pos: PART
+  feats: {Polarity: Neg}
+  gloss: {en: not (in commands and wishes)}
+  notes: {en: 'μή with an imperative forbids: μὴ σκυ^θρώπαζε, "don''t scowl!". Statements take οὐ.'}
+  form: μή
+- id: lexeme:men
+  pos: ADV
+  postpositive: true
+  gloss: {en: (marks a first point; δέ answers it)}
+  notes: {en: 'μέν and οὖν together say "indeed": πάνυ μὲν οὖν, "yes, very much so", is the strongest yes of Plato''s dialogues.'}
+  form: μέν
+- id: lexeme:meno
+  pos: VERB
+  classes: [attic-future, contract, liquid-aorist]
+  gloss: {en: 'to stay, remain; to wait'}
+  notes: {en: 'μενῶ, ἔμεινα (CGCG 13.24-13.26, 15.32). REVIEW: a second verb in λ, μ, ν or ρ beside περιμένω (#58).'}
+  form: -μένω
+- id: lexeme:menon
+  pos: PROPN
+  feats: {Gender: Masc}
+  classes: [third]
+  gloss: {en: Meno (a young nobleman from Thessaly)}
+  form: Μένων
+- id: lexeme:meta
+  pos: ADP
+  classes: [preposition]
+  feats: {Case: Gen}
+  gloss: {en: '(with the genitive) with, together with'}
+  form: μετᾰ́
+- id: lexeme:meter
+  pos: NOUN
+  feats: {Gender: Fem}
+  classes: [syncopated, third]
+  gloss: {en: mother}
+  form: μήτηρ
+  forms:
+  - {feats: {Case: Dat, Number: Plur}, form: μητρᾰ́σῐ(ν), status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Case: Voc, Number: Sing}, form: μῆτερ, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+- id: lexeme:mid
+  realises: {Voice: Mid}
+  'on': {at: after, pos: [VERB], has: {Tense: Pres}}
+  gloss: {en: 'the middle-passive: the middle endings on an active verb (-ονται)'}
+  notes: {en: 'REVIEW: the course tags Voice=Mid only where an active verb takes the middle endings; a verb cited in -ομαι takes them of itself (CGCG 12.4).'}
+  allomorphs:
+  - {form: ''}  # REVIEW: rule:grc-present-mp: the person's middle ending says it (CGCG 12.4)
+- id: lexeme:nai
+  pos: INTJ
+  gloss: {en: 'yes'}
+  form: ναί
+- id: lexeme:neoteros
+  pos: ADJ
+  gloss: {en: 'younger, the younger'}
+  form: νεώτερος
+  allomorphs:
+  - {spelled: {grc-Grek/polytonic: [νεώτερός]}}
+- id: lexeme:neut
+  realises: {Gender: Neut}
+  'on': {at: after, pos: [ADJ, DET, PRON, NOUN], outside: [Degree], or: [{pos: [VERB], has: {VerbForm: Part}}]}
+  gloss: {en: 'neuter: no ending of its own (σοφὸν τέκνον, τό)'}
+  allomorphs:
+  - {form: ''}  # REVIEW: a zero; the ending after it reads it
+- id: lexeme:nom
+  realises: {Case: Nom}
+  'on': {at: after, pos: [PRON], lacks: [Gender]}
+  gloss: {en: 'the subject (nominative): a personal pronoun''s case'}
+  notes: {en: 'ἐγώ, σύ, ἡμεῖς, ὑμεῖς have their number of themselves and no gender, so their case is a lexeme of its own; a pronoun with a gender (αὐτός) takes the nouns'' case and number in one ending. The pronoun''s own forms say it: με, μοι, σέ (CGCG 7.1). REVIEW.'}
+  allomorphs:
+  - {form: ''}  # REVIEW: the pronoun's listed forms hold the case (the owner, 2026-12-08: pronouns merge their case)
+- id: lexeme:nom.pl
+  realises: {Case: 'Nom,Voc', Number: Plur}
+  'on': {at: after, pos: [NOUN, PROPN], outside: [Gender, Degree], or: [{pos: [VERB], has: {VerbForm: Part}, needs: [Gender]}, {pos: [ADJ, DET, PRON], needs: [Gender]}]}
+  gloss: {en: 'the subject, or calling, several: its ending (-οι, -αι, -ες)'}
+  notes: {en: 'REVIEW: the course tags the plural''s subject and vocative as one, Nom,Voc.'}
+  allomorphs:
+  - {form: οντες, after: {pos: VERB, feats: {VerbForm: Part, Gender: 'Masc'}}, base: {ends: ω}}  # REVIEW: the present active participle (CGCG 11.15, 5.17-5.18: παιδεύων, -οντος; παιδεύουσα)
+  - {form: ουσαι, after: {pos: VERB, feats: {VerbForm: Part, Gender: 'Fem'}}, base: {ends: ω}}  # REVIEW: the present active participle (CGCG 11.15, 5.17-5.18: παιδεύων, -οντος; παιδεύουσα)
+  - {form: ες, after: {class: third}}  # REVIEW: rule:grc-third|nom-pl (CGCG 4.31-4.35)
+  - {form: ᾰ, after: {class: third-neuter}}  # REVIEW: rule:grc-third-neuter|pl (CGCG 4.40 (πρᾶγμα), 4.65 (γένος))
+  - {form: οι, after: {class: comparable, feats: {Degree: Cmp, Gender: Masc}}}  # REVIEW: rule:grc-comparative|nom-pl-m (CGCG 5.36, 5.38)
+  - {form: αι, after: {class: comparable, feats: {Degree: Cmp, Gender: Fem}}}  # REVIEW: rule:grc-comparative|nom-pl-f (CGCG 5.36, 5.38)
+  - {form: ᾰ, after: {class: comparable, feats: {Degree: Cmp, Gender: Neut}}}  # REVIEW: rule:grc-comparative|pl-n (CGCG 5.36, 5.38)
+  - {form: οι, after: {class: pronominal, feats: {Gender: Masc}}}  # REVIEW: rule:grc-pronominal|nom-pl-m (CGCG 7.10 (αὐτός, αὐτή, αὐτό; ἄλλος, ἄλλο as it), 3.1 (the article on its stem τ-))
+  - {form: αι, after: {class: pronominal, feats: {Gender: Fem}}}  # REVIEW: rule:grc-pronominal|nom-pl-f (CGCG 7.10 (αὐτός, αὐτή, αὐτό; ἄλλος, ἄλλο as it), 3.1 (the article on its stem τ-))
+  - {form: ᾰ, after: {class: pronominal, feats: {Gender: Neut}}}  # REVIEW: rule:grc-pronominal|pl-n (CGCG 7.10 (αὐτός, αὐτή, αὐτό; ἄλλος, ἄλλο as it), 3.1 (the article on its stem τ-))
+  - {form: εῖς, after: {class: sigma-stem, feats: {Gender: 'Fem,Masc'}}}  # REVIEW: rule:grc-sigma-adjective|nom-pl-mf (CGCG 5.28-5.29)
+  - {form: ῆ, after: {class: sigma-stem, feats: {Gender: Neut}}}  # REVIEW: rule:grc-sigma-adjective|pl-n (CGCG 5.28-5.29)
+  - {none: true, after: {class: sigma-name}}  # REVIEW: rule:grc-sigma-name held and gave nothing here (CGCG 4.65-4.66)
+  - {form: οῖ, after: {class: contracted, feats: {Gender: Masc}}}  # REVIEW: rule:grc-contracted|nom-pl-m (CGCG 5.5-5.6)
+  - {form: αῖ, after: {class: contracted, feats: {Gender: Fem}}}  # REVIEW: rule:grc-contracted|nom-pl-f (CGCG 5.5-5.6)
+  - {form: ᾶ, after: {class: contracted, feats: {Gender: Neut}}}  # REVIEW: rule:grc-contracted|pl-n (CGCG 5.5-5.6)
+  - {form: οι, after: {class: two-ending, feats: {Gender: 'Fem,Masc'}}}  # REVIEW: rule:grc-two-ending|nom-pl-mf (CGCG 5.7-5.8)
+  - {form: ᾰ, after: {class: two-ending, feats: {Gender: Neut}}}  # REVIEW: rule:grc-two-ending|pl-n (CGCG 5.7-5.8)
+  - {form: οι, after: {own: {Gender: 'Fem,Masc,Neut'}}, base: {endsIn: '{OS}*ς'}}  # REVIEW: rule:grc-second|nom-pl (CGCG 4.19-4.22)
+  - {form: οι, after: {feats: {Gender: Masc}}, base: {endsIn: '{OS}*ς'}}  # REVIEW: rule:grc-adjective|nom-pl-m (CGCG 5.1-5.3)
+  - {form: αι, after: {feats: {Gender: Fem}}, base: {endsIn: '{OS}*ς'}}  # REVIEW: rule:grc-adjective|nom-pl-f (CGCG 5.1-5.3)
+  - {form: ᾰ, after: {feats: {Gender: Neut}}, base: {endsIn: '{OS}*ς'}}  # REVIEW: rule:grc-adjective|pl-n (CGCG 5.1-5.3)
+  - {form: αι, base: {endsIn: '{FA}*'}}  # REVIEW: rule:grc-first|nom-pl (CGCG 4.3-4.6)
+  - {form: αι, base: {ends: ᾰ}}  # REVIEW: rule:grc-first-short|nom-pl (CGCG 4.3-4.5)
+  - {form: αι, base: {endsIn: '{FA}*ς'}}  # REVIEW: rule:grc-first-masculine|nom-pl (CGCG 4.8-4.12)
+  - {form: ᾰ, base: {endsIn: '{OS}*ν'}}  # REVIEW: rule:grc-second-neuter|pl (CGCG 4.24)
+- id: lexeme:nom.sg
+  realises: {Case: Nom, Number: Sing}
+  'on': {at: after, pos: [NOUN, PROPN], outside: [Gender, Degree], or: [{pos: [VERB], has: {VerbForm: Part}, needs: [Gender]}, {pos: [ADJ, DET, PRON], needs: [Gender]}]}
+  gloss: {en: 'the subject, one: its ending (λόγος, τύχη, ἀνήρ)'}
+  allomorphs:
+  - {form: ων, after: {pos: VERB, feats: {VerbForm: Part, Gender: 'Masc'}}, base: {ends: ω}}  # REVIEW: the present active participle (CGCG 11.15, 5.17-5.18: παιδεύων, -οντος; παιδεύουσα)
+  - {form: ουσᾰ, after: {pos: VERB, feats: {VerbForm: Part, Gender: 'Fem'}}, base: {ends: ω}}  # REVIEW: the present active participle (CGCG 11.15, 5.17-5.18: παιδεύων, -οντος; παιδεύουσα)
+  - {form: '', after: {class: third}}  # REVIEW: rule:grc-third|nom-sg (CGCG 4.31-4.35)
+  - {form: '', after: {class: third-neuter}}  # REVIEW: rule:grc-third-neuter|sg (CGCG 4.40 (πρᾶγμα), 4.65 (γένος))
+  - {form: ος, after: {class: comparable, feats: {Degree: Cmp, Gender: Masc}}}  # REVIEW: rule:grc-comparative|nom-sg-m (CGCG 5.36, 5.38)
+  - {form: η, after: {class: comparable, feats: {Degree: Cmp, Gender: Fem}}}  # REVIEW: rule:grc-comparative|nom-sg-f (CGCG 5.36, 5.38)
+  - {form: ον, after: {class: comparable, feats: {Degree: Cmp, Gender: Neut}}}  # REVIEW: rule:grc-comparative|sg-n (CGCG 5.36, 5.38)
+  - {form: ος, after: {class: pronominal, feats: {Gender: Masc}}}  # REVIEW: rule:grc-pronominal|nom-sg-m (CGCG 7.10 (αὐτός, αὐτή, αὐτό; ἄλλος, ἄλλο as it), 3.1 (the article on its stem τ-))
+  - {form: η, after: {class: pronominal, feats: {Gender: Fem}}}  # REVIEW: rule:grc-pronominal|nom-sg-f (CGCG 7.10 (αὐτός, αὐτή, αὐτό; ἄλλος, ἄλλο as it), 3.1 (the article on its stem τ-))
+  - {form: ο, after: {class: pronominal, feats: {Gender: Neut}}}  # REVIEW: rule:grc-pronominal|sg-n (CGCG 7.10 (αὐτός, αὐτή, αὐτό; ἄλλος, ἄλλο as it), 3.1 (the article on its stem τ-))
+  - {form: ής, after: {class: sigma-stem, feats: {Gender: 'Fem,Masc'}}}  # REVIEW: rule:grc-sigma-adjective|nom-sg-mf (CGCG 5.28-5.29)
+  - {form: ές, after: {class: sigma-stem, feats: {Gender: Neut}}}  # REVIEW: rule:grc-sigma-adjective|sg-n (CGCG 5.28-5.29)
+  - {form: ης, after: {class: sigma-name}}  # REVIEW: rule:grc-sigma-name|nom-sg (CGCG 4.65-4.66)
+  - {form: οῦς, after: {class: contracted, feats: {Gender: Masc}}}  # REVIEW: rule:grc-contracted|nom-sg-m (CGCG 5.5-5.6)
+  - {form: ῆ, after: {class: contracted, feats: {Gender: Fem}}}  # REVIEW: rule:grc-contracted|nom-sg-f (CGCG 5.5-5.6)
+  - {form: οῦν, after: {class: contracted, feats: {Gender: Neut}}}  # REVIEW: rule:grc-contracted|sg-n (CGCG 5.5-5.6)
+  - {form: ος, after: {class: two-ending, feats: {Gender: 'Fem,Masc'}}}  # REVIEW: rule:grc-two-ending|nom-sg-mf (CGCG 5.7-5.8)
+  - {form: ον, after: {class: two-ending, feats: {Gender: Neut}}}  # REVIEW: rule:grc-two-ending|sg-n (CGCG 5.7-5.8)
+  - {form: ος, after: {own: {Gender: 'Fem,Masc,Neut'}}, base: {endsIn: '{OS}*ς'}}  # REVIEW: rule:grc-second|nom-sg (CGCG 4.19-4.22)
+  - {form: ος, after: {feats: {Gender: Masc}}, base: {endsIn: '{OS}*ς'}}  # REVIEW: rule:grc-adjective|nom-sg-m (CGCG 5.1-5.3)
+  - {form: η, after: {feats: {Gender: Fem}}, base: {endsIn: '{OS}*ς'}}  # REVIEW: rule:grc-adjective|nom-sg-f (CGCG 5.1-5.3)
+  - {form: ον, after: {feats: {Gender: Neut}}, base: {endsIn: '{OS}*ς'}}  # REVIEW: rule:grc-adjective|sg-n (CGCG 5.1-5.3)
+  - {form: η, base: {endsIn: '{FA}*'}}  # REVIEW: rule:grc-first|nom-sg (CGCG 4.3-4.6)
+  - {form: ᾰ, base: {ends: ᾰ}}  # REVIEW: rule:grc-first-short|nom-sg (CGCG 4.3-4.5)
+  - {form: ης, base: {endsIn: '{FA}*ς'}}  # REVIEW: rule:grc-first-masculine|nom-sg (CGCG 4.8-4.12)
+  - {form: ον, base: {endsIn: '{OS}*ν'}}  # REVIEW: rule:grc-second-neuter|sg (CGCG 4.24)
+  - {form: '', after: {own: {Gender: 'Fem,Masc'}}}  # REVIEW: the lemma where no declension takes the word (its citation form, as before)
+  - {form: '', after: {feats: {Gender: Masc}}}  # REVIEW: the lemma where no declension takes the word (its citation form, as before)
+  - {none: true, after: {feats: {Gender: 'Fem,Neut'}}}  # REVIEW: the lemma where no declension takes the word (its citation form, as before)
+- id: lexeme:nyn
+  pos: ADV
+  gloss: {en: now}
+  form: νῦν
+- id: lexeme:nyx
+  pos: NOUN
+  feats: {Gender: Fem}
+  classes: [mobile, third]
+  gloss: {en: night}
+  image: {file: ../../courses/images/night.svg, license: CC0-1.0, provenance: {author: 'llm:claude@night-2026-12-15', status: draft}, source: Drawn for Nabu (courses/images)}
+  form: νῠ́ξ
+  forms:
+  - {feats: {Case: 'Acc,Dat,Gen', Number: Sing}, stem: νύκτ, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Number: Plur}, stem: νύκτ, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+- id: lexeme:o
+  pos: INTJ
+  gloss: {en: O (before the name of someone you call; not translated)}
+  notes: {en: 'Greek calls a person with ὦ and the vocative: ὦ Σώκρατες. English leaves the ὦ out.'}
+  form: ὦ
+- id: lexeme:oida
+  pos: VERB
+  gloss: {en: to know}
+  notes: {en: 'οἶδα is a perfect ("I have seen, and so know") used as a present: οἶδα I know, οἶσθα you know; to know εἰδέναι, knowing εἰδώς.'}
+  form: οἶδᾰ
+  forms:
+  - {feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}, form: οἶδᾰ, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Aspect: Perf, Mood: Ind, Number: Sing, Person: '2', VerbForm: Fin}, lacks: [Tense], form: οἶσθᾰ, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {VerbForm: Inf}, lacks: [Tense], form: εἰδέναι, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Case: Nom, Gender: Masc, Number: Sing, VerbForm: Part}, form: εἰδώς, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+- id: lexeme:oikade
+  pos: ADV
+  gloss: {en: 'home, homewards'}
+  form: οἴκᾰδε
+- id: lexeme:oikia
+  pos: NOUN
+  gloss: {en: house; household}
+  image: {file: ../../courses/images/house.svg, license: CC0-1.0, provenance: {author: 'llm:claude@grc-draft-v1', status: draft}, source: Drawn for Nabu (courses/images)}
+  form: οἰκῐ́ᾱ
+- id: lexeme:oikidion
+  pos: NOUN
+  gloss: {en: a little house}
+  form: οἰκῐ́δῐον
+- id: lexeme:oikogenes
+  pos: ADJ
+  classes: [sigma-stem]
+  gloss: {en: born in the household (of a slave)}
+  notes: {en: 'Meno''s boy is a slave, born in Meno''s house: he has spoken Greek since he could speak.'}
+  form: οἰκογενής
+- id: lexeme:oikoi
+  pos: ADV
+  gloss: {en: at home}
+  form: οἴκοι
+- id: lexeme:oiomai
+  pos: VERB
+  classes: [root-aorist]
+  gloss: {en: 'to think, suppose, believe'}
+  form: -οἴομαι
+  forms:
+  - {feats: {Aspect: Perf, Tense: Past}, stem: -οἰηθη, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Tense: Fut}, stem: -οἰη, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+- id: lexeme:onoma
+  pos: NOUN
+  classes: [third-neuter]
+  gloss: {en: name}
+  notes: {en: 'τί ὄνομά σοι; "what is your name?", word for word "what name (is there) to you?".'}
+  form: ὄνομᾰ
+  allomorphs:
+  - {spelled: {grc-Grek/polytonic: [ὄνομά]}}
+- id: lexeme:opheilo
+  pos: VERB
+  gloss: {en: to owe}
+  form: -ὀφείλω
+  forms:
+  - {feats: {Aspect: Perf, Tense: Past}, stem: -ὀφειλη, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Tense: Fut}, stem: -ὀφειλη, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+- id: lexeme:opisthen
+  pos: ADV
+  gloss: {en: behind}
+  form: ὄπῐσθεν
+- id: lexeme:opisthophylax
+  pos: NOUN
+  feats: {Gender: Masc}
+  classes: [kappa-stem, third]
+  gloss: {en: a man of the rearguard; (plural) the rearguard}
+  form: ὀπῐσθοφῠ́λᾰξ
+  readings: {attic: ὀπῐσθοφῠ́λᾰξ}
+- id: lexeme:oros
+  pos: NOUN
+  feats: {Gender: Neut}
+  classes: [contract, third-neuter]
+  gloss: {en: mountain}
+  notes: {en: 'Neuter: τὸ ὄρος, to the mountain τῷ ὄρει.'}
+  image: {file: ../../courses/images/mountain.svg, license: CC0-1.0, provenance: {author: 'llm:claude@grc-draft-v1', status: draft}, source: Drawn for Nabu (courses/images)}
+  form: ὄρος
+- id: lexeme:orthros
+  pos: NOUN
+  gloss: {en: 'dawn, the hour before daybreak'}
+  form: ὄρθρος
+- id: lexeme:ou
+  pos: PART
+  feats: {Polarity: Neg}
+  gloss: {en: not; (alone) no}
+  notes: {en: 'οὐ before a consonant, οὐκ before a smooth breathing, οὐχ before a rough one: οὐ πρῴ, οὐκ ἔστιν, οὐχ ἡμέρα. Alone, "no", it is οὔ.'}
+  form: οὒ
+  spelled: {grc-Grek/polytonic: [οὐ, οὐκ, οὐχ, οὔ]}
+- id: lexeme:oude
+  pos: PART
+  feats: {Polarity: Neg}
+  gloss: {en: 'and not, nor; not even'}
+  form: οὐδέ
+- id: lexeme:oudeis
+  pos: PRON
+  feats: {Person: '3', PronType: Neg}
+  gloss: {en: 'no one, nobody; (with a noun) no, not one'}
+  notes: {en: 'οὐδείς for a man or a masculine word, οὐδεμία for a woman, οὐδέν for a thing ("nothing").'}
+  form: οὐδείς
+  forms:
+  - {feats: {Case: Nom, Gender: Fem, Number: Sing}, form: οὐδεμῐ́ᾰ, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+- id: lexeme:oun
+  pos: ADV
+  postpositive: true
+  gloss: {en: 'so, then, therefore'}
+  notes: {en: 'οὖν never comes first: it stands second in its clause (τί οὖν ἀφῖξαι;).'}
+  form: οὖν
+- id: lexeme:paidion
+  pos: NOUN
+  gloss: {en: 'little child, baby'}
+  notes: {en: 'Neuter, like τέκνον: τὸ παιδίον, and so αὐτό, "it".'}
+  form: παιδῐ́ον
+- id: lexeme:pais
+  pos: NOUN
+  classes: [delta-stem, mobile, third]
+  chooses: [Gender]
+  gloss: {en: 'child; boy, girl; son, daughter'}
+  notes: {en: 'ὁ παῖς is a boy or a son, ἡ παῖς a girl or a daughter. It is also what a master calls a young slave.'}
+  form: παῖς
+  forms:
+  - {feats: {Case: Gen, Number: Plur}, form: παίδων, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+- id: lexeme:pany
+  pos: ADV
+  gloss: {en: 'very, quite'}
+  form: πᾰ́νῠ
+- id: lexeme:para
+  pos: ADP
+  classes: [preposition]
+  feats: {Case: 'Acc,Gen'}
+  gloss: {en: (with the genitive) from (a person); (with the accusative) to (a person)}
+  form: πᾰρᾰ́
+- id: lexeme:pareimi
+  pos: VERB
+  gloss: {en: 'to be here, be present'}
+  form: πᾰ́ρ-ειμῐ
+  forms:
+  - {feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}, form: πᾰ́ρειμῐ, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}, form: πᾰ́ρει, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}, form: πᾰ́ρεστῐ(ν), status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}, form: πᾰ́ρεισῐ(ν), status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+- id: lexeme:parysatis
+  pos: PROPN
+  classes: [delta-stem, third]
+  gloss: {en: 'Parysatis (Darius'' queen, mother of Cyrus)'}
+  form: Πᾰρῠ́σᾰτῐς
+  allomorphs:
+  - {spelled: {grc-Grek/polytonic: [Παρύσατίς]}}
+- id: lexeme:pas
+  pos: PRON
+  feats: {PronType: Tot}
+  gloss: {en: 'all, every; (plural) everyone'}
+  form: πᾶς
+  forms:
+  - {feats: {Case: 'Nom,Voc', Gender: Masc, Number: Plur}, form: πᾰ́ντες, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+- id: lexeme:pater
+  pos: NOUN
+  feats: {Gender: Masc}
+  classes: [syncopated, third]
+  gloss: {en: father}
+  form: πᾰτήρ
+  forms:
+  - {feats: {Case: Dat, Number: Plur}, form: πᾰτρᾰ́σῐ(ν), status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Case: Voc, Number: Sing}, form: πᾰ́τερ, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+- id: lexeme:peiraieus
+  pos: PROPN
+  feats: {Gender: Masc}
+  gloss: {en: the Piraeus (the harbour town of Athens)}
+  notes: {en: 'To the Piraeus: εἰς Πειραιᾶ, usually without the article.'}
+  form: Πειραιεύς
+  forms:
+  - {feats: {Case: Gen, Number: Sing}, form: Πειραιῶς, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Case: Dat, Number: Sing}, form: Πειραιεῖ, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Case: Acc, Number: Sing}, form: Πειραιᾶ, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Case: Voc, Number: Sing}, form: Πειραιεῦ, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+- id: lexeme:pemptos
+  pos: ADJ
+  feats: {NumType: Ord}
+  gloss: {en: fifth}
+  form: πέμπτος
+- id: lexeme:penika
+  pos: ADV
+  feats: {PronType: Int}
+  gloss: {en: 'at what time?'}
+  form: πηνῐ́κᾰ
+- id: lexeme:pente
+  pos: NUM
+  feats: {NumType: Card}
+  gloss: {en: five}
+  form: πέντε
+- id: lexeme:perf
+  realises: {Aspect: Perf, Mood: Ind, VerbForm: Fin}
+  'on': {at: after, pos: [VERB, AUX]}
+  requires: [Number, Person]
+  gloss: {en: 'the perfect: has done, and so it stands (ἀφῖξαι, you have come)'}
+  notes: {en: 'REVIEW: no rule makes a perfect yet: the course stores each one it writes (ἀφῖξαι, συντετάραξαι, οἶσθα). Tagged with no tense.'}
+  allomorphs:
+  - {none: true}  # REVIEW: no rule writes a perfect; the verb's stored form stands for it
+- id: lexeme:perimeno
+  pos: VERB
+  classes: [attic-future, contract, liquid-aorist]
+  gloss: {en: to wait (for)}
+  form: περῐ-μένω
+- id: lexeme:peripatos
+  pos: NOUN
+  gloss: {en: a walk; a stroll}
+  form: περῐ́πᾰτος
+- id: lexeme:phaidros
+  pos: PROPN
+  gloss: {en: 'Phaedrus (a young Athenian, Socrates'' friend)'}
+  form: Φαῖδρος
+- id: lexeme:phemi
+  pos: VERB
+  gloss: {en: to say}
+  notes: {en: 'ἔφη, "he said" or "she said", often stands inside the words it reports: οὗτος, ἔφη, ὄπισθεν προσέρχεται.'}
+  form: φημί
+  forms:
+  - {feats: {Aspect: Imp, Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}, form: ἔφη, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+- id: lexeme:philos
+  pos: NOUN
+  gloss: {en: friend; (as an adjective) dear}
+  notes: {en: 'ὦ φίλε, "my friend", is how Socrates greets a friend: ὦ φίλε Φαῖδρε.'}
+  form: φῐ́λος
+- id: lexeme:phylax
+  pos: NOUN
+  feats: {Gender: Masc}
+  classes: [kappa-stem, third]
+  gloss: {en: 'guard, watchman'}
+  notes: {en: 'φύλαξ, φύλακος (CGCG 4.35-4.37). REVIEW: a second stem in κ, beside ὀπισθοφύλαξ (#58).'}
+  form: φῠ́λᾰξ
+- id: lexeme:plen
+  pos: ADP
+  classes: [preposition]
+  feats: {Case: Gen}
+  gloss: {en: (with the genitive) except}
+  form: πλήν
+- id: lexeme:poi
+  pos: ADV
+  feats: {PronType: Int}
+  gloss: {en: 'where to? (to what place)'}
+  form: ποῖ
+- id: lexeme:polemarchos
+  pos: PROPN
+  gloss: {en: 'Polemarchus (Cephalus'' son, Lysias'' brother)'}
+  form: Πολέμᾰρχος
+- id: lexeme:polites
+  pos: NOUN
+  gloss: {en: citizen}
+  notes: {en: 'πολίτης, ὦ πολῖτα (CGCG 4.8-4.12). REVIEW: a second noun in -της, beside στρατιώτης (#58).'}
+  form: πολῑ́της
+- id: lexeme:poreuomai
+  pos: VERB
+  classes: [root-aorist]
+  gloss: {en: 'to go, travel, walk'}
+  notes: {en: 'A middle verb: its endings are -ομαι, -ῃ (or -ει), -εται, but it means a plain "I go".'}
+  form: -πορεύομαι
+  forms:
+  - {feats: {Aspect: Perf, Tense: Past}, stem: -πορευθη, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+- id: lexeme:pothen
+  pos: ADV
+  feats: {PronType: Int}
+  gloss: {en: 'where from? (from what place)'}
+  form: πόθεν
+- id: lexeme:pou
+  pos: ADV
+  feats: {PronType: Int}
+  gloss: {en: 'where? (at what place)'}
+  form: ποῦ
+- id: lexeme:pres
+  realises: {Mood: Ind, Tense: Pres, VerbForm: Fin}
+  'on': {at: after, pos: [VERB, AUX]}
+  requires: [Number, Person]
+  gloss: {en: 'the present: no ending of its own (λέγω, λέγεις)'}
+  notes: {en: 'The person''s ending says it: λέγω, λέγεις, λέγει; πορεύομαι, πορεύῃ, πορεύεται (CGCG 12.3-12.7).'}
+  allomorphs:
+  - {form: '', after: {pos: VERB}}  # REVIEW: rule:grc-present (CGCG 12.3, 12.7)
+- id: lexeme:presbyteros
+  pos: ADJ
+  gloss: {en: 'older, the elder'}
+  form: πρεσβῠ́τερος
+  allomorphs:
+  - {spelled: {grc-Grek/polytonic: [πρεσβύτερός]}}
+- id: lexeme:proi
+  pos: ADV
+  gloss: {en: early (in the day)}
+  form: πρῴ
+- id: lexeme:pros
+  pos: ADP
+  classes: [preposition]
+  feats: {Case: Acc}
+  gloss: {en: '(with the accusative) to, towards'}
+  form: πρός
+- id: lexeme:proserchomai
+  pos: VERB
+  classes: [second-aorist]
+  gloss: {en: 'to come up to, come near'}
+  notes: {en: 'πρόσελθε, "come here!", is its aorist imperative: one act of coming, not a habit.'}
+  form: προσ-έρχομαι
+  forms:
+  - {feats: {Aspect: Perf, Tense: Past}, stem: προσ-ελθ, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Fut, VerbForm: Fin}, form: πρόσειμῐ, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Fut, VerbForm: Fin}, form: πρόσῐμεν, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Aspect: Imp, Mood: Ind, Number: Sing, Person: '1', Tense: Past, VerbForm: Fin}, form: προσῇᾰ, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Aspect: Imp, Mood: Ind, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}, form: προσῄει, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Aspect: Imp, Mood: Ind, Number: Plur, Person: '3', Tense: Past, VerbForm: Fin}, form: προσῇσᾰν, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Mood: Imp, Number: Plur, Person: '2', VerbForm: Fin}, lacks: [Tense], form: πρόσῐτε, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {VerbForm: Inf}, lacks: [Tense], form: προσῐέναι, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+- id: lexeme:protos
+  pos: ADJ
+  feats: {NumType: Ord}
+  gloss: {en: first}
+  form: πρῶτος
+- id: lexeme:ptcp
+  realises: {VerbForm: Part}
+  'on': {at: after, pos: [VERB, AUX]}
+  requires: [Gender, Case, Number]
+  gloss: {en: 'the participle: -ing (βοώντων, shouting)'}
+  notes: {en: 'REVIEW: the present active participle: a gender (masc, fem, neut) and a case and number merged with it as with an adjective, the endings -ων -οντος, -ουσα (CGCG 11.15, 5.17-5.18). The middle and the aorist participles are not written yet.'}
+  allomorphs:
+  - {form: '', after: {pos: VERB}, base: {ends: ω}}  # REVIEW: a zero; the endings after it read it
+  - {none: true}  # REVIEW: no rule writes another participle yet (a stored form stands for it: εἰδώς)
+- id: lexeme:pyr
+  pos: NOUN
+  feats: {Gender: Neut}
+  gloss: {en: fire}
+  notes: {en: 'REVIEW (#225): a second neuter that is its own stem beside ἄστυ (τὸ πῦρ, τοῦ πυρός: CGCG 4.40).'}
+  form: πῦρ
+  citation: {Case: 'Acc,Nom,Voc', Number: Sing}
+  forms:
+  - {feats: {Case: Gen, Number: Sing}, form: πῠρός, status: listed, statement: {author: 'llm:claude@grc-225-v1', status: draft}}
+  - {feats: {Case: Dat, Number: Sing}, form: πῠρί, status: listed, statement: {author: 'llm:claude@grc-225-v1', status: draft}}
+- id: lexeme:skythropazo
+  pos: VERB
+  gloss: {en: 'to look sullen, scowl'}
+  form: -σκῠθρωπᾰ́ζω
+  readings: {attic: σκῠθρωπᾰ́ζω}
+- id: lexeme:sokrates
+  pos: PROPN
+  classes: [sigma-name]
+  gloss: {en: 'Socrates (the Athenian philosopher, 469–399 BCE)'}
+  form: Σωκρᾰ́της
+- id: lexeme:sophos
+  pos: ADJ
+  classes: [comparable]
+  gloss: {en: 'wise, clever'}
+  form: σοφός
+- id: lexeme:sphodra
+  pos: ADV
+  gloss: {en: 'very much, very'}
+  form: σφόδρᾰ
+- id: lexeme:stratiotes
+  pos: NOUN
+  gloss: {en: soldier}
+  form: στρᾰτῐώτης
+- id: lexeme:sy
+  pos: PRON
+  feats: {Number: Sing, Person: '2', PronType: Prs}
+  gloss: {en: you (one person)}
+  form: σῠ́
+  forms:
+  - {feats: {Case: Acc, Number: Sing}, form: σε, status: listed, enclitic: true, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Case: Dat, Number: Sing}, form: σοι, status: listed, enclitic: true, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Case: Gen, Number: Sing}, form: σου, status: listed, enclitic: true, statement: {author: 'llm:claude@grc-closed-first-v1', status: draft}}  # CGCG 7.1, the enclitic form
+- id: lexeme:syntaratto
+  pos: VERB
+  gloss: {en: 'to throw into confusion, upset'}
+  notes: {en: 'συ^ντετάραξαι, "you have been upset" (you are upset), is its perfect.'}
+  form: σῠν-τᾰρᾰ́ττω
+  forms:
+  - {feats: {Aspect: Perf, Tense: Past}, stem: σῠν-τᾰρᾰχ, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Tense: Fut}, stem: σῠν-τᾰρᾰχ, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Aspect: Perf, Mood: Ind, Number: Sing, Person: '2', VerbForm: Fin}, lacks: [Tense], form: σῠντετᾰ́ρᾰξαι, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+- id: lexeme:tacha
+  pos: ADV
+  gloss: {en: soon; quickly}
+  form: τᾰ́χᾰ
+- id: lexeme:teichos
+  pos: NOUN
+  feats: {Gender: Neut}
+  classes: [contract, third-neuter]
+  gloss: {en: wall; the city walls}
+  notes: {en: 'A neuter noun of the third declension: τὸ τεῖχος, of the wall τοῦ τείχους.'}
+  form: τεῖχος
+- id: lexeme:teknon
+  pos: NOUN
+  gloss: {en: child}
+  notes: {en: 'τέκνον is neuter: τὸ τέκνον. A mother calls her child, or an older woman a younger one, ὦ τέκνον.'}
+  form: τέκνον
+- id: lexeme:tenikade
+  pos: ADV
+  feats: {PronType: Dem}
+  gloss: {en: 'at this hour (so early, or so late)'}
+  form: τηνῐκᾰ́δε
+- id: lexeme:tettares
+  pos: NUM
+  feats: {NumType: Card}
+  gloss: {en: four}
+  form: τέττᾰρες
+- id: lexeme:thalatta
+  pos: NOUN
+  gloss: {en: the sea}
+  notes: {en: Attic θάλαττα; most other Greek says θάλασσα.}
+  form: θᾰ́λᾰττᾰ
+- id: lexeme:theches
+  pos: PROPN
+  gloss: {en: 'Theches (a mountain near Trapezus, on the Black Sea)'}
+  form: Θήχης
+- id: lexeme:thelazo
+  pos: VERB
+  gloss: {en: 'to nurse, breastfeed'}
+  form: -θηλᾰ́ζω
+- id: lexeme:theo
+  pos: VERB
+  classes: [future-middle]
+  gloss: {en: to run}
+  form: -θέω
+  forms:
+  - {feats: {Aspect: Perf, Tense: Past}, stem: -θευ, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Tense: Fut}, stem: -θευ, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+- id: lexeme:theos
+  pos: NOUN
+  gloss: {en: god}
+  form: θεός
+  forms:
+  - {feats: {Case: Voc, Number: Sing}, form: θεός, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+- id: lexeme:thygater
+  pos: NOUN
+  feats: {Gender: Fem}
+  classes: [syncopated, third]
+  gloss: {en: daughter}
+  form: θῠγᾰ́τηρ
+  forms:
+  - {feats: {Case: Dat, Number: Plur}, form: θῠγᾰτρᾰ́σῐ(ν), status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Case: Voc, Number: Sing}, form: θῠ́γᾰτερ, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+- id: lexeme:tis
+  pos: PRON
+  feats: {Person: '3', PronType: Int}
+  gloss: {en: 'who? what? which?; τί: why?'}
+  notes: {en: 'τί is its neuter, what?, and why? as well (CGCG 7.24, 38.11).'}
+  form: τῐ́ς
+  forms:
+  - {feats: {Case: 'Acc,Nom,Voc', Gender: Neut, Number: Sing}, form: τῐ́, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}  # CGCG 7.24: the neuter nominative and accusative, as the indefinite's τι
+- id: lexeme:tis.indef
+  pos: PRON
+  enclitic: true
+  feats: {Person: '3', PronType: Ind}
+  gloss: {en: 'someone, something; a, some (never first; it leans on the word before)'}
+  notes: {en: 'τις, τι is τίς, τί without its accent: εἴ τι, "if anything".'}
+  form: τῐς
+  forms:
+  - {feats: {Case: 'Acc,Nom,Voc', Gender: Neut, Number: Sing}, form: τῐ, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+- id: lexeme:treis
+  pos: NUM
+  feats: {NumType: Card}
+  gloss: {en: three}
+  form: τρεῖς
+- id: lexeme:tritos
+  pos: ADJ
+  feats: {NumType: Ord}
+  gloss: {en: third}
+  form: τρῐ́τος
+- id: lexeme:voc
+  realises: {Case: Voc}
+  'on': {at: after, pos: [PRON], lacks: [Gender]}
+  gloss: {en: 'calling someone (vocative): a personal pronoun''s case'}
+  notes: {en: 'ἐγώ, σύ, ἡμεῖς, ὑμεῖς have their number of themselves and no gender, so their case is a lexeme of its own; a pronoun with a gender (αὐτός) takes the nouns'' case and number in one ending. The pronoun''s own forms say it: με, μοι, σέ (CGCG 7.1). REVIEW.'}
+  allomorphs:
+  - {form: ''}  # REVIEW: the pronoun's listed forms hold the case (the owner, 2026-12-08: pronouns merge their case)
+- id: lexeme:voc.sg
+  realises: {Case: Voc, Number: Sing}
+  'on': {at: after, pos: [NOUN, PROPN], outside: [Gender, Degree], or: [{pos: [VERB], has: {VerbForm: Part}, needs: [Gender]}, {pos: [ADJ, DET, PRON], needs: [Gender]}]}
+  gloss: {en: 'calling one: its ending (ὦ ἄδελφε, Σώκρατες)'}
+  allomorphs:
+  - {form: ων, after: {pos: VERB, feats: {VerbForm: Part, Gender: 'Masc'}}, base: {ends: ω}}  # REVIEW: the present active participle (CGCG 11.15, 5.17-5.18: παιδεύων, -οντος; παιδεύουσα)
+  - {form: ουσᾰ, after: {pos: VERB, feats: {VerbForm: Part, Gender: 'Fem'}}, base: {ends: ω}}  # REVIEW: the present active participle (CGCG 11.15, 5.17-5.18: παιδεύων, -οντος; παιδεύουσα)
+  - {form: '', after: {class: third}}  # REVIEW: rule:grc-third|voc-sg (CGCG 4.31-4.35)
+  - {form: '', after: {class: third-neuter}}  # REVIEW: rule:grc-third-neuter|sg (CGCG 4.40 (πρᾶγμα), 4.65 (γένος))
+  - {form: ε, after: {class: comparable, feats: {Degree: Cmp, Gender: Masc}}}  # REVIEW: rule:grc-comparative|voc-sg-m (CGCG 5.36, 5.38)
+  - {form: η, after: {class: comparable, feats: {Degree: Cmp, Gender: Fem}}}  # REVIEW: rule:grc-comparative|nom-sg-f (CGCG 5.36, 5.38)
+  - {form: ον, after: {class: comparable, feats: {Degree: Cmp, Gender: Neut}}}  # REVIEW: rule:grc-comparative|sg-n (CGCG 5.36, 5.38)
+  - {form: ε, after: {class: pronominal, feats: {Gender: Masc}}}  # REVIEW: rule:grc-pronominal|voc-sg-m (CGCG 7.10 (αὐτός, αὐτή, αὐτό; ἄλλος, ἄλλο as it), 3.1 (the article on its stem τ-))
+  - {form: η, after: {class: pronominal, feats: {Gender: Fem}}}  # REVIEW: rule:grc-pronominal|nom-sg-f (CGCG 7.10 (αὐτός, αὐτή, αὐτό; ἄλλος, ἄλλο as it), 3.1 (the article on its stem τ-))
+  - {form: ο, after: {class: pronominal, feats: {Gender: Neut}}}  # REVIEW: rule:grc-pronominal|sg-n (CGCG 7.10 (αὐτός, αὐτή, αὐτό; ἄλλος, ἄλλο as it), 3.1 (the article on its stem τ-))
+  - {form: ές, after: {class: sigma-stem, feats: {Gender: 'Fem,Masc,Neut'}}}  # REVIEW: rule:grc-sigma-adjective|voc-sg-mf,sg-n (CGCG 5.28-5.29)
+  - {form: ες, after: {class: sigma-name}}  # REVIEW: rule:grc-sigma-name|voc-sg (CGCG 4.65-4.66)
+  - {form: οῦς, after: {class: contracted, feats: {Gender: Masc}}}  # REVIEW: rule:grc-contracted|nom-sg-m (CGCG 5.5-5.6)
+  - {form: ῆ, after: {class: contracted, feats: {Gender: Fem}}}  # REVIEW: rule:grc-contracted|nom-sg-f (CGCG 5.5-5.6)
+  - {form: οῦν, after: {class: contracted, feats: {Gender: Neut}}}  # REVIEW: rule:grc-contracted|sg-n (CGCG 5.5-5.6)
+  - {form: ε, after: {class: two-ending, feats: {Gender: 'Fem,Masc'}}}  # REVIEW: rule:grc-two-ending|voc-sg-mf (CGCG 5.7-5.8)
+  - {form: ον, after: {class: two-ending, feats: {Gender: Neut}}}  # REVIEW: rule:grc-two-ending|sg-n (CGCG 5.7-5.8)
+  - {form: ε, after: {own: {Gender: 'Fem,Masc,Neut'}}, base: {endsIn: '{OS}*ς'}}  # REVIEW: rule:grc-second|voc-sg (CGCG 4.19-4.22)
+  - {form: ε, after: {feats: {Gender: Masc}}, base: {endsIn: '{OS}*ς'}}  # REVIEW: rule:grc-adjective|voc-sg-m (CGCG 5.1-5.3)
+  - {form: η, after: {feats: {Gender: Fem}}, base: {endsIn: '{OS}*ς'}}  # REVIEW: rule:grc-adjective|nom-sg-f (CGCG 5.1-5.3)
+  - {form: ον, after: {feats: {Gender: Neut}}, base: {endsIn: '{OS}*ς'}}  # REVIEW: rule:grc-adjective|sg-n (CGCG 5.1-5.3)
+  - {form: η, base: {endsIn: '{FA}*'}}  # REVIEW: rule:grc-first|nom-sg (CGCG 4.3-4.6)
+  - {form: ᾰ, base: {ends: ᾰ}}  # REVIEW: rule:grc-first-short|nom-sg (CGCG 4.3-4.5)
+  - {form: η, base: {endsIn: '{FA}*ς'}}  # REVIEW: rule:grc-first-masculine|voc-sg (CGCG 4.8-4.12)
+  - {form: ον, base: {endsIn: '{OS}*ν'}}  # REVIEW: rule:grc-second-neuter|sg (CGCG 4.24)
+- id: lexeme:xanthippe
+  pos: PROPN
+  gloss: {en: Xanthippe (Socrates' wife)}
+  form: Ξᾰνθῐ́ππη
