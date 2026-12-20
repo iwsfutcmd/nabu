@@ -37,6 +37,12 @@ nodes:
   - lexeme:sim
   - lexeme:energic
   - lexeme:hanan
+- id: hbo.cv08.second-words
+  kind: lesson
+  introduces:
+  - lexeme:hirah
+  - lexeme:hemit
+  - lexeme:sur
 - id: hbo.cv08.story
   kind: story
 sentences:
@@ -1077,6 +1083,153 @@ sentences:
     en: I am a prophet.
   provenance:
     author: llm:claude@hbo-gates-v3
+    status: draft
+- id: s.cv08.73
+  node: hbo.cv08.second-words
+  forms:
+    hbo-Hebr/tiberian:
+      text: שָׂמַנִי אֱלֹהִים לְאָדוֹן׃
+      tokens: [{surface: שָׂמַנִי, lexemes: [{lexeme: sim, surface: שָׂמַ, base: true}, {lexeme: qatal}, {lexeme: perf-3ms}, {lexeme: sfx-1cs, surface: נִי}], readings: {tiberian: śāmánî}}, {surface: אֱלֹהִים,
+          lexemes: [{lexeme: elohim, base: true}, {lexeme: sg}], readings: {tiberian: ʾĕlōhîm}}, {surface: לְאָדוֹן, lexemes: [{lexeme: le, surface: לְ}, {lexeme: adon, surface: אָדוֹן, base: true}, {lexeme: sg}],
+          readings: {tiberian: ləʾāḏôn}}]
+      reverse: שמני אלהים לאדון
+  translations:
+    en: God has made me lord.
+  provenance:
+    author: llm:claude@hbo-second-words-v4
+    status: draft
+- id: s.cv08.74
+  node: hbo.cv08.second-words
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: אֶל־הָאָרֶץ אֲשֶׁר אַרְאֶךָּ
+      tokens: [{surface: אֶל, lexeme: el, readings: {tiberian: ʾel-}}, {surface: הָאָרֶץ, lexemes: [{lexeme: ha, surface: הָ, n: 2, head: 3, rel: det}, {lexeme: erets, surface: אָרֶץ, base: true, n: 3},
+            {lexeme: sg}], readings: {tiberian: hāʾā́reṣ}}, {surface: אֲשֶׁר, lexeme: asher, readings: {tiberian: ʾăšer}}, {surface: אַרְאֶךָּ, lexemes: [{lexeme: impf-1cs}, {lexeme: hirah, surface: אַרְאֶ,
+              base: true}, {lexeme: yiqtol}, {lexeme: energic}, {lexeme: sfx-2ms, surface: ךָּ}], readings: {tiberian: ʾarʾékkā}}]
+      reverse: אל הארץ אשר אראך
+  translations:
+    en: to the land (that|which) I will show you
+  provenance:
+    author: llm:claude@hbo-second-words-v4
+    status: draft
+- id: s.cv08.75
+  node: hbo.cv08.second-words
+  forms:
+    hbo-Hebr/tiberian:
+      text: לְבִלְתִּי אֲכָל־מִמֶּנּוּ
+      tokens: [{surface: לְבִלְתִּי, lexemes: [{lexeme: le, surface: לְ}, {lexeme: bilti, surface: בִלְתִּי, base: true}], readings: {tiberian: ləḇiltî}}, {surface: אֲכָל, lexemes: [{lexeme: akhal, base: true},
+            {lexeme: inf}], readings: {tiberian: ʾăḵol-}}, {surface: מִמֶּנּוּ, lexemes: [{lexeme: min, surface: מִמֶּ, base: true, n: 4, head: 5, rel: case}, {lexeme: energic}, {lexeme: sfx-3ms, surface: נּוּ,
+              n: 5}], readings: {tiberian: mimménnû}}]
+      reverse: לבלתי אכל ממנו
+  translations:
+    en: not to eat (from|of|any of) it
+  provenance:
+    author: llm:claude@hbo-second-words-v4
+    status: draft
+- id: s.cv08.76
+  node: hbo.cv08.second-words
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    hbo-Hebr/tiberian:
+      text: אַל־תְּמִיתֻהוּ׃
+      tokens: [{surface: אַל, lexeme: al.neg, readings: {tiberian: ʾal-}}, {surface: תְּמִיתֻהוּ, lexemes: [{lexeme: impf-2}, {lexeme: hemit, surface: תְּמִיתֻ, base: true}, {lexeme: jus}, {lexeme: mp.verb},
+            {lexeme: sfx-3ms, surface: הוּ}], readings: {tiberian: təmîṯúhû}}]
+      reverse: אל (תמיתהו|תמיתוהו)
+  translations:
+    en: |-
+      Do not kill him!
+      (Don't|Do not) (kill|put him to death)!
+  provenance:
+    author: llm:claude@hbo-second-words-v4
+    status: draft
+- id: s.cv08.77
+  node: hbo.cv08.second-words
+  forms:
+    hbo-Hebr/tiberian:
+      text: בְּשֶׁלִּי
+      tokens: [{surface: בְּשֶׁלִּי, lexemes: [{lexeme: be, surface: בְּ}, {lexeme: she, surface: שֶׁ}, {lexeme: le, surface: לִּ, base: true}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: bəšellî}}]
+      reverse: בשלי
+  translations:
+    en: |-
+      because of me
+      on my account
+  provenance:
+    author: llm:claude@hbo-second-words-v4
+    status: draft
+- id: s.cv08.78
+  node: hbo.cv08.second-words
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: בֵּינִי וּבֵינֶךָ
+      tokens: [{surface: בֵּינִי, lexemes: [{lexeme: beyn, surface: בֵּינִ, base: true, n: 1, head: 2, rel: case}, {lexeme: sfx-1cs, surface: י, n: 2}], readings: {tiberian: bênî}}, {surface: וּבֵינֶךָ,
+          lexemes: [{lexeme: we, surface: וּ}, {lexeme: beyn, surface: בֵינֶ, base: true, n: 4, head: 5, rel: case}, {lexeme: sfx-2ms, surface: ךָ, n: 5}], readings: {tiberian: ûḇênéḵā}, context: pause}]
+      reverse: ביני ובינך
+  translations:
+    en: |-
+      between me and you
+      between you and me
+  provenance:
+    author: llm:claude@hbo-second-words-v4
+    status: draft
+- id: s.cv08.79
+  node: hbo.cv08.second-words
+  forms:
+    hbo-Hebr/tiberian:
+      text: הָאָרֶץ טוֹבָה׃
+      tokens: [{surface: הָאָרֶץ, lexemes: [{lexeme: ha, surface: הָ, n: 1, head: 2, rel: det}, {lexeme: erets, surface: אָרֶץ, base: true, n: 2}, {lexeme: sg}], readings: {tiberian: hāʾā́reṣ}}, {surface: טוֹבָה,
+          lexemes: [{lexeme: tov, base: true, n: 3, head: 2, rel: amod}, {lexeme: fs}], readings: {tiberian: ṭôḇâ}}]
+      reverse: |-
+        הארץ טובה
+        טובה הארץ
+  translations:
+    en: |-
+      The land is good.
+      The earth is good.
+      (It is|It's) a good land.
+  provenance:
+    author: llm:claude@hbo-second-words-v4
+    status: draft
+- id: s.cv08.80
+  node: hbo.cv08.second-words
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: וְיָשֵׂם לְךָ שָׁלוֹם׃
+      tokens: [{surface: וְיָשֵׂם, lexemes: [{lexeme: we, surface: וְ}, {lexeme: impf-3}, {lexeme: sim, surface: יָשֵׂם, base: true}, {lexeme: jus}, {lexeme: ms.verb}], readings: {tiberian: wəyāśēm}}, {
+          surface: לְךָ, lexemes: [{lexeme: le, surface: לְ, base: true, n: 3, head: 4, rel: case}, {lexeme: sfx-2ms, surface: ךָ, n: 4}], readings: {tiberian: ləḵā}}, {surface: שָׁלוֹם, lexemes: [{lexeme: shalom,
+              base: true}, {lexeme: sg}], readings: {tiberian: šālôm}}]
+      reverse: וישם לך שלום
+  translations:
+    en: |-
+      And may he give you peace!
+      And give you peace!
+  provenance:
+    author: llm:claude@hbo-second-words-v4
+    status: draft
+- id: s.cv08.81
+  node: hbo.cv08.second-words
+  forms:
+    hbo-Hebr/tiberian:
+      text: אָסֻרָה־נָּא׃
+      tokens: [{surface: אָסֻרָה, lexemes: [{lexeme: impf-1cs}, {lexeme: sur, base: true}, {lexeme: coh}], readings: {tiberian: ʾāsurâ-}}, {surface: נָּא, lexeme: na, readings: {tiberian: nāʾ}}]
+      reverse: (אסרה|אסורה) נא
+  translations:
+    en: |-
+      Let me turn aside.
+      I will turn aside.
+      Let me go over [now].
+  provenance:
+    author: llm:claude@hbo-second-words-v4
     status: draft
 stories:
 - id: hbo.story.cv08
