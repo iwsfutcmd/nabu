@@ -594,3 +594,59 @@ def test_grc_lines_take_graves_enclitic_accents_and_attic_readings(
     readings = [[t.get("readings", {}).get("attic") for t in f["tokens"]] for f in forms]
     assert readings[2] == ["νῠ́ξ", "ἐστῐ", "καὶ", "ἡμέρᾱ"]
     assert readings[3] == ["ἔστῐ", "νῠ́ξ"]
+
+
+GRC_ENCLITIC_UNITS = ["units/cf01.yaml", "units/cf02.yaml"]
+
+#: The closed-first lines with a two-syllable enclitic (εἰμί's plural), as specs, and lines the
+#: course does not write, which take each of its other accents.
+GRC_ENCLITIC_SPEC = """\
+author: llm:test@gate-builder
+hemeis+nom sophos+masc+nom.pl eimi+pres+1pl . | We are wise.
+hymeis+nom sophos+masc+nom.pl eimi+pres+2pl . | You are wise. | addressee=pl
+philos+nom.pl eimi+pres+1pl . | We are friends.
+ara philos+nom.pl eimi+pres+2pl ? | Are you friends? | addressee=pl
+eimi+pres+1pl sophos+masc+nom.pl . | We are wise.
+sophos+masc+nom.pl eimi+pres+2pl hymeis+nom . | You are wise. | addressee=pl
+"""
+
+
+def test_grc_a_two_syllable_enclitic_is_written_by_the_word_before_it(
+    core_cli: CoreCli, tmp_path: Path
+) -> None:
+    """#310: a two-syllable enclitic's citation form is accented (ἐσμέν, ἐστέ), and in a sentence
+    the word before it decides its accent, through `writing.beside` (CGCG 24.38): none after an
+    oxytone (σοφοί ἐσμεν), an acute on its last syllable after a paroxytone (φίλοι ἐσμέν), its own
+    accent first in its clause (ἐσμὲν σοφοί). The course's own lines (s.cf01.22, s.cf01.23,
+    s.cf02.25, s.cf02.26) are written as the builder writes them."""
+    from nabu import gate_builder as gb
+    from nabu.atoms import report, scheme_relations
+    from nabu.gates_cli import _compile  # pyright: ignore[reportPrivateUsage]
+
+    course = trimmed_copy("grc", tmp_path, GRC_ENCLITIC_UNITS, audio=False, cli=core_cli)
+    _, c = _compile(course, core_cli, PROFILES)
+    assert c.tokens is not None and c.lang is not None
+    atoms = c.atoms or report("grc", c.tokens, c.units, c.lexicon, core_cli, *scheme_relations())
+    src = gb.read_course(course, c, PROFILES)
+    words = gb.Words(core_cli, c.lang, PROFILES, src)
+    res = gb.build(gb.parse_spec(GRC_ENCLITIC_SPEC), src, words, gb.placing(c, atoms), c.lang, None)
+    assert not res.refused, res.refused
+    forms = [b.sentence["forms"]["grc-Grek/polytonic"] for b in res.built]
+    texts = [f["text"] for f in forms]
+    authored = {
+        str(s["id"]): str(s["forms"]["grc-Grek/polytonic"]["text"])
+        for u in GRC_ENCLITIC_UNITS
+        for s in _sentences(course / u)
+    }
+    assert texts[:4] == [authored[i] for i in ("s.cf01.22", "s.cf01.23", "s.cf02.25", "s.cf02.26")]
+    assert texts == [
+        "ἡμεῖς σοφοί ἐσμεν.",
+        "ὑμεῖς σοφοί ἐστε.",
+        "φίλοι ἐσμέν.",
+        "ἆρα φίλοι ἐστέ;",
+        "ἐσμὲν σοφοί.",
+        "σοφοί ἐστε ὑμεῖς.",
+    ]
+    readings = [[t.get("readings", {}).get("attic") for t in f["tokens"]] for f in forms]
+    assert [r[-1] for r in readings[:4]] == ["ἐσμεν", "ἐστε", "ἐσμέν", "ἐστέ"]
+    assert readings[4][0] == "ἐσμὲν"

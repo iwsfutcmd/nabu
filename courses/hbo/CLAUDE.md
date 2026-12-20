@@ -17,7 +17,9 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lex
 - Every word token pins `readings: {tiberian: …}`, taken from the same pointed form in the Westminster Leningrad
   Codex (stress from its accent), or, for a form the Codex does not have (a new sentence: drafted sentences are fine
   for hbo, the owner, 2026-12-01), from a printed paradigm table (Pratico & Van Pelt's Charts, Lambdin; REVIEW,
-  the table's page in the unit's header): never guess one. A word in pause or with its stress drawn back reads otherwise than
+  the table's page in the unit's header): never guess one. A regular paradigm form the Codex never attests may be
+  used (the owner, 2026-12-20, #390: the gates s.cf11.63 אֲמַרְתֶּן and s.cf11.64 שְׁמַעְתֶּן keep perf-2fp's gate), marked
+  REVIEW, its reading from the paradigm. A word in pause or with its stress drawn back reads otherwise than
   the same word elsewhere: label it `context: pause` or `context: nesiga` (ADR 0135); a maqaf-bound word's "-" must
   match the maqaf (`reading.bound`). Copy the word with its accents from the WLC and run
   `cd pipeline && uv run nabu tiberian <word>` (nabu/audio/pointing.py); keep a verse's ׃ on its last word (its

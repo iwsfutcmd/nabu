@@ -27,8 +27,10 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lex
   तू and तुम्ही `addressee: sg|pl`. A past with -ने agrees with its object (मी आंबा खाल्ला, पोळी खाल्ली); मी and आम्ही
   take no -ने. That is language.yaml `phrase` (docs/rules/mr-phrases.md, `scripts/mr-phrases.ts`): a verb that takes an
   object stores `Subcat: Tran`; a past one agrees with its `obj`, any other finite verb with its `nsubj` (a pronoun its
-  person and number only, a noun its gender too); adjectives and possessives `agrees` with their noun. Only a personal
-  pronoun subject drops (`nabu variants ../courses/mr --write`).
+  person and number only, a noun its gender too); adjectives and possessives `agrees` with their noun. An object with
+  -ला, or none, leaves a past verb neutral (n + 3sg; an oblique `obj` merges only onto that: Dhongade & Wali pp.
+  179-182). A subject pronoun drops where its verb marks it: a personal one or the distal तो/ती/ते (`Deixis: Remt`),
+  never हा (`Prox`) nor a noun (#245; `nabu variants ../courses/mr --write`).
 - Composed sentences (ADR 0171, #81): `composed: true`, noun swaps one each. Idioms whose noun a swap would make
   nonsense are phrase lexemes (ADR 0170): काम करणे, जेवण करणे, भूक लागणे, तहान लागणे, पाऊस पडणे (kam-kar, jevan-kar,
   bhuk-lag, tahan-lag, paus-pad), both tokens naming the phrase; a new idiom of a noun and a verb joins them, never a

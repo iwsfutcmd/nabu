@@ -89,7 +89,9 @@ sentences:
       text: ती पाणी पिते.
       tokens: [{surface: ती, lexemes: [{lexeme: to, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: tī}}, {surface: पाणी, lexemes: [{lexeme: pani, base: true}, {lexeme: dir.sg}], readings: {
             marathi-transcription: pāṇī}}, {surface: पिते, lexemes: [{lexeme: pi, base: true}, {lexeme: prs}, {lexeme: f}, {lexeme: 3sg}], readings: {marathi-transcription: pite}}]
-      reverse: ती पाणी पिते.
+      reverse: |-
+        ती पाणी पिते.
+        पाणी पिते.
   translations:
     en: She drinks water.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -146,7 +148,9 @@ sentences:
       text: मी भात खातो.
       tokens: [{surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: भात, lexemes: [{lexeme: bhat, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: bhāt}},
         {surface: खातो, lexemes: [{lexeme: kha, base: true}, {lexeme: prs}, {lexeme: m}, {lexeme: 1sg}], readings: {marathi-transcription: khāto}}]
-      reverse: मी भात खातो.
+      reverse: |-
+        मी भात खातो.
+        भात खातो.
   translations:
     en: I eat rice.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -157,7 +161,9 @@ sentences:
       text: ती पोळी खाते.
       tokens: [{surface: ती, lexemes: [{lexeme: to, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: tī}}, {surface: पोळी, lexemes: [{lexeme: poli, base: true}, {lexeme: dir.sg}], readings: {
             marathi-transcription: poḷī}}, {surface: खाते, lexemes: [{lexeme: kha, base: true}, {lexeme: prs}, {lexeme: f}, {lexeme: 3sg}], readings: {marathi-transcription: khāte}}]
-      reverse: ती पोळी खाते.
+      reverse: |-
+        ती पोळी खाते.
+        पोळी खाते.
   translations:
     en: She eats (chapati|chapatis|roti|rotis).
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -172,6 +178,7 @@ sentences:
       reverse: |-
         आम्ही भाजी आणि पोळी खातो.
         आपण भाजी आणि पोळी खातो.
+        भाजी आणि पोळी खातो.
   translations:
     en: We eat (vegetables|a vegetable dish) and (chapatis|chapati|roti|rotis).
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -212,6 +219,7 @@ sentences:
         ते काय खातात?
         त्या काय खातात?
         ती काय खातात?
+        काय खातात?
   translations:
     en: What do they eat?
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -505,7 +513,9 @@ sentences:
       text: ती मोदक खाते.
       tokens: [{surface: ती, lexemes: [{lexeme: to, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: tī}}, {surface: मोदक, lexemes: [{lexeme: modak, base: true}, {lexeme: dir.pl}],
           readings: {marathi-transcription: modak}}, {surface: खाते, lexemes: [{lexeme: kha, base: true}, {lexeme: prs}, {lexeme: f}, {lexeme: 3sg}], readings: {marathi-transcription: khāte}}]
-      reverse: ती मोदक खाते.
+      reverse: |-
+        ती मोदक खाते.
+        मोदक खाते.
   translations:
     en: She eats (modaks|a modak).
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -542,7 +552,9 @@ sentences:
       text: तू मोदक खातेस.
       tokens: [{surface: तू, lexemes: [{lexeme: tu, base: true}, {lexeme: dir}], readings: {marathi-transcription: tū}}, {surface: मोदक, lexemes: [{lexeme: modak, base: true}, {lexeme: dir.pl}], readings: {
             marathi-transcription: modak}}, {surface: खातेस, lexemes: [{lexeme: kha, surface: खा, base: true}, {lexeme: prs, surface: ते}, {lexeme: f}, {lexeme: 2sg, surface: स}], readings: {marathi-transcription: khātes}}]
-      reverse: तू मोदक खातेस.
+      reverse: |-
+        तू मोदक खातेस.
+        मोदक खातेस.
   translations:
     en: (You eat (the modaks|modaks)|You are eating (the modaks|modaks)).
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -579,7 +591,9 @@ sentences:
       text: तो केळी खातो.
       tokens: [{surface: तो, lexemes: [{lexeme: to, base: true, feats: {Gender: Masc, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: to}}, {surface: केळी, lexemes: [{lexeme: kele, base: true},
             {lexeme: dir.pl}], readings: {marathi-transcription: keḷī}}, {surface: खातो, lexemes: [{lexeme: kha, base: true}, {lexeme: prs}, {lexeme: m}, {lexeme: 3sg}], readings: {marathi-transcription: khāto}}]
-      reverse: तो केळी खातो.
+      reverse: |-
+        तो केळी खातो.
+        केळी खातो.
   translations:
     en: (He eats (the bananas|bananas)|He is eating (the bananas|bananas)).
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -591,7 +605,9 @@ sentences:
       text: आम्ही आंबा खातो.
       tokens: [{surface: आम्ही, lexemes: [{lexeme: amhi, base: true}, {lexeme: dir}], readings: {marathi-transcription: āmhī}}, {surface: आंबा, lexemes: [{lexeme: amba, base: true}, {lexeme: dir.sg}], readings: {
             marathi-transcription: āṁbā}}, {surface: खातो, lexemes: [{lexeme: kha, base: true}, {lexeme: prs}, {lexeme: 1pl}], readings: {marathi-transcription: khāto}}]
-      reverse: आम्ही आंबा खातो.
+      reverse: |-
+        आम्ही आंबा खातो.
+        आंबा खातो.
   translations:
     en: (We eat (the mango|a mango)|We are eating (the mango|a mango)).
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -629,7 +645,9 @@ sentences:
       text: ती भात खाते.
       tokens: [{surface: ती, lexemes: [{lexeme: to, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: tī}}, {surface: भात, lexemes: [{lexeme: bhat, base: true},
             {lexeme: dir.sg}], readings: {marathi-transcription: bhāt}}, {surface: खाते, lexemes: [{lexeme: kha, base: true}, {lexeme: prs}, {lexeme: f}, {lexeme: 3sg}], readings: {marathi-transcription: khāte}}]
-      reverse: ती भात खाते.
+      reverse: |-
+        ती भात खाते.
+        भात खाते.
   translations:
     en: (She eats (rice|the rice)|She is eating (rice|the rice)).
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}

@@ -2,7 +2,9 @@ name: Reports
 
 # Files learners' reports from the Firestore intake as GitHub issues (ADR 0055, docs/reports.md).
 # It runs every 30 minutes and on demand, and does nothing until the intake is configured: the
-# repository variable NABU_FIREBASE_PROJECT and the secret FIREBASE_SERVICE_ACCOUNT.
+# repository variable NABU_FIREBASE_PROJECT and the secret FIREBASE_SERVICE_ACCOUNT. With the
+# variable set, a missing secret fails the run, and a failed run opens an `intake-down` issue that
+# the next good run closes (#431).
 
 on:
   schedule:
@@ -37,3 +39,16 @@ jobs:
           NABU_FIREBASE_PROJECT: ${{ vars.NABU_FIREBASE_PROJECT }}
           GITHUB_TOKEN: ${{ github.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
+      # The issue that tallies the reports (#429): rewritten from the `report` issues when it changes.
+      - name: Update the tally
+        run: node apps/api/scripts/report-summary.ts
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+      # Whether the intake is filing (#431): a failed run opens one `intake-down` issue, a run that
+      # succeeds closes it. The script imports nothing, so it runs even when the install failed.
+      - name: Open or close the intake-down issue
+        if: ${{ !cancelled() }}
+        run: node apps/api/scripts/intake-alert.ts "${{ job.status }}"
+        env:
+          GITHUB_TOKEN: ${{ github.token }}

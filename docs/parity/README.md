@@ -63,6 +63,23 @@ must come first; the waves are the recommended order among what is ready.
 Waves 7–11 (2026-12-18) regroup what was left of wave 6 and every other open issue by what it waits on. The
 ones outside milestone 1 (CI, clips, rulings) carry a wave label too but `next.sh` does not list them.
 
+Waves 12–21 (2026-12-19) are listed on epic #30. Wave 19 (2026-12-20) is split into chunks, labelled `wave 19a` …
+`wave 19j` (`next.sh` sorts them after `wave 19`, which keeps only the issues already in progress). Nothing in it is
+blocked by another issue; chunks that touch the same course wait for each other's pull requests.
+
+| Chunk | Theme | Issues |
+|---|---|---|
+| 19a | main and CI health | #322 chg placement bound (#332 closed by #417) |
+| 19b | the gate builder | #374, #370, #359, #355, #339 |
+| 19c | the composer and variants | #307 (ruled), #318, #291, #292, #260, #338 |
+| 19d | heads and phrases | #249, #261 apc (ruled), #245 mr (ruled), #251 sk |
+| 19e | hbo forms and readings | #390 (ruled: keep), #388, #382, #341, #298 |
+| 19f | grc forms | #354, #337, #266 (Claude's calls, REVIEW) |
+| 19g | sk | #366 (ruled: cover them all), #363, #319 |
+| 19h | es, apc, mr content | #368 es hay (ruled: a defective paradigm), #293, #373, #313, #306 |
+| 19i | reference checks | #222 bar, #207 chg (ruled: check the references) |
+| 19j | product and design | #161 (ruled: verb valency classes; an ADR), #283, #135, #176 (all ruled) |
+
 The pilot (uz) is how the stages are learned. Whoever works a uz stage adds what they learned to section 5 below:
 commands that were missing, traps, what took longest. Later agents read it.
 
@@ -610,7 +627,9 @@ the library (`nabu/notes/sk/gates/`). `gate.missing` went from 516 to 118: those
 closed-first (minimum 440). They are drafted by `llm:claude@apc-gates-v1` and marked REVIEW. Six new words have 21
 lesson sentences (`llm:claude@apc-39-hosts-v1`) and clips from Kaggle. The generator, `select.py` and the specs are in
 the library (`nabu/notes/apc/gates/`). `gate.missing` is 3, all in `EXPECTED_WARNINGS`:
-- the Arabizi hamza on both tracks, pending the owner's spelling ruling (#345);
+- the Arabizi hamza on both tracks, pending the owner's spelling ruling (#345). Since ruled (2026-12-20: مأخود, the
+  hamza on alef after a fatha, a `spell` rule in apc-Arab.standard): a lesson writes ma2khude on each track, two gates
+  each ask ma2kul(e), and `gate.missing` is 1;
 - Arabizi q on main. Its only site no lesson writes is 2a3ed's passive participle, which an intransitive verb lacks (#373).
 
 What I learned:
