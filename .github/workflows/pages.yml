@@ -69,7 +69,13 @@ jobs:
         env:
           PROJECT: ${{ vars.NABU_FIREBASE_PROJECT }}
           API_KEY: ${{ vars.NABU_FIREBASE_API_KEY }}
+        # Without a key the app's writes would all fail: write no reports.json (the app then says
+        # reports go nowhere, ADR 0115) and warn, rather than send reports into a void (#431).
         run: |
+          if [ -z "$API_KEY" ]; then
+            echo "::warning title=Report intake::NABU_FIREBASE_PROJECT is set but NABU_FIREBASE_API_KEY is not: no reports.json, so the demo sends no reports."
+            exit 0
+          fi
           node -e 'process.stdout.write(JSON.stringify({ firestore: { project: process.env.PROJECT, apiKey: process.env.API_KEY } }))' > site/demo/reports.json
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
