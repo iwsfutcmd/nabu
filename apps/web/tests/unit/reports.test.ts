@@ -30,12 +30,13 @@ describe("where a report made now goes", () => {
 
 describe("the intake's queue", () => {
   const config = { project: "nabu-test", apiKey: "key", collection: "nabu_reports" };
+  const urlOf = (input: RequestInfo | URL): string => (input instanceof Request ? input.url : input.toString());
   const feedback: FeedbackSubmission = { v: 1, kind: "feedback", id: "6f1c2b9a-0d3e-4c5f-8a7b-9c0d1e2f3a4b", topic: "idea", text: "More stories", ui: "en", reportedOn: "2026-12-20" };
 
   it("sends feedback as a document named by its id, its course empty (ADR 0182)", async () => {
     const sent: { url: string; body: unknown }[] = [];
     const send: typeof fetch = (input, init) => {
-      sent.push({ url: String(input), body: JSON.parse(String(init?.body)) as unknown });
+      sent.push({ url: urlOf(input), body: JSON.parse(typeof init?.body === "string" ? init.body : "null") as unknown });
       return Promise.resolve(new Response("{}", { status: 200 }));
     };
     const sender = createReportSender(config, send, () => new Date("2026-12-20T10:00:00Z"));
@@ -52,7 +53,7 @@ describe("the intake's queue", () => {
     const urls: string[] = [];
     const send: typeof fetch = (input) => {
       if (!online) return Promise.reject(new TypeError("offline"));
-      urls.push(String(input));
+      urls.push(urlOf(input));
       return Promise.resolve(new Response("{}", { status: 200 }));
     };
     const sender = createReportSender(config, send);
