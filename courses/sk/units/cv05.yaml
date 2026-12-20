@@ -1785,14 +1785,17 @@ sentences:
 - id: s.cv05.124
   node: sk.cv05.late
   gate: true
+  tags:
+  - persons:
+      addressee: sg
   forms:
     sk-Latn/standard:
-      text: Simona ide k nám.
+      text: Simona ide k tebe.
       tokens: [{surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: ide, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: k, lexeme: k},
-        {surface: nám, lexemes: [{lexeme: my, base: true}, {lexeme: dat}]}]
-      reverse: Simona ide k nám
+        {surface: tebe, lexemes: [{lexeme: ty, base: true, feats: {PrepCase: Pre}}, {lexeme: dat}]}]
+      reverse: Simona ide k tebe
   translations:
-    en: Simona is coming to us.
+    en: Simona is coming to you.
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
@@ -1965,6 +1968,23 @@ sentences:
 - id: s.cv05.137
   node: sk.cv05.late
   gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    sk-Latn/standard:
+      text: Simona hovorí o tebe.
+      tokens: [{surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: hovorí, lexemes: [{lexeme: hovoriť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: o, lexeme: o},
+        {surface: tebe, lexemes: [{lexeme: ty, base: true, feats: {PrepCase: Pre}}, {lexeme: loc}]}]
+      reverse: Simona hovorí o tebe
+  translations:
+    en: Simona is talking about you.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.138
+  node: sk.cv05.late
+  gate: true
   forms:
     sk-Latn/standard:
       text: Simona má darček od mamy.
@@ -1976,7 +1996,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv05.138
+- id: s.cv05.139
   node: sk.cv05.late
   gate: true
   forms:
@@ -1986,20 +2006,6 @@ sentences:
       reverse: Odkiaľ je dedko
   translations:
     en: Where is Grandpa from?
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cv05.139
-  node: sk.cv05.late
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Simona hovorí o nich.
-      tokens: [{surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: hovorí, lexemes: [{lexeme: hovoriť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: o, lexeme: o},
-        {surface: nich, lexemes: [{lexeme: 'on', base: true, feats: {Number: Plur, Animacy: Anim}}, {lexeme: loc}]}]
-      reverse: Simona hovorí o nich
-  translations:
-    en: Simona is talking about them.
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
@@ -2078,14 +2084,17 @@ sentences:
 - id: s.cv05.145
   node: sk.cv05.late
   gate: true
+  tags:
+  - persons:
+      addressee: sg
   forms:
     sk-Latn/standard:
-      text: Simona kúpi darček pre nás.
+      text: Simona kúpi darček pre teba.
       tokens: [{surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: kúpi, lexemes: [{lexeme: kúpiť, surface: kúp, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: i}]},
-        {surface: darček, lexemes: [{lexeme: darček, base: true}, {lexeme: acc.sg}]}, {surface: pre, lexeme: pre}, {surface: nás, lexemes: [{lexeme: my, base: true}, {lexeme: acc}]}]
-      reverse: Simona kúpi darček pre nás
+        {surface: darček, lexemes: [{lexeme: darček, base: true}, {lexeme: acc.sg}]}, {surface: pre, lexeme: pre}, {surface: teba, lexemes: [{lexeme: ty, base: true, feats: {PrepCase: Pre}}, {lexeme: acc}]}]
+      reverse: Simona kúpi darček pre teba
   translations:
-    en: Simona will buy a present for us.
+    en: Simona will buy a present for you.
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
@@ -2120,14 +2129,17 @@ sentences:
 - id: s.cv05.148
   node: sk.cv05.late
   gate: true
+  tags:
+  - persons:
+      addressee: sg
   forms:
     sk-Latn/standard:
-      text: Simona je doma s nami.
+      text: Simona je doma s tebou.
       tokens: [{surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: doma, lexeme: doma},
-        {surface: s, lexeme: s}, {surface: nami, lexemes: [{lexeme: my, base: true}, {lexeme: ins}]}]
-      reverse: Simona je doma s nami
+        {surface: s, lexeme: s}, {surface: tebou, lexemes: [{lexeme: ty, base: true, feats: {PrepCase: Pre}}, {lexeme: ins}]}]
+      reverse: Simona je doma s tebou
   translations:
-    en: Simona is (at home|home) with us.
+    en: Simona is (at home|home) with you.
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
