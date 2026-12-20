@@ -162,7 +162,8 @@ describe("feedback (ADR 0182)", () => {
     const s = made.value;
     expect(issueKeyOf(s)).toBe(`feedback/${draft.id}`);
     expect(labelsOf(s)).toEqual(["feedback", "feedback:bug", "course:apc"]);
-    expect(labelsOf({ ...s, course: undefined })).toEqual(["feedback", "feedback:bug"]);
+    const { course: _course, ...noCourse } = s;
+    expect(labelsOf(noCourse)).toEqual(["feedback", "feedback:bug"]);
     const issue = issueOf(s, undefined);
     expect(issue.title).toBe("[feedback] bug · apc · 2026-12-20");
     expect(issueKeyIn(issue.body)).toBe(`feedback/${draft.id}`);
@@ -170,6 +171,6 @@ describe("feedback (ADR 0182)", () => {
     expect(issue.body).toContain("````text\nThe audio stops");
     // Nothing the learner wrote is read as a report.
     expect(reportsIn(issue.body)).toEqual([{ id: draft.id, kind: "feedback", reportedOn: "2026-12-20" }]);
-    expect(intakeDocumentOf({ ...s, course: undefined }, "2026-12-20T00:00:00.000Z").fields["course"]).toEqual({ stringValue: "" });
+    expect(intakeDocumentOf(noCourse, "2026-12-20T00:00:00.000Z").fields["course"]).toEqual({ stringValue: "" });
   });
 });
