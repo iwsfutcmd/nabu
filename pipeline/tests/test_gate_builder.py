@@ -660,3 +660,58 @@ def test_grc_a_two_syllable_enclitic_is_written_by_the_word_before_it(
     readings = [[t.get("readings", {}).get("attic") for t in f["tokens"]] for f in forms]
     assert [r[-1] for r in readings[:4]] == ["ἐσμεν", "ἐστε", "ἐσμέν", "ἐστέ"]
     assert readings[4][0] == "ἐσμὲν"
+
+
+#: Main's units up to u07, which introduces the dative that u03's gates write.
+GRC_PROCLITIC_UNITS = [
+    f"units/{u}.yaml"
+    for u in (
+        "u01-is-it-early",
+        "u02-two-sons",
+        "u03-where-to",
+        "u04-does-he-speak-greek",
+        "u05-wait-for-us",
+        "u06-not-one-woman",
+        "u07-the-sea",
+    )
+]
+
+#: u04's lines with εἰμί's first person enclitic after a properispomenon and after οὐκ, as specs.
+GRC_PROCLITIC_SPEC = """\
+author: llm:test@gate-builder
+athenaios+masc+nom.sg eimi+pres+1sg . | I am an Athenian. | speaker=m
+ou eimi+pres+1sg barbaros+masc+nom.sg . | I am not a foreigner. | speaker=m
+"""
+
+
+def test_grc_a_proclitic_or_properispomenon_takes_an_acute_before_an_enclitic(
+    core_cli: CoreCli, tmp_path: Path
+) -> None:
+    """#266 (2): before an enclitic a properispomenon adds an acute on its last syllable
+    (Ἀθηναῖός εἰμι) and an unaccented proclitic takes one (οὔκ εἰμι), CGCG 24.38-24.39, and the
+    enclitic stays unaccented. The main track's own lines (s.04.13, s.04.16) are written as the
+    builder writes them from `writing.beside`."""
+    from nabu import gate_builder as gb
+    from nabu.atoms import report, scheme_relations
+    from nabu.gates_cli import _compile  # pyright: ignore[reportPrivateUsage]
+
+    course = trimmed_copy("grc", tmp_path, GRC_PROCLITIC_UNITS, audio=False, cli=core_cli)
+    _, c = _compile(course, core_cli, PROFILES)
+    assert c.tokens is not None and c.lang is not None
+    atoms = c.atoms or report("grc", c.tokens, c.units, c.lexicon, core_cli, *scheme_relations())
+    src = gb.read_course(course, c, PROFILES)
+    words = gb.Words(core_cli, c.lang, PROFILES, src)
+    res = gb.build(gb.parse_spec(GRC_PROCLITIC_SPEC), src, words, gb.placing(c, atoms), c.lang, None)
+    assert not res.refused, res.refused
+    forms = [b.sentence["forms"]["grc-Grek/polytonic"] for b in res.built]
+    authored = {
+        str(s["id"]): s["forms"]["grc-Grek/polytonic"]
+        for s in _sentences(course / GRC_PROCLITIC_UNITS[3])
+    }
+    assert [f["text"] for f in forms] == ["Ἀθηναῖός εἰμι.", "οὔκ εἰμι βάρβαρος."]
+    assert [f["text"] for f in forms] == [authored[i]["text"] for i in ("s.04.13", "s.04.16")]
+    readings = [[t.get("readings", {}).get("attic") for t in f["tokens"]] for f in forms]
+    assert readings == [
+        [t.get("readings", {}).get("attic") for t in authored[i]["tokens"]]
+        for i in ("s.04.13", "s.04.16")
+    ]
