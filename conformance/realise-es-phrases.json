@@ -1,5 +1,5 @@
 {
- "$comment": "Cuban Spanish subjects marking their person and number on their verb, determiners and adjectives agreeing with their noun (merging across words: `marks`, `agrees`), heads found by the merge (`find-heads`), and a pronoun subject left out, never one with words of its own (`phrase-variants`, `drop`), and a subject swapped, never for a clitic (`phrase-swaps`); docs/rules/es-phrases.md, written with these by packages/core/scripts/es-phrases.ts. Every form is REVIEW.",
+ "$comment": "Cuban Spanish subjects marking their person and number on their verb, determiners and adjectives agreeing with their noun (merging across words: `marks`, `agrees`), a noun or adjective said of the subject taking its number unless it is a group noun (`notClass`), heads found by the merge (`find-heads`), and a pronoun subject left out, never one with words of its own (`phrase-variants`, `drop`), and a subject swapped, never for a clitic, remaking what is said of it (`phrase-swaps`); docs/rules/es-phrases.md, written with these by packages/core/scripts/es-phrases.ts. Every form is REVIEW.",
  "vectors": [
   {
    "id": "realise/es/phrase/hablar/yo",
@@ -4082,6 +4082,313 @@
    "note": "mi>2:det *casa,pl nuevo>2:amod."
   },
   {
+   "id": "realise/es/phrase/predicate/nosotros-cubanos",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "es",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:nosotros"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ser",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1pl"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:cubano",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:masc"
+       },
+       {
+        "lexeme": "lexeme:pl"
+       }
+      ],
+      "head": 2,
+      "rel": "xcomp"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "nosotros"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "somos"
+      }
+     },
+     {
+      "n": 3,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "cubano+s"
+      }
+     }
+    ]
+   },
+   "note": "nosotros>2:nsubj *ser,pres,1pl *cubano,masc,pl>2:xcomp."
+  },
+  {
+   "id": "realise/es/phrase/predicate/nosotros-hermanos",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "es",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:nosotros"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ser",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1pl"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:hermano",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:masc"
+       },
+       {
+        "lexeme": "lexeme:pl"
+       }
+      ],
+      "head": 2,
+      "rel": "xcomp"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "nosotros"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "somos"
+      }
+     },
+     {
+      "n": 3,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "hermano+s"
+      }
+     }
+    ]
+   },
+   "note": "nosotros>2:nsubj *ser,pres,1pl *hermano,masc,pl>2:xcomp."
+  },
+  {
+   "id": "realise/es/phrase/predicate/nosotros-familia",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "es",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:nosotros"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ser",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1pl"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:familia",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sg"
+       }
+      ],
+      "head": 2,
+      "rel": "xcomp"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "nosotros"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "somos"
+      }
+     },
+     {
+      "n": 3,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "familia"
+      }
+     }
+    ]
+   },
+   "note": "nosotros>2:nsubj *ser,pres,1pl *familia,sg>2:xcomp."
+  },
+  {
+   "id": "realise/es/phrase/predicate/refused/nosotros-cubano",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "es",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:nosotros"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ser",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1pl"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:cubano",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:masc"
+       },
+       {
+        "lexeme": "lexeme:sg"
+       }
+      ],
+      "head": 2,
+      "rel": "xcomp"
+     }
+    ]
+   },
+   "expected": {
+    "ok": false,
+    "error": {
+     "kind": "word",
+     "n": 3,
+     "error": {
+      "kind": "twice",
+      "feature": "Number",
+      "lexemes": [
+       "lexeme:sg",
+       "lexeme:ser"
+      ]
+     }
+    }
+   },
+   "note": "nosotros>2:nsubj *ser,pres,1pl *cubano,masc,sg>2:xcomp: word."
+  },
+  {
    "id": "realise/es/phrase/refused/gender",
    "op": "realise-phrase",
    "args": {
@@ -5099,6 +5406,1286 @@
     ]
    },
    "note": "nosotros>2:nsubj *hablar,pres,1pl: nosotros: never nos."
+  },
+  {
+   "id": "phrase-swaps/es/yo-cubano",
+   "op": "phrase-swaps",
+   "args": {
+    "lang": "es",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:yo"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ser",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:cubano",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:masc"
+       },
+       {
+        "lexeme": "lexeme:sg"
+       }
+      ],
+      "head": 2,
+      "rel": "xcomp"
+     }
+    ],
+    "n": 1,
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "lexeme": "lexeme:ellos",
+      "words": [
+       {
+        "n": 1,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "ellos"
+        }
+       },
+       {
+        "n": 2,
+        "added": [
+         "lexeme:3pl"
+        ],
+        "removed": [
+         "lexeme:1sg"
+        ],
+        "realisation": {
+         "form": "son"
+        }
+       },
+       {
+        "n": 3,
+        "added": [
+         "lexeme:pl"
+        ],
+        "removed": [
+         "lexeme:sg"
+        ],
+        "realisation": {
+         "form": "cubano+s"
+        }
+       }
+      ]
+     },
+     {
+      "lexeme": "lexeme:nosotros",
+      "words": [
+       {
+        "n": 1,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "nosotros"
+        }
+       },
+       {
+        "n": 2,
+        "added": [
+         "lexeme:1pl"
+        ],
+        "removed": [
+         "lexeme:1sg"
+        ],
+        "realisation": {
+         "form": "somos"
+        }
+       },
+       {
+        "n": 3,
+        "added": [
+         "lexeme:pl"
+        ],
+        "removed": [
+         "lexeme:sg"
+        ],
+        "realisation": {
+         "form": "cubano+s"
+        }
+       }
+      ]
+     },
+     {
+      "lexeme": "lexeme:tú",
+      "words": [
+       {
+        "n": 1,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "tú"
+        }
+       },
+       {
+        "n": 2,
+        "added": [
+         "lexeme:2sg"
+        ],
+        "removed": [
+         "lexeme:1sg"
+        ],
+        "realisation": {
+         "form": "eres"
+        }
+       },
+       {
+        "n": 3,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "cubano"
+        }
+       }
+      ]
+     },
+     {
+      "lexeme": "lexeme:usted",
+      "words": [
+       {
+        "n": 1,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "usted"
+        }
+       },
+       {
+        "n": 2,
+        "added": [
+         "lexeme:3sg"
+        ],
+        "removed": [
+         "lexeme:1sg"
+        ],
+        "realisation": {
+         "form": "es"
+        }
+       },
+       {
+        "n": 3,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "cubano"
+        }
+       }
+      ]
+     },
+     {
+      "lexeme": "lexeme:ustedes",
+      "words": [
+       {
+        "n": 1,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "ustedes"
+        }
+       },
+       {
+        "n": 2,
+        "added": [
+         "lexeme:3pl"
+        ],
+        "removed": [
+         "lexeme:1sg"
+        ],
+        "realisation": {
+         "form": "son"
+        }
+       },
+       {
+        "n": 3,
+        "added": [
+         "lexeme:pl"
+        ],
+        "removed": [
+         "lexeme:sg"
+        ],
+        "realisation": {
+         "form": "cubano+s"
+        }
+       }
+      ]
+     },
+     {
+      "lexeme": "lexeme:él",
+      "words": [
+       {
+        "n": 1,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "él"
+        }
+       },
+       {
+        "n": 2,
+        "added": [
+         "lexeme:3sg"
+        ],
+        "removed": [
+         "lexeme:1sg"
+        ],
+        "realisation": {
+         "form": "es"
+        }
+       },
+       {
+        "n": 3,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "cubano"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "note": "yo>2:nsubj *ser,pres,1sg *cubano,masc,sg>2:xcomp: an adjective said of the subject takes its number."
+  },
+  {
+   "id": "phrase-swaps/es/yo-hermano",
+   "op": "phrase-swaps",
+   "args": {
+    "lang": "es",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:yo"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ser",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:mi",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:masc"
+       },
+       {
+        "lexeme": "lexeme:sg"
+       }
+      ],
+      "head": 4,
+      "rel": "det"
+     },
+     {
+      "n": 4,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:hermano",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:masc"
+       },
+       {
+        "lexeme": "lexeme:sg"
+       }
+      ],
+      "head": 2,
+      "rel": "xcomp"
+     }
+    ],
+    "n": 1,
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "lexeme": "lexeme:ellos",
+      "words": [
+       {
+        "n": 1,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "ellos"
+        }
+       },
+       {
+        "n": 2,
+        "added": [
+         "lexeme:3pl"
+        ],
+        "removed": [
+         "lexeme:1sg"
+        ],
+        "realisation": {
+         "form": "son"
+        }
+       },
+       {
+        "n": 3,
+        "added": [
+         "lexeme:pl"
+        ],
+        "removed": [
+         "lexeme:sg"
+        ],
+        "realisation": {
+         "form": "mi+s"
+        }
+       },
+       {
+        "n": 4,
+        "added": [
+         "lexeme:pl"
+        ],
+        "removed": [
+         "lexeme:sg"
+        ],
+        "realisation": {
+         "form": "hermano+s"
+        }
+       }
+      ]
+     },
+     {
+      "lexeme": "lexeme:nosotros",
+      "words": [
+       {
+        "n": 1,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "nosotros"
+        }
+       },
+       {
+        "n": 2,
+        "added": [
+         "lexeme:1pl"
+        ],
+        "removed": [
+         "lexeme:1sg"
+        ],
+        "realisation": {
+         "form": "somos"
+        }
+       },
+       {
+        "n": 3,
+        "added": [
+         "lexeme:pl"
+        ],
+        "removed": [
+         "lexeme:sg"
+        ],
+        "realisation": {
+         "form": "mi+s"
+        }
+       },
+       {
+        "n": 4,
+        "added": [
+         "lexeme:pl"
+        ],
+        "removed": [
+         "lexeme:sg"
+        ],
+        "realisation": {
+         "form": "hermano+s"
+        }
+       }
+      ]
+     },
+     {
+      "lexeme": "lexeme:tú",
+      "words": [
+       {
+        "n": 1,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "tú"
+        }
+       },
+       {
+        "n": 2,
+        "added": [
+         "lexeme:2sg"
+        ],
+        "removed": [
+         "lexeme:1sg"
+        ],
+        "realisation": {
+         "form": "eres"
+        }
+       },
+       {
+        "n": 3,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "mi"
+        }
+       },
+       {
+        "n": 4,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "hermano"
+        }
+       }
+      ]
+     },
+     {
+      "lexeme": "lexeme:usted",
+      "words": [
+       {
+        "n": 1,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "usted"
+        }
+       },
+       {
+        "n": 2,
+        "added": [
+         "lexeme:3sg"
+        ],
+        "removed": [
+         "lexeme:1sg"
+        ],
+        "realisation": {
+         "form": "es"
+        }
+       },
+       {
+        "n": 3,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "mi"
+        }
+       },
+       {
+        "n": 4,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "hermano"
+        }
+       }
+      ]
+     },
+     {
+      "lexeme": "lexeme:ustedes",
+      "words": [
+       {
+        "n": 1,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "ustedes"
+        }
+       },
+       {
+        "n": 2,
+        "added": [
+         "lexeme:3pl"
+        ],
+        "removed": [
+         "lexeme:1sg"
+        ],
+        "realisation": {
+         "form": "son"
+        }
+       },
+       {
+        "n": 3,
+        "added": [
+         "lexeme:pl"
+        ],
+        "removed": [
+         "lexeme:sg"
+        ],
+        "realisation": {
+         "form": "mi+s"
+        }
+       },
+       {
+        "n": 4,
+        "added": [
+         "lexeme:pl"
+        ],
+        "removed": [
+         "lexeme:sg"
+        ],
+        "realisation": {
+         "form": "hermano+s"
+        }
+       }
+      ]
+     },
+     {
+      "lexeme": "lexeme:él",
+      "words": [
+       {
+        "n": 1,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "él"
+        }
+       },
+       {
+        "n": 2,
+        "added": [
+         "lexeme:3sg"
+        ],
+        "removed": [
+         "lexeme:1sg"
+        ],
+        "realisation": {
+         "form": "es"
+        }
+       },
+       {
+        "n": 3,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "mi"
+        }
+       },
+       {
+        "n": 4,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "hermano"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "note": "yo>2:nsubj *ser,pres,1sg *mi,masc,sg>4:det *hermano,masc,sg>2:xcomp: a noun said of the subject, and its possessive."
+  },
+  {
+   "id": "phrase-swaps/es/yo-ultimo",
+   "op": "phrase-swaps",
+   "args": {
+    "lang": "es",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:yo"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ser",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:el",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:masc"
+       },
+       {
+        "lexeme": "lexeme:sg"
+       }
+      ],
+      "head": 4,
+      "rel": "det"
+     },
+     {
+      "n": 4,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:último",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:masc"
+       },
+       {
+        "lexeme": "lexeme:sg"
+       }
+      ],
+      "head": 2,
+      "rel": "xcomp"
+     }
+    ],
+    "n": 1,
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "lexeme": "lexeme:ellos",
+      "words": [
+       {
+        "n": 1,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "ellos"
+        }
+       },
+       {
+        "n": 2,
+        "added": [
+         "lexeme:3pl"
+        ],
+        "removed": [
+         "lexeme:1sg"
+        ],
+        "realisation": {
+         "form": "son"
+        }
+       },
+       {
+        "n": 3,
+        "added": [
+         "lexeme:pl"
+        ],
+        "removed": [
+         "lexeme:sg"
+        ],
+        "realisation": {
+         "form": "l+o+s"
+        }
+       },
+       {
+        "n": 4,
+        "added": [
+         "lexeme:pl"
+        ],
+        "removed": [
+         "lexeme:sg"
+        ],
+        "realisation": {
+         "form": "último+s"
+        }
+       }
+      ]
+     },
+     {
+      "lexeme": "lexeme:nosotros",
+      "words": [
+       {
+        "n": 1,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "nosotros"
+        }
+       },
+       {
+        "n": 2,
+        "added": [
+         "lexeme:1pl"
+        ],
+        "removed": [
+         "lexeme:1sg"
+        ],
+        "realisation": {
+         "form": "somos"
+        }
+       },
+       {
+        "n": 3,
+        "added": [
+         "lexeme:pl"
+        ],
+        "removed": [
+         "lexeme:sg"
+        ],
+        "realisation": {
+         "form": "l+o+s"
+        }
+       },
+       {
+        "n": 4,
+        "added": [
+         "lexeme:pl"
+        ],
+        "removed": [
+         "lexeme:sg"
+        ],
+        "realisation": {
+         "form": "último+s"
+        }
+       }
+      ]
+     },
+     {
+      "lexeme": "lexeme:tú",
+      "words": [
+       {
+        "n": 1,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "tú"
+        }
+       },
+       {
+        "n": 2,
+        "added": [
+         "lexeme:2sg"
+        ],
+        "removed": [
+         "lexeme:1sg"
+        ],
+        "realisation": {
+         "form": "eres"
+        }
+       },
+       {
+        "n": 3,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "el"
+        }
+       },
+       {
+        "n": 4,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "último"
+        }
+       }
+      ]
+     },
+     {
+      "lexeme": "lexeme:usted",
+      "words": [
+       {
+        "n": 1,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "usted"
+        }
+       },
+       {
+        "n": 2,
+        "added": [
+         "lexeme:3sg"
+        ],
+        "removed": [
+         "lexeme:1sg"
+        ],
+        "realisation": {
+         "form": "es"
+        }
+       },
+       {
+        "n": 3,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "el"
+        }
+       },
+       {
+        "n": 4,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "último"
+        }
+       }
+      ]
+     },
+     {
+      "lexeme": "lexeme:ustedes",
+      "words": [
+       {
+        "n": 1,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "ustedes"
+        }
+       },
+       {
+        "n": 2,
+        "added": [
+         "lexeme:3pl"
+        ],
+        "removed": [
+         "lexeme:1sg"
+        ],
+        "realisation": {
+         "form": "son"
+        }
+       },
+       {
+        "n": 3,
+        "added": [
+         "lexeme:pl"
+        ],
+        "removed": [
+         "lexeme:sg"
+        ],
+        "realisation": {
+         "form": "l+o+s"
+        }
+       },
+       {
+        "n": 4,
+        "added": [
+         "lexeme:pl"
+        ],
+        "removed": [
+         "lexeme:sg"
+        ],
+        "realisation": {
+         "form": "último+s"
+        }
+       }
+      ]
+     },
+     {
+      "lexeme": "lexeme:él",
+      "words": [
+       {
+        "n": 1,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "él"
+        }
+       },
+       {
+        "n": 2,
+        "added": [
+         "lexeme:3sg"
+        ],
+        "removed": [
+         "lexeme:1sg"
+        ],
+        "realisation": {
+         "form": "es"
+        }
+       },
+       {
+        "n": 3,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "el"
+        }
+       },
+       {
+        "n": 4,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "último"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "note": "yo>2:nsubj *ser,pres,1sg *el,masc,sg>4:det *último,masc,sg>2:xcomp: el último: the article on an adjective."
+  },
+  {
+   "id": "phrase-swaps/es/yo-familia",
+   "op": "phrase-swaps",
+   "args": {
+    "lang": "es",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:yo"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ser",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:mi",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:fem"
+       },
+       {
+        "lexeme": "lexeme:sg"
+       }
+      ],
+      "head": 4,
+      "rel": "det"
+     },
+     {
+      "n": 4,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:familia",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sg"
+       }
+      ],
+      "head": 2,
+      "rel": "xcomp"
+     }
+    ],
+    "n": 1,
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "lexeme": "lexeme:ellos",
+      "words": [
+       {
+        "n": 1,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "ellos"
+        }
+       },
+       {
+        "n": 2,
+        "added": [
+         "lexeme:3pl"
+        ],
+        "removed": [
+         "lexeme:1sg"
+        ],
+        "realisation": {
+         "form": "son"
+        }
+       },
+       {
+        "n": 3,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "mi"
+        }
+       },
+       {
+        "n": 4,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "familia"
+        }
+       }
+      ]
+     },
+     {
+      "lexeme": "lexeme:nosotros",
+      "words": [
+       {
+        "n": 1,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "nosotros"
+        }
+       },
+       {
+        "n": 2,
+        "added": [
+         "lexeme:1pl"
+        ],
+        "removed": [
+         "lexeme:1sg"
+        ],
+        "realisation": {
+         "form": "somos"
+        }
+       },
+       {
+        "n": 3,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "mi"
+        }
+       },
+       {
+        "n": 4,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "familia"
+        }
+       }
+      ]
+     },
+     {
+      "lexeme": "lexeme:tú",
+      "words": [
+       {
+        "n": 1,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "tú"
+        }
+       },
+       {
+        "n": 2,
+        "added": [
+         "lexeme:2sg"
+        ],
+        "removed": [
+         "lexeme:1sg"
+        ],
+        "realisation": {
+         "form": "eres"
+        }
+       },
+       {
+        "n": 3,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "mi"
+        }
+       },
+       {
+        "n": 4,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "familia"
+        }
+       }
+      ]
+     },
+     {
+      "lexeme": "lexeme:usted",
+      "words": [
+       {
+        "n": 1,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "usted"
+        }
+       },
+       {
+        "n": 2,
+        "added": [
+         "lexeme:3sg"
+        ],
+        "removed": [
+         "lexeme:1sg"
+        ],
+        "realisation": {
+         "form": "es"
+        }
+       },
+       {
+        "n": 3,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "mi"
+        }
+       },
+       {
+        "n": 4,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "familia"
+        }
+       }
+      ]
+     },
+     {
+      "lexeme": "lexeme:ustedes",
+      "words": [
+       {
+        "n": 1,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "ustedes"
+        }
+       },
+       {
+        "n": 2,
+        "added": [
+         "lexeme:3pl"
+        ],
+        "removed": [
+         "lexeme:1sg"
+        ],
+        "realisation": {
+         "form": "son"
+        }
+       },
+       {
+        "n": 3,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "mi"
+        }
+       },
+       {
+        "n": 4,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "familia"
+        }
+       }
+      ]
+     },
+     {
+      "lexeme": "lexeme:él",
+      "words": [
+       {
+        "n": 1,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "él"
+        }
+       },
+       {
+        "n": 2,
+        "added": [
+         "lexeme:3sg"
+        ],
+        "removed": [
+         "lexeme:1sg"
+        ],
+        "realisation": {
+         "form": "es"
+        }
+       },
+       {
+        "n": 3,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "mi"
+        }
+       },
+       {
+        "n": 4,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "familia"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "note": "yo>2:nsubj *ser,pres,1sg *mi,fem,sg>4:det *familia,sg>2:xcomp: a group noun keeps its own number."
   }
  ]
 }

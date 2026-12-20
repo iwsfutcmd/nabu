@@ -28,11 +28,16 @@ if (!lang.ok || !latn.ok) throw new Error(JSON.stringify([lang, latn].flatMap((r
 const parsePhrase = (spec: string): PhraseWord[] =>
   spec.split(" ").map((word, k) => {
     const [body = "", dep] = word.split(">");
-    const lexemes = body.split(",").map((id) => (id.startsWith("*") ? { lexeme: `lexeme:${id.slice(1)}`, base: true } : { lexeme: `lexeme:${id}` }));
+    // A lexeme's chosen values after @ (nosotros@Number=Plur), as a token states them.
+    const lexemes = body.split(",").map((part) => {
+      const [id = "", chosen] = part.split("@");
+      const feats = chosen === undefined ? undefined : Object.fromEntries(chosen.split(";").map((kv) => kv.split("=") as [string, string]));
+      return { lexeme: `lexeme:${id.replace(/^\*/u, "")}`, ...(id.startsWith("*") && { base: true }), ...(feats !== undefined && { feats }) };
+    });
     const at = dep?.indexOf(":") ?? -1;
     return {
       n: k + 1,
-      lexemes: lexemes.length === 1 ? [{ lexeme: (lexemes[0] as { lexeme: string }).lexeme }] : lexemes,
+      lexemes: lexemes.length === 1 && (lexemes[0] as { feats?: unknown }).feats === undefined ? [{ lexeme: (lexemes[0] as { lexeme: string }).lexeme }] : lexemes,
       ...(dep !== undefined && { head: Number(dep.slice(0, at)), rel: dep.slice(at + 1) }),
     };
   });
@@ -134,6 +139,15 @@ for (const [noun, number, gloss] of NOUNS) {
   }
 }
 
+out += `\n## Said of the subject\n\nA noun or an adjective said of the subject after ser or estar is stated on its token (\`xcomp\` of the copula) and takes\nthe number the copula marks (\`agrees: [Number]\`), unless it is a group noun (class \`group\`, \`notClass\` on the agreeing host;\nthe owner on #453): REVIEW.\n\n| | |\n|---|---|\n`;
+const PREDICATES = [
+  ["nosotros-cubanos", "nosotros>2:nsubj *ser,pres,1pl *cubano,masc,pl>2:xcomp", "an adjective in its subject's number"],
+  ["nosotros-hermanos", "nosotros>2:nsubj *ser,pres,1pl *hermano,masc,pl>2:xcomp", "a noun in its subject's number"],
+  ["nosotros-familia", "nosotros>2:nsubj *ser,pres,1pl *familia,sg>2:xcomp", "a group noun keeps its own number"],
+  ["refused/nosotros-cubano", "nosotros>2:nsubj *ser,pres,1pl *cubano,masc,sg>2:xcomp", "refused: a singular adjective said of a plural subject"],
+] as const;
+for (const [key, spec, why] of PREDICATES) out += `| ${why} | ${phrase(`predicate/${key}`, spec).text} |\n`;
+
 out += `\n## What the rules refuse\n\n| | |\n|---|---|\n`;
 const refused = [
   ["gender", "*el,fem,sg>2:det *libro,sg", "A feminine article before a masculine noun: the article takes its noun's gender."],
@@ -214,7 +228,10 @@ out += `
 
 Sentences composed by the rules (ADR 0171, core \`swapsAt\`): a subject put in another's place, its verb made again by
 the one merge. Only a pronoun differing in what the verb marks (person, number) stands in; never a clitic (me, te, nos,
-se: a lexeme that merges onto a verb, \`on\`), though nos stores the values nosotros does.
+se: a lexeme that merges onto a verb, \`on\`), though nos stores the values nosotros does. What agrees with what changed
+is made again (#318): a noun or an adjective said of the subject (\`xcomp\` of ser or estar, stated on its token) takes
+its new number, and its article or possessive with it, but a group noun (class \`group\`: familia, gente, pueblo, club)
+keeps its own (the owner on #453, 2026-12-20). Its gender stays as written: es's pronouns store none (#465).
 
 | phrase | swapped |
 |---|---|
@@ -222,6 +239,10 @@ se: a lexeme that merges onto a verb, \`on\`), though nos stores the values noso
 const SWAPS = [
   ["yo", "yo>2:nsubj *volver,pret,1sg", "yo before its verb"],
   ["nosotros", "nosotros>2:nsubj *hablar,pres,1pl", "nosotros: never nos"],
+  ["yo-cubano", "yo>2:nsubj *ser,pres,1sg *cubano,masc,sg>2:xcomp", "an adjective said of the subject takes its number"],
+  ["yo-hermano", "yo>2:nsubj *ser,pres,1sg *mi,masc,sg>4:det *hermano,masc,sg>2:xcomp", "a noun said of the subject, and its possessive"],
+  ["yo-ultimo", "yo>2:nsubj *ser,pres,1sg *el,masc,sg>4:det *último,masc,sg>2:xcomp", "el último: the article on an adjective"],
+  ["yo-familia", "yo>2:nsubj *ser,pres,1sg *mi,fem,sg>4:det *familia,sg>2:xcomp", "a group noun keeps its own number"],
 ] as const;
 for (const [id, spec, why] of SWAPS) {
   const words = parsePhrase(spec);
@@ -240,7 +261,7 @@ writeFileSync(
   `${JSON.stringify(
     {
       $comment:
-        "Cuban Spanish subjects marking their person and number on their verb, determiners and adjectives agreeing with their noun (merging across words: `marks`, `agrees`), heads found by the merge (`find-heads`), and a pronoun subject left out, never one with words of its own (`phrase-variants`, `drop`), and a subject swapped, never for a clitic (`phrase-swaps`); docs/rules/es-phrases.md, written with these by packages/core/scripts/es-phrases.ts. Every form is REVIEW.",
+        "Cuban Spanish subjects marking their person and number on their verb, determiners and adjectives agreeing with their noun (merging across words: `marks`, `agrees`), a noun or adjective said of the subject taking its number unless it is a group noun (`notClass`), heads found by the merge (`find-heads`), and a pronoun subject left out, never one with words of its own (`phrase-variants`, `drop`), and a subject swapped, never for a clitic, remaking what is said of it (`phrase-swaps`); docs/rules/es-phrases.md, written with these by packages/core/scripts/es-phrases.ts. Every form is REVIEW.",
       vectors,
     },
     null,

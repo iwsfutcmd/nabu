@@ -139,6 +139,9 @@ export type RealiseError =
       readonly listed?: string;
       /** In a phrase: the relation no host of its part of speech merges by. */
       readonly rel?: string;
+      /** In a phrase: the class a host takes only words of (`class`), or none of (`notClass`), that the word's base is not, or is, of. */
+      readonly class?: string;
+      readonly notClass?: string;
     }
   /** Two lexemes of a token bring the same feature (ADR 0158: no value is brought twice). */
   | { readonly kind: "twice"; readonly feature: string; readonly lexemes: readonly string[] }

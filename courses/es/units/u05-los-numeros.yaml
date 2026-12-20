@@ -420,7 +420,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo soy el último.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: soy, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: último, lexemes: [{lexeme: último, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      tokens: [{surface: Yo, lexeme: yo}, {surface: soy, lexemes: [{lexeme: ser, base: true, n: 2}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: último, lexemes: [{lexeme: último, base: true, n: 4, head: 2, rel: xcomp}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: '[Yo] soy el último'
   translations:
     en: |-
@@ -433,7 +433,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo soy la última.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: soy, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: última, lexemes: [{lexeme: último, base: true}, {lexeme: fem}, {lexeme: sg}]}]
+      tokens: [{surface: Yo, lexeme: yo}, {surface: soy, lexemes: [{lexeme: ser, base: true, n: 2}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: última, lexemes: [{lexeme: último, base: true, n: 4, head: 2, rel: xcomp}, {lexeme: fem}, {lexeme: sg}]}]
       reverse: '[Yo] soy la última'
   translations:
     en: |-

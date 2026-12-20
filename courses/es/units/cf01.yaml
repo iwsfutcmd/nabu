@@ -98,8 +98,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo soy cubano.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: soy, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: cubano, lexemes: [{lexeme: cubano, base: true}, {lexeme: masc}, {
-              lexeme: sg}]}]
+      tokens: [{surface: Yo, lexeme: yo}, {surface: soy, lexemes: [{lexeme: ser, base: true, n: 2}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: cubano, lexemes: [{lexeme: cubano, base: true, n: 3, head: 2, rel: xcomp}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: '[Yo] soy cubano'
   translations:
     en: |-
@@ -116,8 +115,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo soy cubana.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: soy, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: cubana, lexemes: [{lexeme: cubano, base: true}, {lexeme: fem}, {
-              lexeme: sg}]}]
+      tokens: [{surface: Yo, lexeme: yo}, {surface: soy, lexemes: [{lexeme: ser, base: true, n: 2}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: cubana, lexemes: [{lexeme: cubano, base: true, n: 3, head: 2, rel: xcomp}, {lexeme: fem}, {lexeme: sg}]}]
       reverse: '[Yo] soy cubana'
   translations:
     en: |-
@@ -135,8 +133,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Tú eres cubano?
-      tokens: [{surface: Tú, lexeme: tú}, {surface: eres, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: cubano, lexemes: [{lexeme: cubano, base: true}, {lexeme: masc},
-            {lexeme: sg}]}]
+      tokens: [{surface: Tú, lexeme: tú}, {surface: eres, lexemes: [{lexeme: ser, base: true, n: 2}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: cubano, lexemes: [{lexeme: cubano, base: true, n: 3, head: 2, rel: xcomp}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: |-
         [Tú] eres cubano
         Eres tú cubano
@@ -154,8 +151,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Tú eres cubana?
-      tokens: [{surface: Tú, lexeme: tú}, {surface: eres, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: cubana, lexemes: [{lexeme: cubano, base: true}, {lexeme: fem}, {
-              lexeme: sg}]}]
+      tokens: [{surface: Tú, lexeme: tú}, {surface: eres, lexemes: [{lexeme: ser, base: true, n: 2}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: cubana, lexemes: [{lexeme: cubano, base: true, n: 3, head: 2, rel: xcomp}, {lexeme: fem}, {lexeme: sg}]}]
       reverse: |-
         [Tú] eres cubana
         Eres tú cubana
@@ -169,8 +165,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Él es cubano.
-      tokens: [{surface: Él, lexeme: él}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: cubano, lexemes: [{lexeme: cubano, base: true}, {lexeme: masc}, {
-              lexeme: sg}]}]
+      tokens: [{surface: Él, lexeme: él}, {surface: es, lexemes: [{lexeme: ser, base: true, n: 2}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: cubano, lexemes: [{lexeme: cubano, base: true, n: 3, head: 2, rel: xcomp}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: |-
         Él es cubano
         es cubano
@@ -186,8 +181,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ella es cubana.
-      tokens: [{surface: Ella, lexeme: ella}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: cubana, lexemes: [{lexeme: cubano, base: true}, {lexeme: fem},
-            {lexeme: sg}]}]
+      tokens: [{surface: Ella, lexeme: ella}, {surface: es, lexemes: [{lexeme: ser, base: true, n: 2}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: cubana, lexemes: [{lexeme: cubano, base: true, n: 3, head: 2, rel: xcomp}, {lexeme: fem}, {lexeme: sg}]}]
       reverse: |-
         Ella es cubana
         es cubana
@@ -203,8 +197,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Él es mi hermano.
-      tokens: [{surface: Él, lexeme: él}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]},
-        {surface: hermano, lexemes: [{lexeme: hermano, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      tokens: [{surface: Él, lexeme: él}, {surface: es, lexemes: [{lexeme: ser, base: true, n: 2}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: hermano, lexemes: [{lexeme: hermano, base: true, n: 4, head: 2, rel: xcomp}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: |-
         Él es mi hermano
         es mi hermano
@@ -220,8 +213,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ella es mi hermana.
-      tokens: [{surface: Ella, lexeme: ella}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]},
-        {surface: hermana, lexemes: [{lexeme: hermano, base: true}, {lexeme: fem}, {lexeme: sg}]}]
+      tokens: [{surface: Ella, lexeme: ella}, {surface: es, lexemes: [{lexeme: ser, base: true, n: 2}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: hermana, lexemes: [{lexeme: hermano, base: true, n: 4, head: 2, rel: xcomp}, {lexeme: fem}, {lexeme: sg}]}]
       reverse: |-
         Ella es mi hermana
         es mi hermana
@@ -241,8 +233,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Usted es cubano?
-      tokens: [{surface: Usted, lexeme: usted}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: cubano, lexemes: [{lexeme: cubano, base: true}, {lexeme: masc},
-            {lexeme: sg}]}]
+      tokens: [{surface: Usted, lexeme: usted}, {surface: es, lexemes: [{lexeme: ser, base: true, n: 2}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: cubano, lexemes: [{lexeme: cubano, base: true, n: 3, head: 2, rel: xcomp}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: |-
         Usted es cubano
         Es usted cubano
@@ -261,8 +252,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Usted es cubana?
-      tokens: [{surface: Usted, lexeme: usted}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: cubana, lexemes: [{lexeme: cubano, base: true}, {lexeme: fem},
-            {lexeme: sg}]}]
+      tokens: [{surface: Usted, lexeme: usted}, {surface: es, lexemes: [{lexeme: ser, base: true, n: 2}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: cubana, lexemes: [{lexeme: cubano, base: true, n: 3, head: 2, rel: xcomp}, {lexeme: fem}, {lexeme: sg}]}]
       reverse: |-
         Usted es cubana
         Es usted cubana
@@ -306,8 +296,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ellos son mis hermanos.
-      tokens: [{surface: Ellos, lexeme: ellos, feats: {Number: Plur}}, {surface: son, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: mis, lexemes: [{lexeme: mi, base: true},
-            {lexeme: masc}, {lexeme: pl}]}, {surface: hermanos, lexemes: [{lexeme: hermano, base: true}, {lexeme: masc}, {lexeme: pl}]}]
+      tokens: [{surface: Ellos, lexeme: ellos, feats: {Number: Plur}}, {surface: son, lexemes: [{lexeme: ser, base: true, n: 2}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: mis, lexemes: [{lexeme: mi, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: hermanos, lexemes: [{lexeme: hermano, base: true, n: 4, head: 2, rel: xcomp}, {lexeme: masc}, {lexeme: pl}]}]
       reverse: |-
         Ellos son mis hermanos
         son mis hermanos
@@ -324,8 +313,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Nosotros somos cubanos.
-      tokens: [{surface: Nosotros, lexeme: nosotros, feats: {Number: Plur}}, {surface: somos, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: cubanos, lexemes: [{lexeme: cubano,
-              base: true}, {lexeme: masc}, {lexeme: pl}]}]
+      tokens: [{surface: Nosotros, lexeme: nosotros, feats: {Number: Plur}}, {surface: somos, lexemes: [{lexeme: ser, base: true, n: 2}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: cubanos, lexemes: [{lexeme: cubano, base: true, n: 3, head: 2, rel: xcomp}, {lexeme: masc}, {lexeme: pl}]}]
       reverse: '[Nosotros] somos cubanos'
   translations:
     en: |-
@@ -339,8 +327,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Nosotros somos hermanos.
-      tokens: [{surface: Nosotros, lexeme: nosotros, feats: {Number: Plur}}, {surface: somos, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: hermanos, lexemes: [{lexeme: hermano,
-              base: true}, {lexeme: masc}, {lexeme: pl}]}]
+      tokens: [{surface: Nosotros, lexeme: nosotros, feats: {Number: Plur}}, {surface: somos, lexemes: [{lexeme: ser, base: true, n: 2}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: hermanos, lexemes: [{lexeme: hermano, base: true, n: 3, head: 2, rel: xcomp}, {lexeme: masc}, {lexeme: pl}]}]
       reverse: '[Nosotros] somos hermanos'
   translations:
     en: |-
@@ -359,8 +346,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Ustedes son cubanos?
-      tokens: [{surface: Ustedes, lexeme: ustedes, feats: {Number: Plur}}, {surface: son, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: cubanos, lexemes: [{lexeme: cubano,
-              base: true}, {lexeme: masc}, {lexeme: pl}]}]
+      tokens: [{surface: Ustedes, lexeme: ustedes, feats: {Number: Plur}}, {surface: son, lexemes: [{lexeme: ser, base: true, n: 2}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: cubanos, lexemes: [{lexeme: cubano, base: true, n: 3, head: 2, rel: xcomp}, {lexeme: masc}, {lexeme: pl}]}]
       reverse: |-
         [Ustedes] son cubanos
         Son ustedes cubanos
@@ -379,8 +365,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo no soy cubano.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: 'no', lexeme: 'no'}, {surface: soy, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: cubano, lexemes: [{lexeme: cubano,
-              base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      tokens: [{surface: Yo, lexeme: yo}, {surface: 'no', lexeme: 'no'}, {surface: soy, lexemes: [{lexeme: ser, base: true, n: 3}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: cubano, lexemes: [{lexeme: cubano, base: true, n: 4, head: 3, rel: xcomp}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: '[Yo] no soy cubano'
   translations:
     en: |-
@@ -394,8 +379,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ella no es mi hermana.
-      tokens: [{surface: Ella, lexeme: ella}, {surface: 'no', lexeme: 'no'}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mi, lexemes: [{lexeme: mi, base: true},
-            {lexeme: fem}, {lexeme: sg}]}, {surface: hermana, lexemes: [{lexeme: hermano, base: true}, {lexeme: fem}, {lexeme: sg}]}]
+      tokens: [{surface: Ella, lexeme: ella}, {surface: 'no', lexeme: 'no'}, {surface: es, lexemes: [{lexeme: ser, base: true, n: 3}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: hermana, lexemes: [{lexeme: hermano, base: true, n: 5, head: 3, rel: xcomp}, {lexeme: fem}, {lexeme: sg}]}]
       reverse: |-
         Ella no es mi hermana
         no es mi hermana
@@ -416,8 +400,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Tú no eres cubana?
-      tokens: [{surface: Tú, lexeme: tú}, {surface: 'no', lexeme: 'no'}, {surface: eres, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: cubana, lexemes: [{lexeme: cubano,
-              base: true}, {lexeme: fem}, {lexeme: sg}]}]
+      tokens: [{surface: Tú, lexeme: tú}, {surface: 'no', lexeme: 'no'}, {surface: eres, lexemes: [{lexeme: ser, base: true, n: 3}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: cubana, lexemes: [{lexeme: cubano, base: true, n: 4, head: 3, rel: xcomp}, {lexeme: fem}, {lexeme: sg}]}]
       reverse: |-
         [Tú] no eres cubana
         No eres tú cubana
@@ -433,8 +416,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: No, nosotros no somos hermanos.
-      tokens: [{surface: 'No', lexeme: 'no'}, {surface: nosotros, lexeme: nosotros, feats: {Number: Plur}}, {surface: 'no', lexeme: 'no'}, {surface: somos, lexemes: [{lexeme: ser, base: true}, {lexeme: pres},
-            {lexeme: 1pl}]}, {surface: hermanos, lexemes: [{lexeme: hermano, base: true}, {lexeme: masc}, {lexeme: pl}]}]
+      tokens: [{surface: 'No', lexeme: 'no'}, {surface: nosotros, lexeme: nosotros, feats: {Number: Plur}}, {surface: 'no', lexeme: 'no'}, {surface: somos, lexemes: [{lexeme: ser, base: true, n: 4}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: hermanos, lexemes: [{lexeme: hermano, base: true, n: 5, head: 4, rel: xcomp}, {lexeme: masc}, {lexeme: pl}]}]
       reverse: No [nosotros] no somos hermanos
   translations:
     en: |-
@@ -469,8 +451,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ellos son cubanos.
-      tokens: [{surface: Ellos, lexeme: ellos}, {surface: son, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: cubanos, lexemes: [{lexeme: cubano, base: true}, {lexeme: masc},
-            {lexeme: pl}]}]
+      tokens: [{surface: Ellos, lexeme: ellos}, {surface: son, lexemes: [{lexeme: ser, base: true, n: 2}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: cubanos, lexemes: [{lexeme: cubano, base: true, n: 3, head: 2, rel: xcomp}, {lexeme: masc}, {lexeme: pl}]}]
       reverse: |-
         Ellos son cubanos
         son cubanos

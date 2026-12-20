@@ -5155,6 +5155,8 @@ class OrItem(BaseModel):
     complete: Literal[True] | None = None
     rel: UdRelation | None = None
     agrees: Annotated[list[Agree] | None, Field(min_length=1)] = None
+    class_: Annotated[Slug | None, Field(alias="class")] = None
+    notClass: Slug | None = None
     as_: Annotated[UdFeatures | None, Field(alias="as")] = None
     listed: Literal["classifiers"] | None = None
     brings: Annotated[list[Bring] | None, Field(min_length=1)] = None
@@ -5233,6 +5235,19 @@ class MergeOn(BaseModel):
         Field(
             description="In a phrase, features it has as its host's phrase has them (agreement: arb's adjective takes its noun's gender, number, case and definiteness). The lexemes that bring them are found as a word's are (`mergeFor`); one its token lists must be among them.",
             min_length=1,
+        ),
+    ] = None
+    class_: Annotated[
+        Slug | None,
+        Field(
+            alias="class",
+            description="In a phrase, only a word whose own base is of this class of its language (language.yaml `classes`): read off the word that merges, never its host, and with blocking off too, since a class a phrase reads is one of meaning (the owner on #453, 2026-12-20: es familia and sk rodina, nouns of the class `group`, keep their own number as a predicate). Another word is refused this host.",
+        ),
+    ] = None
+    notClass: Annotated[
+        Slug | None,
+        Field(
+            description="In a phrase, only a word whose own base is not of this class (`class`, the other way): sk's predicate noun takes its subject's number unless it is a group noun (sme bratia, but sme rodina)."
         ),
     ] = None
     listed: Annotated[

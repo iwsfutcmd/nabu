@@ -28,7 +28,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Cuando yo era joven, vivía en Matanzas.
-      tokens: [{surface: Cuando, lexeme: cuando}, {surface: yo, lexeme: yo}, {surface: era, lexemes: [{lexeme: ser, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: joven, lexemes: [{lexeme: joven, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: vivía, lexemes: [{lexeme: vivir, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: en, lexeme: en, n: 6, head: 7, rel: case}, {surface: Matanzas, lexeme: matanzas, n: 7}]
+      tokens: [{surface: Cuando, lexeme: cuando}, {surface: yo, lexeme: yo}, {surface: era, lexemes: [{lexeme: ser, base: true, n: 3}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: joven, lexemes: [{lexeme: joven, base: true, n: 4, head: 3, rel: xcomp}, {lexeme: masc}, {lexeme: sg}]}, {surface: vivía, lexemes: [{lexeme: vivir, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: en, lexeme: en, n: 6, head: 7, rel: case}, {surface: Matanzas, lexeme: matanzas, n: 7}]
       reverse: |-
         Cuando [yo] era joven [yo] vivía en Matanzas
         [Yo] vivía en Matanzas cuando [yo] era joven
@@ -771,8 +771,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Tú estás muy linda hoy.
-      tokens: [{surface: Tú, lexeme: tú}, {surface: estás, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: muy, lexeme: muy}, {surface: linda, lexemes: [{lexeme: lindo,
-              base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: hoy, lexeme: hoy}]
+      tokens: [{surface: Tú, lexeme: tú}, {surface: estás, lexemes: [{lexeme: estar, base: true, n: 2}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: muy, lexeme: muy}, {surface: linda, lexemes: [{lexeme: lindo, base: true, n: 4, head: 2, rel: xcomp}, {lexeme: fem}, {lexeme: sg}]}, {surface: hoy, lexeme: hoy}]
       reverse: |-
         Tú estás muy linda hoy
         estás muy linda hoy

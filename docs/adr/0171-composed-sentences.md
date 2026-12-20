@@ -164,3 +164,22 @@ A phrase with a reflexive anywhere is still not swapped: a Turkic reflexive may 
 above (long-distance *öz*), which the merge does not join. chg states both (REVIEW): *män munda, ammā män anda·män*
 composes again, the eight bindings beside their subjects stay refused (conformance/realise-chg-phrases.json, a
 vector across clauses and one with the pronoun in the second clause).
+
+## Ruling of 2026-12-20: what agrees with a swapped subject (the owner, issues #453 and #318)
+
+A swapped subject remakes its head, and now what agrees with the phrase that changed: core `realisePhrase` takes
+`remake` in a swap (`swapsAt`, `putsAt`), and a word whose lexemes bring another value of a feature it `agrees` in than
+its host's phrase now has gives them up and is merged again with the host's (sk *ja som brat* → *my sme bratia*), as a
+head's lexemes are for what it `marks`. A value its base has of itself (a noun's gender) or its token chooses is not
+remade, so the swap is refused there. An authored sentence is realised without `remake`, so the compiler still reports
+an agreement slip (`twice`).
+
+The owner's ruling on #453 (option 2): a predicate noun takes its subject's number too, unless it names a group (es
+*familia*, sk *rodina*), which keeps its own (*somos familia*, *sme rodina*). The group is a class of meaning in the
+lexicon, never a list in code: a language states the class (language.yaml `classes`, `group`) and marks its nouns
+(`classes: [group]`), and a phrase role reads it off the word that merges (`on.class`, `on.notClass`, with blocking off
+too). es and sk state the predicate as `xcomp` of the copula, agreeing in number unless `notClass: group`; another host
+for the class agrees in nothing. The predicate's relation is stated on its tokens (as sk did, #86), in es so far only
+where a pronoun subject says who. Every class, marking and role is REVIEW. es's predicate gender waits on its pronouns'
+gender (#465). The other composing courses whose predicates do not depend on the copula (apc and hbo, where the
+predicate heads its clause; grc's `amod` on the subject) take `remake` with no change of statement.
