@@ -233,7 +233,9 @@ describe("composed sentences in hbo's bundle: pointed, each word with its tiberi
   const composed = [hbo, onTrack(hbo, "closed-first")].flatMap((view) => allSentences(view).flatMap((s) => composedFrom(view, s.id)));
 
   it("ships subject and noun swaps, every word with the reading the course pins on it", () => {
-    expect(composed.length).toBeGreaterThan(300);
+    // About 180 since #298: a word whose first letter the word before chooses (spirant, dagesh
+    // conjunctive, וָ) is composed only beside a neighbour the course writes it beside.
+    expect(composed.length).toBeGreaterThan(150);
     expect(composed.some((c) => c.swap.kind === "grammatical")).toBe(true);
     expect(composed.some((c) => c.swap.kind === "lexical")).toBe(true);
     for (const c of composed) {
