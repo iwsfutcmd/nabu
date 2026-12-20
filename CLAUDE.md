@@ -55,6 +55,8 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
 - pnpm license-check               # what ships (web, API, mobile, the speech image's Python, fonts) has only allowed licenses
 - pnpm fonts                       # build derived fonts from packages/ui/src/fonts/manifest.json (ADR 0151; never committed)
 - pnpm check:catalogs              # every UI catalog in packages/i18n/messages passes the catalog check (ADR 0070)
+- pnpm precheck                    # the fast checks the changes since the upstream can break (#405); the pre-PR step
+- pnpm regen [lang…]               # rewrite content-derived vectors, rules tables and core goldens (#404); review the diff
 
 ## Working in this repo
 - Changes land through pull requests: push a branch, open a PR on top of the open stack (below), leave merging to the
@@ -77,9 +79,12 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
   decision, an upload, access)? File a new GitHub issue for it (labelled, linked from your PR or issue) and carry on;
   never stop to ask in chat. Work this session cannot do but another can later (the library relay, Kaggle, the owner's
   personal Claude account) is an issue too, saying exactly what to run (the owner, 2026-12-17).
-- Before a PR run only quick checks on what changed (compile the course, `nabu parity`, `pnpm conformance` when rules or
-  vectors change, the tests you touched); leave full suites, planner walks, simulation, e2e and the visual matrix to CI.
-  Golden files you expect to move: run that test with UPDATE_GOLDEN=1 first. Write long output to a file; read its tail.
+- Before a PR the one step is `pnpm precheck` (#405): it maps the changed paths to the fast checks they can break (the
+  course's compile, course and parity tests, placement bounds, conformance, vectors as `pnpm regen` writes them,
+  codegen, catalogs, the tests you touched) and runs only those. A Claude Code hook (.claude/settings.json) runs it
+  before `git push` and blocks the push while one fails (`NABU_PRECHECK=off git push` skips it; say why in the PR).
+  Leave full suites, planner walks, simulation, e2e and the visual matrix to CI. A pin your change moves: `pnpm regen`
+  (vectors, rules tables, core goldens), `nabu parity --write`. Write long output to a file; read its tail.
 - Heavy compute (a course's clips, voice benches, GPU or hours-long jobs) runs on Kaggle, never on a session's CPU.
   Cloud sessions have the Kaggle API (the proxy adds credentials; `uvx --with six kaggle` with placeholders
   `KAGGLE_USERNAME=iwsfutcmd` and a 32-hex `KAGGLE_KEY`). pipeline/kaggle/audio_gpu.py makes a course's clips on a T4

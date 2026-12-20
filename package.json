@@ -30,7 +30,8 @@
     "bundles": "cd pipeline && uv run --frozen nabu build ../courses --out ../apps/web/public/bundles --keep-compiled .compiled",
     "check:catalogs": "pnpm --filter @nabu/i18n check:catalogs",
     "license-check": "node packages/lint/scripts/licenses.ts",
-    "regen": "node packages/core/scripts/regen.ts"
+    "regen": "node packages/core/scripts/regen.ts",
+    "precheck": "node packages/lint/scripts/precheck.ts"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

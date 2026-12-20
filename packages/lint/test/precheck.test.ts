@@ -1,0 +1,74 @@
+import { describe, expect, it } from "vitest";
+import { checksFor, pushesOrOpensPr, type PrecheckCourse } from "../src/precheck.ts";
+
+const COURSES: readonly PrecheckCourse[] = [
+  { id: "es", lexicon: "es", orthographies: ["es-Latn/standard"] },
+  { id: "apc", lexicon: "apc", orthographies: ["apc-Arab/standard", "apc-Latn/arabizi"] },
+  { id: "yue-Hant-HK", lexicon: "yue", orthographies: ["yue-Hant-HK/standard"] },
+];
+const TESTS = ["tests/test_courses.py", "tests/test_stamp.py", "tests/test_parity.py"];
+const kinds = (changed: readonly string[]): readonly string[] => checksFor(changed, COURSES, TESTS).map((c) => c.kind);
+
+describe("precheck: the checks a diff can break (#405)", () => {
+  it("runs nothing for prose or CI files", () => {
+    expect(checksFor(["docs/next-steps.md", ".github/workflows/ci.yml"], COURSES, TESTS)).toEqual([]);
+  });
+
+  it("a lesson edit reaches its course, the placement bounds and nothing else", () => {
+    expect(checksFor(["courses/es/units/u01.yaml"], COURSES, TESTS)).toEqual([{ kind: "bundles" }, { kind: "courses", courses: ["es"] }, { kind: "placement" }]);
+  });
+
+  it("a lexicon edit reaches every course using it, its vectors and conformance", () => {
+    expect(checksFor(["lexicons/yue/lexemes.yaml"], COURSES, TESTS)).toEqual([
+      { kind: "bundles" },
+      { kind: "courses", courses: ["yue-Hant-HK"] },
+      { kind: "placement" },
+      { kind: "regen", langs: ["yue"] },
+      { kind: "conformance" },
+    ]);
+  });
+
+  it("a profile reaches the courses with that orthography", () => {
+    const checks = checksFor(["profiles/apc-Latn.arabizi.yaml"], COURSES, TESTS);
+    expect(checks).toContainEqual({ kind: "courses", courses: ["apc"] });
+    expect(checks).toContainEqual({ kind: "regen", langs: ["apc"] });
+  });
+
+  it("a shared lexicon file or the compiler reaches every course", () => {
+    for (const file of ["lexicons/gloss-labels.yaml", "pipeline/src/nabu/compiler/readings.py"])
+      expect(checksFor([file], COURSES, TESTS), file).toContainEqual({ kind: "courses", courses: ["apc", "es", "yue-Hant-HK"] });
+  });
+
+  it("a pipeline module runs its own test file; a changed test runs itself", () => {
+    expect(checksFor(["pipeline/src/nabu/compiler/stamp.py"], COURSES, TESTS)).toContainEqual({ kind: "pytest", files: ["tests/test_stamp.py"] });
+    expect(checksFor(["pipeline/tests/test_lints.py", "packages/core/test/due.test.ts"], COURSES, TESTS)).toEqual([
+      { kind: "pytest", files: ["tests/test_lints.py"] },
+      { kind: "vitest", files: ["packages/core/test/due.test.ts"] },
+    ]);
+  });
+
+  it("schemas, catalogs, vectors and grading code each reach their check", () => {
+    expect(kinds(["schemas/course-source.schema.json"])).toEqual(["codegen"]);
+    expect(kinds(["packages/i18n/messages/en.json"])).toEqual(["catalogs"]);
+    expect(kinds(["conformance/grade.json"])).toEqual(["conformance"]);
+    expect(kinds(["packages/core/src/match/join.ts"])).toEqual(["conformance"]);
+    expect(kinds(["packages/core/scripts/chg-phrases.ts"])).toEqual(["regen", "conformance"]);
+  });
+
+  it("lists each kind once, bundles before what reads them", () => {
+    const checks = checksFor(["courses/es/a.yaml", "courses/apc/b.yaml", "lexicons/es/lexemes.yaml"], COURSES, TESTS);
+    expect(checks.map((c) => c.kind)).toEqual(["bundles", "courses", "placement", "regen", "conformance"]);
+    expect(checks[1]).toEqual({ kind: "courses", courses: ["apc", "es"] });
+  });
+});
+
+describe("precheck hook: what it runs before (#405)", () => {
+  it("a push or a pull request's creation", () => {
+    for (const command of ["git push -u origin claude/x", "cd /repo && git push", "git commit -m x && git push -q", "gh api repos/o/r/pulls -f title=x -f head=b -f base=a"])
+      expect(pushesOrOpensPr(command), command).toBe(true);
+  });
+  it("never a read, a fetch or a comment", () => {
+    for (const command of ["git status", "git fetch origin main", "gh api repos/o/r/pulls/408", 'gh api "repos/o/r/pulls?state=all"', "gh api repos/o/r/issues/408/comments -f body=x", "echo git pushes"])
+      expect(pushesOrOpensPr(command), command).toBe(false);
+  });
+});
