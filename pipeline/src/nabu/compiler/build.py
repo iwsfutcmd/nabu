@@ -386,15 +386,25 @@ def _outside_exemplars(letters: set[str], text: str) -> list[str]:
     )
 
 
-def _outside_script(ctx: Ctx, orth: str, text: str, marked: bool) -> list[str]:
+def outside_script(
+    profile: OrthographyProfile,
+    script: tx.Script,
+    exemplars: dict[str, dict[str, list[str]]],
+    text: str,
+    marked: bool,
+) -> list[str]:
     """What of a text is not its orthography's script, as the script audit and the token check
     have it: letters of another script (`foreign_letters`) and, for a spelling (not the marked
     text, whose vowel signs CLDR does not list), characters outside the exemplars."""
-    found = set(tx.foreign_letters(text, _script(ctx, orth)))
-    sets = _exemplar_sets(ctx.exemplars, ctx.profiles[orth])
+    found = set(tx.foreign_letters(text, script))
+    sets = _exemplar_sets(exemplars, profile)
     if sets is not None and not marked:
         found.update(_outside_exemplars(sets[0], text))
     return sorted(found)
+
+
+def _outside_script(ctx: Ctx, orth: str, text: str, marked: bool) -> list[str]:
+    return outside_script(ctx.profiles[orth], _script(ctx, orth), ctx.exemplars, text, marked)
 
 
 def _hygiene(

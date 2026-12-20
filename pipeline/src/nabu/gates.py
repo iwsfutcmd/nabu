@@ -10,15 +10,16 @@ begin with).
 
 Targets, per track, from the atoms report (nabu.atoms):
 
-- **A rule's atoms**: an allomorph of a bound lexeme, a rule's branch, a spelling or reading
-  rule's atom, wherever the track can teach it. Its gate stands on a host the learner has never
-  seen it on: a *new host* is one the track's paradigms take it on (askable) that no lesson or
-  story of the track writes with it. An atom with none cannot be gated until the course gains a
-  word (ADR 0172 §1a); one with a single one has no other for a retry. A spelling or reading
-  atom's new host is a *new site* (the report's `fresh`): a form of a word the track teaches
-  that no text of the track writes (a new ending), in which the atom falls on a place none of
-  the word's written forms had it (REVIEW). A stem's own letters belong to its lexeme: an
-  atom no unseen form gives a site waits with the lexemes.
+- **A rule's atoms**: an allomorph of a bound lexeme, a rule's branch, a spelling or reading rule's
+  atom, wherever the track can teach it; an allomorph or branch only once the track's lessons or
+  stories write it on some word (one they never write is the rules' debt, issue #359). Its gate
+  stands on a host the learner has never seen it on: a *new host* is one the track's paradigms take
+  it on (askable) that no lesson or story of the track writes with it. An atom with none cannot be
+  gated until the course gains a word (ADR 0172 §1a); one with a single one has no other for a
+  retry. A spelling or reading atom's new host is a *new site* (the report's `fresh`): a form of a
+  word the track teaches that no text of the track writes (a new ending), in which the atom falls on
+  a place none of the word's written forms had it (REVIEW). A stem's own letters belong to its
+  lexeme: an atom no unseen form gives a site waits with the lexemes.
 - **A bound lexeme of one form** (`affix`: chg's ablative, uz's -chi): used productively, so
   gated as an atom is, on a new host (a word its paradigms merge it onto that no text of the
   track writes with it).
@@ -126,6 +127,14 @@ def measure(r: Report, lexicon: BundleLexicon, facets: list[str] | None) -> Need
                     continue
                 if not r.reachable(kind, atom, track):
                     continue
+                # An allomorph or rule branch the track's lessons and stories write on no word is
+                # the rules' debt (`nabu atoms`), never a gate's: a gate stands where the track
+                # has written every atom it takes (issue #359: grc's neuter nom/acc cells, the
+                # participle endings no lesson writes).
+                if kind in ("allomorph", "rule"):
+                    seen = by_atom[atom].get(track)
+                    if seen is None or not (seen.written or seen.stories):
+                        continue
                 every = r.hosts_of(kind, atom) if kind in ("rule", "allomorph") else set[str]()
                 if r.closed_own(kind, atom):
                     if every & r.introduced.get(track, set()):
