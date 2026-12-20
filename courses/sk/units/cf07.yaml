@@ -44,7 +44,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Vidím ťa.
-      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ťa, lexemes: [{lexeme: ty, base: true}, {lexeme: acc}]}]
+      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ťa, lexemes: [{lexeme: ty, base: true, feats: {Variant: Short}}, {lexeme: acc}]}]
       reverse: Vidím ťa
   translations:
     en: |-
@@ -62,7 +62,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Vidíš ma?
-      tokens: [{surface: Vidíš, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: ma, lexemes: [{lexeme: ja, base: true}, {lexeme: acc}]}]
+      tokens: [{surface: Vidíš, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: ma, lexemes: [{lexeme: ja, base: true, feats: {Variant: Short}}, {lexeme: acc}]}]
       reverse: Vidíš ma
   translations:
     en: |-
@@ -76,7 +76,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Vidím ho.
-      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ho, lexemes: [{lexeme: 'on', base: true, feats: {Number: Sing, Animacy: Anim}}, {lexeme: acc}]}]
+      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ho, lexemes: [{lexeme: 'on', base: true, feats: {Number: Sing, Animacy: Anim, Variant: Short}}, {lexeme: acc}]}]
       reverse: Vidím ho
   translations:
     en: |-
@@ -90,7 +90,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Vidím ju.
-      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ju, lexemes: [{lexeme: ona, base: true, feats: {Number: Sing}}, {lexeme: acc}]}]
+      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ju, lexemes: [{lexeme: ona, base: true, feats: {Number: Sing, Variant: Short}}, {lexeme: acc}]}]
       reverse: Vidím ju
   translations:
     en: |-
@@ -122,7 +122,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Píšem ti.
-      tokens: [{surface: Píšem, lexemes: [{lexeme: písať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ti, lexemes: [{lexeme: ty, base: true}, {lexeme: dat}]}]
+      tokens: [{surface: Píšem, lexemes: [{lexeme: písať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ti, lexemes: [{lexeme: ty, base: true, feats: {Variant: Short}}, {lexeme: dat}]}]
       reverse: Píšem ti
   translations:
     en: |-
@@ -137,7 +137,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Píše mi.
-      tokens: [{surface: Píše, lexemes: [{lexeme: písať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mi, lexemes: [{lexeme: ja, base: true}, {lexeme: dat}]}]
+      tokens: [{surface: Píše, lexemes: [{lexeme: písať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mi, lexemes: [{lexeme: ja, base: true, feats: {Variant: Short}}, {lexeme: dat}]}]
       reverse: Píše mi
   translations:
     en: |-
@@ -152,7 +152,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Hovorím mu.
-      tokens: [{surface: Hovorím, lexemes: [{lexeme: hovoriť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mu, lexemes: [{lexeme: 'on', base: true, feats: {Number: Sing, Animacy: Anim}}, {lexeme: dat}]}]
+      tokens: [{surface: Hovorím, lexemes: [{lexeme: hovoriť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mu, lexemes: [{lexeme: 'on', base: true, feats: {Number: Sing, Animacy: Anim, Variant: Short}}, {lexeme: dat}]}]
       reverse: Hovorím mu
   translations:
     en: |-
@@ -485,20 +485,15 @@ sentences:
     status: draft
 - id: s.cf07.30
   node: sk.cf07.before-behind
-  gate: true
-  tags:
-  - persons:
-      addressee: pl
   forms:
     sk-Latn/standard:
-      text: Idem k vášmu bratovi.
-      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: k, lexeme: k}, {surface: vášmu, lexemes: [{lexeme: váš, surface: váš, base: true}, {lexeme: masc},
-            {lexeme: anim}, {lexeme: dat.sg, surface: mu}]}, {surface: bratovi, lexemes: [{lexeme: brat, base: true}, {lexeme: dat.sg}]}]
-      reverse: Idem k vášmu bratovi
+      text: Idem autom.
+      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: autom, lexemes: [{lexeme: auto, base: true}, {lexeme: ins.sg}]}]
+      reverse: (Idem|Ja idem) autom
   translations:
-    en: (I'm|I am) going (to|towards) your brother.
+    en: (I'm|I am) going by car.
   provenance:
-    author: llm:claude@sk-gates-v1
+    author: llm:claude@sk-lessons-366
     status: draft
 - id: s.cf07.31
   node: sk.cf07.before-behind
@@ -519,68 +514,6 @@ sentences:
   gate: true
   forms:
     sk-Latn/standard:
-      text: Som tu bez môjho brata.
-      tokens: [{surface: Som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: tu, lexeme: tu}, {surface: bez, lexeme: bez}, {surface: môjho, lexemes: [{lexeme: môj, surface: môj,
-              base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: gen.sg, surface: ho}]}, {surface: brata, lexemes: [{lexeme: brat, base: true}, {lexeme: gen.sg}]}]
-      reverse: Som tu bez môjho brata
-  translations:
-    en: (I'm|I am) here without my brother.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cf07.33
-  node: sk.cf07.before-behind
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Som tu bez nášho brata.
-      tokens: [{surface: Som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: tu, lexeme: tu}, {surface: bez, lexeme: bez}, {surface: nášho, lexemes: [{lexeme: náš, surface: náš,
-              base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: gen.sg, surface: ho}]}, {surface: brata, lexemes: [{lexeme: brat, base: true}, {lexeme: gen.sg}]}]
-      reverse: Som tu bez nášho brata
-  translations:
-    en: (I'm|I am) here without our brother.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cf07.34
-  node: sk.cf07.before-behind
-  gate: true
-  tags:
-  - persons:
-      addressee: sg
-  forms:
-    sk-Latn/standard:
-      text: Som tu s tvojím bratom.
-      tokens: [{surface: Som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: tu, lexeme: tu}, {surface: s, lexeme: s}, {surface: tvojím, lexemes: [{lexeme: tvoj, surface: tvoj,
-              base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: ins.sg, surface: ím}]}, {surface: bratom, lexemes: [{lexeme: brat, base: true}, {lexeme: ins.sg}]}]
-      reverse: Som tu s tvojím bratom
-  translations:
-    en: (I'm|I am) here with your brother.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cf07.35
-  node: sk.cf07.before-behind
-  gate: true
-  tags:
-  - persons:
-      addressee: pl
-  forms:
-    sk-Latn/standard:
-      text: Som tu s váším bratom.
-      tokens: [{surface: Som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: tu, lexeme: tu}, {surface: s, lexeme: s}, {surface: váším, lexemes: [{lexeme: váš, surface: váš,
-              base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: ins.sg, surface: ím}]}, {surface: bratom, lexemes: [{lexeme: brat, base: true}, {lexeme: ins.sg}]}]
-      reverse: Som tu s váším bratom
-  translations:
-    en: (I'm|I am) here with your brother.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cf07.36
-  node: sk.cf07.before-behind
-  gate: true
-  forms:
-    sk-Latn/standard:
       text: Idem do parku.
       tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: do, lexeme: do}, {surface: parku, lexemes: [{lexeme: park, surface: park, base: true}, {lexeme: gen.sg,
               surface: u}]}]
@@ -590,7 +523,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cf07.37
+- id: s.cf07.33
   node: sk.cf07.before-behind
   gate: true
   forms:
@@ -604,7 +537,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cf07.38
+- id: s.cf07.34
   node: sk.cf07.before-behind
   gate: true
   forms:
@@ -618,7 +551,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cf07.39
+- id: s.cf07.35
   node: sk.cf07.before-behind
   gate: true
   tags:
@@ -635,21 +568,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cf07.40
-  node: sk.cf07.before-behind
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: To je jeho lampa.
-      tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: jeho,
-          lexeme: jeho.poss}, {surface: lampa, lexemes: [{lexeme: lampa, base: true}, {lexeme: nom.sg}]}]
-      reverse: To je jeho lampa
-  translations:
-    en: (That's|That is|This is|It's|It is) his lamp.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cf07.41
+- id: s.cf07.36
   node: sk.cf07.before-behind
   gate: true
   forms:
