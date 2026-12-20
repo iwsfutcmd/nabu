@@ -309,4 +309,4 @@ lessons never write with it). Each now has one, every choice REVIEW:
   Ruled by Moser (#222; the owner defers to him, 2026-12-20): his ge- entry says the g- fuses with a following plosive
   or affricate only in some dialects, varying by region, so *gebeitet* is a dialect keeping it, not an exception. The
   course writes the fusing dialects throughout (kemmen, brocht, kaft), so the rule stands and *betn*'s participle is
-  *betet*.
+  *betet*. Weiß (1998), the library's other Bavarian source, is a syntax and has nothing on ge-.
