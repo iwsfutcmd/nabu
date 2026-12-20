@@ -127,6 +127,10 @@ def measure(r: Report, lexicon: BundleLexicon, facets: list[str] | None) -> Need
                 if not r.reachable(kind, atom, track):
                     continue
                 every = r.hosts_of(kind, atom) if kind in ("rule", "allomorph") else set[str]()
+                # An allomorph no word takes or could take on any track (its every host's paradigm
+                # lacks the cell: es hay's person zeros, hay stating its cells, #368) is no target.
+                if kind == "allomorph" and not every:
+                    continue
                 if r.closed_own(kind, atom):
                     if every & r.introduced.get(track, set()):
                         t.closed_own.append(atom)

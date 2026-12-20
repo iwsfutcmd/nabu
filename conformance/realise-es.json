@@ -4261,6 +4261,155 @@
       "note": "No token of the course takes this branch: lexeme:hay in a paradigm cell, hay (the standard paradigm, written by hand)."
     },
     {
+      "id": "realise/es/impersonal/defective-1sg",
+      "op": "realise-token",
+      "args": {
+        "lang": "es",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:hay",
+            "base": true
+          },
+          {
+            "lexeme": "pres"
+          },
+          {
+            "lexeme": "1sg"
+          }
+        ]
+      },
+      "expected": {
+        "ok": false,
+        "error": {
+          "kind": "no-rule",
+          "cell": {
+            "Mood": "Ind",
+            "Tense": "Pres",
+            "VerbForm": "Fin",
+            "Number": "Sing",
+            "Person": "1"
+          }
+        }
+      },
+      "note": "#368: hay states its cells (`cells`: third person singular), so a first person is no cell of it, and 1sg's empty ending is never taken on it."
+    },
+    {
+      "id": "realise/es/impersonal/defective-3pl",
+      "op": "realise-token",
+      "args": {
+        "lang": "es",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:hay",
+            "base": true
+          },
+          {
+            "lexeme": "pres"
+          },
+          {
+            "lexeme": "3pl"
+          }
+        ]
+      },
+      "expected": {
+        "ok": false,
+        "error": {
+          "kind": "no-rule"
+        }
+      },
+      "note": "#368: nor a plural."
+    },
+    {
+      "id": "realise/es/impersonal/defective-cond",
+      "op": "realise-token",
+      "args": {
+        "lang": "es",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:hay",
+            "base": true
+          },
+          {
+            "lexeme": "cond"
+          },
+          {
+            "lexeme": "sg.verb"
+          }
+        ]
+      },
+      "expected": {
+        "ok": false,
+        "error": {
+          "kind": "no-rule",
+          "cell": {
+            "Mood": "Cnd",
+            "VerbForm": "Fin",
+            "Number": "Sing"
+          }
+        }
+      },
+      "note": "#368: sg.verb's empty ending names no person, so its cell is none hay states, and hay stores no form for it."
+    },
+    {
+      "id": "realise/es/impersonal/listed-impf",
+      "op": "realise-token",
+      "args": {
+        "lang": "es",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:hay",
+            "base": true
+          },
+          {
+            "lexeme": "impf"
+          },
+          {
+            "lexeme": "sg.verb"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "había",
+          "status": "listed"
+        }
+      },
+      "note": "#368: a cell a stored form stands in is one it has (había, listed), though it names no person."
+    },
+    {
+      "id": "realise/es/impersonal/listed-fut",
+      "op": "realise-token",
+      "args": {
+        "lang": "es",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:hay",
+            "base": true
+          },
+          {
+            "lexeme": "fut"
+          },
+          {
+            "lexeme": "3sg"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "habrá",
+          "status": "listed"
+        }
+      },
+      "note": "#368: the future's third person singular, listed."
+    },
+    {
       "id": "realise/es/ir/cond-1pl",
       "op": "realise-token",
       "args": {

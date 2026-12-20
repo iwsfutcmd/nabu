@@ -326,20 +326,6 @@ EXPECTED_WARNINGS = {
         ("gate.missing", "rule:sk-soft|ia (closed-first)"),
         ("gate.missing", "rule:sk-soft|j (closed-first)"),
     },
-    "es": {
-        # Gate targets no gate can test yet (ADR 0173): hay's five person zeros are askable but
-        # no word writes them (#368).
-        ("gate.missing", "lexeme:1pl|after.pos=VERB (main)"),
-        ("gate.missing", "lexeme:1sg|after.pos=VERB (main)"),
-        ("gate.missing", "lexeme:2sg|after.pos=VERB (main)"),
-        ("gate.missing", "lexeme:3pl|after.pos=VERB (main)"),
-        ("gate.missing", "lexeme:sg.verb|after.pos=VERB (main)"),
-        ("gate.missing", "lexeme:1pl|after.pos=VERB (closed-first)"),
-        ("gate.missing", "lexeme:1sg|after.pos=VERB (closed-first)"),
-        ("gate.missing", "lexeme:2sg|after.pos=VERB (closed-first)"),
-        ("gate.missing", "lexeme:3pl|after.pos=VERB (closed-first)"),
-        ("gate.missing", "lexeme:sg.verb|after.pos=VERB (closed-first)"),
-    },
     "grc": {
         # Gate targets no gate can test yet (ADR 0173, #359): atoms no lesson on the track
         # writes, so the builder takes no gate line for them: #225's cells the lessons never

@@ -227,6 +227,9 @@ taught); the two plurals' feature value is Number=Plur (the label, "command, ust
 - **hay** is a lexeme of its own (haber's impersonal), cited in the present's third person singular, its tokens `pres`
   + `3sg` since issue #106 (it was annotated `{VerbForm: Inf}`); its other tenses (había, habrá) are listed forms of
   hay. Whether it should be haber's impersonal cells instead stays open.
+  Since #368 (the owner, 2026-12-20: a defective paradigm) it states the cells it has (`cells`, lexicon schema; core
+  `realise` refuses any other complete word as no-rule): the third person singular, and the cells its stored forms stand
+  in (había). So 1sg, 2sg, 1pl, 3pl and sg.verb's empty endings are no cell of it, never askable or gated. REVIEW.
 - **el alma, el ave**: annotated Fem since 2026-12-03 (the article, above), as UD has them.
 - **agro, tele** (above): clippings as free spellings, or lexemes, or listed forms?
 - **freír's participle** is the regular freído; frito (the commoner) is not listed. **ajíes** (-es after a stressed

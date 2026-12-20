@@ -1173,6 +1173,8 @@ export const realise = (lang: CompiledLanguage, lexeme: string, cell: UdFeatures
   }
   // Speech levels keep lexemes apart only as they merge (ADR 0175): no word outside the merge is said in none.
   if (options.unsaid === true) return err({ kind: "no-rule", cell });
+  const own = lang.lexemes.get(lexemeId(lexeme));
+  if (own !== undefined && !hasCell(own, cell)) return err({ kind: "no-rule", cell });
   const built = build(lang, lexeme, cell, options);
   if (!built.ok) return built;
   if (built.value.whole) return ok(realisation(built.value, built.value.units, built.value.steps));
@@ -1671,6 +1673,15 @@ const storesFor = (base: Lexeme, lexeme: Lexeme, word: UdFeatures, blocking: boo
   );
 
 /**
+ * Whether a base has a cell (a defective paradigm, the owner on #368): every cell where it states none (`cells`), else
+ * one whose values hold one it states, or one a form or stem it stores stands in (es hay's 3sg, and its listed había).
+ */
+const hasCell = (base: Lexeme, cell: UdFeatures): boolean =>
+  base.cells === undefined ||
+  base.cells.some((c) => hasValues(cell, c)) ||
+  (base.forms ?? []).some((f) => (f.form !== undefined || f.stem !== undefined) && f.feats !== undefined && hasValues(cell, f.feats));
+
+/**
  * What a word on this base requires before any lexeme is merged with it (ADR 0158): its category's
  * `requires`, or the base's own where it states them (a lexeme that never inflects: apc badd, 3am,
  * `requires: []`).
@@ -1830,6 +1841,8 @@ const assess = (
   // but where the forms a learner mixing registers builds are asked for (`RealiseOptions.unsaid`).
   const scoped = saidInNone(lang, [base, ...lexemes]);
   if (scoped !== undefined && !unsaid) return err({ kind: "scope", lexemes: scoped });
+  // A complete word in a cell its base lacks (`cells`: a defective paradigm, #368) is none of its words.
+  if (missing.length === 0 && !hasCell(base, cell)) return err({ kind: "no-rule", cell });
   return ok({ cell, brought, required, missing, waiting });
 };
 
