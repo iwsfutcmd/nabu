@@ -253,8 +253,38 @@
       ]
      },
      {
+      "spelling": "οὔκ",
+      "by": [
+       "accented",
+       "ouk"
+      ]
+     },
+     {
+      "spelling": "οὒκ",
+      "by": [
+       "accented",
+       "grave",
+       "ouk"
+      ]
+     },
+     {
       "spelling": "οὐχ",
       "by": [
+       "oukh"
+      ]
+     },
+     {
+      "spelling": "οὔχ",
+      "by": [
+       "accented",
+       "oukh"
+      ]
+     },
+     {
+      "spelling": "οὒχ",
+      "by": [
+       "accented",
+       "grave",
        "oukh"
       ]
      }
@@ -294,8 +324,38 @@
       ]
      },
      {
+      "spelling": "οὔκ",
+      "by": [
+       "accented",
+       "ouk"
+      ]
+     },
+     {
+      "spelling": "οὒκ",
+      "by": [
+       "accented",
+       "grave",
+       "ouk"
+      ]
+     },
+     {
       "spelling": "οὐχ",
       "by": [
+       "oukh"
+      ]
+     },
+     {
+      "spelling": "οὔχ",
+      "by": [
+       "accented",
+       "oukh"
+      ]
+     },
+     {
+      "spelling": "οὒχ",
+      "by": [
+       "accented",
+       "grave",
        "oukh"
       ]
      }
@@ -335,8 +395,38 @@
       ]
      },
      {
+      "spelling": "οὔκ",
+      "by": [
+       "accented",
+       "ouk"
+      ]
+     },
+     {
+      "spelling": "οὒκ",
+      "by": [
+       "accented",
+       "grave",
+       "ouk"
+      ]
+     },
+     {
       "spelling": "οὐχ",
       "by": [
+       "oukh"
+      ]
+     },
+     {
+      "spelling": "οὔχ",
+      "by": [
+       "accented",
+       "oukh"
+      ]
+     },
+     {
+      "spelling": "οὒχ",
+      "by": [
+       "accented",
+       "grave",
        "oukh"
       ]
      }
@@ -344,6 +434,77 @@
     "expected": "alternative"
    },
    "note": "Rule 2's alternative oukh: s.01.29 writes οὐχ before a rough breathing."
+  },
+  {
+   "id": "spell/grc/rule-02/ouk-accented",
+   "op": "spell",
+   "args": {
+    "profile": "grc-Grek/polytonic",
+    "form": "οὒ",
+    "expected": "οὔκ"
+   },
+   "expected": {
+    "spelling": "οὐ",
+    "alternatives": [
+     {
+      "spelling": "οὔ",
+      "by": [
+       "accented"
+      ]
+     },
+     {
+      "spelling": "οὒ",
+      "by": [
+       "accented",
+       "grave"
+      ]
+     },
+     {
+      "spelling": "οὐκ",
+      "by": [
+       "ouk"
+      ]
+     },
+     {
+      "spelling": "οὔκ",
+      "by": [
+       "accented",
+       "ouk"
+      ]
+     },
+     {
+      "spelling": "οὒκ",
+      "by": [
+       "accented",
+       "grave",
+       "ouk"
+      ]
+     },
+     {
+      "spelling": "οὐχ",
+      "by": [
+       "oukh"
+      ]
+     },
+     {
+      "spelling": "οὔχ",
+      "by": [
+       "accented",
+       "oukh"
+      ]
+     },
+     {
+      "spelling": "οὒχ",
+      "by": [
+       "accented",
+       "grave",
+       "oukh"
+      ]
+     }
+    ],
+    "expected": "alternative"
+   },
+   "note": "Rule 2's alternative ouk keeps the grave for rule 6, which writes it as an acute before an enclitic: οὔκ εἰμι (CGCG 24.39, #355)."
   },
   {
    "id": "spell/grc/rule-03/ek",
@@ -916,6 +1077,50 @@
     "expected": "spelling"
    },
    "note": "Rule 11 (no enclitic after it): the acute stays where it is."
+  },
+  {
+   "id": "spell/grc/rule-11/enclitic-hiatus",
+   "op": "spell",
+   "args": {
+    "profile": "grc-Grek/polytonic",
+    "form": "οἰκῐ́δῐον",
+    "expected": "οἰκίδιόν"
+   },
+   "expected": {
+    "spelling": "οἰκίδιον",
+    "alternatives": [
+     {
+      "spelling": "οἰκίδιόν",
+      "by": [
+       "enclitic"
+      ]
+     },
+     {
+      "spelling": "οἰκίδιὸν",
+      "by": [
+       "enclitic",
+       "grave"
+      ]
+     }
+    ],
+    "expected": "alternative"
+   },
+   "note": "Rule 11's alternative enclitic where the last two syllables meet with no consonant between (ι before ο): οἰκίδιόν ἐστιν (CGCG 24.38, #355)."
+  },
+  {
+   "id": "spell/grc/rule-11/no-enclitic-paroxytone-hiatus",
+   "op": "spell",
+   "args": {
+    "profile": "grc-Grek/polytonic",
+    "form": "παιδῐ́ον",
+    "expected": "παιδίον"
+   },
+   "expected": {
+    "spelling": "παιδίον",
+    "alternatives": [],
+    "expected": "spelling"
+   },
+   "note": "Rule 11 takes no paroxytone: παιδίον (ι before ο, its acute on the second syllable from the end) takes no second acute."
   },
   {
    "id": "spell/grc/rule-12/grave",
