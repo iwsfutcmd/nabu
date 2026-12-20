@@ -169,3 +169,12 @@ A phrase with a reflexive anywhere is still not swapped: a Turkic reflexive may 
 above (long-distance *öz*), which the merge does not join. chg states both (REVIEW): *män munda, ammā män anda·män*
 composes again, the eight bindings beside their subjects stay refused (conformance/realise-chg-phrases.json, a
 vector across clauses and one with the pronoun in the second clause).
+
+Note (2026-12-20, issue #442; the owner's way 1, an implementation note that changes no statement above): a conjunction
+whose token states `head` and `rel: cc` is read as UD reads it, whatever its role's `clause` says. A cc attaches to the
+conjunct after it, so it joins clauses where that conjunct is a predicate (a VERB or AUX, a word with a copula among
+its lexemes, or a word with an `nsubj` or `cop` dependent) and words where it is not. With no head stated the role
+decides, as above, so #118's choice stands wherever no token places the conjunction. chg's CCONJ role states
+`on: {rel: cc, at: before}` (any host: a cc attaches to a conjunct of any category), so the merge takes the relation;
+it marks nothing, so `findHeads` never finds one and tokens state it. chg marks its clause-joining wa and taqi so
+(Eckmann 1966 §137a, §164; REVIEW).
