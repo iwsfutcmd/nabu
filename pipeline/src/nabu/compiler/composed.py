@@ -56,7 +56,10 @@ def _authored_tokens(
             for t in form.tokens or [] if form is not None else []:
                 wrote = _wrote(ctx, t)
                 if wrote:
-                    out.setdefault(lexeme_key(wrote), {}).setdefault(t.surface, t)
+                    have = out.setdefault(lexeme_key(wrote), {})
+                    # One read in no context first (#292: hbo's pause is its place's).
+                    if t.surface not in have or (have[t.surface].context and not t.context):
+                        have[t.surface] = t
     return out
 
 

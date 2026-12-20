@@ -17,6 +17,7 @@ from nabu.compose import (
     beside_choice,
     candidates,
     compose,
+    edge_ids,
     plain_line,
     respell,
     reverse_lines,
@@ -477,3 +478,26 @@ def test_a_pointed_courses_composed_accept_sets_are_plain(core_cli: CoreCli) -> 
         assert reverse and not any(unicodedata.category(x) == "Mn" for x in reverse), c.id
     assert "(אלהים|אלוהים)" in str(composed["s.cv03.22.c1-qol"].forms[orth].reverse)
 
+
+def test_a_copied_word_does_not_keep_the_context_it_was_written_in(core_cli: CoreCli) -> None:
+    # #292: a word put in a new place is not copied with what its first place gave it: hbo's
+    # spirant after a word ending in a vowel (בָאת, written after מִזֶּה, never after אַתְּ) nor a
+    # pausal form (שְׁמֶךָ) where no pause stands.
+    _diags, compiled = compiled_course(core_cli, "hbo")
+    assert compiled is not None and compiled.tokens is not None
+    orth = "hbo-Hebr/tiberian"
+    profiles = load_profiles()
+    assert {"spirant", "dagesh-conjunctive"} <= edge_ids(profiles[orth], "vocalized")
+    made = compose(
+        compiled.tokens,
+        compiled.units,
+        compiled.lexicon,
+        orth,
+        profiles,
+        core_cli,
+        pointed=compiled.pointed,
+    )
+    texts = {c.text for c in made}
+    assert "גַּם אַתְּ בָאת׃" not in texts
+    shem = {c.text for c in made if c.item == "s.cf05.6"}
+    assert "שָׁמַעְתִּי אֶת־שְׁמֶךָ׃" not in shem

@@ -151,12 +151,14 @@ def lexeme_key(lexemes: Iterable[Mapping[str, Any]]) -> tuple[str, ...]:
 
 
 def _cased(
-    writes: Counter[tuple[str, tuple[tuple[str, str], ...]]], like: str
+    writes: Counter[tuple[str, tuple[tuple[str, str], ...]]], like: str, spelled: str | None = None
 ) -> tuple[tuple[str, tuple[tuple[str, str], ...]], int]:
     """The course's most common way of writing a word whose first letter is in the case of the
     word it replaces (jv Panjenengan to open a sentence, panjenengan inside one; a script with no
-    case has one), else its most common way. Never a case changed in code."""
-    ranked = writes.most_common()
+    case has one), else its most common way. Never a case changed in code. A way written as core
+    spells the word (`spelled`) comes first: a mark the word before gave it in another sentence
+    (hbo's spirant after a vowel, בָאת) is not carried to a new place (#292)."""
+    ranked = sorted(writes.most_common(), key=lambda wc: wc[0][0] != spelled)
     upper = like[:1] != like[:1].lower()
     for way, count in ranked:
         if (way[0][:1] != way[0][:1].lower()) == upper:
@@ -471,6 +473,25 @@ def beside_ids(profile: OrthographyProfile | None) -> set[str]:
     return {str(a.id) for rule in spell.rules for a in rule.alternatives or [] if a.beside}
 
 
+def edge_ids(profile: OrthographyProfile | None, layer: str | None = None) -> set[str]:
+    """The ids of the spelling alternatives a rule takes at a word's edge (`at`: start or end), in
+    the profile's `spell` or its layer's: the word beside chooses them (hbo's spirant after a
+    word ending in a vowel, the dagesh conjunctive), so a word written so in one sentence is not
+    written so in another place on that account (#292)."""
+    if profile is None:
+        return set()
+    spell: Any = profile.spell
+    if layer is not None:
+        spell = next((a.spell for a in profile.annotations or [] if str(a.id) == layer), None)
+    if spell is None:
+        return set()
+    out: set[str] = set()
+    for rule in cast(list[Any], spell.rules):
+        if rule.at is not None:
+            out.update(str(a.id) for a in cast(list[Any], rule.alternatives or []))
+    return out
+
+
 def course_pairs(
     texts: Mapping[str, Sequence[tuple[str, str]]],
 ) -> set[tuple[str | None, str | None]]:
@@ -619,7 +640,11 @@ def compose(
             readings = tuple(sorted((latin[x], r) for x, r in site.readings if x in latin))
             key = written_key(site.merged or site.written, was.get(id(site), check.form))
             site_key[id(site)] = key
-            course.setdefault(key, Counter())[(site.surface, readings)] += 1
+            # A token read in a context (hbo's pause, a maqaf's bound reading) is written for that
+            # place: never copied to another (#292). A word put in such a place is realised there
+            # (below).
+            if not site.context:
+                course.setdefault(key, Counter())[(site.surface, readings)] += 1
 
     def key_of(site: Site) -> tuple[str, ...]:
         return site_key.get(id(site), lexeme_key(site.merged or site.written))
@@ -704,6 +729,8 @@ def compose(
     beside: set[str] = beside_ids(profiles.get(orth)) if spells_orth else set()
     pairs: set[tuple[str | None, str | None]] = course_pairs(texts) if beside else set()
     layer = (pointed or {}).get(orth)
+    edge: set[str] = edge_ids(profiles.get(orth), layer) if spells_orth else set()
+    edge_pairs = pairs if pairs or not edge else course_pairs(texts)
     # Each changed word spelled in the orthography and in each Latin orthography its readings are.
     pending: list[
         tuple[
@@ -718,9 +745,43 @@ def compose(
         ]
     ] = []
     spells: list[dict[str, Any]] = []
-    for (f, n, ask), result in zip(asks, swapped, strict=True):
+    # A word put in a place the course reads in a context (hbo's pause at a verse's end) is
+    # realised in that context (core `realise-token`, its `context`), as the course's token there
+    # was (#292); a word the rules do not realise there is not put in.
+    contextual: list[tuple[int, int, dict[str, Any]]] = []
+    for k, ((f, put_at, _ask), result) in enumerate(zip(asks, swapped, strict=True)):
+        for j, swap in enumerate(result["value"] if result["ok"] else []):
+            for w in swap["words"]:
+                site = f.sites[int(w["n"]) - 1]
+                if site.context and (w["added"] or w["removed"] or int(w["n"]) == put_at):
+                    contextual.append((k, j, w))
+    in_context = cli.batch(
+        [
+            {
+                "op": "realise-token",
+                **source,
+                "lexemes": w["lexemes"],
+                "spellings": False,
+                "context": list(asks[k][0].sites[int(w["n"]) - 1].context),
+            }
+            for k, _j, w in contextual
+        ]
+    )
+    refused: set[tuple[int, int]] = set()
+    for (k, j, w), r in zip(contextual, in_context, strict=True):
+        value = cast(dict[str, Any], r["value"]) if r["ok"] else {}
+        if "form" not in value or value.get("missing"):
+            refused.add((k, j))
+        else:
+            w["realisation"] = {**w["realisation"], "form": value["form"]}
+    for k, ((f, n, ask), result) in enumerate(zip(asks, swapped, strict=True)):
         if not result["ok"]:
             continue
+        if refused:
+            result = {
+                **result,
+                "value": [x for j, x in enumerate(result["value"]) if (k, j) not in refused],
+            }
         base = next(
             (str(w["lexeme"]) for w in word_of(n, f.sites[n - 1])["lexemes"] if w.get("base")),
             str(word_of(n, f.sites[n - 1])["lexemes"][0]["lexeme"]),
@@ -806,6 +867,7 @@ def compose(
             surface: str | None = None
             ways: set[str] = set()
             took: list[tuple[str, dict[str, str]]] = []
+            got: dict[str, Any] = {"alternatives": []}
             if spells_orth:
                 got = next(spelled)
                 ways = {str(got["spelling"]), *(str(x["spelling"]) for x in got["alternatives"])}
@@ -819,6 +881,27 @@ def compose(
                     ]
             readings = {latin[lat]: str(next(spelled)["spelling"]) for lat in latin}
             writes = course.get(written_key(w["lexemes"], str(w["realisation"]["form"])))
+            if writes and edge and surface is not None:
+                # A way the course wrote for its neighbour there (an alternative at the word's
+                # edge: hbo's בָאת after a vowel) is the way here only where the course writes it
+                # after what stands before it here; else core's spelling, or another way the
+                # course writes (#292).
+                alternatives = cast(list[dict[str, Any]], got["alternatives"])
+                edged = {str(x["spelling"]) for x in alternatives if _by(edge, x)} - {surface}
+                order = _stream(texts[f.item], len(f.sites)) or []
+                at = order.index(int(w["n"])) if int(w["n"]) in order else -1
+                ahead = order[at - 1] if at > 0 else None
+                prev = f.sites[ahead - 1].surface if isinstance(ahead, int) else ahead
+                writes = (
+                    Counter(
+                        {
+                            x: c
+                            for x, c in writes.items()
+                            if x[0] not in edged or (prev, x[0]) in edge_pairs
+                        }
+                    )
+                    or None
+                )
             k = int(w["n"])
             replaced_site = f.sites[k - 1]
             old = replaced_site.surface
@@ -842,7 +925,7 @@ def compose(
                 elif surface is not None:
                     old = surface
             if writes:
-                (way, pinned), _ = _cased(writes, old)
+                (way, pinned), _ = _cased(writes, old, surface)
                 capital = way[:1] != way[:1].lower()
                 # The course writes it only capitalized, as a sentence's first word, where core
                 # spells it in lower case: in place of a word in lower case it is core's spelling
