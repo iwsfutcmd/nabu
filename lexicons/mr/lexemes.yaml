@@ -466,6 +466,8 @@ lexemes:
   notes: {en: 'घोडे, शाळा, खुर्च्या, घरे, केळी, बहिणी; a masculine in a consonant stays as it is (देव, मित्र). मोठे घोडे, मोठ्या शाळा, मोठी घरे. Deshpande & Salpekar (1991); Pandharipande (2007). REVIEW.'}
   allomorphs:
   - {none: true, after: {pos: NOUN, class: mass}}  # REVIEW: no plural (Dhongade & Wali 2009, p. 41)
+  - {form: e, after: {class: invariable, endsIn: '{C}', own: {Gender: Neut}}}  # REVIEW: a neuter loanword in a consonant takes the neuter's -े as any neuter in a consonant (ऑफिसे, स्टेशने; घरे: Dhongade & Wali 2009, p. 42)
+  - {form: '', free: true, after: {class: invariable, endsIn: '{C}', own: {Gender: Neut}}}  # REVIEW: bare in speech (दोन ऑफिस), accepted beside it
   - {form: '', after: {class: invariable}}
   - {form: e, after: {pos: ADJ, feats: {Gender: Masc}}}
   - {form: e, after: {pos: DET, feats: {Gender: Masc}}}
@@ -1355,6 +1357,8 @@ lexemes:
   gloss: {en: 'the oblique, one: the form before a postposition'}
   notes: {en: 'घोड्या-, शाळे-, खुर्ची-, घरा-, केळ्या-: घोड्याला, शाळेत, खुर्चीवर, घरात. An adjective takes -या in every gender: मोठ्या घरात, मोठ्या शाळेत. Deshpande & Salpekar (1991). REVIEW.'}
   allomorphs:
+  - {form: ā, after: {class: invariable, endsIn: '{C}', with: ['lexeme:ta']}}  # REVIEW: an English loanword in a consonant takes -आ before -त alone (ऑफिसात, कॉलेजात: Dhongade & Wali 2009, p. 304), never before another postposition (ऑफिसला, p. 137)
+  - {form: ā, after: {class: invariable, endsIn: '{C}', with: ['lexeme:tun']}}  # REVIEW: -तून is -त + -ऊन: स्टेशनातून as स्टेशनात
   - {form: '', after: {class: invariable}}
   - {form: _yā, after: {pos: ADJ}}
   - {form: _yā, after: {pos: DET}}

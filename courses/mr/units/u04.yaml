@@ -954,10 +954,12 @@ sentences:
   gate: true
   forms:
     mr-Deva/standard:
-      text: इथे दोन स्टेशन आहेत.
-      tokens: [{surface: इथे, lexeme: ithe, readings: {marathi-transcription: ithe}}, {surface: दोन, lexeme: don, readings: {marathi-transcription: don}}, {surface: स्टेशन, lexemes: [{lexeme: station, base: true},
-            {lexeme: dir.pl}], readings: {marathi-transcription: sṭeśan}}, {surface: आहेत, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3pl}], readings: {marathi-transcription: āhet}}]
-      reverse: इथे दोन स्टेशन आहेत.
+      text: इथे दोन स्टेशने आहेत.
+      tokens: [{surface: इथे, lexeme: ithe, readings: {marathi-transcription: ithe}}, {surface: दोन, lexeme: don, readings: {marathi-transcription: don}}, {surface: स्टेशने, lexemes: [{lexeme: station, base: true},
+            {lexeme: dir.pl}], readings: {marathi-transcription: sṭeśane}}, {surface: आहेत, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3pl}], readings: {marathi-transcription: āhet}}]
+      reverse: |-
+        इथे दोन स्टेशने आहेत.
+        इथे दोन स्टेशन आहेत.
   translations:
     en: (There are two stations here|Two stations are here).
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -1299,11 +1301,11 @@ sentences:
   gate: true
   forms:
     mr-Deva/standard:
-      text: राहुल स्टेशनतून येतो.
-      tokens: [{surface: राहुल, lexemes: [{lexeme: rahul, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: rāhul}}, {surface: स्टेशनतून, lexemes: [{lexeme: station, surface: स्टेशन, base: true},
-            {lexeme: obl.sg}, {lexeme: tun, surface: तून}], readings: {marathi-transcription: sṭeśantūn}}, {surface: येतो, lexemes: [{lexeme: ye, base: true}, {lexeme: prs}, {lexeme: m}, {lexeme: 3sg}],
+      text: राहुल स्टेशनातून येतो.
+      tokens: [{surface: राहुल, lexemes: [{lexeme: rahul, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: rāhul}}, {surface: स्टेशनातून, lexemes: [{lexeme: station, surface: स्टेशना, base: true},
+            {lexeme: obl.sg}, {lexeme: tun, surface: तून}], readings: {marathi-transcription: sṭeśanātūn}}, {surface: येतो, lexemes: [{lexeme: ye, base: true}, {lexeme: prs}, {lexeme: m}, {lexeme: 3sg}],
           readings: {marathi-transcription: yeto}}]
-      reverse: राहुल स्टेशनतून येतो.
+      reverse: राहुल स्टेशनातून येतो.
   translations:
     en: (Rahul comes from the station|Rahul is coming from the station).
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}

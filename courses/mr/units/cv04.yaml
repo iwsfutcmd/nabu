@@ -763,10 +763,12 @@ sentences:
   gate: true
   forms:
     mr-Deva/standard:
-      text: इथे दोन ऑफिस आहेत.
-      tokens: [{surface: इथे, lexeme: ithe, readings: {marathi-transcription: ithe}}, {surface: दोन, lexeme: don, readings: {marathi-transcription: don}}, {surface: ऑफिस, lexemes: [{lexeme: ophis, base: true},
-            {lexeme: dir.pl}], readings: {marathi-transcription: ôphis}}, {surface: आहेत, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3pl}], readings: {marathi-transcription: āhet}}]
-      reverse: इथे दोन ऑफिस आहेत.
+      text: इथे दोन ऑफिसे आहेत.
+      tokens: [{surface: इथे, lexeme: ithe, readings: {marathi-transcription: ithe}}, {surface: दोन, lexeme: don, readings: {marathi-transcription: don}}, {surface: ऑफिसे, lexemes: [{lexeme: ophis, base: true},
+            {lexeme: dir.pl}], readings: {marathi-transcription: ôphise}}, {surface: आहेत, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3pl}], readings: {marathi-transcription: āhet}}]
+      reverse: |-
+        इथे दोन ऑफिसे आहेत.
+        इथे दोन ऑफिस आहेत.
   translations:
     en: (There are two offices here|Two offices are here).
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
