@@ -961,6 +961,43 @@ sentences:
   provenance:
     author: llm:claude@apc-gates-v3
     status: draft
+- id: s.cv07.139
+  node: apc.cv07.rain
+  forms:
+    apc-Arab/standard:
+      text: الطاولة مأخودة.
+      tokens: [{surface: الطاولة, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: tawle, surface: طاولة, base: true, n: 2}, {lexeme: sg}]}, {surface: مأخودة, lexemes: [{lexeme: akhad, base: true}, {lexeme: ptcp}, {lexeme: fs}, {lexeme: pass}]}]
+      reverse: الطاولة مأخودة
+    apc-Latn/arabizi:
+      text: el tawle ma2khude.
+      tokens: [{surface: el, lexeme: el, n: 1, head: 2, rel: det}, {surface: tawle, lexemes: [{lexeme: tawle, base: true, n: 2}, {lexeme: sg}]}, {surface: ma2khude, lexemes: [{lexeme: akhad, base: true}, {lexeme: ptcp}, {lexeme: fs}, {lexeme: pass}]}]
+      reverse: el tawle ma2khude
+  translations:
+    en: |-
+      The table is taken.
+      The table's taken.
+  provenance:
+    author: llm:claude@apc-345-hamza-v1
+    status: draft
+- id: s.cv07.140
+  node: apc.cv07.village
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: المنقوشة مأكولة؟
+      tokens: [{surface: المنقوشة, lexemes: [{lexeme: el, surface: ال}, {lexeme: man2oushe, surface: منقوشة, base: true}, {lexeme: sg}]}, {surface: مأكولة, lexemes: [{lexeme: akal, surface: مأكول, base: true},
+            {lexeme: ptcp}, {lexeme: fs, surface: ة}, {lexeme: pass}], vocalized: مَأْكولِة}]
+      reverse: المنقوشة مأكولة
+    apc-Latn/arabizi:
+      text: el man2oushe ma2kule?
+      tokens: [{surface: el, lexeme: el}, {surface: man2oushe, lexemes: [{lexeme: man2oushe, base: true}, {lexeme: sg}]}, {surface: ma2kule, lexemes: [{lexeme: akal, surface: ma2kule, base: true}, {lexeme: fs},
+            {lexeme: ptcp}, {lexeme: pass}]}]
+      reverse: el man2oushe ma2kule
+  translations:
+    en: (Has|Is) the man'oushe (been )?eaten?
+  provenance:
+    author: llm:claude@apc-345-gates-v1
+    status: draft
 stories:
 - id: apc.story.cv07
   node: apc.cv07.story

@@ -304,7 +304,7 @@ export type FeatureValueId = string;
  */
 export type ConceptId = string;
 /**
- * In a phrase, the word may be left out where its host still marks one of its values (pro-drop: chg's subject pronoun beside a verb or a copula that says its person, Schluessel 2018 S 4.3.3; never beside a predicate that marks nothing: män bay). Read by core `phraseVariants`, the accept sets' variants. With `where`, only where the word has those values; with `at`, only where it stands on that side of its host (bar: du and es after their verb, whose -sch and -ts say the person, Weiß 1998 pp. 116–133; never i, er, sie, and never a du before its verb, which would be topic drop, pp. 58–60); with `notBefore`, never where the word after it has all the values of one of them (sk: never before the reflexive sa or si or the conditional's by, which stand second and would open the clause: ja sa volám, never sa volám; on by chcel, never by chcel).
+ * In a phrase, the word may be left out where its host still marks one of its values (pro-drop: chg's subject pronoun beside a verb or a copula that says its person, Schluessel 2018 S 4.3.3; never beside a predicate that marks nothing: män bay). Read by core `phraseVariants`, the accept sets' variants. With `where`, only where the word has those values, or those of one of a list of them (mr: a personal pronoun, or the distal तो, ती, ते, Dhongade & Wali 2009 §3.2.1.3, §6.4; never the proximal हा, which says this one); with `at`, only where it stands on that side of its host (bar: du and es after their verb, whose -sch and -ts say the person, Weiß 1998 pp. 116–133; never i, er, sie, and never a du before its verb, which would be topic drop, pp. 58–60); with `notBefore`, never where the word after it has all the values of one of them (sk: never before the reflexive sa or si or the conditional's by, which stand second and would open the clause: ja sa volám, never sa volám; on by chcel, never by chcel).
  *
  * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
  * via the `definition` "Drop".
@@ -312,7 +312,7 @@ export type ConceptId = string;
 export type Drop =
   | true
   | {
-      readonly where?: UdFeatures1;
+      readonly where?: UdFeatures1 | readonly UdFeatures1[];
       readonly at?: "before" | "after";
       /**
        * @minItems 1
@@ -985,7 +985,7 @@ export type OrthographyId4 = string & { readonly __brand: "OrthographyId" };
  * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
  * via the `definition` "ReportSubmission".
  */
-export type ReportSubmission = CorrectionSubmission | AnswerSubmission;
+export type ReportSubmission = CorrectionSubmission | AnswerSubmission | FeedbackSubmission;
 /**
  * A knowledge-component id: its kind (§7.1), a colon, and an authored slug.
  *
@@ -1255,6 +1255,7 @@ export interface NabuSchemaIndex {
   readonly ReportSubmission: ReportSubmission;
   readonly CorrectionSubmission: CorrectionSubmission;
   readonly AnswerSubmission: AnswerSubmission;
+  readonly FeedbackSubmission: FeedbackSubmission;
   readonly SignOffs: SignOffs;
   readonly SignOff: SignOff;
   readonly TaggedText: TaggedText;
@@ -7632,7 +7633,7 @@ export interface Tone {
   readonly template: readonly number[];
 }
 /**
- * What the app sends to the report intake (ADR 0055) when a learner reports a problem: a sentence or story line they corrected (sentence_reported), or an answer they say should have been accepted or wrong (answer_reported). It carries no device, user or session id, and only the local date. A scheduled job files each report as a GitHub issue.
+ * What the app sends to the report intake (ADR 0055) when a learner reports a problem: a sentence or story line they corrected (sentence_reported), or an answer they say should have been accepted or wrong (answer_reported); or feedback about the app or a course as a whole (ADR 0182). It carries no device, user or session id, and only the local date. A scheduled job files each report as a GitHub issue.
  *
  * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
  * via the `definition` "Reports".
@@ -7701,6 +7702,44 @@ export interface AnswerSubmission {
    */
   readonly text: string;
   readonly note?: string;
+  /**
+   * The learner's local date.
+   */
+  readonly reportedOn: string;
+}
+/**
+ * Feedback about the app or a course as a whole, not one card (ADR 0182): a bug, an idea, the course's content, or anything else. It is no learner event: it is sent as written and kept nowhere on the device once sent.
+ *
+ * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
+ * via the `definition` "FeedbackSubmission".
+ */
+export interface FeedbackSubmission {
+  readonly v: 1;
+  readonly kind: "feedback";
+  /**
+   * A random id (no time in it): a retried submission is the same document.
+   */
+  readonly id: string;
+  /**
+   * What the feedback is about, as the learner chose: a problem with the app (bug), a wish (idea), a course's content (content), or anything else (other).
+   */
+  readonly topic: "bug" | "idea" | "content" | "other";
+  /**
+   * What the learner wrote, in any language.
+   */
+  readonly text: string;
+  /**
+   * The interface's locale (BCP 47), so a reviewer knows the language the learner saw.
+   */
+  readonly ui: string;
+  /**
+   * The app's build, for a bug.
+   */
+  readonly build?: string;
+  /**
+   * The course it is about, if the learner said.
+   */
+  readonly course?: string;
   /**
    * The learner's local date.
    */

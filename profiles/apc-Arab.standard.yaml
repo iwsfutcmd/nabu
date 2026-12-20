@@ -88,6 +88,9 @@ correspondences: []
 spell:
   from: lexical
   rules:
+    # REVIEW: a hamza with no vowel after a fatha sits on alef (the owner, 2026-12-20, #345: مأخود, مأكول), the
+    # standard seat, as the course writes أ elsewhere; read off the vowels beside it, never a list of words.
+    - {find: "ء", after: "\u064E", before: "\u0652", to: "أ"}
     - {find: "[\u064B-\u0652\u065C\u065D\u06DF]", to: ""}
     - {find: "[گپڤ]", map: {"گ": "ك", "پ": "ب", "ڤ": "ف"}}
     - {find: " ", after: "^و", to: ""}  # the conjunction w is written onto the word after it (أهلا وسهلا)
@@ -104,6 +107,8 @@ annotations:
       sets:
         T: "[ءأ-ئبث-غف-ويپڤگ]"   # a consonant, not ت
       rules:
+        # REVIEW: a hamza with no vowel after a fatha sits on alef, as in the unmarked spelling (#345: مَأْخود).
+        - {find: "ء", after: "\u064E", before: "\u0652", to: "أ"}
         # REVIEW: the name of God at a word's end has no marks (والله، الحمدلله: the course); a final short e after a
         # doubled letter is not written (هُوّ، هِيّ، هِنّ: the course; the voices say it).
         - {find: "ل\u0652ل\u064Eه\u06DF", at: end, to: "لله"}
@@ -125,6 +130,9 @@ annotations:
         - {find: "آ\u065C", to: "آ"}
         # The fathatan after its alef seat (شُكْراً).
         - {find: "\u064Bا", to: "ا\u064B"}
+        # REVIEW (#313): a vowel ending after a final long a is said with it and not marked: the alif keeps no mark
+        # (غَداه, ghada + -o; مَساي, masa + -i), and the fatha before it then goes as before any length alif.
+        - {find: "{V}", after: "[\u064E\u065C]ا", to: ""}
         # A consonant before its length letter carries no sign: long e and o are not told from long a, i and u.
         - {find: "[\u064E\u065C]", before: "({L}\u06DF)*ا({L}|$)", to: ""}  # not before the article's silent alef: عَالبيت, هَالجِمْعَة (the course)
         - {find: "\u064E", before: "({L}\u06DF)*ى", to: ""}
