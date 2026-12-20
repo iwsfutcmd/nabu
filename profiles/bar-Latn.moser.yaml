@@ -67,6 +67,9 @@ layout: { vertical: none }
 input:
   keyboard: cldr-kbd:de
 # What the speech service scores (ADR 0116): nothing. Whisper writes Standard German, never the dialect; speaking is
-# self-rated (tier 0).
+# self-rated (tier 0). REVIEW: eSpeak NG has no Bavarian, and CLDR gives bar no macrolanguage to fall back on. Its
+# German reads Moser's letters near enough to time the clips' words by forced alignment (`nabu audio align`, #334),
+# never to score a learner's phones (as jv's profile takes Indonesian).
 speech:
   tiers: []
+  phones: { voice: de }
