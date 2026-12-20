@@ -6,6 +6,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from nabu.compiler import stamp
+from nabu.paths import REPO
 
 
 def course_in(root: Path) -> tuple[Path, Path]:
@@ -53,3 +54,44 @@ def test_a_bundle_is_current_only_with_its_manifest_and_digest(tmp_path: Path) -
     (out / "manifest.json").write_text("{}", encoding="utf-8")
     assert stamp.is_current(out, "abc")
     assert not stamp.is_current(out, "abd")
+
+
+def test_the_pipeline_code_is_what_nabu_build_imports(tmp_path: Path) -> None:
+    src = tmp_path / "src"
+    nabu = src / "nabu"
+    (nabu / "compiler").mkdir(parents=True)
+    files = {
+        "__init__.py": "",
+        "cli.py": (
+            "import typer\nfrom nabu import paths\n\n"
+            "def build():\n    from nabu.compiler import compile_course\n\n"
+            "def gates():\n    from nabu import gate_builder\n"
+        ),
+        "paths.py": "",
+        "gate_builder.py": "",
+        "plugin.py": "",
+        "unused.py": "",
+        "compiler/__init__.py": "from .build import compile_course\n",
+        "compiler/build.py": "def compile_course():\n    from nabu import plugin\n",
+    }
+    for name, text in files.items():
+        (nabu / name).write_text(text, encoding="utf-8")
+    found = {p.relative_to(nabu).as_posix() for p in stamp.pipeline_files(src)}
+    assert found == {
+        "__init__.py",
+        "cli.py",
+        "paths.py",
+        "plugin.py",
+        "compiler/__init__.py",
+        "compiler/build.py",
+    }, "another command's imports and unimported modules are no input"
+
+
+def test_the_repository_s_build_reaches_the_compiler_but_not_the_gate_builder() -> None:
+    found = {p.relative_to(REPO).as_posix() for p in stamp.pipeline_files()}
+    assert "pipeline/src/nabu/compiler/build.py" in found
+    assert "pipeline/src/nabu/schemes.py" in found
+    assert "pipeline/src/nabu/gate_builder.py" not in found
+    core = {p.relative_to(REPO).as_posix() for p in stamp.core_files()}
+    assert "packages/core-cli/src/main.ts" in core
+    assert "packages/core/src/lexicon/realise.ts" in core
