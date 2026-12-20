@@ -4285,7 +4285,7 @@ class Tone(BaseModel):
 
 class Reports(BaseModel):
     """
-    What the app sends to the report intake (ADR 0055) when a learner reports a problem: a sentence or story line they corrected (sentence_reported), or an answer they say should have been accepted or wrong (answer_reported). It carries no device, user or session id, and only the local date. A scheduled job files each report as a GitHub issue.
+    What the app sends to the report intake (ADR 0055) when a learner reports a problem: a sentence or story line they corrected (sentence_reported), or an answer they say should have been accepted or wrong (answer_reported); or feedback about the app or a course as a whole (ADR 0182). It carries no device, user or session id, and only the local date. A scheduled job files each report as a GitHub issue.
     """
 
     model_config = ConfigDict(
@@ -4378,6 +4378,59 @@ class AnswerSubmission(BaseModel):
         Field(description="The answer as the learner settled it.", max_length=1000, min_length=1),
     ]
     note: Annotated[str | None, Field(max_length=500)] = None
+    reportedOn: Annotated[
+        str, Field(description="The learner's local date.", pattern="^\\d{4}-\\d{2}-\\d{2}$")
+    ]
+
+
+class FeedbackSubmission(BaseModel):
+    """
+    Feedback about the app or a course as a whole, not one card (ADR 0182): a bug, an idea, the course's content, or anything else. It is no learner event: it is sent as written and kept nowhere on the device once sent.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    v: Literal[1]
+    kind: Literal["feedback"]
+    id: Annotated[
+        str,
+        Field(
+            description="A random id (no time in it): a retried submission is the same document.",
+            pattern="^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+        ),
+    ]
+    topic: Annotated[
+        Literal["bug", "idea", "content", "other"],
+        Field(
+            description="What the feedback is about, as the learner chose: a problem with the app (bug), a wish (idea), a course's content (content), or anything else (other)."
+        ),
+    ]
+    text: Annotated[
+        str,
+        Field(
+            description="What the learner wrote, in any language.", max_length=2000, min_length=1
+        ),
+    ]
+    ui: Annotated[
+        str,
+        Field(
+            description="The interface's locale (BCP 47), so a reviewer knows the language the learner saw.",
+            max_length=35,
+            pattern="^[A-Za-z0-9]{2,8}(-[A-Za-z0-9]{1,8})*$",
+        ),
+    ]
+    build: Annotated[
+        str | None, Field(description="The app's build, for a bug.", max_length=64, min_length=1)
+    ] = None
+    course: Annotated[
+        str | None,
+        Field(
+            description="The course it is about, if the learner said.",
+            pattern="^[a-z0-9]+([.-][a-z0-9]+)*$",
+        ),
+    ] = None
     reportedOn: Annotated[
         str, Field(description="The learner's local date.", pattern="^\\d{4}-\\d{2}-\\d{2}$")
     ]
@@ -7237,7 +7290,7 @@ class Tones(BaseModel):
 
 
 type ReportSubmission = Annotated[
-    CorrectionSubmission | AnswerSubmission, Field(title="ReportSubmission")
+    CorrectionSubmission | AnswerSubmission | FeedbackSubmission, Field(title="ReportSubmission")
 ]
 
 
