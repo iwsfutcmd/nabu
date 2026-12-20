@@ -180,6 +180,8 @@ def test_a_course_writing_its_points_builds_pointed_words_and_a_plain_reverse(
     res = gb.build(spec, src, words, gb.placing(c, atoms), c.lang, None)
     assert not res.refused, res.refused
     form = res.built[0].sentence["forms"]["hbo-Hebr/tiberian"]
+    # Issue #370: every word pins a reading, a new one drafted from its points (pointing.py).
+    assert [t["readings"]["tiberian"] for t in form["tokens"]] == ["hāʾāḏām", "šāmaʿ"]
     assert (
         form["text"]
         == "\u05d4\u05b8\u05d0\u05b8\u05d3\u05b8\u05dd \u05e9\u05b8\u05c1\u05de\u05b7\u05e2\u05c3"
@@ -205,6 +207,41 @@ def test_a_course_writing_its_points_builds_pointed_words_and_a_plain_reverse(
     out = again.built[0].sentence["forms"]["hbo-Hebr/tiberian"]
     assert out["text"] == form["text"]
     assert all(t.get("readings", {}).get("tiberian") != "x" for t in out["tokens"])
+
+
+def test_hbo_reverse_is_the_text_s_letters_and_a_bound_reading_follows_the_maqaf(
+    core_cli: CoreCli, tmp_path: Path
+) -> None:
+    """Issue #370: כִּי, which the course writes bound (kî-, before a maqaf), is read unbound where
+    no maqaf follows it; אֶת, which the profile binds, keeps its bound reading. A reverse set is
+    the text's letters: a word the course writes defectively (אֲדֹנִי) is never spelled plene."""
+    from nabu import gate_builder as gb
+    from nabu.atoms import report, scheme_relations
+    from nabu.gates_cli import _compile  # pyright: ignore[reportPrivateUsage]
+
+    course = trimmed_copy("hbo", tmp_path, HBO_UNITS, audio=False, cli=core_cli)
+    _, c = _compile(course, core_cli, PROFILES)
+    assert c.tokens is not None and c.lang is not None
+    atoms = c.atoms or report("hbo", c.tokens, c.units, c.lexicon, core_cli, *scheme_relations())
+    src = gb.read_course(course, c, PROFILES)
+    words = gb.Words(core_cli, c.lang, PROFILES, src)
+    spec = gb.parse_spec(
+        "author: llm:test@gate-builder\nunit: u03-where-are-you\n"
+        "ki adam+sg+ha shama+qatal+perf-3ms et or+sg+ha . | For the man heard the light.\n"
+    )
+    res = gb.build(spec, src, words, gb.placing(c, atoms), c.lang, None)
+    assert not res.refused, res.refused
+    form = res.built[0].sentence["forms"]["hbo-Hebr/tiberian"]
+    readings = [t["readings"]["tiberian"] for t in form["tokens"]]
+    assert readings[0] == "kî" and readings[3] == "ʾeṯ-"
+    assert form["text"].startswith("\u05db\u05b4\u05bc\u05d9 ")
+    hbo = PROFILES["hbo-Hebr/tiberian"]
+    adoni = "\u05d0\u05b2\u05d3\u05b9\u05e0\u05b4\u05d9"
+    token = gb.Token(
+        {"hbo-Hebr/tiberian": {"surface": adoni}}, [], [], {}, plain={"hbo-Hebr/tiberian": "x"}
+    )
+    line = gb.reversed_line(hbo, "hbo-Hebr/tiberian", _words("."), [token])
+    assert line == "\u05d0\u05d3\u05e0\u05d9\u05c3"
 
 
 HBO_UNITS = [
@@ -467,6 +504,30 @@ def test_a_proclitic_joins_its_word_where_the_orthography_writes_it_so(tmp_path:
     assert "بالضيعة في تلج. | bel day3a fi talj." in out.output
     assert "في تلج عالجبل. | fi talj 3al jabal." in out.output
     assert "ببيروت في تلج. | b Beirut fi talj." in out.output
+
+
+def test_a_word_takes_its_next_word_s_allomorph_and_one_out_of_its_script_is_refused(
+    tmp_path: Path,
+) -> None:
+    """Issue #374, on apc (nothing written): a word is realised before the word after it (an
+    allomorph's `before`: tna3shar before a noun, tna3sh alone), and a word core spells with a
+    joining carrier first (wesel's command, ـوصلوا), which the paradigms do not ship, refuses its
+    line."""
+    course = Path(__file__).parents[2] / "courses" / "apc"
+    spec = tmp_path / "spec.txt"
+    spec.write_text(
+        "track: closed-first\nauthor: llm:test@gate-builder\n"
+        "fi tna3sh+ta3sh dafter+sg | There are twelve notebooks.\n"
+        "fi tna3sh+ta3sh | There are twelve.\n"
+        "wesel+imp+pl.verb | Arrive!\n",
+        encoding="utf-8",
+    )
+    out = CliRunner().invoke(app, ["gates", "build", str(course), str(spec)])
+    assert out.exit_code == 1, out.output
+    assert "| fi tna3shar daftar. |" in out.output
+    assert "| fi tna3sh. |" in out.output
+    assert "line 5: wesel+imp+pl.verb: apc-Arab/standard spells it" in out.output
+    assert "2 built, 1 refused" in out.output
 
 
 def test_a_word_takes_the_variations_its_neighbours_ask_for_earlier_first() -> None:
