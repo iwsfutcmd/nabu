@@ -11,8 +11,10 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lex
   voicing and v said as u as sound-alike spellings (REVIEW); d t n l that stay hard before e or i (teraz, ten) are its cost.
 - Lexemes as es's: aspect partners are two lexemes, each storing `Aspect` (robiť / urobiť); a perfective's present
   says the future (its label's note); reflexives cited with their clitic (`volať-sa`, spelled `volať sa`); a
-  pronoun is one lexeme with every form (ja: mňa, ma, mi, mne, mnou); vocalized prepositions are spelled variants
-  (v, vo). A masculine noun stores its animacy (no ending gives it); animals decline as things in the plural.
+  pronoun is one lexeme with every form (ja: mňa, ma, mi, mne, mnou). After a preposition a personal pronoun's token
+  chooses `PrepCase: Pre` (UD's; #363): on's, ona's and ono's n- forms (k nemu, pre ňu), ja's and ty's long forms
+  (ku mne, pre teba), never a clitic. Vocalized prepositions (so, zo, vo, ku, odo …) are the profile's `beside`
+  spellings, chosen by the next word (`writing.beside`: before s z š ž, v f, k g, and ja's mne, mňa, mnou). REVIEW. A masculine noun stores its animacy (no ending gives it); animals decline as things in the plural.
 - A token's values are as es's (brought by lexemes since sk merges: Merging lexemes notes): a noun's case and
   number; an agreeing word's gender, case, number and, in the masculine, animacy. Comparatives and superlatives are the adjective's (or adverb's) forms (`Degree`); the passive
   participle is its verb's, declined (`VerbForm: Part, Voice: Pass` with the agreement); `by` is AUX
@@ -32,7 +34,7 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lex
 - Gate pools (#87): `llm:claude@sk-gates-v1`, written by `nabu gates build` from the library's specs
   (`nabu/notes/sk/gates/`: README, gen.py, closed.py, words.py, dump.py, sk.txt, extra*.txt). Rebuild with `nabu gates
   unwrite ... --author llm:claude@sk-gates-v1` and then build again. The specs are the source, not the gate YAML.
-  The 118 targets no gate reaches yet are on #366. Pronouns after prepositions wait for #363.
+  The targets no gate reaches yet are on #366. Pronouns after prepositions take `@PrepCase=Pre` in the specs.
 
 ## Closed-first track
 - sk's closed-first track: units/cf01-cf12 and cv01-cv08; docs/rules/sk-closed.md lists every closed lexeme with
