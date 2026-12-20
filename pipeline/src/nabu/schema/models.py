@@ -1829,6 +1829,17 @@ class GlossLabels1(BaseModel):
     why: Annotated[str, Field(min_length=1)]
 
 
+class SemanticClasses(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    gloss: Annotated[
+        dict[str, GlossAdditionalProperty],
+        Field(description="What the class holds, by support language.", min_length=1),
+    ]
+
+
 class ClosedClasses(BaseModel):
     """
     Which lexemes are closed-class (ADR 0162): those of these parts of speech, every bound lexeme (`realises`), and those named in `also` (copulas, have, modals, light verbs, pronominal adverbs: the owner's choice per language), less those in `except`. A closed-first track teaches them before its vocabulary phase.
@@ -3077,6 +3088,51 @@ class GoalSetV1(BaseModel):
     ]
 
 
+type Lack2 = Annotated[str, Field(pattern="^[A-Z][A-Za-z0-9]*(\\[[a-z0-9]+\\])?$")]
+
+
+class FrameSlot(BaseModel):
+    """
+    One slot of a head's frame (ADR 0186): who stands in it (`pos`, `at`), what it must have or lack of its own to be grammatical (`has`, `lacks`), whether the clause needs it (`required`), and the semantic classes that make sense in it (`expects`).
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    pos: Annotated[
+        list[PartOfSpeech] | None,
+        Field(description="The parts of speech that stand in it; absent, any.", min_length=1),
+    ] = None
+    at: Annotated[
+        Literal["before", "after"] | None,
+        Field(description="Where it stands, before or after its head; absent, either."),
+    ] = None
+    has: Annotated[
+        UdFeatures | None,
+        Field(
+            description="Values of its own the word in it must have (grammatical: animacy where the language marks it)."
+        ),
+    ] = None
+    lacks: Annotated[
+        list[Lack2] | None,
+        Field(
+            description="Features the word in it must have no value of its own for.", min_length=1
+        ),
+    ] = None
+    required: Annotated[
+        Literal[True] | None,
+        Field(description="The clause is ungrammatical without it (*The man sent.)."),
+    ] = None
+    expects: Annotated[
+        list[Slug] | None,
+        Field(
+            description="The semantic classes that make sense in it (its language's `semanticClasses`): a word with classes, none of them these, is absurd there, never refused.",
+            min_length=1,
+        ),
+    ] = None
+
+
 type Require = Annotated[str, Field(pattern="^[A-Z][A-Za-z0-9]*(\\[[a-z0-9]+\\])?$")]
 
 
@@ -3219,7 +3275,7 @@ class Logograph(BaseModel):
     reading: Annotated[dict[SchemeId, ReadingAdditionalProperty] | None, Field(min_length=1)] = None
 
 
-type Lack2 = Annotated[str, Field(min_length=1)]
+type Lack3 = Annotated[str, Field(min_length=1)]
 
 
 type SpelledAdditionalPropertyItem = Annotated[str, Field(min_length=1)]
@@ -5018,6 +5074,12 @@ class Swap(BaseModel):
     ]
     replaced: Annotated[LexemeId, Field(description="The lexeme the sentence's word had.")]
     lexeme: Annotated[LexemeId, Field(description="The lexeme put in its place.")]
+    absurd: Annotated[
+        Literal[True] | None,
+        Field(
+            description="Known to be absurd (ADR 0186): the lexeme put in has semantic classes, none of which its head's frame expects in its slot (飲隻雞, drink a chicken). Grammatical all the same; a card says, once answered, that it is deliberately silly. Absent where nothing says so."
+        ),
+    ] = None
 
 
 class BundleTag1(BaseModel):
@@ -5394,7 +5456,7 @@ class SourceToken(BaseModel):
     context: Annotated[
         str | None,
         Field(
-            description="A context that changes how the word is said but not how it is written or what it is (ADR 0135), as the source's accents encode it where the course's text leaves them out: Biblical Hebrew `pause` (a clause's last word, its stress moved: ʾānṓḵî) and `nesiga` (stress drawn back before a stressed syllable: qā́rāʾ láylâ). Words in different contexts may read differently; the reading check compares each context apart.",
+            description="A context that changes how the word is said but not how it is written or what it is (ADR 0135), as the source's accents encode it where the course's text leaves them out: Biblical Hebrew `pause` (a clause's last word, its stress moved: ʾānṓḵî) and `nesiga` (stress drawn back before a stressed syllable: qā́rāʾ láylâ). Words in different contexts may read differently; the reading check compares each context apart. A profile's `writing.beside` may read it where a sense changes how the word is written beside its neighbours: grc `existential` (ἔστι, there is: CGCG 24.34 n. 1; #339).",
             pattern="^[a-z][a-z-]*$",
         ),
     ] = None
@@ -6857,7 +6919,7 @@ class LexemeForm(BaseModel):
     )
     feats: UdFeatures | None = None
     lacks: Annotated[
-        list[Lack2] | None,
+        list[Lack3] | None,
         Field(
             description="Features the cell must have no value for, as a stem's `lacks`: a form of a cell that names no tense never stands in one that does (grc προσέρχομαι's present imperative πρόσιτε, never its aorist's).",
             min_length=1,
@@ -6972,6 +7034,13 @@ class BesideWriting(BaseModel):
         Field(
             description="A regular expression the word's own spelling matches (searched; the word and the pattern both decomposed, NFD: a mark stands apart from its letter).",
             min_length=1,
+        ),
+    ] = None
+    context: Annotated[
+        str | None,
+        Field(
+            description="The word's token carries this `context` (a course token's, or a gate spec word's `~context`): a sense that changes how the word is written beside its neighbours (grc's existential ἔστι, there is: CGCG 24.34 n. 1, 26.10; the owner, 2026-12-20, #339).",
+            pattern="^[a-z][a-z-]*$",
         ),
     ] = None
     previous: BesideWord | None = None
@@ -7477,9 +7546,9 @@ class BundleManifest(BaseModel):
         frozen=True,
     )
     formatVersion: Annotated[
-        Literal[22],
+        Literal[23],
         Field(
-            description="22: 21 with which kind of swap a composed sentence is (its swap's `kind`, grammatical or lexical, ADR 0171: what a release keeps). 21: 20 with the text a quoted story or line comes from (a story's and a line's `source`, a line's `license`: issue #16). 20: 19 with where words are said (the lexicon's `registers`, `varieties` and `scopes`, a lexeme's `scope`: ADR 0177, the gloss dialog). 19: 18 with the speech levels a composed sentence is said in (its `tags`, ADR 0175: an honour swap, ADR 0174's answer 6). 18: 17 with the situations that call for each speech level and how a unit's prompts name one (the manifest's `situations`, a unit's `registerPrompt`, ADR 0175). 17: 16 with the forms a learner mixing speech levels builds (a lexeme's `mixed`, ADR 0175: what grading knows of a word said in no level). 16: 15 with the concept a lexeme stands for (a lexeme's `concept`, ADR 0145: a typed counterpart is the scope label, ADR 0175). 15: 14 with what each lesson sentence writes of the rules (a sentence's `atoms`, ADR 0173: a rule's atom is ready on two hosts). 14: 13 with the gate pool (a unit's `gates`, ADR 0173). 13: 12 with sentences composed by the rules (a unit's `composed`, the manifest's `composed`, ADR 0171). 12: 11 with the gloss line (ADR 0164): a bound lexeme's `label` and a token's `morphs`. 11: 10 with what a lexeme is made of (a lexeme's `madeOf`, ADR 0163: the glossary lists it). 10: 9 with each closed-class lexeme marked (a lexeme's `closed`, ADR 0162 amendment: the grammar words page). 9: 8 with what is learned of a token being lexemes alone (ADR 0159): a sentence's parts are its lexemes and those merged into its bases that can be heard, never a feature value, a base names the zeros no one can hear there (a token's `silent`) and the lexicon each zero (a lexeme's `zero`). 8: 7 with the course's tracks (ADR 0162: the manifest's `tracks`, a unit's `track` and `phase`). 7: 6 with the words of the language taught that a text in another language quotes (a token's `quote`, ADR 0161). 6: 5 with the lexemes merged into each base (a token's `merged`) and making each cell (the lexicon's `merges`: ADR 0159, a typed word read back as lexemes). 5: 4 with the lexicon's cells and principal parts and each lexeme's paradigm (docs/rules-design.md, stage 4). 4: 3 with the profiles' and schemes' statements in place of soundAlike and variants, and each lexeme's leftovers (ADR 0148). 3: 2 with the token kind lexical. 2: lexemes where a bundle had KCs (ADR 0145). An app that does not know the version keeps the bundle it has and asks to be updated."
+            description="23: 22 with valency frames' verdict on a lexical swap (its swap's `absurd`: a noun its slot expects none of the classes of, ADR 0186: the player says so). 22: 21 with which kind of swap a composed sentence is (its swap's `kind`, grammatical or lexical, ADR 0171: what a release keeps). 21: 20 with the text a quoted story or line comes from (a story's and a line's `source`, a line's `license`: issue #16). 20: 19 with where words are said (the lexicon's `registers`, `varieties` and `scopes`, a lexeme's `scope`: ADR 0177, the gloss dialog). 19: 18 with the speech levels a composed sentence is said in (its `tags`, ADR 0175: an honour swap, ADR 0174's answer 6). 18: 17 with the situations that call for each speech level and how a unit's prompts name one (the manifest's `situations`, a unit's `registerPrompt`, ADR 0175). 17: 16 with the forms a learner mixing speech levels builds (a lexeme's `mixed`, ADR 0175: what grading knows of a word said in no level). 16: 15 with the concept a lexeme stands for (a lexeme's `concept`, ADR 0145: a typed counterpart is the scope label, ADR 0175). 15: 14 with what each lesson sentence writes of the rules (a sentence's `atoms`, ADR 0173: a rule's atom is ready on two hosts). 14: 13 with the gate pool (a unit's `gates`, ADR 0173). 13: 12 with sentences composed by the rules (a unit's `composed`, the manifest's `composed`, ADR 0171). 12: 11 with the gloss line (ADR 0164): a bound lexeme's `label` and a token's `morphs`. 11: 10 with what a lexeme is made of (a lexeme's `madeOf`, ADR 0163: the glossary lists it). 10: 9 with each closed-class lexeme marked (a lexeme's `closed`, ADR 0162 amendment: the grammar words page). 9: 8 with what is learned of a token being lexemes alone (ADR 0159): a sentence's parts are its lexemes and those merged into its bases that can be heard, never a feature value, a base names the zeros no one can hear there (a token's `silent`) and the lexicon each zero (a lexeme's `zero`). 8: 7 with the course's tracks (ADR 0162: the manifest's `tracks`, a unit's `track` and `phase`). 7: 6 with the words of the language taught that a text in another language quotes (a token's `quote`, ADR 0161). 6: 5 with the lexemes merged into each base (a token's `merged`) and making each cell (the lexicon's `merges`: ADR 0159, a typed word read back as lexemes). 5: 4 with the lexicon's cells and principal parts and each lexeme's paradigm (docs/rules-design.md, stage 4). 4: 3 with the profiles' and schemes' statements in place of soundAlike and variants, and each lexeme's leftovers (ADR 0148). 3: 2 with the token kind lexical. 2: lexemes where a bundle had KCs (ADR 0145). An app that does not know the version keeps the bundle it has and asks to be updated."
         ),
     ]
     id: Annotated[
@@ -7881,6 +7950,20 @@ class Lexeme(BaseModel):
         Literal[True] | None,
         Field(
             description="It has no accent of its own: it leans on the word before it, whose accent it may change, and takes one only where the sentence calls for it (grc τις, γε: CGCG 24.33-24.39). A form of it may be enclitic alone (`LexemeForm.enclitic`). Read only by the pipeline: a profile's `writing.beside` writes a word, and the words beside it, by it (`nabu gates build`). REVIEW."
+        ),
+    ] = None
+    semantic: Annotated[
+        list[Slug] | None,
+        Field(
+            description="The semantic classes it belongs to (ADR 0186: person, animal, food, drink, place, time, weather...), from its language's `semanticClasses`; REVIEW. A head's frame says which classes make sense in each of its slots (`expects`); a composed sentence that puts a noun outside them is marked absurd, never refused.",
+            min_length=1,
+        ),
+    ] = None
+    frame: Annotated[
+        dict[UdRelation, FrameSlot] | None,
+        Field(
+            description="What it takes as a head (ADR 0186: a verb, a predicate, an adposition), by UD relation: its valency; REVIEW. A slot licenses the relation for the words that fit it (core `realisePhrase`, `findHeads`); what it requires grammatically blocks a swap that breaks it (`putsAt`, `swapsAt`); what it `expects` only marks one absurd.",
+            min_length=1,
         ),
     ] = None
     classifiers: Annotated[
@@ -8828,6 +8911,13 @@ class LanguageDeclaration(BaseModel):
         | None,
         Field(
             description="Where a UD value covers two meanings and this language means the other (ADR 0164): the gloss label its Leipzig line writes in place of the shared table's (lexicons/gloss-labels.yaml), with why. grc: Aspect=Perf is the perfect, PRF, not a perfective. Several values joined by + are labelled together where a word has each (grc: Tense=Past+Aspect=Perf, the aorist, AOR).",
+            min_length=1,
+        ),
+    ] = None
+    semanticClasses: Annotated[
+        dict[Slug, SemanticClasses] | None,
+        Field(
+            description="The semantic classes its lexemes' `semantic` and its heads' frames' `expects` name (ADR 0186): person, animal, food, drink, place, time, weather..., each with what it holds. Data, never code; REVIEW.",
             min_length=1,
         ),
     ] = None

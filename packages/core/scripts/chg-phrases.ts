@@ -184,7 +184,10 @@ may be another addressee, so it is put in (män sän učun kälämän becomes s�
 the same addressee's line is the authored özüŋ učun; ADR 0183, the owner's ruling of 2026-12-20). Only a pronoun of the subject's own
 clause counts (the PRON role's \`binding\`; core \`clausesOf\`): a conjunction joining clauses (\`clause\`: ammā, kim,
 -ke; not wa or taqi, which join words as well, so a clause they join is not split) ends one, so män munda, ammā ul
-anda·dur becomes män munda, ammā män anda·män. Each row is a course sentence, its subject found by the merge, swapped
+anda·dur becomes män munda, ammā män anda·män. A wa or taqi whose token states its head (\`rel: cc\`, the conjunct after
+it, as UD attaches a cc; issue #442) joins clauses where that conjunct is a predicate (a verb, a word with a copula or
+a subject): män inimän wä ul siŋil·dur, its wä stated cc of siŋil·dur, is two clauses, and its ul may become män. One
+with no head stated never splits a clause (#118). Each row is a course sentence, its subject found by the merge, swapped
 at the word named.
 
 | sentence | the swaps |
@@ -200,6 +203,11 @@ const SWAPS = [
   ["apart", "*ul,nom>4:nsubj *alma,nom *san,dat *bar.give,past,p3", "a second-person object not beside its subject: sän too (another addressee)"],
   ["s.cf04.26", "*man,nom *bu,loc amma *ul,nom>5:nsubj *ul,loc,dur", "at 4, across clauses: män in the first clause is no concern of the second, so män is put in", 4],
   ["clause", "*man,nom *bu,loc amma *ul,nom>7:nsubj *alma,nom *man,dat *bar.give,past,p3", "at 4, a first-person object in the subject's own clause after ammā: never män, biz or bizlär", 4],
+  ["wa-clause", "*man,nom *ini,nom,cop.1s wa>5:cc *ul,nom>5:nsubj *singil,nom,dur", "at 4, after s.cf01.27 with its män left unattached: wä stated cc of siŋil·dur, a predicate by its copula (issue #442), so two clauses and män is put in", 4],
+  ["wa-no-head", "*man,nom *ini,nom,cop.1s wa *ul,nom>5:nsubj *singil,nom,dur", "at 4, the same with no head stated: one clause (#118), never män, biz or bizlär", 4],
+  ["wa-word", "*man,nom *ini,nom,cop.1s wa>4:cc *ul,nom>5:nsubj *singil,nom,dur", "at 4, wä stated cc of ul, no predicate: it joins words, one clause (constructed)", 4],
+  ["taqi-clause", "*ul,nom>3:nsubj *man,acc *kor,past,p3 taqi>6:cc *ul,nom>6:nsubj *kul,past,p3", "at 5, ul mäni kördi taqi ul küldi (constructed): taqi stated cc of küldi, a verb (issue #442), so the object mäni is in the other clause and män is put in", 5],
+  ["taqi-no-head", "*ul,nom>3:nsubj *man,acc *kor,past,p3 taqi *ul,nom>6:nsubj *kul,past,p3", "at 5, the same with no head stated: one clause, never män, biz or bizlär", 5],
 ] as const;
 for (const [id, spec, why, at = 1] of SWAPS as readonly (readonly [string, string, string, number?])[]) {
   const words = parsePhrase(spec);

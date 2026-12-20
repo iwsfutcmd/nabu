@@ -86,15 +86,21 @@ course, 2026-12-16). Each row is a phrase as the course writes it.
 | two-coffees: a measure word onto its noun | <bdi lang="yue-Hant-HK">我要兩杯咖啡</bdi> ngo5 jiu3 loeng5 bui1 gaa3 fe1 | 4 → 5 clf |  |
 | two-nouns: 個 onto 人 or 同事: unsettled, stated in the course | <bdi lang="yue-Hant-HK">呢個人係我嘅同事</bdi> ni1 go3 jan4 hai6 ngo5 ge3 tung4 si6 | none | 1: 2 clf or 6 clf |
 | stated: 嗰架 stands alone beside 邊架, stated: unsettled | <bdi lang="yue-Hant-HK">嗰架係邊架巴士</bdi> go2 gaa3 hai6 bin1 gaa3 baa1 si2 | none | 1: 4 clf |
+| frame-obj: 咖啡 the object of 飲 by its frame (ADR 0186) | <bdi lang="yue-Hant-HK">我想飲咖啡</bdi> ngo5 soeng2 jam2 gaa3 fe1 | 1 → 3 nsubj, 4 → 3 obj |  |
+| frame-rain: 雨 the object of 落 by its frame (ADR 0186) | <bdi lang="yue-Hant-HK">聽日會落雨</bdi> ting1 jat6 wui5 lok6 jyu5 | 4 → 3 obj |  |
 
 ## A noun put in another's place
 
 A composed sentence may put another noun in a noun's place (core `putsAt`, ADR 0171 amendment, #98). Its classifier
 is governed by lexeme (`listed`): where the noun put in does not take the classifier, the classifier becomes the
-first the noun lists (一隻貓 → 一本書, reported as a word changed), and a noun that lists none is not put in. Each row
+first the noun lists (一隻貓 → 一本書, reported as a word changed), and a noun that lists none is not put in. A verb's
+`frame` (ADR 0186, REVIEW) names the semantic classes each of its slots expects: a noun put in that has classes and
+none of them is marked absurd (我想飲雞), never refused; only a frame's grammatical slots refuse. Each row
 is a phrase, the noun at the place named, and the nouns offered.
 
 | phrase | offered | the puts |
 |---|---|---|
 | one-cat: 狗 keeps 隻, 書 takes 本, 錢 lists none | `狗`, `書`, `錢` | <bdi lang="yue-Hant-HK">我有一隻狗</bdi> ngo5 jau5 jat1 zek3 gau2<br><bdi lang="yue-Hant-HK">我有一本書</bdi> ngo5 jau5 jat1 bun2 syu1 |
 | this-cat: the classifier written with its demonstrative changes with it | `書`, `咖啡` | <bdi lang="yue-Hant-HK">呢本書好高</bdi> ni1 bun2 syu1 hou2 gou1<br><bdi lang="yue-Hant-HK">呢杯咖啡好高</bdi> ni1 bui1 gaa3 fe1 hou2 gou1 |
+| drink: 茶 is a drink; 雞 is put in but marked absurd: 飲's object expects a drink (ADR 0186) | `茶`, `雞` | <bdi lang="yue-Hant-HK">我想飲茶</bdi> ngo5 soeng2 jam2 caa4<br><bdi lang="yue-Hant-HK">我想飲雞</bdi> ngo5 soeng2 jam2 gai1 (absurd) |
+| rain: 日 put in for 雨 is marked absurd: 落's object expects weather or a place (ADR 0186) | `日` | <bdi lang="yue-Hant-HK">聽日會落日</bdi> ting1 jat6 wui5 lok6 jat6 (absurd) |

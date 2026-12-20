@@ -110,9 +110,10 @@ annotations:
   # accents, no meteg). The notation leaves to it a word's final letter forms, the shewa under a final kaf and under the
   # last letter of a final cluster, the furtive patah (JM § 21c), and the dagesh lene of a begadkefat that begins a
   # word (JM § 19): left out after a word that ends in a vowel and is joined to it, which the text says and the word
-  # does not (`spirant`, free). Two more variations of the text, not of the word: a first letter doubled after such a
+  # does not (`spirant`). Two more variations of the text, not of the word: a first letter doubled after such a
   # word (dagesh forte conjunctive, JM § 18i: מַה־זֶּה, `dagesh-conjunctive`), and וָ before a stressed syllable, in
-  # pairs and at pause (JM § 104c-d: יוֹם וָלַיְלָה, `waw-before-stress`).
+  # pairs and at pause (JM § 104c-d: יוֹם וָלַיְלָה, `waw-before-stress`). The word beside it chooses each of the three
+  # (`beside`, #298): a composed sentence writes such a word only as the course writes it beside the same neighbour.
   - id: vocalized
     kind: vocalization
     toggle: true
@@ -143,10 +144,10 @@ annotations:
         # The furtive patah: a final ח or ע after a long vowel (רוּחַ, שֹׁמֵעַ, הוֹשִׁיעַ).
         - {find: "{GF}", after: "[\u05B4\u05B5\u05B9\u05BB]|ו\u05BC|[\u05B4\u05B5]י", before: "$", to: "{GF}\u05B7"}
         # A word's first begadkefat: its dagesh lene, or none after a word ending in a vowel.
-        - {find: "{BGD}", at: start, before: "[\u05B0-\u05BB]|ו", to: "{BGD}\u05BC", alternatives: [{id: spirant, to: "{BGD}"}]}
-        - {find: "{NB}", at: start, before: "[\u05B0-\u05BB\u05C1\u05C2]|ו", to: "{NB}", alternatives: [{id: dagesh-conjunctive, to: "{NB}\u05BC"}]}
-        - {find: "ו\u05B0", at: start, to: "ו\u05B0", alternatives: [{id: waw-before-stress, to: "ו\u05B8"}]}
-        - {find: "ו\u05BC", at: start, before: "[א-ת]", to: "ו\u05BC", alternatives: [{id: waw-before-stress, to: "ו\u05B8"}]}
+        - {find: "{BGD}", at: start, before: "[\u05B0-\u05BB]|ו", to: "{BGD}\u05BC", alternatives: [{id: spirant, to: "{BGD}", beside: true}]}
+        - {find: "{NB}", at: start, before: "[\u05B0-\u05BB\u05C1\u05C2]|ו", to: "{NB}", alternatives: [{id: dagesh-conjunctive, to: "{NB}\u05BC", beside: true}]}
+        - {find: "ו\u05B0", at: start, to: "ו\u05B0", alternatives: [{id: waw-before-stress, to: "ו\u05B8", beside: true}]}
+        - {find: "ו\u05BC", at: start, before: "[א-ת]", to: "ו\u05BC", alternatives: [{id: waw-before-stress, to: "ו\u05B8", beside: true}]}
 input:
   keyboard: cldr-kbd:he
   # Its vowel marks put on a word's letters from buttons, once a choice card has shown them (ADR 0137).

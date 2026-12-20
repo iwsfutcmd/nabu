@@ -610,8 +610,10 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
   before the new word's first letter, else no sentence. A noun or adjective said of a subject is stated `xcomp` of
   the copula (sk, es) and agrees in number; a swap remakes what agrees with what changed (`remake`, #318), but a noun of
   the class `group` keeps its number (`on.notClass`, read off the word itself; the owner on #453: familia, rodina).
-- `lexicalSwaps: {pos, each}` (Proposed): Python picks candidates, core decides (`putsAt`). Never list verbs until rules
-  state valency. The composer drops a sentence that says what a gate says.
+- `lexicalSwaps: {pos, each}` (Proposed): Python picks candidates, core decides (`putsAt`). The composer drops a sentence
+  that says what a gate says. Valency is a lexeme's `frame` (ADR 0186, REVIEW): its grammatical slots (`required`, `has`,
+  `lacks`) block a swap; `expects` against a noun's `semantic` classes (language.yaml `semanticClasses`) only marks it
+  `absurd`, shipped with a note on the card (core `frameFindings`). Never list verbs until their frames are stated.
 - A grammatical swap puts a closed-class word for another (a pronoun); an open-class one is a lexical swap. A composed
   sentence's variants take every value its new subject leaves open (`phraseVariants` `open`: apc ana, either gender).
 - A spelling alternative marked `beside` (profile `spell`; grc's grave, enclitic accents, οὐκ) is chosen by the words

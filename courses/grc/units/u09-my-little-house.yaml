@@ -39,10 +39,10 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: οἰκίδιον ἔστι μοι.
-      tokens: [{surface: οἰκίδιον, lexemes: [{lexeme: oikidion, base: true}, {lexeme: dir.sg}], readings: {attic: οἰκῐ́δῐον}}, {surface: ἔστι, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἔστῐ}}, {surface: μοι, lexemes: [{lexeme: ego, base: true}, {lexeme: dat}], readings: {attic: μοι}}]
+      tokens: [{surface: οἰκίδιον, lexemes: [{lexeme: oikidion, base: true}, {lexeme: dir.sg}], readings: {attic: οἰκῐ́δῐον}}, {surface: ἔστι, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἔστῐ}, context: existential}, {surface: μοι, lexemes: [{lexeme: ego, base: true}, {lexeme: dat}], readings: {attic: μοι}}]
       reverse: |-
-        οἰκίδιον ἔστι μοι
-        ἔστι μοι οἰκίδιον
+        οἰκίδιον ἔστι[ν] μοι
+        ἔστι[ν] μοι οἰκίδιον
         οἰκίδιον ἔχω
         ἔχω οἰκίδιον
   translations:
@@ -53,10 +53,10 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἀδελφὸς ἔστι μοι.
-      tokens: [{surface: ἀδελφὸς, lexemes: [{lexeme: adelphos, base: true}, {lexeme: nom.sg}], readings: {attic: ᾰ̓δελφὸς}}, {surface: ἔστι, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἔστῐ}}, {surface: μοι, lexemes: [{lexeme: ego, base: true}, {lexeme: dat}], readings: {attic: μοι}}]
+      tokens: [{surface: ἀδελφὸς, lexemes: [{lexeme: adelphos, base: true}, {lexeme: nom.sg}], readings: {attic: ᾰ̓δελφὸς}}, {surface: ἔστι, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἔστῐ}, context: existential}, {surface: μοι, lexemes: [{lexeme: ego, base: true}, {lexeme: dat}], readings: {attic: μοι}}]
       reverse: |-
-        ἀδελφὸς ἔστι μοι
-        ἔστι μοι ἀδελφός
+        ἀδελφὸς ἔστι[ν] μοι
+        ἔστι[ν] μοι ἀδελφός
         ἀδελφὸν ἔχω
         ἔχω ἀδελφόν
   translations:
@@ -69,9 +69,9 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἔστι σοι ἀδελφή;
-      tokens: [{surface: ἔστι, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἔστῐ}}, {surface: σοι, lexemes: [{lexeme: sy, base: true}, {lexeme: dat}], readings: {attic: σοι}}, {surface: ἀδελφή, lexemes: [{lexeme: adelphe, base: true}, {lexeme: nom.sg}], readings: {attic: ᾰ̓δελφή}}]
+      tokens: [{surface: ἔστι, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἔστῐ}, context: existential}, {surface: σοι, lexemes: [{lexeme: sy, base: true}, {lexeme: dat}], readings: {attic: σοι}}, {surface: ἀδελφή, lexemes: [{lexeme: adelphe, base: true}, {lexeme: nom.sg}], readings: {attic: ᾰ̓δελφή}}]
       reverse: |-
-        ἔστι σοι ἀδελφή
+        ἔστι[ν] σοι ἀδελφή
         ἀδελφὴν ἔχεις
         ἔχεις ἀδελφήν
   translations:
@@ -169,9 +169,9 @@ sentences:
       text: τὰ ἄνω ἴσα ἐστὶ τοῖς κάτω.
       tokens: [{surface: τὰ, lexemes: [{lexeme: ho, base: true}, {lexeme: neut}, {lexeme: dir.pl}], readings: {attic: τᾰ̀}}, {surface: ἄνω, lexeme: ano, readings: {attic: ᾰ̓́νω}}, {surface: ἴσα, lexemes: [{lexeme: isos, base: true}, {lexeme: neut}, {lexeme: dir.pl}], readings: {attic: ῐ̓́σᾰ}}, {surface: ἐστὶ, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐ̀}}, {surface: τοῖς, lexemes: [{lexeme: ho, base: true}, {lexeme: neut}, {lexeme: dat.pl}], readings: {attic: τοῖς}}, {surface: κάτω, lexeme: kato, readings: {attic: κᾰ́τω}}]
       reverse: |-
-        τὰ ἄνω ἴσα ἐστὶ τοῖς κάτω
+        τὰ ἄνω ἴσα ἐστὶ[ν] τοῖς κάτω
         τὰ ἄνω τοῖς κάτω ἴσα ἐστί[ν]
-        ἴσα ἐστὶ τὰ ἄνω τοῖς κάτω
+        ἴσα ἐστὶ[ν] τὰ ἄνω τοῖς κάτω
   translations:
     en: The upstairs (is|are) (the same as|equal to|like) the downstairs.
 - id: s.09.15
@@ -467,7 +467,7 @@ sentences:
       text: εἶδε τὴν κωμῆτιν.
       tokens: [{surface: εἶδε, lexemes: [{lexeme: horao, surface: εἶδ, base: true}, {lexeme: aor}, {lexeme: 3sg, surface: ε}], readings: {attic: εἶδε}}, {surface: τὴν, lexemes: [{lexeme: ho, base: true},
             {lexeme: fem}, {lexeme: acc.sg}], readings: {attic: τὴν}}, {surface: κωμῆτιν, lexemes: [{lexeme: kometis, surface: κωμῆτι, base: true}, {lexeme: acc.sg, surface: ν}], readings: {attic: κωμῆτῐν}}]
-      reverse: εἶδε τὴν κωμῆτιν
+      reverse: εἶδε[ν] τὴν κωμῆτιν
   translations:
     en: (He|She) saw the neighbour.
   provenance:
@@ -553,7 +553,9 @@ sentences:
       text: τὰ παιδία πάρεισιν.
       tokens: [{surface: τὰ, lexemes: [{lexeme: ho, surface: τ, base: true}, {lexeme: neut}, {lexeme: nom.pl, surface: ὰ}], readings: {attic: τᾰ̀}}, {surface: παιδία, lexemes: [{lexeme: paidion, surface: παιδί,
               base: true}, {lexeme: nom.pl, surface: α}], readings: {attic: παιδῐ́ᾰ}}, {surface: πάρεισιν, lexemes: [{lexeme: pareimi, base: true}, {lexeme: pres}, {lexeme: 3pl}], readings: {attic: πᾰ́ρεισῐν}}]
-      reverse: τὰ παιδία πάρεισιν
+      reverse: |-
+        τὰ παιδία πάρεισιν
+        τὰ παιδία πάρεστιν
   translations:
     en: The babies are here.
   provenance:
@@ -733,7 +735,7 @@ sentences:
       tokens: [{surface: οὐκ, lexeme: ou, readings: {attic: οὐκ}}, {surface: εἶπε, lexemes: [{lexeme: lego, base: true}, {lexeme: aor}, {lexeme: 3sg}], readings: {attic: εἶπε}}, {surface: τῇ, lexemes: [
             {lexeme: ho, base: true}, {lexeme: fem}, {lexeme: dat.sg}], readings: {attic: τῇ}}, {surface: θυγατρί, lexemes: [{lexeme: thygater, surface: θυγατρ, base: true}, {lexeme: dat.sg, surface: ί}],
           readings: {attic: θῠγᾰτρῐ́}}]
-      reverse: οὐκ εἶπε τῇ θυγατρί
+      reverse: οὐκ εἶπε[ν] τῇ θυγατρί
   translations:
     en: (He|She) did not speak to the daughter.
   provenance:
@@ -903,7 +905,9 @@ sentences:
       tokens: [{surface: τὰ, lexemes: [{lexeme: ho, surface: τ, base: true}, {lexeme: neut}, {lexeme: nom.pl, surface: ὰ}], readings: {attic: τᾰ̀}}, {surface: οἰκίδια, lexemes: [{lexeme: oikidion, surface: οἰκίδι,
               base: true}, {lexeme: nom.pl, surface: α}], readings: {attic: οἰκῐ́δῐᾰ}}, {surface: οὐκ, lexeme: ou, readings: {attic: οὐκ}}, {surface: ἐνταῦθά, lexeme: entautha, readings: {attic: ἐνταῦθᾰ́}},
         {surface: εἰσιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3pl}], readings: {attic: εἰσῐν}}]
-      reverse: τὰ οἰκίδια οὐκ ἐνταῦθά εἰσιν
+      reverse: |-
+        τὰ οἰκίδια οὐκ ἐνταῦθά εἰσιν
+        τὰ οἰκίδια οὐκ ἐνταῦθά ἐστιν
   translations:
     en: The little houses are not here.
   provenance:
@@ -1239,7 +1243,7 @@ sentences:
       text: εἶδε τὴν ἀγοράν.
       tokens: [{surface: εἶδε, lexemes: [{lexeme: horao, surface: εἶδ, base: true}, {lexeme: aor}, {lexeme: 3sg, surface: ε}], readings: {attic: εἶδε}}, {surface: τὴν, lexemes: [{lexeme: ho, base: true},
             {lexeme: fem}, {lexeme: acc.sg}], readings: {attic: τὴν}}, {surface: ἀγοράν, lexemes: [{lexeme: agora, surface: ἀγορ, base: true}, {lexeme: acc.sg, surface: άν}], readings: {attic: ᾰ̓γορᾱ́ν}}]
-      reverse: εἶδε τὴν ἀγοράν
+      reverse: εἶδε[ν] τὴν ἀγοράν
   translations:
     en: (He|She) saw the (agora|market|marketplace).
   provenance:

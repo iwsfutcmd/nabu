@@ -285,7 +285,7 @@ sentences:
   forms:
     apc-Arab/standard:
       text: أيّار حلو كتير.
-      tokens: [{surface: أيّار, lexeme: ayyar, n: 1, head: 2, rel: nsubj}, {surface: حلو, lexemes: [{lexeme: 7elo, base: true, n: 2}, {lexeme: ms}]}, {surface: كتير, lexeme: ktir}]
+      tokens: [{surface: أيّار, lexeme: ayyar, n: 1}, {surface: حلو, lexemes: [{lexeme: 7elo, base: true, n: 2}, {lexeme: ms}]}, {surface: كتير, lexeme: ktir}]
       reverse: |-
         أيّار حلو كتير
         أيّار كتير حلو
@@ -622,7 +622,7 @@ sentences:
   forms:
     apc-Arab/standard:
       text: هيدي تاني مرّة.
-      tokens: [{surface: هيدي, lexeme: hayde, feats: {Gender: Fem, Number: Sing}}, {surface: تاني, lexemes: [{lexeme: tene, base: true}, {lexeme: fs}]}, {surface: مرّة, lexemes: [{lexeme: marra, base: true}, {lexeme: sg}]}]
+      tokens: [{surface: هيدي, lexeme: hayde, n: 1, head: 2, rel: nsubj, feats: {Gender: Fem, Number: Sing}}, {surface: تاني, lexemes: [{lexeme: tene, base: true, n: 2}, {lexeme: fs}]}, {surface: مرّة, lexemes: [{lexeme: marra, base: true, n: 3, head: 2, rel: nmod}, {lexeme: sg}]}]
       reverse: هيدي تاني مرّة
     apc-Latn/arabizi:
       text: hayde tene marra.
@@ -1156,7 +1156,7 @@ sentences:
   forms:
     apc-Arab/standard:
       text: هيدي أوّل مرّة.
-      tokens: [{surface: هيدي, lexeme: hayde, feats: {Gender: Fem, Number: Sing}}, {surface: أوّل, lexemes: [{lexeme: awwal, base: true}, {lexeme: fs}]}, {surface: مرّة, lexemes: [{lexeme: marra, base: true},
+      tokens: [{surface: هيدي, lexeme: hayde, n: 1, head: 2, rel: nsubj, feats: {Gender: Fem, Number: Sing}}, {surface: أوّل, lexemes: [{lexeme: awwal, base: true, n: 2}, {lexeme: fs}]}, {surface: مرّة, lexemes: [{lexeme: marra, base: true, n: 3, head: 2, rel: nmod},
             {lexeme: sg}]}]
       reverse: هيدي أوّل مرّة
     apc-Latn/arabizi:
