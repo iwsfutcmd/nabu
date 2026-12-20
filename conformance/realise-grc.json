@@ -17752,7 +17752,7 @@
    "expected": {
     "ok": true,
     "value": {
-     "form": "ᾰ̓νδρωνίτῐ+σῐ(ν)",
+     "form": "ᾰ̓νδρωνῑ́τῐ+σῐ(ν)",
      "status": "given",
      "steps": [
       {
@@ -19127,6 +19127,146 @@
    "note": "περίμεινον: the liquid aorist's imperative, recessive (CGCG 13.24-13.26). REVIEW."
   },
   {
+   "id": "realise/grc/aorist-stem/imperative-second-middle-sg",
+   "op": "realise-token",
+   "args": {
+    "lang": "grc",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:aphikneomai",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:aor.stem"
+     },
+     {
+      "lexeme": "lexeme:imp.2sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "ᾰ̓φ-ῐκ+οῦ",
+     "status": "listed",
+     "listed": "lexeme:aphikneomai|stem:ᾰ̓φ-ῐκ",
+     "steps": [
+      {
+       "rule": "rule:grc-accent",
+       "branch": "recessive"
+      },
+      {
+       "rule": "rule:grc-accent",
+       "branch": "second-aorist-imperative"
+      }
+     ],
+     "feats": {
+      "Aspect": "Perf",
+      "Tense": "Past",
+      "Mood": "Imp",
+      "Number": "Sing",
+      "Person": "2",
+      "VerbForm": "Fin"
+     },
+     "inflected": true
+    }
+   },
+   "note": "ἀφικοῦ: the thematic aorist middle's command to one person, the present's -ου on the aorist stem with a circumflex on it, not recessive (CGCG 13.28, 24.17); a cell the course does not write. REVIEW."
+  },
+  {
+   "id": "realise/grc/aorist-stem/imperative-second-middle-sg-gignomai",
+   "op": "realise-token",
+   "args": {
+    "lang": "grc",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:gignomai",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:aor.stem"
+     },
+     {
+      "lexeme": "lexeme:imp.2sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "-γεν+οῦ",
+     "status": "listed",
+     "listed": "lexeme:gignomai|stem:-γεν",
+     "steps": [
+      {
+       "rule": "rule:grc-accent",
+       "branch": "recessive"
+      },
+      {
+       "rule": "rule:grc-accent",
+       "branch": "second-aorist-imperative"
+      }
+     ],
+     "feats": {
+      "Aspect": "Perf",
+      "Tense": "Past",
+      "Mood": "Imp",
+      "Number": "Sing",
+      "Person": "2",
+      "VerbForm": "Fin"
+     },
+     "inflected": true
+    }
+   },
+   "note": "γενοῦ: as ἀφικοῦ (CGCG 24.17); a cell the course does not write. REVIEW."
+  },
+  {
+   "id": "realise/grc/aorist-stem/imperative-second-middle-pl",
+   "op": "realise-token",
+   "args": {
+    "lang": "grc",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:gignomai",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:aor.stem"
+     },
+     {
+      "lexeme": "lexeme:imp.2pl"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "-γέν+εσθε",
+     "status": "listed",
+     "listed": "lexeme:gignomai|stem:-γεν",
+     "steps": [
+      {
+       "rule": "rule:grc-accent",
+       "branch": "recessive"
+      }
+     ],
+     "feats": {
+      "Aspect": "Perf",
+      "Tense": "Past",
+      "Mood": "Imp",
+      "Number": "Plur",
+      "Person": "2",
+      "VerbForm": "Fin"
+     },
+     "inflected": true
+    }
+   },
+   "note": "γένεσθε: the thematic aorist middle's command to several people, the present's -εσθε on the aorist stem, recessive (CGCG 13.28: λάβεσθε); a cell the course does not write. REVIEW."
+  },
+  {
    "id": "realise/grc/aorist-stem/imperative-listed",
    "op": "realise-token",
    "args": {
@@ -19962,7 +20102,7 @@
    "expected": {
     "ok": true,
     "value": {
-     "form": "γῠναικωνῖτῐ+ν",
+     "form": "γῠναικωνῑ͂τῐ+ν",
      "status": "given",
      "steps": [
       {
