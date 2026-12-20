@@ -26,6 +26,17 @@ present's prefixes bring their aspect themselves; the command is the null beside
   no number, an ending (`fs.verb` -i, `pl.verb` -o, `ms.verb` ∅).
 - **The command**: `imp` ∅ (Mood=Imp, Person=2), on the command stem, with the same endings.
 - **The participle**: `ptcp` ∅ (Aspect=Part), `pass` ∅ (Voice=Pass) after it, then the agreement endings.
+  `ptcp` selects the `participle` stem and `pass` the `passive` one, falling back to `ptcp`'s where a Form has
+  none. The passive participle follows Kline (2022, ch. 19, p. 139-145; the owner on #445, 2026-12-20): **no
+  transitivity condition** (his maf3oul examples include mawlou3, from wele3, a verb of becoming), so every Form I
+  verb has one, **except the hollow ones**: language.yaml states a `passive` stem that is `none` on the hollow class,
+  so the cell is a gap (no-rule: no paradigm, atom or gate asks it) where the rules gave مَقْوُول, maqwūl, before.
+  **Form VII** has no `passive` stem: its passive participle is its active one (menfe3el, mnkeser; Kline p. 127-128,
+  143). Form VII's stems (nkasar / yenkeser / mnkeser, p. 89-91) came with it, and nkasar (√كسر + انفعل) is in the
+  lexicon for the vectors; the course writes no Form VII word yet. Forms III, VIII and X have passive participles of
+  their own (mfe3al, mofta3al, mosta3mal: p. 141-144) and no participle stem here yet: when one is added, its passive
+  stem must come with it, or it would fall back to the active participle as Form VII's does. Form V's are hardly used
+  and IX's not (p. 142-143). Vectors `realise/apc/passive/*`, `realise/apc/nkasar/*`. REVIEW.
 - **Agreement**: `fs` -e (its ي doubled on a nisba: -iyye; nothing on an invariable adjective), `pl` -in (-iyyin; nothing
   on an invariable), `ms` ∅. They merge onto an adjective or a noun, or onto a verb only as its participle (`on.or`:
   a host with conditions of its own).
