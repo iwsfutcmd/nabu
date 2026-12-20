@@ -29,7 +29,9 @@ lexical:
   # have it): Pre is the form a personal pronoun takes after a preposition, chosen on its tokens there: the third
   # person's forms in n- (k nemu, od nej, pre ňu, s nimi), and ja's and ty's long forms, never the clitics (ku mne, pre
   # teba; Mistrík 1988, pp. 55-56). Where a pronoun has no form of its own for it, its other form stands. REVIEW.
-  PRON: [Animacy, Gender, Number, Person, PrepCase]
+  # Variant=Short (UD's): the clitic forms mi, ma, ti, ťa, mu, ho, ju, which stand second in their clause (Mistrík
+  # 1988, p. 55), chosen on their tokens; a subject pronoun is never left out before one (#251). REVIEW.
+  PRON: [Animacy, Gender, Number, Person, PrepCase, Variant]
   VERB: [Aspect]
 citation:
   NOUN: {Case: Nom, Number: Sing}
@@ -85,6 +87,7 @@ features:
   PronType: [Dem, Ind, Int, Neg, Prs, Rel, Tot]
   Reflex: ['Yes']
   Tense: [Fut, Past, Pres]
+  Variant: [Short]
   VerbForm: [Fin, Inf, Part]
   Voice: [Pass]
 # A noun's gender by its ending (Mistrík 20-45): a consonant masculine, -ť feminine (kosť, chuť, pamäť),
@@ -252,14 +255,14 @@ phrase:
       has: {Tense: Past}
       as: {Case: Nom}
       marks: {Gender: Gender, Number: Number}
-      drop: {notBefore: [{Reflex: 'Yes'}, {Mood: Cnd}]}
+      drop: {notBefore: [{Reflex: 'Yes'}, {Mood: Cnd}, {Variant: Short}]}
       or:
       - rel: nsubj
         pos: [VERB, AUX]
         as: {Case: Nom}
         marks: {Person: Person, Number: Number}
-        drop: {notBefore: [{Reflex: 'Yes'}, {Mood: Cnd}]}
-    notes: {en: 'A subject pronoun is in the nominative and its verb takes its person and number (ja robím, my robíme), and in the past its gender and number (on robil, ona robila, oni robili). It is usually left out: the ending says who (robím; Mistrík p. 54, 88); never before sa, si or the conditional''s by, which stand second (ja sa volám, volám sa, never sa volám; on by chcel, chcel by, never by chcel). A pronoun a particle is about (aj ja, ani ja, i ja) is never left out.'}
+        drop: {notBefore: [{Reflex: 'Yes'}, {Mood: Cnd}, {Variant: Short}]}
+    notes: {en: 'A subject pronoun is in the nominative and its verb takes its person and number (ja robím, my robíme), and in the past its gender and number (on robil, ona robila, oni robili). It is usually left out: the ending says who (robím; Mistrík p. 54, 88); never before sa, si, the conditional''s by or a short pronoun (mi, ti, ma, ťa, mu, ho, ju), which stand second (ja sa volám, volám sa, never sa volám; on by chcel, chcel by, never by chcel; ja ti dám, dám ti, never ti dám). The past auxiliary som, si, sme, ste stands second too (ja som bol, bol som, never som bol), but its values are the copula''s, which may open a clause (som doma): not stated yet (#251). A pronoun a particle is about (aj ja, ani ja, i ja) is never left out.'}
   NOUN:
     'on':
       rel: nsubj
