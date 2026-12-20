@@ -331,7 +331,7 @@ EXPECTED_WARNINGS = {
     },
     "es": {
         # Gate targets no gate can test yet (ADR 0173): hay's five person zeros are askable but
-        # no word writes them (#368); main's raising o-u has no untaught host left (#365).
+        # no word writes them (#368).
         ("gate.missing", "lexeme:1pl|after.pos=VERB (main)"),
         ("gate.missing", "lexeme:1sg|after.pos=VERB (main)"),
         ("gate.missing", "lexeme:2sg|after.pos=VERB (main)"),
@@ -342,7 +342,6 @@ EXPECTED_WARNINGS = {
         ("gate.missing", "lexeme:2sg|after.pos=VERB (closed-first)"),
         ("gate.missing", "lexeme:3pl|after.pos=VERB (closed-first)"),
         ("gate.missing", "lexeme:sg.verb|after.pos=VERB (closed-first)"),
-        ("gate.missing", "rule:es-raising|o-u (main)"),
     },
     "grc": {
         # Gate targets no gate can test yet (ADR 0173, #359): atoms no lesson on the track
