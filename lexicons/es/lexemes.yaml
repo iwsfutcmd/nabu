@@ -2837,9 +2837,18 @@ lexemes:
 - id: lexeme:morir
   pos: VERB
   classes: [o-ue]
-  gloss: {en: 'to die (morirse: to die, to pass away)'}
-  notes: {en: 'O becomes ue (muere, mueren) or u (murió, murieron, muriendo); the participle is muerto. Morirse is the everyday word for a death (se murió anoche), and the one in Martí''s verse antes de morirme. Me muero de hambre: I''m starving.'}
+  gloss: {en: to die}
+  notes: {en: 'O becomes ue (muere, mueren) or u (murió, murieron, muriendo); the participle is muerto. Morir is the word of history books and of things (Martí murió en Dos Ríos; las flores mueren sin agua); for a death in the family Cubans say morirse: se murió anoche.'}
   form: morir
+  forms:
+  - {feats: {Tense: Past, VerbForm: Part}, stem: muert, status: listed, statement: {author: 'llm:claude@rules-es', status: draft}}
+# REVIEW (#365, the owner 2026-12-20): morirse as a lexeme of its own, as dormirse is.
+- id: lexeme:morirse
+  pos: VERB
+  classes: [o-ue]
+  gloss: {en: to die; to pass away}
+  notes: {en: 'The everyday word for a death: se murió anoche, my grandmother passed away. Me muero de hambre: I''m starving. Martí''s verse has it too: y antes de morirme quiero. Like morir, the o becomes ue (se muere) and u (se murió, se murieron); the participle is muerto.'}
+  form: morir+se
   forms:
   - {feats: {Tense: Past, VerbForm: Part}, stem: muert, status: listed, statement: {author: 'llm:claude@rules-es', status: draft}}
 - id: lexeme:morro
