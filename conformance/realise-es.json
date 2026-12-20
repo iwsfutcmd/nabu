@@ -4354,6 +4354,35 @@
       "note": "#368: sg.verb's empty ending names no person, so its cell is none hay states, and hay stores no form for it."
     },
     {
+      "id": "realise/es/impersonal/defective-incomplete",
+      "op": "realise-token",
+      "args": {
+        "lang": "es",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:hay",
+            "base": true
+          },
+          {
+            "lexeme": "pres"
+          }
+        ]
+      },
+      "expected": {
+        "ok": false,
+        "error": {
+          "kind": "no-rule",
+          "cell": {
+            "Mood": "Ind",
+            "Tense": "Pres",
+            "VerbForm": "Fin"
+          }
+        }
+      },
+      "note": "#368: a word not yet complete stands in no cell hay lacks either: its present with no person is none it states, and no stored form stands there."
+    },
+    {
       "id": "realise/es/impersonal/listed-impf",
       "op": "realise-token",
       "args": {

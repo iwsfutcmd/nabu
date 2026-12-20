@@ -1674,12 +1674,15 @@ const storesFor = (base: Lexeme, lexeme: Lexeme, word: UdFeatures, blocking: boo
 
 /**
  * Whether a base has a cell (a defective paradigm, the owner on #368): every cell where it states none (`cells`), else
- * one whose values hold one it states, or one a form or stem it stores stands in (es hay's 3sg, and its listed había).
+ * one whose values hold one it states, or one that gives none of them another value and that a form or stem it stores
+ * stands in (es hay's 3sg, and its listed había, which names no person; never a first person's imperfect).
  */
-const hasCell = (base: Lexeme, cell: UdFeatures): boolean =>
-  base.cells === undefined ||
-  base.cells.some((c) => hasValues(cell, c)) ||
-  (base.forms ?? []).some((f) => (f.form !== undefined || f.stem !== undefined) && f.feats !== undefined && hasValues(cell, f.feats));
+const hasCell = (base: Lexeme, cell: UdFeatures): boolean => {
+  if (base.cells === undefined) return true;
+  if (base.cells.some((c) => hasValues(cell, c))) return true;
+  const agrees = base.cells.some((c) => Object.keys(c).every((k) => cell[k] === undefined || hasValues(cell, { [k]: c[k] as string })));
+  return agrees && (base.forms ?? []).some((f) => (f.form !== undefined || f.stem !== undefined) && f.feats !== undefined && hasValues(cell, f.feats));
+};
 
 /**
  * What a word on this base requires before any lexeme is merged with it (ADR 0158): its category's
@@ -1841,8 +1844,8 @@ const assess = (
   // but where the forms a learner mixing registers builds are asked for (`RealiseOptions.unsaid`).
   const scoped = saidInNone(lang, [base, ...lexemes]);
   if (scoped !== undefined && !unsaid) return err({ kind: "scope", lexemes: scoped });
-  // A complete word in a cell its base lacks (`cells`: a defective paradigm, #368) is none of its words.
-  if (missing.length === 0 && !hasCell(base, cell)) return err({ kind: "no-rule", cell });
+  // A word in a cell its base lacks (`cells`: a defective paradigm, #368), complete or not, is none of its words.
+  if (!hasCell(base, cell)) return err({ kind: "no-rule", cell });
   return ok({ cell, brought, required, missing, waiting });
 };
 
