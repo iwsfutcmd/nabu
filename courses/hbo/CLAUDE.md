@@ -49,8 +49,9 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lex
   qatal with or without its pronoun (ברח, הוא ברח, והוא ברח; never וברח), a weqatal's yiqtol, a pronoun before a plain
   qatal/yiqtol; only Codex-attested forms; vav forms only where every English line has its "and".
 - The gate builder writes hbo's words pointed and its reverse sets plain, sof pasuq at the end, maqaf after אֶת, אֶל, עַל,
-  כָּל, מִן, and after מַה before a begadkefat with dagesh (the profile's `writing`); it pins no reading: fill them from
-  nabu.audio.pointing and read each one's stress. Write a spec's prefixes after their base (`sadeh+sg+be+ha`). Lesson lines of issue #63: `llm:claude@hbo-atoms-v1`.
+  כָּל, מִן, and after מַה before a begadkefat with dagesh (the profile's `writing`); a new word's reading is drafted
+  from its points by nabu.audio.pointing (the tiberian scheme's `drafted` plug-in, #370), bound or not as the maqaf
+  says: read each one's stress against the references. Write a spec's prefixes after their base (`sadeh+sg+be+ha`). Lesson lines of issue #63: `llm:claude@hbo-atoms-v1`.
   Second words of #357 (`llm:claude@hbo-second-words-v2`): new nouns taught bare (no article, prefix or plural) so
   the gates have hosts for those atoms; keep them so in lessons.
 - Gate pools (#66): `llm:claude@hbo-gates-v1`, specs and generator in the library at nabu/notes/hbo/gates-v1/ (its README
