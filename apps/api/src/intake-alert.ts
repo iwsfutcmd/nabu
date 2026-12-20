@@ -7,7 +7,8 @@
  * issue list, not only as a red run nobody looks at.
  *
  * It imports nothing, so the workflow can run it even when installing the filer's dependencies
- * was what failed.
+ * was what failed. It names no NABU_ setting: test/compose.test.ts reads every one in src/ as a
+ * server setting, and the intake's variables are the workflow's.
  */
 
 export const INTAKE_DOWN_LABEL = "intake-down";
@@ -60,8 +61,8 @@ export const intakeAlert = async (env: AlertEnv, deps: AlertDeps, outcome: Outco
           "",
           "Learners' reports wait in Firestore with status `new` until a run succeeds; none is lost.",
           "Check the run's log, then docs/reports.md (Is it working?): a rotated or deleted service-account key",
-          "(`FIREBASE_SERVICE_ACCOUNT`), the account's role (Cloud Datastore User), the project id",
-          "(`NABU_FIREBASE_PROJECT`), or an outage at Google or GitHub.",
+          "(`FIREBASE_SERVICE_ACCOUNT`), the account's role (Cloud Datastore User), the repository variable",
+          "naming the Firebase project, or an outage at Google or GitHub.",
           "",
           "The next run that succeeds closes this issue.",
         ].join("\n"),
