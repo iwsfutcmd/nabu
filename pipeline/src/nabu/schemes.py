@@ -140,6 +140,10 @@ class Plugins:
     #: A reading's spelling, where the scheme's readings spell their words (Attic: the reading
     #: without its vowel lengths): the compiler checks each token's against it (ADR 0135).
     spelling: Callable[[str], str] | None = None
+    #: A word's reading drafted from its spelling (Tiberian: the pointed word, `bound` to the next
+    #: by the scheme's binding mark, nabu.audio.pointing), where the scheme's readings are not
+    #: spelled from the form: what the gate builder pins on a word it writes (a draft, REVIEW).
+    drafted: Callable[[str, bool], str] | None = None
 
 
 @cache
@@ -156,7 +160,7 @@ def plugins(name: str) -> Plugins:
             phones=jyutping.phones,
             read=jyutping.of_characters,
         ),
-        "tiberian": Plugins(espeak=tiberian.espeak, piper=tiberian.piper),
+        "tiberian": Plugins(espeak=tiberian.espeak, piper=tiberian.piper, drafted=_pointed),
         "lasina": Plugins(espeak=toki_pona.espeak),
         "attic": Plugins(
             espeak=attic.espeak,
@@ -167,6 +171,12 @@ def plugins(name: str) -> Plugins:
         ),
     }
     return registry.get(name, Plugins())
+
+
+def _pointed(word: str, bound: bool) -> str:
+    from nabu.audio.pointing import reading
+
+    return reading(word, bound=bound).text
 
 
 def reader(language: str) -> str | None:
