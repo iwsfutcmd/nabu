@@ -1,4 +1,3 @@
-# syntax=docker/dockerfile:1.7
 # The web app, built once and served by Caddy with the API behind it on the same origin
 # (deploy/Caddyfile): VITE_NABU_API=/ means "this origin", so the image fits any domain.
 #

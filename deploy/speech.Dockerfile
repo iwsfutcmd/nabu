@@ -1,4 +1,3 @@
-# syntax=docker/dockerfile:1.7
 # The speech service (`nabu speech serve`, gameplan §10.4): tiers 1–2, for `--profile speech`.
 # CPU PyTorch and the recognizers make it several gigabytes; the models download on first use
 # into the hf volume. Not built in CI.

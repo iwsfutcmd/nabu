@@ -364,8 +364,25 @@ jobs:
       # something on a hosted runner may hold (#272). What listens there is printed first, for the record.
       - name: What already listens on the runner's 80 and 443
         run: sudo ss -ltnup '( sport = :80 or sport = :443 )' || true
-      - name: Build the images and start Caddy, the API and Postgres
-        run: docker compose -f deploy/compose.yaml -f deploy/compose.ci.yaml up -d --build --wait --wait-timeout 300
+      # The Dockerfiles name no `# syntax=` frontend, so a build pulls only its base images (#364). A
+      # registry's 5xx or timeout while pulling them is retried, twice, a minute apart; any other
+      # build failure fails at once.
+      - name: Build the images
+        run: |
+          set -o pipefail
+          for attempt in 1 2 3; do
+            if docker compose -f deploy/compose.yaml -f deploy/compose.ci.yaml build 2>&1 | tee /tmp/build.log; then
+              exit 0
+            fi
+            if ! grep -qE '(50[0-9] [A-Z][a-z]+|Bad Gateway|Service Unavailable|Gateway Timeout|TLS handshake timeout|i/o timeout|connection reset by peer)' /tmp/build.log; then
+              exit 1
+            fi
+            echo "::warning::a registry failed while pulling (attempt $attempt of 3)"
+            [ "$attempt" = 3 ] || sleep 60
+          done
+          exit 1
+      - name: Start Caddy, the API and Postgres
+        run: docker compose -f deploy/compose.yaml -f deploy/compose.ci.yaml up -d --wait --wait-timeout 300
       - name: Sign up, upload, sync, export and delete, through Caddy
         run: |
           port=$(docker compose -f deploy/compose.yaml -f deploy/compose.ci.yaml port web 443 | sed 's/.*://')
