@@ -37,7 +37,7 @@ its Schluessel reading, the main track's reading where it writes the same word (
 | cf08 | the commands (-∅, -iŋ, -sun, -ali, -ayin), -ǧay; -a al- (can); istä-, tilä-; bol-; lāzim; qil-, et- | 6.6, 10.9-10.12, 15.4 |
 | cf09 | -p, -may, -ǧač, -ǧali; the conditional -sa and ägär; čūnke, ägärčä, wali, lekin, taqi | 8.2, 9.6-9.8, 10.6, 12.11, 13.4 |
 | cf10 | the participle -ǧan before a noun; the aorist and -mas; -miš, -ptur, ikän, turur; the passive -il-; -ur as a participle | 8.4-8.5, 10.7, 11.3-11.8, 12.14 |
-| cf11 | the numbers bir to miŋ; the ordinals; här, hämmä, barčä, tamām, heč, näččä, čand, biräw; köp, tola, besyār, munčä (bu + -čä), andaq; -raq … -din; daǧi, yänä; qaysi, qandaǧ, qančä; tārīḫ-i (the ezafe) | ch. 12, appendix A (p. 108-123, 175-176) |
+| cf11 | the numbers bir to miŋ; the ordinals; här, hämmä, barčä, tamām, heč, näččä, čand, biräw; köp, tola, besyār, munčä (bu + -čä), andaq; -raq … -din; daǧi, yänä; qaysi, qandaǧ, qančä; tārīḫ-i (the ezafe); balke (rather) | ch. 12, appendix A (p. 108-123, 175-176); balke: Eckmann (1966) §§137, 166 |
 
 Then the vocabulary phase (`phase: vocabulary` from `cv01.yaml`): eight units of its own, 24 lessons and 124 new
 sentences over the course's vocabulary, each with one of the course's passages for its story, as Schluessel types
@@ -107,6 +107,7 @@ verbs bar-, bär-, käl-, al-, kör-, bil-, ye-.
 | CCONJ | lekin | لیکن lekin | but | cf09 | chg.cf09.because |
 | CCONJ | taqi | تقی taqi | and; also; again | cf09 | chg.cf09.because |
 | CCONJ | wali | ولی walī | but, yet | cf09 | chg.cf09.because |
+| CCONJ | balke | بلکه balke | rather, nay; but, on the contrary (Eckmann 1966 §§137, 166; Schluessel's glossary: an adverb, perhaps, even) | cf11 | chg.cf11.how-many |
 | SCONJ | ke | (unwritten) | -ke, -ki: that (after a verb of saying: eyttike "said (that)") | cf07 | chg.cf07.said |
 | SCONJ | kim.that | کیم kim | that (introducing what is said or told) | cf07 | chg.cf07.said |
 | SCONJ | agar | اگر ägär | if | cf09 | chg.cf09.if |
