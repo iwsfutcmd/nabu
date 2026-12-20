@@ -362,13 +362,16 @@ def test_a_pointed_course_composes_its_words_pointed(core_cli: CoreCli) -> None:
 def test_a_composed_word_has_every_reading_the_course_pins(core_cli: CoreCli) -> None:
     # Every hbo word pins its tiberian reading (from the Codex); the rules make none, so a word
     # the course never writes (הֲטוֹבָה, s.cf01.23 with אֲנִי) leaves its sentence uncomposed,
-    # and one it writes (טוֹבָה, s.cf01.24) ships with the course's reading.
+    # and one it writes (אָדָם, s.cf01.2) ships with the course's reading. טוֹבָה (s.cf01.24 with
+    # אֲנִי) is written too, but its first letter's dagesh is chosen by the word before it
+    # (`dagesh-conjunctive`, `beside`), and the course never writes it after הֲלֹא (#298).
     _diags, compiled = compiled_course(core_cli, "hbo")
     assert compiled is not None
     composed = {c.id: c for unit in compiled.units for c in unit.composed or []}
     assert composed
     assert "s.cf01.23.c2-ani" not in composed
-    assert "s.cf01.24.c3-ani" in composed
+    assert "s.cf01.24.c3-ani" not in composed
+    assert any(i.startswith("s.cf01.2.") and i.endswith("-adam") for i in composed)
     for c in composed.values():
         for form in c.forms.values():
             for t in form.text.tokens:
