@@ -14,6 +14,7 @@ from nabu.compose import (
     Composed,
     add_to_reverse,
     beside_choice,
+    beside_ids,
     candidates,
     compose,
     respell,
@@ -311,6 +312,14 @@ def test_a_word_beside_a_changed_one_is_written_as_the_course_writes_them() -> N
     assert beside_choice([1, 2, 3], options, varies, ["ὁ", "πατὴρ", "ἐστι"], pairs) is None
     # A word whose spelling nothing beside it chooses needs no such evidence.
     assert beside_choice(stream, {2: ["νύξ"]}, {2: False}, surfaces, set()) == {2: "νύξ"}
+
+
+def test_a_pointed_course_reads_beside_from_its_vocalization_layer() -> None:
+    # hbo spells its words in its vocalized layer (`pointed`): the spirant after a vowel, the
+    # conjunctive dagesh and וָ are chosen by the word before (#298); plene and defective are free.
+    profile = load_profiles()["hbo-Hebr/tiberian"]
+    assert beside_ids(profile, "vocalized") == {"spirant", "dagesh-conjunctive", "waw-before-stress"}
+    assert beside_ids(profile) == set()
 
 
 def test_grc_composes_its_graves_and_enclitics_as_the_course_writes_them(core_cli: CoreCli) -> None:
