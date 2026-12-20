@@ -25,7 +25,8 @@ export const offlineSupported = (): boolean => typeof navigator !== "undefined" 
 export const registerWorker = async (base: string): Promise<ServiceWorkerRegistration | undefined> => {
   if (!offlineSupported()) return undefined;
   try {
-    return await navigator.serviceWorker.register(`${base}sw.js`);
+    // Bypass HTTP caches when checking for a new worker (e.g. GitHub Pages' 10-minute Cache-Control).
+    return await navigator.serviceWorker.register(`${base}sw.js`, { updateViaCache: "none" });
   } catch {
     return undefined;
   }

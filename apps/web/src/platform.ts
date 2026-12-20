@@ -4,3 +4,8 @@
  * service worker, downloads) stays off.
  */
 export const isNative = (): boolean => (globalThis as { Capacitor?: { isNativePlatform?: () => boolean } }).Capacitor?.isNativePlatform?.() === true;
+
+/** Whether the app is running as an installed standalone PWA (Add to Home Screen / desktop install). */
+export const isStandalone = (): boolean =>
+  typeof window !== "undefined" &&
+  (window.matchMedia?.("(display-mode: standalone)").matches === true || (navigator as { standalone?: boolean }).standalone === true);

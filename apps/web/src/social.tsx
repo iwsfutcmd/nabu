@@ -287,7 +287,7 @@ const WebReminders = ({ account }: { account: Account }): JSX.Element | null => 
   if (key === null && problem === null) return null; // this server sends no reminders
   const toggle = async (next: boolean): Promise<void> => {
     if (key === null) return;
-    const reg = await navigator.serviceWorker.register(SW);
+    const reg = await navigator.serviceWorker.register(SW, { updateViaCache: "none" });
     if (!next) {
       const sub = await reg.pushManager.getSubscription();
       if (sub !== null) {

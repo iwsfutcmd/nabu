@@ -46,7 +46,9 @@ const translator = await loadTranslator(negotiated.locale, { formattingLocale: n
 
 document.documentElement.lang = translator.locale;
 document.documentElement.dir = translator.dir;
-document.title = translator.format("app.name");
+const appName = translator.format("app.name");
+document.title = appName;
+document.querySelector('meta[name="apple-mobile-web-app-title"]')?.setAttribute("content", appName);
 
 const root = createRoot(document.getElementById("root")!);
 const requested = params.get("target");

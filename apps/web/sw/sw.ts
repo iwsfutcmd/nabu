@@ -163,10 +163,12 @@ const networkFirst = async (request: Request, cacheName: string): Promise<Respon
 /**
  * A page: always asked of the server (revalidated, never taken from the HTTP cache as it stands: GitHub Pages lets a
  * browser keep a page ten minutes, and a page kept past a deploy runs the old build); the shell with no network.
+ * Fetching by URL with `redirect: "manual"` avoids constructing a Request from a `mode: "navigate"` Request (which
+ * fails in WebKit/iOS Safari) and lets redirects pass through natively to the browser.
  */
 const navigate = async (request: Request): Promise<Response> => {
   try {
-    return await fetch(new Request(request, { cache: "no-cache" }));
+    return await fetch(request.url, { cache: "no-cache", credentials: "same-origin", redirect: "manual" });
   } catch (e) {
     const shell = await caches.match(at("index.html"), { cacheName: SHELL });
     if (shell !== undefined) return shell;
@@ -186,9 +188,9 @@ self.addEventListener("fetch", (event) => {
   if (request.mode === "navigate") event.respondWith(navigate(request));
   else if (path.startsWith("bundles/")) event.respondWith(MUTABLE.test(path) ? networkFirst(request, BUNDLE_CACHE) : cacheFirst(request, BUNDLE_CACHE));
   else if (path === "game.json") event.respondWith(networkFirst(request, RUNTIME_CACHE));
-  else if (__NABU_PRECACHE__.includes(path)) event.respondWith(caches.match(request.url, { cacheName: SHELL }).then((r) => r ?? fetch(request)));
+  else if (__NABU_PRECACHE__.includes(path)) event.respondWith(caches.match(at(path), { cacheName: SHELL }).then((r) => r ?? fetch(request)));
   // The rest of the build: the UI catalog kept with the shell, else kept as fetched (fonts, their stylesheets, another locale).
-  else if (path.startsWith(HASHED)) event.respondWith(caches.match(request.url, { cacheName: SHELL }).then((r) => r ?? cacheFirst(request, RUNTIME_CACHE)));
+  else if (path.startsWith(HASHED)) event.respondWith(caches.match(at(path), { cacheName: SHELL }).then((r) => r ?? cacheFirst(request, RUNTIME_CACHE)));
 });
 
 /** Uploads the outbox with the saved account, then tells open windows. Throws to be retried. */
