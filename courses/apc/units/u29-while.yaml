@@ -39,7 +39,9 @@ sentences:
       text: دقتلي هي و عم تستنى الباص.
       tokens: [{surface: دقتلي, lexemes: [{lexeme: de22, surface: دقت, base: true, n: 1}, {lexeme: perf-3fs}, {lexeme: la-1sg, surface: لي}]}, {surface: هي, lexeme: hiyye, n: 3, head: 1, rel: nsubj},
         {surface: و, lexeme: w}, {surface: عم, lexeme: 3am}, {surface: تستنى, lexemes: [{lexeme: sub}, {lexeme: impf-3fs}, {lexeme: stanna, base: true}]}, {surface: الباص, lexemes: [{lexeme: el, surface: ال, n: 7, head: 8, rel: det}, {lexeme: bus, surface: باص, base: true, n: 8}, {lexeme: sg}]}]
-      reverse: دقتلي هي و عم تستنى الباص
+      reverse: |-
+        دقتلي هي و عم تستنى الباص
+        دقتلي و عم تستنى الباص
     apc-Latn/arabizi:
       text: da22etli hiyye w 3am testanna el bus.
       tokens: [{surface: da22etli, lexemes: [{lexeme: de22, surface: da22et, base: true, n: 1}, {lexeme: perf-3fs}, {lexeme: la-1sg, surface: li}]}, {surface: hiyye, lexeme: hiyye, n: 3, head: 1, rel: nsubj}, {surface: w, lexeme: w}, {surface: 3am, lexeme: 3am}, {surface: testanna, lexemes: [{lexeme: sub}, {lexeme: impf-3fs}, {lexeme: stanna, base: true}]}, {surface: el,
@@ -89,7 +91,9 @@ sentences:
     apc-Arab/standard:
       text: ضحك هو و عم يقرا الكتاب.
       tokens: [{surface: ضحك, lexemes: [{lexeme: de7ek, base: true, n: 1}, {lexeme: perf-3ms}]}, {surface: هو, lexeme: huwwe, n: 2, head: 1, rel: nsubj}, {surface: و, lexeme: w}, {surface: عم, lexeme: 3am}, {surface: يقرا, lexemes: [{lexeme: sub}, {lexeme: impf-3}, {lexeme: 2ara, base: true}, {lexeme: ms.verb}]}, {surface: الكتاب, lexemes: [{lexeme: el, surface: ال, n: 6, head: 7, rel: det}, {lexeme: ktab, surface: كتاب, base: true, n: 7}, {lexeme: sg}]}]
-      reverse: ضحك هو و عم يقرا الكتاب
+      reverse: |-
+        ضحك هو و عم يقرا الكتاب
+        ضحك و عم يقرا الكتاب
     apc-Latn/arabizi:
       text: de7ek huwwe w 3am ye2ra el ktab.
       tokens: [{surface: de7ek, lexemes: [{lexeme: de7ek, base: true, n: 1}, {lexeme: perf-3ms}]}, {surface: huwwe, lexeme: huwwe, n: 2, head: 1, rel: nsubj}, {surface: w, lexeme: w}, {surface: 3am, lexeme: 3am}, {surface: ye2ra, lexemes: [{lexeme: sub}, {lexeme: impf-3}, {lexeme: 2ara, base: true}, {lexeme: ms.verb}]}, {surface: el, lexeme: el, n: 6, head: 7, rel: det}, {surface: ktab, lexemes: [{lexeme: ktab, base: true, n: 7}, {lexeme: sg}]}]
@@ -103,7 +107,7 @@ sentences:
   forms:
     apc-Arab/standard:
       text: عرفت هيك أنا و ببيروت.
-      tokens: [{surface: عرفت, lexemes: [{lexeme: 3eref, base: true}, {lexeme: perf-1sg}]}, {surface: هيك, lexeme: hek}, {surface: أنا, lexeme: ana}, {surface: و, lexeme: w}, {surface: ببيروت, lexemes: [
+      tokens: [{surface: عرفت, lexemes: [{lexeme: 3eref, base: true}, {lexeme: perf-1sg}]}, {surface: هيك, lexeme: hek}, {surface: أنا, lexeme: ana, n: 3, head: 6, rel: nsubj}, {surface: و, lexeme: w}, {surface: ببيروت, lexemes: [
             {lexeme: b, surface: ب, n: 5, head: 6, rel: case}, {lexeme: beirut, surface: بيروت, base: true, n: 6}]}]
       reverse: عرفت هيك أنا و ببيروت
     apc-Latn/arabizi:

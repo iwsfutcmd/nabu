@@ -456,7 +456,7 @@ sentences:
     apc-Arab/standard:
       text: هلّق أنا مشغول، بسّ الخميس فاضي.
       tokens: [{surface: هلّق, lexeme: hala2}, {surface: أنا, lexeme: ana}, {surface: مشغول, lexemes: [{lexeme: mashghoul, base: true}, {lexeme: ms}]}, {surface: بسّ, lexeme: bas}, {surface: الخميس, lexemes: [
-            {lexeme: el, surface: ال}, {lexeme: khamis, surface: خميس, base: true}, {lexeme: sg}]}, {surface: فاضي, lexemes: [{lexeme: fadi, base: true}, {lexeme: ms}]}]
+            {lexeme: el, surface: ال}, {lexeme: khamis, surface: خميس, base: true, n: 6, head: 7, rel: obl}, {lexeme: sg}]}, {surface: فاضي, lexemes: [{lexeme: fadi, base: true, n: 7}, {lexeme: ms}]}]
       reverse: هلّق أنا مشغول بسّ الخميس فاضي
     apc-Latn/arabizi:
       text: hala2 ana mashghoul, bas el khamis fadi.
@@ -655,7 +655,7 @@ sentences:
   forms:
     apc-Arab/standard:
       text: هي مأخّرة.
-      tokens: [{surface: هي, lexeme: hiyye, n: 1, head: 2, rel: nsubj}, {surface: مأخّرة, lexemes: [{lexeme: m2akhkhar, base: true, n: 2}, {lexeme: fs}]}]
+      tokens: [{surface: هي, lexeme: hiyye, n: 1}, {surface: مأخّرة, lexemes: [{lexeme: m2akhkhar, base: true, n: 2}, {lexeme: fs}]}]
       reverse: هي (مأخّرة|متأخّرة)
     apc-Latn/arabizi:
       text: hiyye m2akhkhra.
@@ -932,7 +932,7 @@ stories:
       forms:
         apc-Arab/standard:
           text: نور، إنتي فاضية بكرا؟
-          tokens: [{surface: نور, lexeme: nour, n: 1, head: 3, rel: vocative}, {surface: إنتي, lexeme: enti, n: 2, head: 3, rel: nsubj}, {surface: فاضية, lexemes: [{lexeme: fadi, base: true, n: 3}, {lexeme: fs}]}, {surface: بكرا, lexeme: bukra}]
+          tokens: [{surface: نور, lexeme: nour, n: 1, head: 3, rel: vocative}, {surface: إنتي, lexeme: enti, n: 2}, {surface: فاضية, lexemes: [{lexeme: fadi, base: true, n: 3}, {lexeme: fs}]}, {surface: بكرا, lexeme: bukra}]
         apc-Latn/arabizi:
           text: Nour, enti fadye bukra?
           tokens: [{surface: Nour, lexeme: nour, n: 1, head: 3, rel: vocative}, {surface: enti, lexeme: enti, n: 2, head: 3, rel: nsubj}, {surface: fadye, lexemes: [{lexeme: fadi, base: true, n: 3}, {lexeme: fs}]}, {surface: bukra, lexeme: bukra}]
