@@ -141,6 +141,7 @@
         "orthotone": { "description": "Taking it, an enclitic word stands as a word of its own: neither it nor the words beside it read it as enclitic (grc ἔστι). Such an entry reads no word's `enclitic`.", "type": "boolean" },
         "optional": { "description": "The word written without this variation is right too: a reverse set the gate builder writes takes the line so written as well (grc's elision: ἀλλὰ ἐγώ beside ἀλλ’ ἐγώ; the owner, 2026-12-20, #339).", "const": true },
         "matches": { "description": "A regular expression the word's own spelling matches (searched; the word and the pattern both decomposed, NFD: a mark stands apart from its letter).", "type": "string", "minLength": 1 },
+        "context": { "description": "The word's token carries this `context` (a course token's, or a gate spec word's `~context`): a sense that changes how the word is written beside its neighbours (grc's existential ἔστι, there is: CGCG 24.34 n. 1, 26.10; the owner, 2026-12-20, #339).", "type": "string", "pattern": "^[a-z][a-z-]*$" },
         "previous": { "$ref": "#/$defs/BesideWord" },
         "next": { "$ref": "#/$defs/BesideWord" }
       }
