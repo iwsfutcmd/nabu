@@ -144,7 +144,7 @@ sentences:
   forms:
     apc-Arab/standard:
       text: أنا فاضي نهار السبت.
-      tokens: [{surface: أنا, lexeme: ana}, {surface: فاضي, lexemes: [{lexeme: fadi, base: true}, {lexeme: ms}]}, {surface: نهار, lexemes: [{lexeme: nhar, base: true}, {lexeme: sg}]}, {surface: السبت, lexemes: [{lexeme: el, surface: ال, n: 4, head: 5, rel: det}, {lexeme: sabt, surface: سبت, base: true, n: 5}, {lexeme: sg}]}]
+      tokens: [{surface: أنا, lexeme: ana}, {surface: فاضي, lexemes: [{lexeme: fadi, base: true, n: 2}, {lexeme: ms}]}, {surface: نهار, lexemes: [{lexeme: nhar, base: true, n: 3, head: 2, rel: obl}, {lexeme: sg}]}, {surface: السبت, lexemes: [{lexeme: el, surface: ال, n: 4, head: 5, rel: det}, {lexeme: sabt, surface: سبت, base: true, n: 5, head: 3, rel: nmod:poss}, {lexeme: sg}]}]
       reverse: |-
         [أنا] فاضي نهار السبت
         أنا فاضي السبت
@@ -902,7 +902,7 @@ stories:
       forms:
         apc-Arab/standard:
           text: مايا، إِنْتي فاضْيِة نْهار السَّبِت؟
-          tokens: [{surface: مايا, lexeme: maya, n: 1, head: 3, rel: vocative}, {surface: إِنْتي, lexeme: enti, n: 2, head: 3, rel: nsubj}, {surface: فاضْيِة, lexemes: [{lexeme: fadi, base: true, n: 3}, {lexeme: fs}]}, {surface: نْهار, lexemes: [{lexeme: nhar, base: true}, {lexeme: sg}]}, {surface: السَّبِت, lexemes: [{lexeme: el, surface: ال, n: 5, head: 6, rel: det}, {lexeme: sabt, surface: سَّبِت, base: true, n: 6}, {lexeme: sg}]}]
+          tokens: [{surface: مايا, lexeme: maya, n: 1, head: 3, rel: vocative}, {surface: إِنْتي, lexeme: enti, n: 2}, {surface: فاضْيِة, lexemes: [{lexeme: fadi, base: true, n: 3}, {lexeme: fs}]}, {surface: نْهار, lexemes: [{lexeme: nhar, base: true}, {lexeme: sg}]}, {surface: السَّبِت, lexemes: [{lexeme: el, surface: ال, n: 5, head: 6, rel: det}, {lexeme: sabt, surface: سَّبِت, base: true, n: 6}, {lexeme: sg}]}]
         apc-Latn/arabizi:
           text: Maya, enti fadye nhar el sabt?
           tokens: [{surface: Maya, lexeme: maya, n: 1, head: 3, rel: vocative}, {surface: enti, lexeme: enti, n: 2, head: 3, rel: nsubj}, {surface: fadye, lexemes: [{lexeme: fadi, base: true, n: 3}, {lexeme: fs}]}, {surface: nhar, lexemes: [{lexeme: nhar, base: true}, {lexeme: sg}]}, {surface: el, lexeme: el, n: 5, head: 6, rel: det}, {surface: sabt, lexemes: [{lexeme: sabt, base: true, n: 6}, {lexeme: sg}]}]
@@ -1012,7 +1012,7 @@ stories:
       forms:
         apc-Arab/standard:
           text: لأ، المَسا أَنا مَشْغول، بَسّ الخَميس فاضي.
-          tokens: [{surface: لأ, lexeme: la2}, {surface: المَسا, lexemes: [{lexeme: el, surface: ال, n: 2, head: 3, rel: det}, {lexeme: masa, surface: مَسا, base: true, n: 3}, {lexeme: sg}]}, {surface: أَنا, lexeme: ana}, {surface: مَشْغول, lexemes: [{lexeme: mashghoul, base: true}, {lexeme: ms}]}, {surface: بَسّ, lexeme: bas}, {surface: الخَميس, lexemes: [{lexeme: el, surface: ال, n: 7, head: 8, rel: det}, {lexeme: khamis, surface: خَميس, base: true, n: 8, head: 9, rel: nsubj}, {lexeme: sg}]}, {surface: فاضي, lexemes: [{lexeme: fadi, base: true, n: 9}, {lexeme: ms}]}]
+          tokens: [{surface: لأ, lexeme: la2}, {surface: المَسا, lexemes: [{lexeme: el, surface: ال, n: 2, head: 3, rel: det}, {lexeme: masa, surface: مَسا, base: true, n: 3, head: 5, rel: obl}, {lexeme: sg}]}, {surface: أَنا, lexeme: ana}, {surface: مَشْغول, lexemes: [{lexeme: mashghoul, base: true, n: 5}, {lexeme: ms}]}, {surface: بَسّ, lexeme: bas}, {surface: الخَميس, lexemes: [{lexeme: el, surface: ال, n: 7, head: 8, rel: det}, {lexeme: khamis, surface: خَميس, base: true, n: 8, head: 9, rel: obl}, {lexeme: sg}]}, {surface: فاضي, lexemes: [{lexeme: fadi, base: true, n: 9}, {lexeme: ms}]}]
         apc-Latn/arabizi:
           text: la2, el masa ana mashghoul, bas el khamis fadi.
           tokens: [{surface: la2, lexeme: la2}, {surface: el, lexeme: el, n: 2, head: 3, rel: det}, {surface: masa, lexemes: [{lexeme: masa, base: true, n: 3}, {lexeme: sg}]}, {surface: ana, lexeme: ana}, {surface: mashghoul, lexemes: [{lexeme: mashghoul, base: true}, {lexeme: ms}]}, {surface: bas, lexeme: bas}, {surface: el, lexeme: el, n: 7, head: 8, rel: det}, {surface: khamis, lexemes: [{lexeme: khamis, base: true, n: 8, head: 9, rel: nsubj}, {lexeme: sg}]}, {surface: fadi, lexemes: [{lexeme: fadi, base: true, n: 9}, {lexeme: ms}]}]

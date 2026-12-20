@@ -83,6 +83,9 @@ class Composed:
     #: its head merges with (`phrase-swaps`: a subject); `lexical`, another lexeme of another
     #: meaning in a word's place (`phrase-puts`, `lexicalSwaps`). A release keeps them apart.
     kind: SwapKind = "grammatical"
+    #: Known to be absurd (ADR 0186): core's swap says the lexeme put in has semantic classes,
+    #: none of which its head's frame expects in its slot. Shipped all the same, marked.
+    absurd: bool = False
 
 
 def _taught(units: Sequence[BundleUnit]) -> dict[str, tuple[str, set[str]]]:
@@ -464,13 +467,24 @@ def candidates(
     return sorted(out, key=lambda x: hashlib.sha256(f"{item}|{n}|{x}".encode()).hexdigest())
 
 
-def beside_ids(profile: OrthographyProfile | None) -> set[str]:
+def beside_ids(profile: OrthographyProfile | None, layer: str | None = None) -> set[str]:
     """The ids of the profile's spelling alternatives a sentence chooses (`beside`: grc's grave
-    before another word, an enclitic's accent), not free."""
-    spell = None if profile is None else profile.spell
-    if spell is None:
+    before another word, an enclitic's accent; hbo's spirant after a vowel), not free: its own
+    `spell`'s, and the `layer`'s (a vocalization layer whose marks the course writes) where the
+    words are spelled in it."""
+    if profile is None:
         return set()
-    return {str(a.id) for rule in spell.rules for a in rule.alternatives or [] if a.beside}
+    spells = [profile.spell] + [
+        a.spell for a in profile.annotations or [] if layer is not None and a.id == layer
+    ]
+    return {
+        str(a.id)
+        for spell in spells
+        if spell is not None
+        for rule in spell.rules
+        for a in rule.alternatives or []
+        if a.beside
+    }
 
 
 def edge_ids(profile: OrthographyProfile | None, layer: str | None = None) -> set[str]:
@@ -726,9 +740,9 @@ def compose(
     spells_orth = profiles[orth].spell is not None if orth in profiles else True
     # Where a sentence chooses a spelling (`beside`: grc's grave before another word), a changed
     # word and the words beside it are written only as the course writes them side by side.
-    beside: set[str] = beside_ids(profiles.get(orth)) if spells_orth else set()
-    pairs: set[tuple[str | None, str | None]] = course_pairs(texts) if beside else set()
     layer = (pointed or {}).get(orth)
+    beside: set[str] = beside_ids(profiles.get(orth), layer) if spells_orth else set()
+    pairs: set[tuple[str | None, str | None]] = course_pairs(texts) if beside else set()
     edge: set[str] = edge_ids(profiles.get(orth), layer) if spells_orth else set()
     edge_pairs = pairs if pairs or not edge else course_pairs(texts)
     # Each changed word spelled in the orthography and in each Latin orthography its readings are.
@@ -742,6 +756,7 @@ def compose(
             list[dict[str, Any]],
             SwapKind,
             list[dict[str, Any]] | None,
+            bool,
         ]
     ] = []
     spells: list[dict[str, Any]] = []
@@ -828,7 +843,17 @@ def compose(
                     }
                     beside_words = [w for w in swap["words"] if int(w["n"]) in adjacent]
             pending.append(
-                (f, n, base, str(swap["lexeme"]), changed, swap["words"], kind, beside_words)
+                (
+                    f,
+                    n,
+                    base,
+                    str(swap["lexeme"]),
+                    changed,
+                    swap["words"],
+                    kind,
+                    beside_words,
+                    swap.get("absurd") is True,
+                )
             )
             for w in changed:
                 for profile in [orth, *latin] if spells_orth else latin:
@@ -854,7 +879,7 @@ def compose(
     spelled = iter(cli.batch(spells))
     out: list[Composed] = []
     phrases: list[tuple[str, list[str], list[dict[str, Any]]]] = []
-    for f, n, base, lexeme, changed, whole, kind, beside_words in pending:
+    for f, n, base, lexeme, changed, whole, kind, beside_words, absurd in pending:
         tokens: list[ComposedToken] = []
         differs: list[tuple[str, list[str]]] = []
         unwritten = False
@@ -1073,6 +1098,7 @@ def compose(
                 by_text.get(text),
                 differs,
                 kind=kind,
+                absurd=absurd,
             )
         )
     # The variants' words, by their lexemes alone (`course_writes`).

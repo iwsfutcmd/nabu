@@ -44,6 +44,7 @@ lexemes:
   form: 上soeng5車ce1
 - id: lexeme:上面
   pos: NOUN
+  semantic: [location]  # REVIEW (ADR 0186)
   gloss: {en: "on top (of), above; upstairs"}
   notes: {en: "After a noun: 枱上面 on the table (M&Y 7.1.1, pp. 132–135)."}
   form: 上soeng6面min6
@@ -53,6 +54,7 @@ lexemes:
   form: 下haa6次ci3
 - id: lexeme:下面
   pos: NOUN
+  semantic: [location]  # REVIEW (ADR 0186)
   gloss: {en: "under, below; downstairs"}
   notes: {en: "After a noun: 張枱下面 under the table (M&Y 7.1.1, pp. 132–135)."}
   form: 下haa6面min6
@@ -63,15 +65,18 @@ lexemes:
   form: 不bat1如jyu4
 - id: lexeme:中文
   pos: NOUN
+  semantic: [language]  # REVIEW (ADR 0186)
   gloss: {en: 'Chinese (the language, especially written)'}
   notes: {en: Often read zung1 man2 in speech (zung1 man4 in careful reading and in names such as 中文大學).}
   form: 中zung1文man2
 - id: lexeme:中環
   pos: PROPN
+  semantic: [place]  # REVIEW (ADR 0186)
   gloss: {en: Central (a district of Hong Kong)}
   form: 中zung1環waan4
 - id: lexeme:中間
   pos: NOUN
+  semantic: [location]  # REVIEW (ADR 0186)
   gloss: {en: "in the middle, between"}
   notes: {en: "喺兩間舖頭中間 between the two shops (M&Y 7.1.1, pp. 132–135)."}
   form: 中zung1間gaan1
@@ -98,6 +103,7 @@ lexemes:
   form: 五ng5
 - id: lexeme:人
   pos: NOUN
+  semantic: [person]  # REVIEW (ADR 0186)
   gloss: {en: person; people}
   classifiers: [lexeme:個]
   form: 人jan4
@@ -107,6 +113,7 @@ lexemes:
   form: 今gam1日jat6
 - id: lexeme:仔
   pos: NOUN
+  semantic: [person]  # REVIEW (ADR 0186)
   gloss: {en: son}
   classifiers: [lexeme:個]
   form: 仔zai2
@@ -196,12 +203,14 @@ lexemes:
   form: 先sin1
 - id: lexeme:先生
   pos: NOUN
+  semantic: [person]  # REVIEW (ADR 0186)
   gloss: {en: Mr; sir; husband}
   classifiers: [lexeme:位, lexeme:個]
   notes: {en: 'After a surname: 陳先生 Mr Chan, or 陳生, the usual form of address.'}
   form: 先sin1生saang1
 - id: lexeme:入面
   pos: NOUN
+  semantic: [location]  # REVIEW (ADR 0186)
   gloss: {en: inside}
   form: 入jap6面min6
 - id: lexeme:兩
@@ -217,10 +226,12 @@ lexemes:
   form: 八baat3
 - id: lexeme:八達通
   pos: NOUN
+  semantic: [artefact]  # REVIEW (ADR 0186)
   gloss: {en: Octopus card (Hong Kong's travel and payment card)}
   form: 八baat3達daat6通tung1
 - id: lexeme:公司
   pos: NOUN
+  semantic: [place]  # REVIEW (ADR 0186)
   gloss: {en: company; office}
   classifiers: [lexeme:間]
   form: 公gung1司si1
@@ -254,6 +265,7 @@ lexemes:
   form: 出ceot1太taai3陽joeng4
 - id: lexeme:出面
   pos: NOUN
+  semantic: [location]  # REVIEW (ADR 0186)
   gloss: {en: "outside"}
   notes: {en: "喺出面 outside; 屋企出面 outside the house (M&Y 7.1.1, pp. 132–135)."}
   form: 出ceot1面min6
@@ -269,6 +281,7 @@ lexemes:
   form: 到dou3
 - id: lexeme:前面
   pos: NOUN
+  semantic: [location]  # REVIEW (ADR 0186)
   gloss: {en: in front (of); ahead}
   form: 前cin4面min6
 - id: lexeme:十
@@ -318,14 +331,17 @@ lexemes:
   form: 可ho2能nang4
 - id: lexeme:台灣
   pos: PROPN
+  semantic: [place]  # REVIEW (ADR 0186)
   gloss: {en: Taiwan}
   form: 台toi4灣waan1
 - id: lexeme:右邊
   pos: NOUN
+  semantic: [location]  # REVIEW (ADR 0186)
   gloss: {en: the right; on the right}
   form: 右jau6邊bin6
 - id: lexeme:司機
   pos: NOUN
+  semantic: [person]  # REVIEW (ADR 0186)
   gloss: {en: driver}
   form: 司si1機gei1
 - id: lexeme:同
@@ -335,11 +351,13 @@ lexemes:
   form: 同tung4
 - id: lexeme:同事
   pos: NOUN
+  semantic: [person]  # REVIEW (ADR 0186)
   gloss: {en: colleague}
   classifiers: [lexeme:個]
   form: 同tung4事si6
 - id: lexeme:名
   pos: NOUN
+  semantic: [name]  # REVIEW (ADR 0186)
   gloss: {en: name}
   notes: {en: 'Read meng2 in everyday words (叫咩名, 出名, 簽名); ming4 in literary ones and for a rank (第一名).'}
   image: {file: ../../courses/images/name-tag.svg, license: CC0-1.0, provenance: {author: 'llm:claude@949422768931', status: draft}, source: Drawn for Nabu (courses/images)}
@@ -384,6 +402,7 @@ lexemes:
   form: 咁gam3
 - id: lexeme:咖啡
   pos: NOUN
+  semantic: [drink]  # REVIEW (ADR 0186)
   gloss: {en: coffee}
   classifiers: [lexeme:杯]
   image: {file: ../../courses/images/coffee.svg, license: CC0-1.0, provenance: {author: 'llm:claude@0b7ee10fe47d', status: draft}, source: Drawn for Nabu (courses/images)}
@@ -400,6 +419,7 @@ lexemes:
   form: 咩me1
 - id: lexeme:哥哥
   pos: NOUN
+  semantic: [person]  # REVIEW (ADR 0186)
   gloss: {en: older brother}
   classifiers: [lexeme:個]
   form: 哥go4哥go1
@@ -472,6 +492,7 @@ lexemes:
   form: 嘅ge3
 - id: lexeme:嘢
   pos: NOUN
+  semantic: [artefact]  # REVIEW (ADR 0186)
   gloss: {en: 'thing(s), stuff'}
   notes: {en: '做嘢 work, 食嘢 eat something, 買嘢 do some shopping.'}
   form: 嘢je5
@@ -496,6 +517,7 @@ lexemes:
   form: 因jan1為wai6
 - id: lexeme:地鐵
   pos: NOUN
+  semantic: [vehicle]  # REVIEW (ADR 0186)
   gloss: {en: 'the MTR (Hong Kong''s metro); metro, subway'}
   form: 地dei6鐵tit3
 - id: lexeme:多
@@ -517,10 +539,12 @@ lexemes:
   form: 大daai6
 - id: lexeme:天文台
   pos: PROPN
+  semantic: [organisation]  # REVIEW (ADR 0186)
   gloss: {en: the Hong Kong Observatory (the weather service)}
   form: 天tin1文man4台toi4
 - id: lexeme:天氣
   pos: NOUN
+  semantic: [weather]  # REVIEW (ADR 0186)
   gloss: {en: weather}
   form: 天tin1氣hei3
 - id: lexeme:太
@@ -529,12 +553,14 @@ lexemes:
   form: 太taai3
 - id: lexeme:女兒
   pos: NOUN
+  semantic: [person]  # REVIEW (ADR 0186)
   gloss: {en: daughter}
   classifiers: [lexeme:個]
   notes: {en: 'Colloquially also 女 neoi2: 我個女 ''my daughter''.'}
   form: 女neoi5兒ji2
 - id: lexeme:奶茶
   pos: NOUN
+  semantic: [drink]  # REVIEW (ADR 0186)
   gloss: {en: milk tea (Hong Kong style)}
   classifiers: [lexeme:杯]
   form: 奶naai5茶caa4
@@ -569,10 +595,12 @@ lexemes:
   form: 姓sing3
 - id: lexeme:媽媽
   pos: NOUN
+  semantic: [person]  # REVIEW (ADR 0186)
   gloss: {en: mum; mother}
   form: 媽maa4媽maa1
 - id: lexeme:字
   pos: NOUN
+  semantic: [time]  # REVIEW (ADR 0186)
   gloss: {en: five minutes (on the clock)}
   classifiers: [lexeme:個]
   notes: {en: 'The minute hand points at a numeral: 一個字 five past, 兩個字 ten past, 三個字 quarter past.'}
@@ -583,10 +611,12 @@ lexemes:
   form: 學hok6
 - id: lexeme:學校
   pos: NOUN
+  semantic: [place]  # REVIEW (ADR 0186)
   gloss: {en: school}
   form: 學hok6校haau6
 - id: lexeme:學生
   pos: NOUN
+  semantic: [person]  # REVIEW (ADR 0186)
   gloss: {en: student}
   classifiers: [lexeme:個]
   image: {file: ../../courses/images/student.svg, license: CC0-1.0, provenance: {author: 'llm:claude@db6a47561192', status: draft}, source: Drawn for Nabu (courses/images)}
@@ -598,6 +628,7 @@ lexemes:
   form: 定ding6
 - id: lexeme:家姐
   pos: NOUN
+  semantic: [person]  # REVIEW (ADR 0186)
   gloss: {en: older sister}
   classifiers: [lexeme:個]
   form: 家gaa1姐ze1
@@ -618,17 +649,20 @@ lexemes:
   form: 對deoi3唔m4住zyu6
 - id: lexeme:對面
   pos: NOUN
+  semantic: [location]  # REVIEW (ADR 0186)
   gloss: {en: 'opposite, across from'}
   notes: {en: 'Comes after the place: 銀行對面 ''opposite the bank''.'}
   form: 對deoi3面min6
 - id: lexeme:小姐
   pos: NOUN
+  semantic: [person]  # REVIEW (ADR 0186)
   gloss: {en: Miss; Ms}
   classifiers: [lexeme:位, lexeme:個]
   notes: {en: 'After a surname: 李小姐 Miss Lee.'}
   form: 小siu2姐ze2
 - id: lexeme:小巴
   pos: NOUN
+  semantic: [vehicle]  # REVIEW (ADR 0186)
   gloss: {en: minibus (public light bus)}
   form: 小siu2巴baa1
 - id: lexeme:少
@@ -647,14 +681,17 @@ lexemes:
   form: 就zau6
 - id: lexeme:屋企
   pos: NOUN
+  semantic: [place]  # REVIEW (ADR 0186)
   gloss: {en: home}
   form: 屋uk1企kei2
 - id: lexeme:屋企人
   pos: NOUN
+  semantic: [person]  # REVIEW (ADR 0186)
   gloss: {en: family; family members}
   form: 屋uk1企kei2人jan4
 - id: lexeme:左邊
   pos: NOUN
+  semantic: [location]  # REVIEW (ADR 0186)
   gloss: {en: the left; on the left}
   form: 左zo2邊bin6
 - id: lexeme:已經
@@ -663,6 +700,7 @@ lexemes:
   form: 已ji5經ging1
 - id: lexeme:巴士
   pos: NOUN
+  semantic: [vehicle]  # REVIEW (ADR 0186)
   gloss: {en: bus}
   classifiers: [lexeme:架]
   form: 巴baa1士si2
@@ -672,6 +710,7 @@ lexemes:
   form: 帶daai3
 - id: lexeme:帽
   pos: NOUN
+  semantic: [clothing]  # REVIEW (ADR 0186)
   gloss: {en: 'hat, cap'}
   classifiers: [lexeme:個]
   notes: {en: 'Classifier 頂 (deng2), though 個 is common too: 呢個帽.'}
@@ -713,10 +752,12 @@ lexemes:
   form: 幾gei2點dim2
 - id: lexeme:廣東話
   pos: NOUN
+  semantic: [language]  # REVIEW (ADR 0186)
   gloss: {en: Cantonese (the language)}
   form: 廣gwong2東dung1話waa2
 - id: lexeme:弟弟
   pos: NOUN
+  semantic: [person]  # REVIEW (ADR 0186)
   gloss: {en: younger brother}
   classifiers: [lexeme:個]
   notes: {en: Read dai4 dai2 in everyday speech. Hong Kong people also say 細佬 sai3 lou2.}
@@ -728,6 +769,7 @@ lexemes:
   form: 張zoeng1
 - id: lexeme:後面
   pos: NOUN
+  semantic: [location]  # REVIEW (ADR 0186)
   gloss: {en: behind; at the back}
   form: 後hau6面min6
 - id: lexeme:得
@@ -804,6 +846,7 @@ lexemes:
   form: 拜baai1拜baai3
 - id: lexeme:搭
   pos: VERB
+  frame: {nsubj: {at: before, pos: [PRON, NOUN, PROPN], expects: [person]}, obj: {at: after, pos: [NOUN, PROPN], expects: [vehicle]}}  # REVIEW (ADR 0186)
   gloss: {en: 'to take (a bus, the MTR, a taxi)'}
   form: 搭daap3
 - id: lexeme:搵
@@ -825,10 +868,12 @@ lexemes:
   form: 放fong3工gung1
 - id: lexeme:日
   pos: NOUN
+  semantic: [time]  # REVIEW (ADR 0186)
   gloss: {en: day (禮拜日 Sunday)}
   form: 日jat6
 - id: lexeme:日本
   pos: PROPN
+  semantic: [place]  # REVIEW (ADR 0186)
   gloss: {en: Japan}
   form: 日jat6本bun2
 - id: lexeme:早
@@ -842,10 +887,12 @@ lexemes:
   form: 早zou2晨san4
 - id: lexeme:早餐
   pos: NOUN
+  semantic: [food]  # REVIEW (ADR 0186)
   gloss: {en: breakfast}
   form: 早zou2餐caan1
 - id: lexeme:時候
   pos: NOUN
+  semantic: [time]  # REVIEW (ADR 0186)
   gloss: {en: "time, the moment when (in ... 嘅時候 'when ...')"}
   notes: {en: "我細個嘅時候 when I was little (M&Y 16.2.1, p. 342)."}
   form: 時si4候hau6
@@ -855,10 +902,12 @@ lexemes:
   form: 晒saai3
 - id: lexeme:晚飯
   pos: NOUN
+  semantic: [food]  # REVIEW (ADR 0186)
   gloss: {en: dinner}
   form: 晚maan5飯faan6
 - id: lexeme:書
   pos: NOUN
+  semantic: [artefact]  # REVIEW (ADR 0186)
   gloss: {en: book}
   classifiers: [lexeme:本]
   image: {file: ../../courses/images/book.svg, license: CC0-1.0, provenance: {author: 'llm:claude@3b5a77ff7369', status: draft}, source: Drawn for Nabu (courses/images)}
@@ -889,6 +938,7 @@ lexemes:
   form: 有jau5落lok6
 - id: lexeme:朋友
   pos: NOUN
+  semantic: [person]  # REVIEW (ADR 0186)
   gloss: {en: friend}
   classifiers: [lexeme:個]
   form: 朋pang4友jau5
@@ -925,14 +975,17 @@ lexemes:
   form: 條tiu4
 - id: lexeme:樓上
   pos: NOUN
+  semantic: [place]  # REVIEW (ADR 0186)
   gloss: {en: upstairs}
   form: 樓lau4上soeng6
 - id: lexeme:樓下
   pos: NOUN
+  semantic: [place]  # REVIEW (ADR 0186)
   gloss: {en: downstairs}
   form: 樓lau4下haa6
 - id: lexeme:機場
   pos: NOUN
+  semantic: [place]  # REVIEW (ADR 0186)
   gloss: {en: airport}
   form: 機gei1場coeng4
 - id: lexeme:次
@@ -957,19 +1010,23 @@ lexemes:
   form: 每mui5日jat6
 - id: lexeme:水
   pos: NOUN
+  semantic: [drink]  # REVIEW (ADR 0186)
   gloss: {en: water}
   classifiers: [lexeme:杯]
   form: 水seoi2
 - id: lexeme:沙田
   pos: PROPN
+  semantic: [place]  # REVIEW (ADR 0186)
   gloss: {en: Sha Tin (a district in the New Territories)}
   form: 沙saa1田tin4
 - id: lexeme:洗手間
   pos: NOUN
+  semantic: [place]  # REVIEW (ADR 0186)
   gloss: {en: toilet; bathroom}
   form: 洗sai2手sau2間gaan1
 - id: lexeme:海灘
   pos: NOUN
+  semantic: [place]  # REVIEW (ADR 0186)
   gloss: {en: beach}
   form: 海hoi2灘taan1
 - id: lexeme:游水
@@ -978,6 +1035,7 @@ lexemes:
   form: 游jau4水seoi2
 - id: lexeme:灣仔
   pos: PROPN
+  semantic: [place]  # REVIEW (ADR 0186)
   gloss: {en: Wan Chai (a district of Hong Kong Island)}
   form: 灣waan1仔zai2
 - id: lexeme:然後
@@ -991,18 +1049,22 @@ lexemes:
   form: 熱jit6
 - id: lexeme:燒賣
   pos: NOUN
+  semantic: [food]  # REVIEW (ADR 0186)
   gloss: {en: siu mai (pork and shrimp dumplings)}
   form: 燒siu1賣maai2
 - id: lexeme:爸爸
   pos: NOUN
+  semantic: [person]  # REVIEW (ADR 0186)
   gloss: {en: dad; father}
   form: 爸baa4爸baa1
 - id: lexeme:牛肉
   pos: NOUN
+  semantic: [food]  # REVIEW (ADR 0186)
   gloss: {en: beef}
   form: 牛ngau4肉juk6
 - id: lexeme:狗
   pos: NOUN
+  semantic: [animal]  # REVIEW (ADR 0186)
   gloss: {en: dog}
   classifiers: [lexeme:隻]
   notes: {en: Same sound as 九 nine.}
@@ -1013,6 +1075,7 @@ lexemes:
   form: 玩waan2
 - id: lexeme:現金
   pos: NOUN
+  semantic: [money]  # REVIEW (ADR 0186)
   gloss: {en: cash}
   form: 現jin6金gam1
 - id: lexeme:甜
@@ -1030,6 +1093,7 @@ lexemes:
   form: 由jau4
 - id: lexeme:白色
   pos: NOUN
+  semantic: [colour]  # REVIEW (ADR 0186)
   gloss: {en: white}
   form: 白baak6色sik1
 - id: lexeme:百
@@ -1039,6 +1103,7 @@ lexemes:
   form: 百baak3
 - id: lexeme:的士
   pos: NOUN
+  semantic: [vehicle]  # REVIEW (ADR 0186)
   gloss: {en: taxi}
   classifiers: [lexeme:架]
   form: 的dik1士si2
@@ -1066,12 +1131,14 @@ lexemes:
   form: 碗wun2
 - id: lexeme:禮拜
   pos: NOUN
+  semantic: [time]  # REVIEW (ADR 0186)
   gloss: {en: 'week; with a number, a day of the week'}
   classifiers: [lexeme:個]
   notes: {en: '禮拜一 Monday … 禮拜六 Saturday, 禮拜日 Sunday, 禮拜幾 which day? Also 星期一 … 星期日.'}
   form: 禮lai5拜baai3
 - id: lexeme:站
   pos: NOUN
+  semantic: [place]  # REVIEW (ADR 0186)
   gloss: {en: station; stop}
   notes: {en: '地鐵站 MTR station, 巴士站 bus stop.'}
   form: 站zaam6
@@ -1090,6 +1157,7 @@ lexemes:
   form: 約joek3
 - id: lexeme:紅色
   pos: NOUN
+  semantic: [colour]  # REVIEW (ADR 0186)
   gloss: {en: red}
   form: 紅hung4色sik1
 - id: lexeme:細
@@ -1098,6 +1166,7 @@ lexemes:
   form: 細sai3
 - id: lexeme:細妹
   pos: NOUN
+  semantic: [person]  # REVIEW (ADR 0186)
   gloss: {en: younger sister}
   classifiers: [lexeme:個]
   form: 細sai3妹mui2
@@ -1108,6 +1177,7 @@ lexemes:
   form: 緊gan2
 - id: lexeme:老師
   pos: NOUN
+  semantic: [person]  # REVIEW (ADR 0186)
   gloss: {en: teacher}
   classifiers: [lexeme:個, lexeme:位]
   image: {file: ../../courses/images/teacher.svg, license: CC0-1.0, provenance: {author: 'llm:claude@ff0d70b80db5', status: draft}, source: Drawn for Nabu (courses/images)}
@@ -1128,21 +1198,25 @@ lexemes:
   form: 自zi6己gei2
 - id: lexeme:英國
   pos: PROPN
+  semantic: [place]  # REVIEW (ADR 0186)
   gloss: {en: 'the UK, Britain'}
   form: 英jing1國gwok3
 - id: lexeme:英文
   pos: NOUN
+  semantic: [language]  # REVIEW (ADR 0186)
   gloss: {en: English (the language)}
   notes: {en: Usually read jing1 man2 in speech (jing1 man4 in careful reading).}
   form: 英jing1文man2
 - id: lexeme:茶
   pos: NOUN
+  semantic: [drink]  # REVIEW (ADR 0186)
   gloss: {en: tea}
   classifiers: [lexeme:杯]
   image: {file: ../../courses/images/tea.svg, license: CC0-1.0, provenance: {author: 'llm:claude@3715ffdb2952', status: draft}, source: Drawn for Nabu (courses/images)}
   form: 茶caa4
 - id: lexeme:茶餐廳
   pos: NOUN
+  semantic: [place]  # REVIEW (ADR 0186)
   gloss: {en: cha chaan teng (Hong Kong-style café)}
   form: 茶caa4餐caan1廳teng1
 - id: lexeme:萬
@@ -1153,6 +1227,7 @@ lexemes:
   form: 萬maan6
 - id: lexeme:落
   pos: VERB
+  frame: {obj: {at: after, pos: [NOUN], expects: [weather, place, location]}}  # REVIEW (ADR 0186)
   gloss: {en: to fall (of rain); to go down}
   notes: {en: '落雨 ''to rain'', 落緊雨 ''it is raining''.'}
   form: 落lok6
@@ -1162,6 +1237,7 @@ lexemes:
   form: 落lok6車ce1
 - id: lexeme:藍色
   pos: NOUN
+  semantic: [colour]  # REVIEW (ADR 0186)
   gloss: {en: blue}
   form: 藍laam4色sik1
 - id: lexeme:蚊
@@ -1172,6 +1248,7 @@ lexemes:
   form: 蚊man1
 - id: lexeme:蝦餃
   pos: NOUN
+  semantic: [food]  # REVIEW (ADR 0186)
   gloss: {en: har gow (shrimp dumplings)}
   form: 蝦haa1餃gaau2
 - id: lexeme:行山
@@ -1188,11 +1265,13 @@ lexemes:
   form: 行haang4路lou6
 - id: lexeme:衫
   pos: NOUN
+  semantic: [clothing]  # REVIEW (ADR 0186)
   gloss: {en: 'clothes; shirt, top'}
   classifiers: [lexeme:件]
   form: 衫saam1
 - id: lexeme:褲
   pos: NOUN
+  semantic: [clothing]  # REVIEW (ADR 0186)
   gloss: {en: 'trousers, pants'}
   classifiers: [lexeme:條]
   form: 褲fu3
@@ -1215,6 +1294,7 @@ lexemes:
   form: 話waa6
 - id: lexeme:講
   pos: VERB
+  frame: {nsubj: {at: before, pos: [PRON, NOUN, PROPN], expects: [person]}, obj: {at: after, pos: [NOUN, PROPN], expects: [language, artefact, name, time]}}  # REVIEW (ADR 0186)
   gloss: {en: 'to speak; to say, to tell'}
   form: 講gong2
 - id: lexeme:識
@@ -1223,6 +1303,7 @@ lexemes:
   form: 識sik1
 - id: lexeme:貓
   pos: NOUN
+  semantic: [animal]  # REVIEW (ADR 0186)
   gloss: {en: cat}
   classifiers: [lexeme:隻]
   form: 貓maau1
@@ -1232,6 +1313,7 @@ lexemes:
   form: 貴gwai3
 - id: lexeme:買
   pos: VERB
+  frame: {nsubj: {at: before, pos: [PRON, NOUN, PROPN], expects: [person]}, obj: {at: after, pos: [NOUN, PROPN], expects: [food, drink, artefact, clothing, vehicle, animal]}}  # REVIEW (ADR 0186)
   gloss: {en: to buy}
   form: 買maai5
 - id: lexeme:起身
@@ -1240,6 +1322,7 @@ lexemes:
   form: 起hei2身san1
 - id: lexeme:超市
   pos: NOUN
+  semantic: [place]  # REVIEW (ADR 0186)
   gloss: {en: supermarket}
   form: 超ciu1市si5
 - id: lexeme:辣
@@ -1260,6 +1343,7 @@ lexemes:
   form: 返faan1工gung1
 - id: lexeme:週末
   pos: NOUN
+  semantic: [time]  # REVIEW (ADR 0186)
   gloss: {en: weekend}
   form: 週zau1末mut6
 - id: lexeme:過
@@ -1273,6 +1357,7 @@ lexemes:
   form: 遠jyun5
 - id: lexeme:遮
   pos: NOUN
+  semantic: [artefact]  # REVIEW (ADR 0186)
   gloss: {en: umbrella}
   form: 遮ze1
 - id: lexeme:邊
@@ -1298,20 +1383,24 @@ lexemes:
   form: 都dou1
 - id: lexeme:醫生
   pos: NOUN
+  semantic: [person]  # REVIEW (ADR 0186)
   gloss: {en: doctor}
   classifiers: [lexeme:個, lexeme:位]
   form: 醫ji1生sang1
 - id: lexeme:醫院
   pos: NOUN
+  semantic: [place]  # REVIEW (ADR 0186)
   gloss: {en: hospital}
   form: 醫ji1院jyun2
 - id: lexeme:銀行
   pos: NOUN
+  semantic: [place]  # REVIEW (ADR 0186)
   gloss: {en: bank}
   classifiers: [lexeme:間]
   form: 銀ngan4行hong4
 - id: lexeme:錢
   pos: NOUN
+  semantic: [money]  # REVIEW (ADR 0186)
   gloss: {en: money}
   notes: {en: 'Read cin2 (''money''): 幾多錢 ''how much (money)''.'}
   form: 錢cin2
@@ -1335,11 +1424,13 @@ lexemes:
   form: 間gaan1
 - id: lexeme:附近
   pos: NOUN
+  semantic: [location]  # REVIEW (ADR 0186)
   gloss: {en: nearby; near}
   notes: {en: 學校附近 'near the school'.}
   form: 附fu6近gan6
 - id: lexeme:隔籬
   pos: NOUN
+  semantic: [location]  # REVIEW (ADR 0186)
   gloss: {en: "next to, beside; next door"}
   notes: {en: "喺銀行隔籬 next to the bank (M&Y 7.1.1, pp. 132–135)."}
   form: 隔gaak3籬lei4
@@ -1350,11 +1441,13 @@ lexemes:
   form: 隻zek3
 - id: lexeme:雞
   pos: NOUN
+  semantic: [animal, food]  # REVIEW (ADR 0186)
   gloss: {en: chicken}
   classifiers: [lexeme:隻]
   form: 雞gai1
 - id: lexeme:雨
   pos: NOUN
+  semantic: [weather]  # REVIEW (ADR 0186)
   gloss: {en: rain}
   form: 雨jyu5
 - id: lexeme:零
@@ -1365,15 +1458,18 @@ lexemes:
   form: 零ling4
 - id: lexeme:電視
   pos: NOUN
+  semantic: [artefact]  # REVIEW (ADR 0186)
   gloss: {en: 'television, TV'}
   form: 電din6視si6
 - id: lexeme:電話
   pos: NOUN
+  semantic: [artefact]  # REVIEW (ADR 0186)
   gloss: {en: telephone; phone call}
   classifiers: [lexeme:個]
   form: 電din6話waa2
 - id: lexeme:電車
   pos: NOUN
+  semantic: [vehicle]  # REVIEW (ADR 0186)
   gloss: {en: tram}
   form: 電din6車ce1
 - id: lexeme:靚
@@ -1382,31 +1478,37 @@ lexemes:
   form: 靚leng3
 - id: lexeme:鞋
   pos: NOUN
+  semantic: [clothing]  # REVIEW (ADR 0186)
   gloss: {en: shoes}
   classifiers: [lexeme:對, lexeme:隻]
   form: 鞋haai4
 - id: lexeme:顏色
   pos: NOUN
+  semantic: [colour]  # REVIEW (ADR 0186)
   gloss: {en: colour}
   form: 顏ngaan4色sik1
 - id: lexeme:飛
   pos: NOUN
+  semantic: [artefact]  # REVIEW (ADR 0186)
   gloss: {en: ticket}
   classifiers: [lexeme:張]
   notes: {en: From English 'fare'. 戲飛 cinema ticket.}
   form: 飛fei1
 - id: lexeme:食
   pos: VERB
+  frame: {nsubj: {at: before, pos: [PRON, NOUN, PROPN], expects: [person, animal]}, obj: {at: after, pos: [NOUN, PROPN], expects: [food]}}  # REVIEW (ADR 0186)
   gloss: {en: to eat}
   form: 食sik6
 - id: lexeme:飯
   pos: NOUN
+  semantic: [food]  # REVIEW (ADR 0186)
   gloss: {en: rice; a meal}
   classifiers: [lexeme:碗]
   notes: {en: 食飯 'to eat (a meal)'.}
   form: 飯faan6
 - id: lexeme:飲
   pos: VERB
+  frame: {nsubj: {at: before, pos: [PRON, NOUN, PROPN], expects: [person, animal]}, obj: {at: after, pos: [NOUN, PROPN], expects: [drink]}}  # REVIEW (ADR 0186)
   gloss: {en: to drink}
   form: 飲jam2
 - id: lexeme:飲茶
@@ -1420,11 +1522,13 @@ lexemes:
   form: 飽baau2
 - id: lexeme:餐廳
   pos: NOUN
+  semantic: [place]  # REVIEW (ADR 0186)
   gloss: {en: restaurant}
   classifiers: [lexeme:間]
   form: 餐caan1廳teng1
 - id: lexeme:香港
   pos: PROPN
+  semantic: [place]  # REVIEW (ADR 0186)
   gloss: {en: Hong Kong}
   form: 香hoeng1港gong2
 - id: lexeme:高
@@ -1433,16 +1537,19 @@ lexemes:
   form: 高gou1
 - id: lexeme:魚
   pos: NOUN
+  semantic: [animal, food]  # REVIEW (ADR 0186)
   gloss: {en: fish}
   classifiers: [lexeme:條]
   form: 魚jyu2
 - id: lexeme:麵
   pos: NOUN
+  semantic: [food]  # REVIEW (ADR 0186)
   gloss: {en: noodles}
   classifiers: [lexeme:碗]
   form: 麵min6
 - id: lexeme:黑色
   pos: NOUN
+  semantic: [colour]  # REVIEW (ADR 0186)
   gloss: {en: black}
   form: 黑hak1色sik1
 - id: lexeme:點
@@ -1453,6 +1560,7 @@ lexemes:
   form: 點dim2
 - id: lexeme:點心
   pos: NOUN
+  semantic: [food]  # REVIEW (ADR 0186)
   gloss: {en: dim sum}
   form: 點dim2心sam1
 - id: lexeme:點樣
