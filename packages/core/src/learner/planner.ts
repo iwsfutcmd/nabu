@@ -664,10 +664,41 @@ export const plan = (course: CourseView, state: LearnerState, request: SessionRe
   // below); the scores choose among them, and then fill the session. A card presents the words it
   // is credited to: a word that is only the context of a pronunciation card's word gets no card of
   // its own from it, so it is not presented there.
-  const presents = (c: Candidate): readonly string[] => creditedParts(c.ex);
+  const presentsOf = new Map<Candidate, readonly string[]>();
+  const presents = (c: Candidate): readonly string[] => presentsOf.get(c) ?? presentsOf.set(c, creditedParts(c.ex)).get(c) ?? [];
   const presentable = new Set(candidates.flatMap((c) => presents(c).filter((part) => targets.has(part))));
   const presented = new Set<string>();
   const remaining = [...candidates];
+  // Whether, once `pick` is taken, the new parts still missing can all be presented in the places left:
+  // the remaining cards that can present them now, taken greedily (most missing parts first), each
+  // template within its cap. The caps are shared by every new part's cards: picked by score alone, a
+  // lesson bringing in many words could spend the places of the templates that present them on some
+  // and leave others with no card it can still take (mr's colours lesson left out two once a word's
+  // clip, and with it the cards drawn, went). So a card presenting a missing part must keep the rest
+  // presentable, where one can.
+  const keepsPresentable = (pick: Candidate, missing: readonly string[]): boolean => {
+    const left = new Set(missing.filter((part) => !presents(pick).includes(part)));
+    const used = new Map<TemplateId, number>([[pick.ex.template, 1]]);
+    const room = (c: Candidate): boolean => sameOf(c.ex.template) + (used.get(c.ex.template) ?? 0) < capOf(c.ex.template);
+    const open = remaining.filter((c) => c !== pick && !reviewItems.has(c.ex.item) && presents(c).some((part) => left.has(part)) && gated(c));
+    for (let places = size - chosen.length - 1; left.size > 0; places--) {
+      if (places <= 0) return false;
+      let best: Candidate | undefined;
+      let most = 0;
+      for (const c of open) {
+        if (!room(c)) continue;
+        const n = presents(c).filter((part) => left.has(part)).length;
+        if (n > most) {
+          best = c;
+          most = n;
+        }
+      }
+      if (best === undefined) return false;
+      used.set(best.ex.template, (used.get(best.ex.template) ?? 0) + 1);
+      for (const part of presents(best)) left.delete(part);
+    }
+    return true;
+  };
   const showing = new Set<Candidate>();
   // A review aims at what is due (the owner's ruling of 2026-11-22): while a due facet is not yet
   // exercised and the session can take a card for it and still come near its target success, its
@@ -713,6 +744,14 @@ export const plan = (course: CourseView, state: LearnerState, request: SessionRe
         best = i;
         bestScore = s;
       }
+    }
+    // Of the cards presenting a missing part, the best that leaves the rest presentable, where one does.
+    if (mustPresent && best >= 0 && !keepsPresentable(remaining[best] as Candidate, missing)) {
+      const ranked = remaining
+        .flatMap((c, i) => (i !== best && allowed(c) && presents(c).some((part) => missing.includes(part)) ? [{ i, s: score(c) }] : []))
+        .sort((a, b) => b.s - a.s || a.i - b.i);
+      const kept = ranked.find(({ i }) => keepsPresentable(remaining[i] as Candidate, missing));
+      if (kept !== undefined) best = kept.i;
     }
     if (best < 0) break;
     const [pick] = remaining.splice(best, 1);
