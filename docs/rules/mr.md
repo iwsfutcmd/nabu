@@ -54,7 +54,9 @@ order the rules read them, each with its condition.
   -आं (घोड्यां-, घरां-). A person's name keeps its form (राहुलला); a place takes -आ (भारतात) or, in -ए, -या
   (पुण्यात). Kinship words and words of respect are invariable, their oblique plural the honorific (बाबांना). A
   stem-final u is v before ā (भाऊ, भावा-; लाडू, लाडवा-: D&W pp. 27-28, 45), and so is a u between a vowel and a
-  consonant before ā (पाऊस, पावसा-: D&W p. 28; words from English keep it, गाऊन). Before -या an s is ś and the glide goes (पैसा, पैशाला; कसा, कशाला: D&W p. 53); s is ś before the feminine's or the oblique's -ई too (कसा, कशी; म्हैस, म्हशी-: D&W
+  consonant before an ending in a vowel (पाऊस, पावसा-: D&W p. 28, which states it before ā; देऊळ, देवळे, देवळा-:
+  Navalkar 1894 §40.9(c) states it for any inflection, and D&W p. 42 has गळू, गळवे; #376, REVIEW; words from English
+  keep it, गाऊन). Before -या an s is ś and the glide goes (पैसा, पैशाला; कसा, कशाला: D&W p. 53); s is ś before the feminine's or the oblique's -ई too (कसा, कशी; म्हैस, म्हशी-: D&W
   p. 22); an r not
   joined to the consonant before it is the eyelash ra (दुसरा, दुसऱ्या), as the 1962 spelling rules write it. An
   invariable noun in a consonant takes -आं in the oblique plural (ऑफिसांत), one in a vowel ं (बाबांना).

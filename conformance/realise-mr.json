@@ -1754,6 +1754,53 @@
    "note": "u07: पाऊस's oblique पावस-: u between a vowel and a consonant is v before ā (Dhongade & Wali 2009, p. 28)."
   },
   {
+   "id": "realise/mr/noun/pl/deul",
+   "op": "realise-token",
+   "args": {
+    "lang": "mr",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:deul",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:dir.pl"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "devḷ+e",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:mr-vowels",
+       "branch": "vuc"
+      }
+     ],
+     "morphs": [
+      {
+       "lexeme": "lexeme:deul",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:dir.pl",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Gender": "Neut",
+      "Case": "Nom",
+      "Number": "Plur"
+     },
+     "inflected": true
+    }
+   },
+   "note": "देऊळ, देवळे: u between a vowel and a consonant is v before any ending in a vowel, the neuter plural's -ए too, not only -आ (Navalkar 1894, The Student’s Marathi Grammar, §40.9(c), p. 23; Dhongade & Wali 2009, p. 28 states it before -आ, p. 42 has the w before the neuter plural -ए of a word in -ऊ). REVIEW (#376)."
+  },
+  {
    "id": "realise/mr/noun/obl/invariable",
    "op": "realise-token",
    "args": {
