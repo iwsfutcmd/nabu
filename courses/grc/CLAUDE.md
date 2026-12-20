@@ -53,7 +53,8 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lex
   scheme's own `spell` (its lengths kept), with the same variations. It elides where `elision` says (ἀλλ’, δ’, the prepositions that elide, before a vowel; #339),
   its reverse set taking the full form too (`optional`); an unaccented proclitic takes an acute before an enclitic
   (οὔκ εἰμι, CGCG 24.39, #355). A lemma whose form lacks a
-  length (Κῦρος, names in -ῖτις, νύξ's stem) gets a reading without it: fix the form, not the reading.
+  length gets a reading without it: fix the form, not the reading. A length a circumflex hides in the lemma but an
+  acute shows elsewhere is marked beside it (Κῡ͂ρος, Κῡ́ρου; -ῑ͂τῐς; νύξ's stem νῠ́κτ: #337).
 
 ## Merging
 - grc merges (2026-11-29, docs/rules/grc.md): its 35 realisation rules are affixes' allomorphs, written from them in
