@@ -51,6 +51,7 @@ closed:
 features:
   Aspect: [Imp, Part, Perf]
   Case: [Acc, Dat]
+  Definite: [Def, Ind]
   Gender: [Fem, Masc]
   Gender[obj]: [Fem, Masc]
   Gender[psor]: [Fem, Masc]
@@ -107,7 +108,10 @@ phrase:
         pos: [NOUN, PROPN, PRON, ADV, ADP, NUM, DET]
       - rel: nmod:poss
         pos: [NOUN]
+      - rel: nmod
+      - rel: obl
     realises: {Person: '3'}
+    default: {Definite: Ind}
     notes: {en: 'A noun heads a third person''s phrase: as a subject it marks the third person, its gender and its number on its verb (el walad ra7, el bent ra7et, el wlad ra7o) and its gender and number on its predicate (el bet kbir, el siyyara kbire). An owner noun follows the noun it owns, which takes no article (bet Rami, emm Sami). REVIEW.'}
   PROPN:
     'on':
@@ -122,6 +126,8 @@ phrase:
         pos: [NOUN, PROPN, PRON, ADV, ADP, NUM, DET]
       - rel: nmod:poss
         pos: [NOUN]
+      - rel: nmod
+      - rel: obl
     realises: {Person: '3', Number: Sing}
     notes: {en: 'A name, as a noun: Rami ra7, Maya ra7et; bayy Sami. REVIEW.'}
   ADJ:
@@ -130,12 +136,13 @@ phrase:
       at: after
       pos: [NOUN]
       has: {Number: Plur}
-      agrees: [Number]
+      agrees: [Number, Definite]
       or:
       - rel: amod
         pos: [NOUN]
-        agrees: [Gender, Number]
-    notes: {en: 'An adjective follows its noun and shares its gender and number: bet kbir, siyyara kbire; after a plural its number alone, since the plural -in says no gender: wlad zghar, banet zghar. After a name it is a predicate (Maya ji3ane), so only a noun hosts it. A predicate after a definite noun (el akl mni7) differs from an attribute (el akl el mni7) only by the article, which no value states yet: such a predicate is found as an attribute, with the same agreement. REVIEW.'}
+        agrees: [Gender, Number, Definite]
+    default: {Definite: Ind}
+    notes: {en: 'An adjective follows its noun and shares its gender, number and definiteness: bet kbir, siyyara kbire, el bet el kbir; after a plural its number alone, since the plural -in says no gender: wlad zghar, banet zghar. The article brings Definite=Def (el, hal); a noun or an adjective without it is indefinite (`default`). So an adjective without the article after a definite noun is no attribute but its predicate (el bet kbir: the house is big; Kline 2022, pp. 11-12), and the noun its subject. After a name it is a predicate (Maya ji3ane), so only a noun hosts it. REVIEW.'}
 labels:
 - {feats: {Gender: Fem, Number: Sing}, gloss: {en: 'feminine: a feminine noun (ahwe, madrase, teta), or the -e / -a ending on an adjective with one (kbir becomes kbire)'}, notes: {en: 'kbir becomes kbire, zghir becomes zghire. Arabic script: ة (كبيرة). Most nouns in -e / -a (ة) are feminine (ahwe, قهوة), not all (zalame, a man); some feminines have no ending (emm, mother; shams, the sun).'}, was: 'form:fem'}
 - {feats: {Gender: Fem}, pos: PROPN, gloss: {en: 'feminine: a feminine noun (ahwe, madrase, teta), or the -e / -a ending on an adjective with one (kbir becomes kbire)'}, notes: {en: 'kbir becomes kbire, zghir becomes zghire. Arabic script: ة (كبيرة). Most nouns in -e / -a (ة) are feminine (ahwe, قهوة), not all (zalame, a man); some feminines have no ending (emm, mother; shams, the sun).'}, was: 'form:fem'}
