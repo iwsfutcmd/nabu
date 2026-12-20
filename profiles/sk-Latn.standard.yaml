@@ -113,6 +113,17 @@ correspondences:
   # ä is e for most speakers (Mistrík 12), written only after p, b, m, v: its rare spelling there (mäso offers meso; meno
   # offers nothing).
   - { says: e, written: [e], rare: ["\u00E4"], kind: fixed, when: { after: "[bmpv]" }, note: sound-alike }
+# How a sentence's words are written beside each other (`nabu gates build`, the composer): which preposition is
+# vocalized (the spelling's `beside` variations above; Mistrík 1988, p. 98): so and zo before s, z, š, ž; vo before v, f
+# and štvrtok; ku before k, g; each, and od, nad, pod, pred, bez, cez, before ja's mne, mňa, mnou. Patterns read the
+# words decomposed (š is s and a caron). REVIEW: "hard to say" is left to these; the course writes v škole.
+writing:
+  beside:
+    - { take: so, next: { matches: "^([sSzZ]|mnou$)" } }
+    - { take: zo, next: { matches: "^([sSzZ]|mn\u030Ca$)" } }
+    - { take: vo, next: { matches: "^([vVfF]|[sS]\u030Ctvrt|mne$)" } }
+    - { take: ku, next: { matches: "^([kKgG]|mne$)" } }
+    - { take: o, next: { matches: "^mn(\u030Ca|ou)$" } }
 layout: { vertical: none }
 # How a lexical form is written (docs/rules-design.md, section 3; lexicons/sk/language.yaml `notation`): as it is, its
 # boundaries dropped, but for the caron of ď ť ň ľ, which the spelling leaves out before e, i and í, and so before ia, ie
@@ -121,6 +132,20 @@ spell:
   from: lexical
   rules:
     - { find: "[ďťňľ]", before: "[eií]", map: { "ď": d, "ť": t, "ň": n, "ľ": l } }
+    # The vocalized prepositions (Mistrík 1988, p. 98): s, z, v, k add a vowel (so, zo, vo, ku) before a word that begins
+    # with the same or a like consonant, or where the plain one is hard to say; and every preposition ending in a
+    # consonant does before the forms of ja in mn- (ku mne, so mnou, zo mňa, vo mne, odo mňa, nado mnou, podo mnou,
+    # predo mnou, bezo mňa, cezo mňa). Chosen by the next word (`writing.beside`), never free. REVIEW.
+    - { find: "^k$", to: "k", alternatives: [{ id: ku, to: "ku", beside: true }] }
+    - { find: "^s$", to: "s", alternatives: [{ id: so, to: "so", beside: true }] }
+    - { find: "^z$", to: "z", alternatives: [{ id: zo, to: "zo", beside: true }] }
+    - { find: "^v$", to: "v", alternatives: [{ id: vo, to: "vo", beside: true }] }
+    - { find: "^od$", to: "od", alternatives: [{ id: o, to: "odo", beside: true }] }
+    - { find: "^nad$", to: "nad", alternatives: [{ id: o, to: "nado", beside: true }] }
+    - { find: "^pod$", to: "pod", alternatives: [{ id: o, to: "podo", beside: true }] }
+    - { find: "^pred$", to: "pred", alternatives: [{ id: o, to: "predo", beside: true }] }
+    - { find: "^bez$", to: "bez", alternatives: [{ id: o, to: "bezo", beside: true }] }
+    - { find: "^cez$", to: "cez", alternatives: [{ id: o, to: "cezo", beside: true }] }
 # What the speech service scores (ADR 0116). REVIEW: per-language choices, to revisit with recorded learners.
 # Whisper writes Slovak (tier 1). Not the phones until a learner's recordings can check eSpeak NG's sk.
 speech:

@@ -1,14 +1,16 @@
 """The gate pool's builder (ADR 0173, issue #33): gate sentences written from spec lines of lexemes,
 for any course. Each word goes through core (core-cli `realise-token`, `spell` into every
-orthography of the course and into each ruby layer's answer orthography, `token-morphs`); a word
-the course already writes with the same lexemes is copied as the course writes it (its readings and
-pieces with it). Each sentence is placed on its track at the unit where a lesson has used every
-lexeme it writes and written every allomorph and rule branch it takes, on that unit's last lesson
-(or, `at="node"`, on the node where the last of them was first used), `gate: true`, with the
-author's provenance (status draft). `nabu gates build` writes them, compiles the course and takes
-out again what the compiler refuses (`gate.new-part`, `gate.seen`, any error at the sentence),
-then adds the variants the language's phrase rules give (`nabu variants`). `nabu gates unwrite`
-takes an author's gate sentences out.
+orthography of the course and into each ruby layer's answer orthography, `token-morphs`); a word the
+course already writes with the same lexemes is copied as the course writes it (its readings and
+pieces with it). A word is realised before the word after it (core's `next`: an allomorph's
+`before`), and one core spells outside its orthography's script or with a joining carrier first
+refuses its line, as the paradigms decline to ship it (issue #374). Each sentence is placed on its
+track at the unit where a lesson has used every lexeme it writes and written every allomorph and
+rule branch it takes, on that unit's last lesson (or, `at="node"`, on the node where the last of
+them was first used), `gate: true`, with the author's provenance (status draft). `nabu gates build`
+writes them, compiles the course and takes out again what the compiler refuses (`gate.new-part`,
+`gate.seen`, any error at the sentence), then adds the variants the language's phrase rules give
+(`nabu variants`). `nabu gates unwrite` takes an author's gate sentences out.
 
 A spec file (UTF-8 text) holds header lines and sentence lines:
 
@@ -32,7 +34,11 @@ word joined to the next by the profile's `writing.joins`, the first word (and ea
 `. ? !`) capitalised where the profile states a case locale and `writing.capitalise` is not
 false (ICU's upper case in that locale; a word the course writes in the right case is copied as
 written). The reverse set is the text and
-each other wording, final punctuation left off, as the composer writes one.
+each other wording, final punctuation left off, as the composer writes one; where the text
+carries its vowel marks (hbo), the text's letters without them (issue #370). A reading marked
+bound to the next word (tiberian's final "-") follows the sentence: a word copied bound where no
+maqaf follows is read as the course reads it unbound, else as the scheme's `drafted` plug-in reads
+its spelling, which also reads each new word (nabu.audio.pointing; a draft, REVIEW).
 
 Where the profile states `writing.beside` (grc's sandhi), each word is then written as its
 neighbours call for (`Words.sandhi`): of core's spellings of it, the one taking the `beside`
@@ -52,6 +58,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, cast
 
+import regex
 import yaml
 
 from nabu import yamlio
@@ -59,7 +66,7 @@ from nabu.compose import beside_ids, lexeme_key
 from nabu.forms import language_args
 from nabu.lexicon import LEXEME, Language
 from nabu.paradigms import is_zero
-from nabu.schemes import schemes
+from nabu.schemes import plugins, schemes
 from nabu.yamlio import Flow, FlowList
 
 if TYPE_CHECKING:
@@ -300,6 +307,8 @@ class Written:
     capitalised: list[bool]
     #: What was written at each word's end (a join).
     tails: list[str]
+    #: What binds each word to the next outside both tokens (hbo's maqaf), else "".
+    binds: list[str] = field(default_factory=lambda: [])
 
 
 def assemble(
@@ -355,16 +364,35 @@ def assemble(
             else:
                 text += binds[i - 1] or mark
         text += openings[i] + s + closings[i]
-    return Written(text, out, caps, tails)
+    return Written(text, out, caps, tails, binds)
+
+
+def unmarked(profile: OrthographyProfile, text: str) -> str:
+    """`text` without the marks the orthography's grading ignores (`match.marks.set`: hbo's
+    points), or as it is where it states none."""
+    marks = profile.match.marks if profile.match is not None else None
+    if marks is None:
+        return text
+    return unicodedata.normalize(
+        "NFC", regex.sub(str(marks.set), "", unicodedata.normalize("NFD", text))
+    )
 
 
 def reversed_line(
     profile: OrthographyProfile, orth: str, words: Sequence[Word], tokens: Sequence[Token]
 ) -> str:
     """A wording as a reverse set writes it: where the course's text carries its vowel marks
-    (hbo), each word without them."""
+    (hbo), each word as its text writes it, without them (issue #370: the text's letters, never
+    the plain spelling core gives, which may write a vowel letter the text leaves out)."""
     return assemble(
-        profile, words, [t.plain.get(orth) or str(t.by_orth[orth]["surface"]) for t in tokens]
+        profile,
+        words,
+        [
+            unmarked(profile, str(t.by_orth[orth]["surface"]))
+            if orth in t.plain
+            else str(t.by_orth[orth]["surface"])
+            for t in tokens
+        ],
     ).text
 
 
@@ -574,6 +602,7 @@ class Words:
         #: Orthography → the schemes its tokens pin readings in (beside its layers') whose
         #: readings a scheme's own `spell` writes from the form (grc's attic: its vowel lengths).
         self.schemes: dict[str, list[str]] = {}
+        self.drafted: dict[str, list[str]] = {}
         for orth in course.orthographies:
             pinned = {
                 str(k)
@@ -588,7 +617,32 @@ class Words:
                 for sid in pinned - layered
                 if (sc := every.get(sid)) is not None and getattr(sc, "spell", None) is not None
             )
+            # The rest whose plug-in drafts a reading from the word's spelling (hbo's tiberian,
+            # from the pointed word): a new word's reading, bound or not as its sentence binds it.
+            self.drafted[orth] = sorted(
+                sid
+                for sid in pinned - layered - set(self.schemes[orth])
+                if sid in every and plugins(sid).drafted is not None
+            )
         self._spellings: dict[tuple[str, str], dict[str, Any]] = {}
+        self._scripts: dict[str, Any] = {}
+        self._exemplars: dict[str, dict[str, list[str]]] | None = None
+
+    def outside(self, orth: str, text: str) -> list[str]:
+        """What of a word core spelled the orthography cannot ship, as the paradigms' guard has
+        it (`form.spelling-script`): characters outside its script, or a joining carrier first
+        (apc's command ـوصلوا). Never written into a gate (issue #374)."""
+        from nabu.compiler.build import load_exemplars, outside_script, script_of
+        from nabu.paradigms import leading_carrier
+
+        if self._exemplars is None:
+            self._exemplars = load_exemplars()
+        profile = self.profiles[orth]
+        if orth not in self._scripts:
+            self._scripts[orth] = script_of(profile, self._exemplars)
+        bad = set(outside_script(profile, self._scripts[orth], self._exemplars, text, False))
+        carrier = leading_carrier(text)
+        return sorted(bad | ({carrier} if carrier is not None else set()))
 
     def spelling(
         self, profile: str, form: str, layer: str | None = None, scheme: bool = False
@@ -847,14 +901,24 @@ class Words:
         problems: list[str] = []
         for orth in self.course.orthographies:
             row: list[tuple[Word, Token]] = []
-            for g in self.groups(orth, words):
-                w = self.merged(words, g, orth)
-                k = tuple(
-                    f"{x['lexeme']}{'*' if x.get('base') else ''}@{x.get('feats')}"
-                    for x in w.lexemes
+            groups = self.groups(orth, words)
+            merged = [self.merged(words, g, orth) for g in groups]
+            for i, w in enumerate(merged):
+                nxt = merged[i + 1] if i + 1 < len(merged) else None
+                following = (
+                    None
+                    if nxt is None or w.closing or nxt.opening
+                    else next((str(x["lexeme"]) for x in nxt.lexemes if x.get("base")), None)
+                )
+                k = (
+                    *(
+                        f"{x['lexeme']}{'*' if x.get('base') else ''}@{x.get('feats')}"
+                        for x in w.lexemes
+                    ),
+                    f"next={following}",
                 )
                 if k not in cache:
-                    cache[k] = self.word(w)
+                    cache[k] = self.word(w, following)
                 t, p = cache[k]
                 for q in p:
                     if q not in problems:
@@ -864,10 +928,15 @@ class Words:
             out[orth] = row
         return out, problems
 
-    def word(self, w: Word) -> tuple[Token | None, list[str]]:
-        """The word's token in every orthography and the atoms it takes, or what is wrong."""
+    def word(self, w: Word, following: str | None = None) -> tuple[Token | None, list[str]]:
+        """The word's token in every orthography and the atoms it takes, or what is wrong.
+        `following`: the base lexeme of the word after it, where only a space stands between
+        them, which an allomorph's `before` reads (apc tna3shar before a noun, tna3sh alone)."""
         lx = self.sided(copy.deepcopy(w.lexemes))
-        ok, r = self.cli.try_result("realise-token", **self.args, lexemes=lx, spellings=False)
+        context: dict[str, Any] = {} if following is None else {"next": following}
+        ok, r = self.cli.try_result(
+            "realise-token", **self.args, lexemes=lx, spellings=False, **context
+        )
         if not ok:
             return None, [f"{_name(w)}: {r}"]
         r = cast(dict[str, Any], r)
@@ -916,6 +985,12 @@ class Words:
                 sid: self.spelling(sid, form, scheme=True) for sid in self.schemes[orth]
             }
             spelled = self.spell(orth, form)
+            bad = self.outside(orth, spelled)
+            if bad:
+                return None, [
+                    *problems,
+                    f"{_name(w)}: {orth} spells it {spelled!r}, {' '.join(bad)} outside its script",
+                ]
             layer = self.marks_written(orth)
             if layer is not None:
                 # The text carries the marks: the word is written with them, its reverse without.
@@ -1000,8 +1075,13 @@ class Words:
                     part["feats"] = x["feats"]
                 parts.append(part)
             t["lexemes"] = parts
+        readings = dict(readings)
+        for sid in self.drafted.get(orth, []):
+            drafted = plugins(sid).drafted
+            if drafted is not None and sid not in readings:
+                readings[sid] = drafted(spelled, False)
         if readings:
-            t["readings"] = dict(readings)
+            t["readings"] = readings
         marked = self.vocalized(orth, form, spelled)
         if marked is not None:
             t["vocalized"] = marked
@@ -1067,6 +1147,46 @@ class Words:
                 c = copy.deepcopy(pick)
                 _strip(c, trailing_joins(self.profiles[orth]))
                 t.by_orth[orth] = c
+
+    def bound_readings(
+        self, orth: str, token: dict[str, Any], binds: str, key: tuple[str, ...]
+    ) -> None:
+        """A token's readings marked bound to the next word (the scheme's `bound`: tiberian's
+        final "-") as its sentence binds it (`binds`: what stands between it and the next word),
+        so a word the course writes bound (wayhî-, kî-) is not copied bound where no maqaf
+        follows, nor the other way (issue #370): the reading of a token the course writes so, else
+        the scheme's drafted one (`Plugins.drafted`), else none (the compiler fills one from a
+        token written alike). In place."""
+        readings = cast(dict[str, Any], token.get("readings") or {})
+        for sid in list(readings):
+            sc = schemes().get(sid)
+            if sc is None or sc.bound is None:
+                continue
+            mark, before = str(sc.bound.mark), str(sc.bound.before)
+            binding = before in binds
+            if str(readings[sid]).endswith(mark) == binding:
+                continue
+            surface = _nfc(str(token["surface"]))
+            same = next(
+                (
+                    str(k["readings"][sid])
+                    for k in self.course.known.get((orth, key)) or []
+                    if not k.get("context")
+                    and _nfc(str(k["surface"])) == surface
+                    and sid in (k.get("readings") or {})
+                    and str(k["readings"][sid]).endswith(mark) == binding
+                ),
+                None,
+            )
+            drafted = plugins(sid).drafted
+            if same is None and drafted is not None:
+                same = drafted(surface, binding)
+            if same is None:
+                del readings[sid]
+            else:
+                readings[sid] = same
+        if "readings" in token and not readings:
+            del token["readings"]
 
     def in_row(self, orth: str, row: Sequence[tuple[Word, Token]]) -> None:
         """One orthography's row written in context: `in_context`, then `sandhi`'s variations
@@ -1450,12 +1570,19 @@ def build(
             ts_here = [tk for _, tk in row]
             written = assemble(profile, ws, [str(t.by_orth[orth]["surface"]) for t in ts_here])
             locale = case_locale(profile)
-            toks = FlowList(
-                flow(_cased_token(t.by_orth[orth], s, c, tail, locale))
-                for t, s, c, tail in zip(
-                    ts_here, written.surfaces, written.capitalised, written.tails, strict=True
-                )
-            )
+            cased: list[dict[str, Any]] = []
+            for t, s, c, tail, binds in zip(
+                ts_here,
+                written.surfaces,
+                written.capitalised,
+                written.tails,
+                written.binds,
+                strict=True,
+            ):
+                one = _cased_token(t.by_orth[orth], s, c, tail, locale)
+                words.bound_readings(orth, one, tail + binds, t.key)
+                cased.append(one)
+            toks = FlowList(flow(x) for x in cased)
             keep = orth in course.keeps_marks
             first = reversed_line(profile, orth, ws, ts_here)
             reverse = [first if keep else unpunctuated(first)]

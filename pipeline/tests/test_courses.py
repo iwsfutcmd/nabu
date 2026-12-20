@@ -37,9 +37,6 @@ EXPECTED_WARNINGS = {
         ("form.spelling-script", "\u0640وصل"),
         ("form.spelling-script", "\u0640وصلي"),
         ("form.spelling-script", "\u0640وصلوا"),
-        # Arabizi q, whose one site no lesson writes is 2a3ed's passive participle, a form the
-        # intransitive verb lacks (#373): a gate the pool leaves out.
-        ("gate.missing", "spell:apc-Latn/arabizi|find={C}:\u0642 (main)"),
     },
     "yue": {
         ("enrich.reading-mismatch", "呀"),
