@@ -55,6 +55,10 @@ oxytone, a perispomenon or a paroxytone (a two-syllable enclitic after a paroxyt
 acute to a proparoxytone or properispomenon host or to a proclitic; ἔστι(ν) first in its clause and after οὐκ, μή,
 καί, ἀλλά, εἰ (§24.34 n. 1; the existential ἔστι μοι is written so in its spec); the movable ν before a vowel or a
 pause, and both ways in the accept set; οὐ, οὐκ, οὐχ, οὔ and ἐκ, ἐξ by the next word.
+These are the choices the polytonic profile's `writing.beside` makes for the gate builder, and authored lines
+follow them too (#310, 2026-12-20; REVIEW): a two-syllable enclitic is cited as core spells it (ἐσμέν, ἐστέ) and
+written in a sentence as the word before it decides (σοφοί ἐσμεν, φίλοι ἐσμέν; §24.38). pipeline/tests/
+test_gate_builder.py checks cf01's and cf02's lines with εἰμί's plural against the builder.
 
 The closed phase, seven units, 28 lessons, 160 sentences, no stories:
 

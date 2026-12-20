@@ -45,4 +45,5 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lex
 - Both tracks' gate pools (`gate: true`, author llm:claude@es-gates-v1) were built by `nabu gates build` from specs in
   the library's `nabu/notes/es/gates` (its README says how). The YAML is the source now. The phrase lexemes tener-que,
   lo-que and a-pesar-de cannot be completed by the builder, so their gate lines were edited by hand.
-- Still short: hay's five person zeros (#368) and main's raising o-u, which has no new host (#365).
+- Still short: hay's five person zeros (#368). Main's raising o-u is asked on morirse (#365, the owner 2026-12-20:
+  a lexeme of its own, as dormirse is): main's lessons write it only as muero and morirse, its gates se murió, se murieron.

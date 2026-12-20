@@ -1119,6 +1119,24 @@ sentences:
   provenance:
     author: llm:claude@apc-gates-v1
     status: draft
+- id: s.cv08.619
+  node: apc.cv08.know
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: الأكل مأكول.
+      tokens: [{surface: الأكل, lexemes: [{lexeme: el, surface: ال}, {lexeme: akl, surface: أكل, base: true}, {lexeme: sg}]}, {surface: مأكول, lexemes: [{lexeme: akal, base: true}, {lexeme: ptcp}, {lexeme: ms},
+            {lexeme: pass}], vocalized: مَأْكول}]
+      reverse: الأكل مأكول
+    apc-Latn/arabizi:
+      text: el akl ma2kul.
+      tokens: [{surface: el, lexeme: el}, {surface: akl, lexemes: [{lexeme: akl, base: true}, {lexeme: sg}]}, {surface: ma2kul, lexemes: [{lexeme: akal, base: true}, {lexeme: ptcp}, {lexeme: ms}, {lexeme: pass}]}]
+      reverse: el akl ma2kul
+  translations:
+    en: The food (has been|is) eaten.
+  provenance:
+    author: llm:claude@apc-345-gates-v1
+    status: draft
 stories:
 - id: apc.story.cv08
   node: apc.cv08.story

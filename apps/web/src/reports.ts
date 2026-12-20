@@ -10,13 +10,15 @@
  * - **Retries.** A report is a document named by its event's id, so a retried send cannot
  *   duplicate it.
  * - **No intake.** With no `reports.json`, nothing is sent here, and no form says reports are public.
+ * - **Feedback** (ADR 0182): about the app or a course as a whole, through the same queue. It is no
+ *   learner event, so with no intake there is nowhere to send it, and Preferences offers no form.
  *
  * Where a report goes is said where one is made (ADR 0115, `useReportsReach`): to the course's
  * reviewers (an intake, or an account whose server files it in its review queue), to them once the
  * learner signs in (a server, no account: the outbox waits), or nowhere (neither).
  */
 import { intakeDocumentOf, REPORTS_COLLECTION, submissionOf } from "@nabu/core/reports";
-import type { AnswerReported, ReportSubmission, SentenceReported } from "@nabu/schema";
+import type { AnswerReported, FeedbackSubmission, ReportSubmission, SentenceReported } from "@nabu/schema";
 import { useSyncExternalStore } from "react";
 import type { Sync, SyncState } from "./sync.ts";
 
@@ -32,11 +34,14 @@ const MAX_PENDING = 500;
 /** Project ids, web API keys and collection names: nothing that could reshape the URL. */
 const SAFE = /^[A-Za-z0-9_-]{1,128}$/u;
 
+/** Where storage is blocked (a private window), the queue lives in memory: reports still go while the app is open and online. */
+const memory = new Map<string, string>();
+
 const read = (key: string): string | null => {
   try {
     return localStorage.getItem(key);
   } catch {
-    return null;
+    return memory.get(key) ?? null;
   }
 };
 
@@ -45,7 +50,8 @@ const write = (key: string, value: string | null): void => {
     if (value === null) localStorage.removeItem(key);
     else localStorage.setItem(key, value);
   } catch {
-    // Storage blocked (a private window): reports still go while the app is open and online.
+    if (value === null) memory.delete(key);
+    else memory.set(key, value);
   }
 };
 
@@ -85,6 +91,8 @@ export const loadReportsConfig = async (base: string): Promise<ReportsConfig | n
 export interface ReportSender {
   /** Queues the report and sends what is waiting. */
   readonly submit: (event: SentenceReported | AnswerReported) => void;
+  /** Queues feedback (ADR 0182) and sends what is waiting. */
+  readonly submitFeedback: (s: FeedbackSubmission) => void;
   /** Sends what is waiting, oldest first; stops at the first that cannot go yet. */
   readonly flush: () => Promise<void>;
 }
@@ -128,15 +136,12 @@ export const createReportSender = (config: ReportsConfig, send: typeof fetch = (
     });
     return flushing;
   };
-  return {
-    submit: (event) => {
-      const s = submissionOf(event);
-      const list = pending();
-      if (!list.some((p) => p.id === s.id)) save([...list, s]);
-      void flush();
-    },
-    flush,
+  const queue = (s: ReportSubmission): void => {
+    const list = pending();
+    if (!list.some((p) => p.id === s.id)) save([...list, s]);
+    void flush();
   };
+  return { submit: (event) => queue(submissionOf(event)), submitFeedback: queue, flush };
 };
 
 let intake: Promise<ReportSender | null> | undefined;
@@ -161,6 +166,13 @@ export const reportIntake = (): Promise<ReportSender | null> =>
     changed();
     return sender;
   }));
+
+/** Sends feedback through the intake: false when the deployment has none (the form is not offered then). */
+export const sendFeedback = async (s: FeedbackSubmission): Promise<boolean> => {
+  const sender = await reportIntake();
+  sender?.submitFeedback(s);
+  return sender !== null;
+};
 
 /** The device's sync, once its store is open (App): with an account, reports go to its server's review queue. */
 export const reportsThrough = (sync: Sync): void => {

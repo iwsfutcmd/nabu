@@ -7,15 +7,20 @@
  * - NABU_FIREBASE_PROJECT: the Firebase project id (a repository variable);
  * - GITHUB_TOKEN, GITHUB_REPOSITORY: the workflow's own token and repository.
  *
- * With no intake configured, it says so and exits cleanly.
+ * With no intake configured (no NABU_FIREBASE_PROJECT), it says so and exits cleanly. With a project
+ * but no service account, it fails (#431): the app is sending reports that nothing will file.
  */
 import { createCourses } from "../src/ai/courses.ts";
 import { fileReports, type ServiceAccount } from "../src/report-issues.ts";
 
 const { FIREBASE_SERVICE_ACCOUNT, NABU_FIREBASE_PROJECT, GITHUB_TOKEN, GITHUB_REPOSITORY } = process.env;
-if (!FIREBASE_SERVICE_ACCOUNT || !NABU_FIREBASE_PROJECT || !GITHUB_TOKEN || !GITHUB_REPOSITORY) {
-  console.info("No report intake configured (FIREBASE_SERVICE_ACCOUNT, NABU_FIREBASE_PROJECT): nothing to file.");
+if (!NABU_FIREBASE_PROJECT) {
+  console.info("No report intake configured (NABU_FIREBASE_PROJECT): nothing to file.");
   process.exit(0);
+}
+if (!FIREBASE_SERVICE_ACCOUNT || !GITHUB_TOKEN || !GITHUB_REPOSITORY) {
+  console.error("NABU_FIREBASE_PROJECT is set, so the app sends reports, but FIREBASE_SERVICE_ACCOUNT (or GITHUB_TOKEN, GITHUB_REPOSITORY) is missing: nothing can file them.");
+  process.exit(1);
 }
 
 const courses = createCourses();
