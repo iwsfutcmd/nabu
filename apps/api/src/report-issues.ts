@@ -7,7 +7,7 @@
  * 2. Checks each against schemas/report.schema.json. A report that fails is marked `rejected`,
  *    with the reason.
  * 3. Files one issue per sentence or story line: the first report opens it, and later ones are
- *    comments (a closed issue is reopened). The issue for each item is remembered in the
+ *    comments (a closed issue is reopened). Feedback (ADR 0182) opens an issue of its own each time. The issue for each item is remembered in the
  *    `nabu_report_issues` collection.
  * 4. Marks the report `filed`, with its issue number.
  *
@@ -156,7 +156,7 @@ export const fileReports = async (env: FilingEnv, deps: FilingDeps): Promise<Fil
       if (current.state === "closed") await github(`/issues/${String(issue)}`, { method: "PATCH", body: JSON.stringify({ state: "open" }) });
       commented++;
     } else if (known.status === 404) {
-      const draft = issueOf(report, deps.course(report.course, report.orthography));
+      const draft = issueOf(report, report.kind === "feedback" ? undefined : deps.course(report.course, report.orthography));
       issue = (await github<{ number: number }>("/issues", { method: "POST", body: JSON.stringify(draft) })).number;
       const saved = await firestore(`${keyDoc}?currentDocument.exists=false`, {
         method: "PATCH",
