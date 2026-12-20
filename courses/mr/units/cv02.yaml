@@ -80,7 +80,9 @@ sentences:
       text: ती पाणी पिते.
       tokens: [{surface: ती, lexemes: [{lexeme: to, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: tī}}, {surface: पाणी, lexemes: [{lexeme: pani, base: true}, {lexeme: dir.sg}], readings: {
             marathi-transcription: pāṇī}}, {surface: पिते, lexemes: [{lexeme: pi, base: true}, {lexeme: prs}, {lexeme: f}, {lexeme: 3sg}], readings: {marathi-transcription: pite}}]
-      reverse: ती पाणी पिते.
+      reverse: |-
+        ती पाणी पिते.
+        पाणी पिते.
   translations:
     en: She drinks water.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -137,7 +139,9 @@ sentences:
       text: मी भात खातो.
       tokens: [{surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: भात, lexemes: [{lexeme: bhat, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: bhāt}},
         {surface: खातो, lexemes: [{lexeme: kha, base: true}, {lexeme: prs}, {lexeme: m}, {lexeme: 1sg}], readings: {marathi-transcription: khāto}}]
-      reverse: मी भात खातो.
+      reverse: |-
+        मी भात खातो.
+        भात खातो.
   translations:
     en: I eat rice.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -148,7 +152,9 @@ sentences:
       text: ती पोळी खाते.
       tokens: [{surface: ती, lexemes: [{lexeme: to, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: tī}}, {surface: पोळी, lexemes: [{lexeme: poli, base: true}, {lexeme: dir.sg}], readings: {
             marathi-transcription: poḷī}}, {surface: खाते, lexemes: [{lexeme: kha, base: true}, {lexeme: prs}, {lexeme: f}, {lexeme: 3sg}], readings: {marathi-transcription: khāte}}]
-      reverse: ती पोळी खाते.
+      reverse: |-
+        ती पोळी खाते.
+        पोळी खाते.
   translations:
     en: She eats (chapati|chapatis|roti|rotis).
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -163,6 +169,7 @@ sentences:
       reverse: |-
         आम्ही भाजी आणि पोळी खातो.
         आपण भाजी आणि पोळी खातो.
+        भाजी आणि पोळी खातो.
   translations:
     en: We eat (vegetables|a vegetable dish) and (chapatis|chapati|roti|rotis).
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -203,6 +210,7 @@ sentences:
         ते काय खातात?
         त्या काय खातात?
         ती काय खातात?
+        काय खातात?
   translations:
     en: What do they eat?
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -496,7 +504,9 @@ sentences:
       text: ती मोदक खाते.
       tokens: [{surface: ती, lexemes: [{lexeme: to, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: tī}}, {surface: मोदक, lexemes: [{lexeme: modak, base: true}, {lexeme: dir.pl}],
           readings: {marathi-transcription: modak}}, {surface: खाते, lexemes: [{lexeme: kha, base: true}, {lexeme: prs}, {lexeme: f}, {lexeme: 3sg}], readings: {marathi-transcription: khāte}}]
-      reverse: ती मोदक खाते.
+      reverse: |-
+        ती मोदक खाते.
+        मोदक खाते.
   translations:
     en: She eats (modaks|a modak).
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -536,7 +546,9 @@ sentences:
       text: मी लाडू खाते.
       tokens: [{surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: लाडू, lexemes: [{lexeme: ladu, base: true}, {lexeme: dir.pl}], readings: {
             marathi-transcription: lāḍū}}, {surface: खाते, lexemes: [{lexeme: kha, surface: खा, base: true}, {lexeme: prs, surface: त}, {lexeme: 1sg, surface: े}, {lexeme: f}], readings: {marathi-transcription: khāte}}]
-      reverse: मी लाडू खाते.
+      reverse: |-
+        मी लाडू खाते.
+        लाडू खाते.
   translations:
     en: (I eat (the ladoos|ladoos)|I am eating (the ladoos|ladoos)).
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -549,7 +561,9 @@ sentences:
       tokens: [{surface: ती, lexemes: [{lexeme: to, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: tī}}, {surface: भाजी, lexemes: [{lexeme: bhaji, base: true},
             {lexeme: dir.sg}], readings: {marathi-transcription: bhājī}}, {surface: खात, lexemes: [{lexeme: kha, surface: खा, base: true}, {lexeme: ipfv, surface: त}], readings: {marathi-transcription: khāt}},
         {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
-      reverse: ती भाजी खात आहे.
+      reverse: |-
+        ती भाजी खात आहे.
+        भाजी खात आहे.
   translations:
     en: (She is eating (the vegetable|a vegetable)|She's eating (the vegetable|a vegetable)).
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -561,7 +575,9 @@ sentences:
       text: ती भात खाईल.
       tokens: [{surface: ती, lexemes: [{lexeme: to, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: tī}}, {surface: भात, lexemes: [{lexeme: bhat, base: true},
             {lexeme: dir.sg}], readings: {marathi-transcription: bhāt}}, {surface: खाईल, lexemes: [{lexeme: kha, surface: खा, base: true}, {lexeme: fut}, {lexeme: 3sg, surface: ईल}], readings: {marathi-transcription: khāīl}}]
-      reverse: ती भात खाईल.
+      reverse: |-
+        ती भात खाईल.
+        भात खाईल.
   translations:
     en: (She will eat (rice|the rice)|She'll eat (rice|the rice)).
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -586,7 +602,9 @@ sentences:
       tokens: [{surface: ती, lexemes: [{lexeme: to, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: tī}}, {surface: भात, lexemes: [{lexeme: bhat, base: true},
             {lexeme: dir.sg}], readings: {marathi-transcription: bhāt}}, {surface: खात, lexemes: [{lexeme: kha, surface: खा, base: true}, {lexeme: ipfv, surface: त}], readings: {marathi-transcription: khāt}},
         {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
-      reverse: ती भात खात आहे.
+      reverse: |-
+        ती भात खात आहे.
+        भात खात आहे.
   translations:
     en: (She is eating (rice|the rice)|She's eating (rice|the rice)).
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -622,7 +640,9 @@ sentences:
       text: तो भात खाईल.
       tokens: [{surface: तो, lexemes: [{lexeme: to, base: true, feats: {Gender: Masc, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: to}}, {surface: भात, lexemes: [{lexeme: bhat, base: true},
             {lexeme: dir.sg}], readings: {marathi-transcription: bhāt}}, {surface: खाईल, lexemes: [{lexeme: kha, surface: खा, base: true}, {lexeme: fut}, {lexeme: 3sg, surface: ईल}], readings: {marathi-transcription: khāīl}}]
-      reverse: तो भात खाईल.
+      reverse: |-
+        तो भात खाईल.
+        भात खाईल.
   translations:
     en: (He will eat (rice|the rice)|He'll eat (rice|the rice)).
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -634,7 +654,9 @@ sentences:
       text: तो केळी खाईल.
       tokens: [{surface: तो, lexemes: [{lexeme: to, base: true, feats: {Gender: Masc, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: to}}, {surface: केळी, lexemes: [{lexeme: kele, base: true},
             {lexeme: dir.pl}], readings: {marathi-transcription: keḷī}}, {surface: खाईल, lexemes: [{lexeme: kha, surface: खा, base: true}, {lexeme: fut}, {lexeme: 3sg, surface: ईल}], readings: {marathi-transcription: khāīl}}]
-      reverse: तो केळी खाईल.
+      reverse: |-
+        तो केळी खाईल.
+        केळी खाईल.
   translations:
     en: (He will eat (the bananas|bananas)|He'll eat (the bananas|bananas)).
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
@@ -646,7 +668,9 @@ sentences:
       text: मी लाडू खाईन.
       tokens: [{surface: मी, lexemes: [{lexeme: mi, base: true}, {lexeme: dir}], readings: {marathi-transcription: mī}}, {surface: लाडू, lexemes: [{lexeme: ladu, base: true}, {lexeme: dir.pl}], readings: {
             marathi-transcription: lāḍū}}, {surface: खाईन, lexemes: [{lexeme: kha, surface: खा, base: true}, {lexeme: fut}, {lexeme: 1sg, surface: ईन}], readings: {marathi-transcription: khāīn}}]
-      reverse: मी लाडू खाईन.
+      reverse: |-
+        मी लाडू खाईन.
+        लाडू खाईन.
   translations:
     en: (I will eat (the ladoos|ladoos)|I'll eat (the ladoos|ladoos)).
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}

@@ -347,7 +347,9 @@ sentences:
       tokens: [{surface: ती, lexemes: [{lexeme: to, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: tī}}, {surface: माझी, lexemes: [{lexeme: maza, base: true}, {lexeme: f}, {lexeme: dir.sg}],
           readings: {marathi-transcription: mājhī}}, {surface: मोठी, lexemes: [{lexeme: motha, base: true}, {lexeme: f}, {lexeme: dir.sg}], readings: {marathi-transcription: moṭhī}}, {surface: बहीण, lexemes: [
             {lexeme: bahin, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: bahīṇ}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
-      reverse: ती माझी मोठी बहीण आहे.
+      reverse: |-
+        ती माझी मोठी बहीण आहे.
+        माझी मोठी बहीण आहे.
   translations:
     en: (She is|She's|That is|That's) my (older|elder|big) sister.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -359,7 +361,9 @@ sentences:
       tokens: [{surface: तो, lexemes: [{lexeme: to, base: true, feats: {Gender: Masc, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: to}}, {surface: माझा, lexemes: [{lexeme: maza, base: true}, {lexeme: m}, {lexeme: dir.sg}],
           readings: {marathi-transcription: mājhā}}, {surface: लहान, lexeme: lahan, readings: {marathi-transcription: lahān}}, {surface: भाऊ, lexemes: [{lexeme: bhau, base: true}, {lexeme: dir.sg}], readings: {
             marathi-transcription: bhāū}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
-      reverse: तो माझा लहान भाऊ आहे.
+      reverse: |-
+        तो माझा लहान भाऊ आहे.
+        माझा लहान भाऊ आहे.
   translations:
     en: (He is|He's|That is|That's) my (younger|little) brother.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -396,7 +400,9 @@ sentences:
       text: ती खूप सुंदर आहे.
       tokens: [{surface: ती, lexemes: [{lexeme: to, base: true, feats: {Gender: Fem, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: tī}}, {surface: खूप, lexeme: khup, readings: {marathi-transcription: khūp}}, {surface: सुंदर,
           lexeme: sundar, readings: {marathi-transcription: suṁdar}}, {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
-      reverse: ती खूप सुंदर आहे.
+      reverse: |-
+        ती खूप सुंदर आहे.
+        खूप सुंदर आहे.
   translations:
     en: (She is|She's) (very|really|so) beautiful.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
@@ -423,6 +429,7 @@ sentences:
         ते खूप हुशार आहेत.
         त्या खूप हुशार आहेत.
         ती खूप हुशार आहेत.
+        खूप हुशार आहेत.
   translations:
     en: (They are|They're) (very|really|so) (clever|smart).
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}

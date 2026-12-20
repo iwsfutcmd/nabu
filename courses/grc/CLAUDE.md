@@ -29,6 +29,8 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lex
   units); the specs are the source: edit a spec, rerun gen.py over every cf spec in order, then cv.py (also after any
   change to a main-track unit; it leaves main's gates out and keeps each cv unit's own), then `nabu variants ../courses/grc --write`, then build. gen.py writes the sentence's
   accent sandhi (graves, enclitics, ἔστι, movable ν, οὐκ/οὐχ/ἐξ) and pins readings from the forms' lengths.
+- Authored lines take the sandhi `writing.beside` gives (#310): a two-syllable enclitic is cited accented (ἐσμέν, ἐστέ)
+  and written by the word before it (σοφοί ἐσμεν, φίλοι ἐσμέν; CGCG 24.38). test_gate_builder.py pins cf01's and cf02's.
 
 ## Second words (#225)
 - Class-chosen cells the lessons wrote on one word got a second member (the owner, 2026-12-19): βασιλεύς beside

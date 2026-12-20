@@ -305,4 +305,8 @@ lessons never write with it). Each now has one, every choice REVIEW:
 - **Left to gates on closed-first, as on main** (option 2): umlaut|au (Meis) and third-fusion|m (nimp). Moser attests
   no au noun with an umlaut plural the course could take (Sei would spell the possessive sei; Bam and Tram have no au),
   and only kemmen and nemmen fuse mm and -t. cv04's mice and cv09's innkeeper were reworded to forms without them.
-- For the owner: Moser's *gebeitet* [beitn] keeps the participle's g- before b, against `rule:bar-ge|plosive` (#222).
+- Moser's *gebeitet* [beitn, to lend; not *betn*] keeps the participle's g- before b, against `rule:bar-ge|plosive`.
+  Ruled by Moser (#222; the owner defers to him, 2026-12-20): his ge- entry says the g- fuses with a following plosive
+  or affricate only in some dialects, varying by region, so *gebeitet* is a dialect keeping it, not an exception. The
+  course writes the fusing dialects throughout (kemmen, brocht, kaft), so the rule stands and *betn*'s participle is
+  *betet*. Weiß (1998), the library's other Bavarian source, is a syntax and has nothing on ge-.
