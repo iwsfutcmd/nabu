@@ -114,7 +114,7 @@ export const CorrectionForm = ({ course, target, previous, onSubmit, onCancel }:
       <h2 className={styles.heading} id={headingId}>
         {t.format("corrections.title")}
       </h2>
-      <p className={styles.muted}>{t.format(word ? "corrections.word.intro" : "corrections.intro")}</p>
+      <p className={styles.muted}>{t.format(word ? "corrections.word.intro" : target.kind === "composed" ? "corrections.composed.intro" : "corrections.intro")}</p>
 
       {orthographiesOf(course, target).map((o) => {
         const text = target.forms[o];
