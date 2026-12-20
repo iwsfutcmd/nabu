@@ -338,13 +338,13 @@ sentences:
   node: chg.u13.fish
   forms:
     chg-Arab/standard:
-      text: بلکه اول کلمادی.
-      tokens: [{surface: بلکه, lexeme: balke, readings: {schluessel: balke}}, {surface: اول, lexemes: [{lexeme: ul, base: true}, {lexeme: nom}], readings: {schluessel: ul}}, {surface: کلمادی, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: neg, surface: ما}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: kälmädi}}]
-      reverse: |-
-        بلکه اول (کلمادی|کیلمادی)
-        بلکه (کلمادی|کیلمادی)
+      text: بالیقنی پیشورمادی، بلکه یوتتی.
+      tokens: [{surface: بالیقنی, lexemes: [{lexeme: baliq, surface: بالیق, base: true}, {lexeme: acc, surface: نی}], readings: {schluessel: baliqni}}, {surface: پیشورمادی, lexemes: [{lexeme: pishur, surface: پیشور, base: true}, {lexeme: neg, surface: ما}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: pišürmädi}}, {surface: بلکه, lexeme: balke, readings: {schluessel: balke}}, {surface: یوتتی, lexemes: [{lexeme: yot, surface: یوت, base: true}, {lexeme: past, surface: تی}, {lexeme: p3}], readings: {schluessel: yötti}}]
+      reverse: (بالیقنی|بلیقنی) (پیشورمادی|فیشورمادی)، بلکه یوتتی
   translations:
-    en: (Indeed|Perhaps) (he|she) (did not|didn't) come.
+    en: |-
+      (He|She) (did not|didn't) cook the fish; (rather|instead) (he|she) swallowed it.
+      (He|She) (did not|didn't) cook the fish but swallowed it.
 - id: s.13.36
   node: chg.u13.the-giant
   forms:
@@ -647,6 +647,44 @@ sentences:
   provenance:
     author: llm:claude@chg-gates-v1
     status: draft
+- id: s.13.57
+  node: chg.u13.fish
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: اول کلمادی، بلکه من باردیم.
+      tokens: [{surface: اول, lexemes: [{lexeme: ul, base: true}, {lexeme: nom}], readings: {schluessel: ul}}, {surface: کلمادی, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: neg, surface: ما},
+            {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: kälmädi}}, {surface: بلکه, lexeme: balke, readings: {schluessel: balke}}, {surface: من, lexemes: [{lexeme: man, base: true},
+            {lexeme: nom}], readings: {schluessel: män}}, {surface: باردیم, lexemes: [{lexeme: bar.go, surface: بار, base: true}, {lexeme: past, surface: دی}, {lexeme: pp1s, surface: م}], readings: {schluessel: bardim}}]
+      reverse: |-
+        اول کلمادی، بلکه من باردیم
+        اول کلمادی، بلکه باردیم
+        کلمادی، بلکه من باردیم
+        کلمادی، بلکه باردیم
+  translations:
+    en: (He|She) (did not|didn't) come; (rather|instead), I went.
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.13.58
+  node: chg.u13.fish
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: من کلمادیم، بلکه اول کلدی.
+      tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: کلمادیم, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: neg, surface: ما},
+            {lexeme: past, surface: دی}, {lexeme: pp1s, surface: م}], readings: {schluessel: kälmädim}}, {surface: بلکه, lexeme: balke, readings: {schluessel: balke}}, {surface: اول, lexemes: [{lexeme: ul,
+              base: true}, {lexeme: nom}], readings: {schluessel: ul}}, {surface: کلدی, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: käldi}}]
+      reverse: |-
+        من کلمادیم، بلکه اول کلدی
+        من کلمادیم، بلکه کلدی
+        کلمادیم، بلکه اول کلدی
+        کلمادیم، بلکه کلدی
+  translations:
+    en: I (did not|didn't) come; (rather|instead), (he|she) (came|did).
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
 stories:
 - id: chg.story.the-giant
   node: chg.u13.story
@@ -724,7 +762,7 @@ stories:
           text: بلکه اوستخوانلاری پله یوتار ایردی.
           tokens: [{surface: بلکه, lexeme: balke, readings: {schluessel: balke}}, {surface: اوستخوانلاری, lexemes: [{lexeme: ustikhwan, surface: اوستخوان, base: true}, {lexeme: pl, surface: لار}, {lexeme: poss3, surface: ی}, {lexeme: nom}], readings: {schluessel: ustiḫwānlari}}, {surface: پله, lexeme: bila, readings: {schluessel: billä}}, {surface: یوتار, lexemes: [{lexeme: yot, surface: یوت, base: true}, {lexeme: aor, surface: ار}, {lexeme: p3}], readings: {schluessel: yötär}}, {surface: ایردی, lexemes: [{lexeme: er, surface: ایر, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: erdi}}]
       translations:
-        en: Indeed, he would swallow them bones and all.
+        en: Nay, he would even swallow them bones and all.
   - choose:
       prompt:
         en: How did ʿĀj cook his fish?

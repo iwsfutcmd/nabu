@@ -428,7 +428,8 @@ it takes the stress marks off what it matched, so the stress rule places the str
 - **segolate** (עֶבֶד, נַעַל, רֶגֶל, נֶפֶשׁ, אֶרֶץ, מֶלֶךְ, the -eṯ nouns מִשְׁעֶנֶת, מוֹלֶדֶת): before an ending the singular
   and the dual are one closed syllable with patah, the second vowel a shewa (a hataf after a guttural: נַפְשִׁי,
   נַעֲלְךָ, רַגְלַיִם, מוֹלַדְתְּךָ; JM § 96A, Lambdin § 92); the plural is CəCāC- (עֲבָדִים, נְעָלֶיךָ). A begadkefat
-  after the closed syllable takes dagesh lene (`rule:hbo-dagesh-lene`). **segolate-i** (שֵׁבֶט, יְבֶמֶת) closes with
+  after the closed syllable takes dagesh lene (`rule:hbo-dagesh-lene`), a final ך or ף made medial too (מַלְכּוֹ,
+  כַּסְפּוֹ: the class `BGD` holds the final forms, #382). **segolate-i** (שֵׁבֶט, יְבֶמֶת) closes with
   hireq (יְבִמְתֵּךְ). The dual's -áyim is an allomorph after these classes and after **diphthong**.
 - **diphthong** before an ending (`rule:hbo-diphthong`): -ay- is ê, -āwe- is ô (בֵּיתוֹ, עֵינָיו; § 96Af).
 - **short-tsere** (בֵּן, שֵׁם; § 96Ab): the tsere reduces before an ending (בְּנִי, שְׁמֶךָ), and is hireq in a closed

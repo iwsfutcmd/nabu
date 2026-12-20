@@ -43,7 +43,8 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lex
 ## Gates (#61)
 - Pools: main 934, closed-first 931 (`llm:claude@grc-gates-v1`), from the generator and specs in the library
   (`nabu/notes/grc/gates`: gen.py over `nabu gates` measure's targets, closed.py for the closed lexemes; its note gives
-  the order). `gate.missing` is only for atoms no lesson writes (#359). A new main unit line can collide with a gate
+  the order). An atom no lesson or story of a track writes is no gate target (#359); `gate.missing`
+  lists the written ones the pools do not cover yet (48 after #359). A new main unit line can collide with a gate
   (`gate.seen` crosses tracks): rewrite the gate.
 - `nabu gates build` writes the same sandhi as data (#226): the polytonic profile's `writing.beside` says which of its
   `spell` statement's `beside` variations a word takes beside its neighbours (grave, enclitic, accented, esti, ouk,
