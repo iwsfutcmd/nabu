@@ -22,6 +22,9 @@
  * The time of the daily reminder is the one preference that is the account's, not the device's:
  * the server sends the reminders, so it keeps the time (ADR 0103) for every device that gets them.
  * It shows when signed in to a server that sends reminders.
+ *
+ * Feedback about the app or a course (ADR 0182, Feedback.tsx) sits near the foot, where the
+ * deployment has a report intake.
  */
 import { parseTime, Time } from "@internationalized/date";
 import type { CourseView } from "@nabu/core/lesson";
@@ -32,6 +35,7 @@ import { Button, DateInput, DateSegment, Form, Label, Radio, RadioGroup, Text, T
 import styles from "./App.module.css";
 import { setTurnedOff, turnedOff, turnOn, type Modality } from "./breaks.ts";
 import { debugMode, setDebug } from "./debug-mode.ts";
+import { FeedbackForm } from "./Feedback.tsx";
 import { request, type Account } from "./sync.ts";
 
 export const TEXT_SIZES = ["smaller", "default", "large", "larger", "largest"] as const;
@@ -416,6 +420,7 @@ export const PreferencesPage = ({ back, backLabel, onBack, account, sample }: Pr
       <ExercisesChoice modality="listening" />
       <ExercisesChoice modality="speaking" />
       {account !== undefined && <ReminderTime account={account} />}
+      <FeedbackForm course={sample === undefined ? undefined : { id: sample.course.id, language: sample.language }} />
       {/* For people who check courses (Debug.tsx). Every screen reads it as the page opens, so a
           choice opens the page again with it. */}
       <RadioGroup className={styles.preferenceOptions} value={debugMode ? "on" : "off"} onChange={(value) => setDebug(value === "on")} data-preference="debug">
