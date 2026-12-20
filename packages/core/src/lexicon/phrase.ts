@@ -100,11 +100,19 @@ const counterpartsOf = (lang: CompiledLanguage, l: Lexeme): readonly Lexeme[] =>
   return l.concept === undefined ? [] : (index.get(l.concept) ?? []).filter((x) => x.id !== l.id && x.pos === l.pos);
 };
 
-/** A host and its place among its part of speech's (0 its `on`). */
+/** A host and its place among its part of speech's (0 its `on`); `framed`, a slot of its head's frame (ADR 0186). */
 interface Host {
   readonly conditions: MergeOn;
   readonly index: number;
+  readonly framed?: true;
 }
+
+/** A slot of a head's frame (ADR 0186): what the head takes by one relation. */
+export type FrameSlot = NonNullable<Lexeme["frame"]>[string];
+
+/** Whether a word whose base is `dependent`, standing on `side` of its head, fits a frame slot: its part of speech and its place. */
+const fitsSlot = (slot: FrameSlot, dependent: Lexeme, side: "before" | "after"): boolean =>
+  (slot.at === undefined || slot.at === side) && (slot.pos === undefined || (dependent.pos !== undefined && slot.pos.some((p) => p === dependent.pos)));
 
 /**
  * A phrase realised (ADR 0158 carried to phrases): every word, in the order given, with the lexemes it is written with.
@@ -210,8 +218,12 @@ export const realisePhrase = (lang: CompiledLanguage, words: readonly PhraseWord
       const headBase = baseLexemeOf(head);
       if (!headBase.ok) return headBase;
       const all = candidates(word, base.value);
-      if (all.length === 0) return err({ kind: "word", n: word.n, error: { kind: "attach", lexeme: base.value.id, rel: word.rel ?? "" } });
       const side = words.indexOf(word) < words.indexOf(head) ? "before" : "after";
+      // A relation its own part of speech states no host for stands where its head's frame has a slot it fits (ADR 0186:
+      // yue 雞 as 飲's object), merging nothing.
+      const slot = all.length === 0 && word.rel !== undefined ? headBase.value.frame?.[word.rel] : undefined;
+      if (slot !== undefined && fitsSlot(slot, base.value, side)) return ok({ conditions: { rel: word.rel as string }, index: 0, framed: true });
+      if (all.length === 0) return err({ kind: "word", n: word.n, error: { kind: "attach", lexeme: base.value.id, rel: word.rel ?? "" } });
       const judged: { readonly host: Host; readonly kind: string; readonly error?: RealiseError; readonly waits?: readonly string[] }[] = [];
       // A word some host of whose relation marks its head reads every host of it off the head as written: the head's
       // phrase waits on what this word marks (mr's subject of a past verb with an object, which marks nothing there).
@@ -407,7 +419,7 @@ export const realisePhrase = (lang: CompiledLanguage, words: readonly PhraseWord
       const realised = realiseToken(lang, word.lexemes, realiseOptions);
       if (!realised.ok) return err({ kind: "word", n, error: realised.error });
       if (realised.value.missing !== undefined && realised.value.missing.length > 0) return err({ kind: "incomplete", n, missing: realised.value.missing });
-      return ok({ n, lexemes: word.lexemes, added: baseSwap === undefined ? [] : [baseSwap.added], removed: baseSwap === undefined ? [] : [baseSwap.removed], ...(host.value !== undefined && { host: host.value.index }), agrees: [...agrees, ...honoured], phrase: [], realisation: realised.value });
+      return ok({ n, lexemes: word.lexemes, added: baseSwap === undefined ? [] : [baseSwap.added], removed: baseSwap === undefined ? [] : [baseSwap.removed], ...(host.value !== undefined && host.value.framed !== true && { host: host.value.index }), agrees: [...agrees, ...honoured], phrase: [], realisation: realised.value });
     }
     // The word's values (those it keeps, then those its host gives and those it marks), and the lexemes that bring them
     // all. What it marks is tried whole, then with fewer values: a value no lexeme of it can bring is left unmarked.
@@ -485,7 +497,7 @@ export const realisePhrase = (lang: CompiledLanguage, words: readonly PhraseWord
       }
       const added = [...(baseSwap === undefined ? [] : [baseSwap.added]), ...all.filter((id) => !listed.includes(id) && !removed.some((w) => lexemeId(w.lexeme) === id))];
       const taken = [...(baseSwap === undefined ? [] : [baseSwap.removed]), ...removed.map((w) => lexemeId(w.lexeme)).filter((id) => !all.includes(id))];
-      return ok({ n, lexemes: written, added, removed: taken, ...(host.value !== undefined && { host: host.value.index }), agrees: [...agrees, ...subset, ...honoured], phrase: [], realisation: realised.value });
+      return ok({ n, lexemes: written, added, removed: taken, ...(host.value !== undefined && host.value.framed !== true && { host: host.value.index }), agrees: [...agrees, ...subset, ...honoured], phrase: [], realisation: realised.value });
     }
     return err(last);
   };
@@ -586,6 +598,32 @@ export const findHeads = (lang: CompiledLanguage, words: readonly PhraseWord[], 
       }
     }
   }
+  // Arguments (ADR 0186): a word nothing above attaches stands in a slot of a head's frame it fits (its part of speech,
+  // its side), where its own part of speech states no host by that relation and the two merge: yue 雞 as 飲's object.
+  // The frame is the evidence, as a head's list is; two heads, or two such words for one slot, settle nothing.
+  for (const [i, w] of words.entries()) {
+    if (w.head !== undefined || w.rel !== undefined || marksItself(w) || takes.has(w.n)) continue;
+    const base = baseOf(w);
+    const entry = base === undefined ? undefined : lang.lexemes.get(lexemeId(base.lexeme));
+    if (entry === undefined) continue;
+    const on = entry.pos === undefined ? undefined : roles[entry.pos]?.on;
+    const ownRels = new Set(on === undefined ? [] : [on, ...(on.or ?? [])].flatMap((c) => (c.rel === undefined ? [] : [c.rel])));
+    for (const [j, h] of words.entries()) {
+      if (h === w) continue;
+      const hb = baseOf(h);
+      const frame = hb === undefined ? undefined : lang.lexemes.get(lexemeId(hb.lexeme))?.frame;
+      if (frame === undefined) continue;
+      const side = i < j ? "before" : "after";
+      for (const [rel, slot] of Object.entries(frame)) {
+        if (ownRels.has(rel) || !fitsSlot(slot, entry, side)) continue;
+        const dependent: PhraseWord = { n: w.n, lexemes: w.lexemes, head: h.n, rel };
+        const host: PhraseWord = { n: h.n, lexemes: h.lexemes };
+        const made = realisePhrase(lang, i < j ? [dependent, host] : [host, dependent], options);
+        if (!made.ok || !made.value.every((r) => r.added.length === 0 && r.removed.length === 0)) continue;
+        takes.set(w.n, [...(takes.get(w.n) ?? []), { head: h.n, rel }]);
+      }
+    }
+  }
   const unsettled: UnsettledHead[] = [];
   const single: FoundHead[] = [];
   for (const [n, heads] of takes) {
@@ -662,11 +700,67 @@ const predicateAt = (lang: CompiledLanguage, words: readonly PhraseWord[], n: nu
   return verbal || words.some((d) => d.head === n && d.rel !== undefined && (d.rel === "cop" || d.rel === "nsubj" || d.rel.startsWith("nsubj:")));
 };
 
-/** A phrase with one word's base put in place of another's: the base put in, and the phrase as the merge then makes it. */
+/**
+ * A phrase with one word's base put in place of another's: the base put in, and the phrase as the merge then makes it;
+ * `absurd` where the swap puts a word with semantic classes in a slot whose head expects none of them (ADR 0186).
+ */
 export interface PhraseSwap {
   readonly lexeme: string;
   readonly words: readonly PhraseRealisedWord[];
+  readonly absurd?: true;
 }
+
+/**
+ * What a phrase's frames say of it (ADR 0186), for each head whose base has a `frame`: a slot it `required` that no
+ * word fills (`missing`), a word in a slot whose `has` or `lacks` its own values break (`has`, `lacks`): each
+ * ungrammatical; and a word with semantic classes, none of which its slot `expects` (`absurd`): grammatical, but
+ * known to make little sense. A slot with no `expects`, or a word with no classes, says nothing of sense. Read off the
+ * words' relations as given (stated, or found by `findHeads`): a relation no one states says nothing.
+ */
+export interface FrameFinding {
+  readonly kind: "missing" | "has" | "lacks" | "absurd";
+  readonly head: number;
+  readonly rel: string;
+  /** The word in the slot (none for `missing`). */
+  readonly n?: number;
+}
+
+export const frameFindings = (lang: CompiledLanguage, words: readonly PhraseWord[]): readonly FrameFinding[] => {
+  const entryOf = (w: PhraseWord): Lexeme | undefined => {
+    const b = baseOf(w);
+    return b === undefined ? undefined : lang.lexemes.get(lexemeId(b.lexeme));
+  };
+  const out: FrameFinding[] = [];
+  for (const h of words) {
+    const frame = entryOf(h)?.frame;
+    if (frame === undefined) continue;
+    for (const [rel, slot] of Object.entries(frame)) {
+      const in_ = words.filter((d) => d.head === h.n && d.rel === rel);
+      if (slot.required === true && in_.length === 0) out.push({ kind: "missing", head: h.n, rel });
+      for (const d of in_) {
+        const e = entryOf(d);
+        if (e === undefined) continue;
+        const own = lang.own.get(e.id) ?? e.feats ?? {};
+        if (Object.entries(slot.has ?? {}).some(([f, v]) => !(own[f] ?? "").split(",").includes(v))) out.push({ kind: "has", head: h.n, rel, n: d.n });
+        if ((slot.lacks ?? []).some((f) => own[f] !== undefined)) out.push({ kind: "lacks", head: h.n, rel, n: d.n });
+        if (slot.expects !== undefined && e.semantic !== undefined && !e.semantic.some((c) => slot.expects?.includes(c) === true)) out.push({ kind: "absurd", head: h.n, rel, n: d.n });
+      }
+    }
+  }
+  return out;
+};
+
+/**
+ * What a swap adds to a phrase's frame findings (`frameFindings`, ADR 0186): `ungrammatical` where it adds a missing,
+ * `has` or `lacks` finding (the swap is not made), `absurd` where it adds an absurd one (it is made, and marked). A
+ * finding the phrase had before is its author's and counts for nothing.
+ */
+const swapFindings = (lang: CompiledLanguage, before: readonly PhraseWord[], after: readonly PhraseWord[]): { readonly ungrammatical: boolean; readonly absurd: boolean } => {
+  const key = (f: FrameFinding): string => `${f.kind}|${f.head}|${f.rel}|${f.n ?? ""}`;
+  const had = new Set(frameFindings(lang, before).map(key));
+  const added = frameFindings(lang, after).filter((f) => !had.has(key(f)));
+  return { ungrammatical: added.some((f) => f.kind !== "absurd"), absurd: added.some((f) => f.kind === "absurd") };
+};
 
 /**
  * The phrases made by putting in word `n`'s place each lexeme that differs from its base only in what a head marks
@@ -780,7 +874,10 @@ export const swapsAt = (lang: CompiledLanguage, words: readonly PhraseWord[], n:
     // Its head marks the honour given or given up, or the swap would leave it unmarked (panjenengan krungu).
     const head = r.value.find((x) => x.n === word.head);
     if (crosses.some((h) => !(head?.agrees ?? []).some((d) => d.by === "marks" && d.from === n && d.feature === h.to))) continue;
-    out.push({ lexeme: id, words: r.value });
+    // Grammatical valency (ADR 0186): a swap that breaks a frame is not made; one that only makes little sense is marked.
+    const found = swapFindings(lang, words, swapped);
+    if (found.ungrammatical) continue;
+    out.push({ lexeme: id, words: r.value, ...(found.absurd && { absurd: true as const }) });
   }
   return ok(out);
 };
@@ -816,9 +913,13 @@ export const putsAt = (lang: CompiledLanguage, words: readonly PhraseWord[], n: 
     if (other === undefined || id === entry.id || elsewhere.has(id) || phrase(id) || other.pos !== entry.pos || ownOf(other) !== ownOf(entry) || glossOf(other) === glossOf(entry)) continue;
     const put = { ...base, lexeme: id };
     const swapped = words.map((w) => (w.n === n ? { ...w, lexemes: w.lexemes.map((l) => (l === base ? put : l)) } : w));
+    // Grammatical valency (ADR 0186): a swap that breaks a frame is not made; one that only makes little sense is marked.
+    const found = swapFindings(lang, words, swapped);
+    if (found.ungrammatical) continue;
+    const absurd = found.absurd ? { absurd: true as const } : {};
     const r = realisePhrase(lang, swapped, options);
     if (r.ok) {
-      out.push({ lexeme: id, words: r.value });
+      out.push({ lexeme: id, words: r.value, ...absurd });
       continue;
     }
     // A dependent governed by lexeme (`listed`, #97: yue 一隻貓 → 一本書) takes the word put in's first-listed one, and
@@ -827,7 +928,7 @@ export const putsAt = (lang: CompiledLanguage, words: readonly PhraseWord[], n: 
     if (regoverned === undefined) continue;
     const again = realisePhrase(lang, regoverned.words, options);
     if (!again.ok) continue;
-    out.push({ lexeme: id, words: again.value.map((w) => (regoverned.changed.get(w.n) === undefined ? w : { ...w, added: [...w.added, (regoverned.changed.get(w.n) as { readonly to: string }).to], removed: [...w.removed, (regoverned.changed.get(w.n) as { readonly from: string }).from] })) });
+    out.push({ ...absurd, lexeme: id, words: again.value.map((w) => (regoverned.changed.get(w.n) === undefined ? w : { ...w, added: [...w.added, (regoverned.changed.get(w.n) as { readonly to: string }).to], removed: [...w.removed, (regoverned.changed.get(w.n) as { readonly from: string }).from] })) });
   }
   return ok(out);
 };

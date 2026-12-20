@@ -2898,6 +2898,123 @@
    "note": "stated: 嗰架 stands alone beside 邊架, stated: unsettled."
   },
   {
+   "id": "find-heads/yue/frame-obj",
+   "op": "find-heads",
+   "args": {
+    "lang": "yue",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:我"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:想"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:飲"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:咖啡"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "found": [
+      {
+       "n": 1,
+       "head": 3,
+       "rel": "nsubj"
+      },
+      {
+       "n": 4,
+       "head": 3,
+       "rel": "obj"
+      }
+     ],
+     "unsettled": []
+    }
+   },
+   "note": "frame-obj: 咖啡 the object of 飲 by its frame (ADR 0186)."
+  },
+  {
+   "id": "find-heads/yue/frame-rain",
+   "op": "find-heads",
+   "args": {
+    "lang": "yue",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:聽日"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:會"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:落"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:雨"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "found": [
+      {
+       "n": 4,
+       "head": 3,
+       "rel": "obj"
+      }
+     ],
+     "unsettled": []
+    }
+   },
+   "note": "frame-rain: 雨 the object of 落 by its frame (ADR 0186)."
+  },
+  {
    "id": "phrase-puts/yue/one-cat",
    "op": "phrase-puts",
    "args": {
@@ -3195,6 +3312,228 @@
     ]
    },
    "note": "this-cat: the classifier written with its demonstrative changes with it."
+  },
+  {
+   "id": "phrase-puts/yue/drink",
+   "op": "phrase-puts",
+   "args": {
+    "lang": "yue",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:我"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:想"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:飲"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:咖啡"
+       }
+      ],
+      "head": 3,
+      "rel": "obj"
+     }
+    ],
+    "n": 4,
+    "lexemes": [
+     "lexeme:茶",
+     "lexeme:雞"
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "lexeme": "lexeme:茶",
+      "words": [
+       {
+        "n": 1,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "我ngo5"
+        }
+       },
+       {
+        "n": 2,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "想soeng2"
+        }
+       },
+       {
+        "n": 3,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "飲jam2"
+        }
+       },
+       {
+        "n": 4,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "茶caa4"
+        }
+       }
+      ]
+     },
+     {
+      "lexeme": "lexeme:雞",
+      "absurd": true,
+      "words": [
+       {
+        "n": 1,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "我ngo5"
+        }
+       },
+       {
+        "n": 2,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "想soeng2"
+        }
+       },
+       {
+        "n": 3,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "飲jam2"
+        }
+       },
+       {
+        "n": 4,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "雞gai1"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "note": "drink: 茶 is a drink; 雞 is put in but marked absurd: 飲's object expects a drink (ADR 0186)."
+  },
+  {
+   "id": "phrase-puts/yue/rain",
+   "op": "phrase-puts",
+   "args": {
+    "lang": "yue",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:聽日"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:會"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:落"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:雨"
+       }
+      ],
+      "head": 3,
+      "rel": "obj"
+     }
+    ],
+    "n": 4,
+    "lexemes": [
+     "lexeme:日"
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "lexeme": "lexeme:日",
+      "absurd": true,
+      "words": [
+       {
+        "n": 1,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "聽ting1日jat6"
+        }
+       },
+       {
+        "n": 2,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "會wui5"
+        }
+       },
+       {
+        "n": 3,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "落lok6"
+        }
+       },
+       {
+        "n": 4,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "日jat6"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "note": "rain: 日 put in for 雨 is marked absurd: 落's object expects weather or a place (ADR 0186)."
   }
  ]
 }

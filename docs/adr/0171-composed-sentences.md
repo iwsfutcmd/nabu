@@ -6,6 +6,8 @@
   is the first person's, by person alone; a second person is never refused
 - Amended by [0184](0184-lexical-swap-sample-rule.md) (Proposed, 2026-12-20, issue #135): a release keeps lexical
   swaps with at least 20 read as still composed, stale entries dropped, rejections kept and blocking
+- Amended by [0186](0186-valency-frames.md) (Proposed, 2026-12-20, issue #161): a lexeme's valency frame blocks a swap
+  that breaks its grammar and marks one that breaks only its sense (`absurd`, shipped with a note)
 - Date: 2026-12-08
 - The owner asked for recombination: cards on sentences no one wrote, made by the rules, "chg first". Their rulings
   (2026-12-03 to 2026-12-08): glosses stand in for a composed sentence's English; an absurd but grammatical sentence
