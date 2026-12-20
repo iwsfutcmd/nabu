@@ -23,7 +23,7 @@ from nabu import notation
 from nabu.compiler import tokens as tk
 from nabu.compiler.diagnostics import Diagnostics
 from nabu.compiler.gates import gate_texts, says
-from nabu.compose import Composed, ComposedToken, compose, lexeme_key
+from nabu.compose import Composed, ComposedToken, compose, lexeme_key, plain_line, reverse_lines
 from nabu.forms import language_args
 from nabu.lexicon import LEXEME
 from nabu.schema.models import BundleComposed, BundleUnit, SentenceForm, SourceToken, TokenLexeme
@@ -178,16 +178,55 @@ def _vocalized(ctx: Ctx, orth: str, c: ComposedToken) -> str | None:
     return None
 
 
-def _accept(lines: Sequence[str]) -> str:
+def _accept(lines: Sequence[str], written: Sequence[str] = ()) -> str:
     """An accept set of `lines`, each literal, its final punctuation left off (as authored
-    `reverse` sets write them: the grader does not ask for it)."""
-    out: list[str] = []
+    `reverse` sets write them: the grader does not ask for it): the first, then the lines
+    `written` in the notation already (`reverse_lines`), then the rest of `lines`."""
+    own: list[str] = []
     for line in lines:
         while line and unicodedata.category(line[-1]).startswith("P"):
             line = line[:-1].rstrip()
-        if line and line not in out:
+        if line:
+            own.append(notation.literal(line))
+    out: list[str] = []
+    for line in [*own[:1], *written, *own[1:]]:
+        if line not in out:
             out.append(line)
-    return "\n".join(notation.literal(x) for x in out)
+    return "\n".join(out)
+
+
+@dataclasses.dataclass(frozen=True)
+class _Ask:
+    """What a composed sentence's accept set is made of in one orthography: its source's reverse
+    set and words, the words put in their place for the sentence and for each variant (by
+    number; None: left out), and its own lines (its text, then its variants)."""
+
+    reverse: str
+    surfaces: list[str]
+    puts: list[dict[int, str | None]]
+    lines: list[str]
+
+
+def _reverses(
+    ctx: Ctx, compiled: Compiled, asks: Mapping[tuple[int, str], _Ask]
+) -> dict[tuple[int, str], str]:
+    """Each composed sentence's accept set (ADR 0085): its text and its variants, and every line
+    of its source's reverse set that writes the source's words one by one, with the changed words
+    put in (`reverse_lines`: the alternatives the author gave the other words kept, hbo's
+    (אנכי|אנוכי), es [Yo]). Where the course writes its marks in the text and not in its reverse
+    sets (`Compiled.pointed`: hbo), its own lines are written without them (`plain_line`)."""
+    out: dict[tuple[int, str], str] = {}
+    for orth in sorted({o for _, o in asks}):
+        keys = [k for k in asks if k[1] == orth]
+        plain = orth in compiled.pointed
+        flat = [(asks[k].reverse, asks[k].surfaces, put) for k in keys for put in asks[k].puts]
+        made = iter(reverse_lines(ctx.cli, orth, flat, plain=plain))
+        for k in keys:
+            a = asks[k]
+            written = [line for _ in a.puts for line in next(made)]
+            lines = [plain_line(ctx.cli, orth, x) for x in a.lines] if plain else a.lines
+            out[k] = _accept(lines, written)
+    return out
 
 
 def compose_into(
@@ -240,6 +279,7 @@ def compose_into(
         ctx, diags=Diagnostics(), observed=copy.deepcopy(ctx.observed), merged=dict(ctx.merged)
     )
     built_tokens: list[SourceToken] = []
+    asks: dict[tuple[int, str], _Ask] = {}
     texts: set[tuple[str, ...]] = set()
     out: dict[int, list[dict[str, Any]]] = {}
     pending: list[tuple[int, dict[str, Any]]] = []
@@ -313,10 +353,19 @@ def compose_into(
             parts_of(ctx, taught, position, public, parts)
             built[orth] = {
                 "text": {**tagged, "tokens": public},
-                "reverse": _accept(_marked_lines([text, *c.variants], tokens, mark)),
                 "changed": changed_at,
             }
+            # Its accept set, made below for every sentence at once (`_reverses`).
+            put: dict[int, str | None] = {t.n: t.surface for t in c.changed}
+            asks[(len(pending), orth)] = _Ask(
+                source.reverse or "",
+                [t.surface for t in source.tokens if tk.written(t)],
+                [put, *({**put, **v} for v in c.variant_puts)],
+                _marked_lines([text, *c.variants], tokens, mark),
+            )
         if set(built) != set(orthographies):
+            for orth in orthographies:
+                asks.pop((len(pending), orth), None)
             continue
         # The speech levels it is said in (ADR 0175): those every word of it is said in. A swap
         # whose words share none (kula beside ngoko words) makes no sentence; an honour swap may
@@ -324,6 +373,8 @@ def compose_into(
         # saré, every level).
         levels = _levels(ctx, built[orthographies[0]]["text"]["tokens"], course.registers or [])
         if levels == []:
+            for orth in orthographies:
+                asks.pop((len(pending), orth), None)
             continue
         texts.add(seen)
         first = forms[orthographies[0]]
@@ -345,6 +396,8 @@ def compose_into(
                 },
             )
         )
+    for (k, orth), reverse in _reverses(ctx, compiled, asks).items():
+        pending[k][1]["forms"][orth]["reverse"] = reverse
     # Each composed sentence's accept set takes its own text (a check on the notation).
     graded = ctx.cli.batch(
         [

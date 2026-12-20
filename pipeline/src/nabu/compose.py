@@ -32,6 +32,7 @@ from nabu import yamlio
 from nabu.corecli import CoreCli
 from nabu.forms import Site, TokenReport, language_args
 from nabu.heads import FormHeads, find, word_of
+from nabu.notation import escape, segments, unbracketed
 from nabu.schema import OrthographyProfile
 from nabu.schema.models import BundleLexicon, BundleUnit, LexicalSwaps
 from nabu.schemes import schemes
@@ -76,6 +77,8 @@ class Composed:
     differs: list[tuple[str, list[str]]] = field(default_factory=lambda: [])
     #: Its other texts by the subject rules (`phrase-variants`): with the text, its accept set.
     variants: list[str] = field(default_factory=lambda: [])
+    #: Each variant's words put in place of the composed sentence's (None: left out), by number.
+    variant_puts: list[dict[int, str | None]] = field(default_factory=lambda: [])
     #: Which swap it is (ADR 0171, Rulings of 2026-12-15): `grammatical`, a word swapped for one
     #: its head merges with (`phrase-swaps`: a subject); `lexical`, another lexeme of another
     #: meaning in a word's place (`phrase-puts`, `lexicalSwaps`). A release keeps them apart.
@@ -273,7 +276,7 @@ def variants(
     writes: Mapping[tuple[str, ...], str],
     *,
     open_values: bool = False,
-) -> list[list[str]]:
+) -> list[list[tuple[str, dict[int, str | None]]]]:
     """Each phrase's other texts by its words' hosts (core-cli `phrase-variants`; with
     `open_values`, a composed sentence's, also each value a word leaves open that its host marks:
     apc ana fer7an, ana fer7ane, which no tag of its own decides): a phrase is its
@@ -281,7 +284,8 @@ def variants(
     word the variant leaves as it was keeps its surface; a changed one is written as `writes` has
     the same lexemes (`course_writes`), else as core spells its form, but only where core spells
     the word it replaces as the phrase writes it (else the variant is left out: a spelling to look
-    at, as `nabu compose` lists). Repeats and the text itself left out."""
+    at, as `nabu compose` lists). Repeats and the text itself left out. Each with the words it
+    puts in the phrase's place, by number (None: left out), for `reverse_lines`."""
     source = language_args(report.lang)
     notation = notation_of(report)
     known = writes
@@ -326,9 +330,9 @@ def variants(
                 plan.append((put, pending))
         plans.append(plan)
     spelled = iter(cli.batch(spells))
-    out: list[list[str]] = []
+    out: list[list[tuple[str, dict[int, str | None]]]] = []
     for (text, surfaces, _), plan in zip(phrases, plans, strict=True):
-        texts: list[str] = []
+        texts: list[tuple[str, dict[int, str | None]]] = []
         for put, pending in plan:
             sure = True
             for n, was in pending:
@@ -337,9 +341,91 @@ def variants(
                 ways = {str(then["spelling"]), *(str(x["spelling"]) for x in then["alternatives"])}
                 sure = sure and was in ways
             made = None if not sure else respell(text, surfaces, put)
-            if made is not None and made != text and made not in texts:
-                texts.append(made)
+            if made is not None and made != text and made not in [t for t, _ in texts]:
+                texts.append((made, put))
         out.append(texts)
+    return out
+
+
+#: The verdicts that accept an answer.
+_ACCEPTED = ("CORRECT", "CORRECT_ALT")
+
+
+def plain_line(cli: CoreCli, orth: str, text: str) -> str:
+    """A sentence of a course whose text carries its orthography's marks (hbo's points) as its
+    reverse sets write it: its words as core folds them (`fold-units`: the marks the profile
+    ignores left off, punctuation and a maqaf's join gone), a space apart."""
+    return " ".join(str(u) for u in cli.result("fold-units", profile=orth, text=text))
+
+
+def reverse_lines(
+    cli: CoreCli,
+    orth: str,
+    asks: Sequence[tuple[str, Sequence[str], Mapping[int, str | None]]],
+    *,
+    plain: bool = False,
+) -> list[list[str]]:
+    """For each (reverse set, the sentence's words, the words put in): the set's lines that write
+    the sentence's words in order, one word of the line a word of the sentence
+    (`notation.segments`, each accepting its word: core `grade`), with each word put in written in
+    its place (left out where None). So the alternatives the authored set gives the other words
+    stay (ADR 0085: hbo's (אנכי|אנוכי) beside a verb made again, es [Yo] beside a changed
+    ending), and a line keeps the set's spelling: a word put in is written as a reverse set
+    writes it (`plain`: without the marks a pointed course's text carries, `plain_line`). Each
+    ask's lines distinct, in the set's order; none where no line writes the words one by one."""
+    cut: list[list[list[str]]] = []
+    pairs: dict[tuple[str, str], int] = {}
+    for reverse, surfaces, _put in asks:
+        each = [segments(line) for line in reverse.split("\n")]
+        fit = [ws for ws in each if ws is not None and len(ws) == len(surfaces)]
+        cut.append(fit)
+        for ws in fit:
+            for w, surface in zip(ws, surfaces, strict=True):
+                pairs.setdefault((w, surface), len(pairs))
+    asked = list(pairs)
+    # Each word of a line asked alone (an optional word as its inside); one that is no accept set
+    # alone (core refuses it) takes nothing.
+    graded = cli.result(
+        "batch",
+        requests=[
+            {
+                "op": "grade",
+                "profile": orth,
+                "accept": escape(u, True) if u.startswith("#") else u,
+                "answer": surface,
+            }
+            for w, surface in asked
+            for u in [unbracketed(w)]
+        ],
+    )
+    takes = {
+        pair: bool(g["ok"]) and g["result"].get("verdict") in _ACCEPTED
+        for pair, g in zip(asked, graded, strict=True)
+    }
+    words = sorted({w for _, _, put in asks for w in put.values() if w is not None})
+    folded = (
+        dict(zip(words, (plain_line(cli, orth, w) for w in words), strict=True)) if plain else {}
+    )
+    out: list[list[str]] = []
+    for (_reverse, surfaces, put), fit in zip(asks, cut, strict=True):
+        lines: list[str] = []
+        for ws in fit:
+            if not all(takes[(w, surface)] for w, surface in zip(ws, surfaces, strict=True)):
+                continue
+            made = [
+                ws[k - 1]
+                if k not in put
+                else (
+                    None if put[k] is None else escape(folded.get(str(put[k]), str(put[k])), False)
+                )
+                for k in range(1, len(ws) + 1)
+            ]
+            line = " ".join(w for w in made if w)
+            if line.startswith("#"):
+                line = "\\" + line
+            if line and line not in lines:
+                lines.append(line)
+        out.append(lines)
     return out
 
 
@@ -915,7 +1001,8 @@ def compose(
     for c, texts_ in zip(
         out, variants(report, orth, cli, phrases, writes, open_values=True), strict=True
     ):
-        c.variants.extend(texts_)
+        c.variants.extend(t for t, _ in texts_)
+        c.variant_puts.extend(put for _, put in texts_)
     return out
 
 

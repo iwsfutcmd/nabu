@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import unicodedata
 from pathlib import Path
 from typing import cast
 
@@ -16,7 +17,9 @@ from nabu.compose import (
     beside_choice,
     candidates,
     compose,
+    plain_line,
     respell,
+    reverse_lines,
 )
 from nabu.lexicon import load_language
 from nabu.schema.models import LexicalSwaps
@@ -433,3 +436,44 @@ def test_a_noun_said_of_the_subject_keeps_its_number(core_cli: CoreCli) -> None:
     made = _sk(core_cli)
     assert made[("s.cf01.3", "ty")].text == "Ty si brat."
     assert ("s.cf01.3", "my") not in made
+
+
+def test_a_reverse_line_keeps_the_authors_alternatives(core_cli: CoreCli) -> None:
+    # #291, #260: a line of the authored set that writes the sentence's words one by one is
+    # written again with the words put in: the other words keep their alternatives and the
+    # set's spelling, a word put in is written as reverse sets write it (hbo: no points).
+    hbo = "hbo-Hebr/tiberian"
+    reverse = "אני ידעתי את האיש\n(אנכי|אנוכי) ידעתי את האיש\nידעתי את האיש"
+    surfaces = ["אָנֹכִי", "יָדַעְתִּי", "אֶת", "הָאִישׁ"]
+    made = reverse_lines(
+        core_cli,
+        hbo,
+        [(reverse, surfaces, {1: None}), (reverse, surfaces, {4: "הָאָדָם"})],
+        plain=True,
+    )
+    # Only the line whose words take the sentence's (אנכי, not אני) is written again.
+    assert made == [["ידעתי את האיש"], ["(אנכי|אנוכי) ידעתי את האדם"]]
+    assert plain_line(core_cli, hbo, "אֶת־אָחִי אֲנִי מְבַקֶּשֶׁת׃") == "את אחי אני מבקשת"
+    # es: an optional subject is a word of its own; a line in another order writes none.
+    es = "es-Latn/standard"
+    made = reverse_lines(
+        core_cli,
+        es,
+        [("[Tú] eres cubano\nEres tú cubano", ["Tú", "eres", "cubano"], {3: "cubana"})],
+    )
+    assert made == [["[Tú] eres cubana"]]
+
+
+def test_a_pointed_courses_composed_accept_sets_are_plain(core_cli: CoreCli) -> None:
+    # #260, #291: hbo's reverse sets are written without points, the composed ones too, and a
+    # composed set keeps the alternatives its source's set gives the words left as they were.
+    _diags, compiled = compiled_course(core_cli, "hbo")
+    assert compiled is not None
+    orth = "hbo-Hebr/tiberian"
+    composed = {str(c.id): c for u in compiled.units for c in u.composed or []}
+    assert composed
+    for c in composed.values():
+        reverse = str(c.forms[orth].reverse or "")
+        assert reverse and not any(unicodedata.category(x) == "Mn" for x in reverse), c.id
+    assert "(אלהים|אלוהים)" in str(composed["s.cv03.22.c1-qol"].forms[orth].reverse)
+
