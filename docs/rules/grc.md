@@ -320,11 +320,13 @@ stems above are gone); 847 tokens given, 435 listed. Every change REVIEW.
   an aorist cell.
 - **The aorist outside the indicative** is `aor.stem` (Aspect=Perf, Tense=Past, no mood), onto an imperative or an
   infinitive; introduced at grc.u04.come-here. The imperative and infinitive endings stand outside it and have
-  aorist allomorphs (-θι, -ε, -ον, -αι; -τε, -ετε, -ατε, -ασθε; -ναι, -εσθαι, -ειν, -αι, -ασθαι) by the aorist's
-  class (CGCG 13–14). πρόσελθε, περιμεῖναι, ἀπόδος and ἀπόδοτε list it.
+  aorist allomorphs (-θι, -ε, -ου, -ον, -αι; -τε, -ετε, -εσθε, -ατε, -ασθε; -ναι, -εσθαι, -ειν, -αι, -ασθαι) by the
+  aorist's class (CGCG 13–14). πρόσελθε, περιμεῖναι, ἀπόδος and ἀπόδοτε list it. The thematic aorist middle takes the
+  present's middle endings on its stem (ἀφικοῦ, γένεσθε: 13.28; #354).
 - **Accent:** a new accent mode, `penult` (an acute on the penult, a circumflex where it is long and the ultima
   short), for the sigmatic aorist infinitive (περιμεῖναι) and the second aorist middle's; `ultima` for the second
-  aorist's (-εῖν) and a feminine participle's genitive plural.
+  aorist's (-εῖν), the thematic aorist middle's 2sg imperative (-οῦ: ἀφικοῦ, γενοῦ, CGCG 24.17; #354, REVIEW) and a
+  feminine participle's genitive plural.
 - **Participles decline.** `ptcp` brings VerbForm=Part and requires gender, case and number; the case lexemes have the
   present active participle's endings (-ων, -οντος, …; -ουσα, -ουσης, …) after a verb in -ω, and the gender zeros
   merge onto it. βοώντων is masc + gen.pl, ἔχον neut + dir.sg, εἰδώς (listed, now keyed by its cell) masc + nom.sg.
