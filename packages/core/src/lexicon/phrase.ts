@@ -236,7 +236,12 @@ export const realisePhrase = (lang: CompiledLanguage, words: readonly PhraseWord
         const verdict = hostVerdict(headBase.value, base.value, host.conditions, others, others, new Set(), blocking);
         judged.push({ host, kind: verdict.kind, ...(verdict.kind === "refuses" && { error: verdict.error }), ...(verdict.kind === "waits" && { waits: verdict.features }) });
       }
-      const takes = judged.find((j) => j.kind === "takes");
+      // Of the hosts that take it, the first whose government (`as`) the word's own values agree with: mr's object with
+      // -ला, in the oblique, is the neutral past's (त्याने मुलाला पाहिले), never the object a past verb agrees with, in
+      // the direct case. None agreeing, the first that takes, whose `as` the merge then refuses.
+      const own = written(word);
+      const governs = (h: Host): boolean => Object.entries(h.conditions.as ?? {}).every(([f, v]) => own[f] === undefined || own[f] === v || v.split(",").includes(own[f] ?? ""));
+      const takes = judged.find((j) => j.kind === "takes" && governs(j.host)) ?? judged.find((j) => j.kind === "takes");
       if (takes !== undefined) return ok(takes.host);
       const waits = judged.find((j) => j.kind === "waits");
       if (waits !== undefined) return err({ kind: "incomplete", n: head.n, missing: waits.waits ?? [] });
@@ -887,7 +892,9 @@ export const phraseVariants = (lang: CompiledLanguage, words: readonly PhraseWor
     const values: Record<string, string> = { ...(lang.own.get(entry.id) ?? entry.feats ?? {}), ...(r.realisation.feats ?? {}) };
     for (const d of r.phrase) values[d.feature] = d.value;
     // A value of `where` may be several (UD's multi-value, grc's Person: '1,2'): the word has one of them.
-    const fits = (where: UdFeatures | undefined): boolean => Object.entries(where ?? {}).every(([f, v]) => values[f] === v || v.split(",").includes(values[f] ?? ""));
+    // A list (mr's drop: a personal pronoun, or the distal तो) is fitted where any one of its entries is.
+    const fits = (where: UdFeatures | readonly UdFeatures[] | undefined): boolean =>
+      Array.isArray(where) ? where.some((w: UdFeatures) => fits(w)) : Object.entries(where ?? {}).every(([f, v]) => values[f] === v || v.split(",").includes(values[f] ?? ""));
     const leaves = (c.unmarked ?? []).filter((u) => fits(u.where));
     // Said in the same speech levels too (a lexeme's own `scope`, ADR 0175): jv panjenengané is ngoko's, panjenenganipun
     // krama's, the same pronoun otherwise.

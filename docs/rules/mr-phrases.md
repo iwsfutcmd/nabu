@@ -7,7 +7,10 @@ subject marks its gender too (मुलगा आला, मुलगी आल�
 own (who speaks and who listens is the sentence's `persons` tag), and a demonstrative chooses its own on its token, so
 the verb keeps the gender it is written with. A verb that takes an object (`Subcat: Tran`, stored on the verb) agrees
 in the past with its object in the direct case (`obj`), whatever its subject (मी आंबा खाल्ला, मी पोळी खाल्ली; the
-subject takes -ने, or none: मी, आम्ही); in the present and future it agrees with its subject as any verb does. An
+subject takes -ने, or none: मी, आम्ही); in the present and future it agrees with its subject as any verb does. Where the
+object takes -ला (an animate or definite one, in the oblique) or is left unsaid, the past verb agrees with neither: it is
+neutral, the neuter third person singular (त्याने मुलाला पाहिले, मी खाल्ले: Dhongade & Wali 2009, pp. 179-182), so a
+-ला object (`obj` in the oblique) merges only onto a neutral verb. An
 adjective in -ā, a possessive or a determiner before its noun takes its gender, number and case (`agrees`: मोठा घोडा,
 मोठ्या घरात, माझी बहीण). A noun or a name heads a third person's phrase. Dhongade & Wali (2009), pp. 91-93; Pandharipande
 (2007). Every form is REVIEW.
@@ -87,6 +90,15 @@ each its lexemes apart by commas, the base marked *, then `>head:rel`).
 | she ate a chapati (तिने) | <bdi lang="mr-Deva">तिने पोळी खाल्ली</bdi> | **to** + obl + ne · **poli** + dir.sg · **kha** + f + pst + 3sg (in place of m) |
 | Rahul read the book | <bdi lang="mr-Deva">राहुलने पुस्तक वाचले</bdi> | **rahul** + obl.sg + ne · **pustak** + dir.sg · **vac** + n + pst + 3sg (in place of m) |
 
+## pāhile, saw: a past verb whose object takes -ला agrees with neither (the neutral form, -e)
+
+| | the phrase | the words |
+|---|---|---|
+| he saw the boy (त्याने मुलाला) | <bdi lang="mr-Deva">त्याने मुलाला पाहिले</bdi> | **to** + obl + ne · **mulga** + obl.sg + la · **pah** + pst + n + 3sg |
+| I saw Rahul (मी: no -ने) | <bdi lang="mr-Deva">मी राहुलला पाहिले</bdi> | **mi** + dir · **rahul** + obl.sg + la · **pah** + pst + n + 3sg |
+| Seema saw me (मला) | <bdi lang="mr-Deva">सीमाने मला पाहिले</bdi> | **sima** + obl.sg + ne · **mi** + obl + la · **pah** + pst + n + 3sg |
+| I ate (its object unsaid: neutral too) | <bdi lang="mr-Deva">मी खाल्ले</bdi> | **mi** + dir · **kha** + pst + n + 3sg |
+
 ## khāto, eats: in the present a verb with an object agrees with its subject
 
 | | the phrase | the words |
@@ -113,6 +125,7 @@ each its lexemes apart by commas, the base marked *, then `>head:rel`).
 | ✗ twice Case (obl, ja) | A subject in the oblique (मला): a subject is in the direct case (`as`). |
 | ✗ twice Person (1, 2) | Two subjects marking two persons on one verb. |
 | ✗ twice Gender (m, ghar) | An adjective in another gender than its noun's (मोठा घर). |
+| ✗ twice Case (obl.sg, pah) | A past verb agreeing with an object that takes -ला (मी मुलाला पाहिला): the verb is neutral. |
 
 ## Heads found by the merge
 
@@ -129,14 +142,20 @@ phrase as a course sentence writes it.
 
 ## Left out
 
-What the prompt does not decide, the learner may choose (ADR 0085): a personal pronoun subject may be left out, since the
-verb's ending says its person (`drop: {where: {PronType: Prs}}`: जातो for मी जातो); a demonstrative (तो, ती, हा), which
-says which one is meant, and a noun subject never are. `nabu variants ../courses/mr --write` adds them to the accept
-sets. Every row is REVIEW.
+What the prompt does not decide, the learner may choose (ADR 0085): a subject pronoun may be left out where the verb's
+ending says its person and number: Marathi leaves a pronoun subject out freely, its verb's agreement keeping who is
+meant (Dhongade & Wali 2009, pp. 202, 272): a personal pronoun, or the distal तो, ती, ते, Marathi's third person pronoun
+(p. 49; `drop: {where:
+[{PronType: Prs}, {PronType: Dem, Deixis: Remt}]}`: जातो for मी जातो, गेला for तो गेला). The proximal हा, ही, हे says this
+one, which a prompt with *this* decides; a noun subject, and a subject with -ने, whose verb says only its object, never
+are. `nabu variants ../courses/mr --write` adds them to the accept sets. Every row is REVIEW.
 
 | phrase | the variants |
 |---|---|
 | <bdi lang="mr-Deva">मी जातो</bdi>: the ending says I | <bdi lang="mr-Deva">जातो</bdi> |
 | <bdi lang="mr-Deva">तुम्ही गेलात</bdi>: the ending says you | <bdi lang="mr-Deva">गेलात</bdi> |
-| <bdi lang="mr-Deva">तो गेला</bdi>: a demonstrative stays | none |
+| <bdi lang="mr-Deva">तो गेला</bdi>: the ending says he | <bdi lang="mr-Deva">गेला</bdi> |
+| <bdi lang="mr-Deva">मी आंबा खातो</bdi>: the ending says I, an object beside it | <bdi lang="mr-Deva">आंबा खातो</bdi> |
+| <bdi lang="mr-Deva">हा राहुल आहे</bdi>: this one: the proximal stays | none |
+| <bdi lang="mr-Deva">त्याने पुस्तक वाचले</bdi>: the verb says the book, not who read it | none |
 | <bdi lang="mr-Deva">मुलगी आली</bdi>: a noun stays | none |
