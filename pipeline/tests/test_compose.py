@@ -489,7 +489,8 @@ def test_a_pointed_courses_composed_accept_sets_are_plain(core_cli: CoreCli) -> 
     for c in composed.values():
         reverse = str(c.forms[orth].reverse or "")
         assert reverse and not any(unicodedata.category(x) == "Mn" for x in reverse), c.id
-    assert "(אלהים|אלוהים)" in str(composed["s.cv03.22.c1-qol"].forms[orth].reverse)
+    # (s.13.25 with אָח for its first word: its source's spellings of the words left as they were)
+    assert "(ואלהיך|ואלוהיך) (אלהי|אלוהי)" in str(composed["s.13.25.c1-ah"].forms[orth].reverse)
 
 
 def test_a_copied_word_does_not_keep_the_context_it_was_written_in(core_cli: CoreCli) -> None:
