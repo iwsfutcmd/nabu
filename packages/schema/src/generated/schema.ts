@@ -5304,6 +5304,10 @@ export interface ExerciseRef {
      * The sentence's other tests a pass counts for too (#101): each target ready, its other parts as its test needs, the sentence new for it, as the plan found them. Absent where there are none.
      */
     readonly also?: readonly string[];
+    /**
+     * Asked in a placement test (ADR 0185, the owner's rulings of 2026-12-20 on #283): a pass counts as any gate pass does; its sentence is not seen or used up, and a miss neither waits nor bumps. Absent on a gate a session offered.
+     */
+    readonly placement?: true;
   };
   readonly asks?: Question;
   readonly reading?: SchemeId1;

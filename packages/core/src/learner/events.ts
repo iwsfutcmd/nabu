@@ -92,7 +92,7 @@ export const exerciseRefOf = (ex: Exercise): ExerciseRef => {
     ...(ex.template === "transform" || ex.template === "compose-gloss" ? { composed: ex.composed } : {}),
     // A gate says what it tested (ADR 0173): the fold reads its standings from the log alone.
     ...(ex.template === "gate-produce" || ex.template === "gate-understand"
-      ? { gate: { target: ex.gate.target, direction: ex.gate.direction, ...(ex.gate.host !== undefined && { host: ex.gate.host }), ...(ex.gate.also !== undefined && ex.gate.also.length > 0 && { also: ex.gate.also.map((a) => a.target) }) } }
+      ? { gate: { target: ex.gate.target, direction: ex.gate.direction, ...(ex.gate.host !== undefined && { host: ex.gate.host }), ...(ex.gate.also !== undefined && ex.gate.also.length > 0 && { also: ex.gate.also.map((a) => a.target) }), ...(ex.gate.placement === true && { placement: true as const }) } }
       : {}),
   };
 };

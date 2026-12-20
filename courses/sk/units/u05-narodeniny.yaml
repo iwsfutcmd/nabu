@@ -353,17 +353,18 @@ sentences:
     status: draft
 - id: s.u05.36
   node: sk.u05.ist
-  gate: true
+  tags:
+  - persons:
+      addressee: pl
   forms:
     sk-Latn/standard:
-      text: Čie auto má Lucka?
-      tokens: [{surface: Čie, lexemes: [{lexeme: čí, surface: Č, base: true}, {lexeme: neut}, {lexeme: acc.sg, surface: ie}]}, {surface: auto, lexemes: [{lexeme: auto, base: true}, {lexeme: acc.sg}]}, {
-          surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}]
-      reverse: Čie auto má Lucka
+      text: Čo chcete?
+      tokens: [{surface: Čo, lexemes: [{lexeme: čo, base: true}, {lexeme: acc}]}, {surface: chcete, lexemes: [{lexeme: chcieť, base: true}, {lexeme: pres}, {lexeme: 2pl}]}]
+      reverse: Čo chcete
   translations:
-    en: Whose car does Lucka have?
+    en: What do you want?
   provenance:
-    author: llm:claude@sk-gates-v1
+    author: llm:claude@sk-lessons-366
     status: draft
 - id: s.u05.37
   node: sk.u05.ist
