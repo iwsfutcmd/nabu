@@ -468,6 +468,8 @@ export interface Transform extends Common {
   readonly canonical: TaggedText;
   /** The tokens of `canonical` that are not the sentence's: what the card asks (its other words are shown). */
   readonly changed: readonly number[];
+  /** Known to be absurd (ADR 0186: its swap's `absurd`): once answered, the card says it is deliberately silly. */
+  readonly absurd?: true | undefined;
 }
 
 /** A word of a sentence by its glosses (ADR 0171): each piece's, in the word's order, a bound lexeme by its label. */
@@ -491,6 +493,8 @@ export interface ComposeGloss extends Common {
   readonly situation?: string | undefined;
   readonly accept: string;
   readonly canonical: TaggedText;
+  /** Known to be absurd (ADR 0186: its swap's `absurd`): once answered, the card says it is deliberately silly. */
+  readonly absurd?: true | undefined;
 }
 
 /** What a gate card tests (ADR 0173): a target its sentence's tests name, in one direction. */
