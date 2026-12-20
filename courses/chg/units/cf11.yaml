@@ -63,6 +63,7 @@ nodes:
   kind: lesson
   introduces:
   - lexeme:chand
+  - lexeme:balke
   - lexeme:qandagh
   - lexeme:tamam
   - lexeme:ikkawlan
@@ -613,6 +614,30 @@ sentences:
   provenance:
     author: llm:claude@chg-closed-first-v1
     status: draft
+- id: s.cf11.77
+  node: chg.cf11.how-many
+  forms:
+    chg-Arab/standard:
+      text: اینی کلمادی، بلکه سنکل کلدی.
+      tokens: [{surface: اینی, lexemes: [{lexeme: ini, base: true}, {lexeme: nom}], readings: {schluessel: ini}}, {surface: کلمادی, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: neg, surface: ما}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: kälmädi}}, {surface: بلکه, lexeme: balke, readings: {schluessel: balke}}, {surface: سنکل, lexemes: [{lexeme: singil, base: true}, {lexeme: nom}], readings: {schluessel: siŋil}}, {surface: کلدی, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: käldi}}]
+      reverse: اینی کلمادی، بلکه سنکل کلدی
+  translations:
+    en: The younger brother (did not|didn't) come; (rather|instead), the younger sister (came|did).
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
+- id: s.cf11.78
+  node: chg.cf11.how-many
+  forms:
+    chg-Arab/standard:
+      text: "من المه\u200cنی ییمادیم، بلکه اینی ییدی."
+      tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: "المه\u200cنی", lexemes: [{lexeme: alma, surface: "المه\u200c", base: true}, {lexeme: acc, surface: نی}], readings: {schluessel: alma·ni}}, {surface: ییمادیم, lexemes: [{lexeme: ye, surface: یی, base: true}, {lexeme: neg, surface: ما}, {lexeme: past, surface: دی}, {lexeme: pp1s, surface: م}], readings: {schluessel: yemädim}}, {surface: بلکه, lexeme: balke, readings: {schluessel: balke}}, {surface: اینی, lexemes: [{lexeme: ini, base: true}, {lexeme: nom}], readings: {schluessel: ini}}, {surface: ییدی, lexemes: [{lexeme: ye, surface: یی, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: yedi}}]
+      reverse: "من المه\u200cنی ییمادیم، بلکه اینی ییدی\nالمه\u200cنی ییمادیم، بلکه اینی ییدی"
+  translations:
+    en: I (did not|didn't) eat the apple; (rather|instead), the younger brother (ate it|did).
+  provenance:
+    author: llm:claude@chg-closed-first-v1
+    status: draft
 - id: s.cf11.40
   node: chg.cf11.more
   forms:
@@ -1138,6 +1163,37 @@ sentences:
       reverse: براوغه انی دی
   translations:
     en: Tell it to someone!
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cf11.79
+  node: chg.cf11.how-many
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: سنکل کلمادی، بلکه اینی کلدی.
+      tokens: [{surface: سنکل, lexemes: [{lexeme: singil, base: true}, {lexeme: nom}], readings: {schluessel: siŋil}}, {surface: کلمادی, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: neg, surface: ما},
+            {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: kälmädi}}, {surface: بلکه, lexeme: balke, readings: {schluessel: balke}}, {surface: اینی, lexemes: [{lexeme: ini, base: true},
+            {lexeme: nom}], readings: {schluessel: ini}}, {surface: کلدی, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: käldi}}]
+      reverse: سنکل کلمادی، بلکه اینی کلدی
+  translations:
+    en: The younger sister (did not|didn't) come; (rather|instead), the younger brother (came|did).
+  provenance:
+    author: llm:claude@chg-gates-v1
+    status: draft
+- id: s.cf11.80
+  node: chg.cf11.how-many
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: "اول المه\u200cنی ییمادی، بلکه من ییدیم."
+      tokens: [{surface: اول, lexemes: [{lexeme: ul, base: true}, {lexeme: nom}], readings: {schluessel: ul}}, {surface: "المه\u200cنی", lexemes: [{lexeme: alma, surface: "المه\u200c", base: true}, {lexeme: acc,
+              surface: نی}], readings: {schluessel: alma·ni}}, {surface: ییمادی, lexemes: [{lexeme: ye, surface: یی, base: true}, {lexeme: neg, surface: ما}, {lexeme: past, surface: دی}, {lexeme: p3}],
+          readings: {schluessel: yemädi}}, {surface: بلکه, lexeme: balke, readings: {schluessel: balke}}, {surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}},
+        {surface: ییدیم, lexemes: [{lexeme: ye, surface: یی, base: true}, {lexeme: past, surface: دی}, {lexeme: pp1s, surface: م}], readings: {schluessel: yedim}}]
+      reverse: "اول المه\u200cنی ییمادی، بلکه من ییدیم\nاول المه\u200cنی ییمادی، بلکه ییدیم\nالمه\u200cنی ییمادی، بلکه من ییدیم\nالمه\u200cنی ییمادی، بلکه ییدیم"
+  translations:
+    en: (He|She) (did not|didn't) eat the apple; (rather|instead), I (ate it|did).
   provenance:
     author: llm:claude@chg-gates-v1
     status: draft
