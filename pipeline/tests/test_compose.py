@@ -318,7 +318,8 @@ def test_a_pointed_course_reads_beside_from_its_vocalization_layer() -> None:
     # hbo spells its words in its vocalized layer (`pointed`): the spirant after a vowel, the
     # conjunctive dagesh and וָ are chosen by the word before (#298); plene and defective are free.
     profile = load_profiles()["hbo-Hebr/tiberian"]
-    assert beside_ids(profile, "vocalized") == {"spirant", "dagesh-conjunctive", "waw-before-stress"}
+    chosen = {"spirant", "dagesh-conjunctive", "waw-before-stress"}
+    assert beside_ids(profile, "vocalized") == chosen
     assert beside_ids(profile) == set()
 
 
