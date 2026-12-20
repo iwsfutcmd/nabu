@@ -11,7 +11,7 @@ cefr: B2
 nodes:
 - {id: es.u27.el-apostol, kind: lesson, introduces: ['lexeme:martí', 'lexeme:héroe', 'lexeme:josé', 'lexeme:apóstol', 'lexeme:morir', 'lexeme:luchar', 'lexeme:libre', 'lexeme:patria']}
 - {id: es.u27.nueva-york, kind: lesson, introduces: ['lexeme:nueva-york', 'lexeme:poeta', 'lexeme:poema', 'lexeme:verso', 'lexeme:sencillo', 'lexeme:leer', 'lexeme:libro', 'lexeme:edad-de-oro']}
-- {id: es.u27.hombre-sincero, kind: lesson, introduces: ['lexeme:hombre', 'lexeme:sincero', 'lexeme:crecer', 'lexeme:palma', 'lexeme:alma']}
+- {id: es.u27.hombre-sincero, kind: lesson, introduces: ['lexeme:hombre', 'lexeme:sincero', 'lexeme:crecer', 'lexeme:palma', 'lexeme:alma', 'lexeme:morirse']}
 - {id: es.u27.guantanamera, kind: lesson, introduces: ['lexeme:guantanamera', 'lexeme:memoria', 'lexeme:entender', 'lexeme:palabra']}
 - {id: es.u27.rosa-blanca, kind: lesson, introduces: ['lexeme:rosa', 'lexeme:julio', 'lexeme:mano', 'lexeme:franco', 'lexeme:cruel']}
 - {id: es.u27.story, kind: story}
@@ -49,7 +49,7 @@ sentences:
     es-Latn/standard:
       text: Martí nació en La Habana y murió en Dos Ríos.
       tokens: [{surface: Martí, lexeme: martí}, {surface: nació, lexemes: [{lexeme: nacer, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: en, lexeme: en, n: 3, head: 5, rel: case}, {surface: La, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Habana, lexeme: habana, n: 5}, {surface: y, lexeme: y}, {surface: murió, lexemes: [{lexeme: morir, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: en, lexeme: en, n: 8, head: 9, rel: case}, {surface: Dos, lexeme: dos, n: 9}, {surface: Ríos, lexemes: [{lexeme: río, base: true}, {lexeme: pl}]}]
-      reverse: Martí nació en La Habana y murió en Dos Ríos
+      reverse: Martí nació en La Habana y (murió|se murió) en Dos Ríos
   translations:
     en: Martí was born in Havana and died (in|at) Dos Ríos.
 - id: s.u27.5
@@ -58,7 +58,7 @@ sentences:
     es-Latn/standard:
       text: Murió en el noventa y cinco, luchando por la libertad de Cuba.
       tokens: [{surface: Murió, lexemes: [{lexeme: morir, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: en, lexeme: en, n: 2, head: 4, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: noventa, lexeme: noventa, n: 4}, {surface: y, lexeme: y}, {surface: cinco, lexeme: cinco}, {surface: luchando, lexemes: [{lexeme: luchar, base: true}, {lexeme: ger}]}, {surface: por, lexeme: por, n: 8, head: 10, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 9, head: 10, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: libertad, lexemes: [{lexeme: libertad, base: true, n: 10}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 11, head: 12, rel: case}, {surface: Cuba, lexeme: cuba, n: 12}]
-      reverse: '[Martí] murió en (el noventa y cinco|el 95|mil ochocientos noventa y cinco|1895) luchando por la (libertad de Cuba|independencia de Cuba)'
+      reverse: '[Martí] (murió|se murió) en (el noventa y cinco|el 95|mil ochocientos noventa y cinco|1895) luchando por la (libertad de Cuba|independencia de Cuba)'
   translations:
     en: (He|Martí) died in ('95|1895|ninety-five), fighting for (Cuba's freedom|the freedom of Cuba|Cuban freedom|Cuba's independence).
 - id: s.u27.6
@@ -239,6 +239,32 @@ sentences:
     en: |-
       That poem (touched my soul|moved me deeply|really touched me|went straight to my heart), (Grandma|Abuela).
       That poem touched my heart, Grandma.
+- id: s.u27.46
+  node: es.u27.hombre-sincero
+  forms:
+    es-Latn/standard:
+      text: ¡Me muero de hambre!
+      tokens: [{surface: Me, lexeme: me}, {surface: muero, lexemes: [{lexeme: morirse, surface: muer, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: o}]}, {surface: de, lexeme: de}, {surface: hambre,
+          lexemes: [{lexeme: hambre, base: true}, {lexeme: sg}]}]
+      reverse: '[Yo] me muero de hambre'
+  translations:
+    en: (I'm|I am) (starving|dying of hunger)!
+  provenance:
+    author: llm:claude@es-morirse-v1
+    status: draft
+- id: s.u27.47
+  node: es.u27.hombre-sincero
+  forms:
+    es-Latn/standard:
+      text: Mi abuelo no quiere morirse.
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}, {surface: 'no', lexeme: 'no'},
+        {surface: quiere, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: morirse, lexemes: [{lexeme: morirse, base: true}, {lexeme: inf}]}]
+      reverse: Mi abuelo no quiere (morirse|morir)
+  translations:
+    en: My (grandfather|grandpa) (doesn't|does not) want to die.
+  provenance:
+    author: llm:claude@es-morirse-v1
+    status: draft
 - id: s.u27.22
   node: es.u27.guantanamera
   forms:
@@ -464,7 +490,7 @@ sentences:
       tokens: [{surface: Mis, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: pl}]}, {surface: flores, lexemes: [{lexeme: flor, base: true}, {lexeme: pl}]}, {surface: mueren, lexemes: [{lexeme: morir,
               surface: muer, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: en}]}, {surface: con, lexeme: con}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: calor,
           lexemes: [{lexeme: calor, base: true}, {lexeme: sg}]}]
-      reverse: Mis flores mueren con el calor
+      reverse: Mis flores (mueren|se mueren) con el calor
   translations:
     en: My flowers die in the heat.
   provenance:
@@ -478,7 +504,7 @@ sentences:
       text: Ojalá mi abuelo no muera.
       tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]},
         {surface: 'no', lexeme: 'no'}, {surface: muera, lexemes: [{lexeme: morir, surface: muer, base: true}, {lexeme: subj}, {lexeme: sg.verb, surface: a}]}]
-      reverse: Ojalá mi abuelo no muera
+      reverse: Ojalá mi abuelo no (muera|se muera)
   translations:
     en: I hope my grandfather (doesn't|does not|won't) die.
   provenance:
@@ -530,6 +556,38 @@ sentences:
         lee mientras comemos
   translations:
     en: She reads while we eat.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u27.48
+  node: es.u27.rosa-blanca
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Mis abuelos se murieron en Cuba.
+      tokens: [{surface: Mis, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: abuelos, lexemes: [{lexeme: abuelo, base: true}, {lexeme: pl}]}, {surface: se, lexeme: se}, {
+          surface: murieron, lexemes: [{lexeme: morirse, surface: mur, base: true}, {lexeme: pret}, {lexeme: 3pl, surface: ieron}]}, {surface: en, lexeme: en}, {surface: Cuba, lexeme: cuba}]
+      reverse: |-
+        Mis abuelos se murieron en Cuba
+        Mis abuelos murieron en Cuba
+  translations:
+    en: My grandparents (died|passed away) in Cuba.
+  provenance:
+    author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u27.49
+  node: es.u27.rosa-blanca
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: El vecino se murió anoche.
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: vecino, lexemes: [{lexeme: vecino, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: se, lexeme: se},
+        {surface: murió, lexemes: [{lexeme: morirse, surface: mur, base: true}, {lexeme: pret}, {lexeme: 3sg, surface: ió}]}, {surface: anoche, lexeme: anoche}]
+      reverse: |-
+        El vecino se murió anoche
+        El vecino murió anoche
+  translations:
+    en: The (neighbor|neighbour) (died|passed away) last night.
   provenance:
     author: llm:claude@es-gates-v1
     status: draft
@@ -624,7 +682,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Y antes de morirme quiero
-          tokens: [{surface: Y, lexeme: y}, {surface: antes, lexeme: antes}, {surface: de, lexeme: de}, {surface: morirme, lexemes: [{lexeme: morir, surface: morir, base: true}, {lexeme: inf}, {lexeme: me, surface: me}]}, {surface: quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
+          tokens: [{surface: Y, lexeme: y}, {surface: antes, lexeme: antes}, {surface: de, lexeme: de}, {surface: morirme, lexemes: [{lexeme: morirse, surface: morir, base: true}, {lexeme: inf}, {lexeme: me, surface: me}]}, {surface: quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
       translations:
         en: and before I die I want
   - line:
