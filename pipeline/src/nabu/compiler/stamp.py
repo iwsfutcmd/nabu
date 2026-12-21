@@ -11,10 +11,11 @@ input left out of this list shows there.
 
 The code is what a build runs, not every file beside it (#325): the pipeline's modules are the
 import closure of `nabu build` (cli.py's own imports and its `build` command's, followed through
-every module they import), and core's are core-cli's import graph (packages/core-cli/scripts/
-inputs.ts, from esbuild's metafile). A change to the planner, the gate builder or the reference
-relay then rebuilds no course. Where the graph cannot be read (no Node, no esbuild), every file of
-the packages core-cli runs on is digested instead.
+every module they import), and core's is core-cli's import graph bundled by esbuild, its whitespace
+and syntax minified (packages/core-cli/scripts/inputs.ts --digest, #537). A change to the planner,
+the gate builder or the reference relay then rebuilds no course, nor does a comment, a type or an
+import's path in what core-cli runs. Where it cannot be bundled (no Node, no esbuild), every file
+of the packages core-cli runs on is digested instead.
 """
 
 from __future__ import annotations
@@ -38,7 +39,7 @@ STAMP = ".built-from"
 no client reads it."""
 
 # Bump to rebuild every course whatever the digest says (a change to what the digest covers).
-_VERSION = "2"
+_VERSION = "3"
 
 _SHARED_DIRS = (
     "schemas",
@@ -153,7 +154,7 @@ def pipeline_files(src: Path | None = None) -> list[Path]:
 
 def core_files() -> list[Path]:
     """The workspace files core-cli runs (its import graph), or, where that cannot be read, every
-    file of the packages it runs on."""
+    file of the packages it runs on. What the digest's code is bundled from (core_code)."""
     node = shutil.which("node")
     script = REPO / _CORE_INPUTS
     if node is not None and script.is_file():
@@ -164,6 +165,19 @@ def core_files() -> list[Path]:
         if done.returncode == 0 and listed and all(path.is_file() for path in listed):
             return [script, *listed]
     return [path for name in _CORE_DIRS for path in _files(REPO / name)]
+
+
+def core_code() -> str | None:
+    """A digest of the code core-cli runs (inputs.ts --digest), or None where it cannot be told."""
+    node = shutil.which("node")
+    script = REPO / _CORE_INPUTS
+    if node is None or not script.is_file():
+        return None
+    done = subprocess.run(
+        [node, str(script), "--digest"], capture_output=True, text=True, check=False, cwd=REPO
+    )
+    code = done.stdout.strip()
+    return code if done.returncode == 0 and len(code) == 64 else None
 
 
 @cache
@@ -180,7 +194,13 @@ def shared_digest() -> str:
     h.update(b"\0pipeline\0")
     _digest_files(h, pipeline_files())
     h.update(b"\0core\0")
-    _digest_files(h, core_files())
+    code = core_code()
+    if code is None:
+        _digest_files(h, (path for name in _CORE_DIRS for path in _files(REPO / name)))
+    else:
+        # The script too: its esbuild options make the digest.
+        h.update(f"code {code}\0".encode())
+        _digest_files(h, [REPO / _CORE_INPUTS])
     _digest_files(h, (REPO / name for name in _SHARED_FILES if (REPO / name).is_file()))
     return h.hexdigest()
 
