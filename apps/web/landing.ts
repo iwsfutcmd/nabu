@@ -283,6 +283,7 @@ export const landingPage = async (options: LandingOptions): Promise<string> => {
 <meta name="description" content="${escape(tagline)}" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="${escape(`${options.demo}icons/nabu.svg`)}" type="image/svg+xml" />
+<link rel="apple-touch-icon" sizes="180x180" href="${escape(`${options.demo}icons/apple-touch-icon.png`)}" />
 <script>
   // The theme chosen in the app (Preferences, nabu.theme), before the first paint.
   try {
