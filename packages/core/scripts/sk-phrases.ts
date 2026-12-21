@@ -202,6 +202,9 @@ A noun said of the subject after byť is stated on its token (\`xcomp\` of byť)
 (\`agrees: [Number]\`): *my sme bratia*. A group noun (language.yaml's semantic class \`group\`: rodina, tím) keeps its own number
 (\`notSemantic: group\` on the agreeing host; another host for the class agrees in nothing): *my sme rodina*. The owner's
 ruling on #453 (2026-12-20). Written so, a singular after a plural subject is refused, so the compiler catches the slip.
+The number is read off the subject itself (\`controller: nsubj\`, ADR 0187), never off byť: a vy addressing one person
+politely (\`Polite: Form\`, chosen on its token) takes a plural verb and a singular or plural noun (*vy ste brat*; Naughton
+2012 pp. 7, 133, 150), a plain vy a plural one. With no subject, byť stands for it (*ste bratia*).
 A subject swapped (core \`swapsAt\`, ADR 0171) remakes its verb and what agrees with the phrase that changed: the noun's
 number is taken away and found again (#318), but a group noun's is its own.
 
@@ -213,19 +216,26 @@ const PREDICATES = [
   ["my-rodina", "*my,nom>2:nsubj *byť,pres,1pl *rodina,nom.sg>2:xcomp", "a group noun keeps its own number"],
   ["my-tim", "*my,nom>2:nsubj *byť,pres,1pl *tím,nom.sg>2:xcomp", "tím, a group noun"],
   ["refused/my-brat", "*my,nom>2:nsubj *byť,pres,1pl *brat,nom.sg>2:xcomp", "refused: a singular noun said of a plural subject"],
+  ["vy-polite-brat", "*vy@Polite=Form,nom>2:nsubj *byť,pres,2pl *brat,nom.sg>2:xcomp", "a polite vy (one person): a singular noun"],
+  ["vy-polite-bratia", "*vy@Polite=Form,nom>2:nsubj *byť,pres,2pl *brat,nom.pl>2:xcomp", "a polite vy: a plural noun too"],
+  ["vy-bratia", "*vy,nom>2:nsubj *byť,pres,2pl *brat,nom.pl>2:xcomp", "a plain vy (several people): a plural noun"],
+  ["refused/vy-brat", "*vy,nom>2:nsubj *byť,pres,2pl *brat,nom.sg>2:xcomp", "refused: a plain vy with a singular noun"],
+  ["ste-bratia", "*byť,pres,2pl *brat,nom.pl>1:xcomp", "no subject: the noun reads byť's number"],
+  ["refused/ste-brat", "*byť,pres,2pl *brat,nom.sg>1:xcomp", "refused: no subject, byť's plural, a singular noun"],
 ] as const;
 for (const [key, spec, why] of PREDICATES) out += `| ${why} | ${phrase(`predicate/${key}`, spec).text} |\n`;
 out += `\n| sentence | the swaps |\n|---|---|\n`;
 const SWAPPED = [
   ["ja-brat", "*ja,nom>2:nsubj *byť,pres,1sg *brat,nom.sg>2:xcomp", "ja som brat: the noun takes the new subject's number"],
   ["ja-rodina", "*ja,nom>2:nsubj *byť,pres,1sg *rodina,nom.sg>2:xcomp", "ja som rodina: a group noun keeps its own"],
+  ["ty-brat", "*ty,nom>2:nsubj *byť,pres,2sg *brat,nom.sg>2:xcomp", "ty si brat: vy remakes bratia, a polite vy keeps brat"],
 ] as const;
 for (const [id, spec, why] of SWAPPED) {
   const words = parsePhrase(spec);
   const r = swapsAt(lang.value, words, 1, { spellings: false });
-  const shown = r.ok ? r.value.map((x) => ({ lexeme: x.lexeme, words: x.words.map((w) => ({ n: w.n, added: w.added, removed: w.removed, realisation: { form: w.realisation.form } })) })) : [];
+  const shown = r.ok ? r.value.map((x) => ({ lexeme: x.lexeme, ...(x.chosen !== undefined && { chosen: x.chosen }), words: x.words.map((w) => ({ n: w.n, added: w.added, removed: w.removed, realisation: { form: w.realisation.form } })) })) : [];
   vectors.push({ id: `phrase-swaps/sk/${id}`, op: "phrase-swaps", args: { lang: "sk", words, n: 1, spellings: false }, expected: r.ok ? { ok: true, value: shown } : { ok: false, error: r.error }, note: `${spec}: ${why}.` });
-  const text = !r.ok ? `✗ ${r.error.kind}` : r.value.map((x) => spelled(x.words)).join("<br>");
+  const text = !r.ok ? `✗ ${r.error.kind}` : r.value.map((x) => `${spelled(x.words)}${x.chosen === undefined ? "" : ` (${Object.entries(x.chosen).map(([f, v]) => `${f}=${v}`).join(", ")})`}`).join("<br>");
   out += `| ${why} | ${text} |\n`;
 }
 
@@ -295,6 +305,8 @@ const VARIANTS = [
   ["on-by", "*on@Number=Sing;Animacy=Anim,nom>3:nsubj *by,cnd *chcieť,pst.m", "on before by: stays"],
   ["ani-ja", "ani>2:advmod *ja,nom>3:nsubj neg,*chcieť,pres,1sg", "ani ja: stays"],
   ["noun", "*brat,nom.sg>2:nsubj *robiť,pres,3sg", "a noun: stays"],
+  ["vy-polite-brat", "*vy@Polite=Form,nom>2:nsubj *byť,pres,2pl *brat,nom.sg>2:xcomp", "a polite vy with a singular noun: left out, the noun kept (ADR 0187)"],
+  ["vy-bratia", "*vy,nom>2:nsubj *byť,pres,2pl *brat,nom.pl>2:xcomp", "a plain vy with a plural noun: left out"],
 ] as const;
 for (const [id, spec, why] of VARIANTS) {
   const words = parsePhrase(spec);
