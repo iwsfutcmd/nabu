@@ -78,6 +78,7 @@ const courseCases = (ids: readonly string[]): readonly string[] => {
 const CI_ICU_MAJOR = "74";
 let icuMajor: string | undefined;
 const sameIcuAsCi = (): boolean => {
+  const asked = icuMajor !== undefined;
   icuMajor ??= (() => {
     try {
       return execFileSync("uv", ["run", "--frozen", "python", "-c", "import icu; print(icu.ICU_VERSION.split('.')[0])"], { cwd: join(ROOT, "pipeline"), encoding: "utf8" }).trim();
@@ -86,7 +87,7 @@ const sameIcuAsCi = (): boolean => {
     }
   })();
   const same = icuMajor === CI_ICU_MAJOR;
-  if (!same) console.log(`precheck: skip  bundle digest pins (core goldens): ICU ${icuMajor} here, CI builds with ICU ${CI_ICU_MAJOR} (#522); CI checks them`);
+  if (!same && !asked) console.log(`precheck: skip  bundle digest pins (core goldens): ICU ${icuMajor} here, CI builds with ICU ${CI_ICU_MAJOR} (#522); CI checks them`);
   return same;
 };
 
