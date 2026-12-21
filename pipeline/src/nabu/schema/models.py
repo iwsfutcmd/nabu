@@ -2362,6 +2362,12 @@ class Gate(BaseModel):
             description="The sentence's other tests a pass counts for too (#101): each target ready, its other parts as its test needs, the sentence new for it, as the plan found them. Absent where there are none."
         ),
     ] = None
+    placement: Annotated[
+        Literal[True] | None,
+        Field(
+            description="Asked in a placement test (ADR 0185, the owner's rulings of 2026-12-20 on #283): a pass counts as any gate pass does; its sentence is not seen or used up, and a miss neither waits nor bumps. Absent on a gate a session offered."
+        ),
+    ] = None
 
 
 class ExerciseRef(BaseModel):
