@@ -15,6 +15,7 @@ from nabu.compose import (
     Composed,
     add_to_reverse,
     beside_choice,
+    beside_ids,
     candidates,
     compose,
     edge_ids,
@@ -334,6 +335,15 @@ def test_a_word_beside_a_changed_one_is_written_as_the_course_writes_them() -> N
     assert beside_choice(stream, {2: ["νύξ"]}, {2: False}, surfaces, set()) == {2: "νύξ"}
 
 
+def test_a_pointed_course_reads_beside_from_its_vocalization_layer() -> None:
+    # hbo spells its words in its vocalized layer (`pointed`): the spirant after a vowel, the
+    # conjunctive dagesh and וָ are chosen by the word before (#298); plene and defective are free.
+    profile = load_profiles()["hbo-Hebr/tiberian"]
+    chosen = {"spirant", "dagesh-conjunctive", "waw-before-stress"}
+    assert beside_ids(profile, "vocalized") == chosen
+    assert beside_ids(profile) == set()
+
+
 def test_grc_composes_its_graves_and_enclitics_as_the_course_writes_them(core_cli: CoreCli) -> None:
     _diags, compiled = compiled_course(core_cli, "grc")
     assert compiled is not None and compiled.tokens is not None
@@ -373,13 +383,16 @@ def test_a_pointed_course_composes_its_words_pointed(core_cli: CoreCli) -> None:
 def test_a_composed_word_has_every_reading_the_course_pins(core_cli: CoreCli) -> None:
     # Every hbo word pins its tiberian reading (from the Codex); the rules make none, so a word
     # the course never writes (הֲטוֹבָה, s.cf01.23 with אֲנִי) leaves its sentence uncomposed,
-    # and one it writes (טוֹבָה, s.cf01.24) ships with the course's reading.
+    # and one it writes (אָדָם, s.cf01.2) ships with the course's reading. טוֹבָה (s.cf01.24 with
+    # אֲנִי) is written too, but its first letter's dagesh is chosen by the word before it
+    # (`dagesh-conjunctive`, `beside`), and the course never writes it after הֲלֹא (#298).
     _diags, compiled = compiled_course(core_cli, "hbo")
     assert compiled is not None
     composed = {c.id: c for unit in compiled.units for c in unit.composed or []}
     assert composed
     assert "s.cf01.23.c2-ani" not in composed
-    assert "s.cf01.24.c3-ani" in composed
+    assert "s.cf01.24.c3-ani" not in composed
+    assert any(i.startswith("s.cf01.2.") and i.endswith("-adam") for i in composed)
     for c in composed.values():
         for form in c.forms.values():
             for t in form.text.tokens:
@@ -493,7 +506,8 @@ def test_a_pointed_courses_composed_accept_sets_are_plain(core_cli: CoreCli) -> 
     for c in composed.values():
         reverse = str(c.forms[orth].reverse or "")
         assert reverse and not any(unicodedata.category(x) == "Mn" for x in reverse), c.id
-    assert "(אלהים|אלוהים)" in str(composed["s.cv03.22.c1-qol"].forms[orth].reverse)
+    # (s.13.25 with אָח for its first word: its source's spellings of the words left as they were)
+    assert "(ואלהיך|ואלוהיך) (אלהי|אלוהי)" in str(composed["s.13.25.c1-ah"].forms[orth].reverse)
 
 
 def test_a_copied_word_does_not_keep_the_context_it_was_written_in(core_cli: CoreCli) -> None:

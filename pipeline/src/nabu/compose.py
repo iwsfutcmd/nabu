@@ -467,13 +467,24 @@ def candidates(
     return sorted(out, key=lambda x: hashlib.sha256(f"{item}|{n}|{x}".encode()).hexdigest())
 
 
-def beside_ids(profile: OrthographyProfile | None) -> set[str]:
+def beside_ids(profile: OrthographyProfile | None, layer: str | None = None) -> set[str]:
     """The ids of the profile's spelling alternatives a sentence chooses (`beside`: grc's grave
-    before another word, an enclitic's accent), not free."""
-    spell = None if profile is None else profile.spell
-    if spell is None:
+    before another word, an enclitic's accent; hbo's spirant after a vowel), not free: its own
+    `spell`'s, and the `layer`'s (a vocalization layer whose marks the course writes) where the
+    words are spelled in it."""
+    if profile is None:
         return set()
-    return {str(a.id) for rule in spell.rules for a in rule.alternatives or [] if a.beside}
+    spells = [profile.spell] + [
+        a.spell for a in profile.annotations or [] if layer is not None and a.id == layer
+    ]
+    return {
+        str(a.id)
+        for spell in spells
+        if spell is not None
+        for rule in spell.rules
+        for a in rule.alternatives or []
+        if a.beside
+    }
 
 
 def edge_ids(profile: OrthographyProfile | None, layer: str | None = None) -> set[str]:
@@ -729,9 +740,9 @@ def compose(
     spells_orth = profiles[orth].spell is not None if orth in profiles else True
     # Where a sentence chooses a spelling (`beside`: grc's grave before another word), a changed
     # word and the words beside it are written only as the course writes them side by side.
-    beside: set[str] = beside_ids(profiles.get(orth)) if spells_orth else set()
-    pairs: set[tuple[str | None, str | None]] = course_pairs(texts) if beside else set()
     layer = (pointed or {}).get(orth)
+    beside: set[str] = beside_ids(profiles.get(orth), layer) if spells_orth else set()
+    pairs: set[tuple[str | None, str | None]] = course_pairs(texts) if beside else set()
     edge: set[str] = edge_ids(profiles.get(orth), layer) if spells_orth else set()
     edge_pairs = pairs if pairs or not edge else course_pairs(texts)
     # Each changed word spelled in the orthography and in each Latin orthography its readings are.
