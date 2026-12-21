@@ -65,7 +65,7 @@ from typing import TYPE_CHECKING, Any, cast
 import regex
 import yaml
 
-from nabu import yamlio
+from nabu import sandhi, yamlio
 from nabu.compose import beside_ids, lexeme_key
 from nabu.forms import language_args
 from nabu.lexicon import LEXEME, Language
@@ -707,22 +707,8 @@ class Words:
         return str(self.spelling(profile, form, layer)["spelling"])
 
     def enclitic(self, lx: Sequence[Mapping[str, Any]], r: Mapping[str, Any]) -> tuple[bool, str]:
-        """Whether the word is enclitic (its base lexeme's `enclitic`, or that of the stored form
-        it takes), and the form it is written from: of a form and its free variants (grc εἰμί's
-        present, cited ἐστί(ν) beside ἐστι(ν)), the one stored enclitic, whose accent its
-        sentence gives it."""
-        form = str(r["form"])
-        base = next((x for x in lx if x.get("base")), lx[0] if len(lx) == 1 else None)
-        entry = None if base is None else self.lang.get(str(base["lexeme"]))
-        if entry is None:
-            return False, form
-        if entry.enclitic:
-            return True, form
-        stored = {_nfc(str(f.form)) for f in entry.forms or [] if f.enclitic and f.form}
-        for candidate in [form, *(str(x) for x in cast(list[Any], r.get("free") or []))]:
-            if _nfc(candidate) in stored:
-                return True, candidate
-        return False, form
+        """Whether the word is enclitic, and the form it is written from (`sandhi.enclitic`)."""
+        return sandhi.enclitic(self.lang, lx, r)
 
     def marks_written(self, orth: str) -> str | None:
         """The vocalization layer a course writes in its text, where it does: a layer that
@@ -1265,69 +1251,24 @@ class Words:
         words: Sequence[Word],
         tokens: list[Token],
     ) -> None:
-        """`sandhi` in one orthography."""
+        """`sandhi` in one orthography (`nabu.sandhi`)."""
         ids = beside_ids(self.profiles[orth])
-        alone = [unicodedata.normalize("NFD", t.spelled.get(orth, "")) for t in tokens]
         n = len(tokens)
-
-        def joined_to_next(i: int) -> bool:
-            return i >= 0 and i + 1 < n and not words[i].closing and not words[i + 1].opening
-
-        def holds(e: BesideWriting, i: int, enclitic: Sequence[bool]) -> bool:
-            if e.enclitic is not None and e.enclitic != enclitic[i]:
-                return False
-            if e.context is not None and e.context != words[i].context:
-                return False
-            if e.matches is not None and not _matches(e.matches, alone[i]):
-                return False
-            for side, j in ((e.previous, i - 1), (e.next, i + 1)):
-                if side is None:
-                    continue
-                word = joined_to_next(j) if j < i else joined_to_next(i)
-                if side.word is not None and side.word != word:
-                    return False
-                if side.enclitic is not None and (not word or side.enclitic != enclitic[j]):
-                    return False
-                if side.matches is not None and (not word or not _matches(side.matches, alone[j])):
-                    return False
-            return True
-
-        def wanted(enclitic: Sequence[bool]) -> list[list[str]]:
-            out: list[list[str]] = []
-            for i in range(n):
-                takes: list[str] = []
-                for e in entries:
-                    if e.take not in takes and holds(e, i, enclitic):
-                        takes.append(e.take)
-                out.append(takes)
-            return out
-
-        own = [t.enclitic for t in tokens]
-        orthotone = {e.take for e in entries if e.orthotone}
-        # A word that takes an orthotone variation (grc ἔστι) is no enclitic, to itself or to its
-        # neighbours: the variations are read again with that settled.
-        chose = [
-            _choose(t.spellings.get(orth), takes, ids)
-            for t, takes in zip(tokens, wanted(own), strict=True)
-        ]
-        settled = [
-            e and not (c is not None and orthotone & set(c[1]))
-            for e, c in zip(own, chose, strict=True)
-        ]
-        optional = {e.take for e in entries if e.optional}
-        for t, takes in zip(tokens, wanted(settled), strict=True):
-            picked = _choose(t.spellings.get(orth), takes, ids)
+        written = sandhi.sandhi(
+            entries,
+            ids,
+            [t.spellings.get(orth) for t in tokens],
+            [t.enclitic for t in tokens],
+            [[w.context] if w.context else [] for w in words],
+            [i + 1 < n and not words[i].closing and not words[i + 1].opening for i in range(n)],
+        )
+        for t, w in zip(tokens, written, strict=True):
             t.unvaried.pop(orth, None)
-            if picked is not None:
-                self._write(orth, t, picked[0], picked[1], ids)
-                if optional & set(picked[1]):
-                    # The word without them is right too (grc's elision, #339): the reverse set
-                    # takes the line so written.
-                    plain = _choose(
-                        t.spellings.get(orth), [x for x in takes if x not in optional], ids
-                    )
-                    if plain is not None and plain[0] != picked[0]:
-                        t.unvaried[orth] = plain[0]
+            if w is not None:
+                self._write(orth, t, w.surface, w.by, ids)
+                if w.plain is not None:
+                    # The reverse set takes the line written without the optional variations.
+                    t.unvaried[orth] = w.plain
 
     def _write(self, orth: str, t: Token, surface: str, by: Sequence[str], ids: set[str]) -> None:
         """The token written `surface` (core's spelling with the variations `by`) in `orth`: as
@@ -1358,7 +1299,7 @@ class Words:
             elif exact:
                 readings[sid] = exact[0][0]
             else:
-                picked = _choose(spelled, list(by), ids)
+                picked = sandhi.choose(spelled, list(by), ids)
                 readings[sid] = picked[0] if picked else str(spelled["spelling"])
         t.by_orth[orth] = self._fresh(orth, lx, form, r, surface, readings)
         t.copied[orth] = False
@@ -1366,30 +1307,6 @@ class Words:
 
 def _nfc(text: str) -> str:
     return unicodedata.normalize("NFC", text)
-
-
-def _matches(pattern: str, text: str) -> bool:
-    """Whether a `writing.beside` pattern is found in a word (both decomposed)."""
-    return re.search(unicodedata.normalize("NFD", pattern), text) is not None
-
-
-def _choose(
-    spelled: Mapping[str, Any] | None, takes: Sequence[str], ids: set[str]
-) -> tuple[str, list[str]] | None:
-    """Of core's spelling of a word and its alternatives, the one that takes the variations
-    `takes` asks for, the earlier asked first, and no other (none free, none not asked): its
-    text and variations. None without a spelling."""
-    if spelled is None:
-        return None
-    ways = [(str(spelled["spelling"]), list[str]())] + [
-        (str(x["spelling"]), [str(b) for b in cast(list[Any], x["by"])])
-        for x in cast(list[dict[str, Any]], spelled.get("alternatives") or [])
-    ]
-    fits = [(w, by) for w, by in ways if set(by) <= ids and set(by) <= set(takes)]
-    if not fits:
-        return ways[0]
-    # The asked variations in order: one taken outweighs every later one (grc ἔστι over ἐστὶ).
-    return max(fits, key=lambda wb: tuple(b in wb[1] for b in takes))
 
 
 def _name(w: Word) -> str:
