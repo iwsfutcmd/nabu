@@ -46,6 +46,7 @@ nodes:
   - lexeme:et.time
   - lexeme:marah
   - lexeme:miqneh
+  - lexeme:tsedaqah
   - lexeme:nicham
   - lexeme:laqach
   - lexeme:raah.evil
@@ -1582,6 +1583,76 @@ sentences:
       reverse: שמעוה
   translations:
     en: Hear it!
+  provenance:
+    author: llm:claude@hbo-gates-v6
+    status: draft
+- id: s.cv08.113
+  node: hbo.cv08.second-words
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: תֹּאכַל לֶחֶם׃
+      tokens: [{surface: תֹּאכַל, lexemes: [{lexeme: impf-2}, {lexeme: akhal, base: true}, {lexeme: yiqtol}, {lexeme: ms.verb}], readings: {tiberian: tṓʾḵal}, context: nesiga}, {surface: לֶחֶם, lexemes: [{lexeme: lechem,
+              base: true}, {lexeme: sg}], readings: {tiberian: léḥem}}]
+      reverse: תאכל לחם
+  translations:
+    en: You will eat bread.
+  provenance:
+    author: llm:claude@hbo-second-words-v5
+    status: draft
+- id: s.cv08.114
+  node: hbo.cv08.second-words
+  forms:
+    hbo-Hebr/tiberian:
+      text: יְהוָה יֶאֱהַב צְדָקָה׃
+      tokens: [{surface: יְהוָה, lexeme: yhwh, readings: {tiberian: ʾăḏōnāy}}, {surface: יֶאֱהַב, lexemes: [{lexeme: impf-3, surface: יֶ}, {lexeme: ahav, surface: אֱהַב, base: true}, {lexeme: yiqtol}, {
+              lexeme: ms.verb}], readings: {tiberian: yéʾĕhaḇ}}, {surface: צְדָקָה, lexemes: [{lexeme: tsedaqah, base: true}, {lexeme: sg}], readings: {tiberian: ṣəḏāqâ}}]
+      reverse: יהוה יאהב צדקה
+  translations:
+    en: The LORD loves righteousness.
+  provenance:
+    author: llm:claude@hbo-second-words-v5
+    status: draft
+- id: s.cv08.115
+  node: hbo.cv08.second-words
+  forms:
+    hbo-Hebr/tiberian:
+      text: וְלַחֹשֶׁךְ קָרָא לָיְלָה׃
+      tokens: [{surface: וְלַחֹשֶׁךְ, lexemes: [{lexeme: we, surface: וְ}, {lexeme: le, surface: לַ, n: 2, head: 4, rel: case}, {lexeme: ha, surface: ''}, {lexeme: hoshekh, surface: חֹשֶׁךְ, base: true, n: 4}, {lexeme: sg}], readings: {tiberian: wəlaḥṓšeḵ}}, {surface: קָרָא, lexemes: [{lexeme: qara, base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: qā́rāʾ}, context: nesiga}, {surface: לָיְלָה, lexemes: [{lexeme: layla, base: true}, {lexeme: sg}], readings: {tiberian: lā́ylâ}, context: pause}]
+      reverse: ולחשך קרא לילה
+  translations:
+    en: And the darkness he called night.
+  provenance:
+    author: llm:claude@hbo-second-words-v5
+    status: draft
+- id: s.cv08.116
+  node: hbo.cv08.second-words
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: צִדְקָתִי טוֹבָה׃
+      tokens: [{surface: צִדְקָתִי, lexemes: [{lexeme: tsedaqah, surface: צִדְקָתִ, base: true}, {lexeme: sg}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: ṣiḏqāṯî}}, {surface: טוֹבָה, lexemes: [
+            {lexeme: tov, base: true}, {lexeme: fs}], readings: {tiberian: ṭôḇâ}}]
+      reverse: צדקתי טובה
+  translations:
+    en: My righteousness is good.
+  provenance:
+    author: llm:claude@hbo-gates-v6
+    status: draft
+- id: s.cv08.117
+  node: hbo.cv08.second-words
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: יְהוָה יֶאֱהַב צִדְקָתוֹ׃
+      tokens: [{surface: יְהוָה, lexeme: yhwh, readings: {tiberian: ʾăḏōnāy}}, {surface: יֶאֱהַב, lexemes: [{lexeme: impf-3, surface: יֶ}, {lexeme: ahav, surface: אֱהַב, base: true}, {lexeme: yiqtol}, {
+              lexeme: ms.verb}], readings: {tiberian: yéʾĕhaḇ}}, {surface: צִדְקָתוֹ, lexemes: [{lexeme: tsedaqah, surface: צִדְקָת, base: true}, {lexeme: sg}, {lexeme: sfx-3ms, surface: וֹ}], readings: {
+            tiberian: ṣiḏqāṯô}}]
+      reverse: יהוה יאהב צדקתו
+  translations:
+    en: The LORD loves his righteousness.
   provenance:
     author: llm:claude@hbo-gates-v6
     status: draft
