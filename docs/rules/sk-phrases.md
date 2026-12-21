@@ -194,6 +194,9 @@ A noun said of the subject after byť is stated on its token (`xcomp` of byť) a
 (`agrees: [Number]`): *my sme bratia*. A group noun (language.yaml's semantic class `group`: rodina, tím) keeps its own number
 (`notSemantic: group` on the agreeing host; another host for the class agrees in nothing): *my sme rodina*. The owner's
 ruling on #453 (2026-12-20). Written so, a singular after a plural subject is refused, so the compiler catches the slip.
+The number is read off the subject itself (`controller: nsubj`, ADR 0187), never off byť: a vy addressing one person
+politely (`Polite: Form`, chosen on its token) takes a plural verb and a singular or plural noun (*vy ste brat*; Naughton
+2012 pp. 7, 133, 150), a plain vy a plural one. With no subject, byť stands for it (*ste bratia*).
 A subject swapped (core `swapsAt`, ADR 0171) remakes its verb and what agrees with the phrase that changed: the noun's
 number is taken away and found again (#318), but a group noun's is its own.
 
@@ -203,11 +206,18 @@ number is taken away and found again (#318), but a group noun's is its own.
 | a group noun keeps its own number | <bdi lang="sk">my sme rodina</bdi> |
 | tím, a group noun | <bdi lang="sk">my sme tím</bdi> |
 | refused: a singular noun said of a plural subject | ✗ twice Number (nom.sg, byť) |
+| a polite vy (one person): a singular noun | <bdi lang="sk">vy ste brat</bdi> |
+| a polite vy: a plural noun too | <bdi lang="sk">vy ste bratia</bdi> |
+| a plain vy (several people): a plural noun | <bdi lang="sk">vy ste bratia</bdi> |
+| refused: a plain vy with a singular noun | ✗ twice Number (nom.sg, byť) |
+| no subject: the noun reads byť's number | <bdi lang="sk">ste bratia</bdi> |
+| refused: no subject, byť's plural, a singular noun | ✗ twice Number (nom.sg, byť) |
 
 | sentence | the swaps |
 |---|---|
-| ja som brat: the noun takes the new subject's number | <bdi lang="sk">my sme bratia</bdi><br><bdi lang="sk">on je brat</bdi><br><bdi lang="sk">ona je brat</bdi><br><bdi lang="sk">ono je brat</bdi><br><bdi lang="sk">ty si brat</bdi><br><bdi lang="sk">vy ste bratia</bdi> |
+| ja som brat: the noun takes the new subject's number | <bdi lang="sk">my sme bratia</bdi><br><bdi lang="sk">on je brat</bdi><br><bdi lang="sk">ona je brat</bdi><br><bdi lang="sk">ono je brat</bdi><br><bdi lang="sk">ty si brat</bdi><br><bdi lang="sk">vy ste bratia</bdi><br><bdi lang="sk">vy ste brat</bdi> (Polite=Form) |
 | ja som rodina: a group noun keeps its own | <bdi lang="sk">my sme rodina</bdi><br><bdi lang="sk">on je rodina</bdi><br><bdi lang="sk">ona je rodina</bdi><br><bdi lang="sk">ono je rodina</bdi><br><bdi lang="sk">ty si rodina</bdi><br><bdi lang="sk">vy ste rodina</bdi> |
+| ty si brat: vy remakes bratia, a polite vy keeps brat | <bdi lang="sk">ja som brat</bdi><br><bdi lang="sk">my sme bratia</bdi><br><bdi lang="sk">on je brat</bdi><br><bdi lang="sk">ona je brat</bdi><br><bdi lang="sk">ono je brat</bdi><br><bdi lang="sk">vy ste bratia</bdi><br><bdi lang="sk">vy ste brat</bdi> (Polite=Form) |
 
 ## Heads found by the merge
 
@@ -255,3 +265,5 @@ A noun subject is never left out. `nabu variants ../courses/sk --write` adds the
 | <bdi lang="sk">ja som doma</bdi>: ja before the copula: left out | <bdi lang="sk">som doma</bdi> |
 | <bdi lang="sk">ani ja nechcem</bdi>: ani ja: stays | none |
 | <bdi lang="sk">brat robí</bdi>: a noun: stays | none |
+| <bdi lang="sk">vy ste brat</bdi>: a polite vy with a singular noun: left out, the noun kept (ADR 0187) | <bdi lang="sk">ste brat</bdi> |
+| <bdi lang="sk">vy ste bratia</bdi>: a plain vy with a plural noun: left out | <bdi lang="sk">ste bratia</bdi> |

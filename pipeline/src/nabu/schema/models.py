@@ -7541,6 +7541,7 @@ class OrItem(BaseModel):
     lacks: Annotated[list[str] | None, Field(min_length=1)] = None
     complete: Literal[True] | None = None
     rel: UdRelation | None = None
+    controller: UdRelation | None = None
     agrees: Annotated[list[Agree] | None, Field(min_length=1)] = None
     semantic: Slug | None = None
     notSemantic: Slug | None = None
@@ -7615,6 +7616,12 @@ class MergeOn(BaseModel):
         UdRelation | None,
         Field(
             description="In a phrase (ADR 0158 carried to phrases), the relation it merges onto its head by (a token's `rel`): the host is then that word's phrase, read as a word's values are, and these conditions are read off it. Without it, the host is the word of its base."
+        ),
+    ] = None
+    controller: Annotated[
+        UdRelation | None,
+        Field(
+            description="In a phrase, with `rel`: the relation of its head's dependent whose phrase its `has`, `lacks`, `needs` and `agrees` are read off, in place of its head's (ADR 0187, Proposed: UD's controlled subject, an `xcomp` said of its head's `nsubj`; sk's predicate noun takes its subject's number, never the verb's, so a polite vy, Polite=Form, takes a singular: vy ste brat). Where the head has no such dependent (a subject left out), they are read off its head, which marks the dependent's values."
         ),
     ] = None
     agrees: Annotated[

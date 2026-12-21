@@ -8486,6 +8486,440 @@
    "note": "*my,nom>2:nsubj *byť,pres,1pl *brat,nom.sg>2:xcomp: word."
   },
   {
+   "id": "realise/sk/phrase/predicate/vy-polite-brat",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:vy",
+        "base": true,
+        "feats": {
+         "Polite": "Form"
+        }
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:byť",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:2pl"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:brat",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ],
+      "head": 2,
+      "rel": "xcomp"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "vy"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "ste"
+      }
+     },
+     {
+      "n": 3,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "brat"
+      }
+     }
+    ]
+   },
+   "note": "*vy@Polite=Form,nom>2:nsubj *byť,pres,2pl *brat,nom.sg>2:xcomp."
+  },
+  {
+   "id": "realise/sk/phrase/predicate/vy-polite-bratia",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:vy",
+        "base": true,
+        "feats": {
+         "Polite": "Form"
+        }
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:byť",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:2pl"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:brat",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.pl"
+       }
+      ],
+      "head": 2,
+      "rel": "xcomp"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "vy"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "ste"
+      }
+     },
+     {
+      "n": 3,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "brat+ia"
+      }
+     }
+    ]
+   },
+   "note": "*vy@Polite=Form,nom>2:nsubj *byť,pres,2pl *brat,nom.pl>2:xcomp."
+  },
+  {
+   "id": "realise/sk/phrase/predicate/vy-bratia",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:vy",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:byť",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:2pl"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:brat",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.pl"
+       }
+      ],
+      "head": 2,
+      "rel": "xcomp"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "vy"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "ste"
+      }
+     },
+     {
+      "n": 3,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "brat+ia"
+      }
+     }
+    ]
+   },
+   "note": "*vy,nom>2:nsubj *byť,pres,2pl *brat,nom.pl>2:xcomp."
+  },
+  {
+   "id": "realise/sk/phrase/predicate/refused/vy-brat",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:vy",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:byť",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:2pl"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:brat",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ],
+      "head": 2,
+      "rel": "xcomp"
+     }
+    ]
+   },
+   "expected": {
+    "ok": false,
+    "error": {
+     "kind": "word",
+     "n": 3,
+     "error": {
+      "kind": "twice",
+      "feature": "Number",
+      "lexemes": [
+       "lexeme:nom.sg",
+       "lexeme:byť"
+      ]
+     }
+    }
+   },
+   "note": "*vy,nom>2:nsubj *byť,pres,2pl *brat,nom.sg>2:xcomp: word."
+  },
+  {
+   "id": "realise/sk/phrase/predicate/ste-bratia",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:byť",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:2pl"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:brat",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.pl"
+       }
+      ],
+      "head": 1,
+      "rel": "xcomp"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "ste"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "brat+ia"
+      }
+     }
+    ]
+   },
+   "note": "*byť,pres,2pl *brat,nom.pl>1:xcomp."
+  },
+  {
+   "id": "realise/sk/phrase/predicate/refused/ste-brat",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:byť",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:2pl"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:brat",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ],
+      "head": 1,
+      "rel": "xcomp"
+     }
+    ]
+   },
+   "expected": {
+    "ok": false,
+    "error": {
+     "kind": "word",
+     "n": 2,
+     "error": {
+      "kind": "twice",
+      "feature": "Number",
+      "lexemes": [
+       "lexeme:nom.sg",
+       "lexeme:byť"
+      ]
+     }
+    }
+   },
+   "note": "*byť,pres,2pl *brat,nom.sg>1:xcomp: word."
+  },
+  {
    "id": "phrase-swaps/sk/ja-brat",
    "op": "phrase-swaps",
    "args": {
@@ -8743,6 +9177,42 @@
         ],
         "realisation": {
          "form": "brat+ia"
+        }
+       }
+      ]
+     },
+     {
+      "lexeme": "lexeme:vy",
+      "chosen": {
+       "Polite": "Form"
+      },
+      "words": [
+       {
+        "n": 1,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "vy"
+        }
+       },
+       {
+        "n": 2,
+        "added": [
+         "lexeme:2pl"
+        ],
+        "removed": [
+         "lexeme:1sg"
+        ],
+        "realisation": {
+         "form": "ste"
+        }
+       },
+       {
+        "n": 3,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "brat"
         }
        }
       ]
@@ -9008,6 +9478,308 @@
     ]
    },
    "note": "*ja,nom>2:nsubj *byť,pres,1sg *rodina,nom.sg>2:xcomp: ja som rodina: a group noun keeps its own."
+  },
+  {
+   "id": "phrase-swaps/sk/ty-brat",
+   "op": "phrase-swaps",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ty",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:byť",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:2sg"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:brat",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ],
+      "head": 2,
+      "rel": "xcomp"
+     }
+    ],
+    "n": 1,
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "lexeme": "lexeme:ja",
+      "words": [
+       {
+        "n": 1,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "ja"
+        }
+       },
+       {
+        "n": 2,
+        "added": [
+         "lexeme:1sg"
+        ],
+        "removed": [
+         "lexeme:2sg"
+        ],
+        "realisation": {
+         "form": "som"
+        }
+       },
+       {
+        "n": 3,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "brat"
+        }
+       }
+      ]
+     },
+     {
+      "lexeme": "lexeme:my",
+      "words": [
+       {
+        "n": 1,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "my"
+        }
+       },
+       {
+        "n": 2,
+        "added": [
+         "lexeme:1pl"
+        ],
+        "removed": [
+         "lexeme:2sg"
+        ],
+        "realisation": {
+         "form": "sme"
+        }
+       },
+       {
+        "n": 3,
+        "added": [
+         "lexeme:nom.pl"
+        ],
+        "removed": [
+         "lexeme:nom.sg"
+        ],
+        "realisation": {
+         "form": "brat+ia"
+        }
+       }
+      ]
+     },
+     {
+      "lexeme": "lexeme:on",
+      "words": [
+       {
+        "n": 1,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "on"
+        }
+       },
+       {
+        "n": 2,
+        "added": [
+         "lexeme:3sg"
+        ],
+        "removed": [
+         "lexeme:2sg"
+        ],
+        "realisation": {
+         "form": "je"
+        }
+       },
+       {
+        "n": 3,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "brat"
+        }
+       }
+      ]
+     },
+     {
+      "lexeme": "lexeme:ona",
+      "words": [
+       {
+        "n": 1,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "ona"
+        }
+       },
+       {
+        "n": 2,
+        "added": [
+         "lexeme:3sg"
+        ],
+        "removed": [
+         "lexeme:2sg"
+        ],
+        "realisation": {
+         "form": "je"
+        }
+       },
+       {
+        "n": 3,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "brat"
+        }
+       }
+      ]
+     },
+     {
+      "lexeme": "lexeme:ono",
+      "words": [
+       {
+        "n": 1,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "ono"
+        }
+       },
+       {
+        "n": 2,
+        "added": [
+         "lexeme:3sg"
+        ],
+        "removed": [
+         "lexeme:2sg"
+        ],
+        "realisation": {
+         "form": "je"
+        }
+       },
+       {
+        "n": 3,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "brat"
+        }
+       }
+      ]
+     },
+     {
+      "lexeme": "lexeme:vy",
+      "words": [
+       {
+        "n": 1,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "vy"
+        }
+       },
+       {
+        "n": 2,
+        "added": [
+         "lexeme:2pl"
+        ],
+        "removed": [
+         "lexeme:2sg"
+        ],
+        "realisation": {
+         "form": "ste"
+        }
+       },
+       {
+        "n": 3,
+        "added": [
+         "lexeme:nom.pl"
+        ],
+        "removed": [
+         "lexeme:nom.sg"
+        ],
+        "realisation": {
+         "form": "brat+ia"
+        }
+       }
+      ]
+     },
+     {
+      "lexeme": "lexeme:vy",
+      "chosen": {
+       "Polite": "Form"
+      },
+      "words": [
+       {
+        "n": 1,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "vy"
+        }
+       },
+       {
+        "n": 2,
+        "added": [
+         "lexeme:2pl"
+        ],
+        "removed": [
+         "lexeme:2sg"
+        ],
+        "realisation": {
+         "form": "ste"
+        }
+       },
+       {
+        "n": 3,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "brat"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "note": "*ty,nom>2:nsubj *byť,pres,2sg *brat,nom.sg>2:xcomp: ty si brat: vy remakes bratia, a polite vy keeps brat."
   },
   {
    "id": "find-heads/sk/s.u01.15",
@@ -9858,6 +10630,169 @@
     "value": []
    },
    "note": "*brat,nom.sg>2:nsubj *robiť,pres,3sg: a noun: stays."
+  },
+  {
+   "id": "phrase-variants/sk/vy-polite-brat",
+   "op": "phrase-variants",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:vy",
+        "base": true,
+        "feats": {
+         "Polite": "Form"
+        }
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:byť",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:2pl"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:brat",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ],
+      "head": 2,
+      "rel": "xcomp"
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "dropped": [
+       1
+      ],
+      "left": [],
+      "alike": [],
+      "words": [
+       {
+        "n": 2,
+        "realisation": {
+         "form": "ste"
+        }
+       },
+       {
+        "n": 3,
+        "realisation": {
+         "form": "brat"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "note": "*vy@Polite=Form,nom>2:nsubj *byť,pres,2pl *brat,nom.sg>2:xcomp: a polite vy with a singular noun: left out, the noun kept (ADR 0187)."
+  },
+  {
+   "id": "phrase-variants/sk/vy-bratia",
+   "op": "phrase-variants",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:vy",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:byť",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:2pl"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:brat",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.pl"
+       }
+      ],
+      "head": 2,
+      "rel": "xcomp"
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "dropped": [
+       1
+      ],
+      "left": [],
+      "alike": [],
+      "words": [
+       {
+        "n": 2,
+        "realisation": {
+         "form": "ste"
+        }
+       },
+       {
+        "n": 3,
+        "realisation": {
+         "form": "brat+ia"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "note": "*vy,nom>2:nsubj *byť,pres,2pl *brat,nom.pl>2:xcomp: a plain vy with a plural noun: left out."
   }
  ]
 }

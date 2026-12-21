@@ -62,4 +62,6 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lex
 - `composed: true`, `lexicalSwaps: {pos: [NOUN], each: 1}`. Only overt subject pronouns are swapped (a dropped subject
   is not), so most composed lines are noun swaps. A common noun said of a pronoun subject after byť is stated on its
   token (`n`, `head`, `rel: xcomp`; language.yaml NOUN `or`, `agrees: [Number]`): the merge refuses my sme brat.
-  A polite vy with a singular (vy ste brat) is refused too, since vy has no Polite (REVIEW). Names are not stated.
+  The noun reads its subject's number (`controller: nsubj`, ADR 0187):
+  a vy addressing one person states `feats: {Polite: Form}` on its token (vy `chooses: [Polite]`) and takes either number
+  (vy ste brat, #319); the composer offers the polite swap too (*Vy nie ste brat*). A new polite line states it. REVIEW. Names are not stated.
