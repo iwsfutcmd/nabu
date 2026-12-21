@@ -779,8 +779,8 @@ sentences:
   forms:
     apc-Arab/standard:
       text: تاسع دفتر بالعلبة.
-      tokens: [{surface: تاسع, lexemes: [{lexeme: tese3, base: true}, {lexeme: ms}]}, {surface: دفتر, lexemes: [{lexeme: dafter, base: true}, {lexeme: sg}]}, {surface: بالعلبة, lexemes: [{lexeme: b, surface: ب}, {lexeme: el, surface: ال}, {
-              lexeme: 3elbe, surface: علبة, base: true}, {lexeme: sg}]}]
+      tokens: [{surface: تاسع, lexemes: [{lexeme: tese3, base: true}, {lexeme: ms}]}, {surface: دفتر, lexemes: [{lexeme: dafter, base: true, n: 2, head: 5, rel: nsubj}, {lexeme: sg}]}, {surface: بالعلبة, lexemes: [{lexeme: b, surface: ب}, {lexeme: el, surface: ال}, {
+              lexeme: 3elbe, surface: علبة, base: true, n: 5}, {lexeme: sg}]}]
       reverse: تاسع دفتر بالعلبة
     apc-Latn/arabizi:
       text: tese3 daftar bel 3elbe.
@@ -797,8 +797,8 @@ sentences:
   forms:
     apc-Arab/standard:
       text: هيدا عاشر مفتاح، مش تاسع مفتاح.
-      tokens: [{surface: هيدا, lexeme: hayda}, {surface: عاشر, lexemes: [{lexeme: 3asher, base: true}, {lexeme: ms}]}, {surface: مفتاح, lexemes: [{lexeme: mefte7, base: true}, {lexeme: sg}]}, {surface: مش, lexeme: mish}, {surface: تاسع, lexemes: [{lexeme: tese3, base: true}, {lexeme: ms}]},
-        {surface: مفتاح, lexemes: [{lexeme: mefte7, base: true}, {lexeme: sg}]}]
+      tokens: [{surface: هيدا, lexeme: hayda}, {surface: عاشر, lexemes: [{lexeme: 3asher, base: true, n: 2}, {lexeme: ms}]}, {surface: مفتاح, lexemes: [{lexeme: mefte7, base: true, n: 3, head: 2, rel: nmod}, {lexeme: sg}]}, {surface: مش, lexeme: mish}, {surface: تاسع, lexemes: [{lexeme: tese3, base: true, n: 5}, {lexeme: ms}]},
+        {surface: مفتاح, lexemes: [{lexeme: mefte7, base: true, n: 6, head: 5, rel: nmod}, {lexeme: sg}]}]
       reverse: هيدا عاشر مفتاح مش تاسع مفتاح
     apc-Latn/arabizi:
       text: hayda 3asher mefte7, mish tese3 mefte7.

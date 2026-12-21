@@ -274,7 +274,7 @@ describe("clitic slots (ADR 0166: fa)", () => {
     expect(x.problems).toEqual([]);
     expect(offered(x, ask("lexeme:pedar", {}))).toEqual(expect.arrayContaining([...POSS, "lexeme:ezafe", "lexeme:indef", "lexeme:pl"]));
     // After a possessive: no second one (پدرمت), no ezafe, no -i; the plural, whatever was added first (ADR 0158,
-    // amended 2026-12-01), written inside it (پدرهایم, never پدرم‌ها).
+    // amended 2026-12-01), written inside it (پدرهایم, never پدرم\u200cها).
     for (const id of [...POSS, "lexeme:ezafe", "lexeme:indef"]) expect(offered(x, ask("lexeme:pedar", {}, after("poss-1sg")))).not.toContain(id);
     expect(offered(x, ask("lexeme:pedar", {}, after("poss-1sg")))).toContain("lexeme:pl");
     const late = explore(x, ask("lexeme:pedar", {}, after("poss-1sg", "pl")));
@@ -292,7 +292,7 @@ describe("clitic slots (ADR 0166: fa)", () => {
     for (const id of [...POSS, "lexeme:ezafe"]) expect(rafti).not.toContain(id);
   });
 
-  it("writes the plural inside a possessive however they are picked: کتاب‌هایم", () => {
+  it("writes the plural inside a possessive however they are picked: کتاب\u200cهایم", () => {
     const x = fa();
     const { after: order } = arrange(x, ask("lexeme:ketab", {}, after("poss-1sg")), "lexeme:pl");
     expect(order.map((a) => a.lexeme)).toEqual(["lexeme:pl", "lexeme:poss-1sg"]);

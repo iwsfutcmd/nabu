@@ -11,7 +11,7 @@ import functools
 import hashlib
 import json
 import unicodedata
-from collections.abc import Callable, Iterator, Mapping
+from collections.abc import Callable, Iterator, Mapping, Sequence
 from dataclasses import dataclass, field
 from itertools import pairwise
 from pathlib import Path
@@ -386,15 +386,25 @@ def _outside_exemplars(letters: set[str], text: str) -> list[str]:
     )
 
 
-def _outside_script(ctx: Ctx, orth: str, text: str, marked: bool) -> list[str]:
+def outside_script(
+    profile: OrthographyProfile,
+    script: tx.Script,
+    exemplars: dict[str, dict[str, list[str]]],
+    text: str,
+    marked: bool,
+) -> list[str]:
     """What of a text is not its orthography's script, as the script audit and the token check
     have it: letters of another script (`foreign_letters`) and, for a spelling (not the marked
     text, whose vowel signs CLDR does not list), characters outside the exemplars."""
-    found = set(tx.foreign_letters(text, _script(ctx, orth)))
-    sets = _exemplar_sets(ctx.exemplars, ctx.profiles[orth])
+    found = set(tx.foreign_letters(text, script))
+    sets = _exemplar_sets(exemplars, profile)
     if sets is not None and not marked:
         found.update(_outside_exemplars(sets[0], text))
     return sorted(found)
+
+
+def _outside_script(ctx: Ctx, orth: str, text: str, marked: bool) -> list[str]:
+    return outside_script(ctx.profiles[orth], _script(ctx, orth), ctx.exemplars, text, marked)
 
 
 def _hygiene(
@@ -2874,6 +2884,19 @@ def _lexicon(ctx: Ctx, course: CourseSource, doc: Doc) -> None:
                 diags.report(
                     "lexicon.undeclared", f"{ident}: {name} is no class the language states", loc
                 )
+        # Semantic classes and a frame's `expects` (ADR 0186): classes the language's
+        # `semanticClasses` states.
+        semantic = set((lang.declared.semanticClasses or {}).keys())
+        named = [str(c) for c in entry.semantic or []] + [
+            str(c) for slot in (entry.frame or {}).values() for c in slot.expects or []
+        ]
+        for name in named:
+            if name not in semantic:
+                diags.report(
+                    "lexicon.undeclared",
+                    f"{ident}: {name} is no semantic class the language states",
+                    loc,
+                )
         own = lang.own_features(entry)
         for feature in entry.chooses or []:
             if feature not in own:
@@ -3031,25 +3054,70 @@ def _variant_accepts(ctx: Ctx, units: list[Unit], compiled: Compiled) -> None:
         phrases = [(texts[f.item], f.surfaces, phrase_words(f)) for f in found]
         writes = course_writes(report, orth, texts)
         made = phrase_variants(report, orth, ctx.cli, phrases, writes)
-        asks: list[tuple[str, str, Loc]] = []
+        asks: list[tuple[str, str, Loc, list[str], dict[int, str | None]]] = []
         for f, others in zip(found, made, strict=True):
             _accept, loc = where[(f.item, orth)]
-            asks.extend((f.item, text, loc) for text in others)
+            asks.extend((f.item, text, loc, f.surfaces, put) for text, put in others)
         graded = ctx.cli.batch(
             [
                 {"op": "grade", "profile": orth, "accept": where[(item, orth)][0], "answer": text}
-                for item, text, _ in asks
+                for item, text, _, _, _ in asks
             ]
         )
-        for (item, text, loc), g in zip(asks, graded, strict=True):
-            if g["verdict"] not in CORRECT:
-                compiled.variants_missing.setdefault((item, orth), (loc, []))[1].append(text)
-                ctx.diags.report(
-                    "grading.variant-missing",
-                    f"{item} ({orth}): its reverse set does not take {text!r}, which the subject "
-                    f"rules allow ({g['verdict']})",
-                    loc,
-                )
+        missing = [
+            (a, str(g["verdict"]))
+            for a, g in zip(asks, graded, strict=True)
+            if g["verdict"] not in CORRECT
+        ]
+        lines = _variant_lines(ctx, orth, where, [a for a, _ in missing])
+        for ((item, text, loc, _, _), verdict), added in zip(missing, lines, strict=True):
+            have = compiled.variants_missing.setdefault((item, orth), (loc, []))[1]
+            have.extend(x for x in added if x not in have)
+            ctx.diags.report(
+                "grading.variant-missing",
+                f"{item} ({orth}): its reverse set does not take {text!r}, which the subject "
+                f"rules allow ({verdict})",
+                loc,
+            )
+
+
+def _variant_lines(
+    ctx: Ctx,
+    orth: str,
+    where: Mapping[tuple[str, str], tuple[str, Loc]],
+    missing: Sequence[tuple[str, str, Loc, list[str], dict[int, str | None]]],
+) -> list[list[str]]:
+    """Each variant its reverse set does not take (item, text, where, the sentence's words, the
+    words it puts in their place): the lines that would take it, as
+    `nabu variants --write` adds them: each line of the set that writes the sentence's words one by
+    one with the variant's words put in (`reverse_lines`: the set's spellings and alternatives
+    kept, a word put in written as reverse sets write it: without the marks a pointed course's
+    text carries, hbo, #260), else the variant itself (in a pointed course, `plain_line`)."""
+    from nabu.compose import plain_line, reverse_lines
+
+    plain = pointed_layer(ctx, orth) is not None
+    made = reverse_lines(
+        ctx.cli,
+        orth,
+        [(where[(item, orth)][0], surfaces, put) for item, _, _, surfaces, put in missing],
+        plain=plain,
+    )
+    lines = [
+        found or [plain_line(ctx.cli, orth, text) if plain else text]
+        for (_, text, _, _, _), found in zip(missing, made, strict=True)
+    ]
+    verdicts = ctx.cli.batch(
+        [
+            {"op": "grade", "profile": orth, "accept": "\n".join(ls), "answer": text}
+            for (_, text, _, _, _), ls in zip(missing, lines, strict=True)
+        ]
+    )
+    # Lines that would not take it after all (a set's word the grader reads otherwise in the
+    # variant's place): the variant itself, as before.
+    return [
+        ls if v["verdict"] in CORRECT else [text]
+        for (_, text, _, _, _), ls, v in zip(missing, lines, verdicts, strict=True)
+    ]
 
 
 # ------------------------------------------------------------ stage 7: glossary

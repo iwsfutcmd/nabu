@@ -748,7 +748,7 @@ sentences:
   forms:
     apc-Arab/standard:
       text: هي مجوّزة.
-      tokens: [{surface: هي, lexeme: hiyye, n: 1, head: 2, rel: nsubj}, {surface: مجوّزة, lexemes: [{lexeme: mjawwaz, base: true, n: 2}, {lexeme: fs}]}]
+      tokens: [{surface: هي, lexeme: hiyye, n: 1}, {surface: مجوّزة, lexemes: [{lexeme: mjawwaz, base: true, n: 2}, {lexeme: fs}]}]
       reverse: هي مجوّزة
     apc-Latn/arabizi:
       text: hiyye mjawwze.
@@ -769,7 +769,7 @@ sentences:
   forms:
     apc-Arab/standard:
       text: إنتي مجوّزة؟
-      tokens: [{surface: إنتي, lexeme: enti, n: 1, head: 2, rel: nsubj}, {surface: مجوّزة, lexemes: [{lexeme: mjawwaz, base: true, n: 2}, {lexeme: fs}]}]
+      tokens: [{surface: إنتي, lexeme: enti, n: 1}, {surface: مجوّزة, lexemes: [{lexeme: mjawwaz, base: true, n: 2}, {lexeme: fs}]}]
       reverse: إنتي مجوّزة
     apc-Latn/arabizi:
       text: enti mjawwze?
@@ -1430,7 +1430,7 @@ stories:
       forms:
         apc-Arab/standard:
           text: هُوّ لِبْناني. بْيِشْتِغْلوا كِلّ يوم بْبيروت.
-          tokens: [{surface: هُوّ, lexeme: huwwe}, {surface: لِبْناني, lexemes: [{lexeme: lebnene, base: true}, {lexeme: ms}]}, {surface: بْيِشْتِغْلوا, lexemes: [{lexeme: ind}, {lexeme: impf-3}, {lexeme: eshteghel, base: true}, {lexeme: pl.verb}]}, {surface: كِلّ, lexeme: kell, n: 4, head: 5, rel: det}, {surface: يوم, lexemes: [{lexeme: yom, base: true, n: 5}, {lexeme: sg}]}, {surface: بْبيروت, lexemes: [{lexeme: b, surface: بْ, n: 6, head: 7, rel: case}, {lexeme: beirut, surface: بيروت, base: true, n: 7}]}]
+          tokens: [{surface: هُوّ, lexeme: huwwe, n: 1, head: 2, rel: nsubj}, {surface: لِبْناني, lexemes: [{lexeme: lebnene, base: true, n: 2}, {lexeme: ms}]}, {surface: بْيِشْتِغْلوا, lexemes: [{lexeme: ind}, {lexeme: impf-3}, {lexeme: eshteghel, base: true, n: 3}, {lexeme: pl.verb}]}, {surface: كِلّ, lexeme: kell, n: 4, head: 5, rel: det}, {surface: يوم, lexemes: [{lexeme: yom, base: true, n: 5, head: 3, rel: obl}, {lexeme: sg}]}, {surface: بْبيروت, lexemes: [{lexeme: b, surface: بْ, n: 6, head: 7, rel: case}, {lexeme: beirut, surface: بيروت, base: true, n: 7}]}]
         apc-Latn/arabizi:
           text: huwwe lebnene. byishteghlo kell yom b Beirut.
           tokens: [{surface: huwwe, lexeme: huwwe}, {surface: lebnene, lexemes: [{lexeme: lebnene, base: true}, {lexeme: ms}]}, {surface: byishteghlo, lexemes: [{lexeme: ind}, {lexeme: impf-3}, {lexeme: eshteghel, base: true}, {lexeme: pl.verb}]}, {surface: kell, lexeme: kell, n: 4, head: 5, rel: det}, {surface: yom, lexemes: [{lexeme: yom, base: true, n: 5}, {lexeme: sg}]}, {surface: b, lexeme: b, n: 6, head: 7, rel: case}, {surface: Beirut, lexeme: beirut, n: 7}]

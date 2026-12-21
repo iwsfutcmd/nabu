@@ -109,6 +109,18 @@
         }
       }
     },
+    "semanticClasses": {
+      "description": "The semantic classes its lexemes' `semantic` and its heads' frames' `expects` name (ADR 0186): person, animal, food, drink, place, time, weather..., each with what it holds. Data, never code; REVIEW.",
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": { "$ref": "common.schema.json#/$defs/Slug" },
+      "additionalProperties": {
+        "type": "object",
+        "required": ["gloss"],
+        "additionalProperties": false,
+        "properties": { "gloss": { "description": "What the class holds, by support language.", "type": "object", "minProperties": 1, "additionalProperties": { "type": "string", "minLength": 1 } } }
+      }
+    },
     "closed": {
       "title": "ClosedClasses",
       "description": "Which lexemes are closed-class (ADR 0162): those of these parts of speech, every bound lexeme (`realises`), and those named in `also` (copulas, have, modals, light verbs, pronominal adverbs: the owner's choice per language), less those in `except`. A closed-first track teaches them before its vocabulary phase.",
@@ -261,6 +273,7 @@
         "shortAtEnd": { "description": "Diphthongs counted short where nothing follows them in the word (Greek final -αι, -οι: CGCG 24.10).", "type": "string", "pattern": "^\\[.*\\]$" },
         "acute": { "description": "The acute's mark.", "type": "string", "minLength": 1 },
         "circumflex": { "description": "The circumflex's mark.", "type": "string", "minLength": 1 },
+        "grave": { "description": "The mark of an accent a word takes only where the sentence calls for it (Greek: an enclitic's, CGCG 24.33-24.39). No accent rule counts it as an accent; an oxytone accent moves it, as its acute, to a new last syllable (τῐ̀ς, τῐνὸς).", "type": "string", "minLength": 1 },
         "limit": { "description": "A letter of the notation (never spelled) before which a recessive accent recedes no further than one syllable: a compound verb's preverb, and the augment.", "type": "string", "minLength": 1 },
         "notes": { "description": "What a reviewer should know, by support language.", "type": "object", "minProperties": 1, "additionalProperties": { "type": "string", "minLength": 1 } }
       }
@@ -309,9 +322,9 @@
     },
     "Stem": {
       "title": "Stem",
-      "description": "One stem template: a pattern's allomorph (ADR 0145). Digits are the base's radicals; {past} and {present} the short vowel signs of the vowels its Form leaves open, {long past} and {long present} their long vowels (the notation's); everything else is the pattern's own. It fits a base of its Form and class whose radical `radical` is in `in` and whose `vowels` are these, where it says so.",
+      "description": "One stem template: a pattern's allomorph (ADR 0145). Digits are the base's radicals; {past} and {present} the short vowel signs of the vowels its Form leaves open, {long past} and {long present} their long vowels (the notation's); everything else is the pattern's own. It fits a base of its Form and class whose radical `radical` is in `in` and whose `vowels` are these, where it says so. It has a `template`, or it is `none`.",
       "type": "object",
-      "required": ["id", "form", "template"],
+      "required": ["id", "form"],
       "additionalProperties": false,
       "properties": {
         "id": { "$ref": "common.schema.json#/$defs/Slug" },
@@ -333,6 +346,10 @@
           "$ref": "common.schema.json#/$defs/Slug"
         },
         "template": { "type": "string", "minLength": 1 },
+        "none": {
+          "description": "true: where it fits, the base has no such stem and the word cannot be made (a gap, as an allomorph's `none`: apc's hollow Form I verbs have no passive participle, Kline 2022 p. 140). It wins as a template would, so a stem choice never falls back past it to its next id; core `realise` gives no-rule, so no paradigm, atom or gate asks the cell. No `template` or `branch`.",
+          "const": true
+        },
         "branch": {
           "description": "Where the template is a thing a learner gets right or wrong of its own (a hollow verb's short past stem), the branch it is of the realisation rule that takes it: rule:apc-perfect|hollow-short.",
           "$ref": "#/$defs/Branch"
@@ -412,7 +429,7 @@
         "branch": { "$ref": "#/$defs/Branch" },
         "find": { "description": "Required, but for an accent rule (`accent`).", "type": "string", "minLength": 1 },
         "accent": {
-          "description": "In place of `find`: a rule that places the word's pitch accent by the notation's `prosody`, counting syllables from the word's end (Greek, CGCG 24). recessive: every accent goes, and an acute stands as far from the end as the last syllable allows (the third syllable, or the second where the last is long), no further back than the last syllable before the notation's `limit`; a long second-to-last syllable before a short last takes the circumflex. persistent: the form's last accent stays on its syllable as far as the last syllable allows (else on the third, or the second, from the end), every other accent goes; on the second-to-last syllable it is a circumflex where that is long and the last short, an acute where not; a form with no accent is left so. oxytone: a form with no accent takes an acute on its last syllable. ultima: every accent goes, and the last syllable takes a circumflex where it is long, an acute where it is short. penult: every accent goes, and the second-to-last syllable takes a circumflex where it is long and the last short, an acute where not (grc's aorist infinitive in -αι). stress (by the notation's `stress`, not its prosody): the stress placed as `LexicalStress` says, its mark left on that nucleus alone, every other stress or unstressed mark gone. retract (after a stress rule): the stress mark moved to the nucleus before the stressed one (hbo's nesiga, and a word's pausal stress), where there is one. none (by the notation's `stress`, after the rules that read the stress): every stress and unstressed mark taken off, the word left with no stress of its own, said with the next as a proclitic (hbo's word bound by a maqaf, JM § 13a). Taken where it changes the form.",
+          "description": "In place of `find`: a rule that places the word's pitch accent by the notation's `prosody`, counting syllables from the word's end (Greek, CGCG 24). recessive: every accent goes, and an acute stands as far from the end as the last syllable allows (the third syllable, or the second where the last is long), no further back than the last syllable before the notation's `limit`; a long second-to-last syllable before a short last takes the circumflex. persistent: the form's last accent stays on its syllable as far as the last syllable allows (else on the third, or the second, from the end), every other accent goes; on the second-to-last syllable it is a circumflex where that is long and the last short, an acute where not; a form with no accent is left so. oxytone: a form with no accent takes an acute on its last syllable; one whose only accent is the prosody's `grave` takes the grave there instead. ultima: every accent goes, and the last syllable takes a circumflex where it is long, an acute where it is short. penult: every accent goes, and the second-to-last syllable takes a circumflex where it is long and the last short, an acute where not (grc's aorist infinitive in -αι). stress (by the notation's `stress`, not its prosody): the stress placed as `LexicalStress` says, its mark left on that nucleus alone, every other stress or unstressed mark gone. retract (after a stress rule): the stress mark moved to the nucleus before the stressed one (hbo's nesiga, and a word's pausal stress), where there is one. none (by the notation's `stress`, after the rules that read the stress): every stress and unstressed mark taken off, the word left with no stress of its own, said with the next as a proclitic (hbo's word bound by a maqaf, JM § 13a). Taken where it changes the form.",
           "enum": ["recessive", "persistent", "oxytone", "ultima", "penult", "stress", "retract", "none"]
         },
         "to": { "type": "string" },

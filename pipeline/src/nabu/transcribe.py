@@ -19,8 +19,9 @@ import yaml
 
 from nabu import yamlio
 from nabu.corecli import CoreCli
-from nabu.forms import TokenReport
+from nabu.forms import TokenReport, language_args
 from nabu.schema.models import OrthographyProfile
+from nabu.schemes import plugins
 from nabu.schemes import scheme as scheme_of
 
 
@@ -109,13 +110,71 @@ def readings_of(
     return out, skipped
 
 
-def _lexical(node: yaml.Node) -> bool:
+def stressed_readings_of(
+    report: TokenReport,
+    scheme: str,
+    profiles: dict[str, OrthographyProfile],
+    cli: CoreCli,
+) -> tuple[dict[tuple[str, int], list[str | None]], list[str]]:
+    """Each token list's readings in `scheme` as its `stressed` plug-in writes them (#341): the
+    token as written, its stress where the rules put it (core-cli `stress-from-end` on the form
+    the rules give it), bound where the token is (the scheme's `bound`). By (file, line of its
+    `tokens`), one per token that writes a lexeme, in order; None where none is given: the rules
+    account for no form of it, or it stands in a context of its own (hbo pause, nesiga), whose
+    reading comes from the text. And the tokens skipped. `nabu readings --fill` pins these only
+    where a token has no reading yet."""
+    plugged = plugins(scheme).stressed
+    if plugged is None:
+        raise ValueError(f"the {scheme} scheme has no `stressed` plug-in")
+    found_scheme = scheme_of(scheme)
+    bound = found_scheme.bound
+    # The orthography the scheme reads (`of`), and any showing it as a reading layer.
+    orths = {
+        orth
+        for orth, p in profiles.items()
+        if orth == (None if found_scheme.of is None else str(found_scheme.of))
+        or any(a.kind == "reading" and str(a.scheme) == scheme for a in p.annotations or [])
+    }
+    source = report.source or language_args(report.lang)
+    wanted: list[int] = []
+    asks: list[dict[str, Any]] = []
+    skipped: list[str] = []
+    for n, c in enumerate(report.checks):
+        site = c.site
+        form = c.variant or c.form
+        if site.orth not in orths:
+            continue
+        own = [x for x in site.context if x != "bound"]
+        if c.verdict == "unaccounted" or form is None or own:
+            why = f"context {', '.join(own)}" if own else (c.reason or c.verdict)
+            skipped.append(f"{site.file}:{site.line} {site.item} {site.surface}: {why}")
+            continue
+        wanted.append(n)
+        asks.append({"op": "stress-from-end", **source, "form": form})
+    found = dict(zip(wanted, cli.batch(asks), strict=True))
+    out: dict[tuple[str, int], list[str | None]] = defaultdict(list)
+    for n, c in enumerate(report.checks):
+        site = c.site
+        if site.orth not in orths:
+            continue
+        stress = found.get(n)
+        reading: str | None = None
+        if n in found and stress is None:
+            skipped.append(f"{site.file}:{site.line} {site.item} {site.surface}: no stress")
+        elif stress is not None:
+            word = site.marked or site.surface
+            reading = plugged(word, int(stress), bound is not None and "bound" in site.context)
+        out[(site.file, site.line)].append(reading)
+    return out, skipped
+
+
+def is_lexical(node: yaml.Node) -> bool:
     return isinstance(node, yaml.MappingNode) and any(
         isinstance(k, yaml.ScalarNode) and k.value in ("lexeme", "lexemes") for k, _ in node.value
     )
 
 
-def _token_lists(node: yaml.Node) -> list[yaml.SequenceNode]:
+def token_lists(node: yaml.Node) -> list[yaml.SequenceNode]:
     """Every `tokens` sequence under a node, in document order."""
     found: list[yaml.SequenceNode] = []
     if isinstance(node, yaml.MappingNode):
@@ -127,27 +186,30 @@ def _token_lists(node: yaml.Node) -> list[yaml.SequenceNode]:
             ):
                 found.append(v)
             else:
-                found.extend(_token_lists(v))
+                found.extend(token_lists(v))
     elif isinstance(node, yaml.SequenceNode):
         for v in node.value:
-            found.extend(_token_lists(v))
+            found.extend(token_lists(v))
     return found
 
 
-def rewrite_unit(path: Path, scheme: str, readings: dict[int, list[str | None]]) -> str:
+def rewrite_unit(
+    path: Path, scheme: str, readings: dict[int, list[str | None]], fill: bool = False
+) -> str:
     """A unit's text with each token's reading in `scheme` set: `readings` by the line of each
-    `tokens` (1-based, as the compiler's locations give it)."""
+    `tokens` (1-based, as the compiler's locations give it). `fill`: only where a token has none
+    yet; a pinned reading is kept."""
     source = path.read_text(encoding="utf-8")
     root = cast(yaml.Node | None, yaml.compose(source))  # pyright: ignore[reportUnknownMemberType]
     if root is None:
         return source
     edits: list[tuple[int, int, str]] = []
-    for seq in _token_lists(root):
+    for seq in token_lists(root):
         line = seq.start_mark.line + 1
         wanted = readings.get(line)
         if wanted is None:
             continue
-        tokens = [t for t in seq.value if _lexical(t)]
+        tokens = [t for t in seq.value if is_lexical(t)]
         if len(tokens) != len(wanted):
             raise ValueError(f"{path.name}:{line}: {len(tokens)} tokens, {len(wanted)} readings")
         for token, reading in zip(tokens, wanted, strict=True):
@@ -175,6 +237,8 @@ def rewrite_unit(path: Path, scheme: str, readings: dict[int, list[str | None]])
                 (v for k, v in value.value if isinstance(k, yaml.ScalarNode) and k.value == scheme),
                 None,
             )
+            if have is not None and fill:
+                continue
             if have is not None:
                 assert isinstance(have, yaml.ScalarNode)
                 if have.value != reading:
@@ -195,9 +259,14 @@ def rewrite_course(
     report: TokenReport,
     profiles: dict[str, OrthographyProfile],
     cli: CoreCli,
+    fill: bool = False,
 ) -> list[Rewritten]:
-    """Every unit of a course with its tokens' readings in `scheme` pinned from their forms."""
-    readings, skipped = readings_of(report, scheme, profiles, cli)
+    """Every unit of a course with its tokens' readings in `scheme` pinned from their forms; with
+    `fill`, only where a token has none, as the scheme's `stressed` plug-in writes it."""
+    if fill:
+        readings, skipped = stressed_readings_of(report, scheme, profiles, cli)
+    else:
+        readings, skipped = readings_of(report, scheme, profiles, cli)
     by_file: dict[str, dict[int, list[str | None]]] = defaultdict(dict)
     for (file, line), values in readings.items():
         by_file[file][line] = values
@@ -207,6 +276,6 @@ def rewrite_course(
         if not path.is_file():
             path = course / Path(file).relative_to(Path(file).parts[0])
         old = path.read_text(encoding="utf-8")
-        new = rewrite_unit(path, scheme, lines)
+        new = rewrite_unit(path, scheme, lines, fill)
         out.append(Rewritten(path, old, new, [s for s in skipped if s.startswith(f"{file}:")]))
     return out

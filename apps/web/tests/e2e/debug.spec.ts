@@ -73,9 +73,10 @@ test("a card's link opens that very card again, wherever it is opened, and recor
   await answer(page, first, "keyboard");
   await expectRightAndContinue(page, "keyboard", first);
   await waitFor(page, second);
-  // The card's full id: its course and orthography, then the exercise's own id.
-  await expect(page.locator("[data-debug-card]")).toHaveText(`yue/yue-Hant-HK.standard/${second.id}`);
-  await expect(page.locator("[data-debug-card]")).toHaveText(cardId(course, second));
+  // The card's full id (its course and orthography, then the exercise's own id) is on the copy button, not shown.
+  await expect(page.locator("[data-debug-card]")).toHaveAttribute("data-debug-card", `yue/yue-Hant-HK.standard/${second.id}`);
+  await expect(page.locator("[data-debug-card]")).toHaveAttribute("data-debug-card", cardId(course, second));
+  await expect(page.locator("code[data-debug-card]")).toHaveCount(0);
   const copy = page.locator("[data-action=copy-card-link]");
   await copy.click();
   await expect(copy).toHaveText("Link copied");

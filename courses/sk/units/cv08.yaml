@@ -16,6 +16,7 @@ nodes:
   - lexeme:chata
   - lexeme:jazero
   - lexeme:hora
+  - lexeme:cestovať
 - id: sk.cv08.weather
   kind: lesson
   introduces:
@@ -26,6 +27,8 @@ nodes:
   - lexeme:snežiť
   - lexeme:zima
   - lexeme:ochorieť
+  - lexeme:zmúdrieť
+  - lexeme:mráz
 - id: sk.cv08.seasons
   kind: lesson
   introduces:
@@ -394,19 +397,6 @@ sentences:
   gate: true
   forms:
     sk-Latn/standard:
-      text: Neochorieme.
-      tokens: [{surface: Neochorieme, lexemes: [{lexeme: neg, surface: Ne}, {lexeme: ochorieť, surface: ochor, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: ieme}]}]
-      reverse: Neochorieme
-  translations:
-    en: We (won't|will not) get sick.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cv08.27
-  node: sk.cv08.seasons
-  gate: true
-  forms:
-    sk-Latn/standard:
       text: Neochoriem.
       tokens: [{surface: Neochoriem, lexemes: [{lexeme: neg, surface: Ne}, {lexeme: ochorieť, surface: ochor, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: iem}]}]
       reverse: Neochoriem
@@ -415,7 +405,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv08.28
+- id: s.cv08.27
   node: sk.cv08.seasons
   gate: true
   tags:
@@ -431,7 +421,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv08.29
+- id: s.cv08.28
   node: sk.cv08.seasons
   gate: true
   forms:
@@ -441,6 +431,19 @@ sentences:
       reverse: Vidím letá
   translations:
     en: I (see|can see) the summers.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv08.29
+  node: sk.cv08.seasons
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Vidím hotely.
+      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: hotely, lexemes: [{lexeme: hotel, surface: hotel, base: true}, {lexeme: acc.pl, surface: y}]}]
+      reverse: Vidím hotely
+  translations:
+    en: I (see|can see) the hotels.
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
@@ -544,20 +547,6 @@ sentences:
   gate: true
   forms:
     sk-Latn/standard:
-      text: Idem k hotelu.
-      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: k, lexeme: k}, {surface: hotelu, lexemes: [{lexeme: hotel, surface: hotel, base: true}, {lexeme: dat.sg,
-              surface: u}]}]
-      reverse: Idem k hotelu
-  translations:
-    en: (I'm|I am) going (to|towards) the hotel.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cv08.38
-  node: sk.cv08.seasons
-  gate: true
-  forms:
-    sk-Latn/standard:
       text: To je päť liet.
       tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: päť, lexeme: päť},
         {surface: liet, lexemes: [{lexeme: leto, base: true}, {lexeme: gen.pl}]}]
@@ -567,35 +556,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv08.39
-  node: sk.cv08.seasons
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: To je päť budúcich liet.
-      tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: päť, lexeme: päť},
-        {surface: budúcich, lexemes: [{lexeme: budúci, surface: budúc, base: true}, {lexeme: neut}, {lexeme: gen.pl, surface: ich}]}, {surface: liet, lexemes: [{lexeme: leto, base: true}, {lexeme: gen.pl}]}]
-      reverse: To je päť budúcich liet
-  translations:
-    en: (That's|That is) five next summers.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cv08.40
-  node: sk.cv08.seasons
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Som tu bez počasia.
-      tokens: [{surface: Som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: tu, lexeme: tu}, {surface: bez, lexeme: bez}, {surface: počasia, lexemes: [{lexeme: počasie,
-              surface: počas, base: true}, {lexeme: gen.sg, surface: ia}]}]
-      reverse: Som tu bez počasia
-  translations:
-    en: (I'm|I am) here without the weather.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cv08.41
+- id: s.cv08.38
   node: sk.cv08.seasons
   gate: true
   forms:
@@ -608,49 +569,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv08.42
-  node: sk.cv08.seasons
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Stojím vedľa budúceho leta.
-      tokens: [{surface: Stojím, lexemes: [{lexeme: stáť, surface: Stoj, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: ím}]}, {surface: vedľa, lexeme: vedľa}, {surface: budúceho, lexemes: [{lexeme: budúci,
-              surface: budúc, base: true}, {lexeme: neut}, {lexeme: gen.sg, surface: eho}]}, {surface: leta, lexemes: [{lexeme: leto, surface: let, base: true}, {lexeme: gen.sg, surface: a}]}]
-      reverse: Stojím vedľa budúceho leta
-  translations:
-    en: (I'm|I am) standing next to the next summer.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cv08.43
-  node: sk.cv08.seasons
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Som tu bez budúceho leta.
-      tokens: [{surface: Som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: tu, lexeme: tu}, {surface: bez, lexeme: bez}, {surface: budúceho, lexemes: [{lexeme: budúci,
-              surface: budúc, base: true}, {lexeme: neut}, {lexeme: gen.sg, surface: eho}]}, {surface: leta, lexemes: [{lexeme: leto, surface: let, base: true}, {lexeme: gen.sg, surface: a}]}]
-      reverse: Som tu bez budúceho leta
-  translations:
-    en: (I'm|I am) here without the next summer.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cv08.44
-  node: sk.cv08.seasons
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Stojím pred jazerami.
-      tokens: [{surface: Stojím, lexemes: [{lexeme: stáť, surface: Stoj, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: ím}]}, {surface: pred, lexeme: pred}, {surface: jazerami, lexemes: [{lexeme: jazero,
-              surface: jazer, base: true}, {lexeme: ins.pl, surface: ami}]}]
-      reverse: Stojím pred jazerami
-  translations:
-    en: (I'm|I am) standing in front of the lakes.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cv08.45
+- id: s.cv08.39
   node: sk.cv08.seasons
   gate: true
   forms:
@@ -664,21 +583,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv08.46
-  node: sk.cv08.seasons
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Hovoríme o jazerách.
-      tokens: [{surface: Hovoríme, lexemes: [{lexeme: hovoriť, surface: Hovor, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: íme}]}, {surface: o, lexeme: o}, {surface: jazerách, lexemes: [{lexeme: jazero,
-              surface: jazer, base: true}, {lexeme: loc.pl, surface: ách}]}]
-      reverse: Hovoríme o jazerách
-  translations:
-    en: (We're|We are) talking about the lakes.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cv08.47
+- id: s.cv08.40
   node: sk.cv08.seasons
   gate: true
   forms:
@@ -692,49 +597,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv08.48
-  node: sk.cv08.seasons
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Hovoríme o počasiach.
-      tokens: [{surface: Hovoríme, lexemes: [{lexeme: hovoriť, surface: Hovor, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: íme}]}, {surface: o, lexeme: o}, {surface: počasiach, lexemes: [{lexeme: počasie,
-              surface: počas, base: true}, {lexeme: loc.pl, surface: iach}]}]
-      reverse: Hovoríme o počasiach
-  translations:
-    en: (We're|We are) talking about the weather.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cv08.49
-  node: sk.cv08.seasons
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Píšem o počasiach.
-      tokens: [{surface: Píšem, lexemes: [{lexeme: písať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: o, lexeme: o}, {surface: počasiach, lexemes: [{lexeme: počasie, surface: počas, base: true},
-            {lexeme: loc.pl, surface: iach}]}]
-      reverse: Píšem o počasiach
-  translations:
-    en: (I'm|I am) writing about the weather.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cv08.50
-  node: sk.cv08.seasons
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Hovoríme o budúcich letách.
-      tokens: [{surface: Hovoríme, lexemes: [{lexeme: hovoriť, surface: Hovor, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: íme}]}, {surface: o, lexeme: o}, {surface: budúcich, lexemes: [{lexeme: budúci,
-              surface: budúc, base: true}, {lexeme: neut}, {lexeme: loc.pl, surface: ich}]}, {surface: letách, lexemes: [{lexeme: leto, surface: let, base: true}, {lexeme: loc.pl, surface: ách}]}]
-      reverse: Hovoríme o budúcich letách
-  translations:
-    en: (We're|We are) talking about the next summers.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cv08.51
+- id: s.cv08.41
   node: sk.cv08.seasons
   gate: true
   forms:
@@ -748,7 +611,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv08.52
+- id: s.cv08.42
   node: sk.cv08.seasons
   gate: true
   forms:
@@ -762,7 +625,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv08.53
+- id: s.cv08.43
   node: sk.cv08.seasons
   gate: true
   forms:
@@ -776,7 +639,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv08.54
+- id: s.cv08.44
   node: sk.cv08.seasons
   gate: true
   forms:
@@ -790,7 +653,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv08.55
+- id: s.cv08.45
   node: sk.cv08.seasons
   gate: true
   forms:
@@ -804,7 +667,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv08.56
+- id: s.cv08.46
   node: sk.cv08.seasons
   gate: true
   forms:
@@ -818,7 +681,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv08.57
+- id: s.cv08.47
   node: sk.cv08.seasons
   gate: true
   forms:
@@ -831,7 +694,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv08.58
+- id: s.cv08.48
   node: sk.cv08.seasons
   gate: true
   forms:
@@ -845,7 +708,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv08.59
+- id: s.cv08.49
   node: sk.cv08.seasons
   gate: true
   forms:
@@ -859,7 +722,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv08.60
+- id: s.cv08.50
   node: sk.cv08.seasons
   gate: true
   forms:
@@ -873,7 +736,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv08.61
+- id: s.cv08.51
   node: sk.cv08.seasons
   gate: true
   forms:
@@ -887,7 +750,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv08.62
+- id: s.cv08.52
   node: sk.cv08.seasons
   gate: true
   forms:
@@ -901,7 +764,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv08.63
+- id: s.cv08.53
   node: sk.cv08.seasons
   gate: true
   forms:
@@ -915,7 +778,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv08.64
+- id: s.cv08.54
   node: sk.cv08.seasons
   gate: true
   forms:
@@ -929,7 +792,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv08.65
+- id: s.cv08.55
   node: sk.cv08.seasons
   gate: true
   forms:
@@ -943,7 +806,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv08.66
+- id: s.cv08.56
   node: sk.cv08.seasons
   gate: true
   forms:
@@ -956,7 +819,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv08.67
+- id: s.cv08.57
   node: sk.cv08.seasons
   gate: true
   forms:
@@ -970,7 +833,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv08.68
+- id: s.cv08.58
   node: sk.cv08.seasons
   gate: true
   forms:
@@ -984,7 +847,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv08.69
+- id: s.cv08.59
   node: sk.cv08.seasons
   gate: true
   forms:
@@ -998,7 +861,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv08.70
+- id: s.cv08.60
   node: sk.cv08.seasons
   gate: true
   forms:
@@ -1012,7 +875,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv08.71
+- id: s.cv08.61
   node: sk.cv08.seasons
   gate: true
   forms:
@@ -1026,7 +889,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv08.72
+- id: s.cv08.62
   node: sk.cv08.seasons
   gate: true
   forms:
@@ -1040,7 +903,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv08.73
+- id: s.cv08.63
   node: sk.cv08.seasons
   gate: true
   forms:
@@ -1054,7 +917,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv08.74
+- id: s.cv08.64
   node: sk.cv08.seasons
   gate: true
   forms:
@@ -1068,7 +931,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv08.75
+- id: s.cv08.65
   node: sk.cv08.seasons
   gate: true
   forms:
@@ -1083,7 +946,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv08.76
+- id: s.cv08.66
   node: sk.cv08.seasons
   gate: true
   forms:
@@ -1098,7 +961,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv08.77
+- id: s.cv08.67
   node: sk.cv08.seasons
   gate: true
   forms:
@@ -1113,7 +976,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv08.78
+- id: s.cv08.68
   node: sk.cv08.seasons
   gate: true
   forms:
@@ -1128,7 +991,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv08.79
+- id: s.cv08.69
   node: sk.cv08.seasons
   gate: true
   forms:
@@ -1143,7 +1006,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv08.80
+- id: s.cv08.70
   node: sk.cv08.seasons
   gate: true
   forms:
@@ -1158,7 +1021,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv08.81
+- id: s.cv08.71
   node: sk.cv08.seasons
   gate: true
   forms:
@@ -1173,7 +1036,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv08.82
+- id: s.cv08.72
   node: sk.cv08.seasons
   gate: true
   forms:
@@ -1188,7 +1051,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv08.83
+- id: s.cv08.73
   node: sk.cv08.seasons
   gate: true
   forms:
@@ -1202,7 +1065,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv08.84
+- id: s.cv08.74
   node: sk.cv08.seasons
   gate: true
   forms:
@@ -1216,7 +1079,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv08.85
+- id: s.cv08.75
   node: sk.cv08.seasons
   gate: true
   forms:
@@ -1230,7 +1093,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv08.86
+- id: s.cv08.76
   node: sk.cv08.seasons
   gate: true
   forms:
@@ -1244,7 +1107,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv08.87
+- id: s.cv08.77
   node: sk.cv08.seasons
   gate: true
   forms:
@@ -1258,7 +1121,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv08.88
+- id: s.cv08.78
   node: sk.cv08.seasons
   gate: true
   forms:
@@ -1272,7 +1135,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv08.89
+- id: s.cv08.79
   node: sk.cv08.seasons
   gate: true
   forms:
@@ -1286,7 +1149,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv08.90
+- id: s.cv08.80
   node: sk.cv08.seasons
   gate: true
   forms:
@@ -1300,7 +1163,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv08.91
+- id: s.cv08.81
   node: sk.cv08.seasons
   gate: true
   forms:
@@ -1314,7 +1177,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv08.92
+- id: s.cv08.82
   node: sk.cv08.seasons
   gate: true
   forms:
@@ -1328,7 +1191,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv08.93
+- id: s.cv08.83
   node: sk.cv08.seasons
   gate: true
   forms:
@@ -1344,7 +1207,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv08.94
+- id: s.cv08.84
   node: sk.cv08.seasons
   gate: true
   forms:
@@ -1358,7 +1221,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv08.95
+- id: s.cv08.85
   node: sk.cv08.seasons
   gate: true
   forms:
@@ -1372,7 +1235,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv08.96
+- id: s.cv08.86
   node: sk.cv08.seasons
   gate: true
   forms:
@@ -1386,7 +1249,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv08.97
+- id: s.cv08.87
   node: sk.cv08.seasons
   gate: true
   forms:
@@ -1400,7 +1263,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv08.98
+- id: s.cv08.88
   node: sk.cv08.seasons
   gate: true
   forms:
@@ -1414,7 +1277,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv08.99
+- id: s.cv08.89
   node: sk.cv08.seasons
   gate: true
   forms:
@@ -1428,7 +1291,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv08.100
+- id: s.cv08.90
   node: sk.cv08.seasons
   gate: true
   forms:
@@ -1442,7 +1305,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv08.101
+- id: s.cv08.91
   node: sk.cv08.seasons
   gate: true
   forms:
@@ -1456,7 +1319,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv08.102
+- id: s.cv08.92
   node: sk.cv08.seasons
   gate: true
   forms:
@@ -1470,7 +1333,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv08.103
+- id: s.cv08.93
   node: sk.cv08.seasons
   gate: true
   forms:
@@ -1484,7 +1347,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv08.104
+- id: s.cv08.94
   node: sk.cv08.seasons
   gate: true
   forms:
@@ -1498,7 +1361,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv08.105
+- id: s.cv08.95
   node: sk.cv08.seasons
   gate: true
   forms:
@@ -1512,7 +1375,21 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv08.106
+- id: s.cv08.96
+  node: sk.cv08.seasons
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Samko vie, že prší.
+      tokens: [{surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: vie, lexemes: [{lexeme: vedieť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: že, lexeme: že},
+        {surface: prší, lexemes: [{lexeme: pršať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
+      reverse: Samko vie, že prší
+  translations:
+    en: Samko knows [that ]it('s| is) raining.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv08.97
   node: sk.cv08.seasons
   gate: true
   forms:
@@ -1526,7 +1403,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv08.107
+- id: s.cv08.98
   node: sk.cv08.seasons
   gate: true
   forms:
@@ -1540,7 +1417,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv08.108
+- id: s.cv08.99
   node: sk.cv08.seasons
   gate: true
   forms:
@@ -1554,7 +1431,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv08.109
+- id: s.cv08.100
   node: sk.cv08.seasons
   gate: true
   forms:
@@ -1568,7 +1445,35 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv08.110
+- id: s.cv08.101
+  node: sk.cv08.seasons
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Simona vie, že prší.
+      tokens: [{surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: vie, lexemes: [{lexeme: vedieť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: že, lexeme: že},
+        {surface: prší, lexemes: [{lexeme: pršať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
+      reverse: Simona vie, že prší
+  translations:
+    en: Simona knows [that ]it('s| is) raining.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv08.102
+  node: sk.cv08.seasons
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Dominik vie, že prší.
+      tokens: [{surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: vie, lexemes: [{lexeme: vedieť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: že, lexeme: že},
+        {surface: prší, lexemes: [{lexeme: pršať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
+      reverse: Dominik vie, že prší
+  translations:
+    en: Dominik knows [that ]it('s| is) raining.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv08.103
   node: sk.cv08.seasons
   gate: true
   forms:
@@ -1584,7 +1489,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv08.111
+- id: s.cv08.104
   node: sk.cv08.seasons
   gate: true
   tags:
@@ -1601,7 +1506,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv08.112
+- id: s.cv08.105
   node: sk.cv08.seasons
   gate: true
   forms:
@@ -1616,7 +1521,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv08.113
+- id: s.cv08.106
   node: sk.cv08.seasons
   gate: true
   forms:
@@ -1630,7 +1535,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv08.114
+- id: s.cv08.107
   node: sk.cv08.seasons
   gate: true
   forms:
@@ -1643,7 +1548,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv08.115
+- id: s.cv08.108
   node: sk.cv08.seasons
   gate: true
   tags:
@@ -1659,7 +1564,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv08.119
+- id: s.cv08.112
   node: sk.cv08.seasons
   gate: true
   forms:
@@ -1673,7 +1578,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv08.120
+- id: s.cv08.113
   node: sk.cv08.seasons
   gate: true
   forms:
@@ -1687,7 +1592,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv08.121
+- id: s.cv08.114
   node: sk.cv08.seasons
   gate: true
   forms:
@@ -1701,7 +1606,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv08.122
+- id: s.cv08.115
   node: sk.cv08.seasons
   gate: true
   forms:
@@ -1712,6 +1617,265 @@ sentences:
       reverse: Dedko sa bojí zimy
   translations:
     en: Grandpa is afraid of the winter.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv08.116
+  node: sk.cv08.weather
+  forms:
+    sk-Latn/standard:
+      text: Dedko zmúdrel.
+      tokens: [{surface: Dedko, lexemes: [{lexeme: dedko, base: true}, {lexeme: nom.sg}]}, {surface: zmúdrel, lexemes: [{lexeme: zmúdrieť, surface: zmúdr, base: true}, {lexeme: pst.m, surface: el}]}]
+      reverse: Dedko zmúdrel
+  translations:
+    en: (Grandpa|Grandad) has (grown wiser|come to his senses|wised up).
+  provenance:
+    author: llm:claude@sk-lessons-366
+    status: draft
+- id: s.cv08.117
+  node: sk.cv08.weather
+  forms:
+    sk-Latn/standard:
+      text: V zime je mráz.
+      tokens: [{surface: V, lexeme: v}, {surface: zime, lexemes: [{lexeme: zima, base: true}, {lexeme: loc.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mráz,
+          lexemes: [{lexeme: mráz, base: true}, {lexeme: nom.sg}]}]
+      reverse: |-
+        V zime je mráz
+        Mráz je v zime
+  translations:
+    en: In (the )?winter there is frost.
+  provenance:
+    author: llm:claude@sk-lessons-366
+    status: draft
+- id: s.cv08.118
+  node: sk.cv08.trip
+  forms:
+    sk-Latn/standard:
+      text: Babka veľa cestovala.
+      tokens: [{surface: Babka, lexemes: [{lexeme: babka, base: true}, {lexeme: nom.sg}]}, {surface: veľa, lexeme: veľa}, {surface: cestovala, lexemes: [{lexeme: cestovať, base: true}, {lexeme: pst.f}]}]
+      reverse: Babka veľa cestovala
+  translations:
+    en: (Grandma|Granny) travelled a lot.
+  provenance:
+    author: llm:claude@sk-lessons-366
+    status: draft
+- id: s.cv08.119
+  node: sk.cv08.seasons
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Zmúdrej, Samko!
+      tokens: [{surface: Zmúdrej, lexemes: [{lexeme: zmúdrieť, surface: Zmúdr, base: true}, {lexeme: imp.2sg, surface: ej}]}, {surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}]
+      reverse: Zmúdrej, Samko
+  translations:
+    en: (Wise up|Come to your senses), Samko!
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv08.120
+  node: sk.cv08.seasons
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    sk-Latn/standard:
+      text: Zmúdrej, prosím!
+      tokens: [{surface: Zmúdrej, lexemes: [{lexeme: zmúdrieť, surface: Zmúdr, base: true}, {lexeme: imp.2sg, surface: ej}]}, {surface: prosím, lexemes: [{lexeme: prosiť, base: true}, {lexeme: pres}, {
+              lexeme: 1sg}]}]
+      reverse: Zmúdrej, prosím
+  translations:
+    en: (Wise up|Come to your senses), please!
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv08.121
+  node: sk.cv08.seasons
+  gate: true
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    sk-Latn/standard:
+      text: Zmúdrejte!
+      tokens: [{surface: Zmúdrejte, lexemes: [{lexeme: zmúdrieť, surface: Zmúdr, base: true}, {lexeme: imp.2pl, surface: ejte}]}]
+      reverse: Zmúdrejte
+  translations:
+    en: (Wise up|Come to your senses)!
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv08.122
+  node: sk.cv08.seasons
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Zmúdrejte, Lucka a Samko!
+      tokens: [{surface: Zmúdrejte, lexemes: [{lexeme: zmúdrieť, surface: Zmúdr, base: true}, {lexeme: imp.2pl, surface: ejte}]}, {surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]},
+        {surface: a, lexeme: a}, {surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}]
+      reverse: Zmúdrejte, Lucka a Samko
+  translations:
+    en: (Wise up|Come to your senses), Lucka and Samko!
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv08.123
+  node: sk.cv08.seasons
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Zmúdrejme, prosím!
+      tokens: [{surface: Zmúdrejme, lexemes: [{lexeme: zmúdrieť, surface: Zmúdr, base: true}, {lexeme: imp.1pl, surface: ejme}]}, {surface: prosím, lexemes: [{lexeme: prosiť, base: true}, {lexeme: pres},
+            {lexeme: 1sg}]}]
+      reverse: Zmúdrejme, prosím
+  translations:
+    en: Let's (wise up|come to our senses), please!
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv08.124
+  node: sk.cv08.seasons
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Zmúdrejme aj my!
+      tokens: [{surface: Zmúdrejme, lexemes: [{lexeme: zmúdrieť, surface: Zmúdr, base: true}, {lexeme: imp.1pl, surface: ejme}]}, {surface: aj, lexeme: aj}, {surface: my, lexemes: [{lexeme: my, base: true},
+            {lexeme: nom}]}]
+      reverse: |-
+        Zmúdrejme aj my
+        Zmúdrejme aj
+  translations:
+    en: Let's (wise up|come to our senses) too!
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv08.126
+  node: sk.cv08.seasons
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Jeseň je krásna.
+      tokens: [{surface: Jeseň, lexemes: [{lexeme: jeseň, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: krásna, lexemes: [
+            {lexeme: krásny, surface: krásn, base: true}, {lexeme: fem}, {lexeme: nom.sg, surface: a}]}]
+      reverse: Jeseň je krásna
+  translations:
+    en: (The )?autumn is beautiful.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv08.127
+  node: sk.cv08.seasons
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Samko je doma s dedkami.
+      tokens: [{surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: doma, lexeme: doma},
+        {surface: s, lexeme: s}, {surface: dedkami, lexemes: [{lexeme: dedko, surface: dedk, base: true}, {lexeme: ins.pl, surface: ami}]}]
+      reverse: Samko je doma s dedkami
+  translations:
+    en: Samko is (at home|home) with (his )?(grandpas|grandfathers).
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv08.128
+  node: sk.cv08.seasons
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Lucka ide s dedkami do parku.
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: ide, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: s, lexeme: s}, {
+          surface: dedkami, lexemes: [{lexeme: dedko, surface: dedk, base: true}, {lexeme: ins.pl, surface: ami}]}, {surface: do, lexeme: do}, {surface: parku, lexemes: [{lexeme: park, surface: park, base: true},
+            {lexeme: gen.sg, surface: u}]}]
+      reverse: Lucka ide s dedkami do parku
+  translations:
+    en: Lucka is going to the park with (her )?(grandpas|grandfathers).
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv08.129
+  node: sk.cv08.seasons
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Cestujeme vlakom.
+      tokens: [{surface: Cestujeme, lexemes: [{lexeme: cestovať, surface: Cestuj, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: eme}]}, {surface: vlakom, lexemes: [{lexeme: vlak, base: true}, {lexeme: ins.sg}]}]
+      reverse: Cestujeme vlakom
+  translations:
+    en: We('re| are)? (travel|travelling|going) by train.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv08.130
+  node: sk.cv08.seasons
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Lucka rada cestuje.
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: rada, lexemes: [{lexeme: rád, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: cestuje, lexemes: [
+            {lexeme: cestovať, surface: cestuj, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: e}]}]
+      reverse: Lucka rada cestuje
+  translations:
+    en: Lucka likes (to travel|travelling).
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv08.131
+  node: sk.cv08.seasons
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: V zime sú tu mrazy.
+      tokens: [{surface: V, lexeme: v}, {surface: zime, lexemes: [{lexeme: zima, base: true}, {lexeme: loc.sg}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: tu,
+          lexeme: tu}, {surface: mrazy, lexemes: [{lexeme: mráz, surface: mraz, base: true}, {lexeme: nom.pl, surface: y}]}]
+      reverse: V zime sú tu mrazy
+  translations:
+    en: In (the )?winter there are frosts here.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv08.132
+  node: sk.cv08.seasons
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Bojím sa mrazu.
+      tokens: [{surface: Bojím, lexemes: [{lexeme: báť-sa, surface: Boj, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: ím}]}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}, {surface: mrazu,
+          lexemes: [{lexeme: mráz, surface: mraz, base: true}, {lexeme: gen.sg, surface: u}]}]
+      reverse: Bojím sa mrazu
+  translations:
+    en: I('m| am) afraid of (the )?frost.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv08.134
+  node: sk.cv08.seasons
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Babka a dedko sa boja mrazu.
+      tokens: [{surface: Babka, lexemes: [{lexeme: babka, base: true}, {lexeme: nom.sg}]}, {surface: a, lexeme: a}, {surface: dedko, lexemes: [{lexeme: dedko, base: true}, {lexeme: nom.sg}]}, {surface: sa,
+          lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}, {surface: boja, lexemes: [{lexeme: báť-sa, surface: boj, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: a}]}, {surface: mrazu, lexemes: [
+            {lexeme: mráz, surface: mraz, base: true}, {lexeme: gen.sg, surface: u}]}]
+      reverse: Babka a dedko sa boja mrazu
+  translations:
+    en: (Grandma|Granny) and (Grandpa|Grandad) are afraid of (the )?frost.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv08.135
+  node: sk.cv08.seasons
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    sk-Latn/standard:
+      text: Čo vieš o počasí?
+      tokens: [{surface: Čo, lexemes: [{lexeme: čo, base: true}, {lexeme: acc}]}, {surface: vieš, lexemes: [{lexeme: vedieť, surface: vie, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: š}]}, {surface: o,
+          lexeme: o}, {surface: počasí, lexemes: [{lexeme: počasie, surface: počas, base: true}, {lexeme: loc.sg, surface: í}]}]
+      reverse: Čo vieš o počasí
+  translations:
+    en: What do you know about the weather?
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft

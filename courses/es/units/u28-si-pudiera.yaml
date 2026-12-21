@@ -100,7 +100,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Si yo fuera rico, le compraría una casa a Abuela.
-      tokens: [{surface: Si, lexeme: si}, {surface: yo, lexeme: yo}, {surface: fuera, lexemes: [{lexeme: ser, base: true}, {lexeme: subj.impf}, {lexeme: sg.verb}]}, {surface: rico, lexemes: [{lexeme: rico, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: le, lexeme: le}, {surface: compraría, lexemes: [{lexeme: comprar, base: true}, {lexeme: cond}, {lexeme: sg.verb}]}, {surface: una, lexemes: [{lexeme: un, base: true, n: 7, head: 8, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: casa, lexemes: [{lexeme: casa, base: true, n: 8}, {lexeme: sg}]}, {surface: a, lexeme: a, n: 9, head: 10, rel: case}, {surface: Abuela, lexemes: [{lexeme: abuela, base: true, n: 10}, {lexeme: sg}]}]
+      tokens: [{surface: Si, lexeme: si}, {surface: yo, lexeme: yo}, {surface: fuera, lexemes: [{lexeme: ser, base: true, n: 3}, {lexeme: subj.impf}, {lexeme: sg.verb}]}, {surface: rico, lexemes: [{lexeme: rico, base: true, n: 4, head: 3, rel: xcomp}, {lexeme: masc}, {lexeme: sg}]}, {surface: le, lexeme: le}, {surface: compraría, lexemes: [{lexeme: comprar, base: true}, {lexeme: cond}, {lexeme: sg.verb}]}, {surface: una, lexemes: [{lexeme: un, base: true, n: 7, head: 8, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: casa, lexemes: [{lexeme: casa, base: true, n: 8}, {lexeme: sg}]}, {surface: a, lexeme: a, n: 9, head: 10, rel: case}, {surface: Abuela, lexemes: [{lexeme: abuela, base: true, n: 10}, {lexeme: sg}]}]
       reverse: |-
         Si [yo] (fuera|fuese) rico (le compraría|compraría) una casa a (Abuela|la abuela|mi abuela)
         (Le compraría|Compraría) una casa a (Abuela|la abuela|mi abuela) si [yo] (fuera|fuese) rico
@@ -152,7 +152,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo estoy viejo, pero si pudiera, volvería a Matanzas.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: estoy, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: viejo, lexemes: [{lexeme: viejo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: pero, lexeme: pero}, {surface: si, lexeme: si}, {surface: pudiera, lexemes: [{lexeme: poder, base: true}, {lexeme: subj.impf}, {lexeme: sg.verb}]}, {surface: volvería, lexemes: [{lexeme: volver, base: true}, {lexeme: cond}, {lexeme: sg.verb}]}, {surface: a, lexeme: a, n: 8, head: 9, rel: case}, {surface: Matanzas, lexeme: matanzas, n: 9}]
+      tokens: [{surface: Yo, lexeme: yo}, {surface: estoy, lexemes: [{lexeme: estar, base: true, n: 2}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: viejo, lexemes: [{lexeme: viejo, base: true, n: 3, head: 2, rel: xcomp}, {lexeme: masc}, {lexeme: sg}]}, {surface: pero, lexeme: pero}, {surface: si, lexeme: si}, {surface: pudiera, lexemes: [{lexeme: poder, base: true}, {lexeme: subj.impf}, {lexeme: sg.verb}]}, {surface: volvería, lexemes: [{lexeme: volver, base: true}, {lexeme: cond}, {lexeme: sg.verb}]}, {surface: a, lexeme: a, n: 8, head: 9, rel: case}, {surface: Matanzas, lexeme: matanzas, n: 9}]
       reverse: '[Yo] estoy (viejo|mayor) pero si (pudiera|pudiese) (volvería|regresaría) a Matanzas'
   translations:
     en: (I'm|I am) old, but if I could, (I'd|I would) (go back|return) to Matanzas.
@@ -192,7 +192,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Si yo fuera rica, abriría un paladar con Marisol.
-      tokens: [{surface: Si, lexeme: si}, {surface: yo, lexeme: yo}, {surface: fuera, lexemes: [{lexeme: ser, base: true}, {lexeme: subj.impf}, {lexeme: sg.verb}]}, {surface: rica, lexemes: [{lexeme: rico, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abriría, lexemes: [{lexeme: abrir, base: true}, {lexeme: cond}, {lexeme: sg.verb}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 6, head: 7, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: paladar, lexemes: [{lexeme: paladar, base: true, n: 7}, {lexeme: sg}]}, {surface: con, lexeme: con, n: 8, head: 9, rel: case}, {surface: Marisol, lexeme: marisol, n: 9}]
+      tokens: [{surface: Si, lexeme: si}, {surface: yo, lexeme: yo}, {surface: fuera, lexemes: [{lexeme: ser, base: true, n: 3}, {lexeme: subj.impf}, {lexeme: sg.verb}]}, {surface: rica, lexemes: [{lexeme: rico, base: true, n: 4, head: 3, rel: xcomp}, {lexeme: fem}, {lexeme: sg}]}, {surface: abriría, lexemes: [{lexeme: abrir, base: true}, {lexeme: cond}, {lexeme: sg.verb}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 6, head: 7, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: paladar, lexemes: [{lexeme: paladar, base: true, n: 7}, {lexeme: sg}]}, {surface: con, lexeme: con, n: 8, head: 9, rel: case}, {surface: Marisol, lexeme: marisol, n: 9}]
       reverse: |-
         Si [yo] (fuera|fuese) rica (abriría|pondría) un paladar con (Marisol|mi hija)
         (Abriría|Pondría) un paladar con (Marisol|mi hija) si [yo] (fuera|fuese) rica

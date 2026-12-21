@@ -13,7 +13,7 @@ import { answer, expectRightAndContinue, freshIds, historyBefore, loadCourse, pl
 
 const NOW = new Date("2026-05-12T09:00:00Z");
 const SEED = 11;
-const ZWNJ = "‌";
+const ZWNJ = "\u200c";
 
 interface Found {
   readonly node: string;

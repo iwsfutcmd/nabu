@@ -232,6 +232,7 @@ def build(
                 if release:
                     from nabu.compiler.release import release as release_of
 
+                    full = compiled
                     compiled, report = release_of(compiled)
                     if not compiled.units:
                         typer.echo(f"✗ {course}: nothing reviewed yet, so no release", err=True)
@@ -240,11 +241,26 @@ def build(
                     kept = ", ".join(f"{v} {k}" for k, v in sorted(report.kept.items()))
                     dropped = ", ".join(f"{v} {k}" for k, v in sorted(report.dropped.items()) if v)
                     typer.echo(f"  release: kept {kept}; left out {dropped or 'nothing'}")
+                    lexical = sum(
+                        1 for u in full.units for c in u.composed or [] if c.swap.kind == "lexical"
+                    )
+                    if lexical and not report.lexical:
+                        from nabu.review import MIN_LEXICAL_SAMPLE
+
+                        why = (
+                            f"{len(report.rejected)} rejected sentences still compose as they "
+                            f"were read: {', '.join(report.rejected)}"
+                            if report.rejected
+                            else f"composed-review.yaml signs off {report.signed} of the "
+                            f"{MIN_LEXICAL_SAMPLE} lexical swaps needed (`nabu review sample "
+                            "--top-up`)"
+                        )
+                        typer.echo(f"  release: no lexical swap, since {why}", err=True)
                     if report.stale:
                         typer.echo(
-                            "  release: no lexical swap, since composed-review.yaml names "
-                            f"{len(report.stale)} composed sentences not composed as they were "
-                            f"read: {', '.join(report.stale)}",
+                            f"  release: {len(report.stale)} composed sentences in "
+                            "composed-review.yaml no longer compose as they were read, so do "
+                            f"not count: {', '.join(report.stale)}",
                             err=True,
                         )
                 manifest = write_bundle(
@@ -439,6 +455,13 @@ def readings_command(
     check: Annotated[
         bool, typer.Option("--check", help="Change nothing; fail if a unit is not up to date.")
     ] = False,
+    fill: Annotated[
+        bool,
+        typer.Option(
+            "--fill",
+            help="Only tokens with no reading yet, as the scheme's `stressed` plug-in reads them.",
+        ),
+    ] = False,
 ) -> None:
     """Pin every token's reading in a scheme spelled from its lexical form (fa's transcription).
 
@@ -446,6 +469,12 @@ def readings_command(
     scheme as a reading layer gets, in its `readings`, what that orthography spells from the form
     the rules give the token (the compiler's token check; core-cli spells it). After a change to a
     form, a rule or the spelling, run it again: the compiler reports a stale one (`form.reading`).
+
+    `--fill` (a scheme with a `stressed` plug-in: hbo's tiberian, #341): each token with no reading
+    in the scheme yet gets one read off its written word, its stress where the rules put it
+    (core-cli `stress-from-end` on the token's form); a pinned reading is kept, and a token in a
+    context of its own (pause, nesiga) is left to the text. Run it after `nabu gates build`, then
+    review.
     """
     from nabu.analyzers import analyzers_by_tool
     from nabu.compiler import compile_course, load_profiles
@@ -475,7 +504,7 @@ def readings_command(
             typer.echo(f"✗ {course} does not compile, or its language has no rules", err=True)
             raise typer.Exit(code=1)
         try:
-            files = rewrite_course(course, scheme, compiled.tokens, profiles, cli)
+            files = rewrite_course(course, scheme, compiled.tokens, profiles, cli, fill)
         except ValueError as e:
             typer.echo(f"✗ {course}: {e}", err=True)
             raise typer.Exit(code=1) from e

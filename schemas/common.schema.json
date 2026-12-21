@@ -214,10 +214,18 @@
     },
     "Drop": {
       "title": "Drop",
-      "description": "In a phrase, the word may be left out where its host still marks one of its values (pro-drop: chg's subject pronoun beside a verb or a copula that says its person, Schluessel 2018 S 4.3.3; never beside a predicate that marks nothing: män bay). Read by core `phraseVariants`, the accept sets' variants. With `where`, only where the word has those values, or those of one of a list of them (mr: a personal pronoun, or the distal तो, ती, ते, Dhongade & Wali 2009 §3.2.1.3, §6.4; never the proximal हा, which says this one); with `at`, only where it stands on that side of its host (bar: du and es after their verb, whose -sch and -ts say the person, Weiß 1998 pp. 116–133; never i, er, sie, and never a du before its verb, which would be topic drop, pp. 58–60); with `notBefore`, never where the word after it has all the values of one of them (sk: never before the reflexive sa or si or the conditional's by, which stand second and would open the clause: ja sa volám, never sa volám; on by chcel, never by chcel).",
+      "description": "In a phrase, the word may be left out where its host still marks one of its values (pro-drop: chg's subject pronoun beside a verb or a copula that says its person, Schluessel 2018 S 4.3.3; never beside a predicate that marks nothing: män bay). Read by core `phraseVariants`, the accept sets' variants. With `where`, only where the word has those values, or those of one of a list of them (mr: a personal pronoun, or the distal तो, ती, ते, Dhongade & Wali 2009 §3.2.1.3, §6.4; never the proximal हा, which says this one); with `at`, only where it stands on that side of its host (bar: du and es after their verb, whose -sch and -ts say the person, Weiß 1998 pp. 116–133; never i, er, sie, and never a du before its verb, which would be topic drop, pp. 58–60); with `notBefore`, never where the word after it has all the values of one of them (sk: never before the reflexive sa or si or the conditional's by, which stand second and would open the clause: ja sa volám, never sa volám; on by chcel, never by chcel), or the relation named by its `rel` (sk: never before the past auxiliary, `aux`: ja som bol, never som bol; the copula som, `cop` or unstated, may open a clause: som doma).",
       "oneOf": [
         { "const": true },
-        { "type": "object", "minProperties": 1, "additionalProperties": false, "properties": { "where": { "oneOf": [{ "$ref": "#/$defs/UdFeatures" }, { "type": "array", "minItems": 2, "items": { "$ref": "#/$defs/UdFeatures" } }] }, "at": { "enum": ["before", "after"] }, "notBefore": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/UdFeatures" } } } }
+        { "type": "object", "minProperties": 1, "additionalProperties": false, "properties": { "where": { "oneOf": [{ "$ref": "#/$defs/UdFeatures" }, { "type": "array", "minItems": 2, "items": { "$ref": "#/$defs/UdFeatures" } }] }, "at": { "enum": ["before", "after"] }, "notBefore": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/DropBefore" } } } }
+      ]
+    },
+    "DropBefore": {
+      "title": "DropBefore",
+      "description": "Of a `drop`'s `notBefore`, what the word after it has: its values (UD features, all of them), or its Universal Dependencies relation to its own head (`rel`, as its token states it). sk: {Reflex: 'Yes'} for sa and si, {rel: aux} for the past auxiliary som, si, sme, ste, whose values are the copula's (#251).",
+      "oneOf": [
+        { "$ref": "#/$defs/UdFeatures" },
+        { "type": "object", "required": ["rel"], "additionalProperties": false, "properties": { "rel": { "$ref": "#/$defs/UdRelation" } } }
       ]
     },
     "Marks": {
@@ -287,7 +295,10 @@
               "lacks": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string" } },
               "complete": { "const": true },
               "rel": { "$ref": "#/$defs/UdRelation" },
+              "controller": { "$ref": "#/$defs/UdRelation" },
               "agrees": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "pattern": "^[A-Z][A-Za-z0-9]*(\\[[a-z0-9]+\\])?$" } },
+              "semantic": { "$ref": "#/$defs/Slug" },
+              "notSemantic": { "$ref": "#/$defs/Slug" },
               "as": { "$ref": "#/$defs/UdFeatures" },
               "listed": { "enum": ["classifiers"] },
               "brings": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "pattern": "^[A-Z][A-Za-z0-9]*(\\[[a-z0-9]+\\])?$" } },
@@ -300,7 +311,10 @@
           }
         },
         "rel": { "description": "In a phrase (ADR 0158 carried to phrases), the relation it merges onto its head by (a token's `rel`): the host is then that word's phrase, read as a word's values are, and these conditions are read off it. Without it, the host is the word of its base.", "$ref": "#/$defs/UdRelation" },
+        "controller": { "description": "In a phrase, with `rel`: the relation of its head's dependent whose phrase its `has`, `lacks`, `needs` and `agrees` are read off, in place of its head's (ADR 0187, Proposed: UD's controlled subject, an `xcomp` said of its head's `nsubj`; sk's predicate noun takes its subject's number, never the verb's, so a polite vy, Polite=Form, takes a singular: vy ste brat). Where the head has no such dependent (a subject left out), they are read off its head, which marks the dependent's values.", "$ref": "#/$defs/UdRelation" },
         "agrees": { "description": "In a phrase, features it has as its host's phrase has them (agreement: arb's adjective takes its noun's gender, number, case and definiteness). The lexemes that bring them are found as a word's are (`mergeFor`); one its token lists must be among them.", "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "pattern": "^[A-Z][A-Za-z0-9]*(\\[[a-z0-9]+\\])?$" } },
+        "semantic": { "description": "In a phrase, only a word whose own base is of this semantic class (its lexicon `semantic`, language.yaml `semanticClasses`, ADR 0186): read off the word that merges, never its host (the owner on #453, 2026-12-20: es familia and sk rodina, nouns of the semantic class `group`, keep their own number as a predicate). Another word is refused this host.", "$ref": "#/$defs/Slug" },
+        "notSemantic": { "description": "In a phrase, only a word whose own base is not of this semantic class (`semantic`, the other way): sk's predicate noun takes its subject's number unless it is a group noun (sme bratia, but sme rodina).", "$ref": "#/$defs/Slug" },
         "listed": { "description": "In a phrase, the host's base lists this word's base under this key of its lexicon entry (government by lexeme, the owner on #97: a yue classifier merges onto a noun that lists it under `classifiers`). Another word is refused.", "enum": ["classifiers"] },
         "as": { "description": "In a phrase, values it has on this host (government: arb's owner is genitive; a plural that names no person takes a feminine singular adjective).", "$ref": "#/$defs/UdFeatures" },
         "brings": { "description": "Features whose value it brings onto its host's phrase, its own phrase's value (a word) or its own (a lexeme): arb's owner, word or pronoun suffix, brings its definiteness onto the construct. What a phrase is brought stands outside its head word's own value.", "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "pattern": "^[A-Z][A-Za-z0-9]*(\\[[a-z0-9]+\\])?$" } },

@@ -26,7 +26,6 @@ lexemes:
   - {form: iéramos, after: {feats: {Mood: Sub, Tense: Imp}}, base: {endsIn: '[eií]r'}}  # REVIEW: rule:es-er|subj-impf-1pl, rule:es-ir|subj-impf-1pl
   - {form: emos, after: {feats: {Mood: Imp}}, base: {ends: ar}}  # REVIEW: rule:es-ar|imp-1pl
   - {form: amos, after: {feats: {Mood: Imp}}, base: {endsIn: '[eií]r'}}  # REVIEW: rule:es-er|imp-1pl, rule:es-ir|imp-1pl
-  - {form: '', after: {pos: VERB}}  # REVIEW: rule:es-impersonal: nothing (hay)
 - id: lexeme:1sg
   realises: {Number: Sing, Person: '1'}
   'on': {at: after, pos: [VERB, AUX], has: {VerbForm: Fin}, outside: [Polarity]}
@@ -39,7 +38,6 @@ lexemes:
   - {form: í, after: {feats: {Mood: Ind, Tense: Past}}, base: {endsIn: '[eií]r'}}  # REVIEW: rule:es-er|pret-1sg, rule:es-ir|pret-1sg
   - {form: é, after: {feats: {Mood: Ind, Tense: Fut}}, base: {endsIn: '[aeií]r'}}  # REVIEW: rule:es-ar|fut-1sg, rule:es-er|fut-1sg, rule:es-ir|fut-1sg
   - {none: true, after: {feats: {Mood: Imp}}, base: {endsIn: '[aeií]r'}}  # REVIEW: rule:es-ar: none, rule:es-er: none, rule:es-ir: none
-  - {form: '', after: {pos: VERB}}  # REVIEW: rule:es-impersonal: nothing (hay)
 - id: lexeme:2pl
   realises: {Number: Plur, Person: '2'}
   'on': {at: after, pos: [VERB, AUX], has: {VerbForm: Fin}, outside: [Polarity]}
@@ -64,7 +62,6 @@ lexemes:
   - {form: e, after: {feats: {Mood: Imp, Polarity: Neg}}, base: {ends: ar}}  # REVIEW: rule:es-ar|imp-neg
   - {form: a, after: {feats: {Mood: Imp, Polarity: Neg}}, base: {endsIn: '[eií]r'}}  # REVIEW: rule:es-er|imp-neg, rule:es-ir|imp-neg
   - {none: true, after: {feats: {Mood: Imp}}, base: {endsIn: '[aeií]r'}}  # REVIEW: rule:es-ar: none, rule:es-er: none, rule:es-ir: none
-  - {form: '', after: {pos: VERB}}  # REVIEW: rule:es-impersonal: nothing (hay)
 - id: lexeme:2sg
   realises: {Number: Sing, Person: '2'}
   'on': {at: after, pos: [VERB, AUX], has: {VerbForm: Fin}, outside: [Polarity]}
@@ -89,7 +86,6 @@ lexemes:
   - {form: as, after: {feats: {Mood: Imp, Polarity: Neg}}, base: {endsIn: '[eií]r'}}  # REVIEW: rule:es-er|imp-neg-2sg, rule:es-ir|imp-neg-2sg
   - {form: a, after: {feats: {Mood: Imp}}, base: {ends: ar}}  # REVIEW: rule:es-ar|imp-2sg
   - {form: e, after: {feats: {Mood: Imp}}, base: {endsIn: '[eií]r'}}  # REVIEW: rule:es-er|imp-2sg, rule:es-ir|imp-2sg
-  - {form: '', after: {pos: VERB}}  # REVIEW: rule:es-impersonal: nothing (hay)
 - id: lexeme:3pl
   realises: {Number: Plur, Person: '3'}
   'on': {at: after, pos: [VERB, AUX], has: {VerbForm: Fin}, outside: [Polarity]}
@@ -112,7 +108,6 @@ lexemes:
   - {form: ieran, after: {feats: {Mood: Sub, Tense: Imp}}, base: {endsIn: '[eií]r'}}  # REVIEW: rule:es-er|subj-impf-3pl, rule:es-ir|subj-impf-3pl
   - {form: en, after: {feats: {Mood: Imp}}, base: {ends: ar}}  # REVIEW: rule:es-ar|imp-3pl
   - {form: an, after: {feats: {Mood: Imp}}, base: {endsIn: '[eií]r'}}  # REVIEW: rule:es-er|imp-3pl, rule:es-ir|imp-3pl
-  - {form: '', after: {pos: VERB}}  # REVIEW: rule:es-impersonal: nothing (hay)
 - id: lexeme:3sg
   realises: {Number: Sing, Person: '3'}
   'on': {at: after, pos: [VERB, AUX], has: {VerbForm: Fin}, outside: [Polarity]}
@@ -981,6 +976,7 @@ lexemes:
 - id: lexeme:club
   pos: NOUN
   feats: {Gender: Masc}
+  semantic: [group]  # REVIEW (#453)
   gloss: {en: club}
   form: club
 - id: lexeme:cobrar
@@ -1809,6 +1805,7 @@ lexemes:
   form: factoría
 - id: lexeme:familia
   pos: NOUN
+  semantic: [group]  # REVIEW (#453)
   gloss: {en: family}
   notes: {en: 'La familia, mi familia. Relatives are familiares or parientes.'}
   form: familia
@@ -1950,6 +1947,7 @@ lexemes:
 - id: lexeme:gente
   pos: NOUN
   feats: {Gender: Fem}
+  semantic: [group]  # REVIEW (#453)
   gloss: {en: people}
   notes: {en: 'Singular in Spanish: la gente baila, la gente bailaba. La gente bailaban is a common slip. Mucha gente: a lot of people.'}
   form: gente
@@ -2086,6 +2084,7 @@ lexemes:
 - id: lexeme:hay
   pos: VERB
   citation: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}  # haber's impersonal present, never an infinitive (its infinitive is haber: va a haber)
+  cells: [{Number: Sing, Person: '3'}]  # REVIEW (#368, the owner 2026-12-20: a defective paradigm): impersonal, its third person singular only (hay, habrá; había listed)
   gloss: {en: there is; there are}
   notes: {en: 'One form for both: hay un ventilador, hay dos cuartos. It sounds like ay (oh!), and close to ahí (there): three spellings to keep apart.'}
   form: hay
@@ -3611,6 +3610,7 @@ lexemes:
   form: propio
 - id: lexeme:pueblo
   pos: NOUN
+  semantic: [group]  # REVIEW (#453)
   gloss: {en: town; village; people}
   notes: {en: 'Mi pueblo: my home town. It is also a people: el pueblo cubano.'}
   form: pueblo
@@ -4068,7 +4068,6 @@ lexemes:
   - {form: e, after: {feats: {Mood: Imp, Polarity: Neg}}, base: {ends: ar}}  # REVIEW: rule:es-ar|imp-neg
   - {form: a, after: {feats: {Mood: Imp, Polarity: Neg}}, base: {endsIn: '[eií]r'}}  # REVIEW: rule:es-er|imp-neg, rule:es-ir|imp-neg
   - {none: true, after: {feats: {Mood: Imp}}, base: {endsIn: '[aeií]r'}}  # REVIEW: rule:es-ar: none, rule:es-er: none, rule:es-ir: none
-  - {form: '', after: {pos: VERB}}  # REVIEW: rule:es-impersonal: nothing (hay)
 - id: lexeme:shopping
   pos: NOUN
   feats: {Gender: Fem}

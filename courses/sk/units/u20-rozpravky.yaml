@@ -26,7 +26,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Ľudia mu rozprávali rozprávky.
-      tokens: [{surface: Ľudia, lexemes: [{lexeme: človek, base: true}, {lexeme: nom.pl}]}, {surface: mu, lexemes: [{lexeme: 'on', base: true, feats: {Animacy: Anim, Number: Sing}}, {lexeme: dat}]}, {surface: rozprávali, lexemes: [{lexeme: rozprávať, base: true}, {lexeme: pst.pl}]}, {surface: rozprávky, lexemes: [{lexeme: rozprávka, base: true}, {lexeme: acc.pl}]}]
+      tokens: [{surface: Ľudia, lexemes: [{lexeme: človek, base: true}, {lexeme: nom.pl}]}, {surface: mu, lexemes: [{lexeme: 'on', base: true, feats: {Animacy: Anim, Number: Sing, Variant: Short}}, {lexeme: dat}]}, {surface: rozprávali, lexemes: [{lexeme: rozprávať, base: true}, {lexeme: pst.pl}]}, {surface: rozprávky, lexemes: [{lexeme: rozprávka, base: true}, {lexeme: acc.pl}]}]
       reverse: Ľudia mu rozprávali rozprávky
   translations:
     en: People told him (fairy tales|tales|stories).
@@ -35,7 +35,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Babka mi rozprávala rozprávky.
-      tokens: [{surface: Babka, lexemes: [{lexeme: babka, base: true}, {lexeme: nom.sg}]}, {surface: mi, lexemes: [{lexeme: ja, base: true}, {lexeme: dat}]}, {surface: rozprávala, lexemes: [{lexeme: rozprávať, base: true}, {lexeme: pst.f}]}, {surface: rozprávky, lexemes: [{lexeme: rozprávka, base: true}, {lexeme: acc.pl}]}]
+      tokens: [{surface: Babka, lexemes: [{lexeme: babka, base: true}, {lexeme: nom.sg}]}, {surface: mi, lexemes: [{lexeme: ja, base: true, feats: {Variant: Short}}, {lexeme: dat}]}, {surface: rozprávala, lexemes: [{lexeme: rozprávať, base: true}, {lexeme: pst.f}]}, {surface: rozprávky, lexemes: [{lexeme: rozprávka, base: true}, {lexeme: acc.pl}]}]
       reverse: Babka mi rozprávala rozprávky
   translations:
     en: |-
@@ -152,7 +152,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Nikto nevie, kto ju napísal.
-      tokens: [{surface: Nikto, lexemes: [{lexeme: nikto, base: true}, {lexeme: nom}]}, {surface: nevie, lexemes: [{lexeme: neg}, {lexeme: vedieť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: kto, lexemes: [{lexeme: kto, base: true}, {lexeme: nom}]}, {surface: ju, lexemes: [{lexeme: ona, base: true, feats: {Number: Sing}}, {lexeme: acc}]}, {surface: napísal, lexemes: [{lexeme: napísať, base: true}, {lexeme: pst.m}]}]
+      tokens: [{surface: Nikto, lexemes: [{lexeme: nikto, base: true}, {lexeme: nom}]}, {surface: nevie, lexemes: [{lexeme: neg}, {lexeme: vedieť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: kto, lexemes: [{lexeme: kto, base: true}, {lexeme: nom}]}, {surface: ju, lexemes: [{lexeme: ona, base: true, feats: {Number: Sing, Variant: Short}}, {lexeme: acc}]}, {surface: napísal, lexemes: [{lexeme: napísať, base: true}, {lexeme: pst.m}]}]
       reverse: Nikto nevie kto ju napísal
   translations:
     en: (Nobody|No one) knows who wrote it.
@@ -198,7 +198,20 @@ sentences:
   provenance:
     author: llm:claude@sk-atoms-v1
     status: draft
-- id: s.u20.19
+- id: s.u20.20
+  node: sk.u20.treba
+  forms:
+    sk-Latn/standard:
+      text: Dobšinskí sú doma.
+      tokens: [{surface: Dobšinskí, lexemes: [{lexeme: dobšinský, surface: Dobšinsk, base: true}, {lexeme: nom.pl, surface: í}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]},
+        {surface: doma, lexeme: doma}]
+      reverse: Dobšinskí sú doma
+  translations:
+    en: The Dobšinskýs are (at home|home).
+  provenance:
+    author: llm:claude@sk-lessons-366
+    status: draft
+- id: s.u20.21
   node: sk.u20.treba
   gate: true
   forms:
@@ -213,7 +226,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u20.20
+- id: s.u20.22
   node: sk.u20.treba
   gate: true
   forms:
@@ -227,7 +240,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u20.21
+- id: s.u20.23
   node: sk.u20.treba
   gate: true
   forms:
@@ -241,7 +254,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u20.22
+- id: s.u20.24
   node: sk.u20.treba
   gate: true
   forms:
@@ -255,7 +268,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u20.23
+- id: s.u20.25
   node: sk.u20.treba
   gate: true
   forms:
@@ -269,35 +282,21 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u20.24
-  node: sk.u20.treba
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Idem k Dobšinským.
-      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: k, lexeme: k}, {surface: Dobšinským, lexemes: [{lexeme: dobšinský, surface: Dobšinsk, base: true},
-            {lexeme: dat.pl, surface: ým}]}]
-      reverse: Idem k Dobšinským
-  translations:
-    en: (I'm|I am) going (to|towards) the Dobšinskýs.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.u20.25
-  node: sk.u20.treba
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Vidím Dobšinských.
-      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Dobšinských, lexemes: [{lexeme: dobšinský, surface: Dobšinsk, base: true}, {lexeme: acc.pl,
-              surface: ých}]}]
-      reverse: Vidím Dobšinských
-  translations:
-    en: I (see|can see) the Dobšinskýs.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
 - id: s.u20.26
+  node: sk.u20.treba
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Rozprávajme rozprávku!
+      tokens: [{surface: Rozprávajme, lexemes: [{lexeme: rozprávať, surface: Rozpráv, base: true}, {lexeme: imp.1pl, surface: ajme}]}, {surface: rozprávku, lexemes: [{lexeme: rozprávka, surface: rozprávk,
+              base: true}, {lexeme: acc.sg, surface: u}]}]
+      reverse: Rozprávajme rozprávku
+  translations:
+    en: Let's tell a fairy tale!
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u20.27
   node: sk.u20.treba
   gate: true
   forms:
@@ -310,7 +309,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u20.27
+- id: s.u20.28
   node: sk.u20.treba
   gate: true
   forms:
@@ -324,7 +323,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u20.28
+- id: s.u20.29
   node: sk.u20.treba
   gate: true
   tags:
@@ -340,7 +339,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u20.29
+- id: s.u20.30
   node: sk.u20.treba
   gate: true
   forms:
@@ -354,7 +353,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u20.30
+- id: s.u20.31
   node: sk.u20.treba
   gate: true
   forms:
@@ -368,7 +367,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u20.31
+- id: s.u20.32
   node: sk.u20.treba
   gate: true
   forms:
@@ -382,91 +381,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u20.32
-  node: sk.u20.treba
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Komu ďakuje Lucka?
-      tokens: [{surface: Komu, lexemes: [{lexeme: kto, surface: K, base: true}, {lexeme: dat, surface: omu}]}, {surface: ďakuje, lexemes: [{lexeme: ďakovať, surface: ďakuj, base: true}, {lexeme: pres},
-            {lexeme: 3sg, surface: e}]}, {surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}]
-      reverse: Komu ďakuje Lucka
-  translations:
-    en: Who is Lucka thanking?
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
 - id: s.u20.33
-  node: sk.u20.treba
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Komu ďakuje Samko?
-      tokens: [{surface: Komu, lexemes: [{lexeme: kto, surface: K, base: true}, {lexeme: dat, surface: omu}]}, {surface: ďakuje, lexemes: [{lexeme: ďakovať, surface: ďakuj, base: true}, {lexeme: pres},
-            {lexeme: 3sg, surface: e}]}, {surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}]
-      reverse: Komu ďakuje Samko
-  translations:
-    en: Who is Samko thanking?
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.u20.34
-  node: sk.u20.treba
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Od koho je ten darček?
-      tokens: [{surface: Od, lexeme: od}, {surface: koho, lexemes: [{lexeme: kto, surface: k, base: true}, {lexeme: gen, surface: oho}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres},
-            {lexeme: 3sg}]}, {surface: ten, lexemes: [{lexeme: ten, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}, {surface: darček, lexemes: [{lexeme: darček, base: true}, {lexeme: nom.sg}]}]
-      reverse: Od koho je ten darček
-  translations:
-    en: Who is (that|the) present from?
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.u20.35
-  node: sk.u20.treba
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: S kým ide Lucka?
-      tokens: [{surface: S, lexeme: s}, {surface: kým, lexemes: [{lexeme: kto, surface: k, base: true}, {lexeme: ins, surface: ým}]}, {surface: ide, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres},
-            {lexeme: 3sg}]}, {surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}]
-      reverse: S kým ide Lucka
-  translations:
-    en: Who is Lucka going with?
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.u20.36
-  node: sk.u20.treba
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: S kým ide Samko?
-      tokens: [{surface: S, lexeme: s}, {surface: kým, lexemes: [{lexeme: kto, surface: k, base: true}, {lexeme: ins, surface: ým}]}, {surface: ide, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres},
-            {lexeme: 3sg}]}, {surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}]
-      reverse: S kým ide Samko
-  translations:
-    en: Who is Samko going with?
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.u20.37
-  node: sk.u20.treba
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: S kým ide Simona?
-      tokens: [{surface: S, lexeme: s}, {surface: kým, lexemes: [{lexeme: kto, surface: k, base: true}, {lexeme: ins, surface: ým}]}, {surface: ide, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres},
-            {lexeme: 3sg}]}, {surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}]
-      reverse: S kým ide Simona
-  translations:
-    en: Who is Simona going with?
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.u20.38
   node: sk.u20.treba
   gate: true
   forms:
@@ -480,7 +395,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u20.39
+- id: s.u20.34
   node: sk.u20.treba
   gate: true
   forms:
@@ -494,7 +409,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u20.40
+- id: s.u20.35
   node: sk.u20.treba
   gate: true
   forms:
@@ -508,7 +423,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u20.41
+- id: s.u20.36
   node: sk.u20.treba
   gate: true
   forms:
@@ -522,7 +437,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u20.42
+- id: s.u20.37
   node: sk.u20.treba
   gate: true
   forms:
@@ -536,7 +451,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u20.43
+- id: s.u20.38
   node: sk.u20.treba
   gate: true
   forms:
@@ -550,7 +465,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u20.44
+- id: s.u20.39
   node: sk.u20.treba
   gate: true
   forms:
@@ -564,7 +479,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u20.45
+- id: s.u20.40
   node: sk.u20.treba
   gate: true
   forms:
@@ -578,7 +493,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u20.46
+- id: s.u20.41
   node: sk.u20.treba
   gate: true
   forms:
@@ -592,7 +507,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u20.47
+- id: s.u20.42
   node: sk.u20.treba
   gate: true
   forms:
@@ -606,7 +521,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u20.48
+- id: s.u20.43
   node: sk.u20.treba
   gate: true
   forms:
@@ -620,7 +535,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u20.49
+- id: s.u20.44
   node: sk.u20.treba
   gate: true
   forms:
@@ -634,7 +549,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u20.50
+- id: s.u20.45
   node: sk.u20.treba
   gate: true
   forms:
@@ -648,7 +563,21 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u20.51
+- id: s.u20.46
+  node: sk.u20.treba
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Od koho je ten darček?
+      tokens: [{surface: Od, lexeme: od}, {surface: koho, lexemes: [{lexeme: kto, surface: k, base: true}, {lexeme: gen, surface: oho}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres},
+            {lexeme: 3sg}]}, {surface: ten, lexemes: [{lexeme: ten, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}, {surface: darček, lexemes: [{lexeme: darček, base: true}, {lexeme: nom.sg}]}]
+      reverse: Od koho je ten darček
+  translations:
+    en: Who is (that|the) present from?
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u20.47
   node: sk.u20.treba
   gate: true
   forms:
@@ -661,7 +590,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u20.52
+- id: s.u20.48
   node: sk.u20.treba
   gate: true
   forms:
@@ -675,7 +604,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u20.53
+- id: s.u20.49
   node: sk.u20.treba
   gate: true
   forms:
@@ -688,7 +617,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u20.54
+- id: s.u20.50
   node: sk.u20.treba
   gate: true
   forms:
@@ -702,7 +631,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u20.55
+- id: s.u20.51
   node: sk.u20.treba
   gate: true
   forms:
@@ -716,7 +645,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u20.56
+- id: s.u20.52
   node: sk.u20.treba
   gate: true
   forms:
@@ -730,7 +659,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u20.57
+- id: s.u20.53
   node: sk.u20.treba
   gate: true
   forms:
@@ -744,7 +673,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u20.58
+- id: s.u20.54
   node: sk.u20.treba
   gate: true
   forms:
@@ -759,7 +688,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u20.59
+- id: s.u20.55
   node: sk.u20.treba
   gate: true
   forms:
@@ -773,7 +702,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u20.60
+- id: s.u20.56
   node: sk.u20.treba
   gate: true
   forms:
@@ -787,7 +716,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u20.61
+- id: s.u20.57
   node: sk.u20.treba
   gate: true
   forms:
@@ -801,7 +730,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u20.62
+- id: s.u20.58
   node: sk.u20.treba
   gate: true
   forms:
@@ -812,6 +741,34 @@ sentences:
       reverse: Viem, že otec pije kofolu
   translations:
     en: I know [that ]Dad (drinks|is drinking) Kofola.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u20.59
+  node: sk.u20.treba
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: List je prečítaný.
+      tokens: [{surface: List, lexemes: [{lexeme: list, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: prečítaný, lexemes: [
+            {lexeme: prečítať, base: true}, {lexeme: pass}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}]
+      reverse: List je prečítaný
+  translations:
+    en: The letter (is|has been) read.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u20.60
+  node: sk.u20.treba
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Kniha je už prečítaná.
+      tokens: [{surface: Kniha, lexemes: [{lexeme: kniha, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: už, lexeme: už},
+        {surface: prečítaná, lexemes: [{lexeme: prečítať, base: true}, {lexeme: pass}, {lexeme: fem}, {lexeme: nom.sg}]}]
+      reverse: Kniha je už prečítaná
+  translations:
+    en: The book (is|has been) read already.
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
@@ -851,7 +808,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Kto ju napísal?
-          tokens: [{surface: Kto, lexemes: [{lexeme: kto, base: true}, {lexeme: nom}]}, {surface: ju, lexemes: [{lexeme: ona, base: true, feats: {Number: Sing}}, {lexeme: acc}]}, {surface: napísal, lexemes: [{lexeme: napísať, base: true}, {lexeme: pst.m}]}]
+          tokens: [{surface: Kto, lexemes: [{lexeme: kto, base: true}, {lexeme: nom}]}, {surface: ju, lexemes: [{lexeme: ona, base: true, feats: {Number: Sing, Variant: Short}}, {lexeme: acc}]}, {surface: napísal, lexemes: [{lexeme: napísať, base: true}, {lexeme: pst.m}]}]
       translations:
         en: Who wrote it?
   - line:
@@ -859,7 +816,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Nikto. Ľudia ju rozprávali a Dobšinský ju zapísal.
-          tokens: [{surface: Nikto, lexemes: [{lexeme: nikto, base: true}, {lexeme: nom}]}, {surface: Ľudia, lexemes: [{lexeme: človek, base: true}, {lexeme: nom.pl}]}, {surface: ju, lexemes: [{lexeme: ona, base: true, feats: {Number: Sing}}, {lexeme: acc}]}, {surface: rozprávali, lexemes: [{lexeme: rozprávať, base: true}, {lexeme: pst.pl}]}, {surface: a, lexeme: a}, {surface: Dobšinský, lexemes: [{lexeme: dobšinský, base: true}, {lexeme: nom.sg}]}, {surface: ju, lexemes: [{lexeme: ona, base: true, feats: {Number: Sing}}, {lexeme: acc}]}, {surface: zapísal, lexemes: [{lexeme: zapísať, base: true}, {lexeme: pst.m}]}]
+          tokens: [{surface: Nikto, lexemes: [{lexeme: nikto, base: true}, {lexeme: nom}]}, {surface: Ľudia, lexemes: [{lexeme: človek, base: true}, {lexeme: nom.pl}]}, {surface: ju, lexemes: [{lexeme: ona, base: true, feats: {Number: Sing, Variant: Short}}, {lexeme: acc}]}, {surface: rozprávali, lexemes: [{lexeme: rozprávať, base: true}, {lexeme: pst.pl}]}, {surface: a, lexeme: a}, {surface: Dobšinský, lexemes: [{lexeme: dobšinský, base: true}, {lexeme: nom.sg}]}, {surface: ju, lexemes: [{lexeme: ona, base: true, feats: {Number: Sing, Variant: Short}}, {lexeme: acc}]}, {surface: zapísal, lexemes: [{lexeme: zapísať, base: true}, {lexeme: pst.m}]}]
       translations:
         en: Nobody. People told it, and Dobšinský wrote it down.
   - choose:
@@ -896,7 +853,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Babka, prečítaš mi ju?
-          tokens: [{surface: Babka, lexemes: [{lexeme: babka, base: true}, {lexeme: nom.sg}]}, {surface: prečítaš, lexemes: [{lexeme: prečítať, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: mi, lexemes: [{lexeme: ja, base: true}, {lexeme: dat}]}, {surface: ju, lexemes: [{lexeme: ona, base: true, feats: {Number: Sing}}, {lexeme: acc}]}]
+          tokens: [{surface: Babka, lexemes: [{lexeme: babka, base: true}, {lexeme: nom.sg}]}, {surface: prečítaš, lexemes: [{lexeme: prečítať, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: mi, lexemes: [{lexeme: ja, base: true, feats: {Variant: Short}}, {lexeme: dat}]}, {surface: ju, lexemes: [{lexeme: ona, base: true, feats: {Number: Sing, Variant: Short}}, {lexeme: acc}]}]
       translations:
         en: Grandma, will you read it to me?
   - line:

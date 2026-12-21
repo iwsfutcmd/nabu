@@ -6,7 +6,7 @@ title:
   en: Najlepší The best
 cefr: B1
 nodes:
-- {id: sk.u18.lepsi, kind: lesson, introduces: ['lexeme:cmp', 'lexeme:než']}
+- {id: sk.u18.lepsi, kind: lesson, introduces: ['lexeme:cmp', 'lexeme:než', 'lexeme:tenký']}
 - {id: sk.u18.najlepsi, kind: lesson, introduces: ['lexeme:sup', 'lexeme:rieka', 'lexeme:váh']}
 - {id: sk.u18.strany, kind: lesson, introduces: ['lexeme:sever', 'lexeme:juh', 'lexeme:východ', 'lexeme:západ', 'lexeme:radšej', 'lexeme:ľahký']}
 - {id: sk.u18.story, kind: story}
@@ -722,6 +722,52 @@ sentences:
       reverse: Čie je to kreslo
   translations:
     en: Whose armchair is (that|this)?
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u18.59
+  node: sk.u18.lepsi
+  forms:
+    sk-Latn/standard:
+      text: Táto kniha je tenká.
+      tokens: [{surface: Táto, lexemes: [{lexeme: tento, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: kniha, lexemes: [{lexeme: kniha, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [
+            {lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tenká, lexemes: [{lexeme: tenký, surface: tenk, base: true}, {lexeme: fem}, {lexeme: nom.sg, surface: á}]}]
+      reverse: Táto kniha je tenká
+  translations:
+    en: This book is thin.
+  provenance:
+    author: llm:claude@sk-lessons-366
+    status: draft
+- id: s.u18.60
+  node: sk.u18.strany
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    sk-Latn/standard:
+      text: Tvoja kniha je tenšia.
+      tokens: [{surface: Tvoja, lexemes: [{lexeme: tvoj, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: kniha, lexemes: [{lexeme: kniha, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [
+            {lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tenšia, lexemes: [{lexeme: tenký, surface: ten, base: true}, {lexeme: cmp, surface: š}, {lexeme: fem}, {lexeme: nom.sg,
+              surface: ia}]}]
+      reverse: Tvoja kniha je tenšia
+  translations:
+    en: Your book is thinner.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u18.61
+  node: sk.u18.strany
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Tento chlieb je tenší.
+      tokens: [{surface: Tento, lexemes: [{lexeme: tento, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}, {surface: chlieb, lexemes: [{lexeme: chlieb, base: true}, {lexeme: nom.sg}]}, {
+          surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tenší, lexemes: [{lexeme: tenký, surface: ten, base: true}, {lexeme: cmp, surface: š}, {lexeme: masc},
+            {lexeme: inan}, {lexeme: nom.sg, surface: í}]}]
+      reverse: Tento chlieb je tenší
+  translations:
+    en: This (bread|loaf) is thinner.
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft

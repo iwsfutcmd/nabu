@@ -21,7 +21,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Cuando yo era niño, vivía en Hialeah.
-      tokens: [{surface: Cuando, lexeme: cuando}, {surface: yo, lexeme: yo}, {surface: era, lexemes: [{lexeme: ser, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: niño, lexemes: [{lexeme: niño, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: vivía, lexemes: [{lexeme: vivir, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: en, lexeme: en, n: 6, head: 7, rel: case}, {surface: Hialeah, lexeme: hialeah, n: 7}]
+      tokens: [{surface: Cuando, lexeme: cuando}, {surface: yo, lexeme: yo}, {surface: era, lexemes: [{lexeme: ser, base: true, n: 3}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: niño, lexemes: [{lexeme: niño, base: true, n: 4, head: 3, rel: xcomp}, {lexeme: masc}, {lexeme: sg}]}, {surface: vivía, lexemes: [{lexeme: vivir, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: en, lexeme: en, n: 6, head: 7, rel: case}, {surface: Hialeah, lexeme: hialeah, n: 7}]
       reverse: |-
         Cuando [yo] era (niño|chiquito|pequeño) [yo] vivía en Hialeah
         De (niño|chiquito|pequeño) [yo] vivía en Hialeah
@@ -38,7 +38,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Cuando yo era niña, vivía en Hialeah.
-      tokens: [{surface: Cuando, lexeme: cuando}, {surface: yo, lexeme: yo}, {surface: era, lexemes: [{lexeme: ser, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: niña, lexemes: [{lexeme: niño, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: vivía, lexemes: [{lexeme: vivir, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: en, lexeme: en, n: 6, head: 7, rel: case}, {surface: Hialeah, lexeme: hialeah, n: 7}]
+      tokens: [{surface: Cuando, lexeme: cuando}, {surface: yo, lexeme: yo}, {surface: era, lexemes: [{lexeme: ser, base: true, n: 3}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: niña, lexemes: [{lexeme: niño, base: true, n: 4, head: 3, rel: xcomp}, {lexeme: fem}, {lexeme: sg}]}, {surface: vivía, lexemes: [{lexeme: vivir, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: en, lexeme: en, n: 6, head: 7, rel: case}, {surface: Hialeah, lexeme: hialeah, n: 7}]
       reverse: |-
         Cuando [yo] era (niña|chiquita|pequeña) [yo] vivía en Hialeah
         De (niña|chiquita|pequeña) [yo] vivía en Hialeah
@@ -379,7 +379,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Cuando yo era niño, Abuela me hablaba en español.
-      tokens: [{surface: Cuando, lexeme: cuando}, {surface: yo, lexeme: yo}, {surface: era, lexemes: [{lexeme: ser, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: niño, lexemes: [{lexeme: niño, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: me, lexeme: me}, {surface: hablaba, lexemes: [{lexeme: hablar, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: en, lexeme: en, n: 8, head: 9, rel: case}, {surface: español, lexemes: [{lexeme: español, base: true, n: 9}, {lexeme: sg}]}]
+      tokens: [{surface: Cuando, lexeme: cuando}, {surface: yo, lexeme: yo}, {surface: era, lexemes: [{lexeme: ser, base: true, n: 3}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: niño, lexemes: [{lexeme: niño, base: true, n: 4, head: 3, rel: xcomp}, {lexeme: masc}, {lexeme: sg}]}, {surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: me, lexeme: me}, {surface: hablaba, lexemes: [{lexeme: hablar, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: en, lexeme: en, n: 8, head: 9, rel: case}, {surface: español, lexemes: [{lexeme: español, base: true, n: 9}, {lexeme: sg}]}]
       reverse: |-
         Cuando [yo] era (niño|chiquito|pequeño) (Abuela|la abuela|mi abuela) me hablaba en español
         De (niño|chiquito|pequeño) (Abuela|la abuela|mi abuela) me hablaba en español
@@ -394,7 +394,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Cuando yo era niña, Abuela me hablaba en español.
-      tokens: [{surface: Cuando, lexeme: cuando}, {surface: yo, lexeme: yo}, {surface: era, lexemes: [{lexeme: ser, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: niña, lexemes: [{lexeme: niño, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: me, lexeme: me}, {surface: hablaba, lexemes: [{lexeme: hablar, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: en, lexeme: en, n: 8, head: 9, rel: case}, {surface: español, lexemes: [{lexeme: español, base: true, n: 9}, {lexeme: sg}]}]
+      tokens: [{surface: Cuando, lexeme: cuando}, {surface: yo, lexeme: yo}, {surface: era, lexemes: [{lexeme: ser, base: true, n: 3}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: niña, lexemes: [{lexeme: niño, base: true, n: 4, head: 3, rel: xcomp}, {lexeme: fem}, {lexeme: sg}]}, {surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: me, lexeme: me}, {surface: hablaba, lexemes: [{lexeme: hablar, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: en, lexeme: en, n: 8, head: 9, rel: case}, {surface: español, lexemes: [{lexeme: español, base: true, n: 9}, {lexeme: sg}]}]
       reverse: |-
         Cuando [yo] era (niña|chiquita|pequeña) (Abuela|la abuela|mi abuela) me hablaba en español
         De (niña|chiquita|pequeña) (Abuela|la abuela|mi abuela) me hablaba en español

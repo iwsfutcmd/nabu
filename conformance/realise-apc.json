@@ -1,5 +1,5 @@
 {
- "$comment": "Lebanese Arabic under ADR 0167 (docs/rules/apc.md): the past vowel by default from the present (vowelDefaults), the 1sg's alef a spelling after b-, the feminine's t and the plurals -at and -in by rule and class. Every form is REVIEW.",
+ "$comment": "Lebanese Arabic under ADR 0167 (docs/rules/apc.md): the past vowel by default from the present (vowelDefaults), the 1sg's alef a spelling after b-, the feminine's t and the plurals -at and -in by rule and class. Every form is REVIEW. The passive participle (Kline 2022 ch. 19; the owner on #445): every Form I verb has one but the hollow ones, a gap stated on the class (a stem that is `none`: no-rule); Form VII has no passive stem, so `pass` falls back to the participle `ptcp` selected and its passive participle is its active one.",
  "vectors": [
   {
    "id": "realise/apc/shereb/perf-3ms",
@@ -893,6 +893,240 @@
     }
    },
    "note": "2ara, Kline's 'irregular defective' (p. 78): its past a, written, not the default i."
+  },
+  {
+   "id": "realise/apc/passive/hollow-gap",
+   "op": "realise-token",
+   "args": {
+    "lang": "apc",
+    "lexemes": [
+     {
+      "lexeme": "lexeme:2al",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:ptcp"
+     },
+     {
+      "lexeme": "lexeme:ms"
+     },
+     {
+      "lexeme": "lexeme:pass"
+     }
+    ]
+   },
+   "expected": {
+    "ok": false,
+    "error": {
+     "kind": "no-rule",
+     "cell": {
+      "Aspect": "Part",
+      "Gender": "Masc",
+      "Number": "Sing",
+      "Voice": "Pass"
+     }
+    }
+   },
+   "note": "Kline p. 140: a hollow Form I verb has no passive participle (Form VII's is said instead). The rules gave مَقْوُول, maqwūl, before #445; the gap is the hollow class's `passive` stem, `none`, and the choice does not fall back past it to the active participle."
+  },
+  {
+   "id": "realise/apc/passive/hollow-gap-fs",
+   "op": "realise-token",
+   "args": {
+    "lang": "apc",
+    "lexemes": [
+     {
+      "lexeme": "lexeme:shef",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:ptcp"
+     },
+     {
+      "lexeme": "lexeme:fs"
+     },
+     {
+      "lexeme": "lexeme:pass"
+     }
+    ]
+   },
+   "expected": {
+    "ok": false,
+    "error": {
+     "kind": "no-rule"
+    }
+   },
+   "note": "The gap is the class's, not 2al's: shef, a hollow verb in e, has none in the feminine either."
+  },
+  {
+   "id": "realise/apc/passive/hollow-active-kept",
+   "op": "realise-token",
+   "args": {
+    "lang": "apc",
+    "lexemes": [
+     {
+      "lexeme": "lexeme:2al",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:ptcp"
+     },
+     {
+      "lexeme": "lexeme:ms"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "قَايِل",
+     "status": "given",
+     "steps": []
+    }
+   },
+   "note": "The hollow verb's active participle stands (Kline p. 123: 2ayel)."
+  },
+  {
+   "id": "realise/apc/passive/sound-kept",
+   "op": "realise-token",
+   "args": {
+    "lang": "apc",
+    "lexemes": [
+     {
+      "lexeme": "lexeme:kasar",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:ptcp"
+     },
+     {
+      "lexeme": "lexeme:ms"
+     },
+     {
+      "lexeme": "lexeme:pass"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "مَكْسُور",
+     "status": "given",
+     "steps": []
+    }
+   },
+   "note": "A sound Form I verb keeps its passive participle, with no transitivity condition (the owner on #445; Kline p. 139-140: maksour)."
+  },
+  {
+   "id": "realise/apc/passive/form-vii-active",
+   "op": "realise-token",
+   "args": {
+    "lang": "apc",
+    "lexemes": [
+     {
+      "lexeme": "lexeme:nkasar",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:ptcp"
+     },
+     {
+      "lexeme": "lexeme:ms"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "مِنْكِسِر",
+     "status": "given",
+     "steps": []
+    }
+   },
+   "note": "Form VII's participle menfe3el (Kline p. 127-128: mnkeser). REVIEW."
+  },
+  {
+   "id": "realise/apc/passive/form-vii-is-active",
+   "op": "realise-token",
+   "args": {
+    "lang": "apc",
+    "lexemes": [
+     {
+      "lexeme": "lexeme:nkasar",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:ptcp"
+     },
+     {
+      "lexeme": "lexeme:ms"
+     },
+     {
+      "lexeme": "lexeme:pass"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "مِنْكِسِر",
+     "status": "given",
+     "steps": []
+    }
+   },
+   "note": "Kline p. 143: Form VII's active participle serves as its passive. Form VII has no `passive` stem, so `pass`'s choice falls back to the `participle` that `ptcp` selected: the same form as the vector before."
+  },
+  {
+   "id": "realise/apc/nkasar/perf-3ms",
+   "op": "realise-token",
+   "args": {
+    "lang": "apc",
+    "lexemes": [
+     {
+      "lexeme": "lexeme:nkasar",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:perf-3ms"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "اِنْكَسَر"
+    }
+   },
+   "note": "Form VII's past nfa3al (Kline p. 90: nkasar), its alef written as Form VIII's. REVIEW."
+  },
+  {
+   "id": "realise/apc/nkasar/ind-3ms",
+   "op": "realise-token",
+   "args": {
+    "lang": "apc",
+    "lexemes": [
+     {
+      "lexeme": "lexeme:ind"
+     },
+     {
+      "lexeme": "lexeme:impf-3"
+     },
+     {
+      "lexeme": "lexeme:nkasar",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:ms.verb"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "بْ+يِ+نْكِسِر"
+    }
+   },
+   "note": "Form VII's present (Kline p. 90: yenkeser). REVIEW."
   }
  ]
 }

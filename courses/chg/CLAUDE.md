@@ -51,6 +51,18 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lex
   صندوقدا ṣandūqta), the scheme lists it word by word, free, under REVIEW (as tiberian lists its qeres), and the
   reading stays his; a lexeme is spelled as his glossary spells it (موغولستان). An ezafe after a final ه is read as he
   writes it (شجرهٔ šajarah-i).
+- balke is a conjunction (`CCONJ`, issue #207, owner's ruling 2026-12-20 "check the references"; REVIEW): Eckmann
+  (1966, *Chagatay Manual*) §137a lists balki among the coordinating conjunctions joining words and clauses, §166 among
+  those opening an adversative clause, and his glossary gives only "but; rather, on the contrary". Schluessel's (2018)
+  glossary calls it an adverb (perhaps, even), but his one text use (ch. 16, the giant's story) opens a clause that
+  outbids the one before, a conjunction's place. So it is one lexeme, a conjunction that ends the clause before it
+  (language.yaml `CCONJ.clause`); "perhaps" (Uyghur belki) is not taught.
+- Clause-joining wa and taqi (issue #442, the owner's way 1; Eckmann 1966 §137a, §164; REVIEW) state `head` (the
+  conjunct after them) and `rel: cc` on their token, as UD attaches a cc; core `clausesOf` ends a clause there where that
+  conjunct is a predicate (a verb, a word with a copula or a subject). A word-joining one (nan wä čay) states nothing,
+  nor does a sentence-opening one (it has no clause before it in the line); one with no head never splits a clause
+  (#118's choice). A new sentence whose wa or taqi joins clauses states it (s.cf01.27, s.cf09.20, s.cf09.40,
+  s.cv02.78, s.03.17 and its story lines).
 - The Arabic alphabet track (units/abc.yaml) asks a word as its lexeme's pinned Schluessel reading, a letter as its
   grapheme's chg-Latn/schluessel form (the scheme's `latin`, ADR 0133; that profile is the track's Latin side, not a
   course orthography); no verb stems (their hyphen).

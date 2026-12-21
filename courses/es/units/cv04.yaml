@@ -1325,8 +1325,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Antes él era mi vecino.
-      tokens: [{surface: Antes, lexeme: antes}, {surface: él, lexeme: él}, {surface: era, lexemes: [{lexeme: ser, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: mi, lexemes: [{lexeme: mi, base: true},
-            {lexeme: masc}, {lexeme: sg}]}, {surface: vecino, lexemes: [{lexeme: vecino, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      tokens: [{surface: Antes, lexeme: antes}, {surface: él, lexeme: él}, {surface: era, lexemes: [{lexeme: ser, base: true, n: 3}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 4, head: 5, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: vecino, lexemes: [{lexeme: vecino, base: true, n: 5, head: 3, rel: xcomp}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: Antes él era mi vecino
   translations:
     en: He used to be my neighbor.

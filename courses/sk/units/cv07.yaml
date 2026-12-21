@@ -27,6 +27,7 @@ nodes:
   - lexeme:prejsť
   - lexeme:most
   - lexeme:ďaleko
+  - lexeme:prísť
 - id: sk.cv07.bus
   kind: lesson
   introduces:
@@ -421,6 +422,125 @@ sentences:
     status: draft
 - id: s.cv07.27
   node: sk.cv07.bus
+  forms:
+    sk-Latn/standard:
+      text: Vieme, kde je kaviareň.
+      tokens: [{surface: Vieme, lexemes: [{lexeme: vedieť, surface: Vie, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: me}]}, {surface: kde, lexeme: kde}, {surface: je, lexemes: [{lexeme: byť, base: true},
+            {lexeme: pres}, {lexeme: 3sg}]}, {surface: kaviareň, lexemes: [{lexeme: kaviareň, base: true}, {lexeme: nom.sg}]}]
+      reverse: (Vieme|My vieme), kde je kaviareň
+  translations:
+    en: We know where the café is.
+  provenance:
+    author: llm:claude@sk-lessons-366
+    status: draft
+- id: s.cv07.28
+  node: sk.cv07.bus
+  forms:
+    sk-Latn/standard:
+      text: Samko vie, kde je kaviareň.
+      tokens: [{surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: vie, lexemes: [{lexeme: vedieť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: kde, lexeme: kde},
+        {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: kaviareň, lexemes: [{lexeme: kaviareň, base: true}, {lexeme: nom.sg}]}]
+      reverse: Samko vie, kde je kaviareň
+  translations:
+    en: Samko knows where the café is.
+  provenance:
+    author: llm:claude@sk-lessons-366
+    status: draft
+- id: s.cv07.31
+  node: sk.cv07.bus
+  forms:
+    sk-Latn/standard:
+      text: Idem ku kaviarňam.
+      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ku, lexeme: k}, {surface: kaviarňam, lexemes: [{lexeme: kaviareň, surface: kaviarň, base: true},
+            {lexeme: dat.pl, surface: am}]}]
+      reverse: (Idem|Ja idem) ku kaviarňam
+  translations:
+    en: (I'm|I am) going to the cafés.
+  provenance:
+    author: llm:claude@sk-lessons-366
+    status: draft
+- id: s.cv07.39
+  node: sk.cv07.bus
+  forms:
+    sk-Latn/standard:
+      text: Som v dobrej kaviarni.
+      tokens: [{surface: Som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: v, lexeme: v}, {surface: dobrej, lexemes: [{lexeme: dobrý, surface: dobr, base: true}, {lexeme: fem},
+            {lexeme: loc.sg, surface: ej}]}, {surface: kaviarni, lexemes: [{lexeme: kaviareň, base: true}, {lexeme: loc.sg}]}]
+      reverse: (Som|Ja som) v dobrej kaviarni
+  translations:
+    en: (I'm|I am) in a good café.
+  provenance:
+    author: llm:claude@sk-lessons-366
+    status: draft
+- id: s.cv07.41
+  node: sk.cv07.bus
+  forms:
+    sk-Latn/standard:
+      text: Vidím tri domy.
+      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: tri, lexemes: [{lexeme: tri, surface: tr, base: true}, {lexeme: masc}, {lexeme: inan},
+            {lexeme: acc.pl, surface: i}]}, {surface: domy, lexemes: [{lexeme: dom, surface: dom, base: true}, {lexeme: acc.pl, surface: y}]}]
+      reverse: (Vidím|Ja vidím) tri domy
+  translations:
+    en: I (see|can see) three houses.
+  provenance:
+    author: llm:claude@sk-lessons-366
+    status: draft
+- id: s.cv07.43
+  node: sk.cv07.bus
+  forms:
+    sk-Latn/standard:
+      text: Ďakujem dvom sestrám.
+      tokens: [{surface: Ďakujem, lexemes: [{lexeme: ďakovať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: dvom, lexemes: [{lexeme: dva, surface: dv, base: true}, {lexeme: fem}, {lexeme: dat.pl,
+              surface: om}]}, {surface: sestrám, lexemes: [{lexeme: sestra, surface: sestr, base: true}, {lexeme: dat.pl, surface: ám}]}]
+      reverse: (Ďakujem|Ja ďakujem) dvom sestrám
+  translations:
+    en: (I thank|I'm thanking|I am thanking) two sisters.
+  provenance:
+    author: llm:claude@sk-lessons-366
+    status: draft
+- id: s.cv07.44
+  node: sk.cv07.bus
+  forms:
+    sk-Latn/standard:
+      text: Ideme k mojim bratom.
+      tokens: [{surface: Ideme, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: k, lexeme: k}, {surface: mojim, lexemes: [{lexeme: môj, surface: moj, base: true}, {lexeme: masc},
+            {lexeme: anim}, {lexeme: dat.pl, surface: im}]}, {surface: bratom, lexemes: [{lexeme: brat, base: true}, {lexeme: dat.pl}]}]
+      reverse: (Ideme|My ideme) k mojim bratom
+  translations:
+    en: (We're|We are) going to my brothers.
+  provenance:
+    author: llm:claude@sk-lessons-366
+    status: draft
+- id: s.cv07.45
+  node: sk.cv07.bus
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Nejeme polievku.
+      tokens: [{surface: Nejeme, lexemes: [{lexeme: neg, surface: Ne}, {lexeme: jesť, surface: je, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: me}]}, {surface: polievku, lexemes: [{lexeme: polievka,
+              base: true}, {lexeme: acc.sg}]}]
+      reverse: Nejeme polievku
+  translations:
+    en: (We (don't|do not) eat|We are not eating) soup.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv07.46
+  node: sk.cv07.bus
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Nejeme jablko.
+      tokens: [{surface: Nejeme, lexemes: [{lexeme: neg, surface: Ne}, {lexeme: jesť, surface: je, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: me}]}, {surface: jablko, lexemes: [{lexeme: jablko,
+              surface: jablk, base: true}, {lexeme: acc.sg, surface: o}]}]
+      reverse: Nejeme jablko
+  translations:
+    en: (We (don't|do not) eat|We are not eating) an apple.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv07.47
+  node: sk.cv07.bus
   gate: true
   forms:
     sk-Latn/standard:
@@ -432,7 +552,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv07.28
+- id: s.cv07.48
   node: sk.cv07.bus
   gate: true
   forms:
@@ -445,7 +565,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv07.29
+- id: s.cv07.49
   node: sk.cv07.bus
   gate: true
   forms:
@@ -458,7 +578,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv07.30
+- id: s.cv07.50
   node: sk.cv07.bus
   gate: true
   forms:
@@ -471,7 +591,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv07.31
+- id: s.cv07.51
   node: sk.cv07.bus
   gate: true
   forms:
@@ -484,7 +604,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv07.32
+- id: s.cv07.52
   node: sk.cv07.bus
   gate: true
   tags:
@@ -500,7 +620,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv07.33
+- id: s.cv07.53
   node: sk.cv07.bus
   gate: true
   tags:
@@ -516,7 +636,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv07.34
+- id: s.cv07.54
   node: sk.cv07.bus
   gate: true
   tags:
@@ -532,7 +652,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv07.35
+- id: s.cv07.55
   node: sk.cv07.bus
   gate: true
   forms:
@@ -546,7 +666,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv07.36
+- id: s.cv07.56
   node: sk.cv07.bus
   gate: true
   forms:
@@ -560,7 +680,49 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv07.37
+- id: s.cv07.57
+  node: sk.cv07.bus
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Lucka je jablko.
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: jesť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: jablko, lexemes: [
+            {lexeme: jablko, surface: jablk, base: true}, {lexeme: acc.sg, surface: o}]}]
+      reverse: Lucka je jablko
+  translations:
+    en: (Lucka eats|Lucka is eating) an apple.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv07.58
+  node: sk.cv07.bus
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Dominik je jablko.
+      tokens: [{surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: jesť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: jablko, lexemes: [
+            {lexeme: jablko, surface: jablk, base: true}, {lexeme: acc.sg, surface: o}]}]
+      reverse: Dominik je jablko
+  translations:
+    en: (Dominik eats|Dominik is eating) an apple.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv07.59
+  node: sk.cv07.bus
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Lucka neje chlieb.
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: neje, lexemes: [{lexeme: neg, surface: ne}, {lexeme: jesť, surface: je, base: true}, {lexeme: pres},
+            {lexeme: 3sg}]}, {surface: chlieb, lexemes: [{lexeme: chlieb, base: true}, {lexeme: acc.sg}]}]
+      reverse: Lucka neje chlieb
+  translations:
+    en: (Lucka (doesn't|does not) eat|Lucka is not eating) bread.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv07.60
   node: sk.cv07.bus
   gate: true
   forms:
@@ -574,7 +736,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv07.38
+- id: s.cv07.61
   node: sk.cv07.bus
   gate: true
   forms:
@@ -588,7 +750,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv07.39
+- id: s.cv07.62
   node: sk.cv07.bus
   gate: true
   forms:
@@ -602,7 +764,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv07.40
+- id: s.cv07.63
   node: sk.cv07.bus
   gate: true
   forms:
@@ -616,63 +778,35 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv07.41
+- id: s.cv07.64
   node: sk.cv07.bus
   gate: true
   forms:
     sk-Latn/standard:
-      text: Idem k dlhým tunelom.
-      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: k, lexeme: k}, {surface: dlhým, lexemes: [{lexeme: dlhý, surface: dlh, base: true}, {lexeme: masc},
-            {lexeme: inan}, {lexeme: dat.pl, surface: ým}]}, {surface: tunelom, lexemes: [{lexeme: tunel, surface: tunel, base: true}, {lexeme: dat.pl, surface: om}]}]
-      reverse: Idem k dlhým tunelom
+      text: Idem k dedinám.
+      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: k, lexeme: k}, {surface: dedinám, lexemes: [{lexeme: dedina, surface: dedin, base: true}, {
+              lexeme: dat.pl, surface: ám}]}]
+      reverse: Idem k dedinám
   translations:
-    en: (I'm|I am) going (to|towards) the long tunnels.
+    en: (I'm|I am) going (to|towards) the villages.
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv07.42
+- id: s.cv07.65
   node: sk.cv07.bus
   gate: true
   forms:
     sk-Latn/standard:
-      text: Idem k dlhej ulici.
-      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: k, lexeme: k}, {surface: dlhej, lexemes: [{lexeme: dlhý, surface: dlh, base: true}, {lexeme: fem},
-            {lexeme: dat.sg, surface: ej}]}, {surface: ulici, lexemes: [{lexeme: ulica, surface: ulic, base: true}, {lexeme: dat.sg, surface: i}]}]
-      reverse: Idem k dlhej ulici
+      text: Idem k izbám.
+      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: k, lexeme: k}, {surface: izbám, lexemes: [{lexeme: izba, surface: izb, base: true}, {lexeme: dat.pl,
+              surface: ám}]}]
+      reverse: Idem k izbám
   translations:
-    en: (I'm|I am) going (to|towards) the long street.
+    en: (I'm|I am) going (to|towards) the rooms.
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv07.43
-  node: sk.cv07.bus
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Idem k mostu.
-      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: k, lexeme: k}, {surface: mostu, lexemes: [{lexeme: most, surface: most, base: true}, {lexeme: dat.sg,
-              surface: u}]}]
-      reverse: Idem k mostu
-  translations:
-    en: (I'm|I am) going (to|towards) the bridge.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cv07.44
-  node: sk.cv07.bus
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Idem k obchodu.
-      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: k, lexeme: k}, {surface: obchodu, lexemes: [{lexeme: obchod, surface: obchod, base: true},
-            {lexeme: dat.sg, surface: u}]}]
-      reverse: Idem k obchodu
-  translations:
-    en: (I'm|I am) going (to|towards) the shop.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cv07.45
+- id: s.cv07.66
   node: sk.cv07.bus
   gate: true
   forms:
@@ -685,35 +819,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv07.46
-  node: sk.cv07.bus
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: To je päť kaviarní.
-      tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: päť, lexeme: päť},
-        {surface: kaviarní, lexemes: [{lexeme: kaviareň, surface: kaviarn, base: true}, {lexeme: gen.pl, surface: í}]}]
-      reverse: To je päť kaviarní
-  translations:
-    en: (That's|That is) five cafés.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cv07.47
-  node: sk.cv07.bus
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Mám veľa dlhých tunelov.
-      tokens: [{surface: Mám, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: veľa, lexeme: veľa}, {surface: dlhých, lexemes: [{lexeme: dlhý, surface: dlh, base: true}, {
-              lexeme: masc}, {lexeme: inan}, {lexeme: gen.pl, surface: ých}]}, {surface: tunelov, lexemes: [{lexeme: tunel, surface: tunel, base: true}, {lexeme: gen.pl, surface: ov}]}]
-      reverse: Mám veľa dlhých tunelov
-  translations:
-    en: I have (a lot of|lots of|many) long tunnels.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cv07.48
+- id: s.cv07.67
   node: sk.cv07.bus
   gate: true
   forms:
@@ -726,21 +832,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv07.49
-  node: sk.cv07.bus
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Idem do dlhej ulice.
-      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: do, lexeme: do}, {surface: dlhej, lexemes: [{lexeme: dlhý, surface: dlh, base: true}, {lexeme: fem},
-            {lexeme: gen.sg, surface: ej}]}, {surface: ulice, lexemes: [{lexeme: ulica, surface: ulic, base: true}, {lexeme: gen.sg, surface: e}]}]
-      reverse: Idem do dlhej ulice
-  translations:
-    en: (I'm|I am) going to the long street.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cv07.50
+- id: s.cv07.68
   node: sk.cv07.bus
   gate: true
   tags:
@@ -756,7 +848,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv07.51
+- id: s.cv07.69
   node: sk.cv07.bus
   gate: true
   tags:
@@ -772,7 +864,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv07.52
+- id: s.cv07.70
   node: sk.cv07.bus
   gate: true
   tags:
@@ -788,7 +880,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv07.53
+- id: s.cv07.71
   node: sk.cv07.bus
   gate: true
   forms:
@@ -802,7 +894,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv07.54
+- id: s.cv07.72
   node: sk.cv07.bus
   gate: true
   forms:
@@ -816,21 +908,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv07.55
-  node: sk.cv07.bus
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Píšem o námestiach.
-      tokens: [{surface: Píšem, lexemes: [{lexeme: písať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: o, lexeme: o}, {surface: námestiach, lexemes: [{lexeme: námestie, surface: námest, base: true},
-            {lexeme: loc.pl, surface: iach}]}]
-      reverse: Píšem o námestiach
-  translations:
-    en: (I'm|I am) writing about the squares.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cv07.56
+- id: s.cv07.73
   node: sk.cv07.bus
   gate: true
   forms:
@@ -844,7 +922,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv07.57
+- id: s.cv07.74
   node: sk.cv07.bus
   gate: true
   forms:
@@ -858,21 +936,77 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv07.58
+- id: s.cv07.75
   node: sk.cv07.bus
   gate: true
   forms:
     sk-Latn/standard:
-      text: Hovoríme o kaviarni.
-      tokens: [{surface: Hovoríme, lexemes: [{lexeme: hovoriť, surface: Hovor, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: íme}]}, {surface: o, lexeme: o}, {surface: kaviarni, lexemes: [{lexeme: kaviareň,
-              base: true}, {lexeme: loc.sg}]}]
-      reverse: Hovoríme o kaviarni
+      text: Hovoríme o krásnej knihe.
+      tokens: [{surface: Hovoríme, lexemes: [{lexeme: hovoriť, surface: Hovor, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: íme}]}, {surface: o, lexeme: o}, {surface: krásnej, lexemes: [{lexeme: krásny,
+              surface: krásn, base: true}, {lexeme: fem}, {lexeme: loc.sg, surface: ej}]}, {surface: knihe, lexemes: [{lexeme: kniha, base: true}, {lexeme: loc.sg}]}]
+      reverse: Hovoríme o krásnej knihe
   translations:
-    en: (We're|We are) talking about the café.
+    en: (We're|We are) talking about the beautiful book.
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv07.59
+- id: s.cv07.76
+  node: sk.cv07.bus
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Hovoríme o lacnej knihe.
+      tokens: [{surface: Hovoríme, lexemes: [{lexeme: hovoriť, surface: Hovor, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: íme}]}, {surface: o, lexeme: o}, {surface: lacnej, lexemes: [{lexeme: lacný,
+              surface: lacn, base: true}, {lexeme: fem}, {lexeme: loc.sg, surface: ej}]}, {surface: knihe, lexemes: [{lexeme: kniha, base: true}, {lexeme: loc.sg}]}]
+      reverse: Hovoríme o lacnej knihe
+  translations:
+    en: (We're|We are) talking about the cheap book.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv07.77
+  node: sk.cv07.bus
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Hovoríme o malej knihe.
+      tokens: [{surface: Hovoríme, lexemes: [{lexeme: hovoriť, surface: Hovor, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: íme}]}, {surface: o, lexeme: o}, {surface: malej, lexemes: [{lexeme: malý,
+              surface: mal, base: true}, {lexeme: fem}, {lexeme: loc.sg, surface: ej}]}, {surface: knihe, lexemes: [{lexeme: kniha, base: true}, {lexeme: loc.sg}]}]
+      reverse: Hovoríme o malej knihe
+  translations:
+    en: (We're|We are) talking about the small book.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv07.78
+  node: sk.cv07.bus
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Televízie sú tu.
+      tokens: [{surface: Televízie, lexemes: [{lexeme: televízia, surface: Televízi, base: true}, {lexeme: nom.pl, surface: e}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]},
+        {surface: tu, lexeme: tu}]
+      reverse: Televízie sú tu
+  translations:
+    en: The televisions are here.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv07.79
+  node: sk.cv07.bus
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Ulice sú tu.
+      tokens: [{surface: Ulice, lexemes: [{lexeme: ulica, surface: Ulic, base: true}, {lexeme: nom.pl, surface: e}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]},
+        {surface: tu, lexeme: tu}]
+      reverse: Ulice sú tu
+  translations:
+    en: The streets are here.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv07.80
   node: sk.cv07.bus
   gate: true
   forms:
@@ -885,7 +1019,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv07.60
+- id: s.cv07.81
   node: sk.cv07.bus
   gate: true
   forms:
@@ -899,7 +1033,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv07.61
+- id: s.cv07.82
   node: sk.cv07.bus
   gate: true
   forms:
@@ -912,7 +1046,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv07.62
+- id: s.cv07.83
   node: sk.cv07.bus
   gate: true
   forms:
@@ -925,7 +1059,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv07.63
+- id: s.cv07.84
   node: sk.cv07.bus
   gate: true
   forms:
@@ -938,7 +1072,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv07.64
+- id: s.cv07.85
   node: sk.cv07.bus
   gate: true
   forms:
@@ -952,7 +1086,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv07.65
+- id: s.cv07.86
   node: sk.cv07.bus
   gate: true
   forms:
@@ -966,7 +1100,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv07.66
+- id: s.cv07.87
   node: sk.cv07.bus
   gate: true
   tags:
@@ -982,7 +1116,21 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv07.67
+- id: s.cv07.88
+  node: sk.cv07.bus
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Idem k čašníčkam.
+      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: k, lexeme: k}, {surface: čašníčkam, lexemes: [{lexeme: čašníčka, surface: čašníčk, base: true},
+            {lexeme: dat.pl, surface: am}]}]
+      reverse: Idem k čašníčkam
+  translations:
+    en: (I'm|I am) going (to|towards) the waitresses.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv07.89
   node: sk.cv07.bus
   gate: true
   forms:
@@ -995,49 +1143,122 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv07.68
+- id: s.cv07.90
   node: sk.cv07.bus
   gate: true
   forms:
     sk-Latn/standard:
-      text: Dominik vidí pred sa stanicu.
-      tokens: [{surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: vidí, lexemes: [{lexeme: vidieť, surface: vid, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: í}]},
-        {surface: pred, lexeme: pred}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: ins}]}, {surface: stanicu, lexemes: [{lexeme: stanica, base: true}, {lexeme: acc.sg}]}]
-      reverse: Dominik vidí pred sa stanicu
+      text: Vidím štyri ulice.
+      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: štyri, lexemes: [{lexeme: štyri, surface: štyr, base: true}, {lexeme: fem}, {lexeme: acc.pl,
+              surface: i}]}, {surface: ulice, lexemes: [{lexeme: ulica, surface: ulic, base: true}, {lexeme: acc.pl, surface: e}]}]
+      reverse: Vidím štyri ulice
   translations:
-    en: Dominik (sees|can see) the station in front of him.
+    en: I (see|can see) four streets.
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv07.69
+- id: s.cv07.91
   node: sk.cv07.bus
   gate: true
   forms:
     sk-Latn/standard:
-      text: Liam vidí pred sa most.
-      tokens: [{surface: Liam, lexemes: [{lexeme: liam, base: true}, {lexeme: nom.sg}]}, {surface: vidí, lexemes: [{lexeme: vidieť, surface: vid, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: í}]},
-        {surface: pred, lexeme: pred}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: ins}]}, {surface: most, lexemes: [{lexeme: most, base: true}, {lexeme: acc.sg}]}]
-      reverse: Liam vidí pred sa most
+      text: Vidím tri autá.
+      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: tri, lexemes: [{lexeme: tri, surface: tr, base: true}, {lexeme: neut}, {lexeme: acc.pl,
+              surface: i}]}, {surface: autá, lexemes: [{lexeme: auto, base: true}, {lexeme: acc.pl}]}]
+      reverse: Vidím tri autá
   translations:
-    en: Liam (sees|can see) a bridge in front of him.
+    en: I (see|can see) three cars.
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv07.70
+- id: s.cv07.92
   node: sk.cv07.bus
   gate: true
   forms:
     sk-Latn/standard:
-      text: Liam vidí pred sa stanicu.
-      tokens: [{surface: Liam, lexemes: [{lexeme: liam, base: true}, {lexeme: nom.sg}]}, {surface: vidí, lexemes: [{lexeme: vidieť, surface: vid, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: í}]},
-        {surface: pred, lexeme: pred}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: ins}]}, {surface: stanicu, lexemes: [{lexeme: stanica, base: true}, {lexeme: acc.sg}]}]
-      reverse: Liam vidí pred sa stanicu
+      text: Vidím štyri autá.
+      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: štyri, lexemes: [{lexeme: štyri, surface: štyr, base: true}, {lexeme: neut}, {lexeme: acc.pl,
+              surface: i}]}, {surface: autá, lexemes: [{lexeme: auto, base: true}, {lexeme: acc.pl}]}]
+      reverse: Vidím štyri autá
   translations:
-    en: Liam (sees|can see) the station in front of him.
+    en: I (see|can see) four cars.
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv07.71
+- id: s.cv07.94
+  node: sk.cv07.bus
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Idem k našim bratom.
+      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: k, lexeme: k}, {surface: našim, lexemes: [{lexeme: náš, surface: naš, base: true}, {lexeme: masc},
+            {lexeme: anim}, {lexeme: dat.pl, surface: im}]}, {surface: bratom, lexemes: [{lexeme: brat, base: true}, {lexeme: dat.pl}]}]
+      reverse: Idem k našim bratom
+  translations:
+    en: (I'm|I am) going (to|towards) our brothers.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv07.95
+  node: sk.cv07.bus
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    sk-Latn/standard:
+      text: Idem k tvojim bratom.
+      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: k, lexeme: k}, {surface: tvojim, lexemes: [{lexeme: tvoj, surface: tvoj, base: true}, {lexeme: masc},
+            {lexeme: anim}, {lexeme: dat.pl, surface: im}]}, {surface: bratom, lexemes: [{lexeme: brat, base: true}, {lexeme: dat.pl}]}]
+      reverse: Idem k tvojim bratom
+  translations:
+    en: (I'm|I am) going (to|towards) your brothers.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv07.96
+  node: sk.cv07.bus
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Idem k dvom uliciam.
+      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: k, lexeme: k}, {surface: dvom, lexemes: [{lexeme: dva, surface: dv, base: true}, {lexeme: fem},
+            {lexeme: dat.pl, surface: om}]}, {surface: uliciam, lexemes: [{lexeme: ulica, surface: ulic, base: true}, {lexeme: dat.pl, surface: iam}]}]
+      reverse: Idem k dvom uliciam
+  translations:
+    en: (I'm|I am) going (to|towards) two streets.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv07.97
+  node: sk.cv07.bus
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Idem k trom uliciam.
+      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: k, lexeme: k}, {surface: trom, lexemes: [{lexeme: tri, surface: tr, base: true}, {lexeme: fem},
+            {lexeme: dat.pl, surface: om}]}, {surface: uliciam, lexemes: [{lexeme: ulica, surface: ulic, base: true}, {lexeme: dat.pl, surface: iam}]}]
+      reverse: Idem k trom uliciam
+  translations:
+    en: (I'm|I am) going (to|towards) three streets.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv07.98
+  node: sk.cv07.bus
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Idem k štyrom uliciam.
+      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: k, lexeme: k}, {surface: štyrom, lexemes: [{lexeme: štyri, surface: štyr, base: true}, {lexeme: fem},
+            {lexeme: dat.pl, surface: om}]}, {surface: uliciam, lexemes: [{lexeme: ulica, surface: ulic, base: true}, {lexeme: dat.pl, surface: iam}]}]
+      reverse: Idem k štyrom uliciam
+  translations:
+    en: (I'm|I am) going (to|towards) four streets.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv07.99
   node: sk.cv07.bus
   gate: true
   forms:
@@ -1051,7 +1272,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv07.72
+- id: s.cv07.100
   node: sk.cv07.bus
   gate: true
   forms:
@@ -1065,7 +1286,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv07.73
+- id: s.cv07.101
   node: sk.cv07.bus
   gate: true
   tags:
@@ -1082,7 +1303,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv07.74
+- id: s.cv07.102
   node: sk.cv07.bus
   gate: true
   forms:
@@ -1096,7 +1317,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv07.75
+- id: s.cv07.103
   node: sk.cv07.bus
   gate: true
   forms:
@@ -1110,7 +1331,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv07.76
+- id: s.cv07.104
   node: sk.cv07.bus
   gate: true
   forms:
@@ -1124,7 +1345,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv07.77
+- id: s.cv07.105
   node: sk.cv07.bus
   gate: true
   forms:
@@ -1139,7 +1360,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv07.78
+- id: s.cv07.106
   node: sk.cv07.bus
   gate: true
   forms:
@@ -1153,7 +1374,35 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv07.79
+- id: s.cv07.107
+  node: sk.cv07.bus
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Babka vie, kde je stanica.
+      tokens: [{surface: Babka, lexemes: [{lexeme: babka, base: true}, {lexeme: nom.sg}]}, {surface: vie, lexemes: [{lexeme: vedieť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: kde, lexeme: kde},
+        {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: stanica, lexemes: [{lexeme: stanica, base: true}, {lexeme: nom.sg}]}]
+      reverse: Babka vie, kde je stanica
+  translations:
+    en: Grandma knows where the station is.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv07.108
+  node: sk.cv07.bus
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Dedko vie, kde je stanica.
+      tokens: [{surface: Dedko, lexemes: [{lexeme: dedko, base: true}, {lexeme: nom.sg}]}, {surface: vie, lexemes: [{lexeme: vedieť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: kde, lexeme: kde},
+        {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: stanica, lexemes: [{lexeme: stanica, base: true}, {lexeme: nom.sg}]}]
+      reverse: Dedko vie, kde je stanica
+  translations:
+    en: Grandpa knows where the station is.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv07.109
   node: sk.cv07.bus
   gate: true
   forms:
@@ -1167,7 +1416,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv07.80
+- id: s.cv07.110
   node: sk.cv07.bus
   gate: true
   forms:
@@ -1181,7 +1430,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv07.81
+- id: s.cv07.111
   node: sk.cv07.bus
   gate: true
   forms:
@@ -1195,7 +1444,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv07.82
+- id: s.cv07.112
   node: sk.cv07.bus
   gate: true
   forms:
@@ -1209,7 +1458,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv07.83
+- id: s.cv07.113
   node: sk.cv07.bus
   gate: true
   forms:
@@ -1225,7 +1474,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv07.84
+- id: s.cv07.114
   node: sk.cv07.bus
   gate: true
   forms:
@@ -1241,7 +1490,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv07.85
+- id: s.cv07.115
   node: sk.cv07.bus
   gate: true
   forms:
@@ -1255,7 +1504,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv07.86
+- id: s.cv07.116
   node: sk.cv07.bus
   gate: true
   forms:
@@ -1269,63 +1518,63 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv07.87
+- id: s.cv07.117
   node: sk.cv07.bus
   gate: true
   forms:
     sk-Latn/standard:
-      text: Mama vidí pred sa most.
-      tokens: [{surface: Mama, lexemes: [{lexeme: mama, base: true}, {lexeme: nom.sg}]}, {surface: vidí, lexemes: [{lexeme: vidieť, surface: vid, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: í}]},
+      text: Simona vidí pred sa most.
+      tokens: [{surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: vidí, lexemes: [{lexeme: vidieť, surface: vid, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: í}]},
         {surface: pred, lexeme: pred}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: ins}]}, {surface: most, lexemes: [{lexeme: most, base: true}, {lexeme: acc.sg}]}]
-      reverse: Mama vidí pred sa most
+      reverse: Simona vidí pred sa most
   translations:
-    en: (Mum|Mom) (sees|can see) a bridge in front of her.
+    en: Simona (sees|can see) a bridge in front of her.
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv07.88
+- id: s.cv07.118
   node: sk.cv07.bus
   gate: true
   forms:
     sk-Latn/standard:
-      text: Mama vidí pred sa stanicu.
-      tokens: [{surface: Mama, lexemes: [{lexeme: mama, base: true}, {lexeme: nom.sg}]}, {surface: vidí, lexemes: [{lexeme: vidieť, surface: vid, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: í}]},
+      text: Simona vidí pred sa stanicu.
+      tokens: [{surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: vidí, lexemes: [{lexeme: vidieť, surface: vid, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: í}]},
         {surface: pred, lexeme: pred}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: ins}]}, {surface: stanicu, lexemes: [{lexeme: stanica, base: true}, {lexeme: acc.sg}]}]
-      reverse: Mama vidí pred sa stanicu
+      reverse: Simona vidí pred sa stanicu
   translations:
-    en: (Mum|Mom) (sees|can see) the station in front of her.
+    en: Simona (sees|can see) the station in front of her.
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv07.89
+- id: s.cv07.119
   node: sk.cv07.bus
   gate: true
   forms:
     sk-Latn/standard:
-      text: Otec vidí pred sa most.
-      tokens: [{surface: Otec, lexemes: [{lexeme: otec, base: true}, {lexeme: nom.sg}]}, {surface: vidí, lexemes: [{lexeme: vidieť, surface: vid, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: í}]},
+      text: Dominik vidí pred sa most.
+      tokens: [{surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: vidí, lexemes: [{lexeme: vidieť, surface: vid, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: í}]},
         {surface: pred, lexeme: pred}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: ins}]}, {surface: most, lexemes: [{lexeme: most, base: true}, {lexeme: acc.sg}]}]
-      reverse: Otec vidí pred sa most
+      reverse: Dominik vidí pred sa most
   translations:
-    en: Dad (sees|can see) a bridge in front of him.
+    en: Dominik (sees|can see) a bridge in front of him.
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv07.90
+- id: s.cv07.120
   node: sk.cv07.bus
   gate: true
   forms:
     sk-Latn/standard:
-      text: Otec vidí pred sa stanicu.
-      tokens: [{surface: Otec, lexemes: [{lexeme: otec, base: true}, {lexeme: nom.sg}]}, {surface: vidí, lexemes: [{lexeme: vidieť, surface: vid, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: í}]},
+      text: Dominik vidí pred sa stanicu.
+      tokens: [{surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: vidí, lexemes: [{lexeme: vidieť, surface: vid, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: í}]},
         {surface: pred, lexeme: pred}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: ins}]}, {surface: stanicu, lexemes: [{lexeme: stanica, base: true}, {lexeme: acc.sg}]}]
-      reverse: Otec vidí pred sa stanicu
+      reverse: Dominik vidí pred sa stanicu
   translations:
-    en: Dad (sees|can see) the station in front of him.
+    en: Dominik (sees|can see) the station in front of him.
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv07.91
+- id: s.cv07.121
   node: sk.cv07.bus
   gate: true
   forms:
@@ -1340,7 +1589,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv07.92
+- id: s.cv07.122
   node: sk.cv07.bus
   gate: true
   forms:
@@ -1354,7 +1603,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv07.93
+- id: s.cv07.123
   node: sk.cv07.bus
   gate: true
   tags:
@@ -1371,7 +1620,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv07.94
+- id: s.cv07.124
   node: sk.cv07.bus
   gate: true
   forms:
@@ -1386,22 +1635,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv07.95
-  node: sk.cv07.bus
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Otec stojí vedľa dvoch obchodov.
-      tokens: [{surface: Otec, lexemes: [{lexeme: otec, base: true}, {lexeme: nom.sg}]}, {surface: stojí, lexemes: [{lexeme: stáť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: vedľa, lexeme: vedľa},
-        {surface: dvoch, lexemes: [{lexeme: dva, surface: dv, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: gen.pl, surface: och}]}, {surface: obchodov, lexemes: [{lexeme: obchod, surface: obchod,
-              base: true}, {lexeme: gen.pl, surface: ov}]}]
-      reverse: Otec stojí vedľa dvoch obchodov
-  translations:
-    en: Dad is standing next to two shops.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cv07.96
+- id: s.cv07.125
   node: sk.cv07.bus
   gate: true
   forms:
@@ -1417,7 +1651,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv07.97
+- id: s.cv07.126
   node: sk.cv07.bus
   gate: true
   forms:
@@ -1430,7 +1664,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv07.98
+- id: s.cv07.127
   node: sk.cv07.bus
   gate: true
   forms:
@@ -1443,7 +1677,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv07.99
+- id: s.cv07.128
   node: sk.cv07.bus
   gate: true
   forms:
@@ -1457,7 +1691,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv07.100
+- id: s.cv07.129
   node: sk.cv07.bus
   gate: true
   forms:
@@ -1471,7 +1705,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv07.101
+- id: s.cv07.130
   node: sk.cv07.bus
   gate: true
   forms:
@@ -1485,7 +1719,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv07.102
+- id: s.cv07.131
   node: sk.cv07.bus
   gate: true
   forms:
@@ -1499,7 +1733,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv07.103
+- id: s.cv07.132
   node: sk.cv07.bus
   gate: true
   forms:
@@ -1510,6 +1744,184 @@ sentences:
       reverse: Hovoríme o dlhých tuneloch
   translations:
     en: (We're|We are) talking about the long tunnels.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv07.133
+  node: sk.cv07.bus
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Ďakujem trom bratom.
+      tokens: [{surface: Ďakujem, lexemes: [{lexeme: ďakovať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: trom, lexemes: [{lexeme: tri, surface: tr, base: true}, {lexeme: masc}, {lexeme: anim},
+            {lexeme: dat.pl, surface: om}]}, {surface: bratom, lexemes: [{lexeme: brat, base: true}, {lexeme: dat.pl}]}]
+      reverse: Ďakujem trom bratom
+  translations:
+    en: (I thank|I'm thanking|I am thanking) three brothers.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv07.134
+  node: sk.cv07.bus
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Idem k trom domom.
+      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: k, lexeme: k}, {surface: trom, lexemes: [{lexeme: tri, surface: tr, base: true}, {lexeme: masc},
+            {lexeme: inan}, {lexeme: dat.pl, surface: om}]}, {surface: domom, lexemes: [{lexeme: dom, surface: dom, base: true}, {lexeme: dat.pl, surface: om}]}]
+      reverse: Idem k trom domom
+  translations:
+    en: (I'm|I am) going (to|towards) three houses.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv07.135
+  node: sk.cv07.way
+  forms:
+    sk-Latn/standard:
+      text: Prídem zajtra.
+      tokens: [{surface: Prídem, lexemes: [{lexeme: prísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: zajtra, lexeme: zajtra}]
+      reverse: Prídem zajtra
+  translations:
+    en: I('ll| will) come tomorrow.
+  provenance:
+    author: llm:claude@sk-lessons-366
+    status: draft
+- id: s.cv07.136
+  node: sk.cv07.bus
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: V Žiline je veľa lotérií.
+      tokens: [{surface: V, lexeme: v}, {surface: Žiline, lexemes: [{lexeme: žilina, base: true}, {lexeme: loc.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
+        {surface: veľa, lexeme: veľa}, {surface: lotérií, lexemes: [{lexeme: lotéria, base: true}, {lexeme: gen.pl}]}]
+      reverse: V Žiline je veľa lotérií
+  translations:
+    en: (In Žilina there are|There are) (a lot of|many) lotteries( in Žilina)?.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv07.137
+  node: sk.cv07.bus
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Koľko je tu lotérií?
+      tokens: [{surface: Koľko, lexeme: koľko}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tu, lexeme: tu}, {surface: lotérií, lexemes: [{lexeme: lotéria,
+              base: true}, {lexeme: gen.pl}]}]
+      reverse: Koľko je tu lotérií
+  translations:
+    en: How many lotteries are (there )?(here|there)?
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv07.138
+  node: sk.cv07.bus
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Samko prišiel domov.
+      tokens: [{surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: prišiel, lexemes: [{lexeme: prísť, base: true}, {lexeme: pst.m}]}, {surface: domov, lexeme: domov}]
+      reverse: Samko prišiel domov
+  translations:
+    en: Samko (came|has come) home.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv07.139
+  node: sk.cv07.bus
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Dedko prišiel včera.
+      tokens: [{surface: Dedko, lexemes: [{lexeme: dedko, base: true}, {lexeme: nom.sg}]}, {surface: prišiel, lexemes: [{lexeme: prísť, base: true}, {lexeme: pst.m}]}, {surface: včera, lexeme: včera}]
+      reverse: Dedko prišiel včera
+  translations:
+    en: (Grandpa|Grandad) came yesterday.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv07.141
+  node: sk.cv07.bus
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Samko hovorí o prácach.
+      tokens: [{surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: hovorí, lexemes: [{lexeme: hovoriť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: o, lexeme: o},
+        {surface: prácach, lexemes: [{lexeme: práca, surface: prác, base: true}, {lexeme: loc.pl, surface: ach}]}]
+      reverse: Samko hovorí o prácach
+  translations:
+    en: Samko (is talking|talks) about (the )?jobs.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv07.142
+  node: sk.cv07.bus
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Nemám televíziu.
+      tokens: [{surface: Nemám, lexemes: [{lexeme: neg, surface: Ne}, {lexeme: mať, surface: m, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: ám}]}, {surface: televíziu, lexemes: [{lexeme: televízia,
+              base: true}, {lexeme: acc.sg}]}]
+      reverse: Nemám televíziu
+  translations:
+    en: I (don't|do not) have a (TV|television).
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv07.144
+  node: sk.cv07.bus
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Televízie sú drahé.
+      tokens: [{surface: Televízie, lexemes: [{lexeme: televízia, surface: Televízi, base: true}, {lexeme: nom.pl, surface: e}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]},
+        {surface: drahé, lexemes: [{lexeme: drahý, surface: drah, base: true}, {lexeme: fem}, {lexeme: nom.pl, surface: é}]}]
+      reverse: Televízie sú drahé
+  translations:
+    en: (TVs|Televisions) are expensive.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv07.145
+  node: sk.cv07.bus
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Dedko hovorí o prácach.
+      tokens: [{surface: Dedko, lexemes: [{lexeme: dedko, base: true}, {lexeme: nom.sg}]}, {surface: hovorí, lexemes: [{lexeme: hovoriť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: o, lexeme: o},
+        {surface: prácach, lexemes: [{lexeme: práca, surface: prác, base: true}, {lexeme: loc.pl, surface: ach}]}]
+      reverse: Dedko hovorí o prácach
+  translations:
+    en: (Grandpa|Grandad) (is talking|talks) about (the )?jobs.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv07.147
+  node: sk.cv07.bus
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Samko hovorí o televíziách.
+      tokens: [{surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: hovorí, lexemes: [{lexeme: hovoriť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: o, lexeme: o},
+        {surface: televíziách, lexemes: [{lexeme: televízia, surface: televízi, base: true}, {lexeme: loc.pl, surface: ách}]}]
+      reverse: Samko hovorí o televíziách
+  translations:
+    en: Samko (is talking|talks) about (the )?(TV stations|TV channels|televisions).
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv07.148
+  node: sk.cv07.bus
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Babka hovorí o televíziách.
+      tokens: [{surface: Babka, lexemes: [{lexeme: babka, base: true}, {lexeme: nom.sg}]}, {surface: hovorí, lexemes: [{lexeme: hovoriť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: o, lexeme: o},
+        {surface: televíziách, lexemes: [{lexeme: televízia, surface: televízi, base: true}, {lexeme: loc.pl, surface: ách}]}]
+      reverse: Babka hovorí o televíziách
+  translations:
+    en: (Grandma|Granny) (is talking|talks) about (the )?(TV stations|TV channels|televisions).
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft

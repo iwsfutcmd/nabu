@@ -320,8 +320,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ella es más alta que yo.
-      tokens: [{surface: Ella, lexeme: ella}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: más, lexeme: más}, {surface: alta, lexemes: [{lexeme: alto, base: true},
-            {lexeme: fem}, {lexeme: sg}]}, {surface: que, lexeme: que.than}, {surface: yo, lexeme: yo}]
+      tokens: [{surface: Ella, lexeme: ella}, {surface: es, lexemes: [{lexeme: ser, base: true, n: 2}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: más, lexeme: más}, {surface: alta, lexemes: [{lexeme: alto, base: true, n: 4, head: 2, rel: xcomp}, {lexeme: fem}, {lexeme: sg}]}, {surface: que, lexeme: que.than}, {surface: yo, lexeme: yo}]
       reverse: |-
         Ella es más alta que yo
         es más alta que yo

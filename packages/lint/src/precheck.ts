@@ -19,6 +19,11 @@ export type Check =
   | { readonly kind: "courses"; readonly courses: readonly string[] }
   /** packages/core/test/placement-simulation.test.ts: every track meets #277's bounds (#404). */
   | { readonly kind: "placement" }
+  /**
+   * Core's golden files as committed (regen.ts `GOLDEN_TESTS`): the fa golden session pins its bundle's digest,
+   * which any rebuilt fa bundle moves, whatever moved it (#422).
+   */
+  | { readonly kind: "goldens" }
   /** `pnpm conformance`: the TS and Python harnesses over conformance/. */
   | { readonly kind: "conformance" }
   /** `pnpm regen <langs>` leaves nothing moved: the vectors and rules tables written from these lexicons. */
@@ -38,14 +43,22 @@ const scriptLang = (file: string): string | undefined => /^packages\/core\/scrip
 /** Core's code whose behaviour the conformance vectors pin (CLAUDE.md: grading, normalization, rules). */
 const CONFORMANCE_CODE = /^packages\/core\/src\/(?:accept|match|normalize|profile|lexicon|text|grade|projection)\//u;
 
-/** Pipeline code the compiler runs: a change reaches every course's compile. */
+/** Pipeline code the compiler runs: a change reaches every course's compile. A floor under `compilerCode`. */
 const COMPILER_CODE = /^pipeline\/src\/nabu\/(?:compiler|forms|paradigms|parity)\b/u;
 
 /**
  * The checks for these changed paths (repository-relative, `/`-separated), each kind once, in the order they
- * should run (bundles before what reads them).
+ * should run (bundles before what reads them). `compilerCode` is the pipeline's modules `nabu build` runs
+ * (nabu.compiler.stamp `pipeline_files`, repository-relative), which every bundle's digest reads: a change to
+ * any of them (nabu/gates.py, #422) reaches every course.
  */
-export const checksFor = (changed: readonly string[], courses: readonly PrecheckCourse[], pipelineTests: readonly string[]): readonly Check[] => {
+export const checksFor = (
+  changed: readonly string[],
+  courses: readonly PrecheckCourse[],
+  pipelineTests: readonly string[],
+  compilerCode: readonly string[] = [],
+): readonly Check[] => {
+  const compiler = new Set(compilerCode);
   const touched = new Set<string>();
   const langs = new Set<string>();
   let everyCourse = false;
@@ -84,7 +97,7 @@ export const checksFor = (changed: readonly string[], courses: readonly Precheck
     if (lang !== undefined) langs.add(lang);
     if (file.startsWith("schemas/")) codegen = true;
     if (file.startsWith("packages/i18n/messages/")) catalogs = true;
-    if (COMPILER_CODE.test(file)) everyCourse = true;
+    if (COMPILER_CODE.test(file) || compiler.has(file)) everyCourse = true;
     // A pipeline module's own test file (nabu/compiler/stamp.py → tests/test_stamp.py), and any changed test.
     const module = /^pipeline\/src\/nabu\/(?:.+\/)?([a-z_0-9]+)\.py$/u.exec(file)?.[1];
     if (module !== undefined && pipelineTests.includes(`tests/test_${module}.py`)) pytest.add(`tests/test_${module}.py`);
@@ -95,7 +108,7 @@ export const checksFor = (changed: readonly string[], courses: readonly Precheck
   const listed = everyCourse ? courses.map((c) => c.id) : [...touched];
   const checks: Check[] = [];
   if (listed.length > 0) {
-    checks.push({ kind: "bundles" }, { kind: "courses", courses: [...listed].sort() }, { kind: "placement" });
+    checks.push({ kind: "bundles" }, { kind: "courses", courses: [...listed].sort() }, { kind: "placement" }, { kind: "goldens" });
     if (everyCourse) for (const c of courses) langs.add(c.lexicon);
   }
   if (langs.size > 0) {

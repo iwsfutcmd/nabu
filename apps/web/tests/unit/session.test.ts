@@ -30,14 +30,16 @@ const grader = createGrader(course);
 const placementPlan = plan(course, emptyLearnerState(), { mode: "placement" }, { now: "2026-11-12T09:00:00.000Z", seed: 5 });
 const test = placementPlan.placement;
 if (test === undefined) throw new Error("no placement test");
-const unitOf = new Map(course.units.flatMap((u) => u.sentences.map((s) => [s.id, u.id] as const)));
+const unitOf = new Map(course.units.flatMap((u) => [...u.sentences, ...(u.gates ?? [])].map((s) => [s.id, u.id] as const)));
 const units = test.test.blocks.map((b) => b.id);
 
-/** A right response, or a wrong one by choice (placement's recognition probes are choices); a typed gap typed as written. */
+/** A right response, or a wrong one by choice (placement's recognition probes are choices); a typed gap or gate typed as written. */
 const respond = (ex: Exercise, right: boolean): PlayerEvent[] => {
   if ("answer" in ex && "options" in ex && typeof ex.answer === "number") return [{ tag: "input", draft: { tag: "choice", index: right ? ex.answer : (ex.answer + 1) % ex.options.length } }, { tag: "submit" }];
   if ((ex.template === "translate-tap.l1-l2" || ex.template === "translate-tap.l2-l1") && right) return [{ tag: "input", draft: { tag: "tiles", order: ex.solution } }, { tag: "submit" }];
   if (ex.template === "complete-translation" && right) return [{ tag: "input", draft: { tag: "text", text: surfaceOf(ex.blank) } }, { tag: "submit" }];
+  // A gate probe (ADR 0185) is typed: its sentence as written.
+  if ((ex.template === "gate-produce" || ex.template === "gate-understand") && right) return [{ tag: "input", draft: { tag: "text", text: surfaceOf(ex.canonical) } }, { tag: "submit" }];
   return [{ tag: "skip", reason: "skip" }];
 };
 

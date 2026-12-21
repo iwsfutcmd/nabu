@@ -481,7 +481,9 @@ sentences:
       tokens: [{surface: ایللار, lexemes: [{lexeme: el, surface: ایل, base: true}, {lexeme: pl, surface: لار}, {lexeme: nom}], readings: {schluessel: ellär}}, {surface: پادشاهغه, lexemes: [{lexeme: padishah,
               surface: پادشاه, base: true}, {lexeme: dat, surface: غه}], readings: {schluessel: pādišāhqa}}, {surface: کلدیلار, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: past, surface: دی},
             {lexeme: p3}, {lexeme: p3pl, surface: لار}], readings: {schluessel: käldilär}}]
-      reverse: ایللار پادشاهغه کلدیلار
+      reverse: |-
+        ایللار پادشاهغه کلدیلار
+        ایللار پادشاهغه کلدی
   translations:
     en: The peoples came to the king.
   provenance:
@@ -611,6 +613,9 @@ stories:
               schluessel: farāwān
           - surface: و
             lexeme: wa
+            n: 4
+            head: 8
+            rel: cc
             readings:
               schluessel: wä
           - surface: اوزومی
@@ -632,6 +637,7 @@ stories:
             - lexeme: bol
               surface: بول
               base: true
+              n: 8
             - lexeme: aor
               surface: ور
             - lexeme: p3

@@ -170,11 +170,18 @@ const place = (course: CourseView, k: number, seed: number, start: number, event
   const known = (part: string): boolean => (unitOf.get(part) ?? -1) < k;
   const test = placementTest(course, seed);
   const firstTry = new Map<string, boolean>();
-  for (let run = runTest(test.test, firstTry); !run.done; run = runTest(test.test, firstTry)) for (const ex of run.next) firstTry.set(ex.id, ex.parts.every(known));
+  const asked: { readonly ex: Exercise; readonly right: boolean }[] = [];
+  for (let run = runTest(test.test, firstTry); !run.done; run = runTest(test.test, firstTry))
+    for (const ex of run.next) {
+      firstTry.set(ex.id, ex.parts.every(known));
+      asked.push({ ex, right: ex.parts.every(known) });
+    }
   const placed = placementOf(test, firstTry);
   const at = new Date(start - 3_600_000).toISOString();
   events.at(at);
   events.session();
+  // Each answer logged as the app logs it: a gate passed in placement counts as a gate pass (ADR 0185).
+  for (const { ex, right } of asked) apply(events.answer(ex, right, 1));
   const right = [...firstTry.values()].filter(Boolean).length;
   const done = events.completed("lesson", undefined, { exercises: firstTry.size, correctFirstTry: right, retries: 0 });
   const seeded = placedParts(course, placed);

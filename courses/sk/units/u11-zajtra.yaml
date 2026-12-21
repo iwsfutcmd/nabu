@@ -9,7 +9,7 @@ nodes:
 - {id: sk.u11.zajtra, kind: lesson, introduces: ['lexeme:zajtra', 'lexeme:fut']}
 - {id: sk.u11.vid, kind: lesson, introduces: ['lexeme:urobiť', 'lexeme:obed', 'lexeme:písať', 'lexeme:list', 'lexeme:napísať', 'lexeme:celý', 'lexeme:prečítať']}
 - {id: sk.u11.kupit, kind: lesson, introduces: ['lexeme:kupovať', 'lexeme:uvariť', 'lexeme:večera']}
-- {id: sk.u11.volat, kind: lesson, introduces: ['lexeme:zavolať', 'lexeme:volať', 'lexeme:mobil', 'lexeme:budúci', 'lexeme:niekedy', 'lexeme:vždy', 'lexeme:výborne', 'lexeme:dat']}
+- {id: sk.u11.volat, kind: lesson, introduces: ['lexeme:zavolať', 'lexeme:volať', 'lexeme:mobil', 'lexeme:budúci', 'lexeme:niekedy', 'lexeme:vždy', 'lexeme:výborne', 'lexeme:dat', 'lexeme:telefonovať']}
 - {id: sk.u11.story, kind: story}
 sentences:
 - id: s.u11.1
@@ -101,7 +101,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Celý deň som písala.
-      tokens: [{surface: Celý, lexemes: [{lexeme: celý, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: acc.sg}]}, {surface: deň, lexemes: [{lexeme: deň, base: true}, {lexeme: acc.sg}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: písala, lexemes: [{lexeme: písať, base: true}, {lexeme: pst.f}]}]
+      tokens: [{surface: Celý, lexemes: [{lexeme: celý, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: acc.sg}]}, {surface: deň, lexemes: [{lexeme: deň, base: true}, {lexeme: acc.sg}]}, {surface: som, lexemes: [{lexeme: byť, base: true, n: 3, head: 4, rel: aux}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: písala, lexemes: [{lexeme: písať, base: true, n: 4}, {lexeme: pst.f}]}]
       reverse: (Celý deň som písala|Písala som celý deň)
   translations:
     en: |-
@@ -114,7 +114,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Napísal som list.
-      tokens: [{surface: Napísal, lexemes: [{lexeme: napísať, base: true}, {lexeme: pst.m}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: list, lexemes: [{lexeme: list, base: true}, {lexeme: acc.sg}]}]
+      tokens: [{surface: Napísal, lexemes: [{lexeme: napísať, base: true, n: 1}, {lexeme: pst.m}]}, {surface: som, lexemes: [{lexeme: byť, base: true, n: 2, head: 1, rel: aux}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: list, lexemes: [{lexeme: list, base: true}, {lexeme: acc.sg}]}]
       reverse: (Napísal som list|Ja som napísal list|List som napísal)
   translations:
     en: |-
@@ -196,7 +196,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Zavolám ti zajtra.
-      tokens: [{surface: Zavolám, lexemes: [{lexeme: zavolať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ti, lexemes: [{lexeme: ty, base: true}, {lexeme: dat}]}, {surface: zajtra, lexeme: zajtra}]
+      tokens: [{surface: Zavolám, lexemes: [{lexeme: zavolať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ti, lexemes: [{lexeme: ty, base: true, feats: {Variant: Short}}, {lexeme: dat}]}, {surface: zajtra, lexeme: zajtra}]
       reverse: (Zavolám ti zajtra|Zajtra ti zavolám|Zavolám vám zajtra|Zajtra vám zavolám)
   translations:
     en: (I'll|I will) call you tomorrow.
@@ -449,34 +449,6 @@ sentences:
   gate: true
   forms:
     sk-Latn/standard:
-      text: Vidím budúce letá.
-      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: budúce, lexemes: [{lexeme: budúci, surface: budúc, base: true}, {lexeme: neut}, {lexeme: acc.pl,
-              surface: e}]}, {surface: letá, lexemes: [{lexeme: leto, surface: let, base: true}, {lexeme: acc.pl, surface: á}]}]
-      reverse: Vidím budúce letá
-  translations:
-    en: I (see|can see) the next summers.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.u11.39
-  node: sk.u11.volat
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Vidím budúce leto.
-      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: budúce, lexemes: [{lexeme: budúci, surface: budúc, base: true}, {lexeme: neut}, {lexeme: acc.sg,
-              surface: e}]}, {surface: leto, lexemes: [{lexeme: leto, base: true}, {lexeme: acc.sg}]}]
-      reverse: Vidím budúce leto
-  translations:
-    en: I (see|can see) the next summer.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.u11.40
-  node: sk.u11.volat
-  gate: true
-  forms:
-    sk-Latn/standard:
       text: Vidím celé mesto.
       tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: celé, lexemes: [{lexeme: celý, surface: cel, base: true}, {lexeme: neut}, {lexeme: acc.sg,
               surface: é}]}, {surface: mesto, lexemes: [{lexeme: mesto, base: true}, {lexeme: acc.sg}]}]
@@ -486,7 +458,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u11.41
+- id: s.u11.39
   node: sk.u11.volat
   gate: true
   forms:
@@ -500,7 +472,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u11.42
+- id: s.u11.40
   node: sk.u11.volat
   gate: true
   forms:
@@ -514,7 +486,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u11.43
+- id: s.u11.41
   node: sk.u11.volat
   gate: true
   forms:
@@ -528,7 +500,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u11.44
+- id: s.u11.42
   node: sk.u11.volat
   gate: true
   forms:
@@ -542,7 +514,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u11.45
+- id: s.u11.43
   node: sk.u11.volat
   gate: true
   forms:
@@ -556,7 +528,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u11.46
+- id: s.u11.44
   node: sk.u11.volat
   gate: true
   forms:
@@ -570,35 +542,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u11.47
-  node: sk.u11.volat
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Som tu do budúceho týždňa.
-      tokens: [{surface: Som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: tu, lexeme: tu}, {surface: do, lexeme: do}, {surface: budúceho, lexemes: [{lexeme: budúci, surface: budúc,
-              base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: gen.sg, surface: eho}]}, {surface: týždňa, lexemes: [{lexeme: týždeň, surface: týždň, base: true}, {lexeme: gen.sg, surface: a}]}]
-      reverse: Som tu do budúceho týždňa
-  translations:
-    en: (I'm|I am) here until the next week.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.u11.48
-  node: sk.u11.volat
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Som tu do celého dňa.
-      tokens: [{surface: Som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: tu, lexeme: tu}, {surface: do, lexeme: do}, {surface: celého, lexemes: [{lexeme: celý, surface: cel,
-              base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: gen.sg, surface: ého}]}, {surface: dňa, lexemes: [{lexeme: deň, surface: dň, base: true}, {lexeme: gen.sg, surface: a}]}]
-      reverse: Som tu do celého dňa
-  translations:
-    en: (I'm|I am) here until the whole day.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.u11.49
+- id: s.u11.45
   node: sk.u11.volat
   gate: true
   forms:
@@ -612,7 +556,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u11.50
+- id: s.u11.46
   node: sk.u11.volat
   gate: true
   forms:
@@ -626,7 +570,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u11.51
+- id: s.u11.47
   node: sk.u11.volat
   gate: true
   forms:
@@ -640,7 +584,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u11.52
+- id: s.u11.48
   node: sk.u11.volat
   gate: true
   forms:
@@ -654,7 +598,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u11.53
+- id: s.u11.49
   node: sk.u11.volat
   gate: true
   forms:
@@ -668,7 +612,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u11.54
+- id: s.u11.50
   node: sk.u11.volat
   gate: true
   forms:
@@ -682,7 +626,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u11.55
+- id: s.u11.51
   node: sk.u11.volat
   gate: true
   forms:
@@ -697,7 +641,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u11.56
+- id: s.u11.52
   node: sk.u11.volat
   gate: true
   forms:
@@ -711,7 +655,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u11.57
+- id: s.u11.53
   node: sk.u11.volat
   gate: true
   forms:
@@ -725,7 +669,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u11.58
+- id: s.u11.54
   node: sk.u11.volat
   gate: true
   forms:
@@ -739,7 +683,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u11.59
+- id: s.u11.55
   node: sk.u11.volat
   gate: true
   forms:
@@ -753,7 +697,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u11.60
+- id: s.u11.56
   node: sk.u11.volat
   gate: true
   forms:
@@ -767,7 +711,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u11.61
+- id: s.u11.57
   node: sk.u11.volat
   gate: true
   forms:
@@ -781,7 +725,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u11.62
+- id: s.u11.58
   node: sk.u11.volat
   gate: true
   forms:
@@ -795,7 +739,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u11.63
+- id: s.u11.59
   node: sk.u11.volat
   gate: true
   forms:
@@ -809,7 +753,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u11.64
+- id: s.u11.60
   node: sk.u11.volat
   gate: true
   forms:
@@ -824,7 +768,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u11.65
+- id: s.u11.61
   node: sk.u11.volat
   gate: true
   forms:
@@ -839,7 +783,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u11.66
+- id: s.u11.62
   node: sk.u11.volat
   gate: true
   forms:
@@ -854,7 +798,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u11.67
+- id: s.u11.63
   node: sk.u11.volat
   gate: true
   forms:
@@ -869,7 +813,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u11.68
+- id: s.u11.64
   node: sk.u11.volat
   gate: true
   forms:
@@ -883,7 +827,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u11.69
+- id: s.u11.65
   node: sk.u11.volat
   gate: true
   forms:
@@ -897,7 +841,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u11.70
+- id: s.u11.66
   node: sk.u11.volat
   gate: true
   forms:
@@ -911,7 +855,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u11.71
+- id: s.u11.67
   node: sk.u11.volat
   gate: true
   forms:
@@ -925,7 +869,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u11.75
+- id: s.u11.71
   node: sk.u11.volat
   gate: true
   forms:
@@ -939,7 +883,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u11.76
+- id: s.u11.72
   node: sk.u11.volat
   gate: true
   forms:
@@ -953,7 +897,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u11.77
+- id: s.u11.73
   node: sk.u11.volat
   gate: true
   forms:
@@ -967,7 +911,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u11.78
+- id: s.u11.74
   node: sk.u11.volat
   gate: true
   forms:
@@ -981,7 +925,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u11.79
+- id: s.u11.75
   node: sk.u11.volat
   gate: true
   forms:
@@ -995,7 +939,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u11.80
+- id: s.u11.76
   node: sk.u11.volat
   gate: true
   forms:
@@ -1009,7 +953,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u11.81
+- id: s.u11.77
   node: sk.u11.volat
   gate: true
   forms:
@@ -1023,7 +967,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u11.82
+- id: s.u11.78
   node: sk.u11.volat
   gate: true
   forms:
@@ -1034,6 +978,32 @@ sentences:
       reverse: Lucka a Samko zajtra ochorejú
   translations:
     en: Lucka and Samko will get sick tomorrow.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u11.79
+  node: sk.u11.volat
+  forms:
+    sk-Latn/standard:
+      text: Lucka telefonovala.
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: telefonovala, lexemes: [{lexeme: telefonovať, surface: telefonov, base: true}, {lexeme: pst.f, surface: ala}]}]
+      reverse: Lucka telefonovala
+  translations:
+    en: Lucka (made a phone call|phoned|called|was on the phone).
+  provenance:
+    author: llm:claude@sk-lessons-366
+    status: draft
+- id: s.u11.80
+  node: sk.u11.volat
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Lucka telefonuje.
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: telefonuje, lexemes: [{lexeme: telefonovať, surface: telefonuj, base: true}, {lexeme: pres}, {lexeme: 3sg,
+              surface: e}]}]
+      reverse: Lucka telefonuje
+  translations:
+    en: Lucka is (on the phone|phoning|calling).
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
@@ -1102,7 +1072,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Nie, pozvem ťa na večeru!
-          tokens: [{surface: Nie, lexeme: nie}, {surface: pozvem, lexemes: [{lexeme: pozvať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ťa, lexemes: [{lexeme: ty, base: true}, {lexeme: acc}]}, {surface: na, lexeme: na}, {surface: večeru, lexemes: [{lexeme: večera, base: true}, {lexeme: acc.sg}]}]
+          tokens: [{surface: Nie, lexeme: nie}, {surface: pozvem, lexemes: [{lexeme: pozvať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ťa, lexemes: [{lexeme: ty, base: true, feats: {Variant: Short}}, {lexeme: acc}]}, {surface: na, lexeme: na}, {surface: večeru, lexemes: [{lexeme: večera, base: true}, {lexeme: acc.sg}]}]
       translations:
         en: No, I'll take you out to dinner!
   - line:
@@ -1119,7 +1089,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: V kolibe. Zavolám ti zajtra.
-          tokens: [{surface: V, lexeme: v}, {surface: kolibe, lexemes: [{lexeme: koliba, base: true}, {lexeme: loc.sg}]}, {surface: Zavolám, lexemes: [{lexeme: zavolať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ti, lexemes: [{lexeme: ty, base: true}, {lexeme: dat}]}, {surface: zajtra, lexeme: zajtra}]
+          tokens: [{surface: V, lexeme: v}, {surface: kolibe, lexemes: [{lexeme: koliba, base: true}, {lexeme: loc.sg}]}, {surface: Zavolám, lexemes: [{lexeme: zavolať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ti, lexemes: [{lexeme: ty, base: true, feats: {Variant: Short}}, {lexeme: dat}]}, {surface: zajtra, lexeme: zajtra}]
       translations:
         en: At the koliba. I'll call you tomorrow.
   - choose:

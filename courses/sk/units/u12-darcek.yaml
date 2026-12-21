@@ -9,7 +9,7 @@ nodes:
 - {id: sk.u12.pacit, kind: lesson, introduces: ['lexeme:páčiť-sa', 'lexeme:dat.sg', 'lexeme:my']}
 - {id: sk.u12.chutit, kind: lesson, introduces: ['lexeme:chutiť']}
 - {id: sk.u12.dat, kind: lesson, introduces: ['lexeme:dať', 'lexeme:kvet', 'lexeme:k', 'lexeme:dedko', 'lexeme:strýko']}
-- {id: sk.u12.pomoct, kind: lesson, introduces: ['lexeme:pomôcť', 'lexeme:pomáhať', 'lexeme:záhrada', 'lexeme:vnučka', 'lexeme:sliepka', 'lexeme:vajce', 'lexeme:čerstvý']}
+- {id: sk.u12.pomoct, kind: lesson, introduces: ['lexeme:pomôcť', 'lexeme:pomáhať', 'lexeme:záhrada', 'lexeme:vnučka', 'lexeme:sliepka', 'lexeme:vajce', 'lexeme:čerstvý', 'lexeme:šiť']}
 - {id: sk.u12.story, kind: story}
 sentences:
 - id: s.u12.1
@@ -17,7 +17,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Páči sa mi Žilina.
-      tokens: [{surface: Páči, lexemes: [{lexeme: páčiť-sa, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}, {surface: mi, lexemes: [{lexeme: ja, base: true}, {lexeme: dat}]}, {surface: Žilina, lexemes: [{lexeme: žilina, base: true}, {lexeme: nom.sg}]}]
+      tokens: [{surface: Páči, lexemes: [{lexeme: páčiť-sa, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}, {surface: mi, lexemes: [{lexeme: ja, base: true, feats: {Variant: Short}}, {lexeme: dat}]}, {surface: Žilina, lexemes: [{lexeme: žilina, base: true}, {lexeme: nom.sg}]}]
       reverse: (Páči sa mi Žilina|Žilina sa mi páči)
   translations:
     en: I like Žilina.
@@ -26,7 +26,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Ako sa ti páči Bratislava?
-      tokens: [{surface: Ako, lexeme: ako}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}, {surface: ti, lexemes: [{lexeme: ty, base: true}, {lexeme: dat}]}, {surface: páči, lexemes: [{lexeme: páčiť-sa, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Bratislava, lexemes: [{lexeme: bratislava, base: true}, {lexeme: nom.sg}]}]
+      tokens: [{surface: Ako, lexeme: ako}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}, {surface: ti, lexemes: [{lexeme: ty, base: true, feats: {Variant: Short}}, {lexeme: dat}]}, {surface: páči, lexemes: [{lexeme: páčiť-sa, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Bratislava, lexemes: [{lexeme: bratislava, base: true}, {lexeme: nom.sg}]}]
       reverse: Ako sa (ti|vám) páči Bratislava
   translations:
     en: |-
@@ -55,7 +55,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Nepáči sa mi to.
-      tokens: [{surface: Nepáči, lexemes: [{lexeme: neg}, {lexeme: páčiť-sa, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}, {surface: mi, lexemes: [{lexeme: ja, base: true}, {lexeme: dat}]}, {surface: to, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}]
+      tokens: [{surface: Nepáči, lexemes: [{lexeme: neg}, {lexeme: páčiť-sa, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}, {surface: mi, lexemes: [{lexeme: ja, base: true, feats: {Variant: Short}}, {lexeme: dat}]}, {surface: to, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}]
       reverse: (Nepáči sa mi to|To sa mi nepáči)
   translations:
     en: I (don't|do not) like (it|that).
@@ -73,7 +73,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Chutí mi polievka.
-      tokens: [{surface: Chutí, lexemes: [{lexeme: chutiť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mi, lexemes: [{lexeme: ja, base: true}, {lexeme: dat}]}, {surface: polievka, lexemes: [{lexeme: polievka, base: true}, {lexeme: nom.sg}]}]
+      tokens: [{surface: Chutí, lexemes: [{lexeme: chutiť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mi, lexemes: [{lexeme: ja, base: true, feats: {Variant: Short}}, {lexeme: dat}]}, {surface: polievka, lexemes: [{lexeme: polievka, base: true}, {lexeme: nom.sg}]}]
       reverse: (Chutí mi polievka|Polievka mi chutí)
   translations:
     en: |-
@@ -84,7 +84,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Chutia ti halušky?
-      tokens: [{surface: Chutia, lexemes: [{lexeme: chutiť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: ti, lexemes: [{lexeme: ty, base: true}, {lexeme: dat}]}, {surface: halušky, lexemes: [{lexeme: halušky, base: true}, {lexeme: nom.pl}]}]
+      tokens: [{surface: Chutia, lexemes: [{lexeme: chutiť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: ti, lexemes: [{lexeme: ty, base: true, feats: {Variant: Short}}, {lexeme: dat}]}, {surface: halušky, lexemes: [{lexeme: halušky, base: true}, {lexeme: nom.pl}]}]
       reverse: (Chutia ti halušky|Chutia vám halušky)
   translations:
     en: |-
@@ -95,7 +95,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Je mi zima.
-      tokens: [{surface: Je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mi, lexemes: [{lexeme: ja, base: true}, {lexeme: dat}]}, {surface: zima, lexemes: [{lexeme: zima, base: true}, {lexeme: nom.sg}]}]
+      tokens: [{surface: Je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mi, lexemes: [{lexeme: ja, base: true, feats: {Variant: Short}}, {lexeme: dat}]}, {surface: zima, lexemes: [{lexeme: zima, base: true}, {lexeme: nom.sg}]}]
       reverse: (Je mi zima|Mne je zima)
   translations:
     en: (I'm|I am) cold.
@@ -104,7 +104,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Je ti teplo?
-      tokens: [{surface: Je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: ti, lexemes: [{lexeme: ty, base: true}, {lexeme: dat}]}, {surface: teplo, lexeme: teplo}]
+      tokens: [{surface: Je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: ti, lexemes: [{lexeme: ty, base: true, feats: {Variant: Short}}, {lexeme: dat}]}, {surface: teplo, lexeme: teplo}]
       reverse: (Je ti teplo|Je vám teplo)
   translations:
     en: Are you warm?
@@ -162,7 +162,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Dal som mu darček.
-      tokens: [{surface: Dal, lexemes: [{lexeme: dať, base: true}, {lexeme: pst.m}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mu, lexemes: [{lexeme: 'on', base: true, feats: {Animacy: Anim, Number: Sing}}, {lexeme: dat}]}, {surface: darček, lexemes: [{lexeme: darček, base: true}, {lexeme: acc.sg}]}]
+      tokens: [{surface: Dal, lexemes: [{lexeme: dať, base: true, n: 1}, {lexeme: pst.m}]}, {surface: som, lexemes: [{lexeme: byť, base: true, n: 2, head: 1, rel: aux}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mu, lexemes: [{lexeme: 'on', base: true, feats: {Animacy: Anim, Number: Sing, Variant: Short}}, {lexeme: dat}]}, {surface: darček, lexemes: [{lexeme: darček, base: true}, {lexeme: acc.sg}]}]
       reverse: (Dal som mu darček|Ja som mu dal darček|Darček som mu dal)
   translations:
     en: I gave him a (present|gift).
@@ -171,7 +171,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Pomôžem ti.
-      tokens: [{surface: Pomôžem, lexemes: [{lexeme: pomôcť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ti, lexemes: [{lexeme: ty, base: true}, {lexeme: dat}]}]
+      tokens: [{surface: Pomôžem, lexemes: [{lexeme: pomôcť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ti, lexemes: [{lexeme: ty, base: true, feats: {Variant: Short}}, {lexeme: dat}]}]
       reverse: (Pomôžem ti|Ja ti pomôžem|Pomôžem vám|Ja vám pomôžem)
   translations:
     en: (I'll|I will) help you.
@@ -216,7 +216,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Ďakujem ti, babka!
-      tokens: [{surface: Ďakujem, lexemes: [{lexeme: ďakovať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ti, lexemes: [{lexeme: ty, base: true}, {lexeme: dat}]}, {surface: babka, lexemes: [{lexeme: babka, base: true}, {lexeme: nom.sg}]}]
+      tokens: [{surface: Ďakujem, lexemes: [{lexeme: ďakovať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ti, lexemes: [{lexeme: ty, base: true, feats: {Variant: Short}}, {lexeme: dat}]}, {surface: babka, lexemes: [{lexeme: babka, base: true}, {lexeme: nom.sg}]}]
       reverse: (Ďakujem ti babka|Ďakujem vám babka)
   translations:
     en: Thank you, Grandma!
@@ -263,20 +263,6 @@ sentences:
 - id: s.u12.26
   node: sk.u12.pomoct
   gate: true
-  forms:
-    sk-Latn/standard:
-      text: Pomáham mame.
-      tokens: [{surface: Pomáham, lexemes: [{lexeme: pomáhať, surface: Pomáh, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: am}]}, {surface: mame, lexemes: [{lexeme: mama, surface: mam, base: true},
-            {lexeme: dat.sg, surface: e}]}]
-      reverse: Pomáham mame
-  translations:
-    en: (I help|(I'm|I am) helping) Mum.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.u12.27
-  node: sk.u12.pomoct
-  gate: true
   tags:
   - persons:
       addressee: pl
@@ -288,6 +274,23 @@ sentences:
       reverse: Dáte mame knihu
   translations:
     en: You will give Mum the book.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u12.27
+  node: sk.u12.pomoct
+  gate: true
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    sk-Latn/standard:
+      text: Pomôžete mame.
+      tokens: [{surface: Pomôžete, lexemes: [{lexeme: pomôcť, surface: Pomôž, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ete}]}, {surface: mame, lexemes: [{lexeme: mama, surface: mam, base: true},
+            {lexeme: dat.sg, surface: e}]}]
+      reverse: Pomôžete mame
+  translations:
+    en: You will help Mum.
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
@@ -342,12 +345,11 @@ sentences:
   gate: true
   forms:
     sk-Latn/standard:
-      text: Vidím tie domy.
-      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: tie, lexemes: [{lexeme: ten, surface: t, base: true}, {lexeme: masc}, {lexeme: inan}, {
-              lexeme: acc.pl, surface: ie}]}, {surface: domy, lexemes: [{lexeme: dom, surface: dom, base: true}, {lexeme: acc.pl, surface: y}]}]
-      reverse: Vidím tie domy
+      text: Vidím dedkov.
+      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: dedkov, lexemes: [{lexeme: dedko, surface: dedk, base: true}, {lexeme: acc.pl, surface: ov}]}]
+      reverse: Vidím dedkov
   translations:
-    en: I (see|can see) those houses.
+    en: I (see|can see) the grandpas.
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
@@ -409,121 +411,6 @@ sentences:
   gate: true
   forms:
     sk-Latn/standard:
-      text: Idem k môjmu bratovi.
-      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: k, lexeme: k}, {surface: môjmu, lexemes: [{lexeme: môj, surface: môj, base: true}, {lexeme: masc},
-            {lexeme: anim}, {lexeme: dat.sg, surface: mu}]}, {surface: bratovi, lexemes: [{lexeme: brat, base: true}, {lexeme: dat.sg}]}]
-      reverse: Idem k môjmu bratovi
-  translations:
-    en: (I'm|I am) going (to|towards) my brother.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.u12.37
-  node: sk.u12.pomoct
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Idem k nášmu bratovi.
-      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: k, lexeme: k}, {surface: nášmu, lexemes: [{lexeme: náš, surface: náš, base: true}, {lexeme: masc},
-            {lexeme: anim}, {lexeme: dat.sg, surface: mu}]}, {surface: bratovi, lexemes: [{lexeme: brat, base: true}, {lexeme: dat.sg}]}]
-      reverse: Idem k nášmu bratovi
-  translations:
-    en: (I'm|I am) going (to|towards) our brother.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.u12.38
-  node: sk.u12.pomoct
-  gate: true
-  tags:
-  - persons:
-      addressee: sg
-  forms:
-    sk-Latn/standard:
-      text: Idem k tvojmu bratovi.
-      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: k, lexeme: k}, {surface: tvojmu, lexemes: [{lexeme: tvoj, surface: tvoj, base: true}, {lexeme: masc},
-            {lexeme: anim}, {lexeme: dat.sg, surface: mu}]}, {surface: bratovi, lexemes: [{lexeme: brat, base: true}, {lexeme: dat.sg}]}]
-      reverse: Idem k tvojmu bratovi
-  translations:
-    en: (I'm|I am) going (to|towards) your brother.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.u12.39
-  node: sk.u12.pomoct
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Idem k tomu bratovi.
-      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: k, lexeme: k}, {surface: tomu, lexemes: [{lexeme: ten, surface: t, base: true}, {lexeme: masc},
-            {lexeme: anim}, {lexeme: dat.sg, surface: omu}]}, {surface: bratovi, lexemes: [{lexeme: brat, base: true}, {lexeme: dat.sg}]}]
-      reverse: Idem k tomu bratovi
-  translations:
-    en: (I'm|I am) going (to|towards) that brother.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.u12.40
-  node: sk.u12.pomoct
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Pomáham tomu bratovi.
-      tokens: [{surface: Pomáham, lexemes: [{lexeme: pomáhať, surface: Pomáh, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: am}]}, {surface: tomu, lexemes: [{lexeme: ten, surface: t, base: true},
-            {lexeme: masc}, {lexeme: anim}, {lexeme: dat.sg, surface: omu}]}, {surface: bratovi, lexemes: [{lexeme: brat, base: true}, {lexeme: dat.sg}]}]
-      reverse: Pomáham tomu bratovi
-  translations:
-    en: (I'm|I am) helping that brother.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.u12.41
-  node: sk.u12.pomoct
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Ďakujeme tomu bratovi.
-      tokens: [{surface: Ďakujeme, lexemes: [{lexeme: ďakovať, surface: Ďakuj, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: eme}]}, {surface: tomu, lexemes: [{lexeme: ten, surface: t, base: true},
-            {lexeme: masc}, {lexeme: anim}, {lexeme: dat.sg, surface: omu}]}, {surface: bratovi, lexemes: [{lexeme: brat, base: true}, {lexeme: dat.sg}]}]
-      reverse: Ďakujeme tomu bratovi
-  translations:
-    en: We thank that brother.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.u12.42
-  node: sk.u12.pomoct
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Idem k námestiu.
-      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: k, lexeme: k}, {surface: námestiu, lexemes: [{lexeme: námestie, surface: námest, base: true},
-            {lexeme: dat.sg, surface: iu}]}]
-      reverse: Idem k námestiu
-  translations:
-    en: (I'm|I am) going (to|towards) the square.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.u12.43
-  node: sk.u12.pomoct
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Idem k poschodiu.
-      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: k, lexeme: k}, {surface: poschodiu, lexemes: [{lexeme: poschodie, surface: poschod, base: true},
-            {lexeme: dat.sg, surface: iu}]}]
-      reverse: Idem k poschodiu
-  translations:
-    en: (I'm|I am) going (to|towards) the floor.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.u12.44
-  node: sk.u12.pomoct
-  gate: true
-  forms:
-    sk-Latn/standard:
       text: Idem k chate.
       tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: k, lexeme: k}, {surface: chate, lexemes: [{lexeme: chata, surface: chat, base: true}, {lexeme: dat.sg,
               surface: e}]}]
@@ -533,7 +420,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u12.45
+- id: s.u12.37
   node: sk.u12.pomoct
   gate: true
   forms:
@@ -547,91 +434,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u12.46
-  node: sk.u12.pomoct
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Idem k dobrej izbe.
-      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: k, lexeme: k}, {surface: dobrej, lexemes: [{lexeme: dobrý, surface: dobr, base: true}, {lexeme: fem},
-            {lexeme: dat.sg, surface: ej}]}, {surface: izbe, lexemes: [{lexeme: izba, surface: izb, base: true}, {lexeme: dat.sg, surface: e}]}]
-      reverse: Idem k dobrej izbe
-  translations:
-    en: (I'm|I am) going (to|towards) the good room.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.u12.47
-  node: sk.u12.pomoct
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Idem k nemocnici.
-      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: k, lexeme: k}, {surface: nemocnici, lexemes: [{lexeme: nemocnica, surface: nemocnic, base: true},
-            {lexeme: dat.sg, surface: i}]}]
-      reverse: Idem k nemocnici
-  translations:
-    en: (I'm|I am) going (to|towards) the hospital.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.u12.48
-  node: sk.u12.pomoct
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Idem k ulici.
-      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: k, lexeme: k}, {surface: ulici, lexemes: [{lexeme: ulica, surface: ulic, base: true}, {lexeme: dat.sg,
-              surface: i}]}]
-      reverse: Idem k ulici
-  translations:
-    en: (I'm|I am) going (to|towards) the street.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.u12.49
-  node: sk.u12.pomoct
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Idem k tretiemu bratovi.
-      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: k, lexeme: k}, {surface: tretiemu, lexemes: [{lexeme: tretí, surface: tret, base: true}, {
-              lexeme: masc}, {lexeme: anim}, {lexeme: dat.sg, surface: iemu}]}, {surface: bratovi, lexemes: [{lexeme: brat, base: true}, {lexeme: dat.sg}]}]
-      reverse: Idem k tretiemu bratovi
-  translations:
-    en: (I'm|I am) going (to|towards) the third brother.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.u12.50
-  node: sk.u12.pomoct
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Pomáham tretiemu bratovi.
-      tokens: [{surface: Pomáham, lexemes: [{lexeme: pomáhať, surface: Pomáh, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: am}]}, {surface: tretiemu, lexemes: [{lexeme: tretí, surface: tret, base: true},
-            {lexeme: masc}, {lexeme: anim}, {lexeme: dat.sg, surface: iemu}]}, {surface: bratovi, lexemes: [{lexeme: brat, base: true}, {lexeme: dat.sg}]}]
-      reverse: Pomáham tretiemu bratovi
-  translations:
-    en: (I'm|I am) helping the third brother.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.u12.51
-  node: sk.u12.pomoct
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Ďakujeme tretiemu bratovi.
-      tokens: [{surface: Ďakujeme, lexemes: [{lexeme: ďakovať, surface: Ďakuj, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: eme}]}, {surface: tretiemu, lexemes: [{lexeme: tretí, surface: tret, base: true},
-            {lexeme: masc}, {lexeme: anim}, {lexeme: dat.sg, surface: iemu}]}, {surface: bratovi, lexemes: [{lexeme: brat, base: true}, {lexeme: dat.sg}]}]
-      reverse: Ďakujeme tretiemu bratovi
-  translations:
-    en: We thank the third brother.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.u12.52
+- id: s.u12.38
   node: sk.u12.pomoct
   gate: true
   forms:
@@ -645,7 +448,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u12.53
+- id: s.u12.39
   node: sk.u12.pomoct
   gate: true
   forms:
@@ -659,63 +462,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u12.55
-  node: sk.u12.pomoct
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Idem k balkónu.
-      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: k, lexeme: k}, {surface: balkónu, lexemes: [{lexeme: balkón, surface: balkón, base: true},
-            {lexeme: dat.sg, surface: u}]}]
-      reverse: Idem k balkónu
-  translations:
-    en: (I'm|I am) going (to|towards) the balcony.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.u12.56
-  node: sk.u12.pomoct
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Idem k bytu.
-      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: k, lexeme: k}, {surface: bytu, lexemes: [{lexeme: byt, surface: byt, base: true}, {lexeme: dat.sg,
-              surface: u}]}]
-      reverse: Idem k bytu
-  translations:
-    en: (I'm|I am) going (to|towards) the flat.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.u12.57
-  node: sk.u12.pomoct
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Idem k domu.
-      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: k, lexeme: k}, {surface: domu, lexemes: [{lexeme: dom, surface: dom, base: true}, {lexeme: dat.sg,
-              surface: u}]}]
-      reverse: Idem k domu
-  translations:
-    en: (I'm|I am) going (to|towards) the house.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.u12.58
-  node: sk.u12.pomoct
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Idem k bielemu domu.
-      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: k, lexeme: k}, {surface: bielemu, lexemes: [{lexeme: biely, surface: biel, base: true}, {lexeme: masc},
-            {lexeme: inan}, {lexeme: dat.sg, surface: emu}]}, {surface: domu, lexemes: [{lexeme: dom, surface: dom, base: true}, {lexeme: dat.sg, surface: u}]}]
-      reverse: Idem k bielemu domu
-  translations:
-    en: (I'm|I am) going (to|towards) the white house.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.u12.59
+- id: s.u12.41
   node: sk.u12.pomoct
   gate: true
   forms:
@@ -729,7 +476,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u12.60
+- id: s.u12.42
   node: sk.u12.pomoct
   gate: true
   forms:
@@ -743,7 +490,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u12.61
+- id: s.u12.43
   node: sk.u12.pomoct
   gate: true
   forms:
@@ -756,7 +503,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u12.62
+- id: s.u12.44
   node: sk.u12.pomoct
   gate: true
   forms:
@@ -770,7 +517,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u12.63
+- id: s.u12.45
   node: sk.u12.pomoct
   gate: true
   forms:
@@ -783,7 +530,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u12.64
+- id: s.u12.46
   node: sk.u12.pomoct
   gate: true
   forms:
@@ -797,7 +544,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u12.65
+- id: s.u12.47
   node: sk.u12.pomoct
   gate: true
   forms:
@@ -811,7 +558,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u12.66
+- id: s.u12.48
   node: sk.u12.pomoct
   gate: true
   forms:
@@ -825,7 +572,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u12.67
+- id: s.u12.49
   node: sk.u12.pomoct
   gate: true
   forms:
@@ -839,7 +586,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u12.68
+- id: s.u12.50
   node: sk.u12.pomoct
   gate: true
   forms:
@@ -853,7 +600,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u12.69
+- id: s.u12.51
   node: sk.u12.pomoct
   gate: true
   forms:
@@ -867,7 +614,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u12.70
+- id: s.u12.52
   node: sk.u12.pomoct
   gate: true
   forms:
@@ -881,7 +628,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u12.71
+- id: s.u12.53
   node: sk.u12.pomoct
   gate: true
   forms:
@@ -895,7 +642,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u12.72
+- id: s.u12.54
   node: sk.u12.pomoct
   gate: true
   forms:
@@ -909,7 +656,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u12.73
+- id: s.u12.55
   node: sk.u12.pomoct
   gate: true
   forms:
@@ -923,7 +670,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u12.74
+- id: s.u12.56
   node: sk.u12.pomoct
   gate: true
   forms:
@@ -937,7 +684,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u12.75
+- id: s.u12.57
   node: sk.u12.pomoct
   gate: true
   forms:
@@ -951,7 +698,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u12.76
+- id: s.u12.58
   node: sk.u12.pomoct
   gate: true
   forms:
@@ -965,7 +712,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u12.77
+- id: s.u12.59
   node: sk.u12.pomoct
   gate: true
   forms:
@@ -979,7 +726,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u12.78
+- id: s.u12.60
   node: sk.u12.pomoct
   gate: true
   tags:
@@ -996,7 +743,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u12.79
+- id: s.u12.61
   node: sk.u12.pomoct
   gate: true
   forms:
@@ -1010,7 +757,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u12.80
+- id: s.u12.62
   node: sk.u12.pomoct
   gate: true
   forms:
@@ -1024,7 +771,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.u12.81
+- id: s.u12.63
   node: sk.u12.pomoct
   gate: true
   tags:
@@ -1038,6 +785,92 @@ sentences:
       reverse: Lucka ide k vám
   translations:
     en: Lucka is coming to you.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u12.64
+  node: sk.u12.pomoct
+  forms:
+    sk-Latn/standard:
+      text: Babka rada šije.
+      tokens: [{surface: Babka, lexemes: [{lexeme: babka, base: true}, {lexeme: nom.sg}]}, {surface: rada, lexemes: [{lexeme: rád, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: šije, lexemes: [
+            {lexeme: šiť, surface: ši, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: je}]}]
+      reverse: Babka rada šije
+  translations:
+    en: (Grandma|Granny) likes (to sew|sewing).
+  provenance:
+    author: llm:claude@sk-lessons-366
+    status: draft
+- id: s.u12.65
+  node: sk.u12.pomoct
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Šijem dnes.
+      tokens: [{surface: Šijem, lexemes: [{lexeme: šiť, surface: Ši, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: jem}]}, {surface: dnes, lexeme: dnes}]
+      reverse: Šijem dnes
+  translations:
+    en: (Today I('m| am) sewing|I('m| am) sewing today).
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u12.66
+  node: sk.u12.pomoct
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Šijem darček pre mamu.
+      tokens: [{surface: Šijem, lexemes: [{lexeme: šiť, surface: Ši, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: jem}]}, {surface: darček, lexemes: [{lexeme: darček, base: true}, {lexeme: acc.sg}]},
+        {surface: pre, lexeme: pre}, {surface: mamu, lexemes: [{lexeme: mama, base: true}, {lexeme: acc.sg}]}]
+      reverse: Šijem darček pre mamu
+  translations:
+    en: I('m| am) sewing a (present|gift) for (Mum|Mom|my mum|my mom).
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u12.67
+  node: sk.u12.pomoct
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    sk-Latn/standard:
+      text: Čo šiješ?
+      tokens: [{surface: Čo, lexemes: [{lexeme: čo, base: true}, {lexeme: acc}]}, {surface: šiješ, lexemes: [{lexeme: šiť, surface: ši, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ješ}]}]
+      reverse: Čo šiješ
+  translations:
+    en: What are you sewing?
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u12.68
+  node: sk.u12.pomoct
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    sk-Latn/standard:
+      text: Šiješ dnes?
+      tokens: [{surface: Šiješ, lexemes: [{lexeme: šiť, surface: Ši, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ješ}]}, {surface: dnes, lexeme: dnes}]
+      reverse: Šiješ dnes
+  translations:
+    en: Are you sewing today?
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u12.69
+  node: sk.u12.pomoct
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Telefonujem mame.
+      tokens: [{surface: Telefonujem, lexemes: [{lexeme: telefonovať, surface: Telefonuj, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: em}]}, {surface: mame, lexemes: [{lexeme: mama, surface: mam,
+              base: true}, {lexeme: dat.sg, surface: e}]}]
+      reverse: Telefonujem mame
+  translations:
+    en: I('m| am) (phoning|calling|ringing) (Mum|Mom|my mum|my mom).
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
@@ -1086,7 +919,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Ďakujem! Kvety sa mi veľmi páčia.
-          tokens: [{surface: Ďakujem, lexemes: [{lexeme: ďakovať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Kvety, lexemes: [{lexeme: kvet, base: true}, {lexeme: nom.pl}]}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}, {surface: mi, lexemes: [{lexeme: ja, base: true}, {lexeme: dat}]}, {surface: veľmi, lexeme: veľmi}, {surface: páčia, lexemes: [{lexeme: páčiť-sa, base: true}, {lexeme: pres}, {lexeme: 3pl}]}]
+          tokens: [{surface: Ďakujem, lexemes: [{lexeme: ďakovať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Kvety, lexemes: [{lexeme: kvet, base: true}, {lexeme: nom.pl}]}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}, {surface: mi, lexemes: [{lexeme: ja, base: true, feats: {Variant: Short}}, {lexeme: dat}]}, {surface: veľmi, lexeme: veľmi}, {surface: páčia, lexemes: [{lexeme: páčiť-sa, base: true}, {lexeme: pres}, {lexeme: 3pl}]}]
       translations:
         en: Thank you! I like the flowers very much.
   - line:
@@ -1094,7 +927,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Babka, môžeme ti pomôcť v záhrade?
-          tokens: [{surface: Babka, lexemes: [{lexeme: babka, base: true}, {lexeme: nom.sg}]}, {surface: môžeme, lexemes: [{lexeme: môcť, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: ti, lexemes: [{lexeme: ty, base: true}, {lexeme: dat}]}, {surface: pomôcť, lexemes: [{lexeme: pomôcť, base: true}, {lexeme: inf}]}, {surface: v, lexeme: v}, {surface: záhrade, lexemes: [{lexeme: záhrada, base: true}, {lexeme: loc.sg}]}]
+          tokens: [{surface: Babka, lexemes: [{lexeme: babka, base: true}, {lexeme: nom.sg}]}, {surface: môžeme, lexemes: [{lexeme: môcť, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: ti, lexemes: [{lexeme: ty, base: true, feats: {Variant: Short}}, {lexeme: dat}]}, {surface: pomôcť, lexemes: [{lexeme: pomôcť, base: true}, {lexeme: inf}]}, {surface: v, lexeme: v}, {surface: záhrade, lexemes: [{lexeme: záhrada, base: true}, {lexeme: loc.sg}]}]
       translations:
         en: Grandma, can we help you in the garden?
   - line:
@@ -1143,6 +976,6 @@ stories:
       forms:
         sk-Latn/standard:
           text: Babka, tvoja polievka mi vždy chutí!
-          tokens: [{surface: Babka, lexemes: [{lexeme: babka, base: true}, {lexeme: nom.sg}]}, {surface: tvoja, lexemes: [{lexeme: tvoj, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: polievka, lexemes: [{lexeme: polievka, base: true}, {lexeme: nom.sg}]}, {surface: mi, lexemes: [{lexeme: ja, base: true}, {lexeme: dat}]}, {surface: vždy, lexeme: vždy}, {surface: chutí, lexemes: [{lexeme: chutiť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
+          tokens: [{surface: Babka, lexemes: [{lexeme: babka, base: true}, {lexeme: nom.sg}]}, {surface: tvoja, lexemes: [{lexeme: tvoj, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: polievka, lexemes: [{lexeme: polievka, base: true}, {lexeme: nom.sg}]}, {surface: mi, lexemes: [{lexeme: ja, base: true, feats: {Variant: Short}}, {lexeme: dat}]}, {surface: vždy, lexeme: vždy}, {surface: chutí, lexemes: [{lexeme: chutiť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
       translations:
         en: Grandma, I always love your soup!

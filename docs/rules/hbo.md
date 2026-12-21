@@ -428,7 +428,8 @@ it takes the stress marks off what it matched, so the stress rule places the str
 - **segolate** (עֶבֶד, נַעַל, רֶגֶל, נֶפֶשׁ, אֶרֶץ, מֶלֶךְ, the -eṯ nouns מִשְׁעֶנֶת, מוֹלֶדֶת): before an ending the singular
   and the dual are one closed syllable with patah, the second vowel a shewa (a hataf after a guttural: נַפְשִׁי,
   נַעֲלְךָ, רַגְלַיִם, מוֹלַדְתְּךָ; JM § 96A, Lambdin § 92); the plural is CəCāC- (עֲבָדִים, נְעָלֶיךָ). A begadkefat
-  after the closed syllable takes dagesh lene (`rule:hbo-dagesh-lene`). **segolate-i** (שֵׁבֶט, יְבֶמֶת) closes with
+  after the closed syllable takes dagesh lene (`rule:hbo-dagesh-lene`), a final ך or ף made medial too (מַלְכּוֹ,
+  כַּסְפּוֹ: the class `BGD` holds the final forms, #382). **segolate-i** (שֵׁבֶט, יְבֶמֶת) closes with
   hireq (יְבִמְתֵּךְ). The dual's -áyim is an allomorph after these classes and after **diphthong**.
 - **diphthong** before an ending (`rule:hbo-diphthong`): -ay- is ê, -āwe- is ô (בֵּיתוֹ, עֵינָיו; § 96Af).
 - **short-tsere** (בֵּן, שֵׁם; § 96Ab): the tsere reduces before an ending (בְּנִי, שְׁמֶךָ), and is hireq in a closed
@@ -764,3 +765,51 @@ conformance/realise-hbo.json; `nabu forms`: 3,649 tokens given, 61 listed (3,648
   (diḇrêhem, ûšəmartem; the segolate rule had stressed the ê), the weqatal's -tî and -tā final (wəšāmartî), a hollow
   verb's -û after its long vowel and the -nâ after -ê- not (qû́mû, yāḇṓʾû, təšûḇếnâ). The readings of #63's lines were
   corrected by hand already; nothing pinned changes. Reading the rules' computed stress instead is not done.
+
+## Forms the rules gave wrong (issue #388, 2026-12-20)
+
+Forms the new gate sentences and #382's review found. Each is a rule or allomorph, general and REVIEW, with a vector
+in conformance/realise-hbo.json; `nabu forms`: 5,896 tokens, 5,774 given, 122 listed, none unaccounted.
+
+- **A hollow perfect before -tem** (the `perf-h` templates): patah, קַמְתֶּם; with a quiescent alef qamets, בָּאתֶם
+  (JM § 80; `perfect/hollow-2mp`).
+- **The perfect with an object suffix** (new `perf-s` templates, which the object suffixes `select` after the
+  imperfect's, infinitive's, participle's and imperative's): the first vowel reduces and the second keeps its stem
+  vowel, שְׁלָחַנִי; III-he 1st and 2nd persons -î-, 3cs -āh, 3cp bare (עָשׂוּנִי); hollow verbs keep their vowel. The 1cs
+  -tî takes the stress before a suffix (an allomorph of `perf-1cs`): שְׁמַרְתִּ֫יו (JM § 62; `perfect/suffix-1cs-3ms`,
+  `perfect/suffix-3ms-1cs`). The 3cp's lengthened -û- before a suffix (שְׁמָרוּהוּ) is not stated yet.
+- **The imperative with a suffix** (`impv-s`): an o-class qal qamets hatuf, שָׁמְרֵנִי; an a-class or III-alef one
+  shewa and qamets, שְׁמָעֵנִי, רְפָאֵנִי (JM § 61; `imperative/suffix-o`).
+- **A holem before -ḵā** (`rule:hbo-heavy-suffix|qamets`): qamets hatuf, יִשְׁמָרְךָ (JM § 61; `imperfect/kha-holem`).
+- **The directional -â on a segolate** (`rule:hbo-segolate`): qamets and a medial shewa, its stress drawn back,
+  הָאָ֫רְצָה; on -ayim, מִצְרַ֫יְמָה (`rule:hbo-directional`; JM § 93; `directional/segolate-article`,
+  `directional/ayim`).
+- **The dual's stress** (`du`): -áyim, יָדַ֫יִם, כַּפַּ֫יִם; never before a suffix, so יְדֵיהֶם keeps the plural
+  construct (`dual/bare`, `dual/suffix`).
+- **כְּמוֹ with a suffix** (`kemo` allomorphs): כָּמוֹהוּ, כָּמוֹנִי (JM § 103j); after -ô the 3ms is -hû and the 1cs
+  -nî unstressed (`kemo/suffix-3ms`, `kemo/suffix-1cs`).
+- **Pause**: a hataf patah at a pausal word's start lengthens to patah before the drawn-back stress, אָ֫נִי
+  (`rule:hbo-pause|retract`; `pause/ani`); a geminate preposition's -ḵā in pause is -āḵ, עִמָּךְ (`pause/geminate-akh`).
+- **Not the rules'**: מַה־ before a word is right where the next word is given (the gate builder's maqaf, #388's
+  comment); ראה's perf-2fp stress is the rules' and the reading came from pointing (#341 reads the rules' stress).
+
+## Rule gaps of #501 (2026-12-21)
+
+Each fix is tied to the Codex; every one REVIEW.
+
+- **Segolates:** נַעַר, פַּעַם, שַׂעַר and דֶּרֶךְ are `segolate` (נַעֲרוֹ, נַעַרְךָ Jdg 7:10, דַּרְכּוֹ); a segolate's guttural
+  hataf before its stem's closing shewa is patah (`reduction/hataf`, a segolate branch: JM § 22b, 96A). דֶּרֶךְ is
+  `construct-same`. גַּן doubles (גַּנִּי, Song 4:16); דְּבַשׁ has the stem דִּבְשׁ- before a suffix (דִּבְשִׁי, Song 5:1).
+  תַּחַת takes the plural series (תַּחְתָּיו, תַּחְתָּם … תַּחְתֶּיךָ).
+- **I-alef verbs like אָהַב:** class `alef-e`, stated per verb: the imperfect of a I-guttural (יֶאֱהַב Pr 3:12,
+  וַיֶּאֱהַב Gn 29:18, יֶאֱהָבַנִי 29:32, pausal יֶאֱהָב, תֶּאֱהָ֑בוּ Zec 8:17), the 1cs as אֹמַר's (וָאֹהַב Mal 1:2; JM § 73a, 68).
+  יֶאֶהְבוּ out of pause is deduced (JM § 68), not in the Codex.
+- **Pause, -āḵ:** `pause/akh` is the light prepositions' and אֵת's, wherever they stand (לָךְ, בָּךְ, עִמָּךְ, אֹתָךְ: JM § 103d,
+  paradigm 20). The allomorph sfx-2ms ך after qamets duplicated it and is gone; so is sfx-3ms נּוּ after segol, which
+  the energic already gives (יִרְאֶנּוּ, תִּרְאֶנּוּ Num 23:13).
+- **III-he nouns' apparent plurals:** before -hem and -hā, מַרְאֶה and מִקְנֶה write the stem's vowel with yod
+  (מַרְאֵיהֶם Dn 1:15, Gn 41:21; מִקְנֵיהֶם 1 Sm 23:5; JM § 96Ce). מַרְאֶיהָ and מִקְנֶיהָ are deduced the same way (no
+  singular noun with -ֶיהָ is in the Codex). Stated per noun as stem allomorphs, as JM lists them; the suffixes'
+  -hem after -ēy and -hā (now also after a verb's -û: רָאוּהָ Song 6:9, יֹאכְלוּהָ Lev 6:9, עִזְבוּהָ Jer 51:9) have
+  hosts on both tracks.
+- **Not yet:** a III-he noun with other suffixes (שָׂדֶה: שָׂדֵהוּ, שָׂדָהּ, שָׂדְךָ, JM paradigm 20) is not modelled: #512.

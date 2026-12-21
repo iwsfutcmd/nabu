@@ -13,8 +13,9 @@ provenance to reviewed, with the reviewer and the date, keeping its author:
 
 A composed sentence (ADR 0171) has no source to edit: its sign-off is recorded in the course's
 composed-review.yaml (schemas/composed-review.schema.json), one entry a sentence with what was
-shown, who read it and when. That file is the read sample of the course's composed sentences a
-release build asks of a lexical swap (`sample_holds`, compiler/release.py).
+shown, who read it and when; one a reviewer found ungrammatical is a rejection there (`nabu review
+reject`), kept, never deleted. That file is the read sample of the course's composed sentences a
+release build asks of a lexical swap (`sample_of`, compiler/release.py; ADR 0184).
 
 `sentence_text`, `story_text` and `composed_text` are the twins of @nabu/core/corrections
 `sentenceSignoffText`, `storySignoffText` and `composedSignoffText`: change both, with the tests
@@ -45,6 +46,7 @@ from nabu.schema.models import (
     BundleTag3,
     BundleTag4,
     BundleUnit,
+    ComposedRejection,
     ComposedReview,
     ComposedSignOff,
     CourseSource,
@@ -156,36 +158,71 @@ def load_composed_review(course_dir: Path) -> ComposedReview | None:
     return ComposedReview.model_validate(yaml.safe_load(path.read_text(encoding="utf-8")))
 
 
+#: How many signed-off lexical swaps, still composed as they were read, a course's sample needs
+#: before a release ships its lexical swaps (ADR 0184, the owner's ruling of 2026-12-20 on #135).
+MIN_LEXICAL_SAMPLE = 20
+
+
 @dataclass(frozen=True)
 class Sample:
     """What a course's read sample of composed sentences says of a build: the lexical swaps it
-    signs off that the build still composes as they were read, and the entries it no longer does
-    (gone, or changed since)."""
+    signs off that the build still composes as they were read, the sign-offs it no longer does
+    (gone, or changed since: dropped, not counted), and the rejections still composed as they were
+    read."""
 
     lexical: list[str]
     stale: list[str]
+    rejected: list[str] = field(default_factory=lambda: [])
 
     @property
     def holds(self) -> bool:
-        """Whether the course's lexical swaps may ship (ADR 0171, Rulings of 2026-12-15): the
-        sample signs off at least one, and nothing it names has changed since it was read."""
-        return bool(self.lexical) and not self.stale
+        """Whether the course's lexical swaps may ship (ADR 0184): at least `MIN_LEXICAL_SAMPLE`
+        current lexical sign-offs, and no rejection the build still composes as it was read."""
+        return len(self.lexical) >= MIN_LEXICAL_SAMPLE and not self.rejected
+
+    @property
+    def wanting(self) -> int:
+        """How many more lexical swaps must be read for the sample to reach the minimum."""
+        return max(0, MIN_LEXICAL_SAMPLE - len(self.lexical))
+
+
+def _current_texts(units: Sequence[Unit]) -> dict[str, tuple[BundleComposed, str]]:
+    return {c.id: (c, fingerprint(composed_text(c))) for u in units for c in u.composed or []}
 
 
 def sample_of(review: ComposedReview | None, units: Sequence[Unit]) -> Sample:
     """The read sample `review` against the composed sentences of `units`."""
     if review is None:
         return Sample([], [])
-    composed = {c.id: c for u in units for c in u.composed or []}
+    composed = _current_texts(units)
     lexical: list[str] = []
     stale: list[str] = []
     for entry in review.signoffs:
-        c = composed.get(entry.item)
-        if c is None or fingerprint(composed_text(c)) != entry.shown:
+        now = composed.get(entry.item)
+        if now is None or now[1] != entry.shown:
             stale.append(entry.item)
-        elif c.swap.kind == "lexical":
+        elif now[0].swap.kind == "lexical":
             lexical.append(entry.item)
-    return Sample(lexical, stale)
+    rejected = [
+        r.item
+        for r in review.rejections or []
+        if (now := composed.get(r.item)) is not None and now[1] == r.shown
+    ]
+    return Sample(lexical, stale, rejected)
+
+
+def to_read(
+    review: ComposedReview | None, units: Sequence[Unit], count: int
+) -> list[BundleComposed]:
+    """`count` lexical swaps to read, spread over the course by a hash of their ids (never its first
+    units), leaving out those the sample already signs off or rejects as the build composes them."""
+    sample = sample_of(review, units)
+    done = set(sample.lexical) | set(sample.rejected)
+    lexical = [
+        c for u in units for c in u.composed or [] if c.swap.kind == "lexical" and c.id not in done
+    ]
+    lexical.sort(key=lambda c: hashlib.sha256(c.id.encode("utf-8")).hexdigest())
+    return sorted(lexical[:count], key=lambda c: c.id)
 
 
 # ------------------------------------------------------------------------------------- applying
@@ -285,6 +322,9 @@ def apply(
     shown = shown_of(compiled_units)
     review = load_composed_review(course_dir)
     entries: dict[str, ComposedSignOff] = {e.item: e for e in review.signoffs} if review else {}
+    rejections: dict[str, ComposedRejection] = (
+        {r.item: r for r in review.rejections or []} if review else {}
+    )
     course_id = review.course if review is not None else signoffs.course
     composed_changed = False
     reviewed = {
@@ -319,6 +359,8 @@ def apply(
             entries[s.item] = ComposedSignOff(
                 item=s.item, shown=s.shown, reviewedBy=reviewer, reviewedAt=day
             )
+            # Read again and found right: the latest reading stands.
+            rejections.pop(s.item, None)
             composed_changed = True
             out.signed.append(s.item)
             continue
@@ -346,9 +388,55 @@ def apply(
         out.files[f] = text
     if composed_changed:
         out.files[course_dir / COMPOSED_REVIEW] = composed_review_text(
-            ComposedReview(course=course_id, signoffs=[entries[k] for k in sorted(entries)])
+            ComposedReview(
+                course=course_id,
+                signoffs=[entries[k] for k in sorted(entries)],
+                rejections=[rejections[k] for k in sorted(rejections)] or None,
+            )
         )
     return out
+
+
+def reject(
+    course_dir: Path,
+    course_id: str,
+    compiled_units: Sequence[Unit],
+    items: Sequence[str],
+    reviewer: str,
+    reason: str,
+    day: str,
+) -> tuple[str | None, list[Skipped]]:
+    """Record `items`, composed sentences a reviewer found ungrammatical, as rejections in the
+    course's composed-review.yaml (ADR 0184), replacing a sign-off or earlier rejection of each;
+    the file's new text (None when nothing is recorded) and what was skipped."""
+    composed = _current_texts(compiled_units)
+    review = load_composed_review(course_dir)
+    entries: dict[str, ComposedSignOff] = {e.item: e for e in review.signoffs} if review else {}
+    rejections: dict[str, ComposedRejection] = (
+        {r.item: r for r in review.rejections or []} if review else {}
+    )
+    skipped: list[Skipped] = []
+    changed = False
+    for item in items:
+        now = composed.get(item)
+        if now is None:
+            skipped.append(Skipped(item, "no composed sentence with this id in the course"))
+            continue
+        entries.pop(item, None)
+        rejections[item] = ComposedRejection(
+            item=item, shown=now[1], reviewedBy=reviewer, reviewedAt=day, reason=reason
+        )
+        changed = True
+    if not changed:
+        return None, skipped
+    text = composed_review_text(
+        ComposedReview(
+            course=review.course if review is not None else course_id,
+            signoffs=[entries[k] for k in sorted(entries)],
+            rejections=[rejections[k] for k in sorted(rejections)],
+        )
+    )
+    return text, skipped
 
 
 def _current(entry: ComposedSignOff | None, shown: str) -> bool:
@@ -359,13 +447,16 @@ def composed_review_text(review: ComposedReview) -> str:
     """composed-review.yaml's text: a header, then one line an entry, by id."""
     from nabu import yamlio
 
-    data = {
+    data: dict[str, object] = {
         "course": review.course,
         "signoffs": [yamlio.Flow(e.model_dump(mode="json")) for e in review.signoffs],
     }
+    if review.rejections:
+        data["rejections"] = [yamlio.Flow(r.model_dump(mode="json")) for r in review.rejections]
     return (
-        "# Composed sentences a reviewer read (ADR 0171): written by `nabu review apply`,\n"
-        "# never by hand. A release keeps the course's lexical swaps while every entry is\n"
-        "# still composed as it was read and one of them is a lexical swap\n"
-        "# (schemas/composed-review.schema.json).\n" + yamlio.dump(data)
+        "# Composed sentences a reviewer read (ADR 0171, 0184): written by `nabu review apply`\n"
+        "# and `nabu review reject`, never by hand. A release keeps the course's lexical swaps\n"
+        f"# while at least {MIN_LEXICAL_SAMPLE} sign-offs are lexical swaps still composed as\n"
+        "# they were read and no rejection is (schemas/composed-review.schema.json).\n"
+        + yamlio.dump(data)
     )

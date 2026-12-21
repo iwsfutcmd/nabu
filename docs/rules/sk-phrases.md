@@ -188,6 +188,37 @@ Each is given bare: the merge finds its gender, animacy, number and case.
 | ✗ twice Case (acc, robiť) | A subject in the accusative: a subject is nominative. |
 | ✗ twice Person (1, 2) | Two subjects marking two persons on one verb: the person is marked twice. |
 
+## A noun said of the subject, and a subject swapped
+
+A noun said of the subject after byť is stated on its token (`xcomp` of byť) and takes its subject's number
+(`agrees: [Number]`): *my sme bratia*. A group noun (language.yaml's semantic class `group`: rodina, tím) keeps its own number
+(`notSemantic: group` on the agreeing host; another host for the class agrees in nothing): *my sme rodina*. The owner's
+ruling on #453 (2026-12-20). Written so, a singular after a plural subject is refused, so the compiler catches the slip.
+The number is read off the subject itself (`controller: nsubj`, ADR 0187), never off byť: a vy addressing one person
+politely (`Polite: Form`, chosen on its token) takes a plural verb and a singular or plural noun (*vy ste brat*; Naughton
+2012 pp. 7, 133, 150), a plain vy a plural one. With no subject, byť stands for it (*ste bratia*).
+A subject swapped (core `swapsAt`, ADR 0171) remakes its verb and what agrees with the phrase that changed: the noun's
+number is taken away and found again (#318), but a group noun's is its own.
+
+| | the phrase |
+|---|---|
+| a plural subject, a plural noun | <bdi lang="sk">my sme bratia</bdi> |
+| a group noun keeps its own number | <bdi lang="sk">my sme rodina</bdi> |
+| tím, a group noun | <bdi lang="sk">my sme tím</bdi> |
+| refused: a singular noun said of a plural subject | ✗ twice Number (nom.sg, byť) |
+| a polite vy (one person): a singular noun | <bdi lang="sk">vy ste brat</bdi> |
+| a polite vy: a plural noun too | <bdi lang="sk">vy ste bratia</bdi> |
+| a plain vy (several people): a plural noun | <bdi lang="sk">vy ste bratia</bdi> |
+| refused: a plain vy with a singular noun | ✗ twice Number (nom.sg, byť) |
+| no subject: the noun reads byť's number | <bdi lang="sk">ste bratia</bdi> |
+| refused: no subject, byť's plural, a singular noun | ✗ twice Number (nom.sg, byť) |
+
+| sentence | the swaps |
+|---|---|
+| ja som brat: the noun takes the new subject's number | <bdi lang="sk">my sme bratia</bdi><br><bdi lang="sk">on je brat</bdi><br><bdi lang="sk">ona je brat</bdi><br><bdi lang="sk">ono je brat</bdi><br><bdi lang="sk">ty si brat</bdi><br><bdi lang="sk">vy ste bratia</bdi><br><bdi lang="sk">vy ste brat</bdi> (Polite=Form) |
+| ja som rodina: a group noun keeps its own | <bdi lang="sk">my sme rodina</bdi><br><bdi lang="sk">on je rodina</bdi><br><bdi lang="sk">ona je rodina</bdi><br><bdi lang="sk">ono je rodina</bdi><br><bdi lang="sk">ty si rodina</bdi><br><bdi lang="sk">vy ste rodina</bdi> |
+| ty si brat: vy remakes bratia, a polite vy keeps brat | <bdi lang="sk">ja som brat</bdi><br><bdi lang="sk">my sme bratia</bdi><br><bdi lang="sk">on je brat</bdi><br><bdi lang="sk">ona je brat</bdi><br><bdi lang="sk">ono je brat</bdi><br><bdi lang="sk">vy ste bratia</bdi><br><bdi lang="sk">vy ste brat</bdi> (Polite=Form) |
+
 ## Heads found by the merge
 
 A course's tokens may state no head: core `findHeads` finds them by the same merge. A word attaches onto another by a
@@ -210,12 +241,13 @@ What the prompt does not decide, the learner may choose (ADR 0085): the phrase s
 `phraseVariants`, language.yaml `drop`), and the one merge makes each variant. A Slovak subject pronoun is usually left
 out, the verb's ending saying who (Mistrík p. 54): `drop`, in every person (an English "he" or "she" is what the
 ending and the context say; the past's ending keeps the gender). Two exceptions, both general mechanisms:
-- `notBefore: [{Reflex: 'Yes'}, {Mood: Cnd}]`: never where the reflexive sa or si, or the conditional's by, comes
-  next. Clitics stand second; left first, they would open the clause (*Ja sa volám Dominik* takes *Volám sa Dominik*,
-  written by its author, never *Sa volám Dominik*; *On by chcel ísť*, never *By chcel ísť*). The other clitics (mi, ti,
-  ho, mu; the auxiliary som of the past) are not told apart by their values from the long forms (mne, tebe, jeho, jemu;
-  the copula som, which may open a clause), so nothing states them yet; no course sentence has a subject pronoun before
-  one (#251).
+- `notBefore: [{Reflex: 'Yes'}, {Mood: Cnd}, {Variant: Short}, {rel: aux}]`: never where the reflexive sa or si, the
+  conditional's by, a short pronoun (mi, ti, ma, ťa, mu, ho, ju: `Variant: Short`, UD's, #484) or the past auxiliary
+  som, si, sme, ste comes next. Clitics stand second; left first, they would open the clause (*Ja sa volám Dominik* takes
+  *Volám sa Dominik*, written by its author, never *Sa volám Dominik*; *On by chcel ísť*, never *By chcel ísť*; *Ja ti
+  dám*, never *Ti dám*). The past auxiliary has the copula's values, and the copula may open a clause (*Som doma*), so
+  the entry names its relation instead: its token states `rel: aux` (UD's) on the -l form (*Ja som robil*, never *Som
+  robil*; the subject left out, the author writes *Robil som*), #251.
 - A word another word depends on is never left out (core, every language): *ani ja*, *i ja* (me neither, me too) keep
   their pronoun; *ani nechcem* means "I don't even want".
 A noun subject is never left out. `nabu variants ../courses/sk --write` adds the variants to the accept sets.
@@ -227,5 +259,11 @@ A noun subject is never left out. `nabu variants ../courses/sk --write` adds the
 | <bdi lang="sk">ona robila</bdi>: ona in the past: left out, the -la keeps her gender | <bdi lang="sk">robila</bdi> |
 | <bdi lang="sk">ja sa volám</bdi>: ja before sa: stays | none |
 | <bdi lang="sk">on by chcel</bdi>: on before by: stays | none |
+| <bdi lang="sk">ja ti dám</bdi>: ja before a short pronoun: stays | none |
+| <bdi lang="sk">ja som robil</bdi>: ja before the past auxiliary: stays | none |
+| <bdi lang="sk">my sme robili</bdi>: my before the past auxiliary: stays | none |
+| <bdi lang="sk">ja som doma</bdi>: ja before the copula: left out | <bdi lang="sk">som doma</bdi> |
 | <bdi lang="sk">ani ja nechcem</bdi>: ani ja: stays | none |
 | <bdi lang="sk">brat robí</bdi>: a noun: stays | none |
+| <bdi lang="sk">vy ste brat</bdi>: a polite vy with a singular noun: left out, the noun kept (ADR 0187) | <bdi lang="sk">ste brat</bdi> |
+| <bdi lang="sk">vy ste bratia</bdi>: a plain vy with a plural noun: left out | <bdi lang="sk">ste bratia</bdi> |

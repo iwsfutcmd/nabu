@@ -13,7 +13,7 @@
 import { emptyLearnerState, pathNodes, placementOf, plan } from "@nabu/core/learner";
 import { lessonNodes, runTest, type Exercise } from "@nabu/core/lesson";
 import { expect, test, type Page } from "@playwright/test";
-import { activate, answer, canMiss, expectRightAndContinue, historyBefore, loadCourse, logOf, pathUrl, planned, playSession, seedLog, type Mode } from "./solver.ts";
+import { activate, answer, canMiss, canMissGate, expectRightAndContinue, historyBefore, loadCourse, logOf, pathUrl, planned, playSession, seedLog, type Mode } from "./solver.ts";
 
 const SEED = 11;
 const DAY = 86_400_000;
@@ -164,12 +164,14 @@ test("placement: a learner who knows the first units starts after them", async (
   await page.goto(pathUrl(course, SEED));
 
   // The test is adaptive (ADR 0077): what it asks depends on the answers. This learner knows the
-  // first two units, and misses what they can miss after that, so the questions are known ahead.
+  // first two units, and misses what they can miss after that, so the questions are known ahead:
+  // choices, and the gate sentences placement probes with (ADR 0185), which a learner who does not
+  // know a unit would miss. Answered right, a later unit's gate probes would place it.
   const planned = plan(course, emptyLearnerState(), { mode: "placement" }, { now: now.toISOString(), seed: SEED }).placement;
   if (planned === undefined) throw new Error("no placement test");
   const units = planned.test.blocks.map((b) => b.id);
-  const unitOf = new Map(course.units.flatMap((u) => u.sentences.map((s) => [s.id, u.id] as const)));
-  const knows = (e: Exercise): boolean => units.indexOf(unitOf.get(e.item) ?? "") < 2 || !canMiss(e);
+  const unitOf = new Map(course.units.flatMap((u) => [...u.sentences, ...(u.gates ?? [])].map((s) => [s.id, u.id] as const)));
+  const knows = (e: Exercise): boolean => units.indexOf(unitOf.get(e.item) ?? "") < 2 || !(canMiss(e) || canMissGate(e));
   const answers = new Map<string, boolean>();
   const asked: Exercise[] = [];
   for (let next = runTest(planned.test, answers).next; next.length > 0; next = runTest(planned.test, answers).next) {
@@ -219,7 +221,7 @@ test("placement stopped part-way places by the answers so far, and can be taken 
   const planned = plan(course, emptyLearnerState(), { mode: "placement" }, { now: now.toISOString(), seed: SEED }).placement;
   if (planned === undefined) throw new Error("no placement test");
   const units = planned.test.blocks.map((b) => b.id);
-  const unitOf = new Map(course.units.flatMap((u) => u.sentences.map((s) => [s.id, u.id] as const)));
+  const unitOf = new Map(course.units.flatMap((u) => [...u.sentences, ...(u.gates ?? [])].map((s) => [s.id, u.id] as const)));
   // A learner who knows the first two units: their two blocks, then stop.
   const knows = (e: Exercise): boolean => units.indexOf(unitOf.get(e.item) ?? "") < 2;
   const answers = new Map<string, boolean>();
