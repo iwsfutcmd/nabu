@@ -656,8 +656,13 @@ export const findHeads = (lang: CompiledLanguage, words: readonly PhraseWord[], 
  * Each word's clause, by its `n` (ADR 0171, amendment of 2026-12-17; issue #118): clauses are numbered from 0 in the
  * order given, and a word that has a lexeme of a part of speech whose `phrase` role states `clause` (a conjunction
  * joining clauses: chg ammā, kim, or -ke bound to a verb of saying) ends its clause, unless the role's `lacks` names a
- * lexeme the word has or a feature that lexeme has (chg wa, and between words); the next word begins another. Read by
- * place: the merge joins no object or complement to its verb yet. A language stating no `clause` has one clause.
+ * lexeme the word has or a feature that lexeme has (chg wa, and between words); the next word begins another. A
+ * conjunction stated `cc` of its `head` (issue #442, the owner's way 1) is read as UD reads it, whatever the role
+ * says: it attaches to the conjunct after it, so it joins clauses where that conjunct is a predicate (`predicateAt`:
+ * a VERB or AUX, a word with a copula, or one with a subject), and words where it is not (chg nan wä čay). With no
+ * head stated the role decides, so a wa or taqi no token places never splits a clause (#118's choice, which only
+ * refuses more). Read by place: the merge joins no object or complement to its verb yet. A language stating no
+ * `clause` has one clause.
  */
 export const clausesOf = (lang: CompiledLanguage, words: readonly PhraseWord[]): ReadonlyMap<number, number> => {
   const roles = lang.declared.phrase ?? {};
@@ -670,6 +675,7 @@ export const clausesOf = (lang: CompiledLanguage, words: readonly PhraseWord[]):
       const e = lang.lexemes.get(lexemeId(l.lexeme));
       const c = e?.pos === undefined ? undefined : roles[e.pos]?.clause;
       if (e === undefined || c === undefined) return false;
+      if (w.rel === "cc" && w.head !== undefined) return predicateAt(lang, words, w.head);
       if (c === true) return true;
       const own = lang.own.get(e.id) ?? e.feats ?? {};
       return !c.lacks.some((f) => (f.startsWith("lexeme:") ? ids.has(f) : own[f] !== undefined));
@@ -677,6 +683,21 @@ export const clausesOf = (lang: CompiledLanguage, words: readonly PhraseWord[]):
     if (joins) at++;
   }
   return out;
+};
+
+/**
+ * Whether word `n` is a predicate, as UD reads a clause's head (issue #442): its base or a lexeme merged with it is a
+ * VERB or an AUX (chg's copula -dur on siŋil·dur, a lexeme of the word), or a word depends on it as its subject
+ * (`nsubj`, any subtype) or its copula (`cop`).
+ */
+const predicateAt = (lang: CompiledLanguage, words: readonly PhraseWord[], n: number): boolean => {
+  const word = words.find((w) => w.n === n);
+  if (word === undefined) return false;
+  const verbal = word.lexemes.some((l) => {
+    const pos = lang.lexemes.get(lexemeId(l.lexeme))?.pos;
+    return pos === "VERB" || pos === "AUX";
+  });
+  return verbal || words.some((d) => d.head === n && d.rel !== undefined && (d.rel === "cop" || d.rel === "nsubj" || d.rel.startsWith("nsubj:")));
 };
 
 /**

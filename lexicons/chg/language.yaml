@@ -137,9 +137,12 @@ phrase:
   # §§137a, 166: it opens an adversative clause; issue #207). wa and taqi join words and
   # clauses both (Eckmann 1966 §137, §164: va, taqi "and" introduce copulative clauses; the course's män inimän wä ul
   # siŋil·dur), and their place does not say which (nan wä čay; ini wä siŋil käldilär). They are left out, so a clause
-  # is never split where a word is coordinated: a pronoun beyond a clause-joining wa or taqi still counts, which only
-  # refuses more (issue #442: a token-level mark).
+  # is never split where a word is coordinated, unless the token states its head (issue #442, the owner's way 1): a cc
+  # attaches to the conjunct after it, as in UD (`on`, any host; it marks nothing, so no head is ever found), and core
+  # `clausesOf` ends the clause where that conjunct is a predicate. With no head stated a pronoun beyond a wa or taqi
+  # still counts, which only refuses more.
   CCONJ:
+    'on': {rel: cc, at: before}
     clause: {lacks: ['lexeme:wa', 'lexeme:taqi']}
     notes: {en: 'A conjunction joining clauses ends the clause before it: in män munda, ammā ul anda·dur each clause has its own subject, so a pronoun of the first is no concern of the second (a reflexive stands only for a referent of its own clause).'}
   # REVIEW (issue #118): a subordinator (agar, agarčä, čünkä, kim; -ke bound to a verb of saying) ends the clause it
