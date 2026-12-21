@@ -7,19 +7,24 @@
  * The top-level shape keeps `events: [...]`, so older readers and account-export parsers still find
  * every learner event even if they ignore `preferences`.
  *
- * Pure and React-free: tests inject an in-memory `StorageLike` without touching a browser.
+ * Tests inject an in-memory `StorageLike` without touching a browser. What each setting may hold is
+ * its owner's (Preferences.tsx, display.ts, pace.ts), never restated here.
  */
 import type { PaceChoice } from "@nabu/core/learner";
 import type { Calibration } from "@nabu/core/speech";
 import type { LearnerEvent, SchemeId } from "@nabu/schema";
 import type { DisplayChoice } from "@nabu/ui/player";
+import { isChoice } from "./display.ts";
+import { PACE_CHOICES } from "./pace.ts";
+import type { TextSize, Theme } from "./Preferences.tsx";
 import type { EventStore } from "./store.ts";
 
 export const BACKUP_FORMAT = "nabu-backup";
 export const BACKUP_VERSION = 1;
 
-export type BackupTheme = "light" | "dark";
-export type BackupTextSize = "smaller" | "large" | "larger" | "largest";
+/** A theme or text size other than the default (a default is never carried). */
+export type BackupTheme = Exclude<Theme, "system">;
+export type BackupTextSize = Exclude<TextSize, "default">;
 export type BackupPace = Exclude<PaceChoice, "auto">;
 
 /** Minimal subset of Web Storage used for reading and writing device preferences. */
@@ -77,9 +82,13 @@ const PREFIXES = {
   tradition: "nabu.tradition.",
 } as const;
 
-const VALID_THEMES = new Set<string>(["light", "dark"]);
-const VALID_SIZES = new Set<string>(["smaller", "large", "larger", "largest"]);
-const VALID_PACES = new Set<string>(["consolidate", "steady", "accelerate"]);
+// Every value but the default, checked against the owner's type (Preferences.tsx, a type import only:
+// that module reads the page as it loads): a new theme or size fails to compile here until it is listed.
+const THEMES_CARRIED = { light: true, dark: true } as const satisfies Readonly<Record<BackupTheme, true>>;
+const SIZES_CARRIED = { smaller: true, large: true, larger: true, largest: true } as const satisfies Readonly<Record<BackupTextSize, true>>;
+const VALID_THEMES = new Set<string>(Object.keys(THEMES_CARRIED));
+const VALID_SIZES = new Set<string>(Object.keys(SIZES_CARRIED));
+const VALID_PACES = new Set<string>(PACE_CHOICES.filter((choice) => choice !== "auto"));
 const FORBIDDEN_KEYS = new Set<string>(["__proto__", "constructor", "prototype"]);
 
 const safeKey = (key: string): boolean => key.length > 0 && key.length <= 128 && !FORBIDDEN_KEYS.has(key);
@@ -91,13 +100,8 @@ const isCalibration = (value: unknown): value is Calibration => {
 };
 
 const parseDisplayChoice = (value: unknown): DisplayChoice | undefined => {
-  if (typeof value !== "object" || value === null) return undefined;
-  const { marks, vertical, readings } = value as Record<string, unknown>;
-  const ok =
-    (marks === undefined || marks === "show" || marks === "hide" || marks === "new") &&
-    (vertical === undefined || typeof vertical === "boolean") &&
-    (readings === undefined || readings === "all" || readings === "new" || readings === "open");
-  if (!ok) return undefined;
+  if (!isChoice(value)) return undefined;
+  const { marks, vertical, readings } = value;
   const out: { marks?: DisplayChoice["marks"]; vertical?: boolean; readings?: DisplayChoice["readings"] } = {};
   if (marks !== undefined) out.marks = marks;
   if (vertical !== undefined) out.vertical = vertical;

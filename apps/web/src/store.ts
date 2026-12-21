@@ -21,7 +21,7 @@
 import { compareEvents, isStart } from "@nabu/core/learner";
 import type { LearnerEvent, LearnerEventV1 } from "@nabu/schema";
 import { uuidv7 } from "./clock.ts";
-import { BEFORE, done, EVENTS, HELD, heldOf, META, openDb, openExisting, OUTBOX, outboxOf, persist, persisted, promised, RECEIVED, receivedTimes, releaseHeld, requeueLog, type DbWatch, type Held } from "./idb.ts";
+import { BEFORE, done, EVENTS, heldOf, META, openDb, openExisting, OUTBOX, outboxOf, persist, persisted, promised, RECEIVED, receivedTimes, releaseHeld, requeueLog, type DbWatch, type Held } from "./idb.ts";
 import type { SetAside } from "./outbox.ts";
 
 export interface EventStore {
@@ -39,12 +39,6 @@ export interface EventStore {
    * when the server received them (`received`, by id). Returns the ids that were new.
    */
   readonly append: (events: readonly LearnerEvent[], options?: { readonly synced?: boolean; readonly received?: Readonly<Record<string, string>> }) => Promise<readonly string[]>;
-  /**
-   * Removes events by id from the log, outbox, receipt times, pre-upgrade stash and held list
-   * (used when overwriting a course's or goal's local history during import). Returns how many
-   * events were present and removed.
-   */
-  readonly remove: (ids: readonly string[]) => Promise<number>;
   /**
    * A course's events, and the whole log: those of the new shape. An event of before the lexical
    * model is rewritten when the app starts (upgrade-log.ts); one that was not (the rewrite failed)
@@ -167,38 +161,6 @@ const indexedStore = async (db: IDBDatabase): Promise<EventStore> => {
       await done(tx);
       return fresh;
     },
-    remove: async (ids) => {
-      if (ids.length === 0) return 0;
-      const tx = db.transaction([EVENTS, OUTBOX, RECEIVED, BEFORE, META], "readwrite");
-      const store = tx.objectStore(EVENTS);
-      const outbox = tx.objectStore(OUTBOX);
-      const received = tx.objectStore(RECEIVED);
-      const before = tx.objectStore(BEFORE);
-      const meta = tx.objectStore(META);
-      const held = ((await promised(meta.get(HELD))) as Held | undefined) ?? {};
-      const nextHeld: Record<string, { readonly code: string; readonly at: string }> = { ...held };
-      let heldChanged = false;
-      let removed = 0;
-      for (const id of ids) {
-        if ((await promised(store.getKey(id))) !== undefined) {
-          store.delete(id);
-          removed++;
-        }
-        outbox.delete(id);
-        received.delete(id);
-        before.delete(id);
-        if (id in nextHeld) {
-          delete nextHeld[id];
-          heldChanged = true;
-        }
-      }
-      if (heldChanged) {
-        if (Object.keys(nextHeld).length === 0) meta.delete(HELD);
-        else meta.put(nextHeld, HELD);
-      }
-      await done(tx);
-      return removed;
-    },
     eventsOf: async (course) => newShape((await promised(db.transaction(EVENTS).objectStore(EVENTS).index("course").getAll(course))) as (LearnerEvent | LearnerEventV1)[]),
     allEvents: async () => newShape((await promised(db.transaction(EVENTS).objectStore(EVENTS).getAll())) as (LearnerEvent | LearnerEventV1)[]),
     everyEvent: async () => promised(db.transaction(EVENTS).objectStore(EVENTS).getAll()) as Promise<(LearnerEvent | LearnerEventV1)[]>,
@@ -256,17 +218,6 @@ const memoryStore = (): EventStore => {
         if (options.synced !== true) outbox.add(e.id);
       }
       return Promise.resolve(fresh.map((e) => e.id));
-    },
-    remove: (ids) => {
-      let removed = 0;
-      for (const id of ids) {
-        if (log.delete(id)) removed++;
-        outbox.delete(id);
-        received.delete(id);
-        before.delete(id);
-        held.delete(id);
-      }
-      return Promise.resolve(removed);
     },
     // The account's own events (the weekly goal) are no course's, as the browser's course index leaves them out.
     eventsOf: (course) => Promise.resolve(newShape([...log.values()]).filter((e) => e.type !== "goal_set" && e.course === course)),

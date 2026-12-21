@@ -456,7 +456,7 @@ export const Progress = ({ store, sync, courses }: { store: EventStore; sync: Sy
           {t.format(copyStatus === "copied" ? "app.progress.copied" : "app.progress.copy-failed")}
         </p>
       )}
-      <Restore store={store} sync={sync} courses={courses} signedIn={state.account !== undefined} />
+      <Restore store={store} sync={sync} courses={courses} />
       <Voice signedIn={state.account !== undefined} />
     </section>
   );

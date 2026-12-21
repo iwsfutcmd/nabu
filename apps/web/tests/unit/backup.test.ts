@@ -1,7 +1,6 @@
 /**
- * Portable device backups and selective import/overwrite: exporting events + preferences,
- * comparing a backup against this device, and applying per-course, weekly-goal and preference
- * skip/merge/overwrite choices.
+ * Portable device backups and selective import: exporting events + preferences, comparing a backup
+ * against this device, and taking or skipping each course, the weekly goal and the preferences.
  */
 import type { GoalSet, LearnerEvent, OrthographyId, SchemeId } from "@nabu/schema";
 import { describe, expect, it } from "vitest";
@@ -17,7 +16,7 @@ import {
   type StorageLike,
 } from "../../src/backup.ts";
 import { validEvent } from "../../src/event-schema.ts";
-import { applyImport, defaultSelection, hasAnyOption, hasAnyOverwrite, hasSelectedWork, inspectImport, readBackupFile } from "../../src/restore.ts";
+import { applyImport, defaultSelection, hasAnyOption, hasSelectedWork, inspectImport, readBackupFile } from "../../src/restore.ts";
 import { openStore } from "../../src/store.ts";
 
 const makeStorage = (initial: Record<string, string> = {}): StorageLike & { readonly dump: () => Record<string, string> } => {
@@ -160,86 +159,79 @@ describe("device preferences backup", () => {
   });
 });
 
-describe("selective import and overwrite", () => {
-  it("supports importing one course, skipping another, and overwriting a third without touching unrelated courses", async () => {
+describe("selective import", () => {
+  it("takes one course, skips another, leaves the rest, and never removes an event (ADR 0049)", async () => {
     const store = await openStore();
     const storage = makeStorage({ "nabu.theme": "light" });
-
-    // Existing device state: fa has local events 1 and 2, es has local event 10 (not in backup),
-    // and open-session belongs to fa.
     const faShared = answerEvent(1, "fa");
     const faLocalOnly = answerEvent(2, "fa");
     const faIncoming = answerEvent(3, "fa");
     const yueIncoming = answerEvent(4, "yue");
     const esUntouched = answerEvent(10, "es");
-    await store.append([faShared, faLocalOnly, esUntouched], { received: { [faLocalOnly.id]: "2026-12-18T09:05:00Z" } });
-    await store.setAside([{ id: faLocalOnly.id, code: "bad" }]);
+    await store.append([faShared, faLocalOnly, esUntouched]);
     await store.setMeta("open-session", { course: "fa", session: "s1" });
 
     const incomingEvents = [faShared, faIncoming, yueIncoming];
     const incomingPrefs = { theme: "dark" as const, targetSize: "larger" as const };
     const preview = inspectImport(incomingEvents, incomingPrefs, await store.allEvents(), readDevicePreferences(storage));
+    expect(preview.courses.find((c) => c.course === "fa")).toEqual({ course: "fa", incoming: 2, fresh: 1, existing: 2, canMerge: true });
+    expect(preview.courses.find((c) => c.course === "yue")).toEqual({ course: "yue", incoming: 1, fresh: 1, existing: 0, canMerge: true });
+    expect(preview.preferences).toMatchObject({ incoming: 2, addable: 1, conflicts: 1, localOnly: 0, canMerge: true, canOverwrite: true });
+    expect(defaultSelection(preview)).toEqual({ courses: { fa: "merge", yue: "merge" }, goal: "skip", preferences: "merge" });
 
-    const fa = preview.courses.find((c) => c.course === "fa");
-    const yue = preview.courses.find((c) => c.course === "yue");
-    expect(fa).toMatchObject({ incoming: 2, fresh: 1, existing: 2, localOnly: 1, canMerge: true, canOverwrite: true, defaultMode: "merge" });
-    expect(yue).toMatchObject({ incoming: 1, fresh: 1, existing: 0, localOnly: 0, canMerge: true, canOverwrite: false, defaultMode: "merge" });
-    expect(preview.preferences).toMatchObject({ incoming: 2, addable: 1, conflicts: 1, localOnly: 0, canMerge: true, canOverwrite: true, defaultMode: "merge" });
-
-    const selection = {
-      ...defaultSelection(preview),
-      courses: { fa: "overwrite" as const, yue: "skip" as const },
-      preferences: "merge" as const,
-    };
+    const selection = { ...defaultSelection(preview), courses: { fa: "merge" as const, yue: "skip" as const } };
     expect(hasAnyOption(preview)).toBe(true);
     expect(hasSelectedWork(preview, selection)).toBe(true);
-    expect(hasAnyOverwrite(selection)).toBe(true);
+    expect(await applyImport(store, incomingEvents, incomingPrefs, selection, storage)).toEqual({ added: 1, preferencesChanged: 1 });
 
-    const result = await applyImport(store, incomingEvents, incomingPrefs, selection, storage);
-    expect(result).toEqual({ added: 1, removed: 1, preferencesChanged: 1 });
-
-    // fa now matches backup (shared + incoming); faLocalOnly is gone from events, outbox, held, received, and open-session cleared.
-    expect((await store.eventsOf("fa")).map((e) => e.id).sort()).toEqual([faShared.id, faIncoming.id]);
-    expect(await store.held()).toEqual({});
-    expect((await store.receivedTimes()).has(faLocalOnly.id)).toBe(false);
-    expect(await store.getMeta("open-session")).toBeUndefined();
-    // yue was skipped; es was untouched.
+    // fa gains the backup's event and keeps its own; the session under way is left alone.
+    expect((await store.eventsOf("fa")).map((e) => e.id).sort()).toEqual([faShared.id, faLocalOnly.id, faIncoming.id]);
+    expect(await store.getMeta("open-session")).toEqual({ course: "fa", session: "s1" });
     expect(await store.eventsOf("yue")).toEqual([]);
     expect((await store.eventsOf("es")).map((e) => e.id)).toEqual([esUntouched.id]);
-    // Preferences merged: light kept, target-size added.
+    // Preferences merged: light kept, the text size added.
     expect(storage.dump()).toEqual({ "nabu.target-size": "larger", "nabu.theme": "light" });
+
+    // Taking the same backup again changes nothing.
+    const again = inspectImport(incomingEvents, incomingPrefs, await store.allEvents(), readDevicePreferences(storage));
+    expect(again.courses.find((c) => c.course === "fa")?.canMerge).toBe(false);
+    expect(await applyImport(store, incomingEvents, incomingPrefs, { ...defaultSelection(again), courses: { fa: "merge", yue: "skip" } }, storage)).toEqual({ added: 0, preferencesChanged: 0 });
   });
 
-  it("allows rolling back a course via overwrite when the backup has no new events but the device has extra local events", async () => {
+  it("offers nothing for a course the device has more of: the log is never rolled back", async () => {
     const store = await openStore();
     const a = answerEvent(1, "fa");
     const b = answerEvent(2, "fa");
     await store.append([a, b]);
-
     const preview = inspectImport([a], undefined, await store.allEvents(), {});
-    expect(preview.courses[0]).toMatchObject({ incoming: 1, fresh: 0, existing: 2, localOnly: 1, canMerge: false, canOverwrite: true, defaultMode: "skip" });
-    expect(hasAnyOption(preview)).toBe(true);
+    expect(preview.courses).toEqual([{ course: "fa", incoming: 1, fresh: 0, existing: 2, canMerge: false }]);
+    expect(hasAnyOption(preview)).toBe(false);
     expect(hasSelectedWork(preview, defaultSelection(preview))).toBe(false);
-
-    const overwriteSelection = { ...defaultSelection(preview), courses: { fa: "overwrite" as const } };
-    expect(hasSelectedWork(preview, overwriteSelection)).toBe(true);
-    const result = await applyImport(store, [a], undefined, overwriteSelection);
-    expect(result).toEqual({ added: 0, removed: 1, preferencesChanged: 0 });
-    expect((await store.eventsOf("fa")).map((e) => e.id)).toEqual([a.id]);
   });
 
-  it("offers no actionable option when the backup matches this device identically", async () => {
+  it("overwrites preferences on request while events stay merge-only", async () => {
+    const store = await openStore();
+    const storage = makeStorage({ "nabu.theme": "light", "nabu.sound": "off" });
+    const preview = inspectImport([], { theme: "dark" }, await store.allEvents(), readDevicePreferences(storage));
+    expect(preview.preferences).toMatchObject({ addable: 0, conflicts: 1, localOnly: 1, canMerge: false, canOverwrite: true });
+    expect(hasAnyOption(preview)).toBe(true);
+    const selection = { courses: {}, goal: "skip" as const, preferences: "overwrite" as const };
+    expect(hasSelectedWork(preview, selection)).toBe(true);
+    expect(await applyImport(store, [], { theme: "dark" }, selection, storage)).toEqual({ added: 0, preferencesChanged: 2 });
+    expect(storage.dump()).toEqual({ "nabu.theme": "dark" });
+  });
+
+  it("offers no option when the backup matches this device", async () => {
     const store = await openStore();
     const storage = makeStorage({ "nabu.theme": "dark" });
     const a = answerEvent(1, "fa");
     await store.append([a]);
-
     const preview = inspectImport([a], { theme: "dark" }, await store.allEvents(), readDevicePreferences(storage));
     expect(hasAnyOption(preview)).toBe(false);
     expect(hasSelectedWork(preview, defaultSelection(preview))).toBe(false);
   });
 
-  it("handles weekly goal events and preferences-only backups independently", async () => {
+  it("adds the weekly goal beside the device's own, and reads a preferences-only backup", async () => {
     const store = await openStore();
     const storage = makeStorage();
     const oldGoal = goalEvent(1, 3);
@@ -248,23 +240,15 @@ describe("selective import and overwrite", () => {
 
     const preview = inspectImport([backupGoal], { sound: false }, await store.allEvents(), readDevicePreferences(storage));
     expect(preview.courses).toEqual([]);
-    expect(preview.goal).toMatchObject({ incoming: 1, fresh: 1, existing: 1, localOnly: 1, canMerge: true, canOverwrite: true });
+    expect(preview.goal).toEqual({ incoming: 1, fresh: 1, existing: 1, canMerge: true });
     expect(preview.preferences).toMatchObject({ incoming: 1, addable: 1, conflicts: 0, canMerge: true, canOverwrite: false });
 
-    const result = await applyImport(
-      store,
-      [backupGoal],
-      { sound: false },
-      { courses: {}, goal: "overwrite", preferences: "merge" },
-      storage,
-    );
-    expect(result).toEqual({ added: 1, removed: 1, preferencesChanged: 1 });
-    expect((await store.allEvents()).map((e) => e.id)).toEqual([backupGoal.id]);
+    expect(await applyImport(store, [backupGoal], { sound: false }, defaultSelection(preview), storage)).toEqual({ added: 1, preferencesChanged: 1 });
+    // Both goals are kept; the latest (by time) is the one the game state reads.
+    expect((await store.allEvents()).map((e) => e.id).sort()).toEqual([oldGoal.id, backupGoal.id]);
     expect(storage.dump()).toEqual({ "nabu.sound": "off" });
 
-    // A preferences-only backup parses cleanly as a valid backup (not empty).
     const prefsOnlyText = JSON.stringify({ format: BACKUP_FORMAT, version: BACKUP_VERSION, exportedAt: "2026-12-18T12:00:00Z", events: [], preferences: { theme: "dark" } });
-    const parsed = readBackupFile(prefsOnlyText, validEvent);
-    expect(parsed).toEqual({ events: [], old: [], invalid: 0, preferences: { theme: "dark" }, isBackup: true });
+    expect(readBackupFile(prefsOnlyText, validEvent)).toEqual({ events: [], old: [], invalid: 0, preferences: { theme: "dark" }, isBackup: true });
   });
 });

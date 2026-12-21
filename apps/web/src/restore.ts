@@ -1,13 +1,14 @@
 /**
  * Restoring progress and preferences from a backup (S6 in the 2026-11 review, extended with
- * selective import/overwrite): reads a portable backup (`nabu-backup.json`), a legacy event log
+ * selective import): reads a portable backup (`nabu-backup.json`), a legacy event log
  * (`nabu-events.jsonl`), or an account download (`{events: [...]}`). Every event is checked against
  * the event schema, as the server checks uploads; pre-lexical events (schema 1) are checked against
  * their own schema and rewritten via core's `upgradeLog` (`inNewShape`).
  *
- * Learners can review every section in the backup (each course's progress, weekly goal history, and
- * device preferences) and choose independently whether to skip, merge (add what is new while keeping
- * existing local data), or overwrite (replace this device's local data for that section).
+ * The learner sees every section of the backup (each course's progress, the weekly goal, the device
+ * preferences) and takes or skips each. Events are only added, by id: the device's log is never cut
+ * (ADR 0049), so taking the same backup twice changes nothing, and with an account the next sync sends
+ * what came in. Preferences may also overwrite this device's own.
  */
 import { upgradeLog } from "@nabu/core/learner";
 import type { AliasTable, LearnerEvent, LearnerEventV1 } from "@nabu/schema";
@@ -146,24 +147,24 @@ export const restoreEvents = async (append: (events: readonly LearnerEvent[]) =>
   return added;
 };
 
-/** How to handle one section (a course, the weekly goal, or device preferences) during import. */
-export type ImportMode = "skip" | "merge" | "overwrite";
+/**
+ * How to take one section of a backup. A course's progress and the weekly goal are learner events:
+ * they are only ever added (`merge`, by id), never replaced, because the log is never cut (ADR 0049:
+ * starting over is a `progress_reset` event) and an event the account already holds would come back
+ * with the next sync. Device preferences live in localStorage, so they may also be `overwrite`n.
+ */
+export type EventMode = "skip" | "merge";
+export type PreferencesMode = "skip" | "merge" | "overwrite";
 
 export interface EventGroupSummary {
-  /** Total records in the backup for this section. */
+  /** Events in the backup for this section. */
   readonly incoming: number;
-  /** Records in the backup not yet on this device. */
+  /** Events in the backup not yet on this device. */
   readonly fresh: number;
-  /** Total records currently on this device for this section. */
+  /** Events this device holds for this section. */
   readonly existing: number;
-  /** Records on this device that are absent from the backup (removed only if overwritten). */
-  readonly localOnly: number;
-  /** True when merging would add at least one record. */
+  /** Merging would add at least one event; the default then, else skip. */
   readonly canMerge: boolean;
-  /** True when overwriting differs from merging (this device has local-only records that would be replaced). */
-  readonly canOverwrite: boolean;
-  /** Safe default: merge when new records exist, otherwise skip. */
-  readonly defaultMode: ImportMode;
 }
 
 export interface CourseImportSummary extends EventGroupSummary {
@@ -171,67 +172,68 @@ export interface CourseImportSummary extends EventGroupSummary {
 }
 
 export interface PreferencesImportSummary {
-  /** Number of non-default settings carried by the backup. */
+  /** Settings the backup carries (defaults are not carried). */
   readonly incoming: number;
-  /** Settings in the backup that are currently unset on this device. */
+  /** Settings in the backup that are unset on this device. */
   readonly addable: number;
   /** Settings set differently on this device and in the backup. */
   readonly conflicts: number;
-  /** Settings set on this device that are absent (default) in the backup. */
+  /** Settings set on this device that the backup leaves at their default. */
   readonly localOnly: number;
-  /** True when merging would fill in at least one unset preference. */
+  /** Merging would fill in at least one unset setting; the default then, else skip. */
   readonly canMerge: boolean;
-  /** True when overwriting would change at least one preference differently from merging. */
+  /** Overwriting would change something merging leaves as it is. */
   readonly canOverwrite: boolean;
-  /** Safe default: merge when addable settings exist, otherwise skip. */
-  readonly defaultMode: ImportMode;
 }
 
 export interface ImportPreview {
   readonly courses: readonly CourseImportSummary[];
   readonly goal: EventGroupSummary | undefined;
   readonly preferences: PreferencesImportSummary | undefined;
-  /** Total valid events in the backup (across courses and weekly goal). */
+  /** Valid events in the backup (every course and the weekly goal). */
   readonly totalEvents: number;
-  /** Total valid events in the backup not yet on this device. */
+  /** Of those, the ones not yet on this device. */
   readonly totalFresh: number;
 }
 
 export interface ImportSelection {
-  readonly courses: Readonly<Record<string, ImportMode>>;
-  readonly goal: ImportMode;
-  readonly preferences: ImportMode;
+  readonly courses: Readonly<Record<string, EventMode>>;
+  readonly goal: EventMode;
+  readonly preferences: PreferencesMode;
 }
 
 export interface ImportResult {
   readonly added: number;
-  readonly removed: number;
   readonly preferencesChanged: number;
 }
 
+/** The section an event belongs to: its course, or the account's weekly goal. */
+const sectionOf = (e: LearnerEvent): string | undefined => (e.type === "goal_set" ? undefined : e.course);
+
+const bySection = (events: readonly LearnerEvent[]): { readonly courses: Map<string, LearnerEvent[]>; readonly goal: LearnerEvent[] } => {
+  const courses = new Map<string, LearnerEvent[]>();
+  const goal: LearnerEvent[] = [];
+  for (const e of events) {
+    const course = sectionOf(e);
+    if (course === undefined) goal.push(e);
+    else {
+      const list = courses.get(course);
+      if (list === undefined) courses.set(course, [e]);
+      else list.push(e);
+    }
+  }
+  return { courses, goal };
+};
+
 const summarizeGroup = (incoming: readonly LearnerEvent[], existing: readonly LearnerEvent[]): EventGroupSummary => {
-  const existingIds = new Set(existing.map((e) => e.id));
-  const incomingIds = new Set(incoming.map((e) => e.id));
-  let fresh = 0;
-  for (const e of incoming) if (!existingIds.has(e.id)) fresh++;
-  let localOnly = 0;
-  for (const e of existing) if (!incomingIds.has(e.id)) localOnly++;
-  const canMerge = fresh > 0;
-  const canOverwrite = existing.length > 0 && localOnly > 0;
-  return {
-    incoming: incoming.length,
-    fresh,
-    existing: existing.length,
-    localOnly,
-    canMerge,
-    canOverwrite,
-    defaultMode: canMerge ? "merge" : "skip",
-  };
+  const have = new Set(existing.map((e) => e.id));
+  const fresh = incoming.filter((e) => !have.has(e.id)).length;
+  return { incoming: incoming.length, fresh, existing: existing.length, canMerge: fresh > 0 };
 };
 
 /**
- * Compares a parsed backup against what this device currently holds, producing per-course,
- * weekly-goal and preference summaries so the learner can choose what to merge, overwrite or skip.
+ * Compares a read backup with what this device holds: per course, the weekly goal and the
+ * preferences, so the learner can choose what to take.
  */
 export const inspectImport = (
   incomingEvents: readonly LearnerEvent[],
@@ -239,97 +241,44 @@ export const inspectImport = (
   existingEvents: readonly LearnerEvent[],
   existingPreferences: DevicePreferences,
 ): ImportPreview => {
-  const incomingByCourse = new Map<string, LearnerEvent[]>();
-  const incomingGoal: LearnerEvent[] = [];
-  for (const e of incomingEvents) {
-    if (e.type === "goal_set") incomingGoal.push(e);
-    else {
-      let list = incomingByCourse.get(e.course);
-      if (list === undefined) {
-        list = [];
-        incomingByCourse.set(e.course, list);
-      }
-      list.push(e);
-    }
-  }
-  const existingByCourse = new Map<string, LearnerEvent[]>();
-  const existingGoal: LearnerEvent[] = [];
-  for (const e of existingEvents) {
-    if (e.type === "goal_set") existingGoal.push(e);
-    else {
-      let list = existingByCourse.get(e.course);
-      if (list === undefined) {
-        list = [];
-        existingByCourse.set(e.course, list);
-      }
-      list.push(e);
-    }
-  }
-  const courses: CourseImportSummary[] = [...incomingByCourse.entries()].map(([course, list]) => ({
-    course,
-    ...summarizeGroup(list, existingByCourse.get(course) ?? []),
-  }));
-  const goal = incomingGoal.length > 0 ? summarizeGroup(incomingGoal, existingGoal) : undefined;
+  const incoming = bySection(incomingEvents);
+  const existing = bySection(existingEvents);
+  const courses: CourseImportSummary[] = [...incoming.courses].map(([course, list]) => ({ course, ...summarizeGroup(list, existing.courses.get(course) ?? []) }));
+  const goal = incoming.goal.length > 0 ? summarizeGroup(incoming.goal, existing.goal) : undefined;
   let preferences: PreferencesImportSummary | undefined;
   if (incomingPreferences !== undefined && preferenceCount(incomingPreferences) > 0) {
     const diff = preferencesDiff(incomingPreferences, existingPreferences);
-    const canMerge = diff.addable > 0;
-    const canOverwrite = diff.conflicts > 0 || diff.localOnly > 0;
-    preferences = {
-      incoming: preferenceCount(incomingPreferences),
-      ...diff,
-      canMerge,
-      canOverwrite,
-      defaultMode: canMerge ? "merge" : "skip",
-    };
+    preferences = { incoming: preferenceCount(incomingPreferences), ...diff, canMerge: diff.addable > 0, canOverwrite: diff.conflicts > 0 || diff.localOnly > 0 };
   }
   const totalFresh = courses.reduce((sum, c) => sum + c.fresh, 0) + (goal?.fresh ?? 0);
   return { courses, goal, preferences, totalEvents: incomingEvents.length, totalFresh };
 };
 
-/** Safe initial selection: merge everything with new data, skip sections already up to date. */
+/** The first selection: merge every section with something new, skip the rest. */
 export const defaultSelection = (preview: ImportPreview): ImportSelection => ({
-  courses: Object.fromEntries(preview.courses.map((c) => [c.course, c.defaultMode])),
-  goal: preview.goal?.defaultMode ?? "skip",
-  preferences: preview.preferences?.defaultMode ?? "skip",
+  courses: Object.fromEntries(preview.courses.map((c) => [c.course, c.canMerge ? "merge" : "skip"])),
+  goal: preview.goal?.canMerge === true ? "merge" : "skip",
+  preferences: preview.preferences?.canMerge === true ? "merge" : "skip",
 });
 
-/** Whether the backup offers at least one change the learner could apply (merge or overwrite). */
+/** Whether the backup offers anything this device lacks. */
 export const hasAnyOption = (preview: ImportPreview): boolean =>
-  preview.courses.some((c) => c.canMerge || c.canOverwrite) ||
-  (preview.goal !== undefined && (preview.goal.canMerge || preview.goal.canOverwrite)) ||
+  preview.courses.some((c) => c.canMerge) ||
+  preview.goal?.canMerge === true ||
   (preview.preferences !== undefined && (preview.preferences.canMerge || preview.preferences.canOverwrite));
 
-/** Whether the learner's current selection would actually change anything on this device. */
-export const hasSelectedWork = (preview: ImportPreview, selection: ImportSelection): boolean => {
-  for (const c of preview.courses) {
-    const mode = selection.courses[c.course] ?? "skip";
-    if (mode === "merge" && c.canMerge) return true;
-    if (mode === "overwrite" && (c.canMerge || c.canOverwrite)) return true;
-  }
-  if (preview.goal !== undefined) {
-    if (selection.goal === "merge" && preview.goal.canMerge) return true;
-    if (selection.goal === "overwrite" && (preview.goal.canMerge || preview.goal.canOverwrite)) return true;
-  }
-  if (preview.preferences !== undefined) {
-    if (selection.preferences === "merge" && preview.preferences.canMerge) return true;
-    if (selection.preferences === "overwrite" && (preview.preferences.canMerge || preview.preferences.canOverwrite)) return true;
-  }
-  return false;
-};
-
-/** Whether any section in `selection` is set to overwrite existing local data. */
-export const hasAnyOverwrite = (selection: ImportSelection): boolean =>
-  selection.goal === "overwrite" ||
-  selection.preferences === "overwrite" ||
-  Object.values(selection.courses).some((mode) => mode === "overwrite");
-
-const OPEN_SESSION_KEY = "open-session";
+/** Whether the selection would change anything on this device. */
+export const hasSelectedWork = (preview: ImportPreview, selection: ImportSelection): boolean =>
+  preview.courses.some((c) => c.canMerge && selection.courses[c.course] === "merge") ||
+  (preview.goal?.canMerge === true && selection.goal === "merge") ||
+  (preview.preferences !== undefined &&
+    ((selection.preferences === "merge" && preview.preferences.canMerge) ||
+      (selection.preferences === "overwrite" && (preview.preferences.canMerge || preview.preferences.canOverwrite))));
 
 /**
- * Applies the learner's per-section import selection to the device store and preferences storage.
- * New events are appended before any overwritten local-only events are removed so an interruption
- * never leaves a course empty.
+ * Takes the selected sections: the backup's events of each merged course (and of the weekly goal,
+ * if merged) are added to the log as if recorded here (`restoreEvents`: what the device has is left
+ * as it is), and the preferences merged or overwritten.
  */
 export const applyImport = async (
   store: EventStore,
@@ -338,57 +287,13 @@ export const applyImport = async (
   selection: ImportSelection,
   storage?: StorageLike,
 ): Promise<ImportResult> => {
-  const existingEvents = await store.allEvents();
-  const existingIds = new Set(existingEvents.map((e) => e.id));
-  const toAdd: LearnerEvent[] = [];
-  const toRemove: string[] = [];
-  const overwrittenCourses = new Set<string>();
-
-  // Group incoming ids by course / goal so overwrite only removes local-only events in that section.
-  const incomingCourseIds = new Map<string, Set<string>>();
-  const incomingGoalIds = new Set<string>();
-  for (const e of incomingEvents) {
-    if (e.type === "goal_set") {
-      incomingGoalIds.add(e.id);
-      if ((selection.goal === "merge" || selection.goal === "overwrite") && !existingIds.has(e.id)) toAdd.push(e);
-    } else {
-      let ids = incomingCourseIds.get(e.course);
-      if (ids === undefined) {
-        ids = new Set();
-        incomingCourseIds.set(e.course, ids);
-      }
-      ids.add(e.id);
-      const mode = selection.courses[e.course] ?? "skip";
-      if ((mode === "merge" || mode === "overwrite") && !existingIds.has(e.id)) toAdd.push(e);
-    }
-  }
-
-  for (const [course, mode] of Object.entries(selection.courses)) {
-    if (mode === "overwrite") overwrittenCourses.add(course);
-  }
-  for (const e of existingEvents) {
-    if (e.type === "goal_set") {
-      if (selection.goal === "overwrite" && !incomingGoalIds.has(e.id)) toRemove.push(e.id);
-    } else if (overwrittenCourses.has(e.course)) {
-      if (!incomingCourseIds.get(e.course)?.has(e.id)) toRemove.push(e.id);
-    }
-  }
-
-  const added = await restoreEvents(store.append, toAdd);
-  let removed = 0;
-  for (let i = 0; i < toRemove.length; i += CHUNK) removed += await store.remove(toRemove.slice(i, i + CHUNK));
-
-  if (overwrittenCourses.size > 0) {
-    const open = (await store.getMeta(OPEN_SESSION_KEY)) as { readonly course?: string } | undefined;
-    if (open?.course !== undefined && overwrittenCourses.has(open.course)) await store.deleteMeta(OPEN_SESSION_KEY);
-  }
-
-  let preferencesChanged = 0;
-  if (incomingPreferences !== undefined && (selection.preferences === "merge" || selection.preferences === "overwrite")) {
-    preferencesChanged = applyDevicePreferences(incomingPreferences, selection.preferences, storage);
-  }
-
-  return { added, removed, preferencesChanged };
+  const taken = incomingEvents.filter((e) => {
+    const course = sectionOf(e);
+    return (course === undefined ? selection.goal : (selection.courses[course] ?? "skip")) === "merge";
+  });
+  const added = await restoreEvents(store.append, taken);
+  const preferencesChanged = incomingPreferences !== undefined && selection.preferences !== "skip" ? applyDevicePreferences(incomingPreferences, selection.preferences, storage) : 0;
+  return { added, preferencesChanged };
 };
 
 export { readDevicePreferences };

@@ -1,6 +1,6 @@
 /**
  * Where progress is kept, and getting it back (S6 in the 2026-11 review, extended with selective
- * import and overwrite):
+ * import):
  *
  * - DeviceCopy says what holds the learner's progress as it is: this browser, kept for good (the
  *   browser granted persistent storage) or not (it may clear site data to free space, or after
@@ -8,8 +8,8 @@
  * - Restore takes back a file saved with "Download my learning data" (`nabu-backup.json` or legacy
  *   `nabu-events.jsonl`), the account's download, or backup text pasted from another browser (such
  *   as Chrome on iOS into an installed Home Screen PWA). Every event is checked against the schema;
- *   the learner sees every course, goal history and preference block in the backup and can choose
- *   per section whether to import/merge, overwrite local data, or skip.
+ *   the learner sees every course, the weekly goal and the preferences in the backup and takes or
+ *   skips each. Events are only added, never removed (ADR 0049); preferences may also overwrite.
  */
 import { courseName, type Named } from "@nabu/i18n";
 import type { LearnerEvent } from "@nabu/schema";
@@ -25,7 +25,6 @@ import {
   defaultSelection,
   eventValidator,
   hasAnyOption,
-  hasAnyOverwrite,
   hasSelectedWork,
   inNewShape,
   inspectImport,
@@ -33,10 +32,10 @@ import {
   readBackupFile,
   readDevicePreferences,
   type EventGroupSummary,
-  type ImportMode,
   type ImportPreview,
   type ImportSelection,
   type PreferencesImportSummary,
+  type PreferencesMode,
 } from "./restore.ts";
 import { bundleAliases } from "./upgrade-log.ts";
 import type { EventStore } from "./store.ts";
@@ -77,7 +76,7 @@ const courseNames = (t: Translator, courseIds: readonly string[], courses: reado
   return new Intl.ListFormat(t.locale, { type: "conjunction" }).format(names);
 };
 
-const isMode = (value: string): value is ImportMode => value === "skip" || value === "merge" || value === "overwrite";
+const isMode = (value: string): value is PreferencesMode => value === "skip" || value === "merge" || value === "overwrite";
 
 interface SectionRowProps {
   readonly itemId: string;
@@ -85,8 +84,8 @@ interface SectionRowProps {
   readonly detail: string;
   readonly canMerge: boolean;
   readonly canOverwrite: boolean;
-  readonly mode: ImportMode;
-  readonly onChange: (mode: ImportMode) => void;
+  readonly mode: PreferencesMode;
+  readonly onChange: (mode: PreferencesMode) => void;
 }
 
 const SectionRow = ({ itemId, title, detail, canMerge, canOverwrite, mode, onChange }: SectionRowProps): JSX.Element => {
@@ -129,7 +128,7 @@ const SectionRow = ({ itemId, title, detail, canMerge, canOverwrite, mode, onCha
 
 const groupDetail = (t: Translator, g: EventGroupSummary): string => {
   if (g.existing === 0) return t.format("app.restore.item-fresh", { incoming: g.incoming });
-  if (!g.canMerge && !g.canOverwrite) return t.format("app.restore.item-same", { incoming: g.incoming });
+  if (!g.canMerge) return t.format("app.restore.item-same", { incoming: g.incoming });
   return t.format("app.restore.item-mixed", { incoming: g.incoming, fresh: g.fresh, existing: g.existing });
 };
 
@@ -153,21 +152,19 @@ type Stage =
       readonly selection: ImportSelection;
     }
   | { readonly tag: "adding" }
-  | { readonly tag: "done"; readonly added: number; readonly removed: number; readonly preferencesChanged: number }
+  | { readonly tag: "done"; readonly added: number; readonly preferencesChanged: number }
   /** No learner event or preference in it at all. */
   | { readonly tag: "empty" }
   | { readonly tag: "unreadable" };
 
-const doneText = (t: Translator, added: number, removed: number, preferencesChanged: number): string => {
+const doneText = (t: Translator, added: number, preferencesChanged: number): string => {
   const parts: string[] = [];
-  if (removed > 0 && added > 0) parts.push(t.format("app.restore.done-replaced", { added, removed }));
-  else if (removed > 0) parts.push(t.format("app.restore.done-removed-only", { removed }));
-  else if (added > 0 || preferencesChanged === 0) parts.push(t.format("app.restore.done", { count: added }));
+  if (added > 0 || preferencesChanged === 0) parts.push(t.format("app.restore.done", { count: added }));
   if (preferencesChanged > 0) parts.push(t.format("app.restore.done-preferences"));
   return parts.join(" ");
 };
 
-export const Restore = ({ store, sync, courses, signedIn = false }: { store: EventStore; sync: Sync; courses: readonly Named[]; signedIn?: boolean }): JSX.Element => {
+export const Restore = ({ store, sync, courses }: { store: EventStore; sync: Sync; courses: readonly Named[] }): JSX.Element => {
   const t = useTranslator();
   const [stage, setStage] = useState<Stage>({ tag: "idle" });
   const [pasting, setPasting] = useState(false);
@@ -223,7 +220,7 @@ export const Restore = ({ store, sync, courses, signedIn = false }: { store: Eve
   const busy = stage.tag === "reading" || stage.tag === "adding";
   const actionable = stage.tag === "found" && hasAnyOption(stage.preview);
   const hasWork = stage.tag === "found" && hasSelectedWork(stage.preview, stage.selection);
-  const overwriting = stage.tag === "found" && hasAnyOverwrite(stage.selection);
+  const overwriting = stage.tag === "found" && stage.selection.preferences === "overwrite";
 
   const sortedCourses =
     stage.tag === "found"
@@ -317,8 +314,8 @@ export const Restore = ({ store, sync, courses, signedIn = false }: { store: Eve
           </div>
         )}
         {stage.tag === "done" && (
-          <p className={styles.notice} data-restored={stage.added} data-restored-removed={stage.removed} data-restored-preferences={stage.preferencesChanged}>
-            {doneText(t, stage.added, stage.removed, stage.preferencesChanged)}
+          <p className={styles.notice} data-restored={stage.added} data-restored-preferences={stage.preferencesChanged}>
+            {doneText(t, stage.added, stage.preferencesChanged)}
           </p>
         )}
         {stage.tag === "empty" && (
@@ -343,14 +340,11 @@ export const Restore = ({ store, sync, courses, signedIn = false }: { store: Eve
                 title={courseName(t, courses.find((x) => x.id === c.course) ?? { id: c.course })}
                 detail={groupDetail(t, c)}
                 canMerge={c.canMerge}
-                canOverwrite={c.canOverwrite}
+                canOverwrite={false}
                 mode={stage.selection.courses[c.course] ?? "skip"}
-                onChange={(mode) =>
-                  setStage({
-                    ...stage,
-                    selection: { ...stage.selection, courses: { ...stage.selection.courses, [c.course]: mode } },
-                  })
-                }
+                onChange={(mode) => {
+                  if (mode !== "overwrite") setStage({ ...stage, selection: { ...stage.selection, courses: { ...stage.selection.courses, [c.course]: mode } } });
+                }}
               />
             ))}
             {stage.preview.goal !== undefined && (
@@ -359,9 +353,11 @@ export const Restore = ({ store, sync, courses, signedIn = false }: { store: Eve
                 title={t.format("app.restore.goal-title")}
                 detail={groupDetail(t, stage.preview.goal)}
                 canMerge={stage.preview.goal.canMerge}
-                canOverwrite={stage.preview.goal.canOverwrite}
+                canOverwrite={false}
                 mode={stage.selection.goal}
-                onChange={(mode) => setStage({ ...stage, selection: { ...stage.selection, goal: mode } })}
+                onChange={(mode) => {
+                  if (mode !== "overwrite") setStage({ ...stage, selection: { ...stage.selection, goal: mode } });
+                }}
               />
             )}
             {stage.preview.preferences !== undefined && (
@@ -378,7 +374,7 @@ export const Restore = ({ store, sync, courses, signedIn = false }: { store: Eve
           </ul>
           {overwriting && (
             <p className={`${styles.notice} ${styles.warning}`} role="note" data-restore-overwrite-warning="">
-              {t.format(signedIn ? "app.restore.overwrite-sync-note" : "app.restore.overwrite-note")}
+              {t.format("app.restore.overwrite-note")}
             </p>
           )}
         </div>

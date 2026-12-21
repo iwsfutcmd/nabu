@@ -1058,14 +1058,6 @@
       "message": "Updated preferences on this device.",
       "description": "Shown after restoring when device preferences were imported or overwritten."
     },
-    "app.restore.done-removed-only": {
-      "message": ".input {$removed :number}\n.match $removed\none {{Removed {$removed} local record to match the backup.}}\n* {{Removed {$removed} local records to match the backup.}}",
-      "description": "After restoring with Overwrite when local-only records were removed without adding any new ones. $removed is a number."
-    },
-    "app.restore.done-replaced": {
-      "message": ".input {$added :number}\n.input {$removed :number}\n.match $added $removed\none one {{Added {$added} record and replaced {$removed} local record.}}\none * {{Added {$added} record and replaced {$removed} local records.}}\n* one {{Added {$added} records and replaced {$removed} local record.}}\n* * {{Added {$added} records and replaced {$removed} local records.}}",
-      "description": "After restoring with Overwrite when records were both added and replaced. $added and $removed are numbers."
-    },
     "app.restore.empty": {
       "message": "This file has no Nabu records in it. Choose a file saved with Download my learning data, or your account's download.",
       "description": "The chosen file holds no valid learning records (another kind of file). Download my learning data is app.progress.export."
@@ -1127,12 +1119,8 @@
       "description": "After app.restore.found, when the device already has every record in the file: restoring would change nothing."
     },
     "app.restore.overwrite-note": {
-      "message": "Overwriting replaces this device's local data for the sections marked Overwrite.",
-      "description": "Warning shown when at least one section is set to Overwrite during backup import."
-    },
-    "app.restore.overwrite-sync-note": {
-      "message": "Overwriting replaces this device's local data for the sections marked Overwrite. History already synced to your account stays on the server.",
-      "description": "Warning shown to a signed-in learner when at least one section is set to Overwrite during backup import."
+      "message": "Overwrite replaces this device's preferences with the backup's, and resets the ones the backup leaves at their default.",
+      "description": "Warning shown when the preferences are set to Overwrite during backup import. Progress is only ever added, never replaced."
     },
     "app.restore.paste-hint": {
       "message": "Paste the backup copied from another browser or home-screen app.",
