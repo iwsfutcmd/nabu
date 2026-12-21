@@ -105,9 +105,10 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
   `--network host`, the proxy build args and `--secret id=ca,src=/root/.ccr/ca-bundle.crt`.
 - GitHub Pages (pages.yml) publishes Storybook and the demo on every push to main under a landing page written from the
   bundles and catalog (apps/web/landing.ts, `landing.*` messages): never hand-edit it.
-- Fresh cloud container: `pnpm i`; `apt-get install -y libicu-dev pkg-config espeak-ng ffmpeg` (sudo unless root);
-  `cd pipeline && uv sync --all-groups` (`--no-group speech` skips CPU PyTorch; tts is Piper, GPL, never in the speech
-  image). For `pnpm test:visual:docker` in a container start dockerd first: `(dockerd > /tmp/dockerd.log 2>&1 &)`.
+- Fresh cloud container: `bash scripts/setup-cloud.sh` (apt packages, `pnpm i`, `uv sync --all-groups`; `--no-torch`
+  skips CPU PyTorch; tts is Piper, GPL, never in the speech image). It is the one list of a container's packages: add a
+  new system dependency there. For `pnpm test:visual:docker` in a container start dockerd first:
+  `(dockerd > /tmp/dockerd.log 2>&1 &)`.
 
 ## Foundations (ADR 0013–0026)
 - TypeScript is pinned to 6.0.x: typescript-eslint's type-aware rules need the JS compiler API, which TS 7 lacks.

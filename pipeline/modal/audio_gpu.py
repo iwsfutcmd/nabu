@@ -7,7 +7,7 @@ which takes one header: `Authorization: Bearer <NABU_AUDIO_TOKEN>`. A cloud sess
 token as the environment's network secret for the host, so the proxy adds it and the session
 drives a run itself with pipeline/modal/audio.sh:
 
-    pipeline/modal/audio.sh start mr            # check=true; --no-check, --fresh
+    pipeline/modal/audio.sh start mr            # --no-check, --no-align, --fresh
     pipeline/modal/audio.sh status mr           # status.json, the call's state, the log's tail
     pipeline/modal/audio.sh wait mr             # a line whenever the state or clip count moves
     pipeline/modal/audio.sh clips mr <dir>      # index.yaml with every clip it lists, as a tar
@@ -19,7 +19,9 @@ the Modal secret `nabu-audio-api`). Nothing else goes through GitHub.
 
 `start` spawns `generate`, which clones main, installs what `nabu audio generate` needs (Node 22,
 pnpm, uv, the pipeline with the omnivoice, speech and tts groups, CUDA PyTorch for the pinned CPU
-build) and makes every clip main lacks. Every 5 minutes, and at the end, it copies the course's
+build) and makes every clip main lacks. With `align` (the default, as Kaggle's ALIGN), `nabu audio
+align` then gives every voice's clips that have none word timings, on the GPU (#334): run with
+nothing left to make, it only aligns (#401). Every 5 minutes, and at the end, it copies the course's
 audio to the volume `nabu-audio` (<course>/audio) with <course>/status.json and
 <course>/generate.log, so a run cut short resumes from there (`fresh` starts from main's audio
 alone). Bring the clips over as pipeline/kaggle/audio_gpu.py says: the index with every clip it
@@ -78,13 +80,19 @@ volume = modal.Volume.from_name("nabu-audio", create_if_missing=True)
 
 
 @app.function(image=image, gpu="T4", timeout=24 * 3600, volumes={str(VOL): volume})
-def generate(course: str, check: bool = True, fresh: bool = False) -> dict:
+def generate(course: str, check: bool = True, fresh: bool = False, align: bool = True) -> dict:
     out = VOL / course
     out.mkdir(parents=True, exist_ok=True)
     log = out / "generate.log"
     audio = REPO / "courses" / course / "audio"
     start = time.time()
-    status = {"course": course, "state": "starting", "check": check, "started": start}
+    status = {
+        "course": course,
+        "state": "starting",
+        "check": check,
+        "align": align,
+        "started": start,
+    }
 
     def save(**changes) -> None:
         status.update(changes, updated=time.time())
@@ -147,6 +155,13 @@ def generate(course: str, check: bool = True, fresh: bool = False) -> dict:
             f"uv run --no-sync nabu audio generate ../courses/{course} {flag}",
             check_code=False,
         )
+        if align:
+            # As on Kaggle: timings for every clip without them, whatever generate's exit.
+            save(state="aligning")
+            sh(
+                f"cd {REPO}/pipeline && uv run --no-sync nabu audio align ../courses/{course}",
+                check_code=False,
+            )
         sh(
             f"cd {REPO}/pipeline && uv run --no-sync nabu audio report ../courses/{course} "
             f"> {out}/report.txt 2>&1",
@@ -165,13 +180,13 @@ def generate(course: str, check: bool = True, fresh: bool = False) -> dict:
 # The control API. `make_api` takes what it touches as arguments: it runs in a test without Modal.
 
 COURSE = re.compile(r"^[a-z][a-z0-9-]*$")
-RUNNING = ("starting", "installing", "generating")
+RUNNING = ("starting", "installing", "generating", "aligning")
 
 
 def make_api(
     root: Path,
     token: str,
-    spawn: Callable[[str, bool, bool], str],
+    spawn: Callable[[str, bool, bool, bool], str],
     call_state: Callable[[str], str],
     cancel: Callable[[str], None],
     reload: Callable[[], None] = lambda: None,
@@ -232,7 +247,9 @@ def make_api(
         return Response(path.read_text(errors="replace"), media_type="text/plain; charset=utf-8")
 
     @api.post("/start/{course}")
-    def start(course: str, check: bool = True, fresh: bool = False) -> dict[str, Any]:
+    def start(
+        course: str, check: bool = True, fresh: bool = False, align: bool = True
+    ) -> dict[str, Any]:
         reload()
         d = folder(course)
         call = call_of(course)
@@ -240,9 +257,10 @@ def make_api(
             raise HTTPException(409, f"a run is going: {call['id']}")
         d.mkdir(parents=True, exist_ok=True)
         call = {
-            "id": spawn(course, check, fresh),
+            "id": spawn(course, check, fresh, align),
             "check": check,
             "fresh": fresh,
+            "align": align,
             "spawned": time.time(),
         }
         (d / "call.json").write_text(json.dumps(call))
@@ -307,7 +325,9 @@ def api() -> Any:
     return make_api(
         VOL,
         os.environ.get("NABU_AUDIO_TOKEN", ""),
-        spawn=lambda c, check, fresh: generate.spawn(course=c, check=check, fresh=fresh).object_id,
+        spawn=lambda c, check, fresh, align: (
+            generate.spawn(course=c, check=check, fresh=fresh, align=align).object_id
+        ),
         call_state=call_state,
         cancel=lambda call_id: modal.FunctionCall.from_id(call_id).cancel(),
         reload=volume.reload,
