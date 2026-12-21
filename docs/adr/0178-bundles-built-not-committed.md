@@ -92,6 +92,8 @@ cost is cut four ways:
    own with its own core-cli, about 0.8 GB at its peak, one a CPU core by default. A course writes only its own
    files; the parent prints each course's lines in course order and writes the index. The bundles are byte for byte a
    one-at-a-time build's.
-4. **Proposed** (#537): digest core-cli's bundled JavaScript rather than its sources, so an edit that leaves what the
-   compiler runs as it was (a comment, a type, an import's path) rebuilds nothing.
+4. The stamp digests core-cli's code as esbuild bundles it, whitespace and syntax minified (#537; `inputs.ts --digest`),
+   not its source files: an edit that leaves what the compiler runs as it was (a comment, a type, layout, a file moved
+   or an import's path) rebuilds nothing. Names stay, so a rename still rebuilds: esbuild's short names follow the
+   source's character counts, comments included. Without Node, every file of core's packages is digested as before.
 

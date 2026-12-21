@@ -3,7 +3,11 @@ what its compile reads is unchanged, and builds it again when any of it changes.
 
 from __future__ import annotations
 
+import shutil
+import subprocess
 from pathlib import Path
+
+import pytest
 
 from nabu.compiler import stamp
 from nabu.paths import REPO
@@ -105,3 +109,50 @@ def test_core_cli_s_inputs_leave_out_the_ui_catalogs() -> None:
     assert "packages/i18n/src/script.ts" in core
     assert not [p for p in core if p.startswith("packages/i18n/messages/")]
     assert "packages/i18n/src/catalog.ts" not in core
+
+
+_INPUTS = "packages/core-cli/scripts/inputs.ts"
+
+
+def _code_of(entry: Path) -> str:
+    node = shutil.which("node")
+    assert node is not None
+    done = subprocess.run(
+        [node, str(REPO / _INPUTS), "--digest", "--entry", str(entry)],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    return done.stdout.strip()
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="needs Node")
+def test_core_s_code_digest_follows_what_runs_not_how_it_is_written(tmp_path: Path) -> None:
+    # #537: the stamp digests core-cli's code bundled, so a comment, a type or an import's path
+    # rebuilds no course; what the code does, and a name it can see, still does.
+    def code(name: str, text: str, imports: str = "./lib.ts") -> str:
+        folder = tmp_path / name
+        (folder / "moved").mkdir(parents=True)
+        (folder / "lib.ts").write_text(text, encoding="utf-8")
+        (folder / "moved" / "lib.ts").write_text(text, encoding="utf-8")
+        (folder / "main.ts").write_text(f'export {{ add, named }} from "{imports}";\n', "utf-8")
+        return _code_of(folder / "main.ts")
+
+    plain = "export const add = (a: number): number => a + 1;\nexport function named() {}\n"
+    written = (
+        "// a comment\n/** doc */\nexport const add = (a: number) =>\n  a + 1; /* more */\n"
+        "export function named(): void {\n  // why\n}\n"
+    )
+    before = code("plain", plain)
+    assert code("written", written) == before, "comments, types and layout"
+    assert code("moved", plain, "./moved/lib.ts") == before, "a file moved"
+    assert code("changed", plain.replace("a + 1", "a + 2")) != before
+    assert code("renamed", plain.replace("named", "called")) != before
+
+
+def test_the_stamp_reads_core_s_code_where_node_runs() -> None:
+    if shutil.which("node") is None:
+        assert stamp.core_code() is None
+    else:
+        code = stamp.core_code()
+        assert code is not None and len(code) == 64
