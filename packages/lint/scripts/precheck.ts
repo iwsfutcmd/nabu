@@ -70,6 +70,27 @@ const courseCases = (ids: readonly string[]): readonly string[] => {
   });
 };
 
+/**
+ * CI builds bundles on ubuntu-24.04, whose libicu-dev is ICU 74 (.github/actions/bundles). PyICU's RBNF output enters
+ * fa's number drills, so a bundle built against another ICU (Homebrew's on macOS) has another digest, and core's
+ * goldens, which pin fa's, can only fail there (#522). Off ICU 74 precheck leaves those pins to CI and says so.
+ */
+const CI_ICU_MAJOR = "74";
+let icuMajor: string | undefined;
+const sameIcuAsCi = (): boolean => {
+  const asked = icuMajor !== undefined;
+  icuMajor ??= (() => {
+    try {
+      return execFileSync("uv", ["run", "--frozen", "python", "-c", "import icu; print(icu.ICU_VERSION.split('.')[0])"], { cwd: join(ROOT, "pipeline"), encoding: "utf8" }).trim();
+    } catch {
+      return "none";
+    }
+  })();
+  const same = icuMajor === CI_ICU_MAJOR;
+  if (!same && !asked) console.log(`precheck: skip  bundle digest pins (core goldens): ICU ${icuMajor} here, CI builds with ICU ${CI_ICU_MAJOR} (#522); CI checks them`);
+  return same;
+};
+
 /** The command a check runs: [label, program, args, cwd, env]. */
 const commandsOf = (check: Check): readonly (readonly [string, string, readonly string[], string, NodeJS.ProcessEnv?])[] => {
   const pipeline = join(ROOT, "pipeline");
@@ -87,12 +108,21 @@ const commandsOf = (check: Check): readonly (readonly [string, string, readonly 
       return [["placement bounds (#277, #404)", "pnpm", ["--filter", "@nabu/core", "exec", "vitest", "run", "test/placement-simulation.test.ts"], ROOT]];
     case "goldens":
       // regen.ts GOLDEN_TESTS, without UPDATE_GOLDEN: a moved pin fails here; `pnpm regen` rewrites it.
+      if (!sameIcuAsCi()) return [];
       return [["core goldens as committed (bundle digests; pnpm regen rewrites)", "pnpm", ["--filter", "@nabu/core", "exec", "vitest", "run", "test/learner.test.ts"], ROOT]];
     case "conformance":
       return [["conformance (TS and Python)", "pnpm", ["conformance"], ROOT]];
     case "regen": {
       const langs = check.langs.filter((l) => scriptLangs.has(l));
-      return langs.length === 0 ? [] : [[`vectors and rules tables as committed (pnpm regen ${langs.join(" ")})`, "sh", ["-c", `pnpm regen ${langs.join(" ")} && git diff --exit-code -- conformance docs/rules packages/core/test/golden`], ROOT]];
+      if (langs.length === 0) return [];
+      const regen = `pnpm regen ${langs.join(" ")}`;
+      const label = `vectors and rules tables as committed (${regen})`;
+      if (sameIcuAsCi()) return [[label, "sh", ["-c", `${regen} && git diff --exit-code -- conformance docs/rules packages/core/test/golden`], ROOT]];
+      // Off CI's ICU the goldens regen rewrites carry a digest CI never builds: put back the goldens as they were
+      // (uncommitted edits too), and compare the rest.
+      const kept = join(LOGS, "golden-kept");
+      const golden = "packages/core/test/golden";
+      return [[label, "sh", ["-c", `rm -rf "${kept}" && cp -R ${golden} "${kept}" && ${regen}; s=$?; rm -rf ${golden} && cp -R "${kept}" ${golden} && [ $s -eq 0 ] && git diff --exit-code -- conformance docs/rules`], ROOT]];
     }
     case "codegen":
       return [["codegen is current", "sh", ["-c", "pnpm codegen && git diff --exit-code -- packages/schema pipeline/src/nabu/schema"], ROOT]];
