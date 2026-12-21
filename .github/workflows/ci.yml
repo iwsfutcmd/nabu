@@ -207,27 +207,9 @@ jobs:
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 1
-
-  # The derived fonts (ADR 0151), for the jobs that build the UI in the Playwright image, which has no
-  # Python: they download them, and the packages' font step finds them built (their sha256 pinned).
-  fonts:
-    name: Derived fonts (pnpm fonts)
-    needs: changes
-    if: needs.changes.outputs.code == 'true'
-    runs-on: ubuntu-24.04
-    steps:
-      - *checkout-light
-      - *checkout-wait
-      - *checkout-light-again
-      - uses: actions/setup-node@v5
-        with:
-          node-version-file: .node-version
-          package-manager-cache: false
-      - name: pnpm (version from package.json#packageManager)
-        run: corepack enable && pnpm --version
-      - name: uv
-        run: pipx install uv==0.11.32 && uv --version
-      - run: pnpm install --frozen-lockfile
+      # The derived fonts (ADR 0151), for the jobs that build the UI in the Playwright image, which has no
+      # Python: they download them, and the packages' font step finds them built (their sha256 pinned).
+      # Built here rather than in a job of their own: a runner for 20 seconds' work queued like any other.
       - run: pnpm fonts
       - uses: actions/upload-artifact@v5
         with:
@@ -237,9 +219,20 @@ jobs:
           retention-days: 1
 
   unit:
-    name: Unit tests (Vitest, every package but the pipeline and core)
+    name: Unit tests (Vitest, every package but the pipeline and core; the API on Postgres too)
     needs: bundles
     runs-on: ubuntu-24.04
+    # The API's tests run on PGlite with the rest, then again on the Postgres the image deploy/compose.yaml
+    # runs. Once a job of its own, which queued for a runner like any other for a minute of tests.
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: nabu
+          POSTGRES_PASSWORD: ci-only-not-a-secret
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U nabu" --health-interval 2s --health-timeout 5s --health-retries 30
     steps:
       - *checkout-light
       - *checkout-wait
@@ -261,6 +254,10 @@ jobs:
       # progress Vitest prints per file (packages/lint/src/vitest-reporters.ts); each line is prefixed with its package.
       - name: Vitest (incl. lint-rule fixtures and CLDR data check; pytest is the pipeline job, core the core job)
         run: pnpm turbo run test --only --log-order=stream --filter='!@nabu/pipeline' --filter='!@nabu/core'
+      - name: Every API test file on its own fresh Postgres database (test/database.ts)
+        run: pnpm --filter @nabu/api test
+        env:
+          NABU_TEST_DATABASE_URL: postgres://nabu:ci-only-not-a-secret@localhost:5432/postgres
 
   # @nabu/core's tests walk and simulate every course: about 45 minutes of one core's time. Vitest shards
   # by file, so the walks (planned*.test.ts) and simulations (simulation*.test.ts) are split over files.
@@ -413,43 +410,9 @@ jobs:
         if: failure()
         run: docker compose -f deploy/compose.yaml -f deploy/compose.ci.yaml logs
 
-  api-postgres:
-    name: API tests on Postgres (the image deploy/compose.yaml runs)
-    needs: bundles
-    runs-on: ubuntu-24.04
-    services:
-      postgres:
-        image: postgres:17-alpine
-        env:
-          POSTGRES_USER: nabu
-          POSTGRES_PASSWORD: ci-only-not-a-secret
-        ports: ["5432:5432"]
-        options: >-
-          --health-cmd "pg_isready -U nabu" --health-interval 2s --health-timeout 5s --health-retries 30
-    steps:
-      - *checkout-light
-      - *checkout-wait
-      - *checkout-light-again
-      - uses: actions/setup-node@v5
-        with:
-          node-version-file: .node-version
-          package-manager-cache: false
-      - name: pnpm (version from package.json#packageManager)
-        run: corepack enable && pnpm --version
-      - run: pnpm install --frozen-lockfile
-      - name: The course bundles (the bundles job's build; ADR 0178)
-        uses: actions/download-artifact@v5
-        with:
-          name: bundles
-          path: apps/web/public/bundles
-      - name: Every API test file on its own fresh Postgres database (test/database.ts)
-        run: pnpm --filter @nabu/api test
-        env:
-          NABU_TEST_DATABASE_URL: postgres://nabu:ci-only-not-a-secret@localhost:5432/postgres
-
   visual:
     name: Visual matrix (Playwright, shard ${{ matrix.shard }} of 4)
-    needs: [bundles, fonts]
+    needs: bundles
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
@@ -493,7 +456,7 @@ jobs:
 
   e2e:
     name: Lesson e2e (Playwright, shard ${{ matrix.shard }} of 2)${{ matrix.shard == 1 && ' and grading performance' || '' }}
-    needs: [bundles, fonts]
+    needs: bundles
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
@@ -547,7 +510,7 @@ jobs:
   ci-passed:
     name: CI passed
     if: always()
-    needs: [changes, checks, bundles, fonts, unit, core, pipeline, deploy, api-postgres, visual, e2e]
+    needs: [changes, checks, bundles, unit, core, pipeline, deploy, visual, e2e]
     runs-on: ubuntu-24.04
     permissions:
       contents: read
