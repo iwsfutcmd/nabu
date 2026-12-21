@@ -344,7 +344,7 @@ def test_a_pointed_course_reads_beside_from_its_vocalization_layer() -> None:
     assert beside_ids(profile) == set()
 
 
-def test_grc_composes_its_graves_and_enclitics_as_the_course_writes_them(core_cli: CoreCli) -> None:
+def test_grc_composes_its_graves_and_enclitics_by_writing_beside(core_cli: CoreCli) -> None:
     _diags, compiled = compiled_course(core_cli, "grc")
     assert compiled is not None and compiled.tokens is not None
     made = compose(
@@ -361,8 +361,9 @@ def test_grc_composes_its_graves_and_enclitics_as_the_course_writes_them(core_cl
     assert texts[("s.02.3", "hyios")] == "ὁ υἱὸς καὶ ἡ μήτηρ."
     # νῦν νὺξ ἐστιν: ἡμέρα, a paroxytone, keeps the enclitic's accent (ἡμέρα ἐστίν).
     assert texts[("s.01.30", "hemera")] == "νῦν ἡμέρα ἐστίν."
-    # οὐχ ἡμέρα ἐστίν: νύξ would need οὐ, which no sentence writes before it: not composed.
-    assert ("s.01.29", "nyx") not in texts
+    # οὐχ ἡμέρα ἐστίν: νύξ takes οὐ before its consonant, and the enclitic after an oxytone no
+    # accent, as the profile's `writing.beside` says, though no sentence writes them so (#338).
+    assert texts[("s.01.29", "nyx")] == "οὐ νύξ ἐστιν."
 
 
 def test_a_pointed_course_composes_its_words_pointed(core_cli: CoreCli) -> None:
