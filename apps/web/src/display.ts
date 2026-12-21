@@ -16,7 +16,8 @@ const fallback = new Map<string, DisplayChoice>();
 
 const keyOf = (course: string, orthography: string): string => `${KEY}${course}:${orthography}`;
 
-const isChoice = (value: unknown): value is DisplayChoice => {
+/** Whether a stored (or imported, backup.ts) value is a display choice. */
+export const isChoice = (value: unknown): value is DisplayChoice => {
   if (typeof value !== "object" || value === null) return false;
   const { marks, vertical, readings } = value as Record<string, unknown>;
   return (

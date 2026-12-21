@@ -1305,3 +1305,80 @@
   margin-inline-start: auto;
   font-size: 0.875rem;
 }
+
+/* Selective backup import and paste box (Restore.tsx). */
+.pasteArea {
+  inline-size: 100%;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.875rem;
+  resize: block;
+}
+
+.restoreItems {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nabu-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.restoreItem {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nabu-space-2);
+  padding: var(--nabu-space-3);
+  background-color: var(--nabu-color-page);
+  border: 1px solid var(--nabu-color-border);
+  border-radius: var(--nabu-radius-tile);
+}
+
+.restoreItemHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--nabu-space-1) var(--nabu-space-3);
+}
+
+.restoreItemTitle {
+  font-weight: 700;
+}
+
+.restoreItemDetail {
+  font-size: 0.875rem;
+  color: var(--nabu-color-muted);
+}
+
+.restoreModes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--nabu-space-2);
+}
+
+.restoreMode {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  padding-block: var(--nabu-space-1);
+  padding-inline: var(--nabu-space-3);
+  background-color: var(--nabu-color-tile);
+  border: 2px solid var(--nabu-color-tile-border);
+  border-radius: var(--nabu-radius-tile);
+  cursor: pointer;
+}
+
+.restoreMode[data-selected] {
+  border-color: var(--nabu-color-accent);
+  box-shadow: inset 0 0 0 1px var(--nabu-color-accent);
+}
+
+.restoreMode[data-restore-choice="overwrite"][data-selected] {
+  border-color: var(--nabu-color-wrong);
+  box-shadow: inset 0 0 0 1px var(--nabu-color-wrong);
+}
+
+.restoreMode[data-focus-visible] {
+  outline: 3px solid var(--nabu-color-accent);
+  outline-offset: 2px;
+}

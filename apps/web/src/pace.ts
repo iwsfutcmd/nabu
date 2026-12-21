@@ -5,14 +5,15 @@
  */
 import type { PaceChoice } from "@nabu/core/learner";
 
-const CHOICES: readonly PaceChoice[] = ["auto", "consolidate", "steady", "accelerate"];
+/** Every choice; "auto" is the default, never stored (nor carried in a backup, backup.ts). */
+export const PACE_CHOICES: readonly PaceChoice[] = ["auto", "consolidate", "steady", "accelerate"];
 const keyOf = (course: string): string => `nabu.pace.${course}`;
 const fallback = new Map<string, PaceChoice>();
 
 export const paceChoiceOf = (course: string): PaceChoice => {
   try {
     const stored = localStorage.getItem(keyOf(course));
-    const choice = CHOICES.find((c) => c === stored);
+    const choice = PACE_CHOICES.find((c) => c === stored);
     if (choice !== undefined) return choice;
   } catch {
     // Storage unavailable: the in-memory choice below.
