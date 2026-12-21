@@ -4,6 +4,12 @@ Numbering follows gameplan §0: **0001–0012 are the twelve decisions in [gamep
 (accepted 2026-11-02, recorded there rather than duplicated here). Any change to one of them needs a
 new ADR that supersedes it. New decisions start at 0013.
 
+An ADR is Proposed until the owner accepts it. The owner's approval written anywhere on GitHub (an
+issue, a pull request, a review comment) accepts it (the owner, 2026-12-21): a session then sets its
+status to `Accepted (the owner, <date>, <link to the comment>: "<their words>")`, updates its row
+below, and changes nothing else in the same commit. A ruling that only settles a question inside an
+ADR ("the owner's rulings") does not accept the ADR itself. #552 lists the ADRs awaiting the owner.
+
 | # | Title | Status |
 |---|---|---|
 | 0001–0012 | Gameplan §1 decisions 1–12 | Accepted |

@@ -100,7 +100,8 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
   (its docstring says how). When Kaggle stalls: pipeline/modal/audio.sh start|wait|status|clips|stop <course>.
 - Agents: shell heredocs can turn a typed `\uXXXX` into the literal character. Build escapes in code (chr(92)), then grep
   for literal invisibles before committing.
-- ADRs are Proposed until the owner accepts them; an ADR's header gives its status and what it amends.
+- ADRs are Proposed until the owner accepts them; the owner's approval in any GitHub comment accepts one (mark it
+  Accepted quoting and linking it, docs/adr/README.md). An ADR's header gives its status and what it amends.
 - Self-hosting: deploy/compose.yaml (deploy/README.md). Images keep the workspace layout (Node runs TS source);
   `VITE_NABU_API=/` means this origin; CI runs deploy/smoke.sh. Caddy sends a CSP (deploy/Caddyfile): no inline script
   or style and no eval in the app (index.html loads public/theme.js; Ajv validators compiled at build time,
