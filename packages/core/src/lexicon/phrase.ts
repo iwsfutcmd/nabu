@@ -13,7 +13,7 @@
  * `mergeFor`, the largest set of them that realises first (a value no lexeme brings stays unmarked: chg's 3sg).
  * Pure: the language is given, nothing is spelled.
  */
-import type { Lexeme, MergeOn, UdFeatures } from "@nabu/schema";
+import type { DropBefore, Lexeme, MergeOn, UdFeatures } from "@nabu/schema";
 import { err, ok, type Result } from "../result.ts";
 import { hostVerdict, mergeFor, realiseToken, type CompiledLanguage, type MergeConditions, type Realisation, type RealiseError, type RealiseOptions, type WrittenLexeme } from "./realise.ts";
 
@@ -1146,6 +1146,9 @@ interface VariantChoice {
 /** A `drop.where` given as a list of value sets (mr: a personal pronoun, or the distal तो), any one fitting. */
 const isFeatureList = (where: UdFeatures | readonly UdFeatures[]): where is readonly UdFeatures[] => Array.isArray(where);
 
+/** A `notBefore` entry naming the next word's relation (sk's past auxiliary, `aux`), not its values. */
+const isRelation = (b: DropBefore): b is { readonly rel: string } => typeof (b as { readonly rel?: unknown }).rel === "string" && Object.keys(b).length === 1;
+
 /**
  * Every other way the phrase may be said by its words' hosts (ADR 0085: what the prompt does not decide, the learner may
  * choose), each made by the one merge: for each word whose host marks something for it (head-marking), the word left out
@@ -1213,11 +1216,12 @@ export const phraseVariants = (lang: CompiledLanguage, words: readonly PhraseWor
     // Never a word a postpositive leans on (grc ἐγὼ μὲν …, σὺ δὲ …: μέν and δέ never stand first in their clause).
     const after = words[words.findIndex((w) => w.n === r.n) + 1];
     const leanedOn = after !== undefined && after.lexemes.some((l) => lang.lexemes.get(lexemeId(l.lexeme))?.postpositive === true);
-    // Never before a word with all of one of `notBefore`'s values (sk: the reflexive sa, si and the conditional's by
-    // stand second; left first, they would open the clause).
+    // Never before a word with all of one of `notBefore`'s values, or with the relation one names (sk: the reflexive sa,
+    // si, the conditional's by and the past auxiliary som, `aux`, stand second; left first, they would open the clause).
     const afterValues: Readonly<Record<string, string>> = (after === undefined ? undefined : made.value.find((w) => w.n === after.n)?.realisation.feats) ?? {};
     const notBefore = c.drop === undefined || c.drop === true ? undefined : c.drop.notBefore;
-    const blocked = notBefore !== undefined && notBefore.some((values) => Object.entries(values).every(([f, v]) => afterValues[f] === v));
+    const before = (b: DropBefore): boolean => (isRelation(b) ? after?.rel === b.rel : Object.entries(b).every(([f, v]) => afterValues[f] === v));
+    const blocked = after !== undefined && notBefore !== undefined && notBefore.some(before);
     if (!governs && !leanedOn && !blocked && (c.drop === true || (c.drop !== undefined && fits(c.drop.where) && (c.drop.at === undefined || c.drop.at === side)))) {
       choices.push({ drop: true });
       for (const u of leaves) if (u.beside !== true) choices.push({ drop: true, leave: u.leave });

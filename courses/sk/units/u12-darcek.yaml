@@ -162,7 +162,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Dal som mu darček.
-      tokens: [{surface: Dal, lexemes: [{lexeme: dať, base: true}, {lexeme: pst.m}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mu, lexemes: [{lexeme: 'on', base: true, feats: {Animacy: Anim, Number: Sing, Variant: Short}}, {lexeme: dat}]}, {surface: darček, lexemes: [{lexeme: darček, base: true}, {lexeme: acc.sg}]}]
+      tokens: [{surface: Dal, lexemes: [{lexeme: dať, base: true, n: 1}, {lexeme: pst.m}]}, {surface: som, lexemes: [{lexeme: byť, base: true, n: 2, head: 1, rel: aux}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mu, lexemes: [{lexeme: 'on', base: true, feats: {Animacy: Anim, Number: Sing, Variant: Short}}, {lexeme: dat}]}, {surface: darček, lexemes: [{lexeme: darček, base: true}, {lexeme: acc.sg}]}]
       reverse: (Dal som mu darček|Ja som mu dal darček|Darček som mu dal)
   translations:
     en: I gave him a (present|gift).
