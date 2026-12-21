@@ -1532,7 +1532,7 @@ def build(
         if only is not None and unit not in only:
             continue
         node = (
-            max(presents.values(), key=_node_order(course.files[spec.unit]).index)
+            max(presents.values(), key=_node_order(course.files[unit]).index)
             if presents
             else best[2]
             if at == "node" and spec.unit is None
@@ -1633,8 +1633,9 @@ def write(course: Course, built: Sequence[Built]) -> dict[Path, list[str]]:
 def unwrite(
     files: Iterable[Path], keep: Callable[[Mapping[str, Any]], bool], lessons: bool = False
 ) -> dict[Path, list[str]]:
-    """Take out of each unit file the gate sentences (with `lessons`, any sentences) `keep(sentence)`
-    says no to; the ids taken out, by file. The rest of each file is left as it is."""
+    """Take out of each unit file the gate sentences (with `lessons`, any sentences)
+    `keep(sentence)` says no to; the ids taken out, by file. The rest of each file is left as it
+    is."""
     out: dict[Path, list[str]] = {}
     for f in files:
         text = f.read_text(encoding="utf-8")
