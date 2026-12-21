@@ -15,9 +15,14 @@ writing:
     - { marks: ".?!", write: "\u05C3" }
   joins:
     - { before: "^(\u05D0\u05B6\u05EA|\u05D0\u05B6\u05DC|\u05E2\u05B7\u05DC|\u05DB\u05B8\u05BC\u05DC|\u05DE\u05B4\u05DF)$", after: ".", insert: "\u05BE", bound: true }
-    # מַה־ (JM § 37c; REVIEW): the builder writes no conjunctive doubling, so only before a letter that already
-    # carries its dagesh (a begadkefat with dagesh lene: מַה־תַּעֲשֶׂה).
-    - { before: "^\u05DE\u05B7\u05D4$", after: "^[\u05D1\u05D2\u05D3\u05DB\u05E4\u05EA][\u05B0-\u05BB]*\u05BC", insert: "\u05BE", bound: true }
+    # מַה־ (JM § 37c; REVIEW), with the doubling below: מַה־זֹּאת, מַה־תַּעֲשֶׂה, מַה־הוּא.
+    - { before: "^\u05DE\u05B7\u05D4$", after: ".", insert: "\u05BE", bound: true }
+  # Only what the words themselves settle: after מַה the next letter is doubled (JM § 18i, 37c), a yod with shewa aside
+  # (מַה־יְדַבֵּר: § 18m): in the Codex 212 of the 224 that can be. Whether a begadkefat is a spirant after any other word
+  # ending in a vowel depends on the accents, which the course does not write (6,796 without dagesh, 10,301 with), so
+  # nothing is stated of it, nor of וָ. REVIEW
+  beside:
+    - { take: dagesh-conjunctive, matches: "^(?!\u05D9\u05B0)", previous: { matches: "^\u05DE\u05B7\u05D4$" } }
 segmentation: { content: hand-pinned, runtime: grapheme }
 normalize:
   - nfc
