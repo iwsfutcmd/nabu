@@ -420,13 +420,13 @@ jobs:
         run: docker compose -f deploy/compose.yaml -f deploy/compose.ci.yaml logs
 
   visual:
-    name: Visual matrix (Playwright, shard ${{ matrix.shard }} of 4)
+    name: Visual matrix (Playwright, shard ${{ matrix.shard }} of 3)
     needs: bundles
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4]
+        shard: [1, 2, 3]
     # Baselines are generated in this exact image (pnpm test:visual:update), so
     # screenshots compare pixel for pixel. Keep the tag in sync with @playwright/test.
     container:
@@ -451,8 +451,8 @@ jobs:
           name: fonts
           path: packages/ui/src/fonts/built
       - run: pnpm --filter @nabu/ui build-storybook
-      # About 1,100 screenshots: a quarter on each runner.
-      - run: pnpm --filter @nabu/ui test:visual --shard=${{ matrix.shard }}/4
+      # About 1,100 tests, a third on each runner (none skipped: a skipped test still takes a place in a shard).
+      - run: pnpm --filter @nabu/ui test:visual --shard=${{ matrix.shard }}/3
       - name: Upload report on failure
         if: failure()
         uses: actions/upload-artifact@v5

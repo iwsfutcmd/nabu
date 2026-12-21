@@ -43,7 +43,7 @@ const OWN_MATRIX: ReadonlySet<string> = new Set([
 ]);
 
 test.describe("every story × pseudo-locales", () => {
-  test.skip(({ viewport }) => (viewport?.width ?? 0) < 1000, "one viewport is enough for the smoke pass");
+  // Desktop only: the mobile project leaves this file out (playwright.config.ts).
 
   test("index lists stories", async ({ request }) => {
     // The served index is the one the tests were collected from.
