@@ -31,6 +31,19 @@ top=$(jq -r '.[-1].number // empty' <<<"$stack")
 if [ -n "$top" ] && [ "$top" != "$PR" ]; then
   top_sha=$(jq -r '.[-1].head.sha' <<<"$stack")
   status=$(gh api "repos/$REPO/compare/${HEAD:?}...$top_sha" --jq .status) || status=
+  # When part of a stack merges, GitHub replays the rest onto their new bases: each head is then a new
+  # commit the top's history lacks (diverged), though the top holds the same changes. Those count as
+  # covered when every commit of this pull request has an equal one in the top (`git cherry`, by
+  # patch id), and none is a merge, whose resolution a patch id would not see. On 2026-12-21 a merge
+  # of five PRs started full CI for the five left above them at once.
+  if [ "$status" = diverged ] && git fetch -q origin "$top_sha" 2>/dev/null \
+    && [ -z "$(git rev-list --merges "${BASE:?}..$HEAD")" ]; then
+    cherry=$(git cherry "$top_sha" "$HEAD" "$BASE") || cherry=+
+    if [ -n "$cherry" ] && ! grep -q '^+' <<<"$cherry"; then
+      echo "Every commit of $HEAD is in #$top, the top of its stack, as replayed after a merge."
+      status=identical
+    fi
+  fi
   if [ "$status" = ahead ] || [ "$status" = identical ]; then
     echo "Covered by #$top, the top of this pull request's stack: its head contains $HEAD."
     out code false
