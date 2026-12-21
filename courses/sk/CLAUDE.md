@@ -14,7 +14,10 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lex
   pronoun is one lexeme with every form (ja: mňa, ma, mi, mne, mnou). After a preposition a personal pronoun's token
   chooses `PrepCase: Pre` (UD's; #363): on's, ona's and ono's n- forms (k nemu, pre ňu), ja's and ty's long forms
   (ku mne, pre teba), never a clitic. Vocalized prepositions (so, zo, vo, ku, odo …) are the profile's `beside`
-  spellings, chosen by the next word (`writing.beside`: before s z š ž, v f, k g, and ja's mne, mňa, mnou). REVIEW. A masculine noun stores its animacy (no ending gives it); animals decline as things in the plural.
+  spellings, chosen by the next word (`writing.beside`: before s z š ž, v f, k g, and ja's mne, mňa, mnou). REVIEW.
+  A short pronoun (mi, ma, ti, ťa, mu, ho, ju) chooses `Variant: Short` (UD's; #251): the subject is never left
+  out before one (`notBefore`). The past auxiliary's som is not told from the copula yet (#251). REVIEW.
+  A masculine noun stores its animacy (no ending gives it); animals decline as things in the plural.
 - A token's values are as es's (brought by lexemes since sk merges: Merging lexemes notes): a noun's case and
   number; an agreeing word's gender, case, number and, in the masculine, animacy. Comparatives and superlatives are the adjective's (or adverb's) forms (`Degree`); the passive
   participle is its verb's, declined (`VerbForm: Part, Voice: Pass` with the agreement); `by` is AUX

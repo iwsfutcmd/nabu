@@ -191,7 +191,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Dal som ti ho.
-      tokens: [{surface: Dal, lexemes: [{lexeme: dať, base: true}, {lexeme: pst.m}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ti, lexemes: [{lexeme: ty, base: true}, {lexeme: dat}]}, {surface: ho, lexemes: [{lexeme: 'on', base: true, feats: {Animacy: Inan, Number: Sing}}, {lexeme: acc}]}]
+      tokens: [{surface: Dal, lexemes: [{lexeme: dať, base: true}, {lexeme: pst.m}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ti, lexemes: [{lexeme: ty, base: true, feats: {Variant: Short}}, {lexeme: dat}]}, {surface: ho, lexemes: [{lexeme: 'on', base: true, feats: {Animacy: Inan, Number: Sing, Variant: Short}}, {lexeme: acc}]}]
       reverse: (Dal som ti ho|Ja som ti ho dal)
   translations:
     en: I gave it to you.
@@ -200,7 +200,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Vidíš ho?
-      tokens: [{surface: Vidíš, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: ho, lexemes: [{lexeme: 'on', base: true, feats: {Animacy: Anim, Number: Sing}}, {lexeme: acc}]}]
+      tokens: [{surface: Vidíš, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: ho, lexemes: [{lexeme: 'on', base: true, feats: {Animacy: Anim, Number: Sing, Variant: Short}}, {lexeme: acc}]}]
       reverse: (Vidíš|Vidíte) ho
   translations:
     en: (Do you see|Can you see) him?
@@ -211,7 +211,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Mám ťa rád.
-      tokens: [{surface: Mám, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ťa, lexemes: [{lexeme: ty, base: true}, {lexeme: acc}]}, {surface: rád, lexemes: [{lexeme: rád, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.sg}]}]
+      tokens: [{surface: Mám, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ťa, lexemes: [{lexeme: ty, base: true, feats: {Variant: Short}}, {lexeme: acc}]}, {surface: rád, lexemes: [{lexeme: rád, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.sg}]}]
       reverse: (Mám ťa rád|Ja ťa mám rád)
   translations:
     en: |-
@@ -224,7 +224,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Mám ťa rada.
-      tokens: [{surface: Mám, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ťa, lexemes: [{lexeme: ty, base: true}, {lexeme: acc}]}, {surface: rada, lexemes: [{lexeme: rád, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}]
+      tokens: [{surface: Mám, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ťa, lexemes: [{lexeme: ty, base: true, feats: {Variant: Short}}, {lexeme: acc}]}, {surface: rada, lexemes: [{lexeme: rád, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}]
       reverse: (Mám ťa rada|Ja ťa mám rada)
   translations:
     en: |-
@@ -235,7 +235,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Poznáš ju?
-      tokens: [{surface: Poznáš, lexemes: [{lexeme: poznať, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: ju, lexemes: [{lexeme: ona, base: true, feats: {Number: Sing}}, {lexeme: acc}]}]
+      tokens: [{surface: Poznáš, lexemes: [{lexeme: poznať, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: ju, lexemes: [{lexeme: ona, base: true, feats: {Number: Sing, Variant: Short}}, {lexeme: acc}]}]
       reverse: (Poznáš|Poznáte) ju
   translations:
     en: Do you know her?
@@ -1055,7 +1055,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Vidíš ho? To je Liam, môj kamarát.
-          tokens: [{surface: Vidíš, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: ho, lexemes: [{lexeme: 'on', base: true, feats: {Animacy: Anim, Number: Sing}}, {lexeme: acc}]}, {surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Liam, lexemes: [{lexeme: liam, base: true}, {lexeme: nom.sg}]}, {surface: môj, lexemes: [{lexeme: môj, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.sg}]}, {surface: kamarát, lexemes: [{lexeme: kamarát, base: true}, {lexeme: nom.sg}]}]
+          tokens: [{surface: Vidíš, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: ho, lexemes: [{lexeme: 'on', base: true, feats: {Animacy: Anim, Number: Sing, Variant: Short}}, {lexeme: acc}]}, {surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Liam, lexemes: [{lexeme: liam, base: true}, {lexeme: nom.sg}]}, {surface: môj, lexemes: [{lexeme: môj, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.sg}]}, {surface: kamarát, lexemes: [{lexeme: kamarát, base: true}, {lexeme: nom.sg}]}]
       translations:
         en: Do you see him? That's Liam, my friend.
   - line:
