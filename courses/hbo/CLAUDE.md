@@ -76,6 +76,11 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lex
   lessons, their suffixed and plural forms asked by gates (`llm:claude@hbo-gates-v5`), as are closed-first's אַדְמָתוֹ,
   אַדְמָתִי. A lesson line that writes a gate's new host (הֶחָכָם, נְתַתִּיךְ on main, יִשְׁלַח on closed-first) costs that
   gate: diff the bundle's gate `tests` before and after, not only `gate.missing`.
+  Rule gaps of #501 (`llm:claude@hbo-rule-gaps-501`, docs/rules/hbo.md): lesson lines on both tracks host the
+  III-he apparent plurals (מִקְנֵיהֶם, מַרְאֶיהָ; מִקְנֶה introduced at u10 and, with מַרְאֶה, on cv08) and -hā after -û,
+  whose gates (`llm:claude@hbo-gates-v6`) are יִרְאוּהָ, תִּשְׁמְעוּהָ (main) and אִכְלוּהָ, שִׁמְעוּהָ (closed-first);
+  specs in the library at nabu/notes/hbo/rule-gaps-501/. A form the Codex lacks may be deduced from Joüon–Muraoka's
+  paradigms (the owner, 2026-12-21), REVIEW; later Hebrew (Ben Sira, Qumran, medieval grammarians) only confirms one.
 
 ## Closed-first track
 - hbo's closed-first track: units/cf01-cf11 and cv01-cv08, drafted sentences (the owner, 2026-12-01); readings the
