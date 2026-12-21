@@ -792,3 +792,24 @@ in conformance/realise-hbo.json; `nabu forms`: 5,896 tokens, 5,774 given, 122 li
   (`rule:hbo-pause|retract`; `pause/ani`); a geminate preposition's -ḵā in pause is -āḵ, עִמָּךְ (`pause/geminate-akh`).
 - **Not the rules'**: מַה־ before a word is right where the next word is given (the gate builder's maqaf, #388's
   comment); ראה's perf-2fp stress is the rules' and the reading came from pointing (#341 reads the rules' stress).
+
+## Rule gaps of #501 (2026-12-21)
+
+Each fix is tied to the Codex; every one REVIEW.
+
+- **Segolates:** נַעַר, פַּעַם, שַׂעַר and דֶּרֶךְ are `segolate` (נַעֲרוֹ, נַעַרְךָ Jdg 7:10, דַּרְכּוֹ); a segolate's guttural
+  hataf before its stem's closing shewa is patah (`reduction/hataf`, a segolate branch: JM § 22b, 96A). דֶּרֶךְ is
+  `construct-same`. גַּן doubles (גַּנִּי, Song 4:16); דְּבַשׁ has the stem דִּבְשׁ- before a suffix (דִּבְשִׁי, Song 5:1).
+  תַּחַת takes the plural series (תַּחְתָּיו, תַּחְתָּם … תַּחְתֶּיךָ).
+- **I-alef verbs like אָהַב:** class `alef-e`, stated per verb: the imperfect of a I-guttural (יֶאֱהַב Pr 3:12,
+  וַיֶּאֱהַב Gn 29:18, יֶאֱהָבַנִי 29:32, pausal יֶאֱהָב, תֶּאֱהָ֑בוּ Zec 8:17), the 1cs as אֹמַר's (וָאֹהַב Mal 1:2; JM § 73a, 68).
+  יֶאֶהְבוּ out of pause is deduced (JM § 68), not in the Codex.
+- **Pause, -āḵ:** `pause/akh` is the light prepositions' and אֵת's, wherever they stand (לָךְ, בָּךְ, עִמָּךְ, אֹתָךְ: JM § 103d,
+  paradigm 20). The allomorph sfx-2ms ך after qamets duplicated it and is gone; so is sfx-3ms נּוּ after segol, which
+  the energic already gives (יִרְאֶנּוּ, תִּרְאֶנּוּ Num 23:13).
+- **III-he nouns' apparent plurals:** before -hem and -hā, מַרְאֶה and מִקְנֶה write the stem's vowel with yod
+  (מַרְאֵיהֶם Dn 1:15, Gn 41:21; מִקְנֵיהֶם 1 Sm 23:5; JM § 96Ce). מַרְאֶיהָ and מִקְנֶיהָ are deduced the same way (no
+  singular noun with -ֶיהָ is in the Codex). Stated per noun as stem allomorphs, as JM lists them; the suffixes'
+  -hem after -ēy and -hā (now also after a verb's -û: רָאוּהָ Song 6:9, יֹאכְלוּהָ Lev 6:9, עִזְבוּהָ Jer 51:9) have
+  hosts on both tracks.
+- **Not yet:** a III-he noun with other suffixes (שָׂדֶה: שָׂדֵהוּ, שָׂדָהּ, שָׂדְךָ, JM paradigm 20) is not modelled: #512.

@@ -10,7 +10,7 @@ cefr: A2
 nodes:
 - {id: hbo.u10.the-angel, kind: lesson, introduces: ['lexeme:malakh', 'lexeme:nirah', 'lexeme:seneh', 'lexeme:labbah']}
 - {id: hbo.u10.burning, kind: lesson, introduces: ['lexeme:baar', 'lexeme:eyn', 'lexeme:pass', 'lexeme:moshe']}
-- {id: hbo.u10.this-great-sight, kind: lesson, introduces: ['lexeme:sur', 'lexeme:marah', 'lexeme:zeh', 'lexeme:maddua']}
+- {id: hbo.u10.this-great-sight, kind: lesson, introduces: ['lexeme:sur', 'lexeme:marah', 'lexeme:zeh', 'lexeme:maddua', 'lexeme:miqneh']}
 - {id: hbo.u10.do-not-come-near, kind: lesson, introduces: ['lexeme:al.neg', 'lexeme:qarav', 'lexeme:halom', 'lexeme:nashal', 'lexeme:naal', 'lexeme:regel', 'lexeme:du']}
 - {id: hbo.u10.holy-ground, kind: lesson, introduces: ['lexeme:maqom', 'lexeme:amad', 'lexeme:qodesh', 'lexeme:yaaqov', 'lexeme:histir', 'lexeme:hibbit', 'lexeme:sus', 'lexeme:devash']}
 - {id: hbo.u10.story, kind: story}
@@ -1049,6 +1049,56 @@ sentences:
     en: He will send his (angel|messenger) before you.
   provenance:
     author: llm:claude@hbo-second-words-v4
+    status: draft
+- id: s.10.82
+  node: hbo.u10.holy-ground
+  forms:
+    hbo-Hebr/tiberian:
+      text: וַיַּרְא אֶת־מִקְנֵיהֶם׃
+      tokens: [{surface: וַיַּרְא, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: raah, base: true}, {lexeme: ms.verb}], readings: {tiberian: wayyarʾ}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}}, {surface: מִקְנֵיהֶם, lexemes: [{lexeme: miqneh, surface: מִקְנֵי, base: true}, {lexeme: sg}, {lexeme: sfx-3mp, surface: הֶם}], readings: {tiberian: miqnêhem}}]
+      reverse: וירא את מקניהם
+  translations:
+    en: And he saw their livestock.
+  provenance:
+    author: llm:claude@hbo-rule-gaps-501
+    status: draft
+- id: s.10.83
+  node: hbo.u10.holy-ground
+  forms:
+    hbo-Hebr/tiberian:
+      text: וַיַּרְא אֶת־מִקְנֶיהָ׃
+      tokens: [{surface: וַיַּרְא, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: raah, base: true}, {lexeme: ms.verb}], readings: {tiberian: wayyarʾ}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}}, {surface: מִקְנֶיהָ, lexemes: [{lexeme: miqneh, surface: מִקְנֶי, base: true}, {lexeme: sg}, {lexeme: sfx-3fs, surface: הָ}], readings: {tiberian: miqnếhā}}]
+      reverse: וירא את מקניה
+  translations:
+    en: And he saw her livestock.
+  provenance:
+    author: llm:claude@hbo-rule-gaps-501
+    status: draft
+- id: s.10.84
+  node: hbo.u10.this-great-sight
+  forms:
+    hbo-Hebr/tiberian:
+      text: מַרְאֵיהֶם טוֹב׃
+      tokens: [{surface: מַרְאֵיהֶם, lexemes: [{lexeme: marah, surface: מַרְאֵי, base: true}, {lexeme: sg}, {lexeme: sfx-3mp, surface: הֶם}], readings: {tiberian: marʾêhem}}, {surface: טוֹב, lexemes: [
+            {lexeme: tov, base: true}, {lexeme: ms}], readings: {tiberian: ṭôḇ}}]
+      reverse: מראיהם טוב
+  translations:
+    en: Their appearance was good.
+  provenance:
+    author: llm:claude@hbo-rule-gaps-501
+    status: draft
+- id: s.10.85
+  node: hbo.u10.this-great-sight
+  forms:
+    hbo-Hebr/tiberian:
+      text: מַרְאֶיהָ טוֹב׃
+      tokens: [{surface: מַרְאֶיהָ, lexemes: [{lexeme: marah, surface: מַרְאֶי, base: true}, {lexeme: sg}, {lexeme: sfx-3fs, surface: הָ}], readings: {tiberian: marʾếhā}}, {surface: טוֹב, lexemes: [{lexeme: tov,
+              base: true}, {lexeme: ms}], readings: {tiberian: ṭôḇ}}]
+      reverse: מראיה טוב
+  translations:
+    en: Her appearance was good.
+  provenance:
+    author: llm:claude@hbo-rule-gaps-501
     status: draft
 stories:
 - id: hbo.story.the-burning-bush

@@ -44,6 +44,8 @@ nodes:
   - lexeme:hemit
   - lexeme:sur
   - lexeme:et.time
+  - lexeme:marah
+  - lexeme:miqneh
   - lexeme:nicham
   - lexeme:laqach
   - lexeme:raah.evil
@@ -1487,6 +1489,101 @@ sentences:
       because their (evil|wickedness) has (come up|risen) before me
   provenance:
     author: llm:claude@hbo-second-words-v4
+    status: draft
+- id: s.cv08.105
+  node: hbo.cv08.second-words
+  forms:
+    hbo-Hebr/tiberian:
+      text: וַיַּרְא אֶת־מִקְנֵיהֶם׃
+      tokens: [{surface: וַיַּרְא, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: raah, base: true}, {lexeme: ms.verb}], readings: {tiberian: wayyarʾ}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}}, {surface: מִקְנֵיהֶם, lexemes: [{lexeme: miqneh, surface: מִקְנֵי, base: true}, {lexeme: sg}, {lexeme: sfx-3mp, surface: הֶם}], readings: {tiberian: miqnêhem}}]
+      reverse: וירא את מקניהם
+  translations:
+    en: And he saw their livestock.
+  provenance:
+    author: llm:claude@hbo-rule-gaps-501
+    status: draft
+- id: s.cv08.106
+  node: hbo.cv08.second-words
+  forms:
+    hbo-Hebr/tiberian:
+      text: וַיַּרְא אֶת־מִקְנֶיהָ׃
+      tokens: [{surface: וַיַּרְא, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: raah, base: true}, {lexeme: ms.verb}], readings: {tiberian: wayyarʾ}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}}, {surface: מִקְנֶיהָ, lexemes: [{lexeme: miqneh, surface: מִקְנֶי, base: true}, {lexeme: sg}, {lexeme: sfx-3fs, surface: הָ}], readings: {tiberian: miqnếhā}}]
+      reverse: וירא את מקניה
+  translations:
+    en: And he saw her livestock.
+  provenance:
+    author: llm:claude@hbo-rule-gaps-501
+    status: draft
+- id: s.cv08.107
+  node: hbo.cv08.second-words
+  forms:
+    hbo-Hebr/tiberian:
+      text: מַרְאֵיהֶם טוֹב׃
+      tokens: [{surface: מַרְאֵיהֶם, lexemes: [{lexeme: marah, surface: מַרְאֵי, base: true}, {lexeme: sg}, {lexeme: sfx-3mp, surface: הֶם}], readings: {tiberian: marʾêhem}}, {surface: טוֹב, lexemes: [
+            {lexeme: tov, base: true}, {lexeme: ms}], readings: {tiberian: ṭôḇ}}]
+      reverse: מראיהם טוב
+  translations:
+    en: Their appearance was good.
+  provenance:
+    author: llm:claude@hbo-rule-gaps-501
+    status: draft
+- id: s.cv08.108
+  node: hbo.cv08.second-words
+  forms:
+    hbo-Hebr/tiberian:
+      text: מַרְאֶיהָ טוֹב׃
+      tokens: [{surface: מַרְאֶיהָ, lexemes: [{lexeme: marah, surface: מַרְאֶי, base: true}, {lexeme: sg}, {lexeme: sfx-3fs, surface: הָ}], readings: {tiberian: marʾếhā}}, {surface: טוֹב, lexemes: [{lexeme: tov,
+              base: true}, {lexeme: ms}], readings: {tiberian: ṭôḇ}}]
+      reverse: מראיה טוב
+  translations:
+    en: Her appearance was good.
+  provenance:
+    author: llm:claude@hbo-rule-gaps-501
+    status: draft
+- id: s.cv08.109
+  node: hbo.cv08.second-words
+  forms:
+    hbo-Hebr/tiberian:
+      text: יֹאכְלוּהָ׃
+      tokens: [{surface: יֹאכְלוּהָ, lexemes: [{lexeme: impf-3, surface: יֹ}, {lexeme: akhal, surface: אכְל, base: true}, {lexeme: yiqtol}, {lexeme: mp.verb, surface: וּ}, {lexeme: sfx-3fs, surface: הָ}],
+          readings: {tiberian: yōʾḵəlû́hā}}]
+      reverse: יאכלוה
+  translations:
+    en: They will eat it.
+  provenance:
+    author: llm:claude@hbo-rule-gaps-501
+    status: draft
+- id: s.cv08.110
+  node: hbo.cv08.second-words
+  gate: true
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    hbo-Hebr/tiberian:
+      text: אִכְלוּהָ׃
+      tokens: [{surface: אִכְלוּהָ, lexemes: [{lexeme: akhal, surface: אִכְל, base: true}, {lexeme: impv}, {lexeme: mp.verb, surface: וּ}, {lexeme: sfx-3fs, surface: הָ}], readings: {tiberian: ʾiḵlû́hā}}]
+      reverse: אכלוה
+  translations:
+    en: Eat it!
+  provenance:
+    author: llm:claude@hbo-gates-v6
+    status: draft
+- id: s.cv08.111
+  node: hbo.cv08.second-words
+  gate: true
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    hbo-Hebr/tiberian:
+      text: שִׁמְעוּהָ׃
+      tokens: [{surface: שִׁמְעוּהָ, lexemes: [{lexeme: shama, surface: שִׁמְע, base: true}, {lexeme: impv}, {lexeme: mp.verb, surface: וּ}, {lexeme: sfx-3fs, surface: הָ}], readings: {tiberian: šimʿû́hā}}]
+      reverse: שמעוה
+  translations:
+    en: Hear it!
+  provenance:
+    author: llm:claude@hbo-gates-v6
     status: draft
 stories:
 - id: hbo.story.cv08
