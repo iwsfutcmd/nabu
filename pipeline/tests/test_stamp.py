@@ -95,3 +95,13 @@ def test_the_repository_s_build_reaches_the_compiler_but_not_the_gate_builder() 
     core = {p.relative_to(REPO).as_posix() for p in stamp.core_files()}
     assert "packages/core-cli/src/main.ts" in core
     assert "packages/core/src/lexicon/realise.ts" in core
+
+
+def test_core_cli_s_inputs_leave_out_the_ui_catalogs() -> None:
+    # core-cli imports @nabu/i18n's modules, not its index (packages/core-cli/src/protocol.ts):
+    # through the index every UI catalog entered the digest, and a UI string edit rebuilt every
+    # course.
+    core = {p.relative_to(REPO).as_posix() for p in stamp.core_files()}
+    assert "packages/i18n/src/script.ts" in core
+    assert not [p for p in core if p.startswith("packages/i18n/messages/")]
+    assert "packages/i18n/src/catalog.ts" not in core
