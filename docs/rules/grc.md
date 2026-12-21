@@ -92,7 +92,8 @@ count short, CGCG 24.7-24.10), then `realisation` and `phonology`.
 - **Phonology (88 entries).** The augment (21), stops and ν before σ (4: CGCG 1.91, 4.37, 4.42, 4.51), a contract
   stem's long vowel before σ (13.16, 15.16), ᾱ after ε ι ρ (2: 4.5), the -της vocative (4.12), -ώτερος after a short
   syllable (5.38), the accent (17: recessive for verbs and comparatives, a σ-stem name's vocative, the genitive and
-  dative on the ending, the oxytone's acute on a new ending where its cited one carried it, persistent for every
+  dative on the ending, the oxytone's acute on a new ending where its cited one carried it (an enclitic's notation
+  grave there, prosody `grave`: τῐ̀ς, τῐνὸς; #339), persistent for every
   other nominal), contraction (40: CGCG 1.58-1.63, 12.15-12.17, the accent as 24.12 places it; εε and εει in every
   verb, the rest in class `contract`; a contracted 3sg takes no movable ν), and a final stop dropped in a vocative
   (παῖ: 1.73, 4.44).
