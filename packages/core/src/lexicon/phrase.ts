@@ -575,7 +575,7 @@ export const realisePhrase = (lang: CompiledLanguage, words: readonly PhraseWord
           });
           if (filled) continue;
           const read: Record<string, string> = {};
-          for (const f of mentioned(c as MergeConditions)) {
+          for (const f of mentioned(c)) {
             const own = phraseValue(controller.n, f);
             if (!own.ok) return own;
             const v = own.value.value === undefined ? phraseValue(head.n, f, controller.n) : own;
