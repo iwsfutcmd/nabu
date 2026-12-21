@@ -2,7 +2,7 @@
 # Drive a Modal audio run from a cloud session (pipeline/modal/audio_gpu.py's control API).
 # The proxy adds the Authorization header from the environment's network secret for the API's host.
 #
-#   audio.sh start <course> [--no-check] [--fresh]
+#   audio.sh start <course> [--no-check] [--no-align] [--fresh]
 #   audio.sh status <course> [lines]      status.json, the call's state, the log's tail (JSON)
 #   audio.sh wait <course> [seconds]      a line whenever the state or clip count moves; exits when
 #                                         the run is over (status: done, failed, stopped; or the call ended)
@@ -24,11 +24,14 @@ call() { curl -fsSL --retry 3 --retry-all-errors --max-time 590 "$@"; }
 
 case $cmd in
   start)
-    check=true fresh=false
+    check=true fresh=false align=true
     for a in "${@:3}"; do
-      case $a in --no-check) check=false ;; --fresh) fresh=true ;; *) echo "unknown: $a" >&2; exit 2 ;; esac
+      case $a in
+        --no-check) check=false ;; --no-align) align=false ;; --fresh) fresh=true ;;
+        *) echo "unknown: $a" >&2; exit 2 ;;
+      esac
     done
-    call -X POST "$url/start/$course?check=$check&fresh=$fresh"; echo ;;
+    call -X POST "$url/start/$course?check=$check&fresh=$fresh&align=$align"; echo ;;
   status) call "$url/status/$course?lines=${3:-40}"; echo ;;
   report) call "$url/report/$course" ;;
   stop) call -X POST "$url/stop/$course"; echo ;;

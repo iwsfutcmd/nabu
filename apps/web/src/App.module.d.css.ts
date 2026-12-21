@@ -76,6 +76,7 @@ declare const styles: {
   readonly paceLine: string;
   readonly page: string;
   readonly pageLinks: string;
+  readonly pasteArea: string;
   readonly player: string;
   readonly preferenceOption: string;
   readonly preferenceOptions: string;
@@ -97,6 +98,13 @@ declare const styles: {
   readonly reportOptions: string;
   readonly reportPopover: string;
   readonly reportTitle: string;
+  readonly restoreItem: string;
+  readonly restoreItemDetail: string;
+  readonly restoreItemHead: string;
+  readonly restoreItemTitle: string;
+  readonly restoreItems: string;
+  readonly restoreMode: string;
+  readonly restoreModes: string;
   readonly resultTitle: string;
   readonly resultUnit: string;
   readonly sampleCaption: string;

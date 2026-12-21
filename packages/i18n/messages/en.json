@@ -938,6 +938,18 @@
       "message": "Your progress is saved in this browser on this device. The browser may clear it to free up space, or after a few weeks without a visit, so download a copy from time to time.",
       "description": "Where progress is kept: in the browser, which has not promised to keep it (persistent storage not granted; Safari clears site data after about a week unused). The download button follows."
     },
+    "app.progress.copied": {
+      "message": "Backup copied. Paste it in Nabu on another browser or home-screen app to restore.",
+      "description": "Shown after Copy backup succeeds."
+    },
+    "app.progress.copy": {
+      "message": "Copy backup",
+      "description": "Button that copies the learner's progress and device preferences to the clipboard so they can paste it into another browser or installed home-screen app."
+    },
+    "app.progress.copy-failed": {
+      "message": "Could not copy to the clipboard. Download the file instead.",
+      "description": "Shown when copying the backup to the clipboard fails."
+    },
     "app.progress.export": {
       "message": "Download my learning data",
       "description": "Button that downloads every learning event recorded on this device."
@@ -945,6 +957,10 @@
     "app.progress.kept": {
       "message": "Your progress is saved in this browser on this device, and the browser has agreed to keep it. It stays until you clear this site's data.",
       "description": "Where progress is kept: in the browser, which granted persistent storage (it will not clear the site's data on its own)."
+    },
+    "app.progress.paste": {
+      "message": "Paste backup",
+      "description": "Button that opens a text field to paste a backup copied from another browser or device."
     },
     "app.progress.restore": {
       "message": "Restore from a download",
@@ -1014,9 +1030,17 @@
       "message": "To confirm, type {$language}",
       "description": "Label of the field where the learner types the course's name to confirm starting over. $language is the course's name, already in the UI language."
     },
+    "app.restore.apply": {
+      "message": "Import selected",
+      "description": "Button that applies the learner's per-section import and overwrite choices."
+    },
     "app.restore.cancel": {
       "message": "Cancel",
       "description": "Button that closes the restore summary without adding anything."
+    },
+    "app.restore.choose": {
+      "message": "Choose what to import for each section:",
+      "description": "Heading above the per-section import, merge, overwrite and skip controls when restoring a backup."
     },
     "app.restore.close": {
       "message": "Close",
@@ -1030,6 +1054,10 @@
       "message": ".input {$count :number}\n.match $count\none {{Added {$count} record to this device.}}\n* {{Added {$count} records to this device.}}",
       "description": "After restoring: how many records were added to this device. $count is a number. Select plural forms as your language needs; drop the .match if it needs none."
     },
+    "app.restore.done-preferences": {
+      "message": "Updated preferences on this device.",
+      "description": "Shown after restoring when device preferences were imported or overwritten."
+    },
     "app.restore.empty": {
       "message": "This file has no Nabu records in it. Choose a file saved with Download my learning data, or your account's download.",
       "description": "The chosen file holds no valid learning records (another kind of file). Download my learning data is app.progress.export."
@@ -1038,9 +1066,49 @@
       "message": ".input {$count :number}\n.match $count\none {{This file holds {$count} record of learning, in {$courses}.}}\n* {{This file holds {$count} records of learning, in {$courses}.}}",
       "description": "After choosing a file to restore: how many learning records (answers, sessions) it holds. $count is a number; $courses is a list of course names (Persian, Cantonese and Uzbek). Select plural forms as your language needs; drop the .match if it needs none."
     },
+    "app.restore.found-goal": {
+      "message": ".input {$count :number}\n.match $count\none {{This backup holds {$count} weekly goal record.}}\n* {{This backup holds {$count} weekly goal records.}}",
+      "description": "After reading a backup that contains only weekly goal records (no course progress). $count is a number."
+    },
+    "app.restore.found-preferences": {
+      "message": ".input {$count :number}\n.match $count\none {{This backup holds {$count} saved preference.}}\n* {{This backup holds {$count} saved preferences.}}",
+      "description": "After reading a backup that contains only device preferences (no learning records). $count is a number."
+    },
+    "app.restore.goal-title": {
+      "message": "Weekly goal",
+      "description": "Section title for weekly goal history in the backup import selector."
+    },
     "app.restore.invalid": {
       "message": ".input {$count :number}\n.match $count\none {{{$count} entry in it is not a Nabu record and will be left out.}}\n* {{{$count} entries in it are not Nabu records and will be left out.}}",
       "description": "After choosing a file to restore: how many of its lines are not valid learning records. $count is a number. Select plural forms as your language needs; drop the .match if it needs none."
+    },
+    "app.restore.item-fresh": {
+      "message": ".input {$incoming :number}\n.match $incoming\none {{{$incoming} record (not on this device yet)}}\n* {{{$incoming} records (not on this device yet)}}",
+      "description": "Summary for a course or goal section in a backup that has no local data on this device yet. $incoming is a number."
+    },
+    "app.restore.item-mixed": {
+      "message": ".input {$incoming :number}\n.input {$fresh :number}\n.input {$existing :number}\n{{{$incoming} in backup ({$fresh} new) · {$existing} on this device}}",
+      "description": "Summary for a course or goal section when this device already has local records. $incoming, $fresh and $existing are numbers."
+    },
+    "app.restore.item-same": {
+      "message": ".input {$incoming :number}\n.match $incoming\none {{{$incoming} record · already on this device}}\n* {{{$incoming} records · already on this device}}",
+      "description": "Summary for a course or goal section whose records match this device exactly. $incoming is a number."
+    },
+    "app.restore.mode-import": {
+      "message": "Import",
+      "description": "Radio option to import a section from a backup when this device has no conflicting local data."
+    },
+    "app.restore.mode-merge": {
+      "message": "Merge",
+      "description": "Radio option to add new records or unset preferences from a backup while keeping existing local data."
+    },
+    "app.restore.mode-overwrite": {
+      "message": "Overwrite",
+      "description": "Radio option to replace this device's local data for a section with the backup's data."
+    },
+    "app.restore.mode-skip": {
+      "message": "Skip",
+      "description": "Radio option to leave a section untouched during backup import."
     },
     "app.restore.new": {
       "message": ".input {$count :number}\n.match $count\none {{{$count} of them is not on this device yet.}}\n* {{{$count} of them are not on this device yet.}}",
@@ -1049,6 +1117,42 @@
     "app.restore.none-new": {
       "message": "This device has all of them already.",
       "description": "After app.restore.found, when the device already has every record in the file: restoring would change nothing."
+    },
+    "app.restore.overwrite-note": {
+      "message": "Overwrite replaces this device's preferences with the backup's, and resets the ones the backup leaves at their default.",
+      "description": "Warning shown when the preferences are set to Overwrite during backup import. Progress is only ever added, never replaced."
+    },
+    "app.restore.paste-hint": {
+      "message": "Paste the backup copied from another browser or home-screen app.",
+      "description": "Hint under the backup paste text area."
+    },
+    "app.restore.paste-label": {
+      "message": "Backup data",
+      "description": "Label of the text area for pasting a copied backup."
+    },
+    "app.restore.paste-read": {
+      "message": "Review backup",
+      "description": "Button that parses the pasted backup text and shows what can be imported."
+    },
+    "app.restore.preferences-diff": {
+      "message": ".input {$incoming :number}\n.input {$addable :number}\n.input {$conflicts :number}\n{{{$incoming} in backup ({$addable} unset here, {$conflicts} different)}}",
+      "description": "Summary for preferences when this device already has conflicting or partial settings. $incoming, $addable and $conflicts are numbers."
+    },
+    "app.restore.preferences-fresh": {
+      "message": ".input {$count :number}\n.match $count\none {{{$count} setting to import}}\n* {{{$count} settings to import}}",
+      "description": "Summary for preferences when none conflict with this device. $count is a number."
+    },
+    "app.restore.preferences-local-only": {
+      "message": ".input {$incoming :number}\n.input {$localOnly :number}\n.match $localOnly\none {{{$incoming} in backup · {$localOnly} extra setting on this device}}\n* {{{$incoming} in backup · {$localOnly} extra settings on this device}}",
+      "description": "Summary for preferences when this device has all of the backup's settings plus extra local settings that Overwrite would reset. $incoming and $localOnly are numbers."
+    },
+    "app.restore.preferences-same": {
+      "message": ".input {$count :number}\n.match $count\none {{{$count} setting · already matches this device}}\n* {{{$count} settings · already matches this device}}",
+      "description": "Summary for preferences when this device already matches the backup exactly. $count is a number."
+    },
+    "app.restore.preferences-title": {
+      "message": "Preferences and display settings",
+      "description": "Section title for device preferences in the backup import selector."
     },
     "app.restore.unreadable": {
       "message": "That file couldn't be read.",

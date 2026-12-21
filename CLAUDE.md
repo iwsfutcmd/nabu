@@ -69,6 +69,8 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
   top PR of the open stack, never main; only a stack's lowest PR targets main. Stacks are GitHub's own (REST only):
   find the open one (`gh api repos/iwsfutcmd/nabu/stacks`), merge its top branch into yours, open your PR on it, then
   append it (`echo '{"pull_requests":[<n>]}' | gh api -X POST repos/iwsfutcmd/nabu/stacks/<stack>/add --input -`).
+  `<stack>` is the stack's `number` (the list's `id` gives 404): `gh api repos/iwsfutcmd/nabu/stacks --jq '.[] |
+  select(.open) | .number'`.
   With no open stack, base on the newest open PR and create one (`POST …/stacks`, at least two PRs, bottom first).
   Never start a second stack while one is open (the owner, 2026-12-20; #332: two stacks, each green on its own base, broke main's
   cross-course goldens once both merged). Check right before opening the PR, not at the session's start: the list also
@@ -105,13 +107,17 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
   `--network host`, the proxy build args and `--secret id=ca,src=/root/.ccr/ca-bundle.crt`.
 - GitHub Pages (pages.yml) publishes Storybook and the demo on every push to main under a landing page written from the
   bundles and catalog (apps/web/landing.ts, `landing.*` messages): never hand-edit it.
-- Fresh cloud container: `pnpm i`; `apt-get install -y libicu-dev pkg-config espeak-ng ffmpeg` (sudo unless root);
-  `cd pipeline && uv sync --all-groups` (`--no-group speech` skips CPU PyTorch; tts is Piper, GPL, never in the speech
-  image). For `pnpm test:visual:docker` in a container start dockerd first: `(dockerd > /tmp/dockerd.log 2>&1 &)`.
+- Fresh cloud container: `bash scripts/setup-cloud.sh` (apt packages, `pnpm i`, `uv sync --all-groups`; `--no-torch`
+  skips CPU PyTorch; tts is Piper, GPL, never in the speech image). It is the one list of a container's packages: add a
+  new system dependency there. For `pnpm test:visual:docker` in a container start dockerd first:
+  `(dockerd > /tmp/dockerd.log 2>&1 &)`.
 
 ## Foundations (ADR 0013–0026)
 - TypeScript is pinned to 6.0.x: typescript-eslint's type-aware rules need the JS compiler API, which TS 7 lacks.
 - Workspace packages ship TS source; relative imports carry `.ts` extensions; Node ≥ 22.18 runs scripts directly.
+- One Node (#531): .node-version, .npmrc `use-node-version` (pnpm runs every command on it, downloading it where the
+  machine's node differs) and the images' tags, kept equal by packages/lint/test/node-version.test.ts. Run scripts
+  through pnpm, never a bare `node` that may be another version; `pnpm run` installs first where deps are stale.
 - Generated, never hand-edited (CI fails if stale): packages/schema/src/generated, pipeline/src/nabu/schema/models.py,
   packages/i18n/src/generated, **/*.module.d.css.ts.
 - Visual baselines are only valid from the pinned container; never update them from a bare host run.
