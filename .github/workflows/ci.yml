@@ -33,9 +33,18 @@ jobs:
   # below: nothing builds, tests or lints a .md file. Pushes to main, the nightly run and runs by hand run everything.
   changes:
     name: What changed
-    runs-on: ubuntu-24.04
+    # The 1-vCPU runner (git, gh and jq are all it needs): seconds of work need no 4-core machine.
+    runs-on: ubuntu-slim
     outputs:
-      code: ${{ steps.diff.outputs.code }}
+      # Not a pull request (no diff step): everything.
+      code: ${{ steps.diff.outputs.code || 'true' }}
+      pipeline: ${{ steps.diff.outputs.pipeline || 'true' }}
+      core: ${{ steps.diff.outputs.core || 'true' }}
+      covered_by: ${{ steps.diff.outputs.covered_by }}
+    permissions:
+      contents: read
+      # The stacks API, to find this pull request's stack and its top.
+      pull-requests: read
     steps:
       # Every commit's trees but no file contents: enough for the names of the changed files.
       - name: Checkout (history, no file contents)
@@ -54,23 +63,19 @@ jobs:
         if: steps.checkout.outcome == 'failure'
         uses: actions/checkout@v5
         with: *history
-      - name: Anything but Markdown outside prompts/?
+      # .github/scripts/ci-changes.sh says which jobs the change can move: prose only (Markdown outside
+      # prompts/) moves none; the pipeline's tests and core's are skipped where nothing they read changed.
+      - name: What the change can move
         id: diff
+        if: github.event_name == 'pull_request'
         env:
           EVENT: ${{ github.event_name }}
           BASE: ${{ github.event.pull_request.base.sha }}
           HEAD: ${{ github.event.pull_request.head.sha }}
-        run: |
-          if [ "$EVENT" != pull_request ]; then echo "code=true" >> "$GITHUB_OUTPUT"; exit 0; fi
-          # If the diff cannot be read, run everything.
-          files=$(git diff --name-only "$BASE...$HEAD") || { echo "code=true" >> "$GITHUB_OUTPUT"; exit 0; }
-          printf '%s\n' "$files"
-          # Prose only: some file changed, every one is Markdown, and none is a prompt.
-          if [ -n "$files" ] && ! grep -qv '\.md$' <<<"$files" && ! grep -q '^prompts/' <<<"$files"; then
-            echo "code=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "code=true" >> "$GITHUB_OUTPUT"
-          fi
+          PR: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+        run: .github/scripts/ci-changes.sh
 
   checks:
     name: Codegen, lint and typecheck
@@ -211,27 +216,9 @@ jobs:
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 1
-
-  # The derived fonts (ADR 0151), for the jobs that build the UI in the Playwright image, which has no
-  # Python: they download them, and the packages' font step finds them built (their sha256 pinned).
-  fonts:
-    name: Derived fonts (pnpm fonts)
-    needs: changes
-    if: needs.changes.outputs.code == 'true'
-    runs-on: ubuntu-24.04
-    steps:
-      - *checkout-light
-      - *checkout-wait
-      - *checkout-light-again
-      - uses: actions/setup-node@v5
-        with:
-          node-version-file: .node-version
-          package-manager-cache: false
-      - name: pnpm (version from package.json#packageManager)
-        run: corepack enable && pnpm --version
-      - name: uv
-        run: pipx install uv==0.11.32 && uv --version
-      - run: pnpm install --frozen-lockfile
+      # The derived fonts (ADR 0151), for the jobs that build the UI in the Playwright image, which has no
+      # Python: they download them, and the packages' font step finds them built (their sha256 pinned).
+      # Built here rather than in a job of their own: a runner for 20 seconds' work queued like any other.
       - run: pnpm fonts
       - uses: actions/upload-artifact@v5
         with:
@@ -241,9 +228,20 @@ jobs:
           retention-days: 1
 
   unit:
-    name: Unit tests (Vitest, every package but the pipeline and core)
+    name: Unit tests (Vitest, every package but the pipeline and core; the API on Postgres too)
     needs: bundles
     runs-on: ubuntu-24.04
+    # The API's tests run on PGlite with the rest, then again on the Postgres the image deploy/compose.yaml
+    # runs. Once a job of its own, which queued for a runner like any other for a minute of tests.
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: nabu
+          POSTGRES_PASSWORD: ci-only-not-a-secret
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U nabu" --health-interval 2s --health-timeout 5s --health-retries 30
     steps:
       - *checkout-light
       - *checkout-wait
@@ -265,12 +263,18 @@ jobs:
       # progress Vitest prints per file (packages/lint/src/vitest-reporters.ts); each line is prefixed with its package.
       - name: Vitest (incl. lint-rule fixtures and CLDR data check; pytest is the pipeline job, core the core job)
         run: pnpm turbo run test --only --log-order=stream --filter='!@nabu/pipeline' --filter='!@nabu/core'
+      - name: Every API test file on its own fresh Postgres database (test/database.ts)
+        run: pnpm --filter @nabu/api test
+        env:
+          NABU_TEST_DATABASE_URL: postgres://nabu:ci-only-not-a-secret@localhost:5432/postgres
 
   # @nabu/core's tests walk and simulate every course: about 45 minutes of one core's time. Vitest shards
   # by file, so the walks (planned*.test.ts) and simulations (simulation*.test.ts) are split over files.
   core:
     name: Unit tests (Vitest, @nabu/core, shard ${{ matrix.shard }} of 3)
-    needs: bundles
+    needs: [changes, bundles]
+    # Skipped where nothing core's tests read changed (.github/scripts/ci-changes.sh).
+    if: needs.changes.outputs.core == 'true'
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
@@ -296,7 +300,9 @@ jobs:
 
   pipeline:
     name: Pipeline tests (pytest, on every core)
-    needs: bundles
+    needs: [changes, bundles]
+    # Skipped where nothing the pipeline reads changed (.github/scripts/ci-changes.sh).
+    if: needs.changes.outputs.pipeline == 'true'
     runs-on: ubuntu-24.04
     steps:
       - *checkout-full
@@ -413,43 +419,9 @@ jobs:
         if: failure()
         run: docker compose -f deploy/compose.yaml -f deploy/compose.ci.yaml logs
 
-  api-postgres:
-    name: API tests on Postgres (the image deploy/compose.yaml runs)
-    needs: bundles
-    runs-on: ubuntu-24.04
-    services:
-      postgres:
-        image: postgres:17-alpine
-        env:
-          POSTGRES_USER: nabu
-          POSTGRES_PASSWORD: ci-only-not-a-secret
-        ports: ["5432:5432"]
-        options: >-
-          --health-cmd "pg_isready -U nabu" --health-interval 2s --health-timeout 5s --health-retries 30
-    steps:
-      - *checkout-light
-      - *checkout-wait
-      - *checkout-light-again
-      - uses: actions/setup-node@v5
-        with:
-          node-version-file: .node-version
-          package-manager-cache: false
-      - name: pnpm (version from package.json#packageManager)
-        run: corepack enable && pnpm --version
-      - run: pnpm install --frozen-lockfile
-      - name: The course bundles (the bundles job's build; ADR 0178)
-        uses: actions/download-artifact@v5
-        with:
-          name: bundles
-          path: apps/web/public/bundles
-      - name: Every API test file on its own fresh Postgres database (test/database.ts)
-        run: pnpm --filter @nabu/api test
-        env:
-          NABU_TEST_DATABASE_URL: postgres://nabu:ci-only-not-a-secret@localhost:5432/postgres
-
   visual:
     name: Visual matrix (Playwright, shard ${{ matrix.shard }} of 4)
-    needs: [bundles, fonts]
+    needs: bundles
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
@@ -493,7 +465,7 @@ jobs:
 
   e2e:
     name: Lesson e2e (Playwright, shard ${{ matrix.shard }} of 2)${{ matrix.shard == 1 && ' and grading performance' || '' }}
-    needs: [bundles, fonts]
+    needs: bundles
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
@@ -535,9 +507,10 @@ jobs:
             apps/web/test-results
           retention-days: 14
 
-  # The one check branch protection requires: green only when every job above is (or, on a prose-only pull
-  # request, when `changes` is and the rest were skipped), so jobs can be renamed, sharded or added without
-  # touching the repository's settings.
+  # The one check branch protection requires: green only when every job above is, or was skipped because
+  # `changes` said the change cannot move it (on a pull request below its stack's top, everything is: the
+  # top's run tests it), so jobs can be renamed, sharded or added without touching the
+  # repository's settings.
   #
   # A pull request's push cancels its running CI (concurrency, above), and a stack's merges push often. A run
   # cancelled because a newer run of the same pull request started is superseded, not failed (#407): this job
@@ -547,8 +520,9 @@ jobs:
   ci-passed:
     name: CI passed
     if: always()
-    needs: [changes, checks, bundles, fonts, unit, core, pipeline, deploy, api-postgres, visual, e2e]
-    runs-on: ubuntu-24.04
+    needs: [changes, checks, bundles, unit, core, pipeline, deploy, visual, e2e]
+    # The 1-vCPU runner (gh and jq are all it needs): the whole stack waits on this check.
+    runs-on: ubuntu-slim
     permissions:
       contents: read
       actions: read
@@ -572,12 +546,33 @@ jobs:
             echo "::notice title=Superseded::A newer CI run of this pull request cancelled this one; its result is the one that counts."
             echo "superseded=true" >> "$GITHUB_OUTPUT"
           fi
-      - name: Every job succeeded (on a prose-only pull request, every job but `changes` is skipped)
+      # A job may be skipped only where `changes` said it has nothing to test: every job on a prose-only pull
+      # request, the pipeline's or core's tests where nothing they read changed (.github/scripts/ci-changes.sh).
+      - name: Every job succeeded, or was skipped because the change cannot move it
         if: always() && steps.superseded.outputs.superseded != 'true'
         env:
           FAILED: ${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}
-          SKIPPED: ${{ contains(needs.*.result, 'skipped') }}
-          PROSE_ONLY: ${{ needs.changes.result == 'success' && needs.changes.outputs.code == 'false' }}
+          NEEDS: ${{ toJSON(needs) }}
         run: |
           test "$FAILED" = false
-          if [ "$PROSE_ONLY" = true ]; then echo "Prose only: nothing to build or test."; else test "$SKIPPED" = false; fi
+          covered_by=$(jq -r '.changes.outputs.covered_by // ""' <<<"$NEEDS")
+          if [ -n "$covered_by" ]; then
+            echo "::notice title=Covered by #$covered_by::The top of this pull request's stack contains its head; that pull request's CI tests it, and main's push runs everything."
+            exit 0
+          fi
+          if [ "$(jq -r .changes.outputs.code <<<"$NEEDS")" = false ]; then
+            echo "Prose only: nothing to build or test."
+            exit 0
+          fi
+          for job in $(jq -r 'to_entries[] | select(.value.result == "skipped") | .key' <<<"$NEEDS"); do
+            case "$job" in
+              pipeline | core)
+                if [ "$(jq -r ".changes.outputs.$job" <<<"$NEEDS")" = false ]; then
+                  echo "$job: skipped, nothing it reads changed"
+                  continue
+                fi
+                ;;
+            esac
+            echo "::error::$job was skipped"
+            exit 1
+          done

@@ -50,7 +50,7 @@
       prBodyNotes: ["Run `pnpm cldr` on this branch and commit packages/i18n/src/generated (CI fails until then)."],
     },
     {
-      description: "The database drivers move together; the api-postgres job tests them on real Postgres.",
+      description: "The database drivers move together; the unit job tests them on real Postgres too.",
       groupName: "database",
       matchPackageNames: ["@electric-sql/pglite", "drizzle-orm", "pg", "@types/pg"],
     },
