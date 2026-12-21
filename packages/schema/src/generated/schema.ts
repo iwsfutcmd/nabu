@@ -3017,6 +3017,7 @@ export interface MergeOn {
     readonly lacks?: readonly string[];
     readonly complete?: true;
     readonly rel?: UdRelation;
+    readonly controller?: UdRelation;
     /**
      * @minItems 1
      */
@@ -3039,6 +3040,10 @@ export interface MergeOn {
    * A Universal Dependencies relation, with its subtype where it has one: det, case, nsubj, obl, nmod:poss.
    */
   readonly rel?: string;
+  /**
+   * A Universal Dependencies relation, with its subtype where it has one: det, case, nsubj, obl, nmod:poss.
+   */
+  readonly controller?: string;
   /**
    * In a phrase, features it has as its host's phrase has them (agreement: arb's adjective takes its noun's gender, number, case and definiteness). The lexemes that bring them are found as a word's are (`mergeFor`); one its token lists must be among them.
    *

@@ -31,7 +31,7 @@ lexical:
   # teba; Mistrík 1988, pp. 55-56). Where a pronoun has no form of its own for it, its other form stands. REVIEW.
   # Variant=Short (UD's): the clitic forms mi, ma, ti, ťa, mu, ho, ju, which stand second in their clause (Mistrík
   # 1988, p. 55), chosen on their tokens; a subject pronoun is never left out before one (#251). REVIEW.
-  PRON: [Animacy, Gender, Number, Person, PrepCase, Variant]
+  PRON: [Animacy, Gender, Number, Person, Polite, PrepCase, Variant]
   VERB: [Aspect]
 citation:
   NOUN: {Case: Nom, Number: Sing}
@@ -83,6 +83,7 @@ features:
   Person: ['1', '2', '3']
   Polarity: [Neg]
   PrepCase: [Npr, Pre]
+  Polite: [Form]
   Poss: ['Yes']
   PronType: [Dem, Ind, Int, Neg, Prs, Rel, Tot]
   Reflex: ['Yes']
@@ -281,13 +282,20 @@ phrase:
         marks: {Person: Person, Number: Number}
       - rel: xcomp
         pos: [AUX]
+        controller: nsubj
         notSemantic: group
+        lacks: [Polite]
         agrees: [Number]
+      - rel: xcomp
+        pos: [AUX]
+        controller: nsubj
+        notSemantic: group
+        has: {Polite: Form}
       - rel: xcomp
         pos: [AUX]
         semantic: group
     realises: {Person: '3'}
-    notes: {en: 'A noun heads a third person''s phrase: as a subject it is nominative and its verb takes the third person and its number (brat robí, bratia robia), in the past its gender and number (brat robil, sestra robila, mesto bolo). A noun said of the subject after byť is in its number (ja som brat, my sme bratia; REVIEW, no page cited yet), and a subject swapped remakes it (ja som brat, my sme bratia: the owner on #318 and #453), unless it names a group (semantic class `group`: sme rodina, keeping its own number). A polite vy takes a singular (vy ste brat), which this does not state: ja som brat swapped for vy is made vy ste bratia, the plural vy''s. Stated on its tokens (`xcomp` of byť: a departure from UD, which makes the noun the head and byť its `cop`, as sk''s phrase makes byť its subject''s head); a name is not (my sme Lucka is absurd, not ungrammatical).'}
+    notes: {en: 'A noun heads a third person''s phrase: as a subject it is nominative and its verb takes the third person and its number (brat robí, bratia robia), in the past its gender and number (brat robil, sestra robila, mesto bolo). A noun said of the subject after byť is in its number (ja som brat, my sme bratia; REVIEW, no page cited yet), and a subject swapped remakes it (ja som brat, my sme bratia: the owner on #318 and #453), unless it names a group (semantic class `group`: sme rodina, keeping its own number). Its number is its subject''s, read off the subject (`controller: nsubj`, ADR 0187), not off byť: a vy addressing one person politely (`Polite: Form`, chosen on its token) takes a plural verb and either number (vy ste brat, to one person; vy ste bratia; Naughton 2012 pp. 7, 133, 150; Mistrík p. 114), a plain vy the plural. With the subject left out, byť stands for it (ste bratia; a polite ste brat is not made as a variant). REVIEW. Stated on its tokens (`xcomp` of byť: a departure from UD, which makes the noun the head and byť its `cop`, as sk''s phrase makes byť its subject''s head); a name is not (my sme Lucka is absurd, not ungrammatical).'}
   PROPN:
     'on':
       rel: nsubj

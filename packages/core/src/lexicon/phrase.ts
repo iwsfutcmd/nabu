@@ -208,6 +208,11 @@ export const realisePhrase = (lang: CompiledLanguage, words: readonly PhraseWord
     }
   };
 
+  // The word a host's conditions and agreement are read off where it names a `controller` (ADR 0187): the head's other
+  // dependent by that relation (sk ja som brat: brat's number is ja's). None: they are read off the head.
+  const controlling = (word: PhraseWord, c: MergeOn): PhraseWord | undefined =>
+    c.controller === undefined || word.head === undefined ? undefined : words.find((d) => d.n !== word.n && d.head === word.head && d.rel === c.controller);
+
   // The host a dependent merges by: the first of its part of speech's hosts for its relation that takes its head's phrase
   // (read as the word merge reads a word), else the first that waits (the phrase lacks what it reads), else the first
   // that refuses. None for a word that heads the phrase.
@@ -247,16 +252,21 @@ export const realisePhrase = (lang: CompiledLanguage, words: readonly PhraseWord
           continue;
         }
         const others: Record<string, string> = {};
+        // Read off the head's dependent by `controller` (ADR 0187: sk's predicate noun, its head's subject), else the head.
+        const from = controlling(word, host.conditions) ?? head;
         for (const f of mentioned(host.conditions)) {
           // A host the word marks is read as written: what it marks would change what its conditions read.
           if (marksAny) {
-            const v = written(head)[f];
+            const v = written(from)[f] ?? written(head)[f];
             if (v !== undefined) others[f] = v;
             continue;
           }
-          const v = phraseValue(head.n, f, word.n);
+          const v = phraseValue(from.n, f, from === head ? word.n : undefined);
           if (!v.ok) return v;
-          if (v.value.value !== undefined) others[f] = v.value.value;
+          // A value the controller leaves open is read off the head, which marks it.
+          const w = v.value.value === undefined && from !== head ? phraseValue(head.n, f, word.n) : v;
+          if (!w.ok) return w;
+          if (w.value.value !== undefined) others[f] = w.value.value;
         }
         const verdict = hostVerdict(headBase.value, base.value, host.conditions, others, others, new Set(), blocking);
         judged.push({ host, kind: verdict.kind, ...(verdict.kind === "refuses" && { error: verdict.error }), ...(verdict.kind === "waits" && { waits: verdict.features }) });
@@ -310,12 +320,18 @@ export const realisePhrase = (lang: CompiledLanguage, words: readonly PhraseWord
     const agrees: Derived[] = [];
     const c = host.value?.conditions;
     if (c !== undefined && word.head !== undefined) {
+      // Its head's dependent by `controller` where there is one (ADR 0187), else its head.
+      // A value the controller leaves open (sk on, its number its token's to choose) is its head's, which marks it.
+      const controller = controlling(word, c)?.n;
       for (const f of c.agrees ?? []) {
         if (c.as?.[f] !== undefined) return err({ kind: "word", n, error: { kind: "twice", feature: f, lexemes: ["agrees", "as"] } });
-        const v = phraseValue(word.head, f);
+        const theirs = controller === undefined ? undefined : phraseValue(controller, f);
+        if (theirs !== undefined && !theirs.ok) return theirs;
+        const from = theirs?.value.value !== undefined && controller !== undefined ? controller : word.head;
+        const v = from === word.head ? phraseValue(word.head, f) : (theirs as Result<{ readonly value?: string }, PhraseError>);
         if (!v.ok) return v;
-        if (v.value.value === undefined) return err({ kind: "incomplete", n: word.head, missing: [f] });
-        agrees.push({ feature: f, value: v.value.value, by: "agrees", from: word.head });
+        if (v.value.value === undefined) return err({ kind: "incomplete", n: from, missing: [f] });
+        agrees.push({ feature: f, value: v.value.value, by: "agrees", from });
       }
       for (const [f, v] of Object.entries(c.as ?? {})) agrees.push({ feature: f, value: v, by: "as", from: word.head });
     }
@@ -833,6 +849,8 @@ const predicateAt = (lang: CompiledLanguage, words: readonly PhraseWord[], n: nu
 export interface PhraseSwap {
   readonly lexeme: string;
   readonly words: readonly PhraseRealisedWord[];
+  /** The values the lexeme put in chooses there (ADR 0187: sk vy, Polite=Form), where it chooses any. */
+  readonly chosen?: Readonly<Record<string, string>>;
   readonly absurd?: true;
 }
 
@@ -979,6 +997,15 @@ export const swapsAt = (lang: CompiledLanguage, words: readonly PhraseWord[], n:
       return d === undefined ? [] : [d];
     }),
   );
+  // Features a role's conditions read (`has`, `lacks`): a lexeme put in that chooses one (sk vy, Polite: a polite vy
+  // takes a singular predicate, ADR 0187) is put in with each of its values too, as a token would choose it.
+  const read = new Set(
+    Object.values(roles).flatMap((role) => {
+      if (role.on === undefined) return [];
+      const { or: alternatives, ...head } = role.on;
+      return [head, ...(alternatives ?? [])].flatMap((c) => [...Object.keys(c.has ?? {}), ...(c.lacks ?? []).filter((f) => !f.startsWith("lexeme:"))]);
+    }),
+  );
   const out: PhraseSwap[] = [];
   for (const [id, other] of [...lang.lexemes].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))) {
     if (id === lexemeId(base.lexeme) || other.pos !== entry.pos || own(other.feats, false) !== rest || own(other.feats, true) === values) continue;
@@ -995,17 +1022,26 @@ export const swapsAt = (lang: CompiledLanguage, words: readonly PhraseWord[], n:
       return (was !== undefined && h.only.includes(was)) !== (now !== undefined && h.only.includes(now));
     });
     if (crosses.some((h) => variable(h.to, h.only))) continue;
-    const put = { ...base, lexeme: id };
-    const swapped = words.map((w) => (w.n === n ? { ...w, lexemes: w.lexemes.map((l) => (l === base ? put : l)) } : w));
-    const r = realisePhrase(lang, swapped, options, new Map(), true);
-    if (!r.ok) continue;
-    // Its head marks the honour given or given up, or the swap would leave it unmarked (panjenengan krungu).
-    const head = r.value.find((x) => x.n === word.head);
-    if (crosses.some((h) => !(head?.agrees ?? []).some((d) => d.by === "marks" && d.from === n && d.feature === h.to))) continue;
-    // Grammatical valency (ADR 0186): a swap that breaks a frame is not made; one that only makes little sense is marked.
-    const found = swapFindings(lang, words, swapped);
-    if (found.ungrammatical) continue;
-    out.push({ lexeme: id, words: r.value, ...(found.absurd && { absurd: true as const }) });
+    const choices: readonly (Readonly<Record<string, string>> | undefined)[] = [
+      undefined,
+      ...(other.chooses ?? []).filter((f) => read.has(f) && base.feats?.[f] === undefined).flatMap((f) => (lang.declared.features?.[f] ?? []).map((v) => ({ [f]: v }))),
+    ];
+    for (const chosen of choices) {
+      const put = { ...base, lexeme: id, ...(chosen !== undefined && { feats: { ...base.feats, ...chosen } }) };
+      const swapped = words.map((w) => (w.n === n ? { ...w, lexemes: w.lexemes.map((l) => (l === base ? put : l)) } : w));
+      const r = realisePhrase(lang, swapped, options, new Map(), true);
+      if (!r.ok) continue;
+      // Its head marks the honour given or given up, or the swap would leave it unmarked (panjenengan krungu).
+      const head = r.value.find((x) => x.n === word.head);
+      if (crosses.some((h) => !(head?.agrees ?? []).some((d) => d.by === "marks" && d.from === n && d.feature === h.to))) continue;
+      // Grammatical valency (ADR 0186): a swap that breaks a frame is not made; one that only makes little sense is marked.
+      const found = swapFindings(lang, words, swapped);
+      if (found.ungrammatical) continue;
+      // A value chosen that changes nothing the phrase writes is the plain lexeme's phrase again (sk vy ste rodina).
+      const forms = (ws: readonly PhraseRealisedWord[]): string => JSON.stringify(ws.map((x) => x.realisation.form));
+      if (chosen !== undefined && out.some((o) => o.lexeme === id && forms(o.words) === forms(r.value))) continue;
+      out.push({ lexeme: id, words: r.value, ...(chosen !== undefined && { chosen }), ...(found.absurd && { absurd: true as const }) });
+    }
   }
   return ok(out);
 };
