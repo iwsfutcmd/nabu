@@ -28,7 +28,7 @@ from typing import Any, Literal, cast
 
 import yaml
 
-from nabu import yamlio
+from nabu import sandhi, yamlio
 from nabu.corecli import CoreCli
 from nabu.forms import Site, TokenReport, language_args
 from nabu.heads import FormHeads, find, word_of
@@ -745,6 +745,17 @@ def compose(
     pairs: set[tuple[str | None, str | None]] = course_pairs(texts) if beside else set()
     edge: set[str] = edge_ids(profiles.get(orth), layer) if spells_orth else set()
     edge_pairs = pairs if pairs or not edge else course_pairs(texts)
+    # Where the profile says which variation a word takes beside its neighbours (`writing.beside`:
+    # grc's sandhi, sk's v/vo), the changed words and the words beside them are written by it, as
+    # the gate builder writes them (#338); `beside_choice` (the course's own pairs) only where it
+    # states none. A word's readings in a scheme that spells (grc's attic) take the same variations.
+    writing = profiles[orth].writing if orth in profiles else None
+    entries = list(writing.beside or []) if beside and writing is not None else []
+    reading_schemes = sorted(
+        sid
+        for sid, scheme in schemes().items()
+        if entries and scheme.spell is not None and str(scheme.language) == report.lang.code
+    )
     # Each changed word spelled in the orthography and in each Latin orthography its readings are.
     pending: list[
         tuple[
@@ -877,7 +888,137 @@ def compose(
                     }
                 )
     spelled = iter(cli.batch(spells))
+    # Core's spelling of every word of a sentence written by `writing.beside`, with the
+    # alternatives its variations make, in the orthography and in each scheme that spells.
+    spoken: dict[tuple[str, str], dict[str, Any]] = {}
+    if entries:
+        every_form = sorted(
+            {
+                sandhi.enclitic(report.lang, w["lexemes"], w["realisation"])[1]
+                for p in pending
+                for w in p[5]
+                if "realisation" in w
+            }
+        )
+        keys = [(orth, x) for x in every_form] + [
+            (f"scheme:{sid}", x) for sid in reading_schemes for x in every_form
+        ]
+        asked = [
+            {
+                "op": "spell",
+                "notation": notation,
+                "form": x,
+                **(
+                    {"scheme": k.removeprefix("scheme:")}
+                    if k.startswith("scheme:")
+                    else {"profile": k, **({"layer": layer} if layer else {})}
+                ),
+            }
+            for k, x in keys
+        ]
+        spoken = dict(zip(keys, cast(list[dict[str, Any]], cli.batch(asked)), strict=True))
+
+    def written_beside(
+        f: FormHeads,
+        stream: Sequence[int | str],
+        whole: Sequence[dict[str, Any]],
+        tokens: Sequence[ComposedToken],
+        others: Mapping[int, Sequence[tuple[str, dict[str, str]]]],
+        near: Mapping[int, tuple[dict[str, Any], Sequence[tuple[str, dict[str, str]]]]],
+    ) -> tuple[list[ComposedToken], dict[int, str]]:
+        """The changed words and the words beside them written as `writing.beside` says, read
+        over the whole sentence (`nabu.sandhi`); and, by number, each written without an optional
+        variation it took (grc's elision, the movable ν), which the accept set takes too. A word
+        whose first letter's case the choice would change keeps its writing (no case is changed
+        in code)."""
+        by_n = {int(w["n"]): w for w in whole}
+        count = len(f.sites)
+        spellings: list[dict[str, Any] | None] = []
+        enclitics: list[bool] = []
+        made: list[str | None] = []
+        for k in range(1, count + 1):
+            w = by_n.get(k)
+            if w is None or "realisation" not in w:
+                spellings.append(None)
+                enclitics.append(False)
+                made.append(None)
+                continue
+            encl, form = sandhi.enclitic(report.lang, w["lexemes"], w["realisation"])
+            spellings.append(spoken.get((orth, form)))
+            enclitics.append(encl)
+            made.append(form)
+        joined = [False] * count
+        for a, b in pairwise(stream):
+            if isinstance(a, int) and isinstance(b, int):
+                joined[a - 1] = True
+        written = sandhi.sandhi(
+            entries, beside, spellings, enclitics, [list(s.context) for s in f.sites], joined
+        )
+
+        def read(
+            k: int, picked: sandhi.Written, known: Mapping[str, dict[str, str]]
+        ) -> dict[str, str]:
+            if picked.surface in known:
+                return dict(known[picked.surface])
+            form = made[k - 1]
+            out: dict[str, str] = {}
+            for sid in reading_schemes:
+                scheme_spelled = spoken.get((f"scheme:{sid}", form or ""))
+                if scheme_spelled is None:
+                    continue
+                exact = [
+                    str(x["spelling"])
+                    for x in cast(list[dict[str, Any]], scheme_spelled.get("alternatives") or [])
+                    if set(cast(list[str], x["by"])) == set(picked.by)
+                ]
+                chosen = sandhi.choose(scheme_spelled, picked.by, beside)
+                out[sid] = (
+                    str(scheme_spelled["spelling"])
+                    if not picked.by
+                    else exact[0]
+                    if exact
+                    else chosen[0]
+                    if chosen
+                    else str(scheme_spelled["spelling"])
+                )
+            return out
+
+        def same_case(a: str, b: str) -> bool:
+            return (a[:1] != a[:1].lower()) == (b[:1] != b[:1].lower())
+
+        mine = {t.n: t for t in tokens}
+        out: list[ComposedToken] = []
+        plain: dict[int, str] = {}
+        for k in sorted(set(mine) | set(near)):
+            picked = written[k - 1]
+            if k in mine:
+                t = mine[k]
+                if (
+                    picked is None
+                    or picked.surface == t.surface
+                    or not same_case(picked.surface, t.surface)
+                ):
+                    out.append(t)
+                    continue
+                readings = {**t.readings, **read(k, picked, dict(others.get(k, [])))}
+                out.append(ComposedToken(k, picked.surface, t.lexemes, readings, t.form))
+            else:
+                w, ways = near[k]
+                old = f.sites[k - 1].surface
+                if picked is None or picked.surface == old or not same_case(picked.surface, old):
+                    continue
+                form = str(w["realisation"]["form"]) if "realisation" in w else None
+                out.append(
+                    ComposedToken(
+                        k, picked.surface, list(w["lexemes"]), read(k, picked, dict(ways)), form
+                    )
+                )
+            if picked.plain is not None:
+                plain[k] = picked.plain
+        return out, plain
+
     out: list[Composed] = []
+    plains: list[tuple[str, dict[int, str]] | None] = []
     phrases: list[tuple[str, list[str], list[dict[str, Any]]]] = []
     for f, n, base, lexeme, changed, whole, kind, beside_words, absurd in pending:
         tokens: list[ComposedToken] = []
@@ -1017,7 +1158,14 @@ def compose(
             for t in tokens
         ):
             continue
-        if beside:
+        plain: dict[int, str] = {}
+        if entries:
+            if beside_words is None:
+                continue
+            stream = _stream(texts[f.item], len(f.sites))
+            assert stream is not None
+            tokens, plain = written_beside(f, stream, whole, tokens, others, near)
+        elif beside:
             # Where its neighbour chooses a word's spelling (grc's grave, an enclitic's accent),
             # the changed words and the words beside them are written as the course writes them
             # side by side, or the sentence is not composed: never guessed.
@@ -1061,6 +1209,11 @@ def compose(
         text = respell("".join(t for _, t in texts[f.item]), surfaces, put)
         if text is None:
             continue
+        unvaried = (
+            respell("".join(t for _, t in texts[f.item]), surfaces, {**put, **plain})
+            if plain
+            else None
+        )
         relations = {r.n: r for r in f.found}
         phrases.append(
             (
@@ -1101,6 +1254,7 @@ def compose(
                 absurd=absurd,
             )
         )
+        plains.append(None if unvaried is None else (unvaried, dict(plain)))
     # The variants' words, by their lexemes alone (`course_writes`).
     by_lexemes: dict[tuple[str, ...], Counter[str]] = {}
     for k, c in course.items():
@@ -1112,6 +1266,12 @@ def compose(
     ):
         c.variants.extend(t for t, _ in texts_)
         c.variant_puts.extend(put for _, put in texts_)
+    # The text written without the optional variations its words took (grc's ἀλλὰ for ἀλλ’, the
+    # movable ν): its accept set takes it too, as the gate builder's reverse set does (#339).
+    for c, plain_of in zip(out, plains, strict=True):
+        if plain_of is not None and plain_of[0] != c.text and plain_of[0] not in c.variants:
+            c.variants.append(plain_of[0])
+            c.variant_puts.append(dict(plain_of[1]))
     return out
 
 

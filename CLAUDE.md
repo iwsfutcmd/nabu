@@ -617,8 +617,10 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
 - A grammatical swap puts a closed-class word for another (a pronoun); an open-class one is a lexical swap. A composed
   sentence's variants take every value its new subject leaves open (`phraseVariants` `open`: apc ana, either gender).
 - A spelling alternative marked `beside` (profile `spell`; grc's grave, enclitic accents, οὐκ) is chosen by the words
-  beside it: a changed word and its neighbours are written only as the course writes them side by side, else the
-  sentence is not composed (compose.py `beside_choice`). Never guess sandhi in code (#226).
+  beside it: where the profile states `writing.beside` (grc, sk), a changed word and its neighbours are written by it,
+  as the gate builder writes them (nabu/sandhi.py, #338), their readings in a scheme that spells taking the same
+  variations, and an `optional` one's plain line accepted too; elsewhere only as the course writes them side by side,
+  else the sentence is not composed (compose.py `beside_choice`). Never guess sandhi in code (#226).
 
 ## Losses and labels (ADR 0148, 0153)
 - A profile states what its orthography writes of the sound (`sound`, `stress`, `correspondences`; profiles/README.md):

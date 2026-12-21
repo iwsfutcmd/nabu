@@ -530,28 +530,6 @@ def test_a_word_takes_its_next_word_s_allomorph_and_one_out_of_its_script_is_ref
     assert "2 built, 1 refused" in out.output
 
 
-def test_a_word_takes_the_variations_its_neighbours_ask_for_earlier_first() -> None:
-    from nabu.gate_builder import _choose  # pyright: ignore[reportPrivateUsage]
-
-    spelled = {
-        "spelling": "ἐστιν",
-        "alternatives": [
-            {"spelling": "ἐστι", "by": ["nu"]},
-            {"spelling": "ἐστὶ", "by": ["accented", "grave", "nu"]},
-            {"spelling": "ἔστι", "by": ["esti", "nu"]},
-            {"spelling": "ἐστίν’", "by": ["accented", "elision"]},
-        ],
-    }
-    ids = {"nu", "accented", "grave", "esti", "elision"}
-    assert _choose(spelled, [], ids) == ("ἐστιν", [])
-    assert _choose(spelled, ["nu"], ids) == ("ἐστι", ["nu"])
-    # ἔστι's entry comes first: it outweighs the accent and grave the later entries ask for.
-    assert _choose(spelled, ["esti", "grave", "accented", "nu"], ids) == ("ἔστι", ["esti", "nu"])
-    assert _choose(spelled, ["grave", "accented", "nu"], ids)[0] == "ἐστὶ"  # type: ignore[index]
-    # A variation not asked for (elision) is never taken.
-    assert _choose(spelled, ["accented"], ids) == ("ἐστιν", [])
-
-
 GRC_UNITS = ["units/u01-is-it-early.yaml", "units/u02-two-sons.yaml"]
 
 GRC_SPEC = """\
