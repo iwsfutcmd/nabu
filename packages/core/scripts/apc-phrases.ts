@@ -159,7 +159,8 @@ const FOUND = [
   ["s.past.1", "*ra7,perf-1sg", "a verb with no subject: nothing to find"],
   ["ana-ra7t", "ana *ra7,perf-1sg", "the verb's ending marks its subject"],
   ["hiyye-lebneniyye", "hiyye *lebnene,fs", "a predicate's gender and number mark its subject"],
-  ["bet-kbir", "*bet,sg *kbir,ms", "an attribute marks nothing on its noun: the course states it (amod)"],
+  ["bet-kbir", "*bet,sg *kbir,ms", "a noun and an adjective that could head each other: neither is found"],
+  ["ebn-ra7", "*ebn,sg *ra7,perf-3ms", "a noun beside a verb that may leave its subject out: not proven"],
 ] as const;
 for (const [id, spec, why] of FOUND) {
   const words = parsePhrase(spec);

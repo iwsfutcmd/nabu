@@ -192,15 +192,16 @@ out += `
 
 The course's tokens state few heads: core \`findHeads\` finds them by the same merge, where the head marks a value the
 word decides (a subject's person and number). A subject before two verbs (मी चहा पिते आणि शाळेत जाते; two clauses: मी
-आलो नाही कारण मी आजारी होतो) is stated on its token in the source (\`n\`, \`head\`, \`rel\`), to the first. Each row is a
-phrase as a course sentence writes it.
+आलो नाही कारण मी आजारी होतो) is stated on its token in the source (\`n\`, \`head\`, \`rel\`), to the first. Of a pronoun and a noun beside a present
+verb (ती पोळी खाते), both in the direct case, the pronoun is the subject: the verb marks its person, which the noun has
+only by its part of speech. Each row is a phrase as a course sentence writes it.
 
 | sentence | the words | found | unsettled |
 |---|---|---|---|
 `;
 const FOUND = [
   ["subject", "*mi,dir *ja,prs,m,1sg", "a pronoun's person on its verb"],
-  ["noun", "*mulgi,dir.sg *ye,pst,f,3sg", "a noun subject: its values are its own, no evidence (stated where it matters)"],
+  ["noun", "*mulgi,dir.sg *ye,pst,f,3sg", "a noun subject: its case and number are its own, which its part of speech requires (#249)"],
   ["two-verbs", "*mi,dir *caha,dir.sg *pi,prs,f,1sg ani *ja,prs,f,1sg", "a subject before two verbs: unsettled"],
 ] as const;
 for (const [id, spec, why] of FOUND) {

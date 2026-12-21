@@ -121,13 +121,17 @@ Given bare: the merge gives it its noun's gender and number.
 
 A course's tokens may state no head: core `findHeads` finds them by the same merge, where the head marks a value the
 word decides. A subject pronoun or a name is found; a word two verbs would take is stated on its token in the source
-(`n`, `head`, `rel`). A noun subject is not found yet: its own number lexeme counts as a value marked on it
-(issue #249). Each row is a course sentence's tokens.
+(`n`, `head`, `rel`). A noun's number lexeme is its own (no host marks a value onto a noun, #249), so a noun subject
+is found beside a participle or an adjective. Beside a finite verb, which may leave its subject out, agreement proves no
+noun its subject (the person may be the unsaid pronoun's, the noun its object), and nothing is found. Each row is a
+course sentence's tokens.
 
 | sentence | the words | found | unsettled |
 |---|---|---|---|
 | s.cf05.4: a pronoun before its perfect | `hi *halakh,qatal,perf-3fs el *ir,ha,sg` | 1 → 2 nsubj |  |
-| s.06.39: two clauses, two subjects: stated in the source | `wayyiqtol,impf-3,*halakh,ms.verb avram ke,*asher *dibber,qatal,perf-3ms *el,sfx-3ms yhwh` | none | 2: 4 nsubj; 6: 4 nsubj |
+| s.06.39: two clauses, two subjects: stated in the source | `wayyiqtol,impf-3,*halakh,ms.verb avram ke,*asher *dibber,qatal,perf-3ms *el,sfx-3ms yhwh` | none |  |
+| s.02.32: a noun subject beside its participle | `*ruach,sg,cons *elohim,sg *rachaf,ptc,fs` | 1 → 3 nsubj |  |
+| s.01.17: a noun beside a finite verb: not proven | `impf-3,*hayah,jus,ms.verb *or,sg` | none |  |
 
 ## Left out
 
