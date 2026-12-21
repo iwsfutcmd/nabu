@@ -102,6 +102,20 @@ export const syllablesBeforeStress = (units: readonly Unit[], s: CompiledStress)
 };
 
 /**
+ * How many nuclei follow the stressed one (0: the last syllable is stressed), read off the stress mark the stress rule
+ * left on a realised form; undefined where no nucleus carries it. What a reading scheme needs to place the stress of a
+ * word the rules made (`stress-from-end`, #341).
+ */
+export const syllablesAfterStress = (units: readonly Unit[], s: CompiledStress): number | undefined => {
+  const nuclei = nucleiOf(units, s);
+  const stressed = nuclei.findIndex((n) => {
+    const u = units[n];
+    return u !== undefined && u.kind === "letter" && u.marks.includes(s.mark);
+  });
+  return stressed < 0 ? undefined : nuclei.length - 1 - stressed;
+};
+
+/**
  * The stress moved back one syllable (a rewrite's `accent: retract`, after the stress rule): its mark taken off the
  * stressed nucleus and left on the one before it. Unchanged where nothing is stressed or no nucleus stands before it
  * (hbo's nesiga, and the pausal stress of a few words: JM §§ 31c, 32c).

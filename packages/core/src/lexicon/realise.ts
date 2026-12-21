@@ -34,7 +34,7 @@ import {
   type Unit,
 } from "./realise-pattern.ts";
 import { accentuate, compileProsody, type AccentMode, type CompiledProsody } from "./accent.ts";
-import { compileStress, isStressMode, STRESS_RULES, syllablesBeforeStress, type CompiledStress, type StressMode } from "./stress.ts";
+import { compileStress, isStressMode, placeStress, STRESS_RULES, syllablesAfterStress, syllablesBeforeStress, type CompiledStress, type StressMode } from "./stress.ts";
 
 type Condition = RealisationRule["when"];
 
@@ -2357,6 +2357,14 @@ const ontoWords = (lang: CompiledLanguage, given: readonly WrittenLexeme[], onto
  * 2026-12-01) the order a token lists them in does not matter: each side of its base is written in the order
  * `mergeOrder` derives, ties as listed.
  */
+/**
+ * Where a realised form's stress falls, in syllables from its end (0: the last), by the notation's `stress` as the stress
+ * rule reads it (its marks, else the last syllable); undefined for a language that states none, or a form with no
+ * nucleus (#341).
+ */
+export const stressFromEnd = (lang: CompiledLanguage, form: string): number | undefined =>
+  lang.stress === undefined ? undefined : syllablesAfterStress(placeStress(unitsOf(form.normalize("NFC")), lang.stress).units, lang.stress);
+
 export const realiseToken = (lang: CompiledLanguage, given: readonly WrittenLexeme[], options: RealiseOptions = {}): Result<Realisation, RealiseError> => {
   const baseAt = given.length === 1 ? 0 : given.findIndex((w) => w.base === true);
   if (baseAt < 0) return given.length > 1 && options.word === undefined ? equals(lang, given, options) : err({ kind: "no-rule", cell: {} });

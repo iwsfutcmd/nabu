@@ -140,6 +140,11 @@ class Plugins:
     #: A reading's spelling, where the scheme's readings spell their words (Attic: the reading
     #: without its vowel lengths): the compiler checks each token's against it (ADR 0135).
     spelling: Callable[[str], str] | None = None
+    #: A written word's reading with its stress where the rules put it: the word as the text
+    #: writes it, its stress in syllables from the end (core-cli `stress-from-end` on the form the
+    #: rules give it), and whether it is bound to the next word (the scheme's `bound`). What
+    #: `nabu readings --fill` pins for a token with no reading yet (Tiberian: #341).
+    stressed: Callable[[str, int, bool], str] | None = None
     #: A word's reading drafted from its spelling (Tiberian: the pointed word, `bound` to the next
     #: by the scheme's binding mark, nabu.audio.pointing), where the scheme's readings are not
     #: spelled from the form: what the gate builder pins on a word it writes (a draft, REVIEW).
@@ -151,7 +156,7 @@ def plugins(name: str) -> Plugins:
     """The scheme's plug-ins; ValueError for a scheme with no data."""
     scheme(name)
     from nabu import greek_translit
-    from nabu.audio import attic, jyutping, tiberian, toki_pona
+    from nabu.audio import attic, jyutping, pointing, tiberian, toki_pona
 
     registry = {
         "jyutping": Plugins(
@@ -160,7 +165,12 @@ def plugins(name: str) -> Plugins:
             phones=jyutping.phones,
             read=jyutping.of_characters,
         ),
-        "tiberian": Plugins(espeak=tiberian.espeak, piper=tiberian.piper, drafted=_pointed),
+        "tiberian": Plugins(
+            espeak=tiberian.espeak,
+            piper=tiberian.piper,
+            drafted=_pointed,
+            stressed=pointing.stressed,
+        ),
         "lasina": Plugins(espeak=toki_pona.espeak),
         "attic": Plugins(
             espeak=attic.espeak,
