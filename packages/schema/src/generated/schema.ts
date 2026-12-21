@@ -3017,6 +3017,7 @@ export interface MergeOn {
     readonly lacks?: readonly string[];
     readonly complete?: true;
     readonly rel?: UdRelation;
+    readonly controller?: UdRelation;
     /**
      * @minItems 1
      */
@@ -3039,6 +3040,10 @@ export interface MergeOn {
    * A Universal Dependencies relation, with its subtype where it has one: det, case, nsubj, obl, nmod:poss.
    */
   readonly rel?: string;
+  /**
+   * A Universal Dependencies relation, with its subtype where it has one: det, case, nsubj, obl, nmod:poss.
+   */
+  readonly controller?: string;
   /**
    * In a phrase, features it has as its host's phrase has them (agreement: arb's adjective takes its noun's gender, number, case and definiteness). The lexemes that bring them are found as a word's are (`mergeFor`); one its token lists must be among them.
    *
@@ -4840,6 +4845,10 @@ export interface Prosody {
    */
   readonly circumflex: string;
   /**
+   * The mark of an accent a word takes only where the sentence calls for it (Greek: an enclitic's, CGCG 24.33-24.39). No accent rule counts it as an accent; an oxytone accent moves it, as its acute, to a new last syllable (τῐ̀ς, τῐνὸς).
+   */
+  readonly grave?: string;
+  /**
    * A letter of the notation (never spelled) before which a recessive accent recedes no further than one syllable: a compound verb's preverb, and the augment.
    */
   readonly limit?: string;
@@ -5000,7 +5009,7 @@ export interface Rewrite {
    */
   readonly find?: string;
   /**
-   * In place of `find`: a rule that places the word's pitch accent by the notation's `prosody`, counting syllables from the word's end (Greek, CGCG 24). recessive: every accent goes, and an acute stands as far from the end as the last syllable allows (the third syllable, or the second where the last is long), no further back than the last syllable before the notation's `limit`; a long second-to-last syllable before a short last takes the circumflex. persistent: the form's last accent stays on its syllable as far as the last syllable allows (else on the third, or the second, from the end), every other accent goes; on the second-to-last syllable it is a circumflex where that is long and the last short, an acute where not; a form with no accent is left so. oxytone: a form with no accent takes an acute on its last syllable. ultima: every accent goes, and the last syllable takes a circumflex where it is long, an acute where it is short. penult: every accent goes, and the second-to-last syllable takes a circumflex where it is long and the last short, an acute where not (grc's aorist infinitive in -αι). stress (by the notation's `stress`, not its prosody): the stress placed as `LexicalStress` says, its mark left on that nucleus alone, every other stress or unstressed mark gone. retract (after a stress rule): the stress mark moved to the nucleus before the stressed one (hbo's nesiga, and a word's pausal stress), where there is one. none (by the notation's `stress`, after the rules that read the stress): every stress and unstressed mark taken off, the word left with no stress of its own, said with the next as a proclitic (hbo's word bound by a maqaf, JM § 13a). Taken where it changes the form.
+   * In place of `find`: a rule that places the word's pitch accent by the notation's `prosody`, counting syllables from the word's end (Greek, CGCG 24). recessive: every accent goes, and an acute stands as far from the end as the last syllable allows (the third syllable, or the second where the last is long), no further back than the last syllable before the notation's `limit`; a long second-to-last syllable before a short last takes the circumflex. persistent: the form's last accent stays on its syllable as far as the last syllable allows (else on the third, or the second, from the end), every other accent goes; on the second-to-last syllable it is a circumflex where that is long and the last short, an acute where not; a form with no accent is left so. oxytone: a form with no accent takes an acute on its last syllable; one whose only accent is the prosody's `grave` takes the grave there instead. ultima: every accent goes, and the last syllable takes a circumflex where it is long, an acute where it is short. penult: every accent goes, and the second-to-last syllable takes a circumflex where it is long and the last short, an acute where not (grc's aorist infinitive in -αι). stress (by the notation's `stress`, not its prosody): the stress placed as `LexicalStress` says, its mark left on that nucleus alone, every other stress or unstressed mark gone. retract (after a stress rule): the stress mark moved to the nucleus before the stressed one (hbo's nesiga, and a word's pausal stress), where there is one. none (by the notation's `stress`, after the rules that read the stress): every stress and unstressed mark taken off, the word left with no stress of its own, said with the next as a proclitic (hbo's word bound by a maqaf, JM § 13a). Taken where it changes the form.
    */
   readonly accent?:
     "recessive" | "persistent" | "oxytone" | "ultima" | "penult" | "stress" | "retract" | "none";

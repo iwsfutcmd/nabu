@@ -1031,6 +1031,25 @@ sentences:
   provenance:
     author: llm:claude@hbo-gates-v3
     status: draft
+- id: s.10.81
+  node: hbo.u10.holy-ground
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: הוּא יִשְׁלַח מַלְאָכוֹ לְפָנֶיךָ׃
+      tokens: [{surface: הוּא, lexeme: hu, readings: {tiberian: hûʾ}}, {surface: יִשְׁלַח, lexemes: [{lexeme: impf-3, surface: יִ}, {lexeme: shalach, surface: שְׁלַח, base: true}, {lexeme: yiqtol}, {lexeme: ms.verb}],
+          readings: {tiberian: yišlaḥ}}, {surface: מַלְאָכוֹ, lexemes: [{lexeme: malakh, surface: מַלְאָכ, base: true}, {lexeme: sg}, {lexeme: sfx-3ms, surface: וֹ}], readings: {tiberian: malʾāḵô}}, {surface: לְפָנֶיךָ,
+          lexemes: [{lexeme: le, surface: לְ}, {lexeme: panim, surface: פָנֶי, base: true}, {lexeme: pl}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: ləp̄ānếḵā}}]
+      reverse: |-
+        הוא ישלח מלאכו לפניך
+        ישלח מלאכו לפניך
+  translations:
+    en: He will send his (angel|messenger) before you.
+  provenance:
+    author: llm:claude@hbo-second-words-v4
+    status: draft
 stories:
 - id: hbo.story.the-burning-bush
   node: hbo.u10.story

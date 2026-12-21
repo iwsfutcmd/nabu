@@ -295,6 +295,7 @@
               "lacks": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string" } },
               "complete": { "const": true },
               "rel": { "$ref": "#/$defs/UdRelation" },
+              "controller": { "$ref": "#/$defs/UdRelation" },
               "agrees": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "pattern": "^[A-Z][A-Za-z0-9]*(\\[[a-z0-9]+\\])?$" } },
               "semantic": { "$ref": "#/$defs/Slug" },
               "notSemantic": { "$ref": "#/$defs/Slug" },
@@ -310,6 +311,7 @@
           }
         },
         "rel": { "description": "In a phrase (ADR 0158 carried to phrases), the relation it merges onto its head by (a token's `rel`): the host is then that word's phrase, read as a word's values are, and these conditions are read off it. Without it, the host is the word of its base.", "$ref": "#/$defs/UdRelation" },
+        "controller": { "description": "In a phrase, with `rel`: the relation of its head's dependent whose phrase its `has`, `lacks`, `needs` and `agrees` are read off, in place of its head's (ADR 0187, Proposed: UD's controlled subject, an `xcomp` said of its head's `nsubj`; sk's predicate noun takes its subject's number, never the verb's, so a polite vy, Polite=Form, takes a singular: vy ste brat). Where the head has no such dependent (a subject left out), they are read off its head, which marks the dependent's values.", "$ref": "#/$defs/UdRelation" },
         "agrees": { "description": "In a phrase, features it has as its host's phrase has them (agreement: arb's adjective takes its noun's gender, number, case and definiteness). The lexemes that bring them are found as a word's are (`mergeFor`); one its token lists must be among them.", "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "pattern": "^[A-Z][A-Za-z0-9]*(\\[[a-z0-9]+\\])?$" } },
         "semantic": { "description": "In a phrase, only a word whose own base is of this semantic class (its lexicon `semantic`, language.yaml `semanticClasses`, ADR 0186): read off the word that merges, never its host (the owner on #453, 2026-12-20: es familia and sk rodina, nouns of the semantic class `group`, keep their own number as a predicate). Another word is refused this host.", "$ref": "#/$defs/Slug" },
         "notSemantic": { "description": "In a phrase, only a word whose own base is not of this semantic class (`semantic`, the other way): sk's predicate noun takes its subject's number unless it is a group noun (sme bratia, but sme rodina).", "$ref": "#/$defs/Slug" },
