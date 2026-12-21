@@ -15,7 +15,7 @@
  */
 import type { DropBefore, Lexeme, MergeOn, UdFeatures } from "@nabu/schema";
 import { err, ok, type Result } from "../result.ts";
-import { hostVerdict, mergeFor, realiseToken, type CompiledLanguage, type MergeConditions, type Realisation, type RealiseError, type RealiseOptions, type WrittenLexeme } from "./realise.ts";
+import { hasValues, hostVerdict, mergeFor, realiseToken, type CompiledLanguage, type MergeConditions, type Realisation, type RealiseError, type RealiseOptions, type WrittenLexeme } from "./realise.ts";
 
 /** One word of a phrase: its lexemes as a token lists them (the base marked where there are several), and its relation. */
 export interface PhraseWord {
@@ -68,6 +68,8 @@ export type PhraseError =
   | { readonly kind: "cycle"; readonly n: number }
   /** What the word or its host's phrase still lacks: values its host's conditions wait for, or its token's requirements. */
   | { readonly kind: "incomplete"; readonly n: number; readonly missing: readonly string[] }
+  /** A head that must have a word by a relation, for what it and its dependent by `controller` are, has none (`required`, ADR 0188: *ja bola). */
+  | { readonly kind: "required"; readonly n: number; readonly rel: string }
   /** No set of lexemes brings the values it must have. */
   | { readonly kind: "no-merge"; readonly n: number; readonly cell: UdFeatures };
 
@@ -543,6 +545,43 @@ export const realisePhrase = (lang: CompiledLanguage, words: readonly PhraseWord
     }
     return err(last);
   };
+
+  // A word a head must have for what it and its dependent by `controller` are (`required`, ADR 0188: sk's -l form with a
+  // first or second person subject takes its auxiliary). A head with no such dependent is asked nothing.
+  const demands = (): Result<undefined, PhraseError> => {
+    for (const [pos, role] of Object.entries(roles)) {
+      if (role.on === undefined) continue;
+      const { or, ...first } = role.on;
+      for (const c of [first, ...(or ?? [])]) {
+        if (c.required !== true || c.rel === undefined || c.controller === undefined) continue;
+        for (const head of words) {
+          const base = baseLexemeOf(head);
+          if (!base.ok) return base;
+          if (c.pos !== undefined && (base.value.pos === undefined || !c.pos.includes(base.value.pos))) continue;
+          const controller = words.find((d) => d.head === head.n && d.rel === c.controller);
+          if (controller === undefined) continue;
+          const filled = words.some((d) => {
+            const b = d.head === head.n && d.rel === c.rel ? baseLexemeOf(d) : undefined;
+            return b?.ok === true && b.value.pos === pos;
+          });
+          if (filled) continue;
+          const read: Record<string, string> = {};
+          for (const f of mentioned(c as MergeConditions)) {
+            const own = phraseValue(controller.n, f);
+            if (!own.ok) return own;
+            const v = own.value.value === undefined ? phraseValue(head.n, f, controller.n) : own;
+            if (!v.ok) return v;
+            if (v.value.value !== undefined) read[f] = v.value.value;
+          }
+          const holds = Object.keys(c.has ?? {}).every((f) => read[f] !== undefined) && hasValues(read, c.has ?? {}) && (c.needs ?? []).every((f) => read[f] !== undefined) && (c.lacks ?? []).every((f) => read[f] === undefined);
+          if (holds) return err({ kind: "required", n: head.n, rel: c.rel });
+        }
+      }
+    }
+    return ok(undefined);
+  };
+  const demand = demands();
+  if (!demand.ok) return demand;
 
   // Every feature something brings onto a phrase: what a word's phrase value is reported for.
   const phraseFeatures = new Set<string>();

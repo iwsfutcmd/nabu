@@ -56,6 +56,7 @@ const PHRASE_ERRORS = {
   head: "rules.phrase.error.head",
   cycle: "rules.phrase.error.cycle",
   incomplete: "rules.phrase.error.incomplete",
+  required: "rules.phrase.error.required",
   "no-merge": "rules.phrase.error.no-merge",
 } as const;
 

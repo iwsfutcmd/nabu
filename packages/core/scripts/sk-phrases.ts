@@ -99,6 +99,9 @@ const HEADS = [
   ["past-f", "robila: the past written for a woman (ja and ty keep the gender the speaker gives)", "*robiť,pst.f"],
 ] as const;
 
+/** The past auxiliary's ending for the persons that have one (ADR 0188). */
+const AUX: Readonly<Record<string, string>> = { ja: "1sg", ty: "2sg", my: "1pl", vy: "2pl" };
+
 let out = `# sk phrases: agreement and government across words (generated)
 Written by packages/core/scripts/sk-phrases.ts from lexicons/sk and profiles/sk-Latn.standard.yaml: never by hand.
 Merging across words: each phrase is its words joined by their relations (a token's \`head\` and \`rel\`). One merge: a word
@@ -109,7 +112,7 @@ merges onto its head's phrase as a lexeme merges onto its word, by its part of s
   (the -l form) its gender and number: the verb takes them, by \`mergeFor\`, in place of the ending it was given. A noun or
   a name heads a third person's phrase (\`realises: {Person: '3'}\`). It stands before or after its verb, so its side is
   not stated. The personal pronouns store their person (ja, my 1; ty, vy 2; on, ona, ono 3), as fa's do. In the past
-  the auxiliary (bol som) is its own word, a clitic the tables leave out: the -l form alone shows the agreement.
+  a first or second person has its auxiliary (som, si, sme, ste), a word of its own that agrees with it (below).
 - In a copular sentence the subject depends on the copula (byť), whose ending says its person, where UD would hang it on
   the predicate: a departure, as fa's and bar's.
 - A demonstrative or possessive (\`det\`), an adjective (\`amod\`) and dva, tri, štyri (\`nummod\`) before their noun take
@@ -127,8 +130,9 @@ its lexemes apart by commas, the base marked *, then \`>head:rel\`).
 for (const [key, title, head] of HEADS) {
   out += `\n## ${title}\n\n| subject | | the phrase | the verb |\n|---|---|---|---|\n`;
   for (const [s, word, gloss] of SUBJECTS) {
-    const r = phrase(`${key}/${word}`, `${s}>2:nsubj ${head}`);
-    out += `| ${word} | ${gloss} | ${r.text} | ${how(r.words?.[1])} |\n`;
+    const aux = key.startsWith("past") ? AUX[word] : undefined;
+    const r = phrase(`${key}/${word}`, aux === undefined ? `${s}>2:nsubj ${head}` : `${s}>3:nsubj *byť,pres,${aux}>3:aux ${head}`);
+    out += `| ${word} | ${gloss} | ${r.text} | ${how(r.words?.at(-1))} |\n`;
   }
 }
 
@@ -230,14 +234,37 @@ const SWAPPED = [
   ["ja-rodina", "*ja,nom>2:nsubj *byť,pres,1sg *rodina,nom.sg>2:xcomp", "ja som rodina: a group noun keeps its own"],
   ["ty-brat", "*ty,nom>2:nsubj *byť,pres,2sg *brat,nom.sg>2:xcomp", "ty si brat: vy remakes bratia, a polite vy keeps brat"],
 ] as const;
-for (const [id, spec, why] of SWAPPED) {
+const swaps = (id: string, spec: string, why: string): string => {
   const words = parsePhrase(spec);
   const r = swapsAt(lang.value, words, 1, { spellings: false });
   const shown = r.ok ? r.value.map((x) => ({ lexeme: x.lexeme, ...(x.chosen !== undefined && { chosen: x.chosen }), words: x.words.map((w) => ({ n: w.n, added: w.added, removed: w.removed, realisation: { form: w.realisation.form } })) })) : [];
   vectors.push({ id: `phrase-swaps/sk/${id}`, op: "phrase-swaps", args: { lang: "sk", words, n: 1, spellings: false }, expected: r.ok ? { ok: true, value: shown } : { ok: false, error: r.error }, note: `${spec}: ${why}.` });
   const text = !r.ok ? `✗ ${r.error.kind}` : r.value.map((x) => `${spelled(x.words)}${x.chosen === undefined ? "" : ` (${Object.entries(x.chosen).map(([f, v]) => `${f}=${v}`).join(", ")})`}`).join("<br>");
-  out += `| ${why} | ${text} |\n`;
-}
+  return `| ${why} | ${text} |\n`;
+};
+for (const [id, spec, why] of SWAPPED) out += swaps(id, spec, why);
+
+out += `
+## The past auxiliary
+
+A first or second person's past has its auxiliary (som, si, sme, ste), a third person's none (*ja som bola*, *ona bola*):
+the auxiliary's role reads its verb's tense and the subject's person (\`controller: nsubj\`), agrees with the subject, and is
+\`required\` there (ADR 0188, REVIEW). With no subject written it stands as its ending says (*bola som*).
+
+| what | the phrase |
+|---|---|
+`;
+const AUXILIARY = [
+  ["ja-som-bola", "*ja,nom>3:nsubj *byť,pres,1sg>3:aux *byť,pst.f", "the first person with its auxiliary"],
+  ["bola-som", "*byť,pst.f *byť,pres,1sg>1:aux", "no subject written: the auxiliary says it"],
+  ["ona-bola", "*ona,nom>2:nsubj *byť,pst.f", "a third person, none"],
+  ["lucka-citala", "*lucka,nom.sg>2:nsubj *čítať,pst.f", "a name, none"],
+  ["refused/ja-bola", "*ja,nom>2:nsubj *byť,pst.f", "refused: a first person without it"],
+  ["refused/ona-som-bola", "*ona,nom>3:nsubj *byť,pres,1sg>3:aux *byť,pst.f", "refused: a third person with one"],
+  ["refused/ja-si-bola", "*ja,nom>3:nsubj *byť,pres,2sg>3:aux *byť,pst.f", "refused: another person's"],
+] as const;
+for (const [key, spec, why] of AUXILIARY) out += `| ${why} | ${phrase(`auxiliary/${key}`, spec).text} |\n`;
+out += `\n| sentence | the swaps |\n|---|---|\n${swaps("ja-som-bola", "*ja,nom>3:nsubj *byť,pres,1sg>3:aux *byť,pst.f", "ja som bola: the auxiliary is the new subject's; never a third person's")}${swaps("ona-bola", "*ona,nom>2:nsubj *byť,pst.f", "ona bola: only a third person, which has none")}`;
 
 out += `
 ## Heads found by the merge

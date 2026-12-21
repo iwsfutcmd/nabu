@@ -350,8 +350,17 @@ phrase:
     'on':
       rel: aux
       pos: [VERB, AUX]
-      has: {Tense: Past}
-    notes: {en: 'The past auxiliary som, si, sme, ste (byť''s present) with the -l form it makes a past of (ja som robil, robil som; Mistrík p. 133, the enclitics; Naughton p. 90), or a conditional (robil by som): UD''s `aux`, stated on its token, since it marks nothing the merge could find it by. It agrees with the subject in person and number but no ending of the -l form says the person, so nothing is marked; the third person has none (on robil). The copula (som doma, som brat) is no `aux`. REVIEW.'}
+      controller: nsubj
+      has: {Tense: Past, Person: '1,2'}
+      agrees: [Person, Number]
+      required: true
+      or:
+      - rel: aux
+        pos: [VERB, AUX]
+        controller: nsubj
+        has: {Tense: Past}
+        lacks: [Person]
+    notes: {en: 'The past auxiliary som, si, sme, ste (byť''s present) with the -l form it makes a past of (ja som robil, robil som; Mistrík p. 133, the enclitics; Naughton p. 90), or a conditional (robil by som): UD''s `aux`, stated on its token, since it marks nothing the merge could find it by. It agrees with the subject in person and number but no ending of the -l form says the person, so nothing is marked: it reads its subject (`controller`), and a first or second person must have it (`required`, ADR 0188); the third person has none (on robil). The copula (som doma, som brat) is no `aux`. REVIEW.'}
   PART:
     'on':
       rel: advmod

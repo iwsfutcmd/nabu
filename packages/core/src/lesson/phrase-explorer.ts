@@ -54,7 +54,7 @@ export interface ExploredPhraseWord {
 
 /** What went wrong: a word's merge or realisation (its kind as the rules explorer's), or the phrase's own. */
 export interface ExploredPhraseError {
-  readonly kind: ExploredError["kind"] | "head" | "cycle" | "incomplete" | "no-merge";
+  readonly kind: ExploredError["kind"] | "head" | "cycle" | "incomplete" | "required" | "no-merge";
   /** The word it is about. */
   readonly n?: number | undefined;
   readonly details: ExploredError["details"];
@@ -100,6 +100,8 @@ const errorOf = (error: PhraseError): ExploredPhraseError => {
       return { kind: "cycle", n: error.n, details: [] };
     case "incomplete":
       return { kind: "incomplete", n: error.n, details: [{ key: "missing", value: error.missing.join(" | ") || "-" }] };
+    case "required":
+      return { kind: "required", n: error.n, details: [{ key: "rel", value: error.rel }] };
     case "no-merge":
       return {
         kind: "no-merge",

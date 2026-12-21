@@ -309,7 +309,7 @@ const featsKey = (feats: UdFeatures | undefined): string =>
     .join(";");
 
 /** Whether a cell has every value of `feats` (a comma: one of them; a cell's own comma: all of its values must be allowed). */
-const hasValues = (cell: UdFeatures, feats: UdFeatures | undefined): boolean =>
+export const hasValues = (cell: UdFeatures, feats: UdFeatures | undefined): boolean =>
   Object.entries(feats ?? {}).every(([k, v]) => {
     const value = cell[k];
     if (value === undefined) return false;
