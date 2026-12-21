@@ -5,12 +5,14 @@
  */
 import localeCase from "./rules/locale-case.ts";
 import noCodeUnitTextOps from "./rules/no-code-unit-text-ops.ts";
+import noLiteralInvisibles from "./rules/no-literal-invisibles.ts";
 import noLiteralUiStrings from "./rules/no-literal-ui-strings.ts";
 import noManualTaggedText from "./rules/no-manual-tagged-text.ts";
 
 export const rules = {
   "locale-case": localeCase,
   "no-code-unit-text-ops": noCodeUnitTextOps,
+  "no-literal-invisibles": noLiteralInvisibles,
   "no-literal-ui-strings": noLiteralUiStrings,
   "no-manual-tagged-text": noManualTaggedText,
 };
