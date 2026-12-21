@@ -51,6 +51,8 @@ pixel half of the visual tests.
 corepack enable
 pnpm install
 (cd pipeline && uv sync)        # add --all-groups for PyICU (needs libicu-dev, pkg-config)
+# or, in a fresh Debian/Ubuntu container, all of the above at once:
+bash scripts/setup-cloud.sh    # --no-torch skips CPU PyTorch
 pnpm lint && pnpm typecheck && pnpm test
 pnpm courses                   # compile every course
 pnpm dev                       # the web app and the API (PGlite: no database server needed)
