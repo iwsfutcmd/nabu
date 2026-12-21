@@ -231,12 +231,13 @@ What the prompt does not decide, the learner may choose (ADR 0085): the phrase s
 `phraseVariants`, language.yaml `drop`), and the one merge makes each variant. A Slovak subject pronoun is usually left
 out, the verb's ending saying who (Mistrík p. 54): `drop`, in every person (an English "he" or "she" is what the
 ending and the context say; the past's ending keeps the gender). Two exceptions, both general mechanisms:
-- `notBefore: [{Reflex: 'Yes'}, {Mood: Cnd}]`: never where the reflexive sa or si, or the conditional's by, comes
-  next. Clitics stand second; left first, they would open the clause (*Ja sa volám Dominik* takes *Volám sa Dominik*,
-  written by its author, never *Sa volám Dominik*; *On by chcel ísť*, never *By chcel ísť*). The other clitics (mi, ti,
-  ho, mu; the auxiliary som of the past) are not told apart by their values from the long forms (mne, tebe, jeho, jemu;
-  the copula som, which may open a clause), so nothing states them yet; no course sentence has a subject pronoun before
-  one (#251).
+- `notBefore: [{Reflex: 'Yes'}, {Mood: Cnd}, {Variant: Short}, {rel: aux}]`: never where the reflexive sa or si, the
+  conditional's by, a short pronoun (mi, ti, ma, ťa, mu, ho, ju: `Variant: Short`, UD's, #484) or the past auxiliary
+  som, si, sme, ste comes next. Clitics stand second; left first, they would open the clause (*Ja sa volám Dominik* takes
+  *Volám sa Dominik*, written by its author, never *Sa volám Dominik*; *On by chcel ísť*, never *By chcel ísť*; *Ja ti
+  dám*, never *Ti dám*). The past auxiliary has the copula's values, and the copula may open a clause (*Som doma*), so
+  the entry names its relation instead: its token states `rel: aux` (UD's) on the -l form (*Ja som robil*, never *Som
+  robil*; the subject left out, the author writes *Robil som*), #251.
 - A word another word depends on is never left out (core, every language): *ani ja*, *i ja* (me neither, me too) keep
   their pronoun; *ani nechcem* means "I don't even want".
 A noun subject is never left out. `nabu variants ../courses/sk --write` adds the variants to the accept sets.
@@ -248,5 +249,9 @@ A noun subject is never left out. `nabu variants ../courses/sk --write` adds the
 | <bdi lang="sk">ona robila</bdi>: ona in the past: left out, the -la keeps her gender | <bdi lang="sk">robila</bdi> |
 | <bdi lang="sk">ja sa volám</bdi>: ja before sa: stays | none |
 | <bdi lang="sk">on by chcel</bdi>: on before by: stays | none |
+| <bdi lang="sk">ja ti dám</bdi>: ja before a short pronoun: stays | none |
+| <bdi lang="sk">ja som robil</bdi>: ja before the past auxiliary: stays | none |
+| <bdi lang="sk">my sme robili</bdi>: my before the past auxiliary: stays | none |
+| <bdi lang="sk">ja som doma</bdi>: ja before the copula: left out | <bdi lang="sk">som doma</bdi> |
 | <bdi lang="sk">ani ja nechcem</bdi>: ani ja: stays | none |
 | <bdi lang="sk">brat robí</bdi>: a noun: stays | none |
