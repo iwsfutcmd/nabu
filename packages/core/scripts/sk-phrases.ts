@@ -259,6 +259,7 @@ const AUXILIARY = [
   ["bola-som", "*byť,pst.f *byť,pres,1sg>1:aux", "no subject written: the auxiliary says it"],
   ["ona-bola", "*ona,nom>2:nsubj *byť,pst.f", "a third person, none"],
   ["lucka-citala", "*lucka,nom.sg>2:nsubj *čítať,pst.f", "a name, none"],
+  ["vocative", "*lucka,nom.sg>3:vocative *byť,pres,2sg>3:aux *byť,pst.f", "someone addressed is no subject"],
   ["refused/ja-bola", "*ja,nom>2:nsubj *byť,pst.f", "refused: a first person without it"],
   ["refused/ona-som-bola", "*ona,nom>3:nsubj *byť,pres,1sg>3:aux *byť,pst.f", "refused: a third person with one"],
   ["refused/ja-si-bola", "*ja,nom>3:nsubj *byť,pres,2sg>3:aux *byť,pst.f", "refused: another person's"],

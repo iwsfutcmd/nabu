@@ -231,6 +231,7 @@ the auxiliary's role reads its verb's tense and the subject's person (`controlle
 | no subject written: the auxiliary says it | <bdi lang="sk">bola som</bdi> |
 | a third person, none | <bdi lang="sk">ona bola</bdi> |
 | a name, none | <bdi lang="sk">Lucka čítala</bdi> |
+| someone addressed is no subject | <bdi lang="sk">Lucka si bola</bdi> |
 | refused: a first person without it | ✗ required |
 | refused: a third person with one | ✗ attach byť |
 | refused: another person's | ✗ twice Person (2sg, byť) |

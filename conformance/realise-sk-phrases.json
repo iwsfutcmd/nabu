@@ -10238,6 +10238,88 @@
    "note": "*lucka,nom.sg>2:nsubj *čítať,pst.f."
   },
   {
+   "id": "realise/sk/phrase/auxiliary/vocative",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:lucka",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ],
+      "head": 3,
+      "rel": "vocative"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:byť",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:2sg"
+       }
+      ],
+      "head": 3,
+      "rel": "aux"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:byť",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pst.f"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "Luck+a"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "si"
+      }
+     },
+     {
+      "n": 3,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "bo+la"
+      }
+     }
+    ]
+   },
+   "note": "*lucka,nom.sg>3:vocative *byť,pres,2sg>3:aux *byť,pst.f."
+  },
+  {
    "id": "realise/sk/phrase/auxiliary/refused/ja-bola",
    "op": "realise-phrase",
    "args": {
