@@ -299,7 +299,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Sí, gracias, mi'jo. Tú eres muy amable.
-      tokens: [{surface: Sí, lexeme: sí}, {surface: gracias, lexeme: gracias}, {surface: mi'jo, lexemes: [{lexeme: mijo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: Tú, lexeme: tú}, {surface: eres, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: muy, lexeme: muy}, {surface: amable, lexemes: [{lexeme: amable, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      tokens: [{surface: Sí, lexeme: sí}, {surface: gracias, lexeme: gracias}, {surface: mi'jo, lexemes: [{lexeme: mijo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: Tú, lexeme: tú}, {surface: eres, lexemes: [{lexeme: ser, base: true, n: 5}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: muy, lexeme: muy}, {surface: amable, lexemes: [{lexeme: amable, base: true, n: 7, head: 5, rel: xcomp}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: Sí [muchas] gracias (mi'jo|mi hijo|mijito) [tú] eres muy amable
   translations:
     en: Yes, (thank you|thanks), (son|dear|honey|sweetheart|my boy). (You're|You are) very kind.
@@ -447,7 +447,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Muchas gracias, es usted muy amable.
-      tokens: [{surface: Muchas, lexemes: [{lexeme: mucho, base: true}, {lexeme: fem}, {lexeme: pl}]}, {surface: gracias, lexeme: gracias}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: usted, lexeme: usted}, {surface: muy, lexeme: muy}, {surface: amable, lexemes: [{lexeme: amable, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      tokens: [{surface: Muchas, lexemes: [{lexeme: mucho, base: true}, {lexeme: fem}, {lexeme: pl}]}, {surface: gracias, lexeme: gracias}, {surface: es, lexemes: [{lexeme: ser, base: true, n: 3}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: usted, lexeme: usted}, {surface: muy, lexeme: muy}, {surface: amable, lexemes: [{lexeme: amable, base: true, n: 6, head: 3, rel: xcomp}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: |-
         [Muchas] gracias (es usted muy amable|usted es muy amable|muy amable)
         Muchas gracias, es muy amable
@@ -631,8 +631,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ella es mi vecina.
-      tokens: [{surface: Ella, lexeme: ella}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]},
-        {surface: vecina, lexemes: [{lexeme: vecino, base: true}, {lexeme: fem}, {lexeme: sg}]}]
+      tokens: [{surface: Ella, lexeme: ella}, {surface: es, lexemes: [{lexeme: ser, base: true, n: 2}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: vecina, lexemes: [{lexeme: vecino, base: true, n: 4, head: 2, rel: xcomp}, {lexeme: fem}, {lexeme: sg}]}]
       reverse: |-
         Ella es mi vecina
         es mi vecina
@@ -729,8 +728,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Usted es muy amable.
-      tokens: [{surface: Usted, lexeme: usted}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: muy, lexeme: muy}, {surface: amable, lexemes: [{lexeme: amable,
-              base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      tokens: [{surface: Usted, lexeme: usted}, {surface: es, lexemes: [{lexeme: ser, base: true, n: 2}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: muy, lexeme: muy}, {surface: amable, lexemes: [{lexeme: amable, base: true, n: 4, head: 2, rel: xcomp}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: |-
         Usted es muy amable
         es muy amable
@@ -748,8 +746,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ustedes son muy amables.
-      tokens: [{surface: Ustedes, lexeme: ustedes}, {surface: son, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: muy, lexeme: muy}, {surface: amables, lexemes: [{lexeme: amable,
-              surface: amable, base: true}, {lexeme: masc}, {lexeme: pl, surface: s}]}]
+      tokens: [{surface: Ustedes, lexeme: ustedes}, {surface: son, lexemes: [{lexeme: ser, base: true, n: 2}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: muy, lexeme: muy}, {surface: amables, lexemes: [{lexeme: amable, surface: amable, base: true, n: 4, head: 2, rel: xcomp}, {lexeme: masc}, {lexeme: pl, surface: s}]}]
       reverse: |-
         Ustedes son muy amables
         son muy amables
@@ -764,8 +761,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Él es mi vecino.
-      tokens: [{surface: Él, lexeme: él}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]},
-        {surface: vecino, lexemes: [{lexeme: vecino, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      tokens: [{surface: Él, lexeme: él}, {surface: es, lexemes: [{lexeme: ser, base: true, n: 2}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: vecino, lexemes: [{lexeme: vecino, base: true, n: 4, head: 2, rel: xcomp}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: |-
         Él es mi vecino
         es mi vecino

@@ -106,6 +106,19 @@ Each is given bare: the merge finds its gender and number.
 | casas, houses, este | <bdi lang="es-Latn-CU">estas casas nuevas</bdi> | **este** + fem + pl | **nuevo** + fem + pl |
 | casas, houses, mi | <bdi lang="es-Latn-CU">mis casas nuevas</bdi> | **mi** + fem + pl | **nuevo** + fem + pl |
 
+## Said of the subject
+
+A noun or an adjective said of the subject after ser or estar is stated on its token (`xcomp` of the copula) and takes
+the number the copula marks (`agrees: [Number]`), unless it is a group noun (semantic class `group`, `notSemantic` on the agreeing host;
+the owner on #453): REVIEW.
+
+| | |
+|---|---|
+| an adjective in its subject's number | <bdi lang="es-Latn-CU">nosotros somos cubanos</bdi> |
+| a noun in its subject's number | <bdi lang="es-Latn-CU">nosotros somos hermanos</bdi> |
+| a group noun keeps its own number | <bdi lang="es-Latn-CU">nosotros somos familia</bdi> |
+| refused: a singular adjective said of a plural subject | ✗ twice Number (sg, ser) |
+
 ## What the rules refuse
 
 | | |
@@ -149,9 +162,16 @@ adds the variants to the accept sets.
 
 Sentences composed by the rules (ADR 0171, core `swapsAt`): a subject put in another's place, its verb made again by
 the one merge. Only a pronoun differing in what the verb marks (person, number) stands in; never a clitic (me, te, nos,
-se: a lexeme that merges onto a verb, `on`), though nos stores the values nosotros does.
+se: a lexeme that merges onto a verb, `on`), though nos stores the values nosotros does. What agrees with what changed
+is made again (#318): a noun or an adjective said of the subject (`xcomp` of ser or estar, stated on its token) takes
+its new number, and its article or possessive with it, but a group noun (class `group`: familia, gente, pueblo, club)
+keeps its own (the owner on #453, 2026-12-20). Its gender stays as written: es's pronouns store none (#465).
 
 | phrase | swapped |
 |---|---|
 | <bdi lang="es-Latn-CU">yo volví</bdi>: yo before its verb | <bdi lang="es-Latn-CU">ellos volvieron</bdi><br><bdi lang="es-Latn-CU">nosotros volvimos</bdi><br><bdi lang="es-Latn-CU">tú volviste</bdi><br><bdi lang="es-Latn-CU">usted volvió</bdi><br><bdi lang="es-Latn-CU">ustedes volvieron</bdi><br><bdi lang="es-Latn-CU">él volvió</bdi> |
 | <bdi lang="es-Latn-CU">nosotros hablamos</bdi>: nosotros: never nos | <bdi lang="es-Latn-CU">ellos hablan</bdi><br><bdi lang="es-Latn-CU">tú hablas</bdi><br><bdi lang="es-Latn-CU">usted habla</bdi><br><bdi lang="es-Latn-CU">ustedes hablan</bdi><br><bdi lang="es-Latn-CU">yo hablo</bdi><br><bdi lang="es-Latn-CU">él habla</bdi> |
+| <bdi lang="es-Latn-CU">yo soy cubano</bdi>: an adjective said of the subject takes its number | <bdi lang="es-Latn-CU">ellos son cubanos</bdi><br><bdi lang="es-Latn-CU">nosotros somos cubanos</bdi><br><bdi lang="es-Latn-CU">tú eres cubano</bdi><br><bdi lang="es-Latn-CU">usted es cubano</bdi><br><bdi lang="es-Latn-CU">ustedes son cubanos</bdi><br><bdi lang="es-Latn-CU">él es cubano</bdi> |
+| <bdi lang="es-Latn-CU">yo soy mi hermano</bdi>: a noun said of the subject, and its possessive | <bdi lang="es-Latn-CU">ellos son mis hermanos</bdi><br><bdi lang="es-Latn-CU">nosotros somos mis hermanos</bdi><br><bdi lang="es-Latn-CU">tú eres mi hermano</bdi><br><bdi lang="es-Latn-CU">usted es mi hermano</bdi><br><bdi lang="es-Latn-CU">ustedes son mis hermanos</bdi><br><bdi lang="es-Latn-CU">él es mi hermano</bdi> |
+| <bdi lang="es-Latn-CU">yo soy el último</bdi>: el último: the article on an adjective | <bdi lang="es-Latn-CU">ellos son los últimos</bdi><br><bdi lang="es-Latn-CU">nosotros somos los últimos</bdi><br><bdi lang="es-Latn-CU">tú eres el último</bdi><br><bdi lang="es-Latn-CU">usted es el último</bdi><br><bdi lang="es-Latn-CU">ustedes son los últimos</bdi><br><bdi lang="es-Latn-CU">él es el último</bdi> |
+| <bdi lang="es-Latn-CU">yo soy mi familia</bdi>: a group noun keeps its own number | <bdi lang="es-Latn-CU">ellos son mi familia</bdi><br><bdi lang="es-Latn-CU">nosotros somos mi familia</bdi><br><bdi lang="es-Latn-CU">tú eres mi familia</bdi><br><bdi lang="es-Latn-CU">usted es mi familia</bdi><br><bdi lang="es-Latn-CU">ustedes son mi familia</bdi><br><bdi lang="es-Latn-CU">él es mi familia</bdi> |

@@ -607,7 +607,9 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
 - The composer takes no case or neighbour's way it cannot see (compose.py): a word put in place of one capitalized
   inside a sentence that the course never writes in lower case (sk Slovenka) is written as the course writes it inside
   one; a word before a changed one that the course writes several ways (sk v, vo) stays only as the course writes it
-  before the new word's first letter, else no sentence. A noun said of a subject is stated `xcomp` of byť (sk).
+  before the new word's first letter, else no sentence. A noun or adjective said of a subject is stated `xcomp` of
+  the copula (sk, es) and agrees in number; a swap remakes what agrees with what changed (`remake`, #318), but a noun of
+  the semantic class `group` keeps its number (`on.notSemantic`, read off the word itself; the owner on #453: familia, rodina).
 - `lexicalSwaps: {pos, each}` (Proposed): Python picks candidates, core decides (`putsAt`). The composer drops a sentence
   that says what a gate says. Valency is a lexeme's `frame` (ADR 0186, REVIEW): its grammatical slots (`required`, `has`,
   `lacks`) block a swap; `expects` against a noun's `semantic` classes (language.yaml `semanticClasses`) only marks it

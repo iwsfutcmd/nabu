@@ -50,7 +50,7 @@ export interface PhraseRealisedWord {
   readonly lexemes: readonly WrittenLexeme[];
   /** The lexemes the merge brought, which the word was not given. */
   readonly added: readonly string[];
-  /** The lexemes it was given that the merge took away: those bringing a value its dependents have it mark otherwise. */
+  /** The lexemes it was given that the merge took away: those bringing a value its dependents have it mark otherwise, or, in a swap, one it agrees in otherwise (`remake`). */
   readonly removed: readonly string[];
   /** Which of its part of speech's hosts it merged by: 0 its `on`, then each of `on.or`; none for a word that heads the phrase. */
   readonly host?: number;
@@ -120,8 +120,13 @@ const fitsSlot = (slot: FrameSlot, dependent: Lexeme, side: "before" | "after"):
  * `leave` names, by word, features it marks that it leaves unmarked (its host's `unmarked`: `phraseVariants`): the
  * lexemes that bring them are taken away and not found again; where none leaves the feature without a value, the
  * feature's other values are tried (fa: a singular verb beside an inanimate plural).
+ * `remake` (a swap: `swapsAt`, `putsAt`; the owner on #318 and #453, 2026-12-20): a word whose lexemes bring another
+ * value of a feature it agrees in than its host's phrase has (sk brat beside my sme) has them taken away and is made
+ * again with its host's (my sme bratia), as a head's are for what it marks; a value its base has of itself (a noun's
+ * gender) or its token chooses is not remade, and the merge refuses it (`twice`). Without it, a word that agrees
+ * otherwise is an error, so the compiler still catches an authored agreement slip.
  */
-export const realisePhrase = (lang: CompiledLanguage, words: readonly PhraseWord[], options: Pick<RealiseOptions, "blocking" | "pinned" | "spellings"> = {}, leave: ReadonlyMap<number, ReadonlySet<string>> = new Map()): Result<readonly PhraseRealisedWord[], PhraseError> => {
+export const realisePhrase = (lang: CompiledLanguage, words: readonly PhraseWord[], options: Pick<RealiseOptions, "blocking" | "pinned" | "spellings"> = {}, leave: ReadonlyMap<number, ReadonlySet<string>> = new Map(), remake = false): Result<readonly PhraseRealisedWord[], PhraseError> => {
   const byN = new Map(words.map((w) => [w.n, w]));
   const roles = lang.declared.phrase ?? {};
   const blocking = options.blocking !== false;
@@ -228,9 +233,17 @@ export const realisePhrase = (lang: CompiledLanguage, words: readonly PhraseWord
       // A word some host of whose relation marks its head reads every host of it off the head as written: the head's
       // phrase waits on what this word marks (mr's subject of a past verb with an object, which marks nothing there).
       const marksAny = all.some((h) => h.conditions.marks !== undefined);
+      // A host for words of a semantic class, or of none (`semantic`, `notSemantic`; ADR 0186): read off this word's own
+      // base (the owner on #453: es familia, sk rodina, of the class group, keep their own number).
+      const classes = base.value.semantic ?? [];
       for (const host of all) {
         if (host.conditions.at !== undefined && host.conditions.at !== side) {
           judged.push({ host, kind: "refuses", error: { kind: "attach", lexeme: base.value.id, at: host.conditions.at } });
+          continue;
+        }
+        const { semantic, notSemantic } = host.conditions;
+        if ((semantic !== undefined && !classes.includes(semantic)) || (notSemantic !== undefined && classes.includes(notSemantic))) {
+          judged.push({ host, kind: "refuses", error: { kind: "attach", lexeme: base.value.id, ...(semantic !== undefined && { semantic }), ...(notSemantic !== undefined && { notSemantic }) } });
           continue;
         }
         const others: Record<string, string> = {};
@@ -373,11 +386,21 @@ export const realisePhrase = (lang: CompiledLanguage, words: readonly PhraseWord
       baseEntry = put;
     }
     const baseSwap = baseEntry.id === swappedFrom ? undefined : { added: baseEntry.id, removed: swappedFrom };
+    // In a swap (`remake`), the features it agrees in that a lexeme it lists brings otherwise than its host's phrase
+    // now has: those lexemes are taken away, as for what it marks, and found again with the host's values.
+    const clash = new Set<string>();
+    if (remake) {
+      for (const d of agrees) {
+        if (d.by !== "agrees") continue;
+        const theirs = word.lexemes.filter((w) => w !== base).map((w) => lang.lexemes.get(lexemeId(w.lexeme))?.realises?.[d.feature]).find((v) => v !== undefined);
+        if (theirs !== undefined && theirs !== d.value && !theirs.split(",").includes(d.value)) clash.add(d.feature);
+      }
+    }
     // It marks them where a lexeme it lists brings one of those features (taken away, to be found again), or where its
     // word lacks one it requires; a word that writes none (chg's predicate with no copula: män bay) is left as written.
     // A feature its dependents leave without a value is one it marks too: what it was given for it goes (siz for ular:
     // yaḫši·durlar becomes yaḫšisiz, never yaḫšisizlär).
-    const targets = new Set([...marked.map((m) => m.feature), ...leftOpen]);
+    const targets = new Set([...marked.map((m) => m.feature), ...leftOpen, ...clash]);
     const bringsTarget = (w: WrittenLexeme): boolean => w !== base && Object.keys(lang.lexemes.get(lexemeId(w.lexeme))?.realises ?? {}).some((f) => targets.has(f));
     const removed = word.lexemes.filter(bringsTarget);
     let marking = removed.length > 0;
@@ -868,7 +891,9 @@ const swapFindings = (lang: CompiledLanguage, before: readonly PhraseWord[], aft
 /**
  * The phrases made by putting in word `n`'s place each lexeme that differs from its base only in what a head marks
  * for it (chg: man for ular as a subject, both PronType=Prs; never kim, an interrogative): the word keeps its other
- * lexemes, and the one merge across words makes the head mark the new values (kättim for män, kättilär for ular).
+ * lexemes, and the one merge across words makes the head mark the new values (kättim for män, kättilär for ular), and
+ * remakes what agrees with what changed (`remake`: sk ja som brat, my sme bratia; a group noun keeps its number where
+ * its role says so, `notSemantic`: my sme rodina).
  * Only a word that depends on a head marking something for it, in a phrase with no reflexive (a role's `binding`
  * `reflexive`, else UD Reflex=Yes: its antecedent, perhaps in a clause above, the merge does not join yet); never a
  * first person, in either number, where a first-person personal pronoun is no head's dependent in its clause (an
@@ -972,7 +997,7 @@ export const swapsAt = (lang: CompiledLanguage, words: readonly PhraseWord[], n:
     if (crosses.some((h) => variable(h.to, h.only))) continue;
     const put = { ...base, lexeme: id };
     const swapped = words.map((w) => (w.n === n ? { ...w, lexemes: w.lexemes.map((l) => (l === base ? put : l)) } : w));
-    const r = realisePhrase(lang, swapped, options);
+    const r = realisePhrase(lang, swapped, options, new Map(), true);
     if (!r.ok) continue;
     // Its head marks the honour given or given up, or the swap would leave it unmarked (panjenengan krungu).
     const head = r.value.find((x) => x.n === word.head);
@@ -990,7 +1015,8 @@ export const swapsAt = (lang: CompiledLanguage, words: readonly PhraseWord[], n:
  * oqudum → man atni oqudum): another lexeme of the base's part of speech with the same values of its own (a noun with
  * none beside a noun with none; never a classifier for a noun, NounType=Clf) and another meaning (a lexeme with the
  * base's glosses is the same sentence: `phraseVariants` takes it). The word keeps its other lexemes (its case, its
- * owner's person, its plural), and the one merge makes the word and the phrase again; a lexeme the merge refuses there
+ * owner's person, its plural), and the one merge makes the word and the phrase again, remaking what agrees with it
+ * (`remake`); a lexeme the merge refuses there
  * is left out, and so is a lexeme another word of the phrase writes (the sentence would repeat itself). A phrase's word (ADR 0170: chg šukr qïl-, a light verb; dargāh-i ḥaqq) takes none, and no phrase is put
  * in: its meaning is the phrase's, not its word's. Which lexemes to try is the caller's (what the sentence's place has
  * taught). In the order given. The words are a phrase whole, with their relations.
@@ -1020,7 +1046,7 @@ export const putsAt = (lang: CompiledLanguage, words: readonly PhraseWord[], n: 
     const found = swapFindings(lang, words, swapped);
     if (found.ungrammatical) continue;
     const absurd = found.absurd ? { absurd: true as const } : {};
-    const r = realisePhrase(lang, swapped, options);
+    const r = realisePhrase(lang, swapped, options, new Map(), true);
     if (r.ok) {
       out.push({ lexeme: id, words: r.value, ...absurd });
       continue;
@@ -1029,7 +1055,7 @@ export const putsAt = (lang: CompiledLanguage, words: readonly PhraseWord[], n: 
     // is reported as changed: the lexeme it takes `added`, the one it had `removed`.
     const regoverned = governedBy(lang, swapped, n, other);
     if (regoverned === undefined) continue;
-    const again = realisePhrase(lang, regoverned.words, options);
+    const again = realisePhrase(lang, regoverned.words, options, new Map(), true);
     if (!again.ok) continue;
     out.push({ ...absurd, lexeme: id, words: again.value.map((w) => (regoverned.changed.get(w.n) === undefined ? w : { ...w, added: [...w.added, (regoverned.changed.get(w.n) as { readonly to: string }).to], removed: [...w.removed, (regoverned.changed.get(w.n) as { readonly from: string }).from] })) });
   }

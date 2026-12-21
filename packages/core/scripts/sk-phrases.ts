@@ -10,7 +10,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import type { LanguageDeclaration, Lexicon, OrthographyProfile } from "@nabu/schema";
 import { parse } from "yaml";
-import { compileLanguage, compileSpeller, findHeads, phraseVariants, realisePhrase, spell, type PhraseRealisedWord, type PhraseWord } from "../src/lexicon/index.ts";
+import { compileLanguage, compileSpeller, findHeads, phraseVariants, realisePhrase, spell, swapsAt, type PhraseRealisedWord, type PhraseWord } from "../src/lexicon/index.ts";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
 const declared = parse(readFileSync(`${ROOT}/lexicons/sk/language.yaml`, "utf8")) as LanguageDeclaration;
@@ -196,6 +196,40 @@ const refused = [
 for (const [key, spec, why] of refused) out += `| ${phrase(`refused/${key}`, spec).text} | ${why} |\n`;
 
 out += `
+## A noun said of the subject, and a subject swapped
+
+A noun said of the subject after byť is stated on its token (\`xcomp\` of byť) and takes its subject's number
+(\`agrees: [Number]\`): *my sme bratia*. A group noun (language.yaml's semantic class \`group\`: rodina, tím) keeps its own number
+(\`notSemantic: group\` on the agreeing host; another host for the class agrees in nothing): *my sme rodina*. The owner's
+ruling on #453 (2026-12-20). Written so, a singular after a plural subject is refused, so the compiler catches the slip.
+A subject swapped (core \`swapsAt\`, ADR 0171) remakes its verb and what agrees with the phrase that changed: the noun's
+number is taken away and found again (#318), but a group noun's is its own.
+
+| | the phrase |
+|---|---|
+`;
+const PREDICATES = [
+  ["my-bratia", "*my,nom>2:nsubj *byť,pres,1pl *brat,nom.pl>2:xcomp", "a plural subject, a plural noun"],
+  ["my-rodina", "*my,nom>2:nsubj *byť,pres,1pl *rodina,nom.sg>2:xcomp", "a group noun keeps its own number"],
+  ["my-tim", "*my,nom>2:nsubj *byť,pres,1pl *tím,nom.sg>2:xcomp", "tím, a group noun"],
+  ["refused/my-brat", "*my,nom>2:nsubj *byť,pres,1pl *brat,nom.sg>2:xcomp", "refused: a singular noun said of a plural subject"],
+] as const;
+for (const [key, spec, why] of PREDICATES) out += `| ${why} | ${phrase(`predicate/${key}`, spec).text} |\n`;
+out += `\n| sentence | the swaps |\n|---|---|\n`;
+const SWAPPED = [
+  ["ja-brat", "*ja,nom>2:nsubj *byť,pres,1sg *brat,nom.sg>2:xcomp", "ja som brat: the noun takes the new subject's number"],
+  ["ja-rodina", "*ja,nom>2:nsubj *byť,pres,1sg *rodina,nom.sg>2:xcomp", "ja som rodina: a group noun keeps its own"],
+] as const;
+for (const [id, spec, why] of SWAPPED) {
+  const words = parsePhrase(spec);
+  const r = swapsAt(lang.value, words, 1, { spellings: false });
+  const shown = r.ok ? r.value.map((x) => ({ lexeme: x.lexeme, words: x.words.map((w) => ({ n: w.n, added: w.added, removed: w.removed, realisation: { form: w.realisation.form } })) })) : [];
+  vectors.push({ id: `phrase-swaps/sk/${id}`, op: "phrase-swaps", args: { lang: "sk", words, n: 1, spellings: false }, expected: r.ok ? { ok: true, value: shown } : { ok: false, error: r.error }, note: `${spec}: ${why}.` });
+  const text = !r.ok ? `✗ ${r.error.kind}` : r.value.map((x) => spelled(x.words)).join("<br>");
+  out += `| ${why} | ${text} |\n`;
+}
+
+out += `
 ## Heads found by the merge
 
 A course's tokens may state no head: core \`findHeads\` finds them by the same merge. A word attaches onto another by a
@@ -279,7 +313,7 @@ writeFileSync(
   `${JSON.stringify(
     {
       $comment:
-        "Slovak subjects marking their person and number (and in the past their gender) on their verb, demonstratives, possessives, adjectives and dva agreeing with their noun, prepositions governing its case (merging across words: `marks`, `agrees`, `as`), heads found by the merge (`find-heads`), and the subject pronoun left out but before sa or si or where a particle is about it (`phrase-variants`, `drop` with `notBefore`); docs/rules/sk-phrases.md, written with these by packages/core/scripts/sk-phrases.ts. Every form is REVIEW.",
+        "Slovak subjects marking their person and number (and in the past their gender) on their verb, demonstratives, possessives, adjectives and dva agreeing with their noun, prepositions governing its case (merging across words: `marks`, `agrees`, `as`), a noun said of the subject taking its number unless it is a group noun (`notSemantic`), a subject swapped remaking it (`phrase-swaps`), heads found by the merge (`find-heads`), and the subject pronoun left out but before sa or si or where a particle is about it (`phrase-variants`, `drop` with `notBefore`); docs/rules/sk-phrases.md, written with these by packages/core/scripts/sk-phrases.ts. Every form is REVIEW.",
       vectors,
     },
     null,

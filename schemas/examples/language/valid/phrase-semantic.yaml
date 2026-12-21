@@ -1,0 +1,18 @@
+# A phrase role read by the semantic class of the word that merges (ADR 0186) (the owner on #453): a noun said of the subject takes its
+# number, unless it is a group noun, which keeps its own.
+id: sk
+license: CC-BY-SA-4.0
+provenance: {author: 'human:fixture', status: draft}
+dimensions:
+  NOUN: [Case, Number]
+semanticClasses:
+  group: {gloss: {en: a group noun}}
+phrase:
+  NOUN:
+    'on':
+      rel: nsubj
+      pos: [VERB, AUX]
+      marks: {Person: Person, Number: Number}
+      or:
+      - {rel: xcomp, pos: [AUX], notSemantic: group, agrees: [Number]}
+      - {rel: xcomp, pos: [AUX], semantic: group}

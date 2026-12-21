@@ -132,7 +132,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Cuando yo era niña, leía a Martí con mi padre.
-      tokens: [{surface: Cuando, lexeme: cuando}, {surface: yo, lexeme: yo}, {surface: era, lexemes: [{lexeme: ser, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: niña, lexemes: [{lexeme: niño, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: leía, lexemes: [{lexeme: leer, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: a, lexeme: a, n: 6, head: 7, rel: case}, {surface: Martí, lexeme: martí, n: 7}, {surface: con, lexeme: con, n: 8, head: 10, rel: case}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 9, head: 10, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: padre, lexemes: [{lexeme: padre, base: true, n: 10}, {lexeme: sg}]}]
+      tokens: [{surface: Cuando, lexeme: cuando}, {surface: yo, lexeme: yo}, {surface: era, lexemes: [{lexeme: ser, base: true, n: 3}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: niña, lexemes: [{lexeme: niño, base: true, n: 4, head: 3, rel: xcomp}, {lexeme: fem}, {lexeme: sg}]}, {surface: leía, lexemes: [{lexeme: leer, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: a, lexeme: a, n: 6, head: 7, rel: case}, {surface: Martí, lexeme: martí, n: 7}, {surface: con, lexeme: con, n: 8, head: 10, rel: case}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 9, head: 10, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: padre, lexemes: [{lexeme: padre, base: true, n: 10}, {lexeme: sg}]}]
       reverse: |-
         Cuando [yo] era (niña|chiquita) leía a Martí con mi (padre|papá)
         [Yo] leía a Martí con mi (padre|papá) cuando era (niña|chiquita)
@@ -188,7 +188,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: 'Yo soy sincera, mi''jo: digo lo que pienso.'
-      tokens: [{surface: Yo, lexeme: yo, n: 1, head: 2, rel: nsubj}, {surface: soy, lexemes: [{lexeme: ser, base: true, n: 2}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: sincera, lexemes: [{lexeme: sincero, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: mi'jo, lexemes: [{lexeme: mijo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: digo, lexemes: [{lexeme: decir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: lo, lexeme: lo-que}, {surface: que, lexeme: lo-que}, {surface: pienso, lexemes: [{lexeme: pensar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
+      tokens: [{surface: Yo, lexeme: yo, n: 1, head: 2, rel: nsubj}, {surface: soy, lexemes: [{lexeme: ser, base: true, n: 2}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: sincera, lexemes: [{lexeme: sincero, base: true, n: 3, head: 2, rel: xcomp}, {lexeme: fem}, {lexeme: sg}]}, {surface: mi'jo, lexemes: [{lexeme: mijo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: digo, lexemes: [{lexeme: decir, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: lo, lexeme: lo-que}, {surface: que, lexeme: lo-que}, {surface: pienso, lexemes: [{lexeme: pensar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
       reverse: '[Yo] soy sincera (mi''jo|mi hijo) [y] digo lo que pienso'
   translations:
     en: |-

@@ -573,8 +573,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ella es mi prima.
-      tokens: [{surface: Ella, lexeme: ella}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]},
-        {surface: prima, lexemes: [{lexeme: primo, base: true}, {lexeme: fem}, {lexeme: sg}]}]
+      tokens: [{surface: Ella, lexeme: ella}, {surface: es, lexemes: [{lexeme: ser, base: true, n: 2}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: prima, lexemes: [{lexeme: primo, base: true, n: 4, head: 2, rel: xcomp}, {lexeme: fem}, {lexeme: sg}]}]
       reverse: |-
         Ella es mi prima
         es mi prima
@@ -589,8 +588,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Ellos son mis amigos.
-      tokens: [{surface: Ellos, lexeme: ellos}, {surface: son, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: mis, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {
-              lexeme: pl}]}, {surface: amigos, lexemes: [{lexeme: amigo, base: true}, {lexeme: pl}]}]
+      tokens: [{surface: Ellos, lexeme: ellos}, {surface: son, lexemes: [{lexeme: ser, base: true, n: 2}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: mis, lexemes: [{lexeme: mi, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: amigos, lexemes: [{lexeme: amigo, base: true, n: 4, head: 2, rel: xcomp}, {lexeme: pl}]}]
       reverse: |-
         Ellos son mis amigos
         son mis amigos
@@ -677,8 +675,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Nosotros somos primos.
-      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: somos, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: primos, lexemes: [{lexeme: primo, base: true}, {lexeme: masc},
-            {lexeme: pl}]}]
+      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: somos, lexemes: [{lexeme: ser, base: true, n: 2}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: primos, lexemes: [{lexeme: primo, base: true, n: 3, head: 2, rel: xcomp}, {lexeme: masc}, {lexeme: pl}]}]
       reverse: |-
         Nosotros somos primos
         somos primos
@@ -843,8 +840,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Él es mi amigo.
-      tokens: [{surface: Él, lexeme: él}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]},
-        {surface: amigo, lexemes: [{lexeme: amigo, base: true}, {lexeme: sg}]}]
+      tokens: [{surface: Él, lexeme: él}, {surface: es, lexemes: [{lexeme: ser, base: true, n: 2}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: amigo, lexemes: [{lexeme: amigo, base: true, n: 4, head: 2, rel: xcomp}, {lexeme: sg}]}]
       reverse: |-
         Él es mi amigo
         es mi amigo

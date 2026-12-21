@@ -461,12 +461,12 @@ def test_a_word_written_by_the_next_is_not_guessed(core_cli: CoreCli) -> None:
     assert ("s.cv08.10", "farba") not in made
 
 
-def test_a_noun_said_of_the_subject_keeps_its_number(core_cli: CoreCli) -> None:
-    # sk Ja som brat (s.cf01.3): brat is stated as byť's xcomp, agreeing in number, so the merge
-    # refuses my sme brat; ty si brat is made.
+def test_a_noun_said_of_the_subject_follows_it(core_cli: CoreCli) -> None:
+    # sk Ja som brat (s.cf01.3): brat is stated as byť's xcomp, agreeing in number, so a swapped
+    # subject remakes it (#318, the owner on #453): my sme bratia, never my sme brat.
     made = _sk(core_cli)
     assert made[("s.cf01.3", "ty")].text == "Ty si brat."
-    assert ("s.cf01.3", "my") not in made
+    assert made[("s.cf01.3", "my")].text == "My sme bratia."
 
 
 def test_a_reverse_line_keeps_the_authors_alternatives(core_cli: CoreCli) -> None:
