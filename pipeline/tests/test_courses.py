@@ -272,7 +272,6 @@ EXPECTED_WARNINGS = {
         ("gate.missing", "lexeme:ptcp|after.pos=VERB;base.ends=ω (closed-first)"),
         ("gate.missing", "lexeme:voc.sg|after.class=sigma-name (closed-first)"),
         ("gate.missing", "rule:grc-accent|e-grade (closed-first)"),
-        ("gate.missing", "rule:grc-accent|oxytone (closed-first)"),
         ("gate.missing", "rule:grc-accent|vocative (closed-first)"),
         ("gate.missing", "rule:grc-attic-future|iz (closed-first)"),
         ("gate.missing", "rule:grc-augment|elision (closed-first)"),
