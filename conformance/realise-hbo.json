@@ -15890,6 +15890,582 @@
         }
       },
       "note": "וָאֹמַר wāʾōmar (Dt 1:9): the 1cs wayyiqtol of a I-alef verb is not shortened, its stress not drawn back (JM § 47, 73b; REVIEW). Issue #241."
+    },
+    {
+      "id": "realise/hbo/dagesh-lene/final-kaf",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:melekh",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sg"
+          },
+          {
+            "lexeme": "lexeme:sfx-3ms"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "מַלְךּ+וֹ֫",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-segolate",
+              "branch": "singular"
+            },
+            {
+              "rule": "rule:hbo-dagesh-lene",
+              "branch": "closed"
+            },
+            {
+              "rule": "rule:hbo-stress",
+              "branch": "stress"
+            }
+          ]
+        }
+      },
+      "note": "מַלְכּוֹ malkô (Codex): a final ך made medial takes dagesh lene after the closed syllable (JM § 19; the class BGD holds ך ף). Issue #382."
+    },
+    {
+      "id": "realise/hbo/dagesh-lene/guttural-before-kha",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:impf-1cs"
+          },
+          {
+            "lexeme": "lexeme:shalach",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:yiqtol"
+          },
+          {
+            "lexeme": "lexeme:sfx-2ms"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "אֶ+שְׁלָחֲ+ךָ֫",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-prefix-alef",
+              "branch": "qal"
+            },
+            {
+              "rule": "rule:hbo-heavy-suffix",
+              "branch": "guttural"
+            },
+            {
+              "rule": "rule:hbo-stress",
+              "branch": "stress"
+            }
+          ]
+        }
+      },
+      "note": "אֶשְׁלָחֲךָ: the guttural's hataf (rule:hbo-heavy-suffix|guttural, before dagesh lene) keeps the suffix's kaf spirant (JM § 22b, 69). Issue #382."
+    },
+    {
+      "id": "realise/hbo/perfect/hollow-2mp",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:bo",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:qatal"
+          },
+          {
+            "lexeme": "lexeme:perf-2mp"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "בָא+תֶ֫ם",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress",
+              "branch": "stress"
+            }
+          ]
+        }
+      },
+      "note": "בָּאתֶם bāʾṯem (Codex): a hollow verb before -tem takes its stem before the other consonant endings (perf-h; JM § 80b-c, 78; REVIEW). Issue #388."
+    },
+    {
+      "id": "realise/hbo/perfect/suffix-1cs-3ms",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:shamar",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:qatal"
+          },
+          {
+            "lexeme": "lexeme:perf-1cs"
+          },
+          {
+            "lexeme": "lexeme:sfx-3ms"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "שְׁמַרְ+תִּ֫י+ו",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-dagesh-lene",
+              "branch": "closed"
+            },
+            {
+              "rule": "rule:hbo-stress",
+              "branch": "stress"
+            }
+          ]
+        }
+      },
+      "note": "שְׁמַרְתִּיו: the perfect before an object suffix reduces its first vowel (perf-s; JM § 62, P2; REVIEW). Issue #388."
+    },
+    {
+      "id": "realise/hbo/perfect/suffix-3ms-1cs",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:shalach",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:qatal"
+          },
+          {
+            "lexeme": "lexeme:perf-3ms"
+          },
+          {
+            "lexeme": "lexeme:sfx-1cs"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "שְׁלָחַ֫+נִי",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress",
+              "branch": "stress"
+            },
+            {
+              "rule": "rule:hbo-pretonic",
+              "branch": "lengthening"
+            }
+          ]
+        }
+      },
+      "note": "שְׁלָחַנִי: perf-s, the second vowel lengthened before the stress (JM § 62, P2; REVIEW). Issue #388."
+    },
+    {
+      "id": "realise/hbo/imperative/suffix-o",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:shamar",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:impv"
+          },
+          {
+            "lexeme": "lexeme:ms.verb"
+          },
+          {
+            "lexeme": "lexeme:sfx-1cs"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "שָׁמְרֵ֫+נִי",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress",
+              "branch": "stress"
+            }
+          ]
+        }
+      },
+      "note": "שָׁמְרֵנִי šomrēnî (Ps 16:1): an o imperative's short o before a suffix, the qamets qatan (impv-s; JM § 61; REVIEW). Issue #388."
+    },
+    {
+      "id": "realise/hbo/imperfect/kha-holem",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:impf-3"
+          },
+          {
+            "lexeme": "lexeme:shamar",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:yiqtol"
+          },
+          {
+            "lexeme": "lexeme:sfx-2ms"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "יִ+שְׁמָרְ+ךָ֫",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress",
+              "branch": "stress"
+            },
+            {
+              "rule": "rule:hbo-heavy-suffix",
+              "branch": "qamets"
+            }
+          ]
+        }
+      },
+      "note": "יִשְׁמָרְךָ yišmorḵā (Nu 6:24): the imperfect's holem before -ḵā is qamets qatan (rule:hbo-heavy-suffix|qamets; JM § 61d; REVIEW). Issue #388."
+    },
+    {
+      "id": "realise/hbo/directional/segolate-article",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:ha"
+          },
+          {
+            "lexeme": "lexeme:erets",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sg"
+          },
+          {
+            "lexeme": "lexeme:dir"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "הָ+אָ֫רְץָ+ה",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-article",
+              "branch": "alef"
+            },
+            {
+              "rule": "rule:hbo-article",
+              "branch": "qamets"
+            },
+            {
+              "rule": "rule:hbo-directional",
+              "branch": "ending"
+            },
+            {
+              "rule": "rule:hbo-segolate",
+              "branch": "singular"
+            },
+            {
+              "rule": "rule:hbo-stress",
+              "branch": "stress"
+            }
+          ]
+        }
+      },
+      "note": "הָאָ֫רְצָה hāʾā́rṣâ (Codex): a segolate after the article's qamets is one closed syllable before the directional -â (JM § 93c; REVIEW). Issue #388."
+    },
+    {
+      "id": "realise/hbo/directional/ayim",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:mitsrayim",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:dir"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "מִצְרַ֫יְמָ+ה",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-directional",
+              "branch": "ending"
+            },
+            {
+              "rule": "rule:hbo-stress",
+              "branch": "stress"
+            }
+          ]
+        }
+      },
+      "note": "מִצְרַ֫יְמָה miṣráymâ (Codex): -ayim before the directional -â loses its helping hireq (JM § 93c; REVIEW). Issue #388."
+    },
+    {
+      "id": "realise/hbo/dual/bare",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:yad",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:du"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "יָדַ֫+יִם",
+          "status": "given",
+          "steps": []
+        }
+      },
+      "note": "יָדַ֫יִם yāḏáyim: the dual's -áyim on a noun that stores no dual (JM § 91b; REVIEW). Issue #388."
+    },
+    {
+      "id": "realise/hbo/dual/suffix",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:yad",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:du"
+          },
+          {
+            "lexeme": "lexeme:sfx-3mp"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "יְדֵ+יהֶ֫ם",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress",
+              "branch": "stress"
+            },
+            {
+              "rule": "rule:hbo-reduction",
+              "branch": "propretonic"
+            }
+          ]
+        }
+      },
+      "note": "יְדֵיהֶם: before a suffix the dual takes the plural series on its own stem (JM § 91b, 94; REVIEW). Issue #388."
+    },
+    {
+      "id": "realise/hbo/kemo/suffix-3ms",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:kemo",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sfx-3ms"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "כָמוֹ֫+הוּ",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress",
+              "branch": "stress"
+            }
+          ]
+        }
+      },
+      "note": "כָּמוֹהוּ kāmôhû: כְּמוֹ before a suffix (JM § 103j; REVIEW). Issue #388."
+    },
+    {
+      "id": "realise/hbo/kemo/suffix-1cs",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:kemo",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sfx-1cs"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "כָמוֹ֫+נִי",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress",
+              "branch": "stress"
+            }
+          ]
+        }
+      },
+      "note": "כָּמוֹנִי kāmônî (JM § 103j; REVIEW). Issue #388."
+    },
+    {
+      "id": "realise/hbo/pause/ani",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:ani",
+            "base": true
+          }
+        ],
+        "context": [
+          "pause"
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "אָ֫נִי",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress",
+              "branch": "stress"
+            },
+            {
+              "rule": "rule:hbo-pause",
+              "branch": "retract"
+            },
+            {
+              "rule": "rule:hbo-pause",
+              "branch": "retract"
+            },
+            {
+              "rule": "rule:hbo-pause",
+              "branch": "lengthening"
+            }
+          ]
+        }
+      },
+      "note": "אָ֫נִי ʾā́nî in pause: the hataf the stress is drawn back onto is full, then lengthened (JM § 32c; REVIEW). Issue #388."
+    },
+    {
+      "id": "realise/hbo/pause/geminate-akh",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:im.with",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sfx-2ms"
+          }
+        ],
+        "context": [
+          "pause"
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "עִםָּ֫+ךְ",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-geminate",
+              "branch": "suffix"
+            },
+            {
+              "rule": "rule:hbo-pause",
+              "branch": "akh"
+            }
+          ]
+        }
+      },
+      "note": "עִמָּךְ ʿimmāḵ in pause (JM § 103d, i; REVIEW). Issue #388."
     }
   ]
 }

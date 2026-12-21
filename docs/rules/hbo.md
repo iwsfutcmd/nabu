@@ -765,3 +765,30 @@ conformance/realise-hbo.json; `nabu forms`: 3,649 tokens given, 61 listed (3,648
   (diḇrêhem, ûšəmartem; the segolate rule had stressed the ê), the weqatal's -tî and -tā final (wəšāmartî), a hollow
   verb's -û after its long vowel and the -nâ after -ê- not (qû́mû, yāḇṓʾû, təšûḇếnâ). The readings of #63's lines were
   corrected by hand already; nothing pinned changes. Reading the rules' computed stress instead is not done.
+
+## Forms the rules gave wrong (issue #388, 2026-12-20)
+
+Forms the new gate sentences and #382's review found. Each is a rule or allomorph, general and REVIEW, with a vector
+in conformance/realise-hbo.json; `nabu forms`: 5,896 tokens, 5,774 given, 122 listed, none unaccounted.
+
+- **A hollow perfect before -tem** (the `perf-h` templates): patah, קַמְתֶּם; with a quiescent alef qamets, בָּאתֶם
+  (JM § 80; `perfect/hollow-2mp`).
+- **The perfect with an object suffix** (new `perf-s` templates, which the object suffixes `select` after the
+  imperfect's, infinitive's, participle's and imperative's): the first vowel reduces and the second keeps its stem
+  vowel, שְׁלָחַנִי; III-he 1st and 2nd persons -î-, 3cs -āh, 3cp bare (עָשׂוּנִי); hollow verbs keep their vowel. The 1cs
+  -tî takes the stress before a suffix (an allomorph of `perf-1cs`): שְׁמַרְתִּ֫יו (JM § 62; `perfect/suffix-1cs-3ms`,
+  `perfect/suffix-3ms-1cs`). The 3cp's lengthened -û- before a suffix (שְׁמָרוּהוּ) is not stated yet.
+- **The imperative with a suffix** (`impv-s`): an o-class qal qamets hatuf, שָׁמְרֵנִי; an a-class or III-alef one
+  shewa and qamets, שְׁמָעֵנִי, רְפָאֵנִי (JM § 61; `imperative/suffix-o`).
+- **A holem before -ḵā** (`rule:hbo-heavy-suffix|qamets`): qamets hatuf, יִשְׁמָרְךָ (JM § 61; `imperfect/kha-holem`).
+- **The directional -â on a segolate** (`rule:hbo-segolate`): qamets and a medial shewa, its stress drawn back,
+  הָאָ֫רְצָה; on -ayim, מִצְרַ֫יְמָה (`rule:hbo-directional`; JM § 93; `directional/segolate-article`,
+  `directional/ayim`).
+- **The dual's stress** (`du`): -áyim, יָדַ֫יִם, כַּפַּ֫יִם; never before a suffix, so יְדֵיהֶם keeps the plural
+  construct (`dual/bare`, `dual/suffix`).
+- **כְּמוֹ with a suffix** (`kemo` allomorphs): כָּמוֹהוּ, כָּמוֹנִי (JM § 103j); after -ô the 3ms is -hû and the 1cs
+  -nî unstressed (`kemo/suffix-3ms`, `kemo/suffix-1cs`).
+- **Pause**: a hataf patah at a pausal word's start lengthens to patah before the drawn-back stress, אָ֫נִי
+  (`rule:hbo-pause|retract`; `pause/ani`); a geminate preposition's -ḵā in pause is -āḵ, עִמָּךְ (`pause/geminate-akh`).
+- **Not the rules'**: מַה־ before a word is right where the next word is given (the gate builder's maqaf, #388's
+  comment); ראה's perf-2fp stress is the rules' and the reading came from pointing (#341 reads the rules' stress).

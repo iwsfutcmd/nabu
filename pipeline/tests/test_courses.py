@@ -106,6 +106,12 @@ EXPECTED_WARNINGS = {
         # new host (every word the paradigms take them on is written with them already), pausal
         # and suffix allomorphs the rules do not give or no host the course has takes, and one or
         # two short of their own sentences. Listed on #66.
+        # Allomorphs #388 stated (כָּמוֹהוּ, שְׁמַרְתִּ֫יו, the hollow perfect's -tem): no gate
+        # sentence asks them yet (#242).
+        ("gate.missing", "lexeme:kemo|form=כָמוֹ (closed-first)"),
+        ("gate.missing", "lexeme:kemo|form=כָמוֹ (main)"),
+        ("gate.missing", "lexeme:perf-1cs|form=תִי (main)"),
+        ("gate.missing", "lexeme:sfx-2mp|form=כֶם (main)"),
         ("gate.missing", "lexeme:du|else (closed-first)"),
         ("gate.missing", "lexeme:du|else (main)"),
         ("gate.missing", "lexeme:du|form=ـַ֫יִם (closed-first)"),
