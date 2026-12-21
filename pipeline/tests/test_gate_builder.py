@@ -717,3 +717,69 @@ def test_grc_a_proclitic_or_properispomenon_takes_an_acute_before_an_enclitic(
         [t.get("readings", {}).get("attic") for t in authored[i]["tokens"]]
         for i in ("s.04.13", "s.04.16")
     ]
+
+
+def test_a_spec_word_may_carry_a_context() -> None:
+    """#339 (3): `word~context` gives the token a `context` that `writing.beside` may read."""
+    from nabu import gate_builder as gb
+
+    words = gb.parse_words("oikidion+dir.sg eimi+pres+3sg~existential ego+dat .")
+    assert [w.context for w in words] == [None, "existential", None]
+    assert words[1].lexemes[0] == {"lexeme": "lexeme:eimi", "base": True}
+    with pytest.raises(gb.SpecError):
+        gb.parse_words("eimi+pres+3sg~Existential")
+
+
+GRC_EXISTENTIAL_UNITS = [
+    f"units/{u}.yaml"
+    for u in (
+        "u01-is-it-early",
+        "u02-two-sons",
+        "u03-where-to",
+        "u04-does-he-speak-greek",
+        "u05-wait-for-us",
+        "u06-not-one-woman",
+        "u07-the-sea",
+        "u08-a-rooster",
+        "u09-my-little-house",
+    )
+]
+
+GRC_EXISTENTIAL_SPEC = """\
+author: llm:test@gate-builder
+oikidion+dir.sg eimi+pres+3sg~existential ego+dat . | I have a little house.
+oikidion+dir.sg eimi+pres+3sg ego+dat . | I have a little house.
+"""
+
+
+def test_grc_the_existential_esti_is_accented_wherever_it_stands(
+    core_cli: CoreCli, tmp_path: Path
+) -> None:
+    """#339 (3): ἐστί in the existential sense (there is; ἔστι μοι, I have) is ἔστι wherever it
+    stands (CGCG 24.34 n. 1, 26.10), from a token's `context: existential` through
+    `writing.beside`: u09's own line (s.09.3) is written as the builder writes it. Without the
+    context the enclitic ἐστι is written by its neighbours."""
+    from nabu import gate_builder as gb
+    from nabu.atoms import report, scheme_relations
+    from nabu.gates_cli import _compile  # pyright: ignore[reportPrivateUsage]
+
+    course = trimmed_copy("grc", tmp_path, GRC_EXISTENTIAL_UNITS, audio=False, cli=core_cli)
+    _, c = _compile(course, core_cli, PROFILES)
+    assert c.tokens is not None and c.lang is not None
+    atoms = c.atoms or report("grc", c.tokens, c.units, c.lexicon, core_cli, *scheme_relations())
+    src = gb.read_course(course, c, PROFILES)
+    words = gb.Words(core_cli, c.lang, PROFILES, src)
+    res = gb.build(
+        gb.parse_spec(GRC_EXISTENTIAL_SPEC), src, words, gb.placing(c, atoms), c.lang, None
+    )
+    assert not res.refused, res.refused
+    forms = [b.sentence["forms"]["grc-Grek/polytonic"] for b in res.built]
+    authored = {
+        str(s["id"]): s["forms"]["grc-Grek/polytonic"]
+        for s in _sentences(course / GRC_EXISTENTIAL_UNITS[-1])
+    }
+    assert forms[0]["text"] == authored["s.09.3"]["text"] == "οἰκίδιον ἔστι μοι."
+    assert forms[0]["tokens"][1]["context"] == "existential"
+    assert forms[0]["tokens"][1]["readings"]["attic"] == "ἔστῐ"
+    assert "ἔστι" not in forms[1]["text"]
+    assert "context" not in forms[1]["tokens"][1]

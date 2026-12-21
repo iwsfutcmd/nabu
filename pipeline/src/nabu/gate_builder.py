@@ -22,7 +22,9 @@ A spec file (UTF-8 text) holds header lines and sentence lines:
     + words                    # another wording the sentence's reverse takes
 
 A word is its lexemes joined by `+`, the base first, each `id` or `id@Feat=Val,Feat=Val` (values
-the token chooses there). Punctuation (`. , ; : ? ! ¿ ¡` and quotes or brackets) stands apart or
+the token chooses there), and may end in `~context`: the token's `context`, a sense the profile's
+`writing.beside` may read (grc's existential ἔστι: `eimi+pres+3sg~existential`). Punctuation
+(`. , ; : ? ! ¿ ¡` and quotes or brackets) stands apart or
 at a word's start or end, as the spec's marks: each orthography writes them by its profile's
 `writing` (none given: the mark itself). With no closing mark the sentence ends with `?` or `!`
 where its English does, else `.`. Tags: `addressee=sg`, `speaker=f`, `address=polite` (persons),
@@ -104,6 +106,9 @@ class Word:
     #: The spec's marks before and after it.
     opening: str = ""
     closing: str = ""
+    #: The token's `context` (`word~context`): a sense `writing.beside` may read (grc's
+    #: existential ἔστι), written on the token.
+    context: str | None = None
 
 
 @dataclass
@@ -157,7 +162,17 @@ def parse_words(text: str) -> list[Word]:
             else:
                 pending += piece
             continue
-        words.append(Word(parse_lexemes(core), opening=pending + before, closing=after))
+        core, tilde, context = core.partition("~")
+        if tilde and not re.fullmatch(r"[a-z][a-z-]*", context):
+            raise SpecError(f"a word's context is lower-case letters and hyphens: {piece!r}")
+        words.append(
+            Word(
+                parse_lexemes(core),
+                opening=pending + before,
+                closing=after,
+                context=context or None,
+            )
+        )
         pending = ""
     if pending:
         if not words:
@@ -1245,6 +1260,8 @@ class Words:
         def holds(e: BesideWriting, i: int, enclitic: Sequence[bool]) -> bool:
             if e.enclitic is not None and e.enclitic != enclitic[i]:
                 return False
+            if e.context is not None and e.context != words[i].context:
+                return False
             if e.matches is not None and not _matches(e.matches, alone[i]):
                 return False
             for side, j in ((e.previous, i - 1), (e.next, i + 1)):
@@ -1590,7 +1607,8 @@ def build(
             written = assemble(profile, ws, [str(t.by_orth[orth]["surface"]) for t in ts_here])
             locale = case_locale(profile)
             cased: list[dict[str, Any]] = []
-            for t, s, c, tail, binds in zip(
+            for w, t, s, c, tail, binds in zip(
+                ws,
                 ts_here,
                 written.surfaces,
                 written.capitalised,
@@ -1600,6 +1618,8 @@ def build(
             ):
                 one = _cased_token(t.by_orth[orth], s, c, tail, locale)
                 words.bound_readings(orth, one, tail + binds, t.key)
+                if w.context is not None:
+                    one["context"] = w.context
                 cased.append(one)
             toks = FlowList(flow(x) for x in cased)
             keep = orth in course.keeps_marks

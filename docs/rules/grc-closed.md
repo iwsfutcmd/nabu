@@ -53,7 +53,7 @@ The generator writes the sentence's accents as editions do (CGCG §24.33-24.39):
 word; an enclitic (εἰμί's and φημί's present but εἶ, με, μου, μοι, σε, σου, σοι, τις, γε) unaccented after an
 oxytone, a perispomenon or a paroxytone (a two-syllable enclitic after a paroxytone keeps its accent), adding an
 acute to a proparoxytone or properispomenon host or to a proclitic; ἔστι(ν) first in its clause and after οὐκ, μή,
-καί, ἀλλά, εἰ (§24.34 n. 1; the existential ἔστι μοι is written so in its spec); the movable ν before a vowel or a
+καί, ἀλλά, εἰ (§24.34 n. 1), and the existential ἔστι wherever it stands (§26.10: a token's `context: existential`, #339); the movable ν before a vowel or a
 pause, and both ways in the accept set; οὐ, οὐκ, οὐχ, οὔ and ἐκ, ἐξ by the next word.
 These are the choices the polytonic profile's `writing.beside` makes for the gate builder, and authored lines
 follow them too (#310, 2026-12-20; REVIEW): a two-syllable enclitic is cited as core spells it (ἐσμέν, ἐστέ) and

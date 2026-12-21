@@ -3520,7 +3520,7 @@ export interface SourceToken {
    */
   readonly vocalized?: string;
   /**
-   * A context that changes how the word is said but not how it is written or what it is (ADR 0135), as the source's accents encode it where the course's text leaves them out: Biblical Hebrew `pause` (a clause's last word, its stress moved: ʾānṓḵî) and `nesiga` (stress drawn back before a stressed syllable: qā́rāʾ láylâ). Words in different contexts may read differently; the reading check compares each context apart.
+   * A context that changes how the word is said but not how it is written or what it is (ADR 0135), as the source's accents encode it where the course's text leaves them out: Biblical Hebrew `pause` (a clause's last word, its stress moved: ʾānṓḵî) and `nesiga` (stress drawn back before a stressed syllable: qā́rāʾ láylâ). Words in different contexts may read differently; the reading check compares each context apart. A profile's `writing.beside` may read it where a sense changes how the word is written beside its neighbours: grc `existential` (ἔστι, there is: CGCG 24.34 n. 1; #339).
    */
   readonly context?: string;
   /**
@@ -7566,6 +7566,10 @@ export interface BesideWriting {
    * A regular expression the word's own spelling matches (searched; the word and the pattern both decomposed, NFD: a mark stands apart from its letter).
    */
   readonly matches?: string;
+  /**
+   * The word's token carries this `context` (a course token's, or a gate spec word's `~context`): a sense that changes how the word is written beside its neighbours (grc's existential ἔστι, there is: CGCG 24.34 n. 1, 26.10; the owner, 2026-12-20, #339).
+   */
+  readonly context?: string;
   readonly previous?: BesideWord;
   readonly next?: BesideWord;
 }
