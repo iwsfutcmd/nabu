@@ -569,7 +569,8 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
   (`reflexive`) bound where `swapsAt` looks for a pronoun a subject swap would bind (ADR 0171, 2026-12-17).
   A `postpositive` lexeme (grc μέν, δέ) leans on the word before it: a variant never leaves that word out.
   A role's `controller` (ADR 0187) reads its `has`, `lacks`, `needs` and `agrees` off its head's dependent by that
-  relation, else off the head (sk's predicate noun reads its subject: a polite vy, Polite=Form, takes a singular).
+  relation, else off the head (sk's predicate noun reads its subject: a polite vy, Polite=Form, takes a singular). With
+  `required: true` a head its conditions hold of must have that dependent (ADR 0188: sk ja som bola, never ja bola).
 - Clitic slots (ADR 0166): a slot is a feature a clitic brings (UD layered: `Person[psor]`, `Person[obj]`), never a key
   of its own; a clitic may have `pos` and `realises` both, read by the merge alone. A clitic's join (=) is a word edge.
 

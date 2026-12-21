@@ -7542,6 +7542,7 @@ class OrItem(BaseModel):
     complete: Literal[True] | None = None
     rel: UdRelation | None = None
     controller: UdRelation | None = None
+    required: Literal[True] | None = None
     agrees: Annotated[list[Agree] | None, Field(min_length=1)] = None
     semantic: Slug | None = None
     notSemantic: Slug | None = None
@@ -7622,6 +7623,12 @@ class MergeOn(BaseModel):
         UdRelation | None,
         Field(
             description="In a phrase, with `rel`: the relation of its head's dependent whose phrase its `has`, `lacks`, `needs` and `agrees` are read off, in place of its head's (ADR 0187, Proposed: UD's controlled subject, an `xcomp` said of its head's `nsubj`; sk's predicate noun takes its subject's number, never the verb's, so a polite vy, Polite=Form, takes a singular: vy ste brat). Where the head has no such dependent (a subject left out), they are read off its head, which marks the dependent's values."
+        ),
+    ] = None
+    required: Annotated[
+        Literal[True] | None,
+        Field(
+            description="In a phrase, with `rel` and `controller`: a head these conditions hold of, read with its dependent by `controller`, must have a word by this relation (ADR 0188, Proposed: sk's -l form with a first or second person subject takes its auxiliary, ja som bola, never ja bola; a third person none). As a verb frame's `required` slot, but asked by what the head and its subject are, not by the head's lexeme. Says nothing where the head has no dependent by `controller` (a subject left out)."
         ),
     ] = None
     agrees: Annotated[

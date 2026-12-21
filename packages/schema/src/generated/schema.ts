@@ -3018,6 +3018,7 @@ export interface MergeOn {
     readonly complete?: true;
     readonly rel?: UdRelation;
     readonly controller?: UdRelation;
+    readonly required?: true;
     /**
      * @minItems 1
      */
@@ -3044,6 +3045,10 @@ export interface MergeOn {
    * A Universal Dependencies relation, with its subtype where it has one: det, case, nsubj, obl, nmod:poss.
    */
   readonly controller?: string;
+  /**
+   * In a phrase, with `rel` and `controller`: a head these conditions hold of, read with its dependent by `controller`, must have a word by this relation (ADR 0188, Proposed: sk's -l form with a first or second person subject takes its auxiliary, ja som bola, never ja bola; a third person none). As a verb frame's `required` slot, but asked by what the head and its subject are, not by the head's lexeme. Says nothing where the head has no dependent by `controller` (a subject left out).
+   */
+  readonly required?: true;
   /**
    * In a phrase, features it has as its host's phrase has them (agreement: arb's adjective takes its noun's gender, number, case and definiteness). The lexemes that bring them are found as a word's are (`mergeFor`); one its token lists must be among them.
    *
