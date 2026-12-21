@@ -209,6 +209,44 @@ def test_a_course_writing_its_points_builds_pointed_words_and_a_plain_reverse(
     assert all(t.get("readings", {}).get("tiberian") != "x" for t in out["tokens"])
 
 
+def test_hbo_doubles_the_letter_after_mah_but_leaves_other_edges_to_the_course(
+    core_cli: CoreCli, tmp_path: Path
+) -> None:
+    """Issue #436: after mah- the next word's first letter is doubled (JM 18i), a variation of the
+    vocalized layer the text is written in, unless it is a yod with shewa or a guttural."""
+    from nabu import gate_builder as gb
+    from nabu.gates_cli import _compile  # pyright: ignore[reportPrivateUsage]
+
+    course = trimmed_copy("hbo", tmp_path, HBO_UNITS, audio=False, cli=core_cli)
+    _, c = _compile(course, core_cli, PROFILES)
+    assert c.lang is not None
+    src = gb.read_course(course, c, PROFILES)
+    words = gb.Words(core_cli, c.lang, PROFILES, src)
+    orth = "hbo-Hebr/tiberian"
+
+    def written(chain: str) -> str:
+        spec = gb.parse_spec(
+            f"author: llm:test@gate-builder\nunit: u03-where-are-you\n{chain} . | Test.\n"
+        )
+        row = spec[0].words
+        tokens = [t for w in row if (t := words.word(w)[0]) is not None]
+        assert len(tokens) == len(row)
+        words.sandhi(row, tokens)
+        return assemble(PROFILES[orth], row, [str(t.by_orth[orth]["surface"]) for t in tokens]).text
+
+    mah = "\u05de\u05b7\u05d4\u05be"
+    # shem+sfx-3ms: a shin; yom: a yod with a full vowel; ishah: a guttural; then no mah before it.
+    assert (
+        written("mah shem+sg+sfx-3ms") == mah + "\u05e9\u05b0\u05bc\u05c1\u05de\u05d5\u05b9\u05c3"
+    )
+    assert written("mah yom+sg") == mah + "\u05d9\u05bc\u05d5\u05b9\u05dd\u05c3"
+    assert written("mah ishah+sg") == mah + "\u05d0\u05b4\u05e9\u05b8\u05bc\u05c1\u05d4\u05c3"
+    assert (
+        written("ishah+sg yom+sg")
+        == "\u05d0\u05b4\u05e9\u05b8\u05bc\u05c1\u05d4 \u05d9\u05d5\u05b9\u05dd\u05c3"
+    )
+
+
 def test_hbo_reverse_is_the_text_s_letters_and_a_bound_reading_follows_the_maqaf(
     core_cli: CoreCli, tmp_path: Path
 ) -> None:

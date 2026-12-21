@@ -843,3 +843,12 @@ OpenScriptures' WLC): the rules gave 562 as the Codex writes them, and now give 
   (§ 96Ce). It replaces the stems stored on מִקְנֶה and מַרְאֶה; their -ehā with yod (מִקְנֶיהָ, מַרְאֶיהָ) stays stored.
 - **The construct** (`rule:hbo-construct`, branch eh) is -ēh: שְׂדֵה, מַעֲשֵׂה, מַטֵּה.
 - **Not the rule's:** שֶׂה (שְׂיֵהוּ, שֵׂיוֹ), -āw beside -ēhû (מִשְׁתָּיו, מַרְאָיו), plene before other suffixes (מַחֲנֵיכֶם).
+
+## The letter after מַה־ (#436; 2026-12-21)
+
+Not a rule of the word but of its neighbour, so the profile says it (profiles/hbo-Hebr.tiberian.yaml `writing.beside`;
+JM § 18i, 37c; REVIEW): after מַה, joined by a maqaf, the next letter is doubled (מַה־זֹּאת, מַה־שְּׁמָהּ), but not a guttural or a
+yod with shewa (מַה־יְדַבֵּר). The Codex doubles 212 of the 224 letters that can be. The gate builder writes it; מְלָאכָה no
+longer stores a stem doubled for it. Whether a begadkefat loses its dagesh after another word ending in a vowel depends on
+the accents (6,796 do, 10,301 do not), which the course does not write, so the composer still takes both from the course's
+own lines.
