@@ -201,7 +201,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Čítal by som.
-      tokens: [{surface: Čítal, lexemes: [{lexeme: čítať, base: true}, {lexeme: pst.m}]}, {surface: by, lexemes: [{lexeme: by, base: true}, {lexeme: cnd}]}, {surface: som, lexemes: [{lexeme: byť, base: true},
+      tokens: [{surface: Čítal, lexemes: [{lexeme: čítať, base: true, n: 1}, {lexeme: pst.m}]}, {surface: by, lexemes: [{lexeme: by, base: true}, {lexeme: cnd}]}, {surface: som, lexemes: [{lexeme: byť, base: true, n: 3, head: 1, rel: aux},
             {lexeme: pres}, {lexeme: 1sg}]}]
       reverse: Čítal by som
   translations:
@@ -219,7 +219,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Chcela by som ísť domov.
-      tokens: [{surface: Chcela, lexemes: [{lexeme: chcieť, base: true}, {lexeme: pst.f}]}, {surface: by, lexemes: [{lexeme: by, base: true}, {lexeme: cnd}]}, {surface: som, lexemes: [{lexeme: byť, base: true},
+      tokens: [{surface: Chcela, lexemes: [{lexeme: chcieť, base: true, n: 1}, {lexeme: pst.f}]}, {surface: by, lexemes: [{lexeme: by, base: true}, {lexeme: cnd}]}, {surface: som, lexemes: [{lexeme: byť, base: true, n: 3, head: 1, rel: aux},
             {lexeme: pres}, {lexeme: 1sg}]}, {surface: ísť, lexemes: [{lexeme: ísť, base: true}, {lexeme: inf}]}, {surface: domov, lexeme: domov}]
       reverse: Chcela by som ísť domov
   translations:
@@ -238,7 +238,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Mohli by ste písať?
-      tokens: [{surface: Mohli, lexemes: [{lexeme: môcť, base: true}, {lexeme: pst.pl}]}, {surface: by, lexemes: [{lexeme: by, base: true}, {lexeme: cnd}]}, {surface: ste, lexemes: [{lexeme: byť, base: true},
+      tokens: [{surface: Mohli, lexemes: [{lexeme: môcť, base: true, n: 1}, {lexeme: pst.pl}]}, {surface: by, lexemes: [{lexeme: by, base: true}, {lexeme: cnd}]}, {surface: ste, lexemes: [{lexeme: byť, base: true, n: 3, head: 1, rel: aux},
             {lexeme: pres}, {lexeme: 2pl}]}, {surface: písať, lexemes: [{lexeme: písať, base: true}, {lexeme: inf}]}]
       reverse: Mohli by ste písať
   translations:
@@ -256,9 +256,9 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Keby som bol doma, čítal by som.
-      tokens: [{surface: Keby, lexeme: keby}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: bol, lexemes: [{lexeme: byť, base: true}, {lexeme: pst.m}]},
-        {surface: doma, lexeme: doma}, {surface: čítal, lexemes: [{lexeme: čítať, base: true}, {lexeme: pst.m}]}, {surface: by, lexemes: [{lexeme: by, base: true}, {lexeme: cnd}]}, {surface: som, lexemes: [
-            {lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
+      tokens: [{surface: Keby, lexeme: keby}, {surface: som, lexemes: [{lexeme: byť, base: true, n: 2, head: 3, rel: aux}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: bol, lexemes: [{lexeme: byť, base: true, n: 3}, {lexeme: pst.m}]},
+        {surface: doma, lexeme: doma}, {surface: čítal, lexemes: [{lexeme: čítať, base: true, n: 5}, {lexeme: pst.m}]}, {surface: by, lexemes: [{lexeme: by, base: true}, {lexeme: cnd}]}, {surface: som, lexemes: [
+            {lexeme: byť, base: true, n: 7, head: 5, rel: aux}, {lexeme: pres}, {lexeme: 1sg}]}]
       reverse: Keby som bol doma čítal by som
   translations:
     en: |-
@@ -373,7 +373,7 @@ sentences:
     sk-Latn/standard:
       text: Idem do mesta, aby som videl brata.
       tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: do, lexeme: do}, {surface: mesta, lexemes: [{lexeme: mesto, base: true}, {lexeme: gen.sg}]},
-        {surface: aby, lexeme: aby}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: videl, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pst.m}]}, {surface: brata,
+        {surface: aby, lexeme: aby}, {surface: som, lexemes: [{lexeme: byť, base: true, n: 5, head: 6, rel: aux}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: videl, lexemes: [{lexeme: vidieť, base: true, n: 6}, {lexeme: pst.m}]}, {surface: brata,
           lexemes: [{lexeme: brat, base: true}, {lexeme: acc.sg}]}]
       reverse: Idem do mesta aby som videl brata
   translations:
@@ -391,8 +391,8 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Čítala by som, keby som mala knihu.
-      tokens: [{surface: Čítala, lexemes: [{lexeme: čítať, base: true}, {lexeme: pst.f}]}, {surface: by, lexemes: [{lexeme: by, base: true}, {lexeme: cnd}]}, {surface: som, lexemes: [{lexeme: byť, base: true},
-            {lexeme: pres}, {lexeme: 1sg}]}, {surface: keby, lexeme: keby}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mala, lexemes: [{lexeme: mať, base: true},
+      tokens: [{surface: Čítala, lexemes: [{lexeme: čítať, base: true, n: 1}, {lexeme: pst.f}]}, {surface: by, lexemes: [{lexeme: by, base: true}, {lexeme: cnd}]}, {surface: som, lexemes: [{lexeme: byť, base: true, n: 3, head: 1, rel: aux},
+            {lexeme: pres}, {lexeme: 1sg}]}, {surface: keby, lexeme: keby}, {surface: som, lexemes: [{lexeme: byť, base: true, n: 5, head: 6, rel: aux}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mala, lexemes: [{lexeme: mať, base: true, n: 6},
             {lexeme: pst.f}]}, {surface: knihu, lexemes: [{lexeme: kniha, base: true}, {lexeme: acc.sg}]}]
       reverse: Čítala by som keby som mala knihu
   translations:
