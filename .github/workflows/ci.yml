@@ -40,6 +40,11 @@ jobs:
       code: ${{ steps.diff.outputs.code || 'true' }}
       pipeline: ${{ steps.diff.outputs.pipeline || 'true' }}
       core: ${{ steps.diff.outputs.core || 'true' }}
+      covered_by: ${{ steps.diff.outputs.covered_by }}
+    permissions:
+      contents: read
+      # The stacks API, to find this pull request's stack and its top.
+      pull-requests: read
     steps:
       # Every commit's trees but no file contents: enough for the names of the changed files.
       - name: Checkout (history, no file contents)
@@ -67,6 +72,9 @@ jobs:
           EVENT: ${{ github.event_name }}
           BASE: ${{ github.event.pull_request.base.sha }}
           HEAD: ${{ github.event.pull_request.head.sha }}
+          PR: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
         run: .github/scripts/ci-changes.sh
 
   checks:
@@ -500,7 +508,8 @@ jobs:
           retention-days: 14
 
   # The one check branch protection requires: green only when every job above is, or was skipped because
-  # `changes` said the change cannot move it, so jobs can be renamed, sharded or added without touching the
+  # `changes` said the change cannot move it (on a pull request below its stack's top, everything is: the
+  # top's run tests it), so jobs can be renamed, sharded or added without touching the
   # repository's settings.
   #
   # A pull request's push cancels its running CI (concurrency, above), and a stack's merges push often. A run
@@ -546,6 +555,11 @@ jobs:
           NEEDS: ${{ toJSON(needs) }}
         run: |
           test "$FAILED" = false
+          covered_by=$(jq -r '.changes.outputs.covered_by // ""' <<<"$NEEDS")
+          if [ -n "$covered_by" ]; then
+            echo "::notice title=Covered by #$covered_by::The top of this pull request's stack contains its head; that pull request's CI tests it, and main's push runs everything."
+            exit 0
+          fi
           if [ "$(jq -r .changes.outputs.code <<<"$NEEDS")" = false ]; then
             echo "Prose only: nothing to build or test."
             exit 0
