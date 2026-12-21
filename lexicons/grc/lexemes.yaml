@@ -1747,13 +1747,17 @@ lexemes:
   - {feats: {Case: 'Acc,Nom,Voc', Gender: Neut, Number: Sing}, form: τῐ́, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}  # CGCG 7.24: the neuter nominative and accusative, as the indefinite's τι
 - id: lexeme:tis.indef
   pos: PRON
+  classes: [third]
   enclitic: true
   feats: {Person: '3', PronType: Ind}
   gloss: {en: 'someone, something; a, some (never first; it leans on the word before)'}
   notes: {en: 'τις, τι is τίς, τί without its accent: εἴ τι, "if anything".'}
-  form: τῐς
+  form: τῐ̀ς
   forms:
-  - {feats: {Case: 'Acc,Nom,Voc', Gender: Neut, Number: Sing}, form: τῐ, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  - {feats: {Case: 'Acc,Dat,Gen', Number: Sing}, stem: τῐ̀ν, status: listed, statement: {author: 'llm:claude@grc-tis-339', status: draft}}  # REVIEW: CGCG 7.24, τινός (#339)
+  - {feats: {Number: Plur}, stem: τῐ̀ν, status: listed, statement: {author: 'llm:claude@grc-tis-339', status: draft}}  # REVIEW: CGCG 7.24, τινές
+  - {feats: {Case: 'Acc,Nom', Gender: Neut, Number: Plur}, form: τῐνᾰ̀, status: listed, statement: {author: 'llm:claude@grc-tis-339', status: draft}}  # REVIEW: CGCG 7.24, the neuter plural τινά
+  - {feats: {Case: 'Acc,Nom,Voc', Gender: Neut, Number: Sing}, form: τῐ̀, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
 - id: lexeme:treis
   pos: NUM
   feats: {NumType: Card}

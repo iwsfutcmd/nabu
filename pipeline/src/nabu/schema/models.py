@@ -738,29 +738,6 @@ type RegisterId = Annotated[
 type Where = Annotated[list[UdFeatures], Field(min_length=2)]
 
 
-class Drop1(BaseModel):
-    """
-    In a phrase, the word may be left out where its host still marks one of its values (pro-drop: chg's subject pronoun beside a verb or a copula that says its person, Schluessel 2018 S 4.3.3; never beside a predicate that marks nothing: män bay). Read by core `phraseVariants`, the accept sets' variants. With `where`, only where the word has those values, or those of one of a list of them (mr: a personal pronoun, or the distal तो, ती, ते, Dhongade & Wali 2009 §3.2.1.3, §6.4; never the proximal हा, which says this one); with `at`, only where it stands on that side of its host (bar: du and es after their verb, whose -sch and -ts say the person, Weiß 1998 pp. 116–133; never i, er, sie, and never a du before its verb, which would be topic drop, pp. 58–60); with `notBefore`, never where the word after it has all the values of one of them (sk: never before the reflexive sa or si or the conditional's by, which stand second and would open the clause: ja sa volám, never sa volám; on by chcel, never by chcel).
-    """
-
-    model_config = ConfigDict(
-        extra="forbid",
-        frozen=True,
-    )
-    where: UdFeatures | Where | None = None
-    at: Literal["before", "after"] | None = None
-    notBefore: Annotated[list[UdFeatures] | None, Field(min_length=1)] = None
-
-
-type Drop = Annotated[
-    Literal[True] | Drop1,
-    Field(
-        description="In a phrase, the word may be left out where its host still marks one of its values (pro-drop: chg's subject pronoun beside a verb or a copula that says its person, Schluessel 2018 S 4.3.3; never beside a predicate that marks nothing: män bay). Read by core `phraseVariants`, the accept sets' variants. With `where`, only where the word has those values, or those of one of a list of them (mr: a personal pronoun, or the distal तो, ती, ते, Dhongade & Wali 2009 §3.2.1.3, §6.4; never the proximal हा, which says this one); with `at`, only where it stands on that side of its host (bar: du and es after their verb, whose -sch and -ts say the person, Weiß 1998 pp. 116–133; never i, er, sie, and never a du before its verb, which would be topic drop, pp. 58–60); with `notBefore`, never where the word after it has all the values of one of them (sk: never before the reflexive sa or si or the conditional's by, which stand second and would open the clause: ja sa volám, never sa volám; on by chcel, never by chcel).",
-        title="Drop",
-    ),
-]
-
-
 type MarksAdditionalProperty = Annotated[
     str, Field(pattern="^[A-Z][A-Za-z0-9]*(\\[[a-z0-9]+\\])?$")
 ]
@@ -1932,6 +1909,13 @@ class Prosody(BaseModel):
     ] = None
     acute: Annotated[str, Field(description="The acute's mark.", min_length=1)]
     circumflex: Annotated[str, Field(description="The circumflex's mark.", min_length=1)]
+    grave: Annotated[
+        str | None,
+        Field(
+            description="The mark of an accent a word takes only where the sentence calls for it (Greek: an enclitic's, CGCG 24.33-24.39). No accent rule counts it as an accent; an oxytone accent moves it, as its acute, to a new last syllable (τῐ̀ς, τῐνὸς).",
+            min_length=1,
+        ),
+    ] = None
     limit: Annotated[
         str | None,
         Field(
@@ -5235,142 +5219,25 @@ type CourseNames = Annotated[
 ]
 
 
-class OrItem(BaseModel):
-    model_config = ConfigDict(
-        extra="forbid",
-        frozen=True,
-    )
-    pos: Annotated[list[PartOfSpeech] | None, Field(min_length=1)] = None
-    has: UdFeatures | None = None
-    needs: Annotated[list[str] | None, Field(min_length=1)] = None
-    lacks: Annotated[list[str] | None, Field(min_length=1)] = None
-    complete: Literal[True] | None = None
-    rel: UdRelation | None = None
-    agrees: Annotated[list[Agree] | None, Field(min_length=1)] = None
-    semantic: Slug | None = None
-    notSemantic: Slug | None = None
-    as_: Annotated[UdFeatures | None, Field(alias="as")] = None
-    listed: Literal["classifiers"] | None = None
-    brings: Annotated[list[Bring] | None, Field(min_length=1)] = None
-    marks: Marks | None = None
-    marksOnly: MarksOnly | None = None
-    drop: Drop | None = None
-    unmarked: Unmarked | None = None
-    stored: bool | None = None
-
-
-class MergeOn(BaseModel):
+class DropBefore1(BaseModel):
     """
-    What it merges onto (ADR 0158, amended 2026-12-01): the part of speech of the word's base, and what the finished word has of the base and the other lexemes (es -o on a finite indicative present verb), whatever order they were added in. A word is its base and a set of lexemes; each side is written in an order derived from these conditions (a lexeme stands outside those that bring a value its conditions mention) and `outside`. Read of a word's lexemes (a lexicon entry's `on`) and of a phrase's words (language.yaml `phrase`, with `rel`): one merge (ADR 0158 carried to phrases).
+    Of a `drop`'s `notBefore`, what the word after it has: its values (UD features, all of them), or its Universal Dependencies relation to its own head (`rel`, as its token states it). sk: {Reflex: 'Yes'} for sa and si, {rel: aux} for the past auxiliary som, si, sme, ste, whose values are the copula's (#251).
     """
 
     model_config = ConfigDict(
         extra="forbid",
         frozen=True,
     )
-    pos: Annotated[list[PartOfSpeech] | None, Field(min_length=1)] = None
-    has: Annotated[
-        UdFeatures | None,
-        Field(
-            description="Values the word ends up with from its base or its other lexemes (hbo's perfect endings onto Aspect=Perf). Another value is an error; none yet, the word still needs it."
-        ),
-    ] = None
-    needs: Annotated[
-        list[str] | None,
-        Field(
-            description="Features the word ends up with some value for, from its base or its other lexemes, whatever the value (arb's mood with a number ending: needs Number). None yet, the word still needs it.",
-            min_length=1,
-        ),
-    ] = None
-    lacks: Annotated[
-        list[str] | None,
-        Field(
-            description="Features no other lexeme of the word brings, nor its base has: what it excludes (hbo's perfect endings, Aspect=Perf with no Tense: never with the wayyiqtol, which brings Tense=Past); or a lexeme (`lexeme:` and its id, as in `outside`) the word must not have (chg's -dur never with -mu: S 4.2).",
-            min_length=1,
-        ),
-    ] = None
-    stored: Annotated[
-        bool | None,
-        Field(
-            description="true: merges only onto a base that stores a form for the word naming what it brings (a listed or pinned form or stem whose values the finished word has and which names every feature this lexeme brings: ADR 0145's blocking), which the word then is (arb's broken plural, a zero for kutub); false: only onto one that stores none (arb's sound plurals, never *kitābūna beside kutub). A listed form counts only with blocking on: a learner regularising takes the sound plural."
-        ),
-    ] = None
-    complete: Annotated[
-        Literal[True] | None,
-        Field(
-            description="Belongs only to a complete word: every requirement met by the word, this lexeme's own values counted (arb's pronoun suffixes onto ʾaktubu, never onto ʾaktub-; the possessive brings the construct state a noun requires; a proclitic onto a whole word). It stands outside every lexeme that brings what the word requires."
-        ),
-    ] = None
-    outside: Annotated[
-        list[OutsideItem] | None,
-        Field(
-            description="Lexemes (`lexeme:` ids) or features (every lexeme that brings one) it is written outside of, on its side of the base, where its conditions do not settle it (chg's case outside the plural and the possessive: stem + plural + possessive + case, Schluessel 3.4). Stated, it wins over what the other's conditions would derive.",
-            min_length=1,
-        ),
-    ] = None
-    or_: Annotated[
-        list[OrItem] | None,
-        Field(
-            alias="or",
-            description="Other hosts it merges onto, each with its own conditions, on the same side (`at`): it merges where `on` itself or any of these holds. apc's -e onto an adjective or a noun, or onto a verb only as a participle (`{pos: [VERB], has: {Aspect: Part}}`).",
-            min_length=1,
-        ),
-    ] = None
-    rel: Annotated[
-        UdRelation | None,
-        Field(
-            description="In a phrase (ADR 0158 carried to phrases), the relation it merges onto its head by (a token's `rel`): the host is then that word's phrase, read as a word's values are, and these conditions are read off it. Without it, the host is the word of its base."
-        ),
-    ] = None
-    agrees: Annotated[
-        list[Agree] | None,
-        Field(
-            description="In a phrase, features it has as its host's phrase has them (agreement: arb's adjective takes its noun's gender, number, case and definiteness). The lexemes that bring them are found as a word's are (`mergeFor`); one its token lists must be among them.",
-            min_length=1,
-        ),
-    ] = None
-    semantic: Annotated[
-        Slug | None,
-        Field(
-            description="In a phrase, only a word whose own base is of this semantic class (its lexicon `semantic`, language.yaml `semanticClasses`, ADR 0186): read off the word that merges, never its host (the owner on #453, 2026-12-20: es familia and sk rodina, nouns of the semantic class `group`, keep their own number as a predicate). Another word is refused this host."
-        ),
-    ] = None
-    notSemantic: Annotated[
-        Slug | None,
-        Field(
-            description="In a phrase, only a word whose own base is not of this semantic class (`semantic`, the other way): sk's predicate noun takes its subject's number unless it is a group noun (sme bratia, but sme rodina)."
-        ),
-    ] = None
-    listed: Annotated[
-        Literal["classifiers"] | None,
-        Field(
-            description="In a phrase, the host's base lists this word's base under this key of its lexicon entry (government by lexeme, the owner on #97: a yue classifier merges onto a noun that lists it under `classifiers`). Another word is refused."
-        ),
-    ] = None
-    as_: Annotated[
-        UdFeatures | None,
-        Field(
-            alias="as",
-            description="In a phrase, values it has on this host (government: arb's owner is genitive; a plural that names no person takes a feminine singular adjective).",
-        ),
-    ] = None
-    brings: Annotated[
-        list[Bring] | None,
-        Field(
-            description="Features whose value it brings onto its host's phrase, its own phrase's value (a word) or its own (a lexeme): arb's owner, word or pronoun suffix, brings its definiteness onto the construct. What a phrase is brought stands outside its head word's own value.",
-            min_length=1,
-        ),
-    ] = None
-    marks: Marks | None = None
-    marksOnly: MarksOnly | None = None
-    drop: Drop | None = None
-    unmarked: Unmarked | None = None
-    at: Annotated[
-        Literal["before", "after"] | None,
-        Field(
-            description="Which side of its base it stands (a prefix or proclitic before, a suffix, ending or zero morpheme after): merged on the other side it is an error."
-        ),
-    ] = None
+    rel: UdRelation
+
+
+type DropBefore = Annotated[
+    UdFeatures | DropBefore1,
+    Field(
+        description="Of a `drop`'s `notBefore`, what the word after it has: its values (UD features, all of them), or its Universal Dependencies relation to its own head (`rel`, as its token states it). sk: {Reflex: 'Yes'} for sa and si, {rel: aux} for the past auxiliary som, si, sme, ste, whose values are the copula's (#251).",
+        title="DropBefore",
+    ),
+]
 
 
 class ComposedReview(BaseModel):
@@ -5776,7 +5643,7 @@ class Rewrite(BaseModel):
         ]
         | None,
         Field(
-            description="In place of `find`: a rule that places the word's pitch accent by the notation's `prosody`, counting syllables from the word's end (Greek, CGCG 24). recessive: every accent goes, and an acute stands as far from the end as the last syllable allows (the third syllable, or the second where the last is long), no further back than the last syllable before the notation's `limit`; a long second-to-last syllable before a short last takes the circumflex. persistent: the form's last accent stays on its syllable as far as the last syllable allows (else on the third, or the second, from the end), every other accent goes; on the second-to-last syllable it is a circumflex where that is long and the last short, an acute where not; a form with no accent is left so. oxytone: a form with no accent takes an acute on its last syllable. ultima: every accent goes, and the last syllable takes a circumflex where it is long, an acute where it is short. penult: every accent goes, and the second-to-last syllable takes a circumflex where it is long and the last short, an acute where not (grc's aorist infinitive in -αι). stress (by the notation's `stress`, not its prosody): the stress placed as `LexicalStress` says, its mark left on that nucleus alone, every other stress or unstressed mark gone. retract (after a stress rule): the stress mark moved to the nucleus before the stressed one (hbo's nesiga, and a word's pausal stress), where there is one. none (by the notation's `stress`, after the rules that read the stress): every stress and unstressed mark taken off, the word left with no stress of its own, said with the next as a proclitic (hbo's word bound by a maqaf, JM § 13a). Taken where it changes the form."
+            description="In place of `find`: a rule that places the word's pitch accent by the notation's `prosody`, counting syllables from the word's end (Greek, CGCG 24). recessive: every accent goes, and an acute stands as far from the end as the last syllable allows (the third syllable, or the second where the last is long), no further back than the last syllable before the notation's `limit`; a long second-to-last syllable before a short last takes the circumflex. persistent: the form's last accent stays on its syllable as far as the last syllable allows (else on the third, or the second, from the end), every other accent goes; on the second-to-last syllable it is a circumflex where that is long and the last short, an acute where not; a form with no accent is left so. oxytone: a form with no accent takes an acute on its last syllable; one whose only accent is the prosody's `grave` takes the grave there instead. ultima: every accent goes, and the last syllable takes a circumflex where it is long, an acute where it is short. penult: every accent goes, and the second-to-last syllable takes a circumflex where it is long and the last short, an acute where not (grc's aorist infinitive in -αι). stress (by the notation's `stress`, not its prosody): the stress placed as `LexicalStress` says, its mark left on that nucleus alone, every other stress or unstressed mark gone. retract (after a stress rule): the stress mark moved to the nucleus before the stressed one (hbo's nesiga, and a word's pausal stress), where there is one. none (by the notation's `stress`, after the rules that read the stress): every stress and unstressed mark taken off, the word left with no stress of its own, said with the next as a proclitic (hbo's word bound by a maqaf, JM § 13a). Taken where it changes the form."
         ),
     ] = None
     to: str | None = None
@@ -5804,36 +5671,6 @@ class Rewrite(BaseModel):
         ),
     ] = None
     notes: Annotated[dict[str, NotesAdditionalProperty] | None, Field(min_length=1)] = None
-
-
-class PhraseRole(BaseModel):
-    """
-    A part of speech in a phrase: the hosts a word of it merges onto (`on`, each with its `rel`; the first that takes the host's phrase is the one), what it brings onto the phrase it heads (`realises`, standing outside its own word's values), and what that phrase has where its word has no value (`default`: a Persian noun with no plural ending is singular).
-    """
-
-    model_config = ConfigDict(
-        extra="forbid",
-        frozen=True,
-    )
-    on: MergeOn | None = None
-    realises: UdFeatures | None = None
-    default: UdFeatures | None = None
-    clause: Annotated[
-        Literal[True] | Clause | None,
-        Field(
-            description="A lexeme of it joins clauses (ADR 0171, amendment of 2026-12-17): the word it stands in, free or bound (chg ammā; -ke after a verb of saying), ends a clause and the next word begins another. `true`, or `lacks` (as `on.lacks`: a lexeme the word must not have, a feature the lexeme must not have) for those that join words, not clauses (chg wa). Read by core `clausesOf`; a language stating none has one clause a phrase."
-        ),
-    ] = None
-    binding: Annotated[
-        Binding | None,
-        Field(
-            description="A pronoun of it is free in its clause (`clause`): where its clause's subject is its referent, the reflexive stands, a word with `reflexive`'s values (chg öz, Reflex=Yes). Read by core `swapsAt`: a subject swap that would make a personal pronoun of its clause the subject's referent is not made. Unstated, every personal pronoun of the phrase counts and the reflexive is UD Reflex=Yes."
-        ),
-    ] = None
-    notes: Annotated[
-        dict[str, NotesAdditionalProperty] | None,
-        Field(description="What a reviewer should know, by support language.", min_length=1),
-    ] = None
 
 
 class SessionStarted(BaseModel):
@@ -7670,6 +7507,167 @@ class BundleAudio(BaseModel):
     items: dict[str, BundleAudioItem]
 
 
+class Drop1(BaseModel):
+    """
+    In a phrase, the word may be left out where its host still marks one of its values (pro-drop: chg's subject pronoun beside a verb or a copula that says its person, Schluessel 2018 S 4.3.3; never beside a predicate that marks nothing: män bay). Read by core `phraseVariants`, the accept sets' variants. With `where`, only where the word has those values, or those of one of a list of them (mr: a personal pronoun, or the distal तो, ती, ते, Dhongade & Wali 2009 §3.2.1.3, §6.4; never the proximal हा, which says this one); with `at`, only where it stands on that side of its host (bar: du and es after their verb, whose -sch and -ts say the person, Weiß 1998 pp. 116–133; never i, er, sie, and never a du before its verb, which would be topic drop, pp. 58–60); with `notBefore`, never where the word after it has all the values of one of them (sk: never before the reflexive sa or si or the conditional's by, which stand second and would open the clause: ja sa volám, never sa volám; on by chcel, never by chcel), or the relation named by its `rel` (sk: never before the past auxiliary, `aux`: ja som bol, never som bol; the copula som, `cop` or unstated, may open a clause: som doma).
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    where: UdFeatures | Where | None = None
+    at: Literal["before", "after"] | None = None
+    notBefore: Annotated[list[DropBefore] | None, Field(min_length=1)] = None
+
+
+type Drop = Annotated[
+    Literal[True] | Drop1,
+    Field(
+        description="In a phrase, the word may be left out where its host still marks one of its values (pro-drop: chg's subject pronoun beside a verb or a copula that says its person, Schluessel 2018 S 4.3.3; never beside a predicate that marks nothing: män bay). Read by core `phraseVariants`, the accept sets' variants. With `where`, only where the word has those values, or those of one of a list of them (mr: a personal pronoun, or the distal तो, ती, ते, Dhongade & Wali 2009 §3.2.1.3, §6.4; never the proximal हा, which says this one); with `at`, only where it stands on that side of its host (bar: du and es after their verb, whose -sch and -ts say the person, Weiß 1998 pp. 116–133; never i, er, sie, and never a du before its verb, which would be topic drop, pp. 58–60); with `notBefore`, never where the word after it has all the values of one of them (sk: never before the reflexive sa or si or the conditional's by, which stand second and would open the clause: ja sa volám, never sa volám; on by chcel, never by chcel), or the relation named by its `rel` (sk: never before the past auxiliary, `aux`: ja som bol, never som bol; the copula som, `cop` or unstated, may open a clause: som doma).",
+        title="Drop",
+    ),
+]
+
+
+class OrItem(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    pos: Annotated[list[PartOfSpeech] | None, Field(min_length=1)] = None
+    has: UdFeatures | None = None
+    needs: Annotated[list[str] | None, Field(min_length=1)] = None
+    lacks: Annotated[list[str] | None, Field(min_length=1)] = None
+    complete: Literal[True] | None = None
+    rel: UdRelation | None = None
+    agrees: Annotated[list[Agree] | None, Field(min_length=1)] = None
+    semantic: Slug | None = None
+    notSemantic: Slug | None = None
+    as_: Annotated[UdFeatures | None, Field(alias="as")] = None
+    listed: Literal["classifiers"] | None = None
+    brings: Annotated[list[Bring] | None, Field(min_length=1)] = None
+    marks: Marks | None = None
+    marksOnly: MarksOnly | None = None
+    drop: Drop | None = None
+    unmarked: Unmarked | None = None
+    stored: bool | None = None
+
+
+class MergeOn(BaseModel):
+    """
+    What it merges onto (ADR 0158, amended 2026-12-01): the part of speech of the word's base, and what the finished word has of the base and the other lexemes (es -o on a finite indicative present verb), whatever order they were added in. A word is its base and a set of lexemes; each side is written in an order derived from these conditions (a lexeme stands outside those that bring a value its conditions mention) and `outside`. Read of a word's lexemes (a lexicon entry's `on`) and of a phrase's words (language.yaml `phrase`, with `rel`): one merge (ADR 0158 carried to phrases).
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    pos: Annotated[list[PartOfSpeech] | None, Field(min_length=1)] = None
+    has: Annotated[
+        UdFeatures | None,
+        Field(
+            description="Values the word ends up with from its base or its other lexemes (hbo's perfect endings onto Aspect=Perf). Another value is an error; none yet, the word still needs it."
+        ),
+    ] = None
+    needs: Annotated[
+        list[str] | None,
+        Field(
+            description="Features the word ends up with some value for, from its base or its other lexemes, whatever the value (arb's mood with a number ending: needs Number). None yet, the word still needs it.",
+            min_length=1,
+        ),
+    ] = None
+    lacks: Annotated[
+        list[str] | None,
+        Field(
+            description="Features no other lexeme of the word brings, nor its base has: what it excludes (hbo's perfect endings, Aspect=Perf with no Tense: never with the wayyiqtol, which brings Tense=Past); or a lexeme (`lexeme:` and its id, as in `outside`) the word must not have (chg's -dur never with -mu: S 4.2).",
+            min_length=1,
+        ),
+    ] = None
+    stored: Annotated[
+        bool | None,
+        Field(
+            description="true: merges only onto a base that stores a form for the word naming what it brings (a listed or pinned form or stem whose values the finished word has and which names every feature this lexeme brings: ADR 0145's blocking), which the word then is (arb's broken plural, a zero for kutub); false: only onto one that stores none (arb's sound plurals, never *kitābūna beside kutub). A listed form counts only with blocking on: a learner regularising takes the sound plural."
+        ),
+    ] = None
+    complete: Annotated[
+        Literal[True] | None,
+        Field(
+            description="Belongs only to a complete word: every requirement met by the word, this lexeme's own values counted (arb's pronoun suffixes onto ʾaktubu, never onto ʾaktub-; the possessive brings the construct state a noun requires; a proclitic onto a whole word). It stands outside every lexeme that brings what the word requires."
+        ),
+    ] = None
+    outside: Annotated[
+        list[OutsideItem] | None,
+        Field(
+            description="Lexemes (`lexeme:` ids) or features (every lexeme that brings one) it is written outside of, on its side of the base, where its conditions do not settle it (chg's case outside the plural and the possessive: stem + plural + possessive + case, Schluessel 3.4). Stated, it wins over what the other's conditions would derive.",
+            min_length=1,
+        ),
+    ] = None
+    or_: Annotated[
+        list[OrItem] | None,
+        Field(
+            alias="or",
+            description="Other hosts it merges onto, each with its own conditions, on the same side (`at`): it merges where `on` itself or any of these holds. apc's -e onto an adjective or a noun, or onto a verb only as a participle (`{pos: [VERB], has: {Aspect: Part}}`).",
+            min_length=1,
+        ),
+    ] = None
+    rel: Annotated[
+        UdRelation | None,
+        Field(
+            description="In a phrase (ADR 0158 carried to phrases), the relation it merges onto its head by (a token's `rel`): the host is then that word's phrase, read as a word's values are, and these conditions are read off it. Without it, the host is the word of its base."
+        ),
+    ] = None
+    agrees: Annotated[
+        list[Agree] | None,
+        Field(
+            description="In a phrase, features it has as its host's phrase has them (agreement: arb's adjective takes its noun's gender, number, case and definiteness). The lexemes that bring them are found as a word's are (`mergeFor`); one its token lists must be among them.",
+            min_length=1,
+        ),
+    ] = None
+    semantic: Annotated[
+        Slug | None,
+        Field(
+            description="In a phrase, only a word whose own base is of this semantic class (its lexicon `semantic`, language.yaml `semanticClasses`, ADR 0186): read off the word that merges, never its host (the owner on #453, 2026-12-20: es familia and sk rodina, nouns of the semantic class `group`, keep their own number as a predicate). Another word is refused this host."
+        ),
+    ] = None
+    notSemantic: Annotated[
+        Slug | None,
+        Field(
+            description="In a phrase, only a word whose own base is not of this semantic class (`semantic`, the other way): sk's predicate noun takes its subject's number unless it is a group noun (sme bratia, but sme rodina)."
+        ),
+    ] = None
+    listed: Annotated[
+        Literal["classifiers"] | None,
+        Field(
+            description="In a phrase, the host's base lists this word's base under this key of its lexicon entry (government by lexeme, the owner on #97: a yue classifier merges onto a noun that lists it under `classifiers`). Another word is refused."
+        ),
+    ] = None
+    as_: Annotated[
+        UdFeatures | None,
+        Field(
+            alias="as",
+            description="In a phrase, values it has on this host (government: arb's owner is genitive; a plural that names no person takes a feminine singular adjective).",
+        ),
+    ] = None
+    brings: Annotated[
+        list[Bring] | None,
+        Field(
+            description="Features whose value it brings onto its host's phrase, its own phrase's value (a word) or its own (a lexeme): arb's owner, word or pronoun suffix, brings its definiteness onto the construct. What a phrase is brought stands outside its head word's own value.",
+            min_length=1,
+        ),
+    ] = None
+    marks: Marks | None = None
+    marksOnly: MarksOnly | None = None
+    drop: Drop | None = None
+    unmarked: Unmarked | None = None
+    at: Annotated[
+        Literal["before", "after"] | None,
+        Field(
+            description="Which side of its base it stands (a prefix or proclitic before, a suffix, ending or zero morpheme after): merged on the other side it is an error."
+        ),
+    ] = None
+
+
 class SentenceForm(BaseModel):
     """
     The exact surface text, plus tokens that annotate it in order. Gaps between tokens become space and punctuation tokens.
@@ -7788,6 +7786,36 @@ class RealisationRule(BaseModel):
     ] = None
     blocks: list[AffixBlock]
     notes: Annotated[dict[str, NotesAdditionalProperty] | None, Field(min_length=1)] = None
+
+
+class PhraseRole(BaseModel):
+    """
+    A part of speech in a phrase: the hosts a word of it merges onto (`on`, each with its `rel`; the first that takes the host's phrase is the one), what it brings onto the phrase it heads (`realises`, standing outside its own word's values), and what that phrase has where its word has no value (`default`: a Persian noun with no plural ending is singular).
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    on: MergeOn | None = None
+    realises: UdFeatures | None = None
+    default: UdFeatures | None = None
+    clause: Annotated[
+        Literal[True] | Clause | None,
+        Field(
+            description="A lexeme of it joins clauses (ADR 0171, amendment of 2026-12-17): the word it stands in, free or bound (chg ammā; -ke after a verb of saying), ends a clause and the next word begins another. `true`, or `lacks` (as `on.lacks`: a lexeme the word must not have, a feature the lexeme must not have) for those that join words, not clauses (chg wa). Read by core `clausesOf`; a language stating none has one clause a phrase."
+        ),
+    ] = None
+    binding: Annotated[
+        Binding | None,
+        Field(
+            description="A pronoun of it is free in its clause (`clause`): where its clause's subject is its referent, the reflexive stands, a word with `reflexive`'s values (chg öz, Reflex=Yes). Read by core `swapsAt`: a subject swap that would make a personal pronoun of its clause the subject's referent is not made. Unstated, every personal pronoun of the phrase counts and the reflexive is UD Reflex=Yes."
+        ),
+    ] = None
+    notes: Annotated[
+        dict[str, NotesAdditionalProperty] | None,
+        Field(description="What a reviewer should know, by support language.", min_length=1),
+    ] = None
 
 
 type LearnerEvent = Annotated[

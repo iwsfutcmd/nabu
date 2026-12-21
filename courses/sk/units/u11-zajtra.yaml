@@ -101,7 +101,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Celý deň som písala.
-      tokens: [{surface: Celý, lexemes: [{lexeme: celý, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: acc.sg}]}, {surface: deň, lexemes: [{lexeme: deň, base: true}, {lexeme: acc.sg}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: písala, lexemes: [{lexeme: písať, base: true}, {lexeme: pst.f}]}]
+      tokens: [{surface: Celý, lexemes: [{lexeme: celý, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: acc.sg}]}, {surface: deň, lexemes: [{lexeme: deň, base: true}, {lexeme: acc.sg}]}, {surface: som, lexemes: [{lexeme: byť, base: true, n: 3, head: 4, rel: aux}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: písala, lexemes: [{lexeme: písať, base: true, n: 4}, {lexeme: pst.f}]}]
       reverse: (Celý deň som písala|Písala som celý deň)
   translations:
     en: |-
@@ -114,7 +114,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Napísal som list.
-      tokens: [{surface: Napísal, lexemes: [{lexeme: napísať, base: true}, {lexeme: pst.m}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: list, lexemes: [{lexeme: list, base: true}, {lexeme: acc.sg}]}]
+      tokens: [{surface: Napísal, lexemes: [{lexeme: napísať, base: true, n: 1}, {lexeme: pst.m}]}, {surface: som, lexemes: [{lexeme: byť, base: true, n: 2, head: 1, rel: aux}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: list, lexemes: [{lexeme: list, base: true}, {lexeme: acc.sg}]}]
       reverse: (Napísal som list|Ja som napísal list|List som napísal)
   translations:
     en: |-

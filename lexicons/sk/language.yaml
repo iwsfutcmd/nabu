@@ -259,14 +259,14 @@ phrase:
       has: {Tense: Past}
       as: {Case: Nom}
       marks: {Gender: Gender, Number: Number}
-      drop: {notBefore: [{Reflex: 'Yes'}, {Mood: Cnd}, {Variant: Short}]}
+      drop: {notBefore: [{Reflex: 'Yes'}, {Mood: Cnd}, {Variant: Short}, {rel: aux}]}
       or:
       - rel: nsubj
         pos: [VERB, AUX]
         as: {Case: Nom}
         marks: {Person: Person, Number: Number}
-        drop: {notBefore: [{Reflex: 'Yes'}, {Mood: Cnd}, {Variant: Short}]}
-    notes: {en: 'A subject pronoun is in the nominative and its verb takes its person and number (ja robím, my robíme), and in the past its gender and number (on robil, ona robila, oni robili). It is usually left out: the ending says who (robím; Mistrík p. 54, 88); never before sa, si, the conditional''s by or a short pronoun (mi, ti, ma, ťa, mu, ho, ju), which stand second (ja sa volám, volám sa, never sa volám; on by chcel, chcel by, never by chcel; ja ti dám, dám ti, never ti dám). The past auxiliary som, si, sme, ste stands second too (ja som bol, bol som, never som bol), but its values are the copula''s, which may open a clause (som doma): not stated yet (#251). A pronoun a particle is about (aj ja, ani ja, i ja) is never left out.'}
+        drop: {notBefore: [{Reflex: 'Yes'}, {Mood: Cnd}, {Variant: Short}, {rel: aux}]}
+    notes: {en: 'A subject pronoun is in the nominative and its verb takes its person and number (ja robím, my robíme), and in the past its gender and number (on robil, ona robila, oni robili). It is usually left out: the ending says who (robím; Mistrík p. 54, 88); never before sa, si, the conditional''s by or a short pronoun (mi, ti, ma, ťa, mu, ho, ju), which stand second (ja sa volám, volám sa, never sa volám; on by chcel, chcel by, never by chcel; ja ti dám, dám ti, never ti dám). Nor before the past auxiliary som, si, sme, ste, which stands second too (ja som bol, bol som, never som bol; Mistrík p. 133, Naughton p. 90): its values are the copula''s, which may open a clause (som doma), so its token states its relation, `aux` (UD''s), and the drop names that (#251). REVIEW. A pronoun a particle is about (aj ja, ani ja, i ja) is never left out.'}
   NOUN:
     'on':
       rel: nsubj
@@ -338,6 +338,12 @@ phrase:
         pos: [NOUN]
         agrees: [Gender, Number, Case]
     notes: {en: 'Two, three and four take their noun''s gender, case and a masculine''s animacy: dva domy, dve ženy, dvaja bratia, pred dvoma týždňami (Mistrík p. 63). From five on, the noun is in the genitive plural and the numeral does not change (päť izieb): no agreement is stated for it.'}
+  AUX:
+    'on':
+      rel: aux
+      pos: [VERB, AUX]
+      has: {Tense: Past}
+    notes: {en: 'The past auxiliary som, si, sme, ste (byť''s present) with the -l form it makes a past of (ja som robil, robil som; Mistrík p. 133, the enclitics; Naughton p. 90), or a conditional (robil by som): UD''s `aux`, stated on its token, since it marks nothing the merge could find it by. It agrees with the subject in person and number but no ending of the -l form says the person, so nothing is marked; the third person has none (on robil). The copula (som doma, som brat) is no `aux`. REVIEW.'}
   PART:
     'on':
       rel: advmod

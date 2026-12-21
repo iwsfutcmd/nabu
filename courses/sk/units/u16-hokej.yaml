@@ -95,7 +95,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Včera sme prehrali.
-      tokens: [{surface: Včera, lexeme: včera}, {surface: sme, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: prehrali, lexemes: [{lexeme: prehrať, base: true}, {lexeme: pst.pl}]}]
+      tokens: [{surface: Včera, lexeme: včera}, {surface: sme, lexemes: [{lexeme: byť, base: true, n: 2, head: 3, rel: aux}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: prehrali, lexemes: [{lexeme: prehrať, base: true, n: 3}, {lexeme: pst.pl}]}]
       reverse: (Včera sme prehrali|Prehrali sme včera|My sme včera prehrali)
   translations:
     en: |-
@@ -191,7 +191,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Dal som ti ho.
-      tokens: [{surface: Dal, lexemes: [{lexeme: dať, base: true}, {lexeme: pst.m}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ti, lexemes: [{lexeme: ty, base: true, feats: {Variant: Short}}, {lexeme: dat}]}, {surface: ho, lexemes: [{lexeme: 'on', base: true, feats: {Animacy: Inan, Number: Sing, Variant: Short}}, {lexeme: acc}]}]
+      tokens: [{surface: Dal, lexemes: [{lexeme: dať, base: true, n: 1}, {lexeme: pst.m}]}, {surface: som, lexemes: [{lexeme: byť, base: true, n: 2, head: 1, rel: aux}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ti, lexemes: [{lexeme: ty, base: true, feats: {Variant: Short}}, {lexeme: dat}]}, {surface: ho, lexemes: [{lexeme: 'on', base: true, feats: {Animacy: Inan, Number: Sing, Variant: Short}}, {lexeme: acc}]}]
       reverse: (Dal som ti ho|Ja som ti ho dal)
   translations:
     en: I gave it to you.
@@ -1067,7 +1067,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: A vyhrali sme!
-          tokens: [{surface: A, lexeme: a}, {surface: vyhrali, lexemes: [{lexeme: vyhrať, base: true}, {lexeme: pst.pl}]}, {surface: sme, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1pl}]}]
+          tokens: [{surface: A, lexeme: a}, {surface: vyhrali, lexemes: [{lexeme: vyhrať, base: true, n: 2}, {lexeme: pst.pl}]}, {surface: sme, lexemes: [{lexeme: byť, base: true, n: 3, head: 2, rel: aux}, {lexeme: pres}, {lexeme: 1pl}]}]
       translations:
         en: And we won!
   - choose:
