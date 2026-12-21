@@ -37,7 +37,7 @@ sentences:
   forms:
     apc-Arab/standard:
       text: الطقس حلو اليوم.
-      tokens: [{surface: الطقس, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: ta2s, surface: طقس, base: true, n: 2}, {lexeme: sg}]}, {surface: حلو, lexemes: [{lexeme: 7elo, base: true}, {lexeme: ms}]}, {surface: اليوم, lexemes: [{lexeme: el, surface: ال, n: 4, head: 5, rel: det}, {lexeme: yom, surface: يوم, base: true, n: 5}, {lexeme: sg}]}]
+      tokens: [{surface: الطقس, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: ta2s, surface: طقس, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: sg}]}, {surface: حلو, lexemes: [{lexeme: 7elo, base: true, n: 3}, {lexeme: ms}]}, {surface: اليوم, lexemes: [{lexeme: el, surface: ال, n: 4, head: 5, rel: det}, {lexeme: yom, surface: يوم, base: true, n: 5, head: 3, rel: obl}, {lexeme: sg}]}]
       reverse: الطقس حلو اليوم
     apc-Latn/arabizi:
       text: el ta2s 7elo el yom.
@@ -291,7 +291,7 @@ sentences:
   forms:
     apc-Arab/standard:
       text: بالشتي الطقس بارد.
-      tokens: [{surface: بالشتي, lexemes: [{lexeme: b, surface: ب, n: 1, head: 3, rel: case}, {lexeme: el, surface: ال, n: 2, head: 3, rel: det}, {lexeme: shiti, surface: شتي, base: true, n: 3}, {lexeme: sg}]}, {surface: الطقس, lexemes: [{lexeme: el, surface: ال, n: 4, head: 5, rel: det}, {lexeme: ta2s, surface: طقس, base: true, n: 5}, {lexeme: sg}]}, {surface: بارد, lexemes: [{lexeme: bared, base: true}, {lexeme: ms}]}]
+      tokens: [{surface: بالشتي, lexemes: [{lexeme: b, surface: ب, n: 1, head: 3, rel: case}, {lexeme: el, surface: ال, n: 2, head: 3, rel: det}, {lexeme: shiti, surface: شتي, base: true, n: 3, head: 6, rel: obl}, {lexeme: sg}]}, {surface: الطقس, lexemes: [{lexeme: el, surface: ال, n: 4, head: 5, rel: det}, {lexeme: ta2s, surface: طقس, base: true, n: 5, head: 6, rel: nsubj}, {lexeme: sg}]}, {surface: بارد, lexemes: [{lexeme: bared, base: true, n: 6}, {lexeme: ms}]}]
       reverse: بالشتي الطقس بارد
     apc-Latn/arabizi:
       text: bel sheti el ta2s bared.
@@ -540,8 +540,8 @@ sentences:
   forms:
     apc-Arab/standard:
       text: بالشتي الطقس سخن.
-      tokens: [{surface: بالشتي, lexemes: [{lexeme: b, surface: ب}, {lexeme: el, surface: ال}, {lexeme: shiti, surface: شتي, base: true}, {lexeme: sg}]}, {surface: الطقس, lexemes: [{lexeme: el, surface: ال},
-            {lexeme: ta2s, surface: طقس, base: true}, {lexeme: sg}]}, {surface: سخن, lexemes: [{lexeme: sokhn, base: true}, {lexeme: ms}], vocalized: سُخُن}]
+      tokens: [{surface: بالشتي, lexemes: [{lexeme: b, surface: ب}, {lexeme: el, surface: ال}, {lexeme: shiti, surface: شتي, base: true, n: 3, head: 6, rel: obl}, {lexeme: sg}]}, {surface: الطقس, lexemes: [{lexeme: el, surface: ال},
+            {lexeme: ta2s, surface: طقس, base: true, n: 5, head: 6, rel: nsubj}, {lexeme: sg}]}, {surface: سخن, lexemes: [{lexeme: sokhn, base: true, n: 6}, {lexeme: ms}], vocalized: سُخُن}]
       reverse: بالشتي الطقس سخن
     apc-Latn/arabizi:
       text: bel sheti el ta2s sokhn.

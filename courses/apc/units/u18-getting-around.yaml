@@ -72,7 +72,7 @@ sentences:
   forms:
     apc-Arab/standard:
       text: التاكسي غالي.
-      tokens: [{surface: التاكسي, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: taxi, surface: تاكسي, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: sg}]}, {surface: غالي, lexemes: [{lexeme: ghali, base: true, n: 3}, {lexeme: ms}]}]
+      tokens: [{surface: التاكسي, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: taxi, surface: تاكسي, base: true, n: 2}, {lexeme: sg}]}, {surface: غالي, lexemes: [{lexeme: ghali, base: true, n: 3}, {lexeme: ms}]}]
       reverse: التاكسي غالي
     apc-Latn/arabizi:
       text: el taxi ghali.
@@ -279,7 +279,7 @@ sentences:
   forms:
     apc-Arab/standard:
       text: أنا قاعدة بالسيّارة.
-      tokens: [{surface: أنا, lexeme: ana}, {surface: قاعدة, lexemes: [{lexeme: 2a3ed, base: true}, {lexeme: ptcp}, {lexeme: fs}]}, {surface: بالسيّارة, lexemes: [{lexeme: b, surface: ب, n: 3, head: 5, rel: case}, {lexeme: el, surface: ال, n: 4, head: 5, rel: det}, {lexeme: siyyara, surface: سيّارة, base: true, n: 5}, {lexeme: sg}]}]
+      tokens: [{surface: أنا, lexeme: ana, n: 1, head: 2, rel: nsubj}, {surface: قاعدة, lexemes: [{lexeme: 2a3ed, base: true, n: 2}, {lexeme: ptcp}, {lexeme: fs}]}, {surface: بالسيّارة, lexemes: [{lexeme: b, surface: ب, n: 3, head: 5, rel: case}, {lexeme: el, surface: ال, n: 4, head: 5, rel: det}, {lexeme: siyyara, surface: سيّارة, base: true, n: 5, head: 2, rel: obl}, {lexeme: sg}]}]
       reverse: '[أنا] قاعدة بالسيّارة'
     apc-Latn/arabizi:
       text: ana 2a3de bel siyyara.
