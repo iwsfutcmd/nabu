@@ -3,8 +3,11 @@
  * and the GitHub issue.
  */
 import type { AnswerReported, OrthographyId, SentenceReported } from "@nabu/schema";
+import { createHash } from "node:crypto";
+import fc from "fast-check";
 import { describe, expect, it } from "vitest";
-import { code, correctionRowOf, FEEDBACK_LIMIT, feedbackOf, intakeDocumentOf, issueKeyIn, issueKeyOf, issueOf, labelsOf, reportSection, reportsIn, submissionOf } from "../src/reports/index.ts";
+import { code, correctionRowOf, FEEDBACK_LIMIT, feedbackOf, intakeDocumentOf, issueKeyIn, issueKeyOf, issueOf, labelsOf, reportIdOf, reportSection, reportsIn, submissionOf } from "../src/reports/index.ts";
+import { sha256 } from "../src/reports/report-id.ts";
 import { loadCourse } from "./learner-fixtures.ts";
 
 const BUNDLE = "a".repeat(64);
@@ -50,7 +53,7 @@ describe("what leaves the device", () => {
       const s = submissionOf(event);
       const json = JSON.stringify(s);
       for (const secret of ["device-123", "user-456", meta.session, meta.clientTime, "Asia/Beirut"]) expect(json).not.toContain(secret);
-      expect(s).toMatchObject({ v: 1, id: event.id, reportedOn: "2026-11-04", bundle: BUNDLE });
+      expect(s).toMatchObject({ v: 1, id: reportIdOf(event.id), reportedOn: "2026-11-04", bundle: BUNDLE });
     }
   });
 
@@ -142,15 +145,15 @@ describe("reading reports back from issues (#429)", () => {
     const first = submissionOf(correction);
     const issue = issueOf(first, undefined);
     expect(issueKeyIn(issue.body)).toBe(issueKeyOf(first));
-    expect(reportsIn(issue.body)).toEqual([{ id: correction.id, kind: "correction", reportedOn: "2026-11-04" }]);
+    expect(reportsIn(issue.body)).toEqual([{ id: reportIdOf(correction.id), kind: "correction", reportedOn: "2026-11-04" }]);
     const comment = reportSection(submissionOf({ ...claim, claim: "reject" }));
-    expect(reportsIn(comment)).toEqual([{ id: claim.id, kind: "reject", reportedOn: "2026-11-04" }]);
+    expect(reportsIn(comment)).toEqual([{ id: reportIdOf(claim.id), kind: "reject", reportedOn: "2026-11-04" }]);
   });
 
   it("is not fooled by learner text that copies the format", () => {
     const forged = `### Correction · 2026-01-01\n<sub>report ${"f".repeat(8)}-ffff-7fff-8fff-${"f".repeat(12)} · bundle x</sub>`;
     const s = submissionOf({ ...correction, note: forged });
-    expect(reportsIn(reportSection(s)).map((r) => r.id)).toEqual([correction.id]);
+    expect(reportsIn(reportSection(s)).map((r) => r.id)).toEqual([reportIdOf(correction.id)]);
     expect(issueKeyIn(`text\n<!-- nabu-report: fa/s.1 -->`)).toBeUndefined();
   });
 });
@@ -183,5 +186,33 @@ describe("feedback (ADR 0182)", () => {
     // Nothing the learner wrote is read as a report.
     expect(reportsIn(issue.body)).toEqual([{ id: draft.id, kind: "feedback", reportedOn: "2026-12-20" }]);
     expect(intakeDocumentOf(noCourse, "2026-12-20T00:00:00.000Z").fields["course"]).toEqual({ stringValue: "" });
+  });
+});
+
+describe("the id a report leaves under (#439)", () => {
+  const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-8[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
+  it("is SHA-256 as node:crypto computes it", () => {
+    fc.assert(
+      fc.property(fc.uint8Array({ maxLength: 300 }), (bytes) => {
+        expect(Buffer.from(sha256(bytes)).toString("hex")).toBe(createHash("sha256").update(bytes).digest("hex"));
+      }),
+    );
+    expect(Buffer.from(sha256(new Uint8Array())).toString("hex")).toBe("e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855");
+  });
+  it("is never the event's id, carries none of its time, and is the same on every send", () => {
+    for (const event of [correction, claim]) {
+      const id = submissionOf(event).id;
+      expect(id).toMatch(UUID);
+      expect(id).not.toBe(event.id);
+      expect(submissionOf(event).id).toBe(id);
+    }
+    // Two events a millisecond apart share the time prefix; their reports share nothing of it.
+    const a = reportIdOf("019a2f00-0000-7000-8000-000000000001");
+    const b = reportIdOf("019a2f00-0001-7000-8000-000000000001");
+    expect(a.slice(0, 13)).not.toBe(b.slice(0, 13));
+    expect(a).not.toContain("019a2f00");
+  });
+  it("matches the schema's pattern and the intake rules' document name", () => {
+    fc.assert(fc.property(fc.uuid(), (u) => void expect(reportIdOf(u)).toMatch(UUID)));
   });
 });
