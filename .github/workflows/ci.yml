@@ -33,7 +33,8 @@ jobs:
   # below: nothing builds, tests or lints a .md file. Pushes to main, the nightly run and runs by hand run everything.
   changes:
     name: What changed
-    runs-on: ubuntu-24.04
+    # The 1-vCPU runner (git, gh and jq are all it needs): seconds of work need no 4-core machine.
+    runs-on: ubuntu-slim
     outputs:
       # Not a pull request (no diff step): everything.
       code: ${{ steps.diff.outputs.code || 'true' }}
@@ -511,7 +512,8 @@ jobs:
     name: CI passed
     if: always()
     needs: [changes, checks, bundles, unit, core, pipeline, deploy, visual, e2e]
-    runs-on: ubuntu-24.04
+    # The 1-vCPU runner (gh and jq are all it needs): the whole stack waits on this check.
+    runs-on: ubuntu-slim
     permissions:
       contents: read
       actions: read
