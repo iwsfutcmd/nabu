@@ -1,6 +1,7 @@
 # 0178. Course bundles are built, never committed
 
-- Status: Proposed
+- Status: Accepted (the owner, 2026-12-21, asked whether building them in CI was still right after a day of
+  full rebuilds: "Yep, and do whatever you need to do to the ADR"), with the amendment below.
 - Date: 2026-12-16
 - Amends: [ADR 0035](0035-bundles-in-the-client.md) ("Committed bundles")
 - Issue #138. The owner, 2026-12-15: "Seems like the smart thing is to stop committing bundles, since they're derived
@@ -70,3 +71,27 @@ ICU. So the course audio is in the build context again. A self-hoster can run `p
 - A fresh cloud session's first `pnpm test`, `pnpm dev` or Storybook build compiles every course first (about five
   minutes).
 - The history keeps the bundles committed until now.
+
+## Amendment (2026-12-21): what a full rebuild costs, and four ways it costs less
+
+Measured on CI on 2026-12-21:
+- A full rebuild of all 15 courses took **9.2 minutes**, inside a bundles job of 10 to 17 minutes. This ADR estimated about five.
+- The bundles job is on the critical path: every job that reads bundles waits for it. #535's own run was 10 minutes
+  of bundles, then 12 of pytest.
+- In a stack, each pull request above a shared-input change rebuilt everything relative to main, on every merge upward.
+  That day, 12 pull requests sat above such a change (#516, `packages/core/src/lexicon/phrase.ts`).
+
+The decision stands: the conflicts it removed would be worse with 15-pull-request stacks from parallel sessions. The
+cost is cut four ways:
+1. **Only a stack's top builds** (#535). A pull request below the top whose head the top's head contains runs no
+   job but `changes` and `CI passed` (.github/scripts/ci-changes.sh). Main's push runs everything.
+2. **The UI catalogs are no longer inputs** (#536). core-cli took two functions from `@nabu/i18n`'s index, which put
+   every UI catalog in its import graph, so a UI string edit rebuilt every course. It imports `@nabu/i18n/locale` and
+   `/script` now (test_stamp holds it).
+3. **Courses build side by side** (`nabu build --jobs`, compiler/batch.py). Each course compiles in a process of its
+   own with its own core-cli, about 0.8 GB at its peak, one a CPU core by default. A course writes only its own
+   files; the parent prints each course's lines in course order and writes the index. The bundles are byte for byte a
+   one-at-a-time build's.
+4. **Proposed** (#537): digest core-cli's bundled JavaScript rather than its sources, so an edit that leaves what the
+   compiler runs as it was (a comment, a type, an import's path) rebuilds nothing.
+
