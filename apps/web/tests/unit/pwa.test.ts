@@ -18,7 +18,9 @@ const pngDimensions = (path: string): { width: number; height: number } => {
 describe("PWA manifest and icons", () => {
   it("declares installable standalone metadata and relative URLs for root or subpath hosting", async () => {
     const manifest = await webManifest();
-    expect(manifest["id"]).toBe("./");
+    // Leave `id` omitted so the W3C manifest spec defaults it to `start_url` (a relative `id`
+    // resolves against the origin, not `start_url`'s path, colliding on subpath hosts like Pages).
+    expect(manifest["id"]).toBeUndefined();
     expect(manifest["start_url"]).toBe("./");
     expect(manifest["scope"]).toBe("./");
     expect(manifest["display"]).toBe("standalone");

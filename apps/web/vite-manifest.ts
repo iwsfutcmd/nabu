@@ -45,7 +45,6 @@ export const webManifest = async (): Promise<Record<string, unknown>> => {
   const t = await loadTranslator(DEFAULT_UI_LOCALE);
   const page = lightToken("--nabu-color-page");
   return {
-    id: "./",
     name: t.format("app.name"),
     short_name: t.format("app.name"),
     description: t.format("landing.tagline"),
