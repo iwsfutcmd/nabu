@@ -81,6 +81,9 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lex
   whose gates (`llm:claude@hbo-gates-v6`) are יִרְאוּהָ, תִּשְׁמְעוּהָ (main) and אִכְלוּהָ, שִׁמְעוּהָ (closed-first);
   specs in the library at nabu/notes/hbo/rule-gaps-501/. A form the Codex lacks may be deduced from Joüon–Muraoka's
   paradigms (the owner, 2026-12-21), REVIEW; later Hebrew (Ben Sira, Qumran, medieval grammarians) only confirms one.
+  Second words v5 (#242, `llm:claude@hbo-second-words-v5`; specs in the library at nabu/notes/hbo/second-words-v5/):
+  חָלָב (הֶחָלָב, the article before ḥā), שָׁפַט (pausal אֶשְׁפְּטֶךָ), צְדָקָה (taught bare; gates `llm:claude@hbo-gates-v6` ask
+  צִדְקָתְךָ, צִדְקָתוֹ, צִדְקָתִי), pausal יִתְהַלָּךְ, and nesiga (`context: nesiga`) on תֹּ֫אכַל לֶחֶם and Gn 1:5's קָ֫רָא.
 
 ## Closed-first track
 - hbo's closed-first track: units/cf01-cf11 and cv01-cv08, drafted sentences (the owner, 2026-12-01); readings the

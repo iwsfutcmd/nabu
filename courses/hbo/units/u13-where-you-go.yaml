@@ -11,7 +11,7 @@ nodes:
 - {id: hbo.u13.return, kind: lesson, introduces: ['lexeme:shuv', 'lexeme:am', 'lexeme:naomi', 'lexeme:rut', 'lexeme:yevemet', 'lexeme:bat']}
 - {id: hbo.u13.do-not-urge-me, kind: lesson, introduces: ['lexeme:paga', 'lexeme:azav']}
 - {id: hbo.u13.where-you-go, kind: lesson, introduces: ['lexeme:lun']}
-- {id: hbo.u13.where-you-die, kind: lesson, introduces: ['lexeme:mut', 'lexeme:mawet', 'lexeme:nikbar', 'lexeme:koh', 'lexeme:hosif', 'lexeme:hifrid', 'lexeme:lechem', 'lexeme:moavi']}
+- {id: hbo.u13.where-you-die, kind: lesson, introduces: ['lexeme:mut', 'lexeme:mawet', 'lexeme:nikbar', 'lexeme:koh', 'lexeme:hosif', 'lexeme:hifrid', 'lexeme:lechem', 'lexeme:moavi', 'lexeme:chalav', 'lexeme:shafat', 'lexeme:tsedaqah']}
 - {id: hbo.u13.story, kind: story}
 sentences:
 - id: s.13.1
@@ -825,6 +825,94 @@ sentences:
     en: Forsake her!
   provenance:
     author: llm:claude@hbo-rule-gaps-501
+    status: draft
+- id: s.13.63
+  node: hbo.u13.where-you-die
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: אֶשְׁפְּטֶךָ׃
+      tokens: [{surface: אֶשְׁפְּטֶךָ, lexemes: [{lexeme: impf-1cs, surface: אֶ}, {lexeme: shafat, surface: שְׁפְּטֶ, base: true}, {lexeme: yiqtol}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: ʾešpəṭéḵā}, context: pause}]
+      reverse: אשפטך
+  translations:
+    en: I will judge you.
+  provenance:
+    author: llm:claude@hbo-second-words-v5
+    status: draft
+- id: s.13.65
+  node: hbo.u13.where-you-die
+  forms:
+    hbo-Hebr/tiberian:
+      text: הֶחָלָב טוֹב׃
+      tokens: [{surface: הֶחָלָב, lexemes: [{lexeme: ha, surface: הֶ}, {lexeme: chalav, surface: חָלָב, base: true}, {lexeme: sg}], readings: {tiberian: heḥālāḇ}}, {surface: טוֹב, lexemes: [{lexeme: tov,
+              base: true}, {lexeme: ms}], readings: {tiberian: ṭôḇ}}]
+      reverse: החלב טוב
+  translations:
+    en: The milk is good.
+  provenance:
+    author: llm:claude@hbo-second-words-v5
+    status: draft
+- id: s.13.66
+  node: hbo.u13.where-you-die
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: תֹּאכַל לֶחֶם׃
+      tokens: [{surface: תֹּאכַל, lexemes: [{lexeme: impf-2}, {lexeme: akhal, base: true}, {lexeme: yiqtol}, {lexeme: ms.verb}], readings: {tiberian: tṓʾḵal}, context: nesiga}, {surface: לֶחֶם, lexemes: [{lexeme: lechem,
+              base: true}, {lexeme: sg}], readings: {tiberian: léḥem}}]
+      reverse: תאכל לחם
+  translations:
+    en: You will eat bread.
+  provenance:
+    author: llm:claude@hbo-second-words-v5
+    status: draft
+- id: s.13.67
+  node: hbo.u13.where-you-die
+  forms:
+    hbo-Hebr/tiberian:
+      text: צְדָקָה טוֹבָה׃
+      tokens: [{surface: צְדָקָה, lexemes: [{lexeme: tsedaqah, base: true}, {lexeme: sg}], readings: {tiberian: ṣəḏāqâ}}, {surface: טוֹבָה, lexemes: [{lexeme: tov, base: true}, {lexeme: fs}], readings: {
+            tiberian: ṭôḇâ}}]
+      reverse: צדקה טובה
+  translations:
+    en: Righteousness is good.
+  provenance:
+    author: llm:claude@hbo-second-words-v5
+    status: draft
+- id: s.13.68
+  node: hbo.u13.where-you-die
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: צִדְקָתְךָ טוֹבָה׃
+      tokens: [{surface: צִדְקָתְךָ, lexemes: [{lexeme: tsedaqah, surface: צִדְקָתְ, base: true}, {lexeme: sg}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: ṣiḏqāṯəḵā}}, {surface: טוֹבָה, lexemes: [
+            {lexeme: tov, base: true}, {lexeme: fs}], readings: {tiberian: ṭôḇâ}}]
+      reverse: צדקתך טובה
+  translations:
+    en: Your righteousness is good.
+  provenance:
+    author: llm:claude@hbo-gates-v6
+    status: draft
+- id: s.13.69
+  node: hbo.u13.where-you-die
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: צִדְקָתוֹ טוֹבָה׃
+      tokens: [{surface: צִדְקָתוֹ, lexemes: [{lexeme: tsedaqah, surface: צִדְקָת, base: true}, {lexeme: sg}, {lexeme: sfx-3ms, surface: וֹ}], readings: {tiberian: ṣiḏqāṯô}}, {surface: טוֹבָה, lexemes: [
+            {lexeme: tov, base: true}, {lexeme: fs}], readings: {tiberian: ṭôḇâ}}]
+      reverse: צדקתו טובה
+  translations:
+    en: His righteousness is good.
+  provenance:
+    author: llm:claude@hbo-gates-v6
     status: draft
 stories:
 - id: hbo.story.where-you-go
