@@ -27,7 +27,7 @@ writing:
   #  - accented: a proclitic or an enclitic takes its acute before an enclitic (εἴ τις, οὔκ ἐσμεν, ἐστί τις: 24.38-24.39;
   #    the enclitic after a proclitic stays unaccented, #355); an enclitic
   #    first in its clause, or after a word with an acute on its second syllable from the end (λόγου ἐστίν, 24.38:
-  #    every enclitic the course writes with the notation's grave has two syllables); a proclitic at a pause (οὔ).
+  #    a two-syllable enclitic only: λόγου τινός, ἄλλος τις; τις's grave, #339); a proclitic at a pause (οὔ).
   #  - esti: ἔστι(ν) in the existential sense (there is, it is possible; a token's `context: existential`,
   #    the owner's ruling on #339, 2026-12-20), first in its clause, or after οὐ(κ), μή, καί, ἀλλά, εἰ, ὡς, τοῦτο
   #    (24.34 n. 1, 26.10), no enclitic then (`orthotone`). Entries stated first win where two take variations of
@@ -53,7 +53,7 @@ writing:
     - { take: enclitic, next: { enclitic: true } }
     - { take: accented, next: { enclitic: true } }
     - { take: accented, enclitic: true, previous: { word: false } }
-    - { take: accented, enclitic: true, previous: { matches: "\u0301[^αεηιουω]*[αεηιουω][\u0300-\u036f]*([ιυ][\u0300-\u036f]*)?[^αεηιουω\u0300-\u036f]*$" } }
+    - { take: accented, enclitic: true, matches: "[αεηιουω][\u0300-\u036f]*[βγδζθκλμνξπρσςτφχψ]+[αεηιουω]", previous: { matches: "\u0301[^αεηιουω]*[αεηιουω][\u0300-\u036f]*([ιυ][\u0300-\u036f]*)?[^αεηιουω\u0300-\u036f]*$" } }
     - { take: accented, enclitic: true, matches: "^[αεηιουωΑΕΗΙΟΥΩ]{1,2}\u0313", previous: { matches: "^(α\u0313λλα\u0301|δε\u0301|γε|τε|ου\u0313δε\u0301|μηδε\u0301|ου\u0313\u0301τε|μη\u0301τε|α\u0313πο\u0301|ε\u0313πι\u0301|κατα\u0301|μετα\u0301|παρα\u0301|δια\u0301|υ\u0314πο\u0301|α\u0313ντι\u0301|α\u0313μφι\u0301)$" } }
     - { take: accented, enclitic: false, next: { word: false } }
     - { take: nu, optional: true, next: { word: true, matches: "^[βγδζθκλμνξπρσςτφχψΒΓΔΖΘΚΛΜΝΞΠΡΣΤΦΧΨ]" } }
