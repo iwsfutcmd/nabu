@@ -41,7 +41,18 @@ const courses: readonly PrecheckCourse[] = readdirSync(join(ROOT, "courses"), { 
 const pipelineTests = readdirSync(join(ROOT, "pipeline/tests")).map((f) => `tests/${f}`);
 const scriptLangs = new Set(readdirSync(join(ROOT, "packages/core/scripts")).flatMap((f) => /^([a-z]+)-(?:phrases|vectors|verbs|nominals)\.ts$/u.exec(f)?.[1] ?? []));
 
-const checks = checksFor(changed, courses, pipelineTests);
+/** The modules `nabu build` runs, as the bundle digest reads them (#422); asked only when pipeline code changed. */
+const compilerCode = changed.some((f) => f.startsWith("pipeline/src/"))
+  ? execFileSync(
+      "uv",
+      ["run", "--frozen", "python", "-c", "from nabu.compiler.stamp import REPO, pipeline_files\nfor p in pipeline_files(): print(p.relative_to(REPO).as_posix())"],
+      { cwd: join(ROOT, "pipeline"), encoding: "utf8" },
+    )
+      .split("\n")
+      .filter((f) => f !== "")
+  : [];
+
+const checks = checksFor(changed, courses, pipelineTests, compilerCode);
 console.log(`precheck: ${String(changed.length)} changed file(s) ${base === undefined ? "not yet pushed" : `since ${base}`}`);
 if (checks.length === 0) {
   console.log("precheck: nothing the fast checks cover; CI runs the rest.");
@@ -74,6 +85,9 @@ const commandsOf = (check: Check): readonly (readonly [string, string, readonly 
     }
     case "placement":
       return [["placement bounds (#277, #404)", "pnpm", ["--filter", "@nabu/core", "exec", "vitest", "run", "test/placement-simulation.test.ts"], ROOT]];
+    case "goldens":
+      // regen.ts GOLDEN_TESTS, without UPDATE_GOLDEN: a moved pin fails here; `pnpm regen` rewrites it.
+      return [["core goldens as committed (bundle digests; pnpm regen rewrites)", "pnpm", ["--filter", "@nabu/core", "exec", "vitest", "run", "test/learner.test.ts"], ROOT]];
     case "conformance":
       return [["conformance (TS and Python)", "pnpm", ["conformance"], ROOT]];
     case "regen": {

@@ -17,7 +17,7 @@ import { loadCourse } from "./learner-fixtures.ts";
 const chg = onTrack(loadCourse("chg", "chg-Arab/standard"), "closed-first");
 const grader = createGrader(chg);
 
-/** s.cv07.20 بیز شهرده‌میز "We are in the city": its production gate on a target. */
+/** s.cv07.20 بیز شهرده\u200cمیز "We are in the city": its production gate on a target. */
 const cardOn = (target: string): GateProduce => {
   const found = gateSentences(chg).find(({ sentence }) => sentence.id === "s.cv07.20");
   if (found === undefined) throw new Error("s.cv07.20 is not in chg's pool");
@@ -28,7 +28,7 @@ const cardOn = (target: string): GateProduce => {
   return card;
 };
 
-const ZWNJ = "‌";
+const ZWNJ = "\u200c";
 const FULL = `بیز شهرده${ZWNJ}میز`;
 const PRO_DROP = `شهرده${ZWNJ}میز`;
 const NO_COPULA = "بیز شهرده";

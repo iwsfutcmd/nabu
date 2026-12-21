@@ -15,7 +15,7 @@ describe("precheck: the checks a diff can break (#405)", () => {
   });
 
   it("a lesson edit reaches its course, the placement bounds and nothing else", () => {
-    expect(checksFor(["courses/es/units/u01.yaml"], COURSES, TESTS)).toEqual([{ kind: "bundles" }, { kind: "courses", courses: ["es"] }, { kind: "placement" }]);
+    expect(checksFor(["courses/es/units/u01.yaml"], COURSES, TESTS)).toEqual([{ kind: "bundles" }, { kind: "courses", courses: ["es"] }, { kind: "placement" }, { kind: "goldens" }]);
   });
 
   it("a lexicon edit reaches every course using it, its vectors and conformance", () => {
@@ -23,6 +23,7 @@ describe("precheck: the checks a diff can break (#405)", () => {
       { kind: "bundles" },
       { kind: "courses", courses: ["yue-Hant-HK"] },
       { kind: "placement" },
+      { kind: "goldens" },
       { kind: "regen", langs: ["yue"] },
       { kind: "conformance" },
     ]);
@@ -37,6 +38,15 @@ describe("precheck: the checks a diff can break (#405)", () => {
   it("a shared lexicon file or the compiler reaches every course", () => {
     for (const file of ["lexicons/gloss-labels.yaml", "pipeline/src/nabu/compiler/readings.py"])
       expect(checksFor([file], COURSES, TESTS), file).toContainEqual({ kind: "courses", courses: ["apc", "es", "yue-Hant-HK"] });
+  });
+
+  it("any module `nabu build` runs reaches every course and the goldens pinning bundle digests (#422)", () => {
+    const closure = ["pipeline/src/nabu/cli.py", "pipeline/src/nabu/gates.py"];
+    const checks = checksFor(["pipeline/src/nabu/gates.py"], COURSES, TESTS, closure);
+    expect(checks).toContainEqual({ kind: "courses", courses: ["apc", "es", "yue-Hant-HK"] });
+    expect(checks).toContainEqual({ kind: "goldens" });
+    // A pipeline module the build never imports reaches only its own test.
+    expect(kinds(["pipeline/src/nabu/refs.py"])).toEqual([]);
   });
 
   it("a pipeline module runs its own test file; a changed test runs itself", () => {
@@ -57,7 +67,7 @@ describe("precheck: the checks a diff can break (#405)", () => {
 
   it("lists each kind once, bundles before what reads them", () => {
     const checks = checksFor(["courses/es/a.yaml", "courses/apc/b.yaml", "lexicons/es/lexemes.yaml"], COURSES, TESTS);
-    expect(checks.map((c) => c.kind)).toEqual(["bundles", "courses", "placement", "regen", "conformance"]);
+    expect(checks.map((c) => c.kind)).toEqual(["bundles", "courses", "placement", "goldens", "regen", "conformance"]);
     expect(checks[1]).toEqual({ kind: "courses", courses: ["apc", "es"] });
   });
 });

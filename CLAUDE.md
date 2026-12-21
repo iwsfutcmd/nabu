@@ -84,8 +84,9 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
   never stop to ask in chat. Work this session cannot do but another can later (the library relay, Kaggle, the owner's
   personal Claude account) is an issue too, saying exactly what to run (the owner, 2026-12-17).
 - Before a PR the one step is `pnpm precheck` (#405): it maps the changed paths to the fast checks they can break (the
-  course's compile, course and parity tests, placement bounds, conformance, vectors as `pnpm regen` writes them,
-  codegen, catalogs, the tests you touched) and runs only those. A Claude Code hook (.claude/settings.json) runs it
+  course's compile (every course's when code `nabu build` runs changed), course and parity tests, placement bounds,
+  core goldens, conformance, vectors as `pnpm regen` writes them, codegen, catalogs, the tests you touched) and runs
+  only those. A Claude Code hook (.claude/settings.json) runs it
   before `git push` and blocks the push while one fails (`NABU_PRECHECK=off git push` skips it; say why in the PR).
   Leave full suites, planner walks, simulation, e2e and the visual matrix to CI. A pin your change moves: `pnpm regen`
   (vectors, rules tables, core goldens), `nabu parity --write`. Write long output to a file; read its tail.

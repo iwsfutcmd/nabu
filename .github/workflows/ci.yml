@@ -125,6 +125,8 @@ jobs:
       - name: ICU headers for PyICU (CLDR RBNF drills and transforms; Ubuntu 24.04 ships ICU 74), eSpeak NG and ffmpeg (audio tests)
         run: |
           mkdir -p ~/apt-archives/partial
+          # Only Ubuntu's archive: a runner image's other sources (packages.microsoft.com, #496) are not ours to wait on.
+          sudo find /etc/apt/sources.list.d -type f ! -name ubuntu.sources -delete
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends -o Dir::Cache::Archives="$HOME/apt-archives" libicu-dev pkg-config espeak-ng ffmpeg
           sudo chown -R "$USER" ~/apt-archives
@@ -321,6 +323,8 @@ jobs:
       - name: ICU headers for PyICU, eSpeak NG and ffmpeg (audio tests)
         run: |
           mkdir -p ~/apt-archives/partial
+          # Only Ubuntu's archive: a runner image's other sources (packages.microsoft.com, #496) are not ours to wait on.
+          sudo find /etc/apt/sources.list.d -type f ! -name ubuntu.sources -delete
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends -o Dir::Cache::Archives="$HOME/apt-archives" libicu-dev pkg-config espeak-ng ffmpeg
           sudo chown -R "$USER" ~/apt-archives

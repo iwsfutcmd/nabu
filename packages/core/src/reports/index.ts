@@ -3,7 +3,8 @@
  * - **What leaves the device** (`submissionOf`): a correction (sentence_reported) or a claim about
  *   an answer (answer_reported), with no device, user or session id, and only the local date.
  * - **The intake document** (`intakeDocumentOf`): the Firestore document the app creates, one per
- *   report, named by the event's id so a retried send is the same document.
+ *   report, named by `reportIdOf` its event's id: the same each send, so a retry is the same
+ *   document, and carrying no time (an event's v7 id would, #439).
  * - **The GitHub issue** (`issueOf`, `reportSection`): one issue per sentence or story line,
  *   quoting it from the bundle with its accept sets, and one section per report.
  *
@@ -18,17 +19,21 @@
  */
 import type { AnswerReported, AnswerSubmission, CorrectionFields, CorrectionSubmission, FeedbackSubmission, ReportSubmission, SentenceCorrection, SentenceReported } from "@nabu/schema";
 import { correctable } from "../corrections/index.ts";
-import { allSentences, type CourseView } from "../lesson/course.ts";
+import { type CourseView } from "../lesson/course.ts";
 import { err, ok, type Result } from "../result.ts";
 import { graphemeCount, graphemes } from "../text/graphemes.ts";
 import { surfaceOf } from "../text/tagged-text.ts";
+import { reportIdOf } from "./report-id.ts";
+import { reportedSentence } from "./status.ts";
+
+export { reportIdOf } from "./report-id.ts";
 
 /** The Firestore collection the app writes reports to. */
 export const REPORTS_COLLECTION = "nabu_reports";
 
 /** A report as it leaves the device. */
 export const submissionOf = (event: SentenceReported | AnswerReported): ReportSubmission => {
-  const common = { v: 1 as const, id: event.id, course: event.course, orthography: event.orthography, support: event.support, bundle: event.bundle, reportedOn: event.localDate };
+  const common = { v: 1 as const, id: reportIdOf(event.id), course: event.course, orthography: event.orthography, support: event.support, bundle: event.bundle, reportedOn: event.localDate };
   if (event.type === "sentence_reported") {
     const correction: CorrectionSubmission = {
       ...common,
@@ -165,10 +170,17 @@ interface ItemContext {
 const contextOf = (course: CourseView | undefined, s: ItemReport): ItemContext | undefined => {
   if (course === undefined) return undefined;
   const step = s.kind === "correction" ? s.step : undefined;
-  const found = correctable(course, s.item, step);
+  const sentence = step === undefined ? reportedSentence(course, s.item) : undefined;
+  // Every track's units (ADR 0162): the filer reads the course's main view, a report may come from any track.
+  const whole = course.allUnits === undefined ? course : { ...course, units: course.allUnits };
+  // A gate's sentence is no correctable (a gate offers no correction, ADR 0172), but a claim on a gate card names it (#479).
+  const found =
+    correctable(whole, s.item, step) ??
+    (sentence === undefined
+      ? undefined
+      : { kind: "sentence" as const, item: sentence.id, forms: Object.fromEntries(Object.entries(sentence.forms).map(([o, f]) => [o, f.text])), translation: sentence.translations[course.supportKey]?.text });
   if (found === undefined) return undefined;
-  const sentence = step === undefined ? allSentences(course).find((x) => x.id === s.item) : undefined;
-  const made = found.kind === "composed" ? course.units.flatMap((u) => u.composed ?? []).find((c) => c.id === s.item) : undefined;
+  const made = found.kind === "composed" ? whole.units.flatMap((u) => u.composed ?? []).find((c) => c.id === s.item) : undefined;
   const reverse = Object.fromEntries(Object.entries(made?.forms ?? sentence?.forms ?? {}).flatMap(([o, f]) => (f.reverse === undefined ? [] : [[o, f.reverse]])));
   return {
     word: found.kind === "word",
@@ -325,4 +337,4 @@ export const reportSection = (s: ReportSubmission): string => {
   return lines.join("\n");
 };
 
-export { claimStatus, reportsOf, takenUp, type ClaimStatus, type ReportEntry } from "./status.ts";
+export { claimStatus, reportedSentence, reportsOf, takenUp, type ClaimStatus, type ReportEntry } from "./status.ts";
