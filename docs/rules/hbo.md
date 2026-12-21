@@ -832,3 +832,14 @@ OpenScriptures' WLC): the rules gave 562 as the Codex writes them, and now give 
 - **Pause:** אָמַר's yiqtol keeps ē in its t- forms (תֹּאמֵר 1 Kgs 5:20, Pr 1:21) beside יֹאמַר (Is 10:8); an infinitive has no
   dagesh lene before -éḵā (לְהָרְגֶךָ Gn 27:42, עָבְדֶךָ Job 39:9; שָׁכְבְּךָ out of pause).
 - **Not the rules':** two irregular forms found once, שִׂימָהּ and יְשִׂימָם.
+
+## Nouns in -eh with a suffix (#512; 2026-12-21)
+
+`rule:hbo-iii-he-noun` (JM § 96Bf, paradigm 20; REVIEW). The suffixes are the singular noun's, but -ēhû for "his".
+
+- **suffix:** -eh goes before a suffix that begins with a vowel: שָׂדִי, שָׂדְךָ (in pause שָׂדֶךָ), שָׂדֵךְ, שָׂדֵהוּ, שָׂדָהּ; מִקְנֵהוּ,
+  מַעֲשֵׂהוּ, מַרְאֵהוּ; מִקְנֵנוּ, מִקְנֵכֶם.
+- **apparent-plural:** before -hem the -ê is written with yod: מִקְנֵיהֶם (8 in the Codex, beside מִקְנֵהֶם 3), מַרְאֵיהֶם, מִשְׁתֵּיהֶם
+  (§ 96Ce). It replaces the stems stored on מִקְנֶה and מַרְאֶה; their -ehā with yod (מִקְנֶיהָ, מַרְאֶיהָ) stays stored.
+- **The construct** (`rule:hbo-construct`, branch eh) is -ēh: שְׂדֵה, מַעֲשֵׂה, מַטֵּה.
+- **Not the rule's:** שֶׂה (שְׂיֵהוּ, שֵׂיוֹ), -āw beside -ēhû (מִשְׁתָּיו, מַרְאָיו), plene before other suffixes (מַחֲנֵיכֶם).

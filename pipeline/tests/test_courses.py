@@ -142,8 +142,13 @@ EXPECTED_WARNINGS = {
             "lexeme:sfx-2ms|after.class=construct-i;after.feats.Number=Sing (closed-first)",
         ),
         ("gate.missing", "lexeme:sfx-2ms|else (closed-first)"),
-        ("gate.missing", "lexeme:sfx-3mp|after.endsIn={L}{TSE}י (closed-first)"),
-        ("gate.missing", "lexeme:sfx-3mp|after.endsIn={L}{TSE}י (main)"),
+        # Nouns in -eh with -hem and -ḵem (#512): no other noun of the course hosts them yet (#242).
+        ("gate.missing", "lexeme:sfx-2mp|after.endsIn={L}{SEG}ה;after.pos=NOUN (closed-first)"),
+        ("gate.missing", "lexeme:sfx-2mp|after.endsIn={L}{SEG}ה;after.pos=NOUN (main)"),
+        ("gate.missing", "lexeme:sfx-3mp|after.endsIn={L}{SEG}ה;after.pos=NOUN (closed-first)"),
+        ("gate.missing", "lexeme:sfx-3mp|after.endsIn={L}{SEG}ה;after.pos=NOUN (main)"),
+        ("gate.missing", "rule:hbo-iii-he-noun|apparent-plural (closed-first)"),
+        ("gate.missing", "rule:hbo-iii-he-noun|apparent-plural (main)"),
         ("gate.missing", "lexeme:sfx-3mp|else (closed-first)"),
         (
             "gate.missing",
