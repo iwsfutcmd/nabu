@@ -137,7 +137,10 @@ def generate(course: str, check: bool = True, fresh: bool = False, align: bool =
             # Resume: what an earlier run made (generation keeps a clip only if its sha256 matches).
             sh(f"mkdir -p {audio} && cp -r {out}/audio/. {audio}/")
         sh(f"cd {REPO} && pnpm install --frozen-lockfile --filter '@nabu/core-cli...'")
-        sh(f"cd {REPO}/pipeline && uv sync --group omnivoice --group speech --group tts")
+        # icu: PyICU, for a course's RBNF drills (fa); without it they are no items, and a voice's
+        # `spoken` naming one stops generate.
+        groups = "--group omnivoice --group speech --group tts --group icu"
+        sh(f"cd {REPO}/pipeline && uv sync {groups}")
         py = f"{REPO}/pipeline/.venv/bin/python"
         # As on Kaggle: the lock's torch is CPU-only here; the newest pair built for CUDA 12.6.
         sh(

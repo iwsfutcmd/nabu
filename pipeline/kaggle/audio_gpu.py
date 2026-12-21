@@ -106,7 +106,8 @@ try:
     )
     # The pipeline, then CUDA PyTorch in place of the pinned CPU build.
     sh("pip install -q uv")
-    groups = "--group omnivoice --group speech --group tts"
+    # icu: PyICU, for a course's RBNF drills (fa); without it they are no items (#401).
+    groups = "--group omnivoice --group speech --group tts --group icu"
     sh(f"cd {REPO}/pipeline && uv sync {groups} > {W}/uv.log 2>&1")
     py = f"{REPO}/pipeline/.venv/bin/python"
     # The lock's torch has CUDA builds only for CUDA 13.2, newer than Kaggle's drivers; omnivoice
