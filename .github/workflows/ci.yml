@@ -116,7 +116,7 @@ jobs:
       - name: pnpm (version from package.json#packageManager)
         run: corepack enable && pnpm --version
       - name: uv
-        run: pipx install uv==0.11.32 && uv --version
+        uses: ./.github/actions/uv
       # The .deb files are cached: Azure's Ubuntu mirror has stalled for ten minutes on ffmpeg's hundred packages.
       # apt still checks the index and downloads only what a point release changed.
       - name: This month (the apt cache's key, so it is refreshed monthly rather than saved by every run)
@@ -193,7 +193,7 @@ jobs:
       - name: pnpm (version from package.json#packageManager)
         run: corepack enable && pnpm --version
       - name: uv
-        run: pipx install uv==0.11.32 && uv --version
+        uses: ./.github/actions/uv
       - run: pnpm install --frozen-lockfile
       - uses: ./.github/actions/bundles
         with:
@@ -315,7 +315,8 @@ jobs:
       - name: pnpm (version from package.json#packageManager)
         run: corepack enable && pnpm --version
       - name: uv
-        run: pipx install uv==0.11.32 && uv --version
+        id: uv
+        uses: ./.github/actions/uv
       # The .deb files are cached: Azure's Ubuntu mirror has stalled for ten minutes on ffmpeg's hundred packages.
       # apt still checks the index and downloads only what a point release changed.
       - name: This month (the apt cache's key, so it is refreshed monthly rather than saved by every run)
@@ -365,6 +366,16 @@ jobs:
           # Nightly, every course is compiled here afresh rather than read from the bundles job's
           # kept compiles: an input the digest leaves out (compiler/stamp.py) shows there.
           NABU_FRESH_COMPILES: ${{ github.event_name == 'schedule' && '1' || '' }}
+      # Every group this job syncs is a superset of the other jobs' (checks, the bundles action), so its
+      # cache serves them all (.github/actions/uv).
+      - name: Keep uv's wheels built from source for the next runs (main only)
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.uv.outputs.hit != 'true'
+        run: uv cache prune --ci && du -sh ~/.cache/uv
+      - if: github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.uv.outputs.hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ~/.cache/uv
+          key: uv-${{ runner.os }}-noble-${{ hashFiles('pipeline/uv.lock') }}
       - name: Keep each test's time for the next runs (main only)
         if: always() && github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: actions/cache/save@v4

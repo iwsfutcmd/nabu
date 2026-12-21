@@ -1,0 +1,23 @@
+name: uv
+description: >-
+  Installs uv and restores its cache from main's last run. The cache holds only the wheels uv built
+  from source (`uv cache prune --ci`): PyICU's build took 32 s of each job's uv sync, its downloads
+  about 2 s. The pipeline job saves it on main (ci.yml); a pull request reads main's.
+outputs:
+  hit:
+    description: Whether the cache was saved from this uv.lock.
+    value: ${{ steps.cache.outputs.cache-hit }}
+runs:
+  using: composite
+  steps:
+    - name: uv
+      shell: bash
+      run: pipx install uv==0.11.32 && uv --version
+    # ubuntu-24.04 (noble) pins ICU, which a PyICU wheel is built against.
+    - name: Wheels uv built from source (PyICU), from main's last run
+      id: cache
+      uses: actions/cache/restore@v4
+      with:
+        path: ~/.cache/uv
+        key: uv-${{ runner.os }}-noble-${{ hashFiles('pipeline/uv.lock') }}
+        restore-keys: uv-${{ runner.os }}-noble-
