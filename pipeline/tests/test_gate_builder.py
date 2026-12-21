@@ -180,6 +180,8 @@ def test_a_course_writing_its_points_builds_pointed_words_and_a_plain_reverse(
     res = gb.build(spec, src, words, gb.placing(c, atoms), c.lang, None)
     assert not res.refused, res.refused
     form = res.built[0].sentence["forms"]["hbo-Hebr/tiberian"]
+    # Issue #370: every word pins a reading, a new one drafted from its points (pointing.py).
+    assert [t["readings"]["tiberian"] for t in form["tokens"]] == ["hāʾāḏām", "šāmaʿ"]
     assert (
         form["text"]
         == "\u05d4\u05b8\u05d0\u05b8\u05d3\u05b8\u05dd \u05e9\u05b8\u05c1\u05de\u05b7\u05e2\u05c3"
@@ -205,6 +207,41 @@ def test_a_course_writing_its_points_builds_pointed_words_and_a_plain_reverse(
     out = again.built[0].sentence["forms"]["hbo-Hebr/tiberian"]
     assert out["text"] == form["text"]
     assert all(t.get("readings", {}).get("tiberian") != "x" for t in out["tokens"])
+
+
+def test_hbo_reverse_is_the_text_s_letters_and_a_bound_reading_follows_the_maqaf(
+    core_cli: CoreCli, tmp_path: Path
+) -> None:
+    """Issue #370: כִּי, which the course writes bound (kî-, before a maqaf), is read unbound where
+    no maqaf follows it; אֶת, which the profile binds, keeps its bound reading. A reverse set is
+    the text's letters: a word the course writes defectively (אֲדֹנִי) is never spelled plene."""
+    from nabu import gate_builder as gb
+    from nabu.atoms import report, scheme_relations
+    from nabu.gates_cli import _compile  # pyright: ignore[reportPrivateUsage]
+
+    course = trimmed_copy("hbo", tmp_path, HBO_UNITS, audio=False, cli=core_cli)
+    _, c = _compile(course, core_cli, PROFILES)
+    assert c.tokens is not None and c.lang is not None
+    atoms = c.atoms or report("hbo", c.tokens, c.units, c.lexicon, core_cli, *scheme_relations())
+    src = gb.read_course(course, c, PROFILES)
+    words = gb.Words(core_cli, c.lang, PROFILES, src)
+    spec = gb.parse_spec(
+        "author: llm:test@gate-builder\nunit: u03-where-are-you\n"
+        "ki adam+sg+ha shama+qatal+perf-3ms et or+sg+ha . | For the man heard the light.\n"
+    )
+    res = gb.build(spec, src, words, gb.placing(c, atoms), c.lang, None)
+    assert not res.refused, res.refused
+    form = res.built[0].sentence["forms"]["hbo-Hebr/tiberian"]
+    readings = [t["readings"]["tiberian"] for t in form["tokens"]]
+    assert readings[0] == "kî" and readings[3] == "ʾeṯ-"
+    assert form["text"].startswith("\u05db\u05b4\u05bc\u05d9 ")
+    hbo = PROFILES["hbo-Hebr/tiberian"]
+    adoni = "\u05d0\u05b2\u05d3\u05b9\u05e0\u05b4\u05d9"
+    token = gb.Token(
+        {"hbo-Hebr/tiberian": {"surface": adoni}}, [], [], {}, plain={"hbo-Hebr/tiberian": "x"}
+    )
+    line = gb.reversed_line(hbo, "hbo-Hebr/tiberian", _words("."), [token])
+    assert line == "\u05d0\u05d3\u05e0\u05d9\u05c3"
 
 
 HBO_UNITS = [
@@ -469,26 +506,28 @@ def test_a_proclitic_joins_its_word_where_the_orthography_writes_it_so(tmp_path:
     assert "ببيروت في تلج. | b Beirut fi talj." in out.output
 
 
-def test_a_word_takes_the_variations_its_neighbours_ask_for_earlier_first() -> None:
-    from nabu.gate_builder import _choose  # pyright: ignore[reportPrivateUsage]
-
-    spelled = {
-        "spelling": "ἐστιν",
-        "alternatives": [
-            {"spelling": "ἐστι", "by": ["nu"]},
-            {"spelling": "ἐστὶ", "by": ["accented", "grave", "nu"]},
-            {"spelling": "ἔστι", "by": ["esti", "nu"]},
-            {"spelling": "ἐστίν’", "by": ["accented", "elision"]},
-        ],
-    }
-    ids = {"nu", "accented", "grave", "esti", "elision"}
-    assert _choose(spelled, [], ids) == ("ἐστιν", [])
-    assert _choose(spelled, ["nu"], ids) == ("ἐστι", ["nu"])
-    # ἔστι's entry comes first: it outweighs the accent and grave the later entries ask for.
-    assert _choose(spelled, ["esti", "grave", "accented", "nu"], ids) == ("ἔστι", ["esti", "nu"])
-    assert _choose(spelled, ["grave", "accented", "nu"], ids)[0] == "ἐστὶ"  # type: ignore[index]
-    # A variation not asked for (elision) is never taken.
-    assert _choose(spelled, ["accented"], ids) == ("ἐστιν", [])
+def test_a_word_takes_its_next_word_s_allomorph_and_one_out_of_its_script_is_refused(
+    tmp_path: Path,
+) -> None:
+    """Issue #374, on apc (nothing written): a word is realised before the word after it (an
+    allomorph's `before`: tna3shar before a noun, tna3sh alone), and a word core spells with a
+    joining carrier first (wesel's command, ـوصلوا), which the paradigms do not ship, refuses its
+    line."""
+    course = Path(__file__).parents[2] / "courses" / "apc"
+    spec = tmp_path / "spec.txt"
+    spec.write_text(
+        "track: closed-first\nauthor: llm:test@gate-builder\n"
+        "fi tna3sh+ta3sh dafter+sg | There are twelve notebooks.\n"
+        "fi tna3sh+ta3sh | There are twelve.\n"
+        "wesel+imp+pl.verb | Arrive!\n",
+        encoding="utf-8",
+    )
+    out = CliRunner().invoke(app, ["gates", "build", str(course), str(spec)])
+    assert out.exit_code == 1, out.output
+    assert "| fi tna3shar daftar. |" in out.output
+    assert "| fi tna3sh. |" in out.output
+    assert "line 5: wesel+imp+pl.verb: apc-Arab/standard spells it" in out.output
+    assert "2 built, 1 refused" in out.output
 
 
 GRC_UNITS = ["units/u01-is-it-early.yaml", "units/u02-two-sons.yaml"]
@@ -500,6 +539,9 @@ hemera+nom.sg ou eimi+pres+3sg . | It is not day.
 nyx+nom.sg eimi+pres+3sg kai hemera+nom.sg . | There is night and day.
 eimi+pres+3sg nyx+nom.sg . | It is night.
 kai ou hemera+nom.sg . | And not day.
+ou eimi+pres+1sg . | I am not.
+hemera+nom.sg de eti eimi+pres+3sg . | But it is still day.
+nyx+nom.sg de eimi+pres+3sg . | But it is night.
 """
 
 
@@ -529,7 +571,14 @@ def test_grc_lines_take_graves_enclitic_accents_and_attic_readings(
         "νύξ ἐστι καὶ ἡμέρα.",
         "ἔστι νύξ.",
         "καὶ οὐχ ἡμέρα.",
+        # CGCG 24.39 (#355): an unaccented proclitic takes an acute before an enclitic.
+        "οὔκ εἰμι.",
+        # Elision (#339): δέ before a vowel; a reverse set takes the full form too; a two-syllable
+        # enclitic after an elided word keeps its acute (24.41).
+        "ἡμέρα δ’ ἔτι ἐστίν.",
+        "νὺξ δ’ ἐστίν.",
     ]
+    assert forms[6]["reverse"].split("\n") == ["ἡμέρα δ’ ἔτι ἐστίν", "ἡμέρα δὲ ἔτι ἐστίν"]
     readings = [[t.get("readings", {}).get("attic") for t in f["tokens"]] for f in forms]
     assert readings[2] == ["νῠ́ξ", "ἐστῐ", "καὶ", "ἡμέρᾱ"]
     assert readings[3] == ["ἔστῐ", "νῠ́ξ"]
@@ -589,3 +638,155 @@ def test_grc_a_two_syllable_enclitic_is_written_by_the_word_before_it(
     readings = [[t.get("readings", {}).get("attic") for t in f["tokens"]] for f in forms]
     assert [r[-1] for r in readings[:4]] == ["ἐσμεν", "ἐστε", "ἐσμέν", "ἐστέ"]
     assert readings[4][0] == "ἐσμὲν"
+
+
+#: Main's units up to u07, which introduces the dative that u03's gates write.
+GRC_PROCLITIC_UNITS = [
+    f"units/{u}.yaml"
+    for u in (
+        "u01-is-it-early",
+        "u02-two-sons",
+        "u03-where-to",
+        "u04-does-he-speak-greek",
+        "u05-wait-for-us",
+        "u06-not-one-woman",
+        "u07-the-sea",
+    )
+]
+
+#: u04's lines with εἰμί's first person enclitic after a properispomenon and after οὐκ, as specs.
+GRC_PROCLITIC_SPEC = """\
+author: llm:test@gate-builder
+athenaios+masc+nom.sg eimi+pres+1sg . | I am an Athenian. | speaker=m
+ou eimi+pres+1sg barbaros+masc+nom.sg . | I am not a foreigner. | speaker=m
+"""
+
+
+def test_grc_a_proclitic_or_properispomenon_takes_an_acute_before_an_enclitic(
+    core_cli: CoreCli, tmp_path: Path
+) -> None:
+    """#266 (2): before an enclitic a properispomenon adds an acute on its last syllable
+    (Ἀθηναῖός εἰμι) and an unaccented proclitic takes one (οὔκ εἰμι), CGCG 24.38-24.39, and the
+    enclitic stays unaccented. The main track's own lines (s.04.13, s.04.16) are written as the
+    builder writes them from `writing.beside`."""
+    from nabu import gate_builder as gb
+    from nabu.atoms import report, scheme_relations
+    from nabu.gates_cli import _compile  # pyright: ignore[reportPrivateUsage]
+
+    course = trimmed_copy("grc", tmp_path, GRC_PROCLITIC_UNITS, audio=False, cli=core_cli)
+    _, c = _compile(course, core_cli, PROFILES)
+    assert c.tokens is not None and c.lang is not None
+    atoms = c.atoms or report("grc", c.tokens, c.units, c.lexicon, core_cli, *scheme_relations())
+    src = gb.read_course(course, c, PROFILES)
+    words = gb.Words(core_cli, c.lang, PROFILES, src)
+    res = gb.build(
+        gb.parse_spec(GRC_PROCLITIC_SPEC), src, words, gb.placing(c, atoms), c.lang, None
+    )
+    assert not res.refused, res.refused
+    forms = [b.sentence["forms"]["grc-Grek/polytonic"] for b in res.built]
+    authored = {
+        str(s["id"]): s["forms"]["grc-Grek/polytonic"]
+        for s in _sentences(course / GRC_PROCLITIC_UNITS[3])
+    }
+    assert [f["text"] for f in forms] == ["Ἀθηναῖός εἰμι.", "οὔκ εἰμι βάρβαρος."]
+    assert [f["text"] for f in forms] == [authored[i]["text"] for i in ("s.04.13", "s.04.16")]
+    readings = [[t.get("readings", {}).get("attic") for t in f["tokens"]] for f in forms]
+    assert readings == [
+        [t.get("readings", {}).get("attic") for t in authored[i]["tokens"]]
+        for i in ("s.04.13", "s.04.16")
+    ]
+
+
+def test_a_spec_word_may_carry_a_context() -> None:
+    """#339 (3): `word~context` gives the token a `context` that `writing.beside` may read."""
+    from nabu import gate_builder as gb
+
+    words = gb.parse_words("oikidion+dir.sg eimi+pres+3sg~existential ego+dat .")
+    assert [w.context for w in words] == [None, "existential", None]
+    assert words[1].lexemes[0] == {"lexeme": "lexeme:eimi", "base": True}
+    with pytest.raises(gb.SpecError):
+        gb.parse_words("eimi+pres+3sg~Existential")
+
+
+GRC_EXISTENTIAL_UNITS = [
+    f"units/{u}.yaml"
+    for u in (
+        "u01-is-it-early",
+        "u02-two-sons",
+        "u03-where-to",
+        "u04-does-he-speak-greek",
+        "u05-wait-for-us",
+        "u06-not-one-woman",
+        "u07-the-sea",
+        "u08-a-rooster",
+        "u09-my-little-house",
+    )
+]
+
+GRC_EXISTENTIAL_SPEC = """\
+author: llm:test@gate-builder
+oikidion+dir.sg eimi+pres+3sg~existential ego+dat . | I have a little house.
+oikidion+dir.sg eimi+pres+3sg ego+dat . | I have a little house.
+"""
+
+
+def test_grc_the_existential_esti_is_accented_wherever_it_stands(
+    core_cli: CoreCli, tmp_path: Path
+) -> None:
+    """#339 (3): ἐστί in the existential sense (there is; ἔστι μοι, I have) is ἔστι wherever it
+    stands (CGCG 24.34 n. 1, 26.10), from a token's `context: existential` through
+    `writing.beside`: u09's own line (s.09.3) is written as the builder writes it. Without the
+    context the enclitic ἐστι is written by its neighbours."""
+    from nabu import gate_builder as gb
+    from nabu.atoms import report, scheme_relations
+    from nabu.gates_cli import _compile  # pyright: ignore[reportPrivateUsage]
+
+    course = trimmed_copy("grc", tmp_path, GRC_EXISTENTIAL_UNITS, audio=False, cli=core_cli)
+    _, c = _compile(course, core_cli, PROFILES)
+    assert c.tokens is not None and c.lang is not None
+    atoms = c.atoms or report("grc", c.tokens, c.units, c.lexicon, core_cli, *scheme_relations())
+    src = gb.read_course(course, c, PROFILES)
+    words = gb.Words(core_cli, c.lang, PROFILES, src)
+    res = gb.build(
+        gb.parse_spec(GRC_EXISTENTIAL_SPEC), src, words, gb.placing(c, atoms), c.lang, None
+    )
+    assert not res.refused, res.refused
+    forms = [b.sentence["forms"]["grc-Grek/polytonic"] for b in res.built]
+    authored = {
+        str(s["id"]): s["forms"]["grc-Grek/polytonic"]
+        for s in _sentences(course / GRC_EXISTENTIAL_UNITS[-1])
+    }
+    assert forms[0]["text"] == authored["s.09.3"]["text"] == "οἰκίδιον ἔστι μοι."
+    assert forms[0]["tokens"][1]["context"] == "existential"
+    assert forms[0]["tokens"][1]["readings"]["attic"] == "ἔστῐ"
+    assert "ἔστι" not in forms[1]["text"]
+    assert "context" not in forms[1]["tokens"][1]
+
+
+def test_unwrite_takes_lesson_lines_out_with_lessons(tmp_path: Path) -> None:
+    """Issue #366: `--lessons` writes lesson sentences; what the compiler refuses of them is taken
+    out again, though they are no gates."""
+    unit = tmp_path / "u01.yaml"
+    unit.write_text(
+        "id: u01\nsentences:\n- id: s.u01.1\n  node: n1\n- id: s.u01.2\n  node: n1\n",
+        encoding="utf-8",
+    )
+    assert unwrite([unit], lambda s: s["id"] != "s.u01.2") == {}
+    taken = unwrite([unit], lambda s: s["id"] != "s.u01.2", lessons=True)
+    assert taken == {unit: ["s.u01.2"]}
+    assert unit.read_text(encoding="utf-8") == "id: u01\nsentences:\n- id: s.u01.1\n  node: n1\n"
+
+
+def test_a_line_naming_its_unit_may_use_what_the_unit_introduces(tmp_path: Path) -> None:
+    """Issue #366: a new word's first lesson line is placed on the node introducing it, the
+    unit's latest such node where the line uses several."""
+    from nabu.gate_builder import _introduced, _node_order  # pyright: ignore[reportPrivateUsage]
+
+    unit = tmp_path / "u01.yaml"
+    unit.write_text(
+        "id: u01\nnodes:\n- {id: n1, kind: lesson, introduces: ['lexeme:a', 'lexeme:b']}\n"
+        "- id: n2\n  kind: lesson\n  introduces:\n  - lexeme:c\n- {id: n3, kind: story}\n",
+        encoding="utf-8",
+    )
+    assert _introduced(unit) == {"lexeme:a": "n1", "lexeme:b": "n1", "lexeme:c": "n2"}
+    assert _node_order(unit) == ["n1", "n2", "n3"]

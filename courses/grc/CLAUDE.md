@@ -41,16 +41,26 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lex
   or that no word of its part of speech is written in (#225 lists them).
 
 ## Gates (#61)
-- Pools: main 934, closed-first 931 (`llm:claude@grc-gates-v1`), from the generator and specs in the library
+- Pools: main 933, closed-first 931 (`llm:claude@grc-gates-v1`), from the generator and specs in the library
   (`nabu/notes/grc/gates`: gen.py over `nabu gates` measure's targets, closed.py for the closed lexemes; its note gives
-  the order). `gate.missing` is only for atoms no lesson writes (#359). A new main unit line can collide with a gate
+  the order). An atom no lesson or story of a track writes is no gate target (#359); `gate.missing`
+  lists the written ones the pools do not cover yet (47 after #339). A new main unit line can collide with a gate
   (`gate.seen` crosses tracks): rewrite the gate.
 - `nabu gates build` writes the same sandhi as data (#226): the polytonic profile's `writing.beside` says which of its
   `spell` statement's `beside` variations a word takes beside its neighbours (grave, enclitic, accented, esti, ouk,
-  oukh, ek, nu; REVIEW), reading the lexicon's `enclitic` (τις, γε; ἐγώ's and σύ's με μοι μου, σε σοι σου; εἰμί's
+  oukh, ek, elision, nu; REVIEW), reading the lexicon's `enclitic` (τις, γε; ἐγώ's and σύ's με μοι μου, σε σοι σου; εἰμί's
   present but εἶ, whose graved free forms a sentence writes). A new word's Attic reading is spelled by the attic
-  scheme's own `spell` (its lengths kept), with the same variations. It never elides. A lemma whose form lacks a
-  length (Κῦρος, names in -ῖτις, νύξ's stem) gets a reading without it: fix the form, not the reading.
+  scheme's own `spell` (its lengths kept), with the same variations. It elides where `elision` says (ἀλλ’, δ’, the prepositions that elide, before a vowel; #339),
+  its reverse set taking the full form too (`optional`); an unaccented proclitic takes an acute before an enclitic
+  (οὔκ εἰμι, CGCG 24.39, #355). The existential ἔστι (there is, ἔστι μοι, it is possible) is a
+  token's `context: existential` (a spec word's `~existential`), which `writing.beside` writes ἔστι wherever it stands
+  (CGCG 24.34 n. 1, 26.10; #339): annotate every such token, gen.py's cf03 line included when it is rerun. The movable ν is written as CGCG 1.39 has it
+  and accepted both ways before a consonant (#339): a reverse line writes such a word `εἰσι[ν]`, and the builder's
+  `nu` entry is `optional`. A line the course elides (ἦ δ’ ὅς) takes the full form in its reverse set too. τις is
+  cited with the notation's grave (τῐ̀ς, stem τῐ̀ν) like εἰμί's forms; prosody's `grave` moves it to the new ending
+  (τινὸς, spelled τινος, or τινός where the word before calls for it; #339). A lemma whose form lacks a
+  length gets a reading without it: fix the form, not the reading. A length a circumflex hides in the lemma but an
+  acute shows elsewhere is marked beside it (Κῡ͂ρος, Κῡ́ρου; -ῑ͂τῐς; νύξ's stem νῠ́κτ: #337).
 
 ## Merging
 - grc merges (2026-11-29, docs/rules/grc.md): its 35 realisation rules are affixes' allomorphs, written from them in

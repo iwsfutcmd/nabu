@@ -805,6 +805,33 @@ sentences:
   provenance:
     author: llm:claude@hbo-gates-v3
     status: draft
+- id: s.18.61
+  node: hbo.u18.i-am-a-hebrew
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֵּה יַמִּים׃
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: יַמִּים, lexemes: [{lexeme: yam, surface: יַמִּ, base: true}, {lexeme: pl, surface: ים}], readings: {tiberian: yammîm}}]
+      reverse: הנה ימים
+  translations:
+    en: Here are seas.
+  provenance:
+    author: llm:claude@hbo-gates-v5
+    status: draft
+- id: s.18.62
+  node: hbo.u18.i-am-a-hebrew
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: קָרָא יַמִּים׃
+      tokens: [{surface: קָרָא, lexemes: [{lexeme: qara, base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: qārāʾ}}, {surface: יַמִּים, lexemes: [{lexeme: yam, surface: יַמִּ, base: true},
+            {lexeme: pl, surface: ים}], readings: {tiberian: yammîm}}]
+      reverse: קרא ימים
+  translations:
+    en: He called [them] seas.
+  provenance:
+    author: llm:claude@hbo-gates-v5
+    status: draft
 stories:
 - id: hbo.story.i-am-a-hebrew
   node: hbo.u18.story

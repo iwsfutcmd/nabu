@@ -58,10 +58,11 @@ the clitic accented (ἥ once, before an enclitic in the story not-one-woman); �
 
 **The statement** (`profiles/grc-Grek.polytonic.yaml`, `spell`, `decompose: true`, 12 rules; the compiler strips it
 from the shipped profile): (1) `-` is not written; (2-5) four words the course writes otherwise before what follows,
-as whole-word alternatives: οὐ / οὐκ / οὐχ, ἐκ / ἐξ, ἐστι(ν) / ἔστι(ν), ἐνταῦθα / ἐνταυθοῖ; (6) the clitic's grave:
+as whole-word alternatives: οὐ / οὐκ / οὐχ (keeping the grave for rule 6: οὔκ before an enclitic, 24.39), ἐκ / ἐξ, ἐστι(ν) / ἔστι(ν), ἐνταῦθα / ἐνταυθοῖ; (6) the clitic's grave:
 nothing, or an acute; (7, 8) a final short ε, ο, ᾰ, ῐ elided (’); (9) the movable ν written or not; (10) length marks
 not written; (11) the acute a word takes on its last syllable before an enclitic (an acute on the third syllable
-from the end, or a circumflex on the second: Ἀθηναῖός, οἴεταί; 24.38); (12) the final acute's grave. Alternatives
+from the end, or a circumflex on the second: Ἀθηναῖός, οἴεταί; its last two syllables in hiatus after ι or υ too:
+οἰκίδιόν; 24.38); (12) the final acute's grave. Alternatives
 are read only by the compiler's token check; grading reads the profile's correspondences, as before. They
 over-generate a little (ἐξέρχομαὶ: the enclitic's acute then made grave), which only loosens the token check.
 
@@ -91,7 +92,8 @@ count short, CGCG 24.7-24.10), then `realisation` and `phonology`.
 - **Phonology (88 entries).** The augment (21), stops and ν before σ (4: CGCG 1.91, 4.37, 4.42, 4.51), a contract
   stem's long vowel before σ (13.16, 15.16), ᾱ after ε ι ρ (2: 4.5), the -της vocative (4.12), -ώτερος after a short
   syllable (5.38), the accent (17: recessive for verbs and comparatives, a σ-stem name's vocative, the genitive and
-  dative on the ending, the oxytone's acute on a new ending where its cited one carried it, persistent for every
+  dative on the ending, the oxytone's acute on a new ending where its cited one carried it (an enclitic's notation
+  grave there, prosody `grave`: τῐ̀ς, τῐνὸς; #339), persistent for every
   other nominal), contraction (40: CGCG 1.58-1.63, 12.15-12.17, the accent as 24.12 places it; εε and εει in every
   verb, the rest in class `contract`; a contracted 3sg takes no movable ν), and a final stop dropped in a vocative
   (παῖ: 1.73, 4.44).
@@ -183,6 +185,8 @@ stem ignored): many are what a learner would over-regularise (βαρβάρα, �
 3. **Participles are VerbForm=Part alone** (βοώντων, ἔχον, εἰδώς): no case, gender, number, tense or voice, so no
    participle rule can be written.
 4. **οἶσθα is Aspect=Perf with no Tense, οἶδα Tense=Pres:** one paradigm, two ways of tagging the perfect-as-present.
+   Settled 2026-12-20 (the owner, #266): both are perfects, tagged by form as the treebanks do (οἶδα
+   `oida+perf+1sg`, Aspect=Perf with no Tense).
 5. **Voice=Mid** is on some tokens only: a deponent's forms carry none (the rules read -ομαι), an active verb's
    middle-passive carries it (`rule:grc-present-mp`).
 6. **ἐνταῦθα and ἐνταυθοῖ** (there; thither) are one lexeme: spelled as a whole-word alternative (REVIEW: two
@@ -319,11 +323,13 @@ stems above are gone); 847 tokens given, 435 listed. Every change REVIEW.
   an aorist cell.
 - **The aorist outside the indicative** is `aor.stem` (Aspect=Perf, Tense=Past, no mood), onto an imperative or an
   infinitive; introduced at grc.u04.come-here. The imperative and infinitive endings stand outside it and have
-  aorist allomorphs (-θι, -ε, -ον, -αι; -τε, -ετε, -ατε, -ασθε; -ναι, -εσθαι, -ειν, -αι, -ασθαι) by the aorist's
-  class (CGCG 13–14). πρόσελθε, περιμεῖναι, ἀπόδος and ἀπόδοτε list it.
+  aorist allomorphs (-θι, -ε, -ου, -ον, -αι; -τε, -ετε, -εσθε, -ατε, -ασθε; -ναι, -εσθαι, -ειν, -αι, -ασθαι) by the
+  aorist's class (CGCG 13–14). πρόσελθε, περιμεῖναι, ἀπόδος and ἀπόδοτε list it. The thematic aorist middle takes the
+  present's middle endings on its stem (ἀφικοῦ, γένεσθε: 13.28; #354).
 - **Accent:** a new accent mode, `penult` (an acute on the penult, a circumflex where it is long and the ultima
   short), for the sigmatic aorist infinitive (περιμεῖναι) and the second aorist middle's; `ultima` for the second
-  aorist's (-εῖν) and a feminine participle's genitive plural.
+  aorist's (-εῖν), the thematic aorist middle's 2sg imperative (-οῦ: ἀφικοῦ, γενοῦ, CGCG 24.17; #354, REVIEW) and a
+  feminine participle's genitive plural.
 - **Participles decline.** `ptcp` brings VerbForm=Part and requires gender, case and number; the case lexemes have the
   present active participle's endings (-ων, -οντος, …; -ουσα, -ουσης, …) after a verb in -ω, and the gender zeros
   merge onto it. βοώντων is masc + gen.pl, ἔχον neut + dir.sg, εἰδώς (listed, now keyed by its cell) masc + nom.sg.

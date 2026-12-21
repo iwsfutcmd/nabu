@@ -2462,6 +2462,7 @@ export const makeTransform = (ctx: MakeContext, s: BundleSentence): Transform | 
     accept: composed.reverse,
     canonical: composed.text,
     changed: composed.changed,
+    ...(c.swap.absurd === true && { absurd: true as const }),
   };
 };
 
@@ -2557,6 +2558,7 @@ export const makeComposeGloss = (ctx: MakeContext, s: BundleSentence): ComposeGl
     ...promptLevel(ctx.course, { ...s, id: c.id, tags: c.tags ?? [] }),
     accept: form.reverse,
     canonical: form.text,
+    ...(c.swap.absurd === true && { absurd: true as const }),
   };
 };
 

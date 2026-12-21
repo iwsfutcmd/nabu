@@ -4,7 +4,10 @@
  *
  * - **What can be corrected.** Every sentence and story line the course source holds, in every
  *   orthography it pins: the text, each word's pinned readings (Jyutping), and the translation
- *   as displayed. Generated sentences (the CLDR number drills) are not in the source. A word
+ *   as displayed. Generated sentences (the CLDR number drills) are not in the source. A sentence
+ *   the rules composed (ADR 0171) has no source either, but a learner can still say it is wrong:
+ *   its text in every orthography, no translation (it has none); the reviewer looks at the rules
+ *   or the swap that made it, never at a unit file. A word
  *   (ADR 0057) is a lexeme with spellings: its first form in each orthography (what word exercises
  *   show), and its gloss as the translation. Match-pairs offers each of its pairs' words.
  * - **What a correction holds.** `shown` is everything the device displayed, so the reviewer's
@@ -18,7 +21,7 @@
  * Tokens are addressed by their place among the form's words (its source tokens: not spaces or
  * punctuation), with the word's surface, so a reading never lands on another word.
  */
-import type { BundleGrapheme, BundleLexeme, BundleStory, BundleUnit, CorrectionFields, CorrectedForm, LearnerEvent, OrthographyId, SchemeId, SentenceCorrection, SentenceReported, TaggedText, TokenReading } from "@nabu/schema";
+import type { BundleComposed, BundleGrapheme, BundleLexeme, BundleStory, BundleUnit, CorrectionFields, CorrectedForm, LearnerEvent, OrthographyId, SchemeId, SentenceCorrection, SentenceReported, TaggedText, TokenReading } from "@nabu/schema";
 import type { EventMeta } from "../learner/events.ts";
 import { entryOf, type CourseView } from "../lesson/course.ts";
 import type { Exercise } from "../lesson/exercise.ts";
@@ -26,10 +29,10 @@ import { err, ok, type Result } from "../result.ts";
 import { graphemeCount } from "../text/graphemes.ts";
 import { surfaceOf, wordIndexes } from "../text/tagged-text.ts";
 
-/** A sentence, a story line or a word, in every orthography the course pins. */
+/** A sentence, a story line, a word or a composed sentence, in every orthography the course pins. */
 export interface Correctable {
-  readonly kind: "sentence" | "line" | "word";
-  /** A sentence id, a story id (with `step`), or a word's lexeme id. */
+  readonly kind: "sentence" | "line" | "word" | "composed";
+  /** A sentence id, a story id (with `step`), a word's lexeme id, or a composed sentence's id. */
   readonly item: string;
   /** For a story line: its step in the story (every step counted). */
   readonly step?: number | undefined;
@@ -69,6 +72,9 @@ const wordOf = (course: CourseView, entry: BundleLexeme | BundleGrapheme): Corre
   return Object.keys(forms).length === 0 ? undefined : { kind: "word", item: entry.id, forms, translation: entry.gloss?.[course.supportKey] };
 };
 
+/** A composed sentence (ADR 0171): its text in every orthography; it has no translation. */
+const composedOf = (c: BundleComposed): Correctable => ({ kind: "composed", item: c.id, forms: Object.fromEntries(Object.entries(c.forms).map(([o, f]) => [o, f.text])), translation: undefined });
+
 /** Everything a learner can correct, unit by unit: the sentences, then each story's lines. */
 export const correctablesByUnit = (course: CourseView): readonly UnitCorrectables[] =>
   course.units.map((unit) => ({ unit, sentences: sentencesOf(course, unit), stories: (unit.stories ?? []).map((story) => ({ story, lines: linesOf(course, story) })) }));
@@ -83,6 +89,8 @@ export const correctable = (course: CourseView, item: string, step?: number): Co
     if (step === undefined) {
       const found = sentencesOf(course, unit).find((c) => c.item === item);
       if (found !== undefined) return found;
+      const composed = unit.composed?.find((c) => c.id === item);
+      if (composed !== undefined) return composedOf(composed);
     } else {
       const story = unit.stories?.find((s) => s.id === item);
       if (story !== undefined) return linesOf(course, story).find((c) => c.step === step);
@@ -93,10 +101,11 @@ export const correctable = (course: CourseView, item: string, step?: number): Co
 
 /**
  * What a learner can correct from an exercise: the sentence or word it was built from; for
- * match-pairs, every pair's word.
+ * match-pairs, every pair's word; for a card asking a composed sentence (ADR 0171), the sentence
+ * it was made from and the composed sentence, which a swap can make wrong where its source is right.
  */
-export const correctablesOf = (course: CourseView, ex: Pick<Exercise, "template" | "item" | "parts">): readonly Correctable[] =>
-  (ex.template === "match-pairs" ? ex.parts : [ex.item]).flatMap((item) => correctable(course, item) ?? []);
+export const correctablesOf = (course: CourseView, ex: Pick<Exercise, "template" | "item" | "parts"> & { readonly composed?: string | undefined }): readonly Correctable[] =>
+  (ex.template === "match-pairs" ? ex.parts : [ex.item, ...(ex.composed === undefined ? [] : [ex.composed])]).flatMap((item) => correctable(course, item) ?? []);
 
 /** Each word's pinned readings, in the order the form's words come. */
 const readingsOf = (text: TaggedText): readonly TokenReading[] =>

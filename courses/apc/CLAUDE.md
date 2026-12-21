@@ -66,8 +66,15 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lex
 - apc's phrase (#37, docs/rules/apc-phrases.md, REVIEW): a subject marks its verb's person, gender and number and a
   participle's or predicate's gender and number; a subject pronoun drops only before a finite verb; an adjective
   follows its noun and agrees (its number alone after a plural). Personal pronouns store Person, Gender, Number; the
-  possessive and object suffixes bring `Person[psor]`/`Person[obj]` and the rest. A predicate after a definite noun
-  (el akl tayyeb) is stated on its token as the noun's head (`nsubj`), since no value tells it from an attribute.
+  possessive and object suffixes bring `Person[psor]`/`Person[obj]` and the rest.
+- Definiteness agrees (#261, the owner 2026-12-20; Kline 2022 pp. 11-12; REVIEW): the article (el, hal) brings
+  `Definite=Def`; a noun or adjective without it is `Ind` (the phrase role's `default`), and an attribute `agrees` in
+  Definite. So a bare adjective after a definite noun is its predicate (el akl tayyeb), found by `findHeads`, never
+  stated. Heads are stated only where findHeads leaves a word unsettled (`nabu heads ../courses/apc` must say 0): a
+  subject beside a second noun that could be one (a time or place noun, `obl`: el ta2s 7elo el yom; bel shiti el ta2s
+  bared), an ordinal's noun (`nmod`: hayde awwal marra), a subject of the first of two predicates. A relation inside one
+  token (el's `det`, b's `case`) is no stated head (heads.py). Non-human plurals' feminine singular agreement
+  (deflected agreement) is not modelled yet (#474).
 
 ## Composed sentences (#38, ADR 0171)
 - `composed: true`, `lexicalSwaps: {pos: [NOUN], each: 1}`. Subject swaps are pronouns only (closed class); a noun or

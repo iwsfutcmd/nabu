@@ -554,7 +554,7 @@ sentences:
   forms:
     apc-Arab/standard:
       text: الليلة أنا فاضية.
-      tokens: [{surface: الليلة, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: lele, surface: ليلة, base: true, n: 2}, {lexeme: sg}]}, {surface: أنا, lexeme: ana}, {surface: فاضية, lexemes: [{lexeme: fadi, base: true}, {lexeme: fs}]}]
+      tokens: [{surface: الليلة, lexemes: [{lexeme: el, surface: ال, n: 1, head: 2, rel: det}, {lexeme: lele, surface: ليلة, base: true, n: 2, head: 4, rel: obl}, {lexeme: sg}]}, {surface: أنا, lexeme: ana, n: 3, head: 4, rel: nsubj}, {surface: فاضية, lexemes: [{lexeme: fadi, base: true, n: 4}, {lexeme: fs}]}]
       reverse: |-
         الليلة [أنا] فاضية
         أنا فاضية الليلة
@@ -616,7 +616,7 @@ sentences:
   forms:
     apc-Arab/standard:
       text: إنتي رايحة عالسهرة؟
-      tokens: [{surface: إنتي, lexeme: enti}, {surface: رايحة, lexemes: [{lexeme: ra7, base: true}, {lexeme: ptcp}, {lexeme: fs}]}, {surface: عالسهرة, lexemes: [{lexeme: 3a, surface: ع, n: 3, head: 5, rel: case}, {lexeme: el, surface: ال, n: 4, head: 5, rel: det}, {lexeme: sahra, surface: سهرة, base: true, n: 5}, {lexeme: sg}]}]
+      tokens: [{surface: إنتي, lexeme: enti, n: 1, head: 2, rel: nsubj}, {surface: رايحة, lexemes: [{lexeme: ra7, base: true, n: 2}, {lexeme: ptcp}, {lexeme: fs}]}, {surface: عالسهرة, lexemes: [{lexeme: 3a, surface: ع, n: 3, head: 5, rel: case}, {lexeme: el, surface: ال, n: 4, head: 5, rel: det}, {lexeme: sahra, surface: سهرة, base: true, n: 5, head: 2, rel: obl}, {lexeme: sg}]}]
       reverse: '[إنتي] رايحة (عالسهرة|ع السهرة|على السهرة)'
     apc-Latn/arabizi:
       text: enti ray7a 3al sahra?
@@ -807,7 +807,7 @@ stories:
       forms:
         apc-Arab/standard:
           text: مَعْليش! البيت قَريب.
-          tokens: [{surface: مَعْليش, lexeme: ma3lesh}, {surface: البيت, lexemes: [{lexeme: el, surface: ال, n: 2, head: 3, rel: det}, {lexeme: bet, surface: بيت, base: true, n: 3, head: 4, rel: nsubj}, {lexeme: sg}]}, {surface: قَريب, lexemes: [{lexeme: 2arib, base: true, n: 4}, {lexeme: ms}]}]
+          tokens: [{surface: مَعْليش, lexeme: ma3lesh}, {surface: البيت, lexemes: [{lexeme: el, surface: ال, n: 2, head: 3, rel: det}, {lexeme: bet, surface: بيت, base: true, n: 3}, {lexeme: sg}]}, {surface: قَريب, lexemes: [{lexeme: 2arib, base: true, n: 4}, {lexeme: ms}]}]
         apc-Latn/arabizi:
           text: ma3lesh! el bet 2arib.
           tokens: [{surface: ma3lesh, lexeme: ma3lesh}, {surface: el, lexeme: el, n: 2, head: 3, rel: det}, {surface: bet, lexemes: [{lexeme: bet, base: true, n: 3, head: 4, rel: nsubj}, {lexeme: sg}]}, {surface: 2arib, lexemes: [{lexeme: 2arib, base: true, n: 4}, {lexeme: ms}]}]

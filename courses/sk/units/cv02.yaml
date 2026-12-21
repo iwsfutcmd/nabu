@@ -282,7 +282,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Vešala som lampu nad posteľ.
-      tokens: [{surface: Vešala, lexemes: [{lexeme: vešať, base: true}, {lexeme: pst.f}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: lampu, lexemes: [
+      tokens: [{surface: Vešala, lexemes: [{lexeme: vešať, base: true, n: 1}, {lexeme: pst.f}]}, {surface: som, lexemes: [{lexeme: byť, base: true, n: 2, head: 1, rel: aux}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: lampu, lexemes: [
             {lexeme: lampa, base: true}, {lexeme: acc.sg}]}, {surface: nad, lexeme: nad}, {surface: posteľ, lexemes: [{lexeme: posteľ, base: true}, {lexeme: acc.sg}]}]
       reverse: (Vešala som lampu nad posteľ|Lampu som vešala nad posteľ)
   translations:
@@ -309,20 +309,6 @@ sentences:
   gate: true
   forms:
     sk-Latn/standard:
-      text: Chcem gauče.
-      tokens: [{surface: Chcem, lexemes: [{lexeme: chcieť, surface: Chc, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: em}]}, {surface: gauče, lexemes: [{lexeme: gauč, surface: gauč, base: true},
-            {lexeme: acc.pl, surface: e}]}]
-      reverse: Chcem gauče
-  translations:
-    en: I want the sofas.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cv02.20
-  node: sk.cv02.cosy
-  gate: true
-  forms:
-    sk-Latn/standard:
       text: Vidím gauč.
       tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: gauč, lexemes: [{lexeme: gauč, base: true}, {lexeme: acc.sg}]}]
       reverse: Vidím gauč
@@ -331,7 +317,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv02.21
+- id: s.cv02.20
   node: sk.cv02.cosy
   gate: true
   forms:
@@ -344,21 +330,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv02.22
-  node: sk.cv02.cosy
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Čie kreslo má Lucka?
-      tokens: [{surface: Čie, lexemes: [{lexeme: čí, surface: Č, base: true}, {lexeme: neut}, {lexeme: acc.sg, surface: ie}]}, {surface: kreslo, lexemes: [{lexeme: kreslo, surface: kresl, base: true}, {
-              lexeme: acc.sg, surface: o}]}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}]
-      reverse: Čie kreslo má Lucka
-  translations:
-    en: Whose armchair does Lucka have?
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cv02.23
+- id: s.cv02.21
   node: sk.cv02.cosy
   gate: true
   forms:
@@ -372,7 +344,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv02.24
+- id: s.cv02.22
   node: sk.cv02.cosy
   gate: true
   forms:
@@ -386,7 +358,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv02.25
+- id: s.cv02.23
   node: sk.cv02.cosy
   gate: true
   forms:
@@ -400,7 +372,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv02.26
+- id: s.cv02.24
   node: sk.cv02.cosy
   gate: true
   forms:
@@ -413,7 +385,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv02.27
+- id: s.cv02.25
   node: sk.cv02.cosy
   gate: true
   forms:
@@ -427,35 +399,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv02.28
-  node: sk.cv02.cosy
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Mám veľa postelí.
-      tokens: [{surface: Mám, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: veľa, lexeme: veľa}, {surface: postelí, lexemes: [{lexeme: posteľ, surface: postel, base: true},
-            {lexeme: gen.pl, surface: í}]}]
-      reverse: Mám veľa postelí
-  translations:
-    en: I have (a lot of|lots of|many) beds.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cv02.29
-  node: sk.cv02.cosy
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: To je päť postelí.
-      tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: päť, lexeme: päť},
-        {surface: postelí, lexemes: [{lexeme: posteľ, surface: postel, base: true}, {lexeme: gen.pl, surface: í}]}]
-      reverse: To je päť postelí
-  translations:
-    en: (That's|That is) five beds.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cv02.30
+- id: s.cv02.26
   node: sk.cv02.cosy
   gate: true
   forms:
@@ -469,7 +413,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv02.31
+- id: s.cv02.27
   node: sk.cv02.cosy
   gate: true
   forms:
@@ -482,7 +426,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv02.32
+- id: s.cv02.28
   node: sk.cv02.cosy
   gate: true
   tags:
@@ -498,7 +442,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv02.33
+- id: s.cv02.29
   node: sk.cv02.cosy
   gate: true
   tags:
@@ -514,7 +458,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv02.34
+- id: s.cv02.30
   node: sk.cv02.cosy
   gate: true
   forms:
@@ -528,7 +472,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv02.35
+- id: s.cv02.31
   node: sk.cv02.cosy
   gate: true
   forms:
@@ -542,7 +486,21 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv02.36
+- id: s.cv02.32
+  node: sk.cv02.cosy
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Hovoríme o kúpeľni.
+      tokens: [{surface: Hovoríme, lexemes: [{lexeme: hovoriť, surface: Hovor, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: íme}]}, {surface: o, lexeme: o}, {surface: kúpeľni, lexemes: [{lexeme: kúpeľňa,
+              surface: kúpeľn, base: true}, {lexeme: loc.sg, surface: i}]}]
+      reverse: Hovoríme o kúpeľni
+  translations:
+    en: (We're|We are) talking about the bathroom.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv02.33
   node: sk.cv02.cosy
   gate: true
   forms:
@@ -556,7 +514,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv02.37
+- id: s.cv02.34
   node: sk.cv02.cosy
   gate: true
   forms:
@@ -570,7 +528,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv02.38
+- id: s.cv02.35
   node: sk.cv02.cosy
   gate: true
   forms:
@@ -584,7 +542,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv02.39
+- id: s.cv02.36
   node: sk.cv02.cosy
   gate: true
   forms:
@@ -598,7 +556,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv02.40
+- id: s.cv02.37
   node: sk.cv02.cosy
   gate: true
   forms:
@@ -612,7 +570,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv02.41
+- id: s.cv02.38
   node: sk.cv02.cosy
   gate: true
   forms:
@@ -626,7 +584,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv02.42
+- id: s.cv02.39
   node: sk.cv02.cosy
   gate: true
   forms:
@@ -640,21 +598,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv02.43
-  node: sk.cv02.cosy
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Nevešajme lampu!
-      tokens: [{surface: Nevešajme, lexemes: [{lexeme: neg, surface: Ne}, {lexeme: vešať, surface: veš, base: true}, {lexeme: imp.1pl, surface: ajme}]}, {surface: lampu, lexemes: [{lexeme: lampa, base: true},
-            {lexeme: acc.sg}]}]
-      reverse: Nevešajme lampu
-  translations:
-    en: Let's not hang the lamp!
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cv02.44
+- id: s.cv02.40
   node: sk.cv02.cosy
   gate: true
   forms:
@@ -668,7 +612,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv02.45
+- id: s.cv02.41
   node: sk.cv02.cosy
   gate: true
   forms:
@@ -682,7 +626,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv02.46
+- id: s.cv02.42
   node: sk.cv02.cosy
   gate: true
   forms:
@@ -696,7 +640,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv02.47
+- id: s.cv02.43
   node: sk.cv02.cosy
   gate: true
   forms:
@@ -710,7 +654,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv02.48
+- id: s.cv02.44
   node: sk.cv02.cosy
   gate: true
   tags:
@@ -727,7 +671,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv02.49
+- id: s.cv02.45
   node: sk.cv02.cosy
   gate: true
   tags:
@@ -744,7 +688,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv02.50
+- id: s.cv02.46
   node: sk.cv02.cosy
   gate: true
   forms:
@@ -758,7 +702,147 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
+- id: s.cv02.47
+  node: sk.cv02.cosy
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: To je ich byt.
+      tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: ich, lexeme: ich.poss},
+        {surface: byt, lexemes: [{lexeme: byt, base: true}, {lexeme: nom.sg}]}]
+      reverse: To je ich byt
+  translations:
+    en: (That's|That is|This is|It's|It is) their flat.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv02.48
+  node: sk.cv02.cosy
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Kde je ich byt?
+      tokens: [{surface: Kde, lexeme: kde}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: ich, lexeme: ich.poss}, {surface: byt, lexemes: [{lexeme: byt, base: true},
+            {lexeme: nom.sg}]}]
+      reverse: Kde je ich byt
+  translations:
+    en: Where is their flat?
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv02.49
+  node: sk.cv02.cosy
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Lucka má iný dom.
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: iný, lexemes: [{
+              lexeme: iný, surface: in, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: acc.sg, surface: ý}]}, {surface: dom, lexemes: [{lexeme: dom, base: true}, {lexeme: acc.sg}]}]
+      reverse: Lucka má iný dom
+  translations:
+    en: Lucka has (another|a different) house.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv02.50
+  node: sk.cv02.cosy
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Dominik má iný dom.
+      tokens: [{surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: iný, lexemes: [
+            {lexeme: iný, surface: in, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: acc.sg, surface: ý}]}, {surface: dom, lexemes: [{lexeme: dom, base: true}, {lexeme: acc.sg}]}]
+      reverse: Dominik má iný dom
+  translations:
+    en: Dominik has (another|a different) house.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
 - id: s.cv02.51
+  node: sk.cv02.cosy
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Vidím jedno okno.
+      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: jedno, lexemes: [{lexeme: jeden, base: true}, {lexeme: neut}, {lexeme: acc.sg}]}, {surface: okno,
+          lexemes: [{lexeme: okno, surface: okn, base: true}, {lexeme: acc.sg, surface: o}]}]
+      reverse: Vidím jedno okno
+  translations:
+    en: I (see|can see) one window.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv02.52
+  node: sk.cv02.cosy
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Chcem jedno okno.
+      tokens: [{surface: Chcem, lexemes: [{lexeme: chcieť, surface: Chc, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: em}]}, {surface: jedno, lexemes: [{lexeme: jeden, base: true}, {lexeme: neut},
+            {lexeme: acc.sg}]}, {surface: okno, lexemes: [{lexeme: okno, surface: okn, base: true}, {lexeme: acc.sg, surface: o}]}]
+      reverse: Chcem jedno okno
+  translations:
+    en: I want one window.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv02.53
+  node: sk.cv02.cosy
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: To je jeho byt.
+      tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: jeho,
+          lexeme: jeho.poss}, {surface: byt, lexemes: [{lexeme: byt, base: true}, {lexeme: nom.sg}]}]
+      reverse: To je jeho byt
+  translations:
+    en: (That's|That is|This is|It's|It is) his flat.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv02.54
+  node: sk.cv02.cosy
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Kde je jeho byt?
+      tokens: [{surface: Kde, lexeme: kde}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: jeho, lexeme: jeho.poss}, {surface: byt, lexemes: [{lexeme: byt,
+              base: true}, {lexeme: nom.sg}]}]
+      reverse: Kde je jeho byt
+  translations:
+    en: Where is his flat?
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv02.55
+  node: sk.cv02.cosy
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: To je jej byt.
+      tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: jej, lexeme: jej.poss},
+        {surface: byt, lexemes: [{lexeme: byt, base: true}, {lexeme: nom.sg}]}]
+      reverse: To je jej byt
+  translations:
+    en: (That's|That is|This is|It's|It is) her flat.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv02.56
+  node: sk.cv02.cosy
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Kde je jej byt?
+      tokens: [{surface: Kde, lexeme: kde}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: jej, lexeme: jej.poss}, {surface: byt, lexemes: [{lexeme: byt, base: true},
+            {lexeme: nom.sg}]}]
+      reverse: Kde je jej byt
+  translations:
+    en: Where is her flat?
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv02.57
   node: sk.cv02.cosy
   gate: true
   forms:
@@ -773,203 +857,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv02.52
-  node: sk.cv02.cosy
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Aj Lucka má stoličku.
-      tokens: [{surface: Aj, lexeme: aj}, {surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
-        {surface: stoličku, lexemes: [{lexeme: stolička, surface: stoličk, base: true}, {lexeme: acc.sg, surface: u}]}]
-      reverse: Aj Lucka má stoličku
-  translations:
-    en: Lucka (has a chair too|also has a chair).
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cv02.53
-  node: sk.cv02.cosy
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Lucka ešte má stoličku.
-      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: ešte, lexeme: ešte}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
-        {surface: stoličku, lexemes: [{lexeme: stolička, surface: stoličk, base: true}, {lexeme: acc.sg, surface: u}]}]
-      reverse: Lucka ešte má stoličku
-  translations:
-    en: Lucka still has a chair.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cv02.54
-  node: sk.cv02.cosy
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Lucka má iba stoličku.
-      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: iba, lexeme: iba},
-        {surface: stoličku, lexemes: [{lexeme: stolička, surface: stoličk, base: true}, {lexeme: acc.sg, surface: u}]}]
-      reverse: Lucka má iba stoličku
-  translations:
-    en: Lucka (only has a chair|has only a chair).
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cv02.55
-  node: sk.cv02.cosy
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: To je ich byt.
-      tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: ich, lexeme: ich.poss},
-        {surface: byt, lexemes: [{lexeme: byt, base: true}, {lexeme: nom.sg}]}]
-      reverse: To je ich byt
-  translations:
-    en: (That's|That is|This is|It's|It is) their flat.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cv02.56
-  node: sk.cv02.cosy
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Kde je ich byt?
-      tokens: [{surface: Kde, lexeme: kde}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: ich, lexeme: ich.poss}, {surface: byt, lexemes: [{lexeme: byt, base: true},
-            {lexeme: nom.sg}]}]
-      reverse: Kde je ich byt
-  translations:
-    en: Where is their flat?
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cv02.57
-  node: sk.cv02.cosy
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Lucka má iný dom.
-      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: iný, lexemes: [{
-              lexeme: iný, surface: in, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: acc.sg, surface: ý}]}, {surface: dom, lexemes: [{lexeme: dom, base: true}, {lexeme: acc.sg}]}]
-      reverse: Lucka má iný dom
-  translations:
-    en: Lucka has (another|a different) house.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
 - id: s.cv02.58
-  node: sk.cv02.cosy
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Dominik má iný dom.
-      tokens: [{surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: iný, lexemes: [
-            {lexeme: iný, surface: in, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: acc.sg, surface: ý}]}, {surface: dom, lexemes: [{lexeme: dom, base: true}, {lexeme: acc.sg}]}]
-      reverse: Dominik má iný dom
-  translations:
-    en: Dominik has (another|a different) house.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cv02.59
-  node: sk.cv02.cosy
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Vidím jedno okno.
-      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: jedno, lexemes: [{lexeme: jeden, base: true}, {lexeme: neut}, {lexeme: acc.sg}]}, {surface: okno,
-          lexemes: [{lexeme: okno, surface: okn, base: true}, {lexeme: acc.sg, surface: o}]}]
-      reverse: Vidím jedno okno
-  translations:
-    en: I (see|can see) one window.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cv02.60
-  node: sk.cv02.cosy
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Chcem jedno okno.
-      tokens: [{surface: Chcem, lexemes: [{lexeme: chcieť, surface: Chc, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: em}]}, {surface: jedno, lexemes: [{lexeme: jeden, base: true}, {lexeme: neut},
-            {lexeme: acc.sg}]}, {surface: okno, lexemes: [{lexeme: okno, surface: okn, base: true}, {lexeme: acc.sg, surface: o}]}]
-      reverse: Chcem jedno okno
-  translations:
-    en: I want one window.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cv02.61
-  node: sk.cv02.cosy
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: To je jeho byt.
-      tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: jeho,
-          lexeme: jeho.poss}, {surface: byt, lexemes: [{lexeme: byt, base: true}, {lexeme: nom.sg}]}]
-      reverse: To je jeho byt
-  translations:
-    en: (That's|That is|This is|It's|It is) his flat.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cv02.62
-  node: sk.cv02.cosy
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Kde je jeho byt?
-      tokens: [{surface: Kde, lexeme: kde}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: jeho, lexeme: jeho.poss}, {surface: byt, lexemes: [{lexeme: byt,
-              base: true}, {lexeme: nom.sg}]}]
-      reverse: Kde je jeho byt
-  translations:
-    en: Where is his flat?
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cv02.63
-  node: sk.cv02.cosy
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: To je jej byt.
-      tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: jej, lexeme: jej.poss},
-        {surface: byt, lexemes: [{lexeme: byt, base: true}, {lexeme: nom.sg}]}]
-      reverse: To je jej byt
-  translations:
-    en: (That's|That is|This is|It's|It is) her flat.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cv02.64
-  node: sk.cv02.cosy
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Kde je jej byt?
-      tokens: [{surface: Kde, lexeme: kde}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: jej, lexeme: jej.poss}, {surface: byt, lexemes: [{lexeme: byt, base: true},
-            {lexeme: nom.sg}]}]
-      reverse: Kde je jej byt
-  translations:
-    en: Where is her flat?
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cv02.65
-  node: sk.cv02.cosy
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Lucka má len stoličku.
-      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: len, lexeme: len},
-        {surface: stoličku, lexemes: [{lexeme: stolička, surface: stoličk, base: true}, {lexeme: acc.sg, surface: u}]}]
-      reverse: Lucka má len stoličku
-  translations:
-    en: Lucka (only has a chair|has only a chair).
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cv02.66
   node: sk.cv02.cosy
   gate: true
   forms:
@@ -983,21 +871,21 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv02.67
+- id: s.cv02.59
   node: sk.cv02.cosy
   gate: true
   forms:
     sk-Latn/standard:
-      text: Chcem moje okno.
-      tokens: [{surface: Chcem, lexemes: [{lexeme: chcieť, surface: Chc, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: em}]}, {surface: moje, lexemes: [{lexeme: môj, surface: moj, base: true}, {lexeme: neut},
-            {lexeme: acc.sg, surface: e}]}, {surface: okno, lexemes: [{lexeme: okno, surface: okn, base: true}, {lexeme: acc.sg, surface: o}]}]
-      reverse: Chcem moje okno
+      text: Lampa je nad kreslom.
+      tokens: [{surface: Lampa, lexemes: [{lexeme: lampa, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: nad, lexeme: nad},
+        {surface: kreslom, lexemes: [{lexeme: kreslo, surface: kresl, base: true}, {lexeme: ins.sg, surface: om}]}]
+      reverse: Lampa je nad kreslom
   translations:
-    en: I want my window.
+    en: The lamp is above the armchair.
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv02.68
+- id: s.cv02.60
   node: sk.cv02.cosy
   gate: true
   forms:
@@ -1011,7 +899,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv02.69
+- id: s.cv02.61
   node: sk.cv02.cosy
   gate: true
   forms:
@@ -1025,21 +913,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv02.70
-  node: sk.cv02.cosy
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Nie, Lucka nemá stoličku.
-      tokens: [{surface: Nie, lexeme: nie}, {surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: nemá, lexemes: [{lexeme: neg}, {lexeme: mať, base: true}, {lexeme: pres},
-            {lexeme: 3sg}]}, {surface: stoličku, lexemes: [{lexeme: stolička, surface: stoličk, base: true}, {lexeme: acc.sg, surface: u}]}]
-      reverse: Nie, Lucka nemá stoličku
-  translations:
-    en: No, Lucka (doesn't|does not) have a chair.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cv02.71
+- id: s.cv02.62
   node: sk.cv02.cosy
   gate: true
   forms:
@@ -1053,21 +927,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv02.72
-  node: sk.cv02.cosy
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Chcem naše okno.
-      tokens: [{surface: Chcem, lexemes: [{lexeme: chcieť, surface: Chc, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: em}]}, {surface: naše, lexemes: [{lexeme: náš, surface: naš, base: true}, {lexeme: neut},
-            {lexeme: acc.sg, surface: e}]}, {surface: okno, lexemes: [{lexeme: okno, surface: okn, base: true}, {lexeme: acc.sg, surface: o}]}]
-      reverse: Chcem naše okno
-  translations:
-    en: I want our window.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cv02.73
+- id: s.cv02.63
   node: sk.cv02.cosy
   gate: true
   forms:
@@ -1081,7 +941,35 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv02.74
+- id: s.cv02.64
+  node: sk.cv02.cosy
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Kniha je pod oknom.
+      tokens: [{surface: Kniha, lexemes: [{lexeme: kniha, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: pod, lexeme: pod},
+        {surface: oknom, lexemes: [{lexeme: okno, surface: okn, base: true}, {lexeme: ins.sg, surface: om}]}]
+      reverse: Kniha je pod oknom
+  translations:
+    en: The book is under the window.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv02.65
+  node: sk.cv02.cosy
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Kniha je pod kreslom.
+      tokens: [{surface: Kniha, lexemes: [{lexeme: kniha, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: pod, lexeme: pod},
+        {surface: kreslom, lexemes: [{lexeme: kreslo, surface: kresl, base: true}, {lexeme: ins.sg, surface: om}]}]
+      reverse: Kniha je pod kreslom
+  translations:
+    en: The book is under the armchair.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv02.66
   node: sk.cv02.cosy
   gate: true
   forms:
@@ -1095,80 +983,7 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
-- id: s.cv02.75
-  node: sk.cv02.cosy
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Lucka teraz má stoličku.
-      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: teraz, lexeme: teraz}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
-        {surface: stoličku, lexemes: [{lexeme: stolička, surface: stoličk, base: true}, {lexeme: acc.sg, surface: u}]}]
-      reverse: Lucka teraz má stoličku
-  translations:
-    en: Lucka has a chair now.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cv02.76
-  node: sk.cv02.cosy
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Lucka tiež má stoličku.
-      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: tiež, lexeme: tiež}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
-        {surface: stoličku, lexemes: [{lexeme: stolička, surface: stoličk, base: true}, {lexeme: acc.sg, surface: u}]}]
-      reverse: Lucka tiež má stoličku
-  translations:
-    en: Lucka (also has a chair|has a chair too).
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cv02.77
-  node: sk.cv02.cosy
-  gate: true
-  tags:
-  - persons:
-      addressee: sg
-  forms:
-    sk-Latn/standard:
-      text: Vidím tvoje okno.
-      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: tvoje, lexemes: [{lexeme: tvoj, surface: tvoj, base: true}, {lexeme: neut}, {lexeme: acc.sg,
-              surface: e}]}, {surface: okno, lexemes: [{lexeme: okno, surface: okn, base: true}, {lexeme: acc.sg, surface: o}]}]
-      reverse: Vidím tvoje okno
-  translations:
-    en: I (see|can see) your window.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cv02.78
-  node: sk.cv02.cosy
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Lucka už má stoličku.
-      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: už, lexeme: už}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
-        {surface: stoličku, lexemes: [{lexeme: stolička, surface: stoličk, base: true}, {lexeme: acc.sg, surface: u}]}]
-      reverse: Lucka už má stoličku
-  translations:
-    en: Lucka already has a chair.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cv02.79
-  node: sk.cv02.cosy
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Veď Lucka má stoličku!
-      tokens: [{surface: Veď, lexeme: veď}, {surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
-        {surface: stoličku, lexemes: [{lexeme: stolička, surface: stoličk, base: true}, {lexeme: acc.sg, surface: u}]}]
-      reverse: Veď Lucka má stoličku
-  translations:
-    en: (But Lucka has a chair|Lucka has a chair, after all)!
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cv02.80
+- id: s.cv02.67
   node: sk.cv02.cosy
   gate: true
   tags:
@@ -1182,37 +997,6 @@ sentences:
       reverse: Vidím vaše okno
   translations:
     en: I (see|can see) your window.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cv02.81
-  node: sk.cv02.cosy
-  gate: true
-  tags:
-  - persons:
-      addressee: pl
-  forms:
-    sk-Latn/standard:
-      text: Chcem vaše okno.
-      tokens: [{surface: Chcem, lexemes: [{lexeme: chcieť, surface: Chc, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: em}]}, {surface: vaše, lexemes: [{lexeme: váš, surface: vaš, base: true}, {lexeme: neut},
-            {lexeme: acc.sg, surface: e}]}, {surface: okno, lexemes: [{lexeme: okno, surface: okn, base: true}, {lexeme: acc.sg, surface: o}]}]
-      reverse: Chcem vaše okno
-  translations:
-    en: I want your window.
-  provenance:
-    author: llm:claude@sk-gates-v1
-    status: draft
-- id: s.cv02.82
-  node: sk.cv02.cosy
-  gate: true
-  forms:
-    sk-Latn/standard:
-      text: Áno, Lucka má stoličku.
-      tokens: [{surface: Áno, lexeme: áno}, {surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
-        {surface: stoličku, lexemes: [{lexeme: stolička, surface: stoličk, base: true}, {lexeme: acc.sg, surface: u}]}]
-      reverse: Áno, Lucka má stoličku
-  translations:
-    en: Yes, Lucka has a chair.
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft

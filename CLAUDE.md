@@ -84,8 +84,9 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
   never stop to ask in chat. Work this session cannot do but another can later (the library relay, Kaggle, the owner's
   personal Claude account) is an issue too, saying exactly what to run (the owner, 2026-12-17).
 - Before a PR the one step is `pnpm precheck` (#405): it maps the changed paths to the fast checks they can break (the
-  course's compile, course and parity tests, placement bounds, conformance, vectors as `pnpm regen` writes them,
-  codegen, catalogs, the tests you touched) and runs only those. A Claude Code hook (.claude/settings.json) runs it
+  course's compile (every course's when code `nabu build` runs changed), course and parity tests, placement bounds,
+  core goldens, conformance, vectors as `pnpm regen` writes them, codegen, catalogs, the tests you touched) and runs
+  only those. A Claude Code hook (.claude/settings.json) runs it
   before `git push` and blocks the push while one fails (`NABU_PRECHECK=off git push` skips it; say why in the PR).
   Leave full suites, planner walks, simulation, e2e and the visual matrix to CI. A pin your change moves: `pnpm regen`
   (vectors, rules tables, core goldens), `nabu parity --write`. Write long output to a file; read its tail.
@@ -104,9 +105,10 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
   `--network host`, the proxy build args and `--secret id=ca,src=/root/.ccr/ca-bundle.crt`.
 - GitHub Pages (pages.yml) publishes Storybook and the demo on every push to main under a landing page written from the
   bundles and catalog (apps/web/landing.ts, `landing.*` messages): never hand-edit it.
-- Fresh cloud container: `pnpm i`; `apt-get install -y libicu-dev pkg-config espeak-ng ffmpeg` (sudo unless root);
-  `cd pipeline && uv sync --all-groups` (`--no-group speech` skips CPU PyTorch; tts is Piper, GPL, never in the speech
-  image). For `pnpm test:visual:docker` in a container start dockerd first: `(dockerd > /tmp/dockerd.log 2>&1 &)`.
+- Fresh cloud container: `bash scripts/setup-cloud.sh` (apt packages, `pnpm i`, `uv sync --all-groups`; `--no-torch`
+  skips CPU PyTorch; tts is Piper, GPL, never in the speech image). It is the one list of a container's packages: add a
+  new system dependency there. For `pnpm test:visual:docker` in a container start dockerd first:
+  `(dockerd > /tmp/dockerd.log 2>&1 &)`.
 
 ## Foundations (ADR 0013–0026)
 - TypeScript is pinned to 6.0.x: typescript-eslint's type-aware rules need the JS compiler API, which TS 7 lacks.
@@ -205,11 +207,13 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
   navigation goes ahead. Leave with `leave()`, never `location.hash =`. Sessions are keyed by route and visit
   (`routeVisit`). A reload resumes: the plan is kept until it ends (open-session.ts) and core `resume` folds logged
   answers through the player. Never re-plan a session under way.
-- Placement (ADR 0039, 0077, 0108, 0111, 0180) says what it does before and what it placed after; stopped part-way it
+- Placement (ADR 0039, 0077, 0108, 0111, 0180, 0185) says what it does before and what it placed after; stopped part-way it
   still places what the answers placed (D9). Offered until every node is done; it only adds nodes. A finished placement
   seeds what the placed nodes introduce (`seeded`, `placedParts`), with ease only what its right answers wrote
   (`evidenced`). It is adaptive (a block per unit, its probes covering what the unit introduces, gallop then bisect,
   skipped units confirmed by evidence or a check, then node steps); `placement: {production: typed}` types production.
+  A unit's gate sentences probe first (ADR 0185: once, no hint, `gate.placement`); a pass there is a gate pass, and
+  nothing else of it is kept (its sentence stays fresh, a miss waits for nothing).
   The test is data and `runTest` pure. test/placement-simulation.test.ts measures it on simulated learners: every track
   meets #277's bounds (`BOUNDS`, properties, never pinned numbers; `UNMET` excuses with a reason, #404);
   NABU_PLACEMENT_REPORT=<file> writes the numbers.
@@ -556,6 +560,8 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
   <course> --write`, never by hand. A role's `clause` (conjunctions joining clauses; `clausesOf`) and `binding`
   (`reflexive`) bound where `swapsAt` looks for a pronoun a subject swap would bind (ADR 0171, 2026-12-17).
   A `postpositive` lexeme (grc μέν, δέ) leans on the word before it: a variant never leaves that word out.
+  A role's `controller` (ADR 0187) reads its `has`, `lacks`, `needs` and `agrees` off its head's dependent by that
+  relation, else off the head (sk's predicate noun reads its subject: a polite vy, Polite=Form, takes a singular).
 - Clitic slots (ADR 0166): a slot is a feature a clitic brings (UD layered: `Person[psor]`, `Person[obj]`), never a key
   of its own; a clitic may have `pos` and `realises` both, read by the merge alone. A clitic's join (=) is a word edge.
 
@@ -596,7 +602,7 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
 - With `composed: true` the compiler ships sentences the rules make by swapping a subject (`nabu.compiler.composed`, as
   `nabu compose`), kept only where every orthography makes it, nothing untaught is needed, no authored sentence has its
   text, and its accept set takes it. Provenance `generated:compose@1`. Release builds keep grammatical swaps, and
-  lexical ones only while the course's read sample holds (composed-review.yaml via `nabu review apply`/`sample`).
+  lexical ones only while the course's read sample holds (composed-review.yaml via `nabu review apply`/`sample`/`reject`: 20 read as still composed, no rejection standing; ADR 0184).
 - Templates `transform` and `compose-gloss` (`composedFrom`; no clip; `composedExclusions`). They are part-typed
   (`PART_TYPED`): never a sentence's typing slot.
 - A word the composer makes that the course never writes needs its bound lexemes' order in the rules (`on.outside`);
@@ -605,14 +611,20 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
 - The composer takes no case or neighbour's way it cannot see (compose.py): a word put in place of one capitalized
   inside a sentence that the course never writes in lower case (sk Slovenka) is written as the course writes it inside
   one; a word before a changed one that the course writes several ways (sk v, vo) stays only as the course writes it
-  before the new word's first letter, else no sentence. A noun said of a subject is stated `xcomp` of byť (sk).
-- `lexicalSwaps: {pos, each}` (Proposed): Python picks candidates, core decides (`putsAt`). Never list verbs until rules
-  state valency. The composer drops a sentence that says what a gate says.
+  before the new word's first letter, else no sentence. A noun or adjective said of a subject is stated `xcomp` of
+  the copula (sk, es) and agrees in number; a swap remakes what agrees with what changed (`remake`, #318), but a noun of
+  the semantic class `group` keeps its number (`on.notSemantic`, read off the word itself; the owner on #453: familia, rodina).
+- `lexicalSwaps: {pos, each}` (Proposed): Python picks candidates, core decides (`putsAt`). The composer drops a sentence
+  that says what a gate says. Valency is a lexeme's `frame` (ADR 0186, REVIEW): its grammatical slots (`required`, `has`,
+  `lacks`) block a swap; `expects` against a noun's `semantic` classes (language.yaml `semanticClasses`) only marks it
+  `absurd`, shipped with a note on the card (core `frameFindings`). Never list verbs until their frames are stated.
 - A grammatical swap puts a closed-class word for another (a pronoun); an open-class one is a lexical swap. A composed
   sentence's variants take every value its new subject leaves open (`phraseVariants` `open`: apc ana, either gender).
 - A spelling alternative marked `beside` (profile `spell`; grc's grave, enclitic accents, οὐκ) is chosen by the words
-  beside it: a changed word and its neighbours are written only as the course writes them side by side, else the
-  sentence is not composed (compose.py `beside_choice`). Never guess sandhi in code (#226).
+  beside it: where the profile states `writing.beside` (grc, sk), a changed word and its neighbours are written by it,
+  as the gate builder writes them (nabu/sandhi.py, #338), their readings in a scheme that spells taking the same
+  variations, and an `optional` one's plain line accepted too; elsewhere only as the course writes them side by side,
+  else the sentence is not composed (compose.py `beside_choice`). Never guess sandhi in code (#226).
 
 ## Losses and labels (ADR 0148, 0153)
 - A profile states what its orthography writes of the sound (`sound`, `stress`, `correspondences`; profiles/README.md):

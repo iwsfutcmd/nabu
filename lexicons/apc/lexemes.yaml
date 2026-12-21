@@ -751,6 +751,8 @@ lexemes:
   form: "إِخْت"
 - id: lexeme:el
   pos: DET
+  'on': {pos: [NOUN, ADJ, NUM, PRON, VERB, ADP]}  # onto a noun or an adjective (a participle), or after a preposition in Arabizi's bel, 3al
+  realises: {Definite: Def}
   gloss: {en: the}
   notes: {en: 'Written joined to its noun in Arabic script: الشاي. Before t, d, s, sh, z, n, r… it sounds like the noun''s first letter: esh-shay.'}
   form: "ا\u06dfل"  # the article: its alef written, not said (Kline p. 8: (e/i)l-); its lam before a sun letter: rule:apc-article
@@ -937,6 +939,7 @@ lexemes:
 - id: lexeme:hal
   pos: DET
   'on': {at: before}
+  realises: {Definite: Def}
   feats: {PronType: Dem}
   gloss: {en: this (joined to a noun)}
   notes: {en: 'Written joined in Arabic script: هالجمعة, this week.'}
@@ -1784,6 +1787,11 @@ lexemes:
   lexemes: [lexeme:√نسي, lexeme:فعل, lexeme:فعل.present-a]
   note: 'Kline gives nise / yensa (p. 163): its past in i is the default from the present''s a.'
   spelled: {apc-Latn/arabizi: [nise]}
+- id: lexeme:nkasar
+  gloss: {en: get broken; break (of itself)}
+  notes: {en: 'Form VII of kasar. mnkeser: broken; its passive participle is the same word (Kline p. 143).'}
+  lexemes: [lexeme:√كسر, lexeme:انفعل]
+  source: kline 90
 - id: lexeme:nos
   pos: NOUN
   gloss: {en: half}
@@ -2809,6 +2817,9 @@ lexemes:
 - id: lexeme:افتعل
   head: {makes: VERB, stems: VIII, takes: [root]}
   gloss: {en: 'Form VIII: reflexive, middle or reciprocal of Form I'}
+- id: lexeme:انفعل
+  head: {makes: VERB, stems: VII, takes: [root]}
+  gloss: {en: 'Form VII: the middle or passive of Form I (nkasar, get broken)'}
 - id: lexeme:فاعل
   head: {makes: VERB, stems: III, takes: [root]}
   gloss: {en: 'Form III: doing to or with someone'}

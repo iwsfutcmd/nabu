@@ -11,7 +11,7 @@
  */
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { atomInventory, compileLanguage, findHeads, paradigm, realise, phraseVariants, putsAt, realisePhrase, realiseToken, swapsAt, tokenHosts, type CompiledLanguage, type PhraseWord, type WrittenLexeme } from "@nabu/core/lexicon";
+import { atomInventory, compileLanguage, findHeads, paradigm, realise, phraseVariants, putsAt, realisePhrase, realiseToken, stressFromEnd, swapsAt, tokenHosts, type CompiledLanguage, type PhraseWord, type WrittenLexeme } from "@nabu/core/lexicon";
 import type { LanguageDeclaration, Lexicon, UdFeatures } from "@nabu/schema";
 import { Ajv2020, type ValidateFunction } from "ajv/dist/2020.js";
 import { parse } from "yaml";
@@ -153,6 +153,11 @@ export const REALISE_OPS: Readonly<Record<string, (args: Args) => unknown>> = {
   realise: (a) => realise(languageOf(a), lexemeArg(a), feats(a["cell"] ?? {}, "cell"), options(a)),
   /** A token's lexemes (`lexemes`: [{ lexeme, feats?, base? }]) realised and joined (`word`: the word of a phrase lexeme's form the token writes; `next`: the base lexeme of the word after it; `nextText`: that word as written; `context`: the token's contexts, pause or bound; `variant`: which free variant of the base's cell). */
   "realise-token": (a) => realiseToken(languageOf(a), writtenOf(a), options(a)),
+  /** Where a realised form's (`form`, as realise-token gives it) stress falls, in syllables from its end, by the notation's `stress`: null where none is marked (#341). */
+  "stress-from-end": (a) => {
+    if (typeof a["form"] !== "string") throw new Error('"form" must be a realised form');
+    return stressFromEnd(languageOf(a), a["form"]) ?? null;
+  },
   /** Where each of a token's lexemes (`lexemes`, as realise-token's) merges: the place of the word of its own it merges onto (bar afn's ms and acc, onto the article), or null where it is the base's or a word itself. */
   "token-hosts": (a) => tokenHosts(languageOf(a), writtenOf(a), options(a)).map((w) => w ?? null),
   /** A phrase (`words`: [{ n, lexemes: [{ lexeme, feats?, base? }], head?, rel? }]): each word merged onto its head's phrase by its part of speech's `on` (the language's `phrase`), then its lexemes (`mergeFor`) and form (`blocking: false`: regularised). */

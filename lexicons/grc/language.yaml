@@ -18,7 +18,8 @@ dimensions:
 # correlative adverbs (ποῦ, ποῖ, πόθεν, πηνίκα; ἐνταῦθα, ἔνθα, δεῦρο, τηνικάδε: CGCG 8.1-8.2), the local adverbs
 # ἄνω, κάτω, ὄπισθεν (6.9-6.13), the adverbs of time and degree (νῦν, ἤδη, ἔτι, χθές, τάχα; πάνυ, σφόδρα,
 # μάλιστα), the particles the course tags ADV (μέν, δή, γε, οὖν: ch. 59), ναί and ὦ, ἄλλος (29.48-29.50), and ἔχω
-# (to have), as fa's have is (the owner, 2026-11-29). REVIEW.
+# (to have), as fa's have is (the owner, 2026-11-29). Kept as drafted (2026-12-20, #266): οἴκαδε, οἴκοι, πρῴ
+# and the ordinals stay open. REVIEW.
 closed:
   pos: [ADP, AUX, CCONJ, DET, NUM, PART, PRON, SCONJ]
   also: ['lexeme:allos', 'lexeme:ano', 'lexeme:chthes', 'lexeme:de-indeed', 'lexeme:deuro', 'lexeme:echo', 'lexeme:ede', 'lexeme:entautha', 'lexeme:entha', 'lexeme:eti', 'lexeme:ge', 'lexeme:kato', 'lexeme:malista', 'lexeme:men', 'lexeme:nai', 'lexeme:nyn', 'lexeme:o', 'lexeme:opisthen', 'lexeme:oun', 'lexeme:pany', 'lexeme:penika', 'lexeme:poi', 'lexeme:pothen', 'lexeme:pou', 'lexeme:sphodra', 'lexeme:tacha', 'lexeme:tenikade']
@@ -201,7 +202,7 @@ rules:
 # REVIEW: a rule's name says what it is for; a branch's says where it acts. CGCG sections as the rules' comments give.
 - id: 'rule:grc-accent'
   name: {en: "where a word's accent falls"}
-  branches: {recessive: {en: "a verb: as far from the end as the last syllable allows (παιδεύω, ἐπαίδευον)"}, aorist-infinitive: {en: "the aorist infinitive in -σαι and -σθαι: on the next-to-last syllable (παιδεῦσαι)"}, second-aorist-infinitive: {en: "the thematic aorist infinitive: on its ending (λαβεῖν, εἰπεῖν)"}, participle-feminine: {en: "a feminine participle's genitive plural: on its ending"}, comparative: {en: "a comparative: as far from the end as it can (σοφώτερος)"}, vocative: {en: "a name in -ης called by name: as far from the end as it can (Σώκρατες)"}, mobile: {en: "a one-syllable stem's genitive and dative: on the ending (νυκτός, παισί)"}, e-grade: {en: "πατήρ, μήτηρ, θυγάτηρ outside the nominative singular: on the syllable before the ending (πατέρα)"}, syncopated: {en: "πατήρ, μήτηρ, θυγάτηρ in the genitive and dative singular: on the ending (πατρός)"}, genitive-dative: {en: "a word accented on its last syllable, in the genitive and dative: a circumflex there (θεοῦ, τιμῇ)"}, oxytone: {en: "a word accented on its last syllable: there in every case (ἀδελφός, ἀδελφόν)"}, persistent: {en: "a noun or adjective: where the lemma has it, as long as the ending allows (ἄνθρωπος, ἀνθρώπου)"}}
+  branches: {recessive: {en: "a verb: as far from the end as the last syllable allows (παιδεύω, ἐπαίδευον)"}, aorist-infinitive: {en: "the aorist infinitive in -σαι and -σθαι: on the next-to-last syllable (παιδεῦσαι)"}, second-aorist-infinitive: {en: "the thematic aorist infinitive: on its ending (λαβεῖν, εἰπεῖν)"}, second-aorist-imperative: {en: "the thematic aorist middle's command to one person: a circumflex on its ending (ἀφικοῦ, γενοῦ)"}, participle-feminine: {en: "a feminine participle's genitive plural: on its ending"}, comparative: {en: "a comparative: as far from the end as it can (σοφώτερος)"}, vocative: {en: "a name in -ης called by name: as far from the end as it can (Σώκρατες)"}, mobile: {en: "a one-syllable stem's genitive and dative: on the ending (νυκτός, παισί)"}, e-grade: {en: "πατήρ, μήτηρ, θυγάτηρ outside the nominative singular: on the syllable before the ending (πατέρα)"}, syncopated: {en: "πατήρ, μήτηρ, θυγάτηρ in the genitive and dative singular: on the ending (πατρός)"}, genitive-dative: {en: "a word accented on its last syllable, in the genitive and dative: a circumflex there (θεοῦ, τιμῇ)"}, oxytone: {en: "a word accented on its last syllable: there in every case (ἀδελφός, ἀδελφόν)"}, persistent: {en: "a noun or adjective: where the lemma has it, as long as the ending allows (ἄνθρωπος, ἀνθρώπου)"}}
 - id: 'rule:grc-alpha'
   name: {en: "the first declension's long α"}
   branches: {pure: {en: "after ε, ι or ρ (χώρᾱ, χώρᾱς)"}}
@@ -305,6 +306,7 @@ notation:
     shortAtEnd: "[{αι}{οι}]"
     acute: "\u0301"
     circumflex: "\u0342"
+    grave: "\u0300"
     limit: "-"
   sets:
     # C a consonant; LAB, VEL, DEN the labial, velar and dental stops (ζ with them: CGCG 1.91); STOP any stop.
@@ -431,7 +433,8 @@ phonology:  # in order, each once over the whole form
 # The accent (CGCG 24): a finite verb's is recessive (24.16-24.19), and so are comparatives (24.32); a noun's,
 # an adjective's, a pronoun's and the article's persistent (24.14, 24.21), on the ending in the genitive and dative of
 # an oxytone of the first and second declension (a circumflex: 24.22) and of a one-syllable stem (24.23); an oxytone
-# whose cited ending gave way to another takes the acute on the new one (only such a lemma: an enclitic, τις, has none).
+# whose cited ending gave way to another takes the acute on the new one; an enclitic cited with the notation's grave
+# (τῐ̀ς) the grave there.
 # A name is recessive (24.26), which shows in a σ-stem's vocative (Σώκρατες).
 - {id: 'rule:grc-accent', branch: recessive, accent: recessive, when: {pos: VERB}}
 # The aorist infinitive is accented on its second-to-last syllable (CGCG 24.18: παιδεῦσαι, μεῖναι, γενέσθαι,
@@ -439,6 +442,8 @@ phonology:  # in order, each once over the whole form
 - {id: 'rule:grc-accent', branch: aorist-infinitive, accent: penult, when: {pos: VERB, ends: ω, feats: {VerbForm: Inf, Aspect: Perf}}}
 - {id: 'rule:grc-accent', branch: aorist-infinitive, accent: penult, when: {pos: VERB, class: second-aorist-middle, feats: {VerbForm: Inf, Aspect: Perf}}}
 - {id: 'rule:grc-accent', branch: second-aorist-infinitive, accent: ultima, when: {pos: VERB, class: second-aorist, feats: {VerbForm: Inf, Aspect: Perf}}}
+# A thematic aorist middle's 2sg imperative in -οῦ is perispomenon, not recessive (CGCG 24.17: ἀφικοῦ, γενοῦ; REVIEW).
+- {id: 'rule:grc-accent', branch: second-aorist-imperative, accent: ultima, when: {pos: VERB, class: second-aorist-middle, feats: {VerbForm: Fin, Mood: Imp, Number: Sing, Person: '2', Aspect: Perf}}}
 # A participle's feminine genitive plural is first-declension: -ουσῶν (CGCG 24.24, 5.17).
 - {id: 'rule:grc-accent', branch: participle-feminine, accent: ultima, when: {pos: VERB, feats: {VerbForm: Part, Gender: Fem, Case: Gen, Number: Plur}}}
 - {id: 'rule:grc-accent', branch: comparative, accent: recessive, when: {feats: {Degree: Cmp}}}
@@ -458,6 +463,10 @@ phonology:  # in order, each once over the whole form
 - {id: 'rule:grc-accent', branch: oxytone, accent: oxytone, when: {ends: ᾱ́, feats: {Case: 'Acc,Dat,Gen,Nom,Voc'}}}
 - {id: 'rule:grc-accent', branch: oxytone, accent: oxytone, when: {ends: ὁ, feats: {Case: 'Acc,Dat,Gen,Nom,Voc'}}}
 - {id: 'rule:grc-accent', branch: oxytone, accent: oxytone, when: {ends: ής, feats: {Case: 'Acc,Dat,Gen,Nom,Voc'}}}
+# An enclitic cited with the notation's grave (τῐ̀ς) keeps it on its new ending, accented only where the sentence calls
+# for it (CGCG 7.24, 24.33-24.39: λόγου τινός; #339). REVIEW: the genitive plural takes the grave too, so its accented
+# spelling is τινών where editions write τινῶν: the notation has no mark for a circumflex taken only beside a word.
+- {id: 'rule:grc-accent', branch: oxytone, accent: oxytone, when: {ends: τῐ̀ς, feats: {Case: 'Acc,Dat,Gen,Nom,Voc'}}}
 - {id: 'rule:grc-accent', branch: persistent, accent: persistent, when: {feats: {Case: 'Acc,Dat,Gen,Nom,Voc'}}}
 # Contraction (CGCG 1.58-1.63, 12.15-12.17), the accent as it stood (24.12): on the first vowel, a circumflex on the
 # result; on the second, an acute; on neither, none. A stem's ᾰ with e-sounds is ᾱ, with genuine ει or ῃ ᾳ, with

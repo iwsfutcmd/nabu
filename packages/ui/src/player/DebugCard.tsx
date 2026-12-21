@@ -1,8 +1,9 @@
 /**
- * Debug mode: which card this is, exactly. Its full id (`cardId`: its course, its orthography and the
- * exercise's id, which begins with its kind), and, where the app can make one (`cardLink`), a link that
- * opens this very card again on any device: the app puts the card itself in the link. A copy goes to
- * the clipboard; where the clipboard is shut, the link shows in a field to copy.
+ * Debug mode: which card this is, exactly. Where the app can make one (`cardLink`), a button copies a link
+ * that opens this very card again on any device: the app puts the card itself in the link, so the card's
+ * long id is not shown (it stays on the button as `data-debug-card`). A copy goes to the clipboard; where
+ * the clipboard is shut, the link shows in a field to copy. With no link to make, the card's full id
+ * (`cardId`: its course, its orthography and the exercise's id, which begins with its kind) is shown.
  */
 import { cardId, type CourseView, type Exercise } from "@nabu/core/lesson";
 import { Fragment, useState, type JSX } from "react";
@@ -35,18 +36,20 @@ export const DebugCard = ({
   const id = cardId(course, ex);
   return (
     <p className={`${styles.muted} ${styles.debugCard}`} data-debug-template={ex.template}>
-      {/* An id is code: left to right, whatever the chrome's direction. */}
-      <code className={styles.debugId} dir="ltr" data-debug-card={id}>
-        {/* Broken after a slash, between course, orthography and exercise; never at an id's own hyphen. */}
-        {id.split("/").map((part, i, parts) => (
-          <Fragment key={i}>
-            <span className={styles.debugIdPart}>{i < parts.length - 1 ? `${part}/` : part}</span>
-            {i < parts.length - 1 && <wbr />}
-          </Fragment>
-        ))}
-      </code>
+      {/* With no link to copy, the id itself. An id is code: left to right, whatever the chrome's direction. */}
+      {cardLink === undefined && (
+        <code className={styles.debugId} dir="ltr" data-debug-card={id}>
+          {/* Broken after a slash, between course, orthography and exercise; never at an id's own hyphen. */}
+          {id.split("/").map((part, i, parts) => (
+            <Fragment key={i}>
+              <span className={styles.debugIdPart}>{i < parts.length - 1 ? `${part}/` : part}</span>
+              {i < parts.length - 1 && <wbr />}
+            </Fragment>
+          ))}
+        </code>
+      )}
       {cardLink !== undefined && (
-        <button type="button" className={styles.textButton} onClick={() => void copyLink()} data-action="copy-card-link">
+        <button type="button" className={styles.textButton} onClick={() => void copyLink()} data-action="copy-card-link" data-debug-card={id}>
           {t.format(copy.tag === "copied" ? "debug.card.copied" : "debug.card.copy")}
         </button>
       )}

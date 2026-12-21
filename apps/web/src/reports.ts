@@ -7,8 +7,8 @@
  *
  * - **What is sent.** No device, user or session id (@nabu/core/reports `submissionOf`).
  * - **Offline.** Reports wait on the device and go when it is back online.
- * - **Retries.** A report is a document named by its event's id, so a retried send cannot
- *   duplicate it.
+ * - **Retries.** A report is a document named by an id made from its event's (`reportIdOf`, no
+ *   time in it), the same on every send, so a retried send cannot duplicate it.
  * - **No intake.** With no `reports.json`, nothing is sent here, and no form says reports are public.
  * - **Feedback** (ADR 0182): about the app or a course as a whole, through the same queue. It is no
  *   learner event, so with no intake there is nowhere to send it, and Preferences offers no form.

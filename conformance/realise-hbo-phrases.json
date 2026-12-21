@@ -3394,29 +3394,124 @@
     "ok": true,
     "value": {
      "found": [],
-     "unsettled": [
-      {
-       "n": 2,
-       "heads": [
-        {
-         "head": 4,
-         "rel": "nsubj"
-        }
-       ]
-      },
-      {
-       "n": 6,
-       "heads": [
-        {
-         "head": 4,
-         "rel": "nsubj"
-        }
-       ]
-      }
-     ]
+     "unsettled": []
     }
    },
    "note": "s.06.39: two clauses, two subjects: stated in the source."
+  },
+  {
+   "id": "find-heads/hbo/s.02.32",
+   "op": "find-heads",
+   "args": {
+    "lang": "hbo",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ruach",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sg"
+       },
+       {
+        "lexeme": "lexeme:cons"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:elohim",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sg"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:rachaf",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:ptc"
+       },
+       {
+        "lexeme": "lexeme:fs"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "found": [
+      {
+       "n": 1,
+       "head": 3,
+       "rel": "nsubj"
+      }
+     ],
+     "unsettled": []
+    }
+   },
+   "note": "s.02.32: a noun subject beside its participle."
+  },
+  {
+   "id": "find-heads/hbo/s.01.17",
+   "op": "find-heads",
+   "args": {
+    "lang": "hbo",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:impf-3"
+       },
+       {
+        "lexeme": "lexeme:hayah",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:jus"
+       },
+       {
+        "lexeme": "lexeme:ms.verb"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:or",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sg"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "found": [],
+     "unsettled": []
+    }
+   },
+   "note": "s.01.17: a noun beside a finite verb: not proven."
   },
   {
    "id": "phrase-variants/hbo/atta-qatal",

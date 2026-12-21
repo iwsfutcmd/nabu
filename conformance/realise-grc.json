@@ -17752,7 +17752,7 @@
    "expected": {
     "ok": true,
     "value": {
-     "form": "ᾰ̓νδρωνίτῐ+σῐ(ν)",
+     "form": "ᾰ̓νδρωνῑ́τῐ+σῐ(ν)",
      "status": "given",
      "steps": [
       {
@@ -19127,6 +19127,146 @@
    "note": "περίμεινον: the liquid aorist's imperative, recessive (CGCG 13.24-13.26). REVIEW."
   },
   {
+   "id": "realise/grc/aorist-stem/imperative-second-middle-sg",
+   "op": "realise-token",
+   "args": {
+    "lang": "grc",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:aphikneomai",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:aor.stem"
+     },
+     {
+      "lexeme": "lexeme:imp.2sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "ᾰ̓φ-ῐκ+οῦ",
+     "status": "listed",
+     "listed": "lexeme:aphikneomai|stem:ᾰ̓φ-ῐκ",
+     "steps": [
+      {
+       "rule": "rule:grc-accent",
+       "branch": "recessive"
+      },
+      {
+       "rule": "rule:grc-accent",
+       "branch": "second-aorist-imperative"
+      }
+     ],
+     "feats": {
+      "Aspect": "Perf",
+      "Tense": "Past",
+      "Mood": "Imp",
+      "Number": "Sing",
+      "Person": "2",
+      "VerbForm": "Fin"
+     },
+     "inflected": true
+    }
+   },
+   "note": "ἀφικοῦ: the thematic aorist middle's command to one person, the present's -ου on the aorist stem with a circumflex on it, not recessive (CGCG 13.28, 24.17); a cell the course does not write. REVIEW."
+  },
+  {
+   "id": "realise/grc/aorist-stem/imperative-second-middle-sg-gignomai",
+   "op": "realise-token",
+   "args": {
+    "lang": "grc",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:gignomai",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:aor.stem"
+     },
+     {
+      "lexeme": "lexeme:imp.2sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "-γεν+οῦ",
+     "status": "listed",
+     "listed": "lexeme:gignomai|stem:-γεν",
+     "steps": [
+      {
+       "rule": "rule:grc-accent",
+       "branch": "recessive"
+      },
+      {
+       "rule": "rule:grc-accent",
+       "branch": "second-aorist-imperative"
+      }
+     ],
+     "feats": {
+      "Aspect": "Perf",
+      "Tense": "Past",
+      "Mood": "Imp",
+      "Number": "Sing",
+      "Person": "2",
+      "VerbForm": "Fin"
+     },
+     "inflected": true
+    }
+   },
+   "note": "γενοῦ: as ἀφικοῦ (CGCG 24.17); a cell the course does not write. REVIEW."
+  },
+  {
+   "id": "realise/grc/aorist-stem/imperative-second-middle-pl",
+   "op": "realise-token",
+   "args": {
+    "lang": "grc",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:gignomai",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:aor.stem"
+     },
+     {
+      "lexeme": "lexeme:imp.2pl"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "-γέν+εσθε",
+     "status": "listed",
+     "listed": "lexeme:gignomai|stem:-γεν",
+     "steps": [
+      {
+       "rule": "rule:grc-accent",
+       "branch": "recessive"
+      }
+     ],
+     "feats": {
+      "Aspect": "Perf",
+      "Tense": "Past",
+      "Mood": "Imp",
+      "Number": "Plur",
+      "Person": "2",
+      "VerbForm": "Fin"
+     },
+     "inflected": true
+    }
+   },
+   "note": "γένεσθε: the thematic aorist middle's command to several people, the present's -εσθε on the aorist stem, recessive (CGCG 13.28: λάβεσθε); a cell the course does not write. REVIEW."
+  },
+  {
    "id": "realise/grc/aorist-stem/imperative-listed",
    "op": "realise-token",
    "args": {
@@ -19962,7 +20102,7 @@
    "expected": {
     "ok": true,
     "value": {
-     "form": "γῠναικωνῖτῐ+ν",
+     "form": "γῠναικωνῑ͂τῐ+ν",
      "status": "given",
      "steps": [
       {
@@ -20437,6 +20577,207 @@
     }
    },
    "note": "σοι: σύ + the dative (enclitic) (CGCG 7.1). REVIEW."
+  },
+  {
+   "id": "realise/grc/enclitic-grave/gen-sg",
+   "op": "realise-token",
+   "args": {
+    "lang": "grc",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:tis.indef",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:masc"
+     },
+     {
+      "lexeme": "lexeme:gen.sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "τῐν+ὸς",
+     "status": "listed",
+     "steps": [
+      {
+       "rule": "rule:grc-accent",
+       "branch": "oxytone"
+      }
+     ],
+     "listed": "lexeme:tis.indef|stem:τῐ̀ν",
+     "allomorphs": [
+      "lexeme:gen.sg|form=ος"
+     ],
+     "patterns": [
+      {
+       "atom": "lexeme:gen.sg|form=ος",
+       "pattern": "after.class=third"
+      }
+     ],
+     "morphs": [
+      {
+       "lexeme": "lexeme:tis.indef",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:masc",
+       "written": false
+      },
+      {
+       "lexeme": "lexeme:gen.sg",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Person": "3",
+      "PronType": "Ind",
+      "Gender": "Masc",
+      "Case": "Gen",
+      "Number": "Sing"
+     },
+     "inflected": true
+    }
+   },
+   "note": "The notation's grave on τῐ̀ς (an enclitic's accent, taken only where the sentence calls for it) moves to the new ending: τινος, accented τινός after a paroxytone (CGCG 7.24, 24.38; #339). A cell the course does not write."
+  },
+  {
+   "id": "realise/grc/enclitic-grave/dat-pl",
+   "op": "realise-token",
+   "args": {
+    "lang": "grc",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:tis.indef",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:masc"
+     },
+     {
+      "lexeme": "lexeme:dat.pl"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "τῐ+σῐ̀(ν)",
+     "status": "listed",
+     "steps": [
+      {
+       "rule": "rule:grc-sigma",
+       "branch": "nasal"
+      },
+      {
+       "rule": "rule:grc-accent",
+       "branch": "oxytone"
+      }
+     ],
+     "listed": "lexeme:tis.indef|stem:τῐ̀ν",
+     "allomorphs": [
+      "lexeme:dat.pl|form=σῐ(ν)"
+     ],
+     "patterns": [
+      {
+       "atom": "lexeme:dat.pl|form=σῐ(ν)",
+       "pattern": "after.class=third"
+      }
+     ],
+     "morphs": [
+      {
+       "lexeme": "lexeme:tis.indef",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:masc",
+       "written": false
+      },
+      {
+       "lexeme": "lexeme:dat.pl",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Person": "3",
+      "PronType": "Ind",
+      "Gender": "Masc",
+      "Case": "Dat",
+      "Number": "Plur"
+     },
+     "inflected": true
+    }
+   },
+   "note": "As gen-sg, the grave on the dative plural's ending: τισί(ν), unaccented as an enclitic (CGCG 7.24; #339). A cell the course does not write."
+  },
+  {
+   "id": "realise/grc/enclitic-grave/nom-sg",
+   "op": "realise-token",
+   "args": {
+    "lang": "grc",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:tis.indef",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:masc"
+     },
+     {
+      "lexeme": "lexeme:nom.sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "τῐ̀ς",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:grc-accent",
+       "branch": "oxytone"
+      }
+     ],
+     "allomorphs": [
+      "lexeme:nom.sg|form="
+     ],
+     "patterns": [
+      {
+       "atom": "lexeme:nom.sg|form=",
+       "pattern": "after.class=third"
+      }
+     ],
+     "morphs": [
+      {
+       "lexeme": "lexeme:tis.indef",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:masc",
+       "written": false
+      },
+      {
+       "lexeme": "lexeme:nom.sg",
+       "written": false
+      }
+     ],
+     "feats": {
+      "Person": "3",
+      "PronType": "Ind",
+      "Gender": "Masc",
+      "Case": "Nom",
+      "Number": "Sing"
+     },
+     "inflected": true
+    }
+   },
+   "note": "The lemma keeps its grave: an oxytone accent finds no acute or circumflex and nothing to move (#339). cf05 writes τις."
   }
  ]
 }

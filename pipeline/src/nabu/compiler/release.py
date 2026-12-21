@@ -16,8 +16,9 @@ reviewed or published (generated drills are reviewed by construction), and then:
   A grammatical one (a subject swapped, its head made again) goes with the sentence it was made
   from, unread. A lexical one (`lexicalSwaps`: another lexeme in a word's place) goes with it only
   while the course's read sample holds (courses/<id>/composed-review.yaml, which `nabu review
-  apply` writes: it signs off at least one lexical swap, and every sentence it names is still
-  composed as it was read); else none does.
+  apply` and `nabu review reject` write; ADR 0184): at least 20 of its sign-offs are lexical swaps
+  still composed as they were read (an entry composed otherwise now is dropped, not counted), and
+  no rejection is still composed as it was read; else none does.
 - **Units:** a unit with no node left goes.
 - **The lexicon:** the lexemes the kept units name (a node's, a token's, an alphabet's).
 - **Media:** only the clips of what is kept (sentences, story lines, kept lexemes), and the
@@ -44,9 +45,14 @@ from nabu.schema.models import BundleNode, BundleUnit, Provenance
 class ReleaseReport:
     kept: dict[str, int] = field(default_factory=lambda: {})
     dropped: dict[str, int] = field(default_factory=lambda: {})
-    #: Entries of the course's read sample of composed sentences that the build no longer composes
-    #: as they were read: while there are any, no lexical swap ships.
+    #: Sign-offs of the course's read sample of composed sentences that the build no longer
+    #: composes as they were read: dropped, not counted toward the minimum.
     stale: list[str] = field(default_factory=lambda: [])
+    #: Lexical sign-offs that still count, and the rejections still composed as they were read.
+    signed: int = 0
+    rejected: list[str] = field(default_factory=lambda: [])
+    #: Whether the course's lexical swaps ship.
+    lexical: bool = False
 
 
 def _reviewed(provenance: Provenance | None) -> bool:
@@ -127,6 +133,9 @@ def release(compiled: Compiled) -> tuple[Compiled, ReleaseReport]:
     # A lexical swap ships only once a read sample of the course's has been signed off.
     sample = sample_of(compiled.composed_review, compiled.units)
     report.stale = sample.stale
+    report.signed = len(sample.lexical)
+    report.rejected = sample.rejected
+    report.lexical = sample.holds
     # What each unit keeps is counted once the unit is known to ship: a unit that goes drops it.
     parts: list[tuple[BundleUnit, list[BundleNode], dict[str, int]]] = []
     for unit in compiled.units:

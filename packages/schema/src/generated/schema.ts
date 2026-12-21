@@ -304,7 +304,7 @@ export type FeatureValueId = string;
  */
 export type ConceptId = string;
 /**
- * In a phrase, the word may be left out where its host still marks one of its values (pro-drop: chg's subject pronoun beside a verb or a copula that says its person, Schluessel 2018 S 4.3.3; never beside a predicate that marks nothing: män bay). Read by core `phraseVariants`, the accept sets' variants. With `where`, only where the word has those values, or those of one of a list of them (mr: a personal pronoun, or the distal तो, ती, ते, Dhongade & Wali 2009 §3.2.1.3, §6.4; never the proximal हा, which says this one); with `at`, only where it stands on that side of its host (bar: du and es after their verb, whose -sch and -ts say the person, Weiß 1998 pp. 116–133; never i, er, sie, and never a du before its verb, which would be topic drop, pp. 58–60); with `notBefore`, never where the word after it has all the values of one of them (sk: never before the reflexive sa or si or the conditional's by, which stand second and would open the clause: ja sa volám, never sa volám; on by chcel, never by chcel).
+ * In a phrase, the word may be left out where its host still marks one of its values (pro-drop: chg's subject pronoun beside a verb or a copula that says its person, Schluessel 2018 S 4.3.3; never beside a predicate that marks nothing: män bay). Read by core `phraseVariants`, the accept sets' variants. With `where`, only where the word has those values, or those of one of a list of them (mr: a personal pronoun, or the distal तो, ती, ते, Dhongade & Wali 2009 §3.2.1.3, §6.4; never the proximal हा, which says this one); with `at`, only where it stands on that side of its host (bar: du and es after their verb, whose -sch and -ts say the person, Weiß 1998 pp. 116–133; never i, er, sie, and never a du before its verb, which would be topic drop, pp. 58–60); with `notBefore`, never where the word after it has all the values of one of them (sk: never before the reflexive sa or si or the conditional's by, which stand second and would open the clause: ja sa volám, never sa volám; on by chcel, never by chcel), or the relation named by its `rel` (sk: never before the past auxiliary, `aux`: ja som bol, never som bol; the copula som, `cop` or unstated, may open a clause: som doma).
  *
  * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
  * via the `definition` "Drop".
@@ -317,8 +317,26 @@ export type Drop =
       /**
        * @minItems 1
        */
-      readonly notBefore?: readonly UdFeatures1[];
+      readonly notBefore?: readonly DropBefore[];
     };
+/**
+ * Of a `drop`'s `notBefore`, what the word after it has: its values (UD features, all of them), or its Universal Dependencies relation to its own head (`rel`, as its token states it). sk: {Reflex: 'Yes'} for sa and si, {rel: aux} for the past auxiliary som, si, sme, ste, whose values are the copula's (#251).
+ *
+ * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
+ * via the `definition` "DropBefore".
+ */
+export type DropBefore =
+  | UdFeatures1
+  | {
+      readonly rel: UdRelation;
+    };
+/**
+ * A Universal Dependencies relation, with its subtype where it has one: det, case, nsubj, obl, nmod:poss.
+ *
+ * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
+ * via the `definition` "UdRelation".
+ */
+export type UdRelation = string;
 /**
  * In a phrase, values its host may leave unmarked (head-marking that is optional): each entry names features of `marks` (the word's own) the host need not take where the word has the values of `where`, its lexemes for them left out; with `beside`, only while the word itself stands (chg: a third person's -lAr left out, S 5.2.1, 6.3.1; a copula's person left out beside its subject pronoun, S 4.3.3: män bay). Read by core `phraseVariants`, the accept sets' variants.
  *
@@ -340,12 +358,13 @@ export type Unmarked = readonly {
  */
 export type UdFeatures3 = Readonly<Record<string, string>>;
 /**
- * A Universal Dependencies relation, with its subtype where it has one: det, case, nsubj, obl, nmod:poss.
- *
- * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
- * via the `definition` "UdRelation".
+ * In a phrase, only a word whose own base is of this semantic class (its lexicon `semantic`, language.yaml `semanticClasses`, ADR 0186): read off the word that merges, never its host (the owner on #453, 2026-12-20: es familia and sk rodina, nouns of the semantic class `group`, keep their own number as a predicate). Another word is refused this host.
  */
-export type UdRelation = string;
+export type Slug1 = string;
+/**
+ * In a phrase, only a word whose own base is not of this semantic class (`semantic`, the other way): sk's predicate noun takes its subject's number unless it is a group noun (sme bratia, but sme rodina).
+ */
+export type Slug2 = string;
 /**
  * A word's lexical features as Universal Dependencies spells them, feature name to value (ADR 0132): NounType Clf for a classifier, PronType Dem, PartType Mod. Inflection is not here: it is the token's form signature. A word question offers only words with the answer's features, exactly.
  */
@@ -429,7 +448,7 @@ export type PromptTag =
 /**
  * The path node (kind story) the story is read at.
  */
-export type Slug1 = string;
+export type Slug3 = string;
 /**
  * An SPDX license expression.
  */
@@ -441,7 +460,7 @@ export type Spdx3 = string;
 /**
  * The path node a learner completes before the scenario opens.
  */
-export type Slug2 = string;
+export type Slug4 = string;
 /**
  * An SPDX license expression.
  */
@@ -501,11 +520,11 @@ export type UdFeatures8 = Readonly<Record<string, string>>;
 /**
  * It belongs to this class of its language.
  */
-export type Slug3 = string;
+export type Slug5 = string;
 /**
  * It does not belong to this class of its language (hbo: a geminate noun keeps the qamets that reduction takes from others). Passed over with blocking off, as `class` is: a learner regularising applies the rule.
  */
-export type Slug4 = string;
+export type Slug6 = string;
 /**
  * A word's lexical features as Universal Dependencies spells them, feature name to value (ADR 0132): NounType Clf for a classifier, PronType Dem, PartType Mod. Inflection is not here: it is the token's form signature. A word question offers only words with the answer's features, exactly.
  */
@@ -517,11 +536,15 @@ export type UdFeatures10 = Readonly<Record<string, string>>;
 /**
  * Of a token: it stands in this context, which changes how it is said or written and is no feature value (hbo: `pause` and `nesiga`, as its `context` says; `bound`, joined to the next word by a maqaf). Read by a rewrite's `when`.
  */
-export type Slug5 = string;
+export type Slug7 = string;
 /**
  * It holds only of a token that stands in this context (its `context`: hbo pause), as a stem template's `context` does; listed before the allomorph used elsewhere, it is chosen there first. hbo הִנֵּ- before -nî in pause, הִנְ- elsewhere (JM § 102k).
  */
-export type Slug6 = string;
+export type Slug8 = string;
+/**
+ * A word's lexical features as Universal Dependencies spells them, feature name to value (ADR 0132): NounType Clf for a classifier, PronType Dem, PartType Mod. Inflection is not here: it is the token's form signature. A word question offers only words with the answer's features, exactly.
+ */
+export type UdFeatures11 = Readonly<Record<string, string>>;
 /**
  * A knowledge-component id: its kind (§7.1), a colon, and an authored slug.
  */
@@ -533,11 +556,11 @@ export type KcId2 = string & { readonly __brand: "KcId" };
 /**
  * A word's lexical features as Universal Dependencies spells them, feature name to value (ADR 0132): NounType Clf for a classifier, PronType Dem, PartType Mod. Inflection is not here: it is the token's form signature. A word question offers only words with the answer's features, exactly.
  */
-export type UdFeatures11 = Readonly<Record<string, string>>;
+export type UdFeatures12 = Readonly<Record<string, string>>;
 /**
  * The token's context it holds in, as a rewrite's `when` reads it (hbo's pausal stems: the vowel before a vowel ending kept, JM § 32d); more specific than a template without one.
  */
-export type Slug7 = string;
+export type Slug9 = string;
 /**
  * Where the template is a thing a learner gets right or wrong of its own (a hollow verb's short past stem), the branch it is of the realisation rule that takes it: rule:apc-perfect|hollow-short.
  */
@@ -1076,6 +1099,7 @@ export interface NabuSchemaIndex {
   readonly ConceptId: ConceptId;
   readonly RegisterId: RegisterId;
   readonly Drop: Drop;
+  readonly DropBefore: DropBefore;
   readonly Marks: Marks;
   readonly MarksOnly: MarksOnly;
   readonly Unmarked: Unmarked;
@@ -1096,6 +1120,7 @@ export interface NabuSchemaIndex {
   readonly ImageAsset: ImageAsset;
   readonly ComposedReview: ComposedReview;
   readonly ComposedSignOff: ComposedSignOff;
+  readonly ComposedRejection: ComposedRejection;
   readonly Corrections: Corrections;
   readonly TokenReading: TokenReading;
   readonly CorrectedForm: CorrectedForm;
@@ -1184,6 +1209,7 @@ export interface NabuSchemaIndex {
   readonly SentenceReportedV1: SentenceReportedV1;
   readonly GoalSetV1: GoalSetV1;
   readonly Lexicon: Lexicon;
+  readonly FrameSlot: FrameSlot;
   readonly Lexeme: Lexeme;
   readonly FunctionHead: FunctionHead;
   readonly LexicalForm: LexicalForm;
@@ -1941,9 +1967,9 @@ export interface AudioVerdict {
  */
 export interface BundleManifest {
   /**
-   * 22: 21 with which kind of swap a composed sentence is (its swap's `kind`, grammatical or lexical, ADR 0171: what a release keeps). 21: 20 with the text a quoted story or line comes from (a story's and a line's `source`, a line's `license`: issue #16). 20: 19 with where words are said (the lexicon's `registers`, `varieties` and `scopes`, a lexeme's `scope`: ADR 0177, the gloss dialog). 19: 18 with the speech levels a composed sentence is said in (its `tags`, ADR 0175: an honour swap, ADR 0174's answer 6). 18: 17 with the situations that call for each speech level and how a unit's prompts name one (the manifest's `situations`, a unit's `registerPrompt`, ADR 0175). 17: 16 with the forms a learner mixing speech levels builds (a lexeme's `mixed`, ADR 0175: what grading knows of a word said in no level). 16: 15 with the concept a lexeme stands for (a lexeme's `concept`, ADR 0145: a typed counterpart is the scope label, ADR 0175). 15: 14 with what each lesson sentence writes of the rules (a sentence's `atoms`, ADR 0173: a rule's atom is ready on two hosts). 14: 13 with the gate pool (a unit's `gates`, ADR 0173). 13: 12 with sentences composed by the rules (a unit's `composed`, the manifest's `composed`, ADR 0171). 12: 11 with the gloss line (ADR 0164): a bound lexeme's `label` and a token's `morphs`. 11: 10 with what a lexeme is made of (a lexeme's `madeOf`, ADR 0163: the glossary lists it). 10: 9 with each closed-class lexeme marked (a lexeme's `closed`, ADR 0162 amendment: the grammar words page). 9: 8 with what is learned of a token being lexemes alone (ADR 0159): a sentence's parts are its lexemes and those merged into its bases that can be heard, never a feature value, a base names the zeros no one can hear there (a token's `silent`) and the lexicon each zero (a lexeme's `zero`). 8: 7 with the course's tracks (ADR 0162: the manifest's `tracks`, a unit's `track` and `phase`). 7: 6 with the words of the language taught that a text in another language quotes (a token's `quote`, ADR 0161). 6: 5 with the lexemes merged into each base (a token's `merged`) and making each cell (the lexicon's `merges`: ADR 0159, a typed word read back as lexemes). 5: 4 with the lexicon's cells and principal parts and each lexeme's paradigm (docs/rules-design.md, stage 4). 4: 3 with the profiles' and schemes' statements in place of soundAlike and variants, and each lexeme's leftovers (ADR 0148). 3: 2 with the token kind lexical. 2: lexemes where a bundle had KCs (ADR 0145). An app that does not know the version keeps the bundle it has and asks to be updated.
+   * 23: 22 with valency frames' verdict on a lexical swap (its swap's `absurd`: a noun its slot expects none of the classes of, ADR 0186: the player says so). 22: 21 with which kind of swap a composed sentence is (its swap's `kind`, grammatical or lexical, ADR 0171: what a release keeps). 21: 20 with the text a quoted story or line comes from (a story's and a line's `source`, a line's `license`: issue #16). 20: 19 with where words are said (the lexicon's `registers`, `varieties` and `scopes`, a lexeme's `scope`: ADR 0177, the gloss dialog). 19: 18 with the speech levels a composed sentence is said in (its `tags`, ADR 0175: an honour swap, ADR 0174's answer 6). 18: 17 with the situations that call for each speech level and how a unit's prompts name one (the manifest's `situations`, a unit's `registerPrompt`, ADR 0175). 17: 16 with the forms a learner mixing speech levels builds (a lexeme's `mixed`, ADR 0175: what grading knows of a word said in no level). 16: 15 with the concept a lexeme stands for (a lexeme's `concept`, ADR 0145: a typed counterpart is the scope label, ADR 0175). 15: 14 with what each lesson sentence writes of the rules (a sentence's `atoms`, ADR 0173: a rule's atom is ready on two hosts). 14: 13 with the gate pool (a unit's `gates`, ADR 0173). 13: 12 with sentences composed by the rules (a unit's `composed`, the manifest's `composed`, ADR 0171). 12: 11 with the gloss line (ADR 0164): a bound lexeme's `label` and a token's `morphs`. 11: 10 with what a lexeme is made of (a lexeme's `madeOf`, ADR 0163: the glossary lists it). 10: 9 with each closed-class lexeme marked (a lexeme's `closed`, ADR 0162 amendment: the grammar words page). 9: 8 with what is learned of a token being lexemes alone (ADR 0159): a sentence's parts are its lexemes and those merged into its bases that can be heard, never a feature value, a base names the zeros no one can hear there (a token's `silent`) and the lexicon each zero (a lexeme's `zero`). 8: 7 with the course's tracks (ADR 0162: the manifest's `tracks`, a unit's `track` and `phase`). 7: 6 with the words of the language taught that a text in another language quotes (a token's `quote`, ADR 0161). 6: 5 with the lexemes merged into each base (a token's `merged`) and making each cell (the lexicon's `merges`: ADR 0159, a typed word read back as lexemes). 5: 4 with the lexicon's cells and principal parts and each lexeme's paradigm (docs/rules-design.md, stage 4). 4: 3 with the profiles' and schemes' statements in place of soundAlike and variants, and each lexeme's leftovers (ADR 0148). 3: 2 with the token kind lexical. 2: lexemes where a bundle had KCs (ADR 0145). An app that does not know the version keeps the bundle it has and asks to be updated.
    */
-  readonly formatVersion: 22;
+  readonly formatVersion: 23;
   /**
    * sha256 of the manifest without this field.
    */
@@ -2802,6 +2828,10 @@ export interface BundleComposed {
      * A lexeme of a language's lexicon (ADR 0145): a meaning, a part of speech, lexical features and a paradigm; also a feature value with a meaning (PAST) and a function head (AGENT). Unique in its language.
      */
     readonly lexeme: string;
+    /**
+     * Known to be absurd (ADR 0186): the lexeme put in has semantic classes, none of which its head's frame expects in its slot (飲隻雞, drink a chicken). Grammatical all the same; a card says, once answered, that it is deliberately silly. Absent where nothing says so.
+     */
+    readonly absurd?: true;
   };
   readonly forms: {
     readonly [k: string]: {
@@ -2987,10 +3017,13 @@ export interface MergeOn {
     readonly lacks?: readonly string[];
     readonly complete?: true;
     readonly rel?: UdRelation;
+    readonly controller?: UdRelation;
     /**
      * @minItems 1
      */
     readonly agrees?: readonly string[];
+    readonly semantic?: Slug;
+    readonly notSemantic?: Slug;
     readonly as?: UdFeatures1;
     readonly listed?: "classifiers";
     /**
@@ -3008,11 +3041,17 @@ export interface MergeOn {
    */
   readonly rel?: string;
   /**
+   * A Universal Dependencies relation, with its subtype where it has one: det, case, nsubj, obl, nmod:poss.
+   */
+  readonly controller?: string;
+  /**
    * In a phrase, features it has as its host's phrase has them (agreement: arb's adjective takes its noun's gender, number, case and definiteness). The lexemes that bring them are found as a word's are (`mergeFor`); one its token lists must be among them.
    *
    * @minItems 1
    */
   readonly agrees?: readonly string[];
+  readonly semantic?: Slug1;
+  readonly notSemantic?: Slug2;
   /**
    * In a phrase, the host's base lists this word's base under this key of its lexicon entry (government by lexeme, the owner on #97: a yue classifier merges onto a noun that lists it under `classifiers`). Another word is refused.
    */
@@ -3052,7 +3091,7 @@ export interface ImageAsset {
   readonly source?: string;
 }
 /**
- * A course's read sample of composed sentences (ADR 0171, Rulings of 2026-12-15): courses/<id>/composed-review.yaml, written by `nabu review apply` from sign-offs of kind composed, never by hand. A release build keeps the course's lexical swaps only while this sample holds: it signs off at least one lexical swap, and every sentence it names is still composed as it was read.
+ * A course's read sample of composed sentences (ADR 0171, Rulings of 2026-12-15; ADR 0184): courses/<id>/composed-review.yaml, written by `nabu review apply` from sign-offs of kind composed and by `nabu review reject`, never by hand. A release build keeps the course's lexical swaps only while this sample holds: at least 20 of its sign-offs are lexical swaps still composed as they were read (an entry no longer composed so is dropped, not counted), and no rejection names a sentence still composed as it was read.
  *
  * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
  * via the `definition` "ComposedReview".
@@ -3063,6 +3102,10 @@ export interface ComposedReview {
    */
   readonly course: string;
   readonly signoffs: readonly ComposedSignOff[];
+  /**
+   * Composed sentences a reviewer read and found ungrammatical (ADR 0184): kept, never deleted. One still composed as it was read keeps the course's lexical swaps out of a release until the rules or the composer change it.
+   */
+  readonly rejections?: readonly ComposedRejection[];
 }
 /**
  * One composed sentence a reviewer read and found right, as it was shown.
@@ -3084,6 +3127,28 @@ export interface ComposedSignOff {
    */
   readonly reviewedBy: string;
   readonly reviewedAt: string;
+}
+/**
+ * One composed sentence a reviewer read and found wrong (ungrammatical; an absurd sentence is not wrong), as it was shown, and why.
+ *
+ * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
+ * via the `definition` "ComposedRejection".
+ */
+export interface ComposedRejection {
+  /**
+   * The composed sentence's id.
+   */
+  readonly item: string;
+  /**
+   * sha256 of what the reviewer saw (composedSignoffText). The rejection blocks while the build composes the same; once it composes otherwise (or not at all), it is lifted.
+   */
+  readonly shown: string;
+  readonly reviewedBy: string;
+  readonly reviewedAt: string;
+  /**
+   * What is ungrammatical, for whoever fixes the rules.
+   */
+  readonly reason: string;
 }
 /**
  * Corrections to course content (ADR 0051): a learner marks a sentence or a story line as incorrect and says what it should be. The app records a sentence_reported event; the server queues it for review; `nabu corrections apply` writes reviewed corrections into the course source.
@@ -3484,7 +3549,7 @@ export interface SourceToken {
    */
   readonly vocalized?: string;
   /**
-   * A context that changes how the word is said but not how it is written or what it is (ADR 0135), as the source's accents encode it where the course's text leaves them out: Biblical Hebrew `pause` (a clause's last word, its stress moved: ʾānṓḵî) and `nesiga` (stress drawn back before a stressed syllable: qā́rāʾ láylâ). Words in different contexts may read differently; the reading check compares each context apart.
+   * A context that changes how the word is said but not how it is written or what it is (ADR 0135), as the source's accents encode it where the course's text leaves them out: Biblical Hebrew `pause` (a clause's last word, its stress moved: ʾānṓḵî) and `nesiga` (stress drawn back before a stressed syllable: qā́rāʾ láylâ). Words in different contexts may read differently; the reading check compares each context apart. A profile's `writing.beside` may read it where a sense changes how the word is written beside its neighbours: grc `existential` (ἔστι, there is: CGCG 24.34 n. 1; #339).
    */
   readonly context?: string;
   /**
@@ -3530,7 +3595,7 @@ export interface TokenLexeme {
  */
 export interface StorySource {
   readonly id: string;
-  readonly node: Slug1;
+  readonly node: Slug3;
   /**
    * The title per support language (key: e.g. en).
    */
@@ -3652,7 +3717,7 @@ export interface StoryChoiceSource {
  */
 export interface ScenarioSource {
   readonly id: string;
-  readonly after: Slug2;
+  readonly after: Slug4;
   /**
    * Per support language (key: e.g. en).
    */
@@ -3956,6 +4021,12 @@ export interface Lexeme {
   };
   readonly image?: ImageAsset1;
   readonly form?: LexicalForm;
+  /**
+   * A defective paradigm (the owner on #368, 2026-12-20): the cells it has, where it lacks some of its category's. A complete word on it stands only where its values hold one of these (it has every value an entry names), or where a form or stem it stores (`forms`) stands; any other is no cell of it (core `realise`: no-rule), so no paradigm, atom or gate asks it. es hay, impersonal: its third person singular only (hay, habrá; había listed), never 1sg, 2sg, 1pl, 3pl or sg.verb's empty endings. REVIEW per lexeme.
+   *
+   * @minItems 1
+   */
+  readonly cells?: readonly UdFeatures1[];
   readonly citation?: UdFeatures8;
   /**
    * The forms and stems no rule gives yet (ADR 0145): each listed or pinned.
@@ -3993,6 +4064,18 @@ export interface Lexeme {
    * It has no accent of its own: it leans on the word before it, whose accent it may change, and takes one only where the sentence calls for it (grc τις, γε: CGCG 24.33-24.39). A form of it may be enclitic alone (`LexemeForm.enclitic`). Read only by the pipeline: a profile's `writing.beside` writes a word, and the words beside it, by it (`nabu gates build`). REVIEW.
    */
   readonly enclitic?: true;
+  /**
+   * The semantic classes it belongs to (ADR 0186: person, animal, food, drink, place, time, weather...), from its language's `semanticClasses`; REVIEW. A head's frame says which classes make sense in each of its slots (`expects`); a composed sentence that puts a noun outside them is marked absurd, never refused.
+   *
+   * @minItems 1
+   */
+  readonly semantic?: readonly Slug[];
+  /**
+   * What it takes as a head (ADR 0186: a verb, a predicate, an adposition), by UD relation: its valency; REVIEW. A slot licenses the relation for the words that fit it (core `realisePhrase`, `findHeads`); what it requires grammatically blocks a swap that breaks it (`putsAt`, `swapsAt`); what it `expects` only marks one absurd.
+   */
+  readonly frame?: {
+    readonly [k: string]: FrameSlot;
+  };
   /**
    * The classifiers and measure words a noun takes (government by lexeme, the owner on #97, 2026-12-16: yue 書 takes 本, 鞋 對 and 隻, 咖啡 杯): a phrase's `listed: classifiers` reads them, so a classifier merges onto a noun that lists it. The first is the noun's usual one.
    *
@@ -4201,8 +4284,8 @@ export interface Condition {
    * The lexical form begins with this.
    */
   readonly starts?: string;
-  readonly class?: Slug3;
-  readonly notClass?: Slug4;
+  readonly class?: Slug5;
+  readonly notClass?: Slug6;
   /**
    * Its lexical form (for an allomorph's `after`, what it follows) ends in what this pattern matches: a rewrite's pattern ({C}: a letter of the notation's set C).
    */
@@ -4229,7 +4312,7 @@ export interface Condition {
    */
   readonly notWith?: readonly LexemeId[];
   readonly own?: UdFeatures10;
-  readonly context?: Slug5;
+  readonly context?: Slug7;
 }
 /**
  * One form of a lexeme by context (`after`, `before`, `base`). With no condition it is the one used elsewhere, or one whose condition no one has stated yet. It has `form`, or the spellings pinned until its language has a lexical-form notation; or it is `none`.
@@ -4254,7 +4337,7 @@ export interface Allomorph {
   readonly after?: Condition1;
   readonly before?: Condition2;
   readonly base?: BaseForm;
-  readonly context?: Slug6;
+  readonly context?: Slug8;
   /**
    * true: a form the language's writers use beside the one the conditions choose, where its own conditions hold (anywhere, with none): a scribe's other spelling of a suffix (chg's locative دا beside ده), or a form the course writes where no condition tells it from the other (hbo בַּ, the preposition with an article its tokens do not list). Never the one chosen: a token's realisation gives it as an alternative.
    */
@@ -4288,8 +4371,8 @@ export interface Condition1 {
    * The lexical form begins with this.
    */
   readonly starts?: string;
-  readonly class?: Slug3;
-  readonly notClass?: Slug4;
+  readonly class?: Slug5;
+  readonly notClass?: Slug6;
   /**
    * Its lexical form (for an allomorph's `after`, what it follows) ends in what this pattern matches: a rewrite's pattern ({C}: a letter of the notation's set C).
    */
@@ -4316,7 +4399,7 @@ export interface Condition1 {
    */
   readonly notWith?: readonly LexemeId[];
   readonly own?: UdFeatures10;
-  readonly context?: Slug5;
+  readonly context?: Slug7;
 }
 /**
  * What a default, an allomorph or (later) a rule's branch looks at in a lexeme or a base (ADR 0148: a rule's conditions). Every key given must hold. A first, small set: it grows with the rule format, which is not designed yet.
@@ -4331,8 +4414,8 @@ export interface Condition2 {
    * The lexical form begins with this.
    */
   readonly starts?: string;
-  readonly class?: Slug3;
-  readonly notClass?: Slug4;
+  readonly class?: Slug5;
+  readonly notClass?: Slug6;
   /**
    * Its lexical form (for an allomorph's `after`, what it follows) ends in what this pattern matches: a rewrite's pattern ({C}: a letter of the notation's set C).
    */
@@ -4359,7 +4442,7 @@ export interface Condition2 {
    */
   readonly notWith?: readonly LexemeId[];
   readonly own?: UdFeatures10;
-  readonly context?: Slug5;
+  readonly context?: Slug7;
 }
 /**
  * Of its token's base lexeme (ADR 0158), on either side of it: its lexical form ends so (`ends`), or in what this pattern matches (`endsIn`), as a realisation rule's `when` reads a lexeme's form (whole, or up to its first boundary), whatever stem a rule's `strip` or a listed form makes of it, and with blocking off too: a lemma's ending is no class to pass over (grc's middle endings after a verb cited in -ομαι, a second-declension ending after a noun cited in -ος).
@@ -4367,6 +4450,41 @@ export interface Condition2 {
 export interface BaseForm {
   readonly ends?: string;
   readonly endsIn?: string;
+}
+/**
+ * One slot of a head's frame (ADR 0186): who stands in it (`pos`, `at`), what it must have or lack of its own to be grammatical (`has`, `lacks`), whether the clause needs it (`required`), and the semantic classes that make sense in it (`expects`).
+ *
+ * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
+ * via the `definition` "FrameSlot".
+ */
+export interface FrameSlot {
+  /**
+   * The parts of speech that stand in it; absent, any.
+   *
+   * @minItems 1
+   */
+  readonly pos?: readonly PartOfSpeech[];
+  /**
+   * Where it stands, before or after its head; absent, either.
+   */
+  readonly at?: "before" | "after";
+  readonly has?: UdFeatures11;
+  /**
+   * Features the word in it must have no value of its own for.
+   *
+   * @minItems 1
+   */
+  readonly lacks?: readonly string[];
+  /**
+   * The clause is ungrammatical without it (*The man sent.).
+   */
+  readonly required?: true;
+  /**
+   * The semantic classes that make sense in it (its language's `semanticClasses`): a word with classes, none of them these, is absurd there, never refused.
+   *
+   * @minItems 1
+   */
+  readonly expects?: readonly Slug[];
 }
 /**
  * What a language declares beside its lexicon (lexicons/<lang>/language.yaml; ADR 0145, 0148): the varieties and registers a scope ranges over, the dimensions of each category, the features and values its tokens and lexemes carry, its defaults and its classes. A category is a UD tag: no category system is declared (the owner, round 6). Every statement here is content: drafted `llm:` and REVIEW until signed off.
@@ -4456,6 +4574,19 @@ export interface LanguageDeclaration {
     readonly [k: string]: {
       readonly label: string;
       readonly why: string;
+    };
+  };
+  /**
+   * The semantic classes its lexemes' `semantic` and its heads' frames' `expects` name (ADR 0186): person, animal, food, drink, place, time, weather..., each with what it holds. Data, never code; REVIEW.
+   */
+  readonly semanticClasses?: {
+    readonly [k: string]: {
+      /**
+       * What the class holds, by support language.
+       */
+      readonly gloss: {
+        readonly [k: string]: string;
+      };
     };
   };
   readonly closed?: ClosedClasses;
@@ -4714,6 +4845,10 @@ export interface Prosody {
    */
   readonly circumflex: string;
   /**
+   * The mark of an accent a word takes only where the sentence calls for it (Greek: an enclitic's, CGCG 24.33-24.39). No accent rule counts it as an accent; an oxytone accent moves it, as its acute, to a new last syllable (τῐ̀ς, τῐνὸς).
+   */
+  readonly grave?: string;
+  /**
    * A letter of the notation (never spelled) before which a recessive accent recedes no further than one syllable: a compound verb's preverb, and the augment.
    */
   readonly limit?: string;
@@ -4774,7 +4909,7 @@ export interface RootClass {
   };
 }
 /**
- * One stem template: a pattern's allomorph (ADR 0145). Digits are the base's radicals; {past} and {present} the short vowel signs of the vowels its Form leaves open, {long past} and {long present} their long vowels (the notation's); everything else is the pattern's own. It fits a base of its Form and class whose radical `radical` is in `in` and whose `vowels` are these, where it says so.
+ * One stem template: a pattern's allomorph (ADR 0145). Digits are the base's radicals; {past} and {present} the short vowel signs of the vowels its Form leaves open, {long past} and {long present} their long vowels (the notation's); everything else is the pattern's own. It fits a base of its Form and class whose radical `radical` is in `in` and whose `vowels` are these, where it says so. It has a `template`, or it is `none`.
  *
  * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
  * via the `definition` "Stem".
@@ -4788,15 +4923,19 @@ export interface Stem {
   readonly vowels?: {
     readonly [k: string]: string;
   };
-  readonly feats?: UdFeatures11;
+  readonly feats?: UdFeatures12;
   /**
    * Features the word must have no value for (hbo's imperfect before an object suffix: no tense, so never the weqatal, whose aspect it shares).
    *
    * @minItems 1
    */
   readonly lacks?: readonly string[];
-  readonly context?: Slug7;
-  readonly template: string;
+  readonly context?: Slug9;
+  readonly template?: string;
+  /**
+   * true: where it fits, the base has no such stem and the word cannot be made (a gap, as an allomorph's `none`: apc's hollow Form I verbs have no passive participle, Kline 2022 p. 140). It wins as a template would, so a stem choice never falls back past it to its next id; core `realise` gives no-rule, so no paradigm, atom or gate asks the cell. No `template` or `branch`.
+   */
+  readonly none?: true;
   readonly branch?: Branch;
   readonly notes?: {
     readonly [k: string]: string;
@@ -4870,7 +5009,7 @@ export interface Rewrite {
    */
   readonly find?: string;
   /**
-   * In place of `find`: a rule that places the word's pitch accent by the notation's `prosody`, counting syllables from the word's end (Greek, CGCG 24). recessive: every accent goes, and an acute stands as far from the end as the last syllable allows (the third syllable, or the second where the last is long), no further back than the last syllable before the notation's `limit`; a long second-to-last syllable before a short last takes the circumflex. persistent: the form's last accent stays on its syllable as far as the last syllable allows (else on the third, or the second, from the end), every other accent goes; on the second-to-last syllable it is a circumflex where that is long and the last short, an acute where not; a form with no accent is left so. oxytone: a form with no accent takes an acute on its last syllable. ultima: every accent goes, and the last syllable takes a circumflex where it is long, an acute where it is short. penult: every accent goes, and the second-to-last syllable takes a circumflex where it is long and the last short, an acute where not (grc's aorist infinitive in -αι). stress (by the notation's `stress`, not its prosody): the stress placed as `LexicalStress` says, its mark left on that nucleus alone, every other stress or unstressed mark gone. retract (after a stress rule): the stress mark moved to the nucleus before the stressed one (hbo's nesiga, and a word's pausal stress), where there is one. none (by the notation's `stress`, after the rules that read the stress): every stress and unstressed mark taken off, the word left with no stress of its own, said with the next as a proclitic (hbo's word bound by a maqaf, JM § 13a). Taken where it changes the form.
+   * In place of `find`: a rule that places the word's pitch accent by the notation's `prosody`, counting syllables from the word's end (Greek, CGCG 24). recessive: every accent goes, and an acute stands as far from the end as the last syllable allows (the third syllable, or the second where the last is long), no further back than the last syllable before the notation's `limit`; a long second-to-last syllable before a short last takes the circumflex. persistent: the form's last accent stays on its syllable as far as the last syllable allows (else on the third, or the second, from the end), every other accent goes; on the second-to-last syllable it is a circumflex where that is long and the last short, an acute where not; a form with no accent is left so. oxytone: a form with no accent takes an acute on its last syllable; one whose only accent is the prosody's `grave` takes the grave there instead. ultima: every accent goes, and the last syllable takes a circumflex where it is long, an acute where it is short. penult: every accent goes, and the second-to-last syllable takes a circumflex where it is long and the last short, an acute where not (grc's aorist infinitive in -αι). stress (by the notation's `stress`, not its prosody): the stress placed as `LexicalStress` says, its mark left on that nucleus alone, every other stress or unstressed mark gone. retract (after a stress rule): the stress mark moved to the nucleus before the stressed one (hbo's nesiga, and a word's pausal stress), where there is one. none (by the notation's `stress`, after the rules that read the stress): every stress and unstressed mark taken off, the word left with no stress of its own, said with the next as a proclitic (hbo's word bound by a maqaf, JM § 13a). Taken where it changes the form.
    */
   readonly accent?:
     "recessive" | "persistent" | "oxytone" | "ultima" | "penult" | "stress" | "retract" | "none";
@@ -4907,8 +5046,8 @@ export interface Condition3 {
    * The lexical form begins with this.
    */
   readonly starts?: string;
-  readonly class?: Slug3;
-  readonly notClass?: Slug4;
+  readonly class?: Slug5;
+  readonly notClass?: Slug6;
   /**
    * Its lexical form (for an allomorph's `after`, what it follows) ends in what this pattern matches: a rewrite's pattern ({C}: a letter of the notation's set C).
    */
@@ -4935,7 +5074,7 @@ export interface Condition3 {
    */
   readonly notWith?: readonly LexemeId[];
   readonly own?: UdFeatures10;
-  readonly context?: Slug5;
+  readonly context?: Slug7;
 }
 /**
  * A part of speech in a phrase: the hosts a word of it merges onto (`on`, each with its `rel`; the first that takes the host's phrase is the one), what it brings onto the phrase it heads (`realises`, standing outside its own word's values), and what that phrase has where its word has no value (`default`: a Persian noun with no plural ending is singular).
@@ -5255,6 +5394,10 @@ export interface ExerciseRef {
      * The sentence's other tests a pass counts for too (#101): each target ready, its other parts as its test needs, the sentence new for it, as the plan found them. Absent where there are none.
      */
     readonly also?: readonly string[];
+    /**
+     * Asked in a placement test (ADR 0185, the owner's rulings of 2026-12-20 on #283): a pass counts as any gate pass does; its sentence is not seen or used up, and a miss neither waits nor bumps. Absent on a gate a session offered.
+     */
+    readonly placement?: true;
   };
   readonly asks?: Question;
   readonly reading?: SchemeId1;
@@ -7449,9 +7592,17 @@ export interface BesideWriting {
    */
   readonly orthotone?: boolean;
   /**
+   * The word written without this variation is right too: a reverse set the gate builder writes takes the line so written as well (grc's elision: ἀλλὰ ἐγώ beside ἀλλ’ ἐγώ; the owner, 2026-12-20, #339).
+   */
+  readonly optional?: true;
+  /**
    * A regular expression the word's own spelling matches (searched; the word and the pattern both decomposed, NFD: a mark stands apart from its letter).
    */
   readonly matches?: string;
+  /**
+   * The word's token carries this `context` (a course token's, or a gate spec word's `~context`): a sense that changes how the word is written beside its neighbours (grc's existential ἔστι, there is: CGCG 24.34 n. 1, 26.10; the owner, 2026-12-20, #339).
+   */
+  readonly context?: string;
   readonly previous?: BesideWord;
   readonly next?: BesideWord;
 }
@@ -7649,7 +7800,7 @@ export interface CorrectionSubmission {
   readonly v: 1;
   readonly kind: "correction";
   /**
-   * The event's id: a retried submission is the same document.
+   * Made from the event's id (core reportIdOf: SHA-256, as a version 8 UUID), never the id itself, whose UUIDv7 carries the time (#439). The same on every send: a retried submission is the same document.
    */
   readonly id: string;
   readonly course: string;
@@ -7682,7 +7833,7 @@ export interface AnswerSubmission {
   readonly v: 1;
   readonly kind: "accept" | "reject";
   /**
-   * The event's id: a retried submission is the same document.
+   * Made from the event's id (core reportIdOf: SHA-256, as a version 8 UUID), never the id itself, whose UUIDv7 carries the time (#439). The same on every send: a retried submission is the same document.
    */
   readonly id: string;
   readonly course: string;

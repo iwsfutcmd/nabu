@@ -738,29 +738,6 @@ type RegisterId = Annotated[
 type Where = Annotated[list[UdFeatures], Field(min_length=2)]
 
 
-class Drop1(BaseModel):
-    """
-    In a phrase, the word may be left out where its host still marks one of its values (pro-drop: chg's subject pronoun beside a verb or a copula that says its person, Schluessel 2018 S 4.3.3; never beside a predicate that marks nothing: män bay). Read by core `phraseVariants`, the accept sets' variants. With `where`, only where the word has those values, or those of one of a list of them (mr: a personal pronoun, or the distal तो, ती, ते, Dhongade & Wali 2009 §3.2.1.3, §6.4; never the proximal हा, which says this one); with `at`, only where it stands on that side of its host (bar: du and es after their verb, whose -sch and -ts say the person, Weiß 1998 pp. 116–133; never i, er, sie, and never a du before its verb, which would be topic drop, pp. 58–60); with `notBefore`, never where the word after it has all the values of one of them (sk: never before the reflexive sa or si or the conditional's by, which stand second and would open the clause: ja sa volám, never sa volám; on by chcel, never by chcel).
-    """
-
-    model_config = ConfigDict(
-        extra="forbid",
-        frozen=True,
-    )
-    where: UdFeatures | Where | None = None
-    at: Literal["before", "after"] | None = None
-    notBefore: Annotated[list[UdFeatures] | None, Field(min_length=1)] = None
-
-
-type Drop = Annotated[
-    Literal[True] | Drop1,
-    Field(
-        description="In a phrase, the word may be left out where its host still marks one of its values (pro-drop: chg's subject pronoun beside a verb or a copula that says its person, Schluessel 2018 S 4.3.3; never beside a predicate that marks nothing: män bay). Read by core `phraseVariants`, the accept sets' variants. With `where`, only where the word has those values, or those of one of a list of them (mr: a personal pronoun, or the distal तो, ती, ते, Dhongade & Wali 2009 §3.2.1.3, §6.4; never the proximal हा, which says this one); with `at`, only where it stands on that side of its host (bar: du and es after their verb, whose -sch and -ts say the person, Weiß 1998 pp. 116–133; never i, er, sie, and never a du before its verb, which would be topic drop, pp. 58–60); with `notBefore`, never where the word after it has all the values of one of them (sk: never before the reflexive sa or si or the conditional's by, which stand second and would open the clause: ja sa volám, never sa volám; on by chcel, never by chcel).",
-        title="Drop",
-    ),
-]
-
-
 type MarksAdditionalProperty = Annotated[
     str, Field(pattern="^[A-Z][A-Za-z0-9]*(\\[[a-z0-9]+\\])?$")
 ]
@@ -1070,6 +1047,30 @@ class ComposedSignOff(BaseModel):
         Field(description="Who read it, as provenance names a person.", pattern="^human:[^\\s@]+$"),
     ]
     reviewedAt: Annotated[str, Field(pattern="^[0-9]{4}-[0-9]{2}-[0-9]{2}$")]
+
+
+class ComposedRejection(BaseModel):
+    """
+    One composed sentence a reviewer read and found wrong (ungrammatical; an absurd sentence is not wrong), as it was shown, and why.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    item: Annotated[str, Field(description="The composed sentence's id.", min_length=1)]
+    shown: Annotated[
+        str,
+        Field(
+            description="sha256 of what the reviewer saw (composedSignoffText). The rejection blocks while the build composes the same; once it composes otherwise (or not at all), it is lifted.",
+            pattern="^[0-9a-f]{64}$",
+        ),
+    ]
+    reviewedBy: Annotated[str, Field(pattern="^human:[^\\s@]+$")]
+    reviewedAt: Annotated[str, Field(pattern="^[0-9]{4}-[0-9]{2}-[0-9]{2}$")]
+    reason: Annotated[
+        str, Field(description="What is ungrammatical, for whoever fixes the rules.", min_length=1)
+    ]
 
 
 class Corrections(BaseModel):
@@ -1805,6 +1806,17 @@ class GlossLabels1(BaseModel):
     why: Annotated[str, Field(min_length=1)]
 
 
+class SemanticClasses(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    gloss: Annotated[
+        dict[str, GlossAdditionalProperty],
+        Field(description="What the class holds, by support language.", min_length=1),
+    ]
+
+
 class ClosedClasses(BaseModel):
     """
     Which lexemes are closed-class (ADR 0162): those of these parts of speech, every bound lexeme (`realises`), and those named in `also` (copulas, have, modals, light verbs, pronominal adverbs: the owner's choice per language), less those in `except`. A closed-first track teaches them before its vocabulary phase.
@@ -1897,6 +1909,13 @@ class Prosody(BaseModel):
     ] = None
     acute: Annotated[str, Field(description="The acute's mark.", min_length=1)]
     circumflex: Annotated[str, Field(description="The circumflex's mark.", min_length=1)]
+    grave: Annotated[
+        str | None,
+        Field(
+            description="The mark of an accent a word takes only where the sentence calls for it (Greek: an enclitic's, CGCG 24.33-24.39). No accent rule counts it as an accent; an oxytone accent moves it, as its acute, to a new last syllable (τῐ̀ς, τῐνὸς).",
+            min_length=1,
+        ),
+    ] = None
     limit: Annotated[
         str | None,
         Field(
@@ -2336,6 +2355,12 @@ class Gate(BaseModel):
         list[AlsoItem] | None,
         Field(
             description="The sentence's other tests a pass counts for too (#101): each target ready, its other parts as its test needs, the sentence new for it, as the plan found them. Absent where there are none."
+        ),
+    ] = None
+    placement: Annotated[
+        Literal[True] | None,
+        Field(
+            description="Asked in a placement test (ADR 0185, the owner's rulings of 2026-12-20 on #283): a pass counts as any gate pass does; its sentence is not seen or used up, and a miss neither waits nor bumps. Absent on a gate a session offered."
         ),
     ] = None
 
@@ -3047,6 +3072,51 @@ class GoalSetV1(BaseModel):
     ]
 
 
+type Lack2 = Annotated[str, Field(pattern="^[A-Z][A-Za-z0-9]*(\\[[a-z0-9]+\\])?$")]
+
+
+class FrameSlot(BaseModel):
+    """
+    One slot of a head's frame (ADR 0186): who stands in it (`pos`, `at`), what it must have or lack of its own to be grammatical (`has`, `lacks`), whether the clause needs it (`required`), and the semantic classes that make sense in it (`expects`).
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    pos: Annotated[
+        list[PartOfSpeech] | None,
+        Field(description="The parts of speech that stand in it; absent, any.", min_length=1),
+    ] = None
+    at: Annotated[
+        Literal["before", "after"] | None,
+        Field(description="Where it stands, before or after its head; absent, either."),
+    ] = None
+    has: Annotated[
+        UdFeatures | None,
+        Field(
+            description="Values of its own the word in it must have (grammatical: animacy where the language marks it)."
+        ),
+    ] = None
+    lacks: Annotated[
+        list[Lack2] | None,
+        Field(
+            description="Features the word in it must have no value of its own for.", min_length=1
+        ),
+    ] = None
+    required: Annotated[
+        Literal[True] | None,
+        Field(description="The clause is ungrammatical without it (*The man sent.)."),
+    ] = None
+    expects: Annotated[
+        list[Slug] | None,
+        Field(
+            description="The semantic classes that make sense in it (its language's `semanticClasses`): a word with classes, none of them these, is absurd there, never refused.",
+            min_length=1,
+        ),
+    ] = None
+
+
 type Require = Annotated[str, Field(pattern="^[A-Z][A-Za-z0-9]*(\\[[a-z0-9]+\\])?$")]
 
 
@@ -3189,7 +3259,7 @@ class Logograph(BaseModel):
     reading: Annotated[dict[SchemeId, ReadingAdditionalProperty] | None, Field(min_length=1)] = None
 
 
-type Lack2 = Annotated[str, Field(min_length=1)]
+type Lack3 = Annotated[str, Field(min_length=1)]
 
 
 type SpelledAdditionalPropertyItem = Annotated[str, Field(min_length=1)]
@@ -4311,7 +4381,7 @@ class CorrectionSubmission(BaseModel):
     id: Annotated[
         str,
         Field(
-            description="The event's id: a retried submission is the same document.",
+            description="Made from the event's id (core reportIdOf: SHA-256, as a version 8 UUID), never the id itself, whose UUIDv7 carries the time (#439). The same on every send: a retried submission is the same document.",
             pattern="^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
         ),
     ]
@@ -4352,7 +4422,7 @@ class AnswerSubmission(BaseModel):
     id: Annotated[
         str,
         Field(
-            description="The event's id: a retried submission is the same document.",
+            description="Made from the event's id (core reportIdOf: SHA-256, as a version 8 UUID), never the id itself, whose UUIDv7 carries the time (#439). The same on every send: a retried submission is the same document.",
             pattern="^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
         ),
     ]
@@ -4988,6 +5058,12 @@ class Swap(BaseModel):
     ]
     replaced: Annotated[LexemeId, Field(description="The lexeme the sentence's word had.")]
     lexeme: Annotated[LexemeId, Field(description="The lexeme put in its place.")]
+    absurd: Annotated[
+        Literal[True] | None,
+        Field(
+            description="Known to be absurd (ADR 0186): the lexeme put in has semantic classes, none of which its head's frame expects in its slot (飲隻雞, drink a chicken). Grammatical all the same; a card says, once answered, that it is deliberately silly. Absent where nothing says so."
+        ),
+    ] = None
 
 
 class BundleTag1(BaseModel):
@@ -5143,133 +5219,30 @@ type CourseNames = Annotated[
 ]
 
 
-class OrItem(BaseModel):
-    model_config = ConfigDict(
-        extra="forbid",
-        frozen=True,
-    )
-    pos: Annotated[list[PartOfSpeech] | None, Field(min_length=1)] = None
-    has: UdFeatures | None = None
-    needs: Annotated[list[str] | None, Field(min_length=1)] = None
-    lacks: Annotated[list[str] | None, Field(min_length=1)] = None
-    complete: Literal[True] | None = None
-    rel: UdRelation | None = None
-    agrees: Annotated[list[Agree] | None, Field(min_length=1)] = None
-    as_: Annotated[UdFeatures | None, Field(alias="as")] = None
-    listed: Literal["classifiers"] | None = None
-    brings: Annotated[list[Bring] | None, Field(min_length=1)] = None
-    marks: Marks | None = None
-    marksOnly: MarksOnly | None = None
-    drop: Drop | None = None
-    unmarked: Unmarked | None = None
-    stored: bool | None = None
-
-
-class MergeOn(BaseModel):
+class DropBefore1(BaseModel):
     """
-    What it merges onto (ADR 0158, amended 2026-12-01): the part of speech of the word's base, and what the finished word has of the base and the other lexemes (es -o on a finite indicative present verb), whatever order they were added in. A word is its base and a set of lexemes; each side is written in an order derived from these conditions (a lexeme stands outside those that bring a value its conditions mention) and `outside`. Read of a word's lexemes (a lexicon entry's `on`) and of a phrase's words (language.yaml `phrase`, with `rel`): one merge (ADR 0158 carried to phrases).
+    Of a `drop`'s `notBefore`, what the word after it has: its values (UD features, all of them), or its Universal Dependencies relation to its own head (`rel`, as its token states it). sk: {Reflex: 'Yes'} for sa and si, {rel: aux} for the past auxiliary som, si, sme, ste, whose values are the copula's (#251).
     """
 
     model_config = ConfigDict(
         extra="forbid",
         frozen=True,
     )
-    pos: Annotated[list[PartOfSpeech] | None, Field(min_length=1)] = None
-    has: Annotated[
-        UdFeatures | None,
-        Field(
-            description="Values the word ends up with from its base or its other lexemes (hbo's perfect endings onto Aspect=Perf). Another value is an error; none yet, the word still needs it."
-        ),
-    ] = None
-    needs: Annotated[
-        list[str] | None,
-        Field(
-            description="Features the word ends up with some value for, from its base or its other lexemes, whatever the value (arb's mood with a number ending: needs Number). None yet, the word still needs it.",
-            min_length=1,
-        ),
-    ] = None
-    lacks: Annotated[
-        list[str] | None,
-        Field(
-            description="Features no other lexeme of the word brings, nor its base has: what it excludes (hbo's perfect endings, Aspect=Perf with no Tense: never with the wayyiqtol, which brings Tense=Past); or a lexeme (`lexeme:` and its id, as in `outside`) the word must not have (chg's -dur never with -mu: S 4.2).",
-            min_length=1,
-        ),
-    ] = None
-    stored: Annotated[
-        bool | None,
-        Field(
-            description="true: merges only onto a base that stores a form for the word naming what it brings (a listed or pinned form or stem whose values the finished word has and which names every feature this lexeme brings: ADR 0145's blocking), which the word then is (arb's broken plural, a zero for kutub); false: only onto one that stores none (arb's sound plurals, never *kitābūna beside kutub). A listed form counts only with blocking on: a learner regularising takes the sound plural."
-        ),
-    ] = None
-    complete: Annotated[
-        Literal[True] | None,
-        Field(
-            description="Belongs only to a complete word: every requirement met by the word, this lexeme's own values counted (arb's pronoun suffixes onto ʾaktubu, never onto ʾaktub-; the possessive brings the construct state a noun requires; a proclitic onto a whole word). It stands outside every lexeme that brings what the word requires."
-        ),
-    ] = None
-    outside: Annotated[
-        list[OutsideItem] | None,
-        Field(
-            description="Lexemes (`lexeme:` ids) or features (every lexeme that brings one) it is written outside of, on its side of the base, where its conditions do not settle it (chg's case outside the plural and the possessive: stem + plural + possessive + case, Schluessel 3.4). Stated, it wins over what the other's conditions would derive.",
-            min_length=1,
-        ),
-    ] = None
-    or_: Annotated[
-        list[OrItem] | None,
-        Field(
-            alias="or",
-            description="Other hosts it merges onto, each with its own conditions, on the same side (`at`): it merges where `on` itself or any of these holds. apc's -e onto an adjective or a noun, or onto a verb only as a participle (`{pos: [VERB], has: {Aspect: Part}}`).",
-            min_length=1,
-        ),
-    ] = None
-    rel: Annotated[
-        UdRelation | None,
-        Field(
-            description="In a phrase (ADR 0158 carried to phrases), the relation it merges onto its head by (a token's `rel`): the host is then that word's phrase, read as a word's values are, and these conditions are read off it. Without it, the host is the word of its base."
-        ),
-    ] = None
-    agrees: Annotated[
-        list[Agree] | None,
-        Field(
-            description="In a phrase, features it has as its host's phrase has them (agreement: arb's adjective takes its noun's gender, number, case and definiteness). The lexemes that bring them are found as a word's are (`mergeFor`); one its token lists must be among them.",
-            min_length=1,
-        ),
-    ] = None
-    listed: Annotated[
-        Literal["classifiers"] | None,
-        Field(
-            description="In a phrase, the host's base lists this word's base under this key of its lexicon entry (government by lexeme, the owner on #97: a yue classifier merges onto a noun that lists it under `classifiers`). Another word is refused."
-        ),
-    ] = None
-    as_: Annotated[
-        UdFeatures | None,
-        Field(
-            alias="as",
-            description="In a phrase, values it has on this host (government: arb's owner is genitive; a plural that names no person takes a feminine singular adjective).",
-        ),
-    ] = None
-    brings: Annotated[
-        list[Bring] | None,
-        Field(
-            description="Features whose value it brings onto its host's phrase, its own phrase's value (a word) or its own (a lexeme): arb's owner, word or pronoun suffix, brings its definiteness onto the construct. What a phrase is brought stands outside its head word's own value.",
-            min_length=1,
-        ),
-    ] = None
-    marks: Marks | None = None
-    marksOnly: MarksOnly | None = None
-    drop: Drop | None = None
-    unmarked: Unmarked | None = None
-    at: Annotated[
-        Literal["before", "after"] | None,
-        Field(
-            description="Which side of its base it stands (a prefix or proclitic before, a suffix, ending or zero morpheme after): merged on the other side it is an error."
-        ),
-    ] = None
+    rel: UdRelation
+
+
+type DropBefore = Annotated[
+    UdFeatures | DropBefore1,
+    Field(
+        description="Of a `drop`'s `notBefore`, what the word after it has: its values (UD features, all of them), or its Universal Dependencies relation to its own head (`rel`, as its token states it). sk: {Reflex: 'Yes'} for sa and si, {rel: aux} for the past auxiliary som, si, sme, ste, whose values are the copula's (#251).",
+        title="DropBefore",
+    ),
+]
 
 
 class ComposedReview(BaseModel):
     """
-    A course's read sample of composed sentences (ADR 0171, Rulings of 2026-12-15): courses/<id>/composed-review.yaml, written by `nabu review apply` from sign-offs of kind composed, never by hand. A release build keeps the course's lexical swaps only while this sample holds: it signs off at least one lexical swap, and every sentence it names is still composed as it was read.
+    A course's read sample of composed sentences (ADR 0171, Rulings of 2026-12-15; ADR 0184): courses/<id>/composed-review.yaml, written by `nabu review apply` from sign-offs of kind composed and by `nabu review reject`, never by hand. A release build keeps the course's lexical swaps only while this sample holds: at least 20 of its sign-offs are lexical swaps still composed as they were read (an entry no longer composed so is dropped, not counted), and no rejection names a sentence still composed as it was read.
     """
 
     model_config = ConfigDict(
@@ -5278,6 +5251,12 @@ class ComposedReview(BaseModel):
     )
     course: Annotated[str, Field(description="The course id.", pattern="^[a-z][a-z0-9-]*$")]
     signoffs: list[ComposedSignOff]
+    rejections: Annotated[
+        list[ComposedRejection] | None,
+        Field(
+            description="Composed sentences a reviewer read and found ungrammatical (ADR 0184): kept, never deleted. One still composed as it was read keeps the course's lexical swaps out of a release until the rules or the composer change it."
+        ),
+    ] = None
 
 
 class SourceToken(BaseModel):
@@ -5343,7 +5322,7 @@ class SourceToken(BaseModel):
     context: Annotated[
         str | None,
         Field(
-            description="A context that changes how the word is said but not how it is written or what it is (ADR 0135), as the source's accents encode it where the course's text leaves them out: Biblical Hebrew `pause` (a clause's last word, its stress moved: ʾānṓḵî) and `nesiga` (stress drawn back before a stressed syllable: qā́rāʾ láylâ). Words in different contexts may read differently; the reading check compares each context apart.",
+            description="A context that changes how the word is said but not how it is written or what it is (ADR 0135), as the source's accents encode it where the course's text leaves them out: Biblical Hebrew `pause` (a clause's last word, its stress moved: ʾānṓḵî) and `nesiga` (stress drawn back before a stressed syllable: qā́rāʾ láylâ). Words in different contexts may read differently; the reading check compares each context apart. A profile's `writing.beside` may read it where a sense changes how the word is written beside its neighbours: grc `existential` (ἔστι, there is: CGCG 24.34 n. 1; #339).",
             pattern="^[a-z][a-z-]*$",
         ),
     ] = None
@@ -5564,7 +5543,7 @@ class Notation(BaseModel):
 
 class Stem(BaseModel):
     """
-    One stem template: a pattern's allomorph (ADR 0145). Digits are the base's radicals; {past} and {present} the short vowel signs of the vowels its Form leaves open, {long past} and {long present} their long vowels (the notation's); everything else is the pattern's own. It fits a base of its Form and class whose radical `radical` is in `in` and whose `vowels` are these, where it says so.
+    One stem template: a pattern's allomorph (ADR 0145). Digits are the base's radicals; {past} and {present} the short vowel signs of the vowels its Form leaves open, {long past} and {long present} their long vowels (the notation's); everything else is the pattern's own. It fits a base of its Form and class whose radical `radical` is in `in` and whose `vowels` are these, where it says so. It has a `template`, or it is `none`.
     """
 
     model_config = ConfigDict(
@@ -5598,7 +5577,13 @@ class Stem(BaseModel):
             description="The token's context it holds in, as a rewrite's `when` reads it (hbo's pausal stems: the vowel before a vowel ending kept, JM § 32d); more specific than a template without one."
         ),
     ] = None
-    template: Annotated[str, Field(min_length=1)]
+    template: Annotated[str | None, Field(min_length=1)] = None
+    none: Annotated[
+        Literal[True] | None,
+        Field(
+            description="true: where it fits, the base has no such stem and the word cannot be made (a gap, as an allomorph's `none`: apc's hollow Form I verbs have no passive participle, Kline 2022 p. 140). It wins as a template would, so a stem choice never falls back past it to its next id; core `realise` gives no-rule, so no paradigm, atom or gate asks the cell. No `template` or `branch`."
+        ),
+    ] = None
     branch: Annotated[
         Branch | None,
         Field(
@@ -5658,7 +5643,7 @@ class Rewrite(BaseModel):
         ]
         | None,
         Field(
-            description="In place of `find`: a rule that places the word's pitch accent by the notation's `prosody`, counting syllables from the word's end (Greek, CGCG 24). recessive: every accent goes, and an acute stands as far from the end as the last syllable allows (the third syllable, or the second where the last is long), no further back than the last syllable before the notation's `limit`; a long second-to-last syllable before a short last takes the circumflex. persistent: the form's last accent stays on its syllable as far as the last syllable allows (else on the third, or the second, from the end), every other accent goes; on the second-to-last syllable it is a circumflex where that is long and the last short, an acute where not; a form with no accent is left so. oxytone: a form with no accent takes an acute on its last syllable. ultima: every accent goes, and the last syllable takes a circumflex where it is long, an acute where it is short. penult: every accent goes, and the second-to-last syllable takes a circumflex where it is long and the last short, an acute where not (grc's aorist infinitive in -αι). stress (by the notation's `stress`, not its prosody): the stress placed as `LexicalStress` says, its mark left on that nucleus alone, every other stress or unstressed mark gone. retract (after a stress rule): the stress mark moved to the nucleus before the stressed one (hbo's nesiga, and a word's pausal stress), where there is one. none (by the notation's `stress`, after the rules that read the stress): every stress and unstressed mark taken off, the word left with no stress of its own, said with the next as a proclitic (hbo's word bound by a maqaf, JM § 13a). Taken where it changes the form."
+            description="In place of `find`: a rule that places the word's pitch accent by the notation's `prosody`, counting syllables from the word's end (Greek, CGCG 24). recessive: every accent goes, and an acute stands as far from the end as the last syllable allows (the third syllable, or the second where the last is long), no further back than the last syllable before the notation's `limit`; a long second-to-last syllable before a short last takes the circumflex. persistent: the form's last accent stays on its syllable as far as the last syllable allows (else on the third, or the second, from the end), every other accent goes; on the second-to-last syllable it is a circumflex where that is long and the last short, an acute where not; a form with no accent is left so. oxytone: a form with no accent takes an acute on its last syllable; one whose only accent is the prosody's `grave` takes the grave there instead. ultima: every accent goes, and the last syllable takes a circumflex where it is long, an acute where it is short. penult: every accent goes, and the second-to-last syllable takes a circumflex where it is long and the last short, an acute where not (grc's aorist infinitive in -αι). stress (by the notation's `stress`, not its prosody): the stress placed as `LexicalStress` says, its mark left on that nucleus alone, every other stress or unstressed mark gone. retract (after a stress rule): the stress mark moved to the nucleus before the stressed one (hbo's nesiga, and a word's pausal stress), where there is one. none (by the notation's `stress`, after the rules that read the stress): every stress and unstressed mark taken off, the word left with no stress of its own, said with the next as a proclitic (hbo's word bound by a maqaf, JM § 13a). Taken where it changes the form."
         ),
     ] = None
     to: str | None = None
@@ -5686,36 +5671,6 @@ class Rewrite(BaseModel):
         ),
     ] = None
     notes: Annotated[dict[str, NotesAdditionalProperty] | None, Field(min_length=1)] = None
-
-
-class PhraseRole(BaseModel):
-    """
-    A part of speech in a phrase: the hosts a word of it merges onto (`on`, each with its `rel`; the first that takes the host's phrase is the one), what it brings onto the phrase it heads (`realises`, standing outside its own word's values), and what that phrase has where its word has no value (`default`: a Persian noun with no plural ending is singular).
-    """
-
-    model_config = ConfigDict(
-        extra="forbid",
-        frozen=True,
-    )
-    on: MergeOn | None = None
-    realises: UdFeatures | None = None
-    default: UdFeatures | None = None
-    clause: Annotated[
-        Literal[True] | Clause | None,
-        Field(
-            description="A lexeme of it joins clauses (ADR 0171, amendment of 2026-12-17): the word it stands in, free or bound (chg ammā; -ke after a verb of saying), ends a clause and the next word begins another. `true`, or `lacks` (as `on.lacks`: a lexeme the word must not have, a feature the lexeme must not have) for those that join words, not clauses (chg wa). Read by core `clausesOf`; a language stating none has one clause a phrase."
-        ),
-    ] = None
-    binding: Annotated[
-        Binding | None,
-        Field(
-            description="A pronoun of it is free in its clause (`clause`): where its clause's subject is its referent, the reflexive stands, a word with `reflexive`'s values (chg öz, Reflex=Yes). Read by core `swapsAt`: a subject swap that would make a personal pronoun of its clause the subject's referent is not made. Unstated, every personal pronoun of the phrase counts and the reflexive is UD Reflex=Yes."
-        ),
-    ] = None
-    notes: Annotated[
-        dict[str, NotesAdditionalProperty] | None,
-        Field(description="What a reviewer should know, by support language.", min_length=1),
-    ] = None
 
 
 class SessionStarted(BaseModel):
@@ -6800,7 +6755,7 @@ class LexemeForm(BaseModel):
     )
     feats: UdFeatures | None = None
     lacks: Annotated[
-        list[Lack2] | None,
+        list[Lack3] | None,
         Field(
             description="Features the cell must have no value for, as a stem's `lacks`: a form of a cell that names no tense never stands in one that does (grc προσέρχομαι's present imperative πρόσιτε, never its aorist's).",
             min_length=1,
@@ -6904,11 +6859,24 @@ class BesideWriting(BaseModel):
             description="Taking it, an enclitic word stands as a word of its own: neither it nor the words beside it read it as enclitic (grc ἔστι). Such an entry reads no word's `enclitic`."
         ),
     ] = None
+    optional: Annotated[
+        Literal[True] | None,
+        Field(
+            description="The word written without this variation is right too: a reverse set the gate builder writes takes the line so written as well (grc's elision: ἀλλὰ ἐγώ beside ἀλλ’ ἐγώ; the owner, 2026-12-20, #339)."
+        ),
+    ] = None
     matches: Annotated[
         str | None,
         Field(
             description="A regular expression the word's own spelling matches (searched; the word and the pattern both decomposed, NFD: a mark stands apart from its letter).",
             min_length=1,
+        ),
+    ] = None
+    context: Annotated[
+        str | None,
+        Field(
+            description="The word's token carries this `context` (a course token's, or a gate spec word's `~context`): a sense that changes how the word is written beside its neighbours (grc's existential ἔστι, there is: CGCG 24.34 n. 1, 26.10; the owner, 2026-12-20, #339).",
+            pattern="^[a-z][a-z-]*$",
         ),
     ] = None
     previous: BesideWord | None = None
@@ -7414,9 +7382,9 @@ class BundleManifest(BaseModel):
         frozen=True,
     )
     formatVersion: Annotated[
-        Literal[22],
+        Literal[23],
         Field(
-            description="22: 21 with which kind of swap a composed sentence is (its swap's `kind`, grammatical or lexical, ADR 0171: what a release keeps). 21: 20 with the text a quoted story or line comes from (a story's and a line's `source`, a line's `license`: issue #16). 20: 19 with where words are said (the lexicon's `registers`, `varieties` and `scopes`, a lexeme's `scope`: ADR 0177, the gloss dialog). 19: 18 with the speech levels a composed sentence is said in (its `tags`, ADR 0175: an honour swap, ADR 0174's answer 6). 18: 17 with the situations that call for each speech level and how a unit's prompts name one (the manifest's `situations`, a unit's `registerPrompt`, ADR 0175). 17: 16 with the forms a learner mixing speech levels builds (a lexeme's `mixed`, ADR 0175: what grading knows of a word said in no level). 16: 15 with the concept a lexeme stands for (a lexeme's `concept`, ADR 0145: a typed counterpart is the scope label, ADR 0175). 15: 14 with what each lesson sentence writes of the rules (a sentence's `atoms`, ADR 0173: a rule's atom is ready on two hosts). 14: 13 with the gate pool (a unit's `gates`, ADR 0173). 13: 12 with sentences composed by the rules (a unit's `composed`, the manifest's `composed`, ADR 0171). 12: 11 with the gloss line (ADR 0164): a bound lexeme's `label` and a token's `morphs`. 11: 10 with what a lexeme is made of (a lexeme's `madeOf`, ADR 0163: the glossary lists it). 10: 9 with each closed-class lexeme marked (a lexeme's `closed`, ADR 0162 amendment: the grammar words page). 9: 8 with what is learned of a token being lexemes alone (ADR 0159): a sentence's parts are its lexemes and those merged into its bases that can be heard, never a feature value, a base names the zeros no one can hear there (a token's `silent`) and the lexicon each zero (a lexeme's `zero`). 8: 7 with the course's tracks (ADR 0162: the manifest's `tracks`, a unit's `track` and `phase`). 7: 6 with the words of the language taught that a text in another language quotes (a token's `quote`, ADR 0161). 6: 5 with the lexemes merged into each base (a token's `merged`) and making each cell (the lexicon's `merges`: ADR 0159, a typed word read back as lexemes). 5: 4 with the lexicon's cells and principal parts and each lexeme's paradigm (docs/rules-design.md, stage 4). 4: 3 with the profiles' and schemes' statements in place of soundAlike and variants, and each lexeme's leftovers (ADR 0148). 3: 2 with the token kind lexical. 2: lexemes where a bundle had KCs (ADR 0145). An app that does not know the version keeps the bundle it has and asks to be updated."
+            description="23: 22 with valency frames' verdict on a lexical swap (its swap's `absurd`: a noun its slot expects none of the classes of, ADR 0186: the player says so). 22: 21 with which kind of swap a composed sentence is (its swap's `kind`, grammatical or lexical, ADR 0171: what a release keeps). 21: 20 with the text a quoted story or line comes from (a story's and a line's `source`, a line's `license`: issue #16). 20: 19 with where words are said (the lexicon's `registers`, `varieties` and `scopes`, a lexeme's `scope`: ADR 0177, the gloss dialog). 19: 18 with the speech levels a composed sentence is said in (its `tags`, ADR 0175: an honour swap, ADR 0174's answer 6). 18: 17 with the situations that call for each speech level and how a unit's prompts name one (the manifest's `situations`, a unit's `registerPrompt`, ADR 0175). 17: 16 with the forms a learner mixing speech levels builds (a lexeme's `mixed`, ADR 0175: what grading knows of a word said in no level). 16: 15 with the concept a lexeme stands for (a lexeme's `concept`, ADR 0145: a typed counterpart is the scope label, ADR 0175). 15: 14 with what each lesson sentence writes of the rules (a sentence's `atoms`, ADR 0173: a rule's atom is ready on two hosts). 14: 13 with the gate pool (a unit's `gates`, ADR 0173). 13: 12 with sentences composed by the rules (a unit's `composed`, the manifest's `composed`, ADR 0171). 12: 11 with the gloss line (ADR 0164): a bound lexeme's `label` and a token's `morphs`. 11: 10 with what a lexeme is made of (a lexeme's `madeOf`, ADR 0163: the glossary lists it). 10: 9 with each closed-class lexeme marked (a lexeme's `closed`, ADR 0162 amendment: the grammar words page). 9: 8 with what is learned of a token being lexemes alone (ADR 0159): a sentence's parts are its lexemes and those merged into its bases that can be heard, never a feature value, a base names the zeros no one can hear there (a token's `silent`) and the lexicon each zero (a lexeme's `zero`). 8: 7 with the course's tracks (ADR 0162: the manifest's `tracks`, a unit's `track` and `phase`). 7: 6 with the words of the language taught that a text in another language quotes (a token's `quote`, ADR 0161). 6: 5 with the lexemes merged into each base (a token's `merged`) and making each cell (the lexicon's `merges`: ADR 0159, a typed word read back as lexemes). 5: 4 with the lexicon's cells and principal parts and each lexeme's paradigm (docs/rules-design.md, stage 4). 4: 3 with the profiles' and schemes' statements in place of soundAlike and variants, and each lexeme's leftovers (ADR 0148). 3: 2 with the token kind lexical. 2: lexemes where a bundle had KCs (ADR 0145). An app that does not know the version keeps the bundle it has and asks to be updated."
         ),
     ]
     id: Annotated[
@@ -7539,6 +7507,174 @@ class BundleAudio(BaseModel):
     items: dict[str, BundleAudioItem]
 
 
+class Drop1(BaseModel):
+    """
+    In a phrase, the word may be left out where its host still marks one of its values (pro-drop: chg's subject pronoun beside a verb or a copula that says its person, Schluessel 2018 S 4.3.3; never beside a predicate that marks nothing: män bay). Read by core `phraseVariants`, the accept sets' variants. With `where`, only where the word has those values, or those of one of a list of them (mr: a personal pronoun, or the distal तो, ती, ते, Dhongade & Wali 2009 §3.2.1.3, §6.4; never the proximal हा, which says this one); with `at`, only where it stands on that side of its host (bar: du and es after their verb, whose -sch and -ts say the person, Weiß 1998 pp. 116–133; never i, er, sie, and never a du before its verb, which would be topic drop, pp. 58–60); with `notBefore`, never where the word after it has all the values of one of them (sk: never before the reflexive sa or si or the conditional's by, which stand second and would open the clause: ja sa volám, never sa volám; on by chcel, never by chcel), or the relation named by its `rel` (sk: never before the past auxiliary, `aux`: ja som bol, never som bol; the copula som, `cop` or unstated, may open a clause: som doma).
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    where: UdFeatures | Where | None = None
+    at: Literal["before", "after"] | None = None
+    notBefore: Annotated[list[DropBefore] | None, Field(min_length=1)] = None
+
+
+type Drop = Annotated[
+    Literal[True] | Drop1,
+    Field(
+        description="In a phrase, the word may be left out where its host still marks one of its values (pro-drop: chg's subject pronoun beside a verb or a copula that says its person, Schluessel 2018 S 4.3.3; never beside a predicate that marks nothing: män bay). Read by core `phraseVariants`, the accept sets' variants. With `where`, only where the word has those values, or those of one of a list of them (mr: a personal pronoun, or the distal तो, ती, ते, Dhongade & Wali 2009 §3.2.1.3, §6.4; never the proximal हा, which says this one); with `at`, only where it stands on that side of its host (bar: du and es after their verb, whose -sch and -ts say the person, Weiß 1998 pp. 116–133; never i, er, sie, and never a du before its verb, which would be topic drop, pp. 58–60); with `notBefore`, never where the word after it has all the values of one of them (sk: never before the reflexive sa or si or the conditional's by, which stand second and would open the clause: ja sa volám, never sa volám; on by chcel, never by chcel), or the relation named by its `rel` (sk: never before the past auxiliary, `aux`: ja som bol, never som bol; the copula som, `cop` or unstated, may open a clause: som doma).",
+        title="Drop",
+    ),
+]
+
+
+class OrItem(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    pos: Annotated[list[PartOfSpeech] | None, Field(min_length=1)] = None
+    has: UdFeatures | None = None
+    needs: Annotated[list[str] | None, Field(min_length=1)] = None
+    lacks: Annotated[list[str] | None, Field(min_length=1)] = None
+    complete: Literal[True] | None = None
+    rel: UdRelation | None = None
+    controller: UdRelation | None = None
+    agrees: Annotated[list[Agree] | None, Field(min_length=1)] = None
+    semantic: Slug | None = None
+    notSemantic: Slug | None = None
+    as_: Annotated[UdFeatures | None, Field(alias="as")] = None
+    listed: Literal["classifiers"] | None = None
+    brings: Annotated[list[Bring] | None, Field(min_length=1)] = None
+    marks: Marks | None = None
+    marksOnly: MarksOnly | None = None
+    drop: Drop | None = None
+    unmarked: Unmarked | None = None
+    stored: bool | None = None
+
+
+class MergeOn(BaseModel):
+    """
+    What it merges onto (ADR 0158, amended 2026-12-01): the part of speech of the word's base, and what the finished word has of the base and the other lexemes (es -o on a finite indicative present verb), whatever order they were added in. A word is its base and a set of lexemes; each side is written in an order derived from these conditions (a lexeme stands outside those that bring a value its conditions mention) and `outside`. Read of a word's lexemes (a lexicon entry's `on`) and of a phrase's words (language.yaml `phrase`, with `rel`): one merge (ADR 0158 carried to phrases).
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    pos: Annotated[list[PartOfSpeech] | None, Field(min_length=1)] = None
+    has: Annotated[
+        UdFeatures | None,
+        Field(
+            description="Values the word ends up with from its base or its other lexemes (hbo's perfect endings onto Aspect=Perf). Another value is an error; none yet, the word still needs it."
+        ),
+    ] = None
+    needs: Annotated[
+        list[str] | None,
+        Field(
+            description="Features the word ends up with some value for, from its base or its other lexemes, whatever the value (arb's mood with a number ending: needs Number). None yet, the word still needs it.",
+            min_length=1,
+        ),
+    ] = None
+    lacks: Annotated[
+        list[str] | None,
+        Field(
+            description="Features no other lexeme of the word brings, nor its base has: what it excludes (hbo's perfect endings, Aspect=Perf with no Tense: never with the wayyiqtol, which brings Tense=Past); or a lexeme (`lexeme:` and its id, as in `outside`) the word must not have (chg's -dur never with -mu: S 4.2).",
+            min_length=1,
+        ),
+    ] = None
+    stored: Annotated[
+        bool | None,
+        Field(
+            description="true: merges only onto a base that stores a form for the word naming what it brings (a listed or pinned form or stem whose values the finished word has and which names every feature this lexeme brings: ADR 0145's blocking), which the word then is (arb's broken plural, a zero for kutub); false: only onto one that stores none (arb's sound plurals, never *kitābūna beside kutub). A listed form counts only with blocking on: a learner regularising takes the sound plural."
+        ),
+    ] = None
+    complete: Annotated[
+        Literal[True] | None,
+        Field(
+            description="Belongs only to a complete word: every requirement met by the word, this lexeme's own values counted (arb's pronoun suffixes onto ʾaktubu, never onto ʾaktub-; the possessive brings the construct state a noun requires; a proclitic onto a whole word). It stands outside every lexeme that brings what the word requires."
+        ),
+    ] = None
+    outside: Annotated[
+        list[OutsideItem] | None,
+        Field(
+            description="Lexemes (`lexeme:` ids) or features (every lexeme that brings one) it is written outside of, on its side of the base, where its conditions do not settle it (chg's case outside the plural and the possessive: stem + plural + possessive + case, Schluessel 3.4). Stated, it wins over what the other's conditions would derive.",
+            min_length=1,
+        ),
+    ] = None
+    or_: Annotated[
+        list[OrItem] | None,
+        Field(
+            alias="or",
+            description="Other hosts it merges onto, each with its own conditions, on the same side (`at`): it merges where `on` itself or any of these holds. apc's -e onto an adjective or a noun, or onto a verb only as a participle (`{pos: [VERB], has: {Aspect: Part}}`).",
+            min_length=1,
+        ),
+    ] = None
+    rel: Annotated[
+        UdRelation | None,
+        Field(
+            description="In a phrase (ADR 0158 carried to phrases), the relation it merges onto its head by (a token's `rel`): the host is then that word's phrase, read as a word's values are, and these conditions are read off it. Without it, the host is the word of its base."
+        ),
+    ] = None
+    controller: Annotated[
+        UdRelation | None,
+        Field(
+            description="In a phrase, with `rel`: the relation of its head's dependent whose phrase its `has`, `lacks`, `needs` and `agrees` are read off, in place of its head's (ADR 0187, Proposed: UD's controlled subject, an `xcomp` said of its head's `nsubj`; sk's predicate noun takes its subject's number, never the verb's, so a polite vy, Polite=Form, takes a singular: vy ste brat). Where the head has no such dependent (a subject left out), they are read off its head, which marks the dependent's values."
+        ),
+    ] = None
+    agrees: Annotated[
+        list[Agree] | None,
+        Field(
+            description="In a phrase, features it has as its host's phrase has them (agreement: arb's adjective takes its noun's gender, number, case and definiteness). The lexemes that bring them are found as a word's are (`mergeFor`); one its token lists must be among them.",
+            min_length=1,
+        ),
+    ] = None
+    semantic: Annotated[
+        Slug | None,
+        Field(
+            description="In a phrase, only a word whose own base is of this semantic class (its lexicon `semantic`, language.yaml `semanticClasses`, ADR 0186): read off the word that merges, never its host (the owner on #453, 2026-12-20: es familia and sk rodina, nouns of the semantic class `group`, keep their own number as a predicate). Another word is refused this host."
+        ),
+    ] = None
+    notSemantic: Annotated[
+        Slug | None,
+        Field(
+            description="In a phrase, only a word whose own base is not of this semantic class (`semantic`, the other way): sk's predicate noun takes its subject's number unless it is a group noun (sme bratia, but sme rodina)."
+        ),
+    ] = None
+    listed: Annotated[
+        Literal["classifiers"] | None,
+        Field(
+            description="In a phrase, the host's base lists this word's base under this key of its lexicon entry (government by lexeme, the owner on #97: a yue classifier merges onto a noun that lists it under `classifiers`). Another word is refused."
+        ),
+    ] = None
+    as_: Annotated[
+        UdFeatures | None,
+        Field(
+            alias="as",
+            description="In a phrase, values it has on this host (government: arb's owner is genitive; a plural that names no person takes a feminine singular adjective).",
+        ),
+    ] = None
+    brings: Annotated[
+        list[Bring] | None,
+        Field(
+            description="Features whose value it brings onto its host's phrase, its own phrase's value (a word) or its own (a lexeme): arb's owner, word or pronoun suffix, brings its definiteness onto the construct. What a phrase is brought stands outside its head word's own value.",
+            min_length=1,
+        ),
+    ] = None
+    marks: Marks | None = None
+    marksOnly: MarksOnly | None = None
+    drop: Drop | None = None
+    unmarked: Unmarked | None = None
+    at: Annotated[
+        Literal["before", "after"] | None,
+        Field(
+            description="Which side of its base it stands (a prefix or proclitic before, a suffix, ending or zero morpheme after): merged on the other side it is an error."
+        ),
+    ] = None
+
+
 class SentenceForm(BaseModel):
     """
     The exact surface text, plus tokens that annotate it in order. Gaps between tokens become space and punctuation tokens.
@@ -7659,6 +7795,36 @@ class RealisationRule(BaseModel):
     notes: Annotated[dict[str, NotesAdditionalProperty] | None, Field(min_length=1)] = None
 
 
+class PhraseRole(BaseModel):
+    """
+    A part of speech in a phrase: the hosts a word of it merges onto (`on`, each with its `rel`; the first that takes the host's phrase is the one), what it brings onto the phrase it heads (`realises`, standing outside its own word's values), and what that phrase has where its word has no value (`default`: a Persian noun with no plural ending is singular).
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    on: MergeOn | None = None
+    realises: UdFeatures | None = None
+    default: UdFeatures | None = None
+    clause: Annotated[
+        Literal[True] | Clause | None,
+        Field(
+            description="A lexeme of it joins clauses (ADR 0171, amendment of 2026-12-17): the word it stands in, free or bound (chg ammā; -ke after a verb of saying), ends a clause and the next word begins another. `true`, or `lacks` (as `on.lacks`: a lexeme the word must not have, a feature the lexeme must not have) for those that join words, not clauses (chg wa). Read by core `clausesOf`; a language stating none has one clause a phrase."
+        ),
+    ] = None
+    binding: Annotated[
+        Binding | None,
+        Field(
+            description="A pronoun of it is free in its clause (`clause`): where its clause's subject is its referent, the reflexive stands, a word with `reflexive`'s values (chg öz, Reflex=Yes). Read by core `swapsAt`: a subject swap that would make a personal pronoun of its clause the subject's referent is not made. Unstated, every personal pronoun of the phrase counts and the reflexive is UD Reflex=Yes."
+        ),
+    ] = None
+    notes: Annotated[
+        dict[str, NotesAdditionalProperty] | None,
+        Field(description="What a reviewer should know, by support language.", min_length=1),
+    ] = None
+
+
 type LearnerEvent = Annotated[
     SessionStarted
     | ExercisePresented
@@ -7759,6 +7925,13 @@ class Lexeme(BaseModel):
         ),
     ] = None
     form: LexicalForm | None = None
+    cells: Annotated[
+        list[UdFeatures] | None,
+        Field(
+            description="A defective paradigm (the owner on #368, 2026-12-20): the cells it has, where it lacks some of its category's. A complete word on it stands only where its values hold one of these (it has every value an entry names), or where a form or stem it stores (`forms`) stands; any other is no cell of it (core `realise`: no-rule), so no paradigm, atom or gate asks it. es hay, impersonal: its third person singular only (hay, habrá; había listed), never 1sg, 2sg, 1pl, 3pl or sg.verb's empty endings. REVIEW per lexeme.",
+            min_length=1,
+        ),
+    ] = None
     citation: Annotated[
         UdFeatures | None,
         Field(
@@ -7811,6 +7984,20 @@ class Lexeme(BaseModel):
         Literal[True] | None,
         Field(
             description="It has no accent of its own: it leans on the word before it, whose accent it may change, and takes one only where the sentence calls for it (grc τις, γε: CGCG 24.33-24.39). A form of it may be enclitic alone (`LexemeForm.enclitic`). Read only by the pipeline: a profile's `writing.beside` writes a word, and the words beside it, by it (`nabu gates build`). REVIEW."
+        ),
+    ] = None
+    semantic: Annotated[
+        list[Slug] | None,
+        Field(
+            description="The semantic classes it belongs to (ADR 0186: person, animal, food, drink, place, time, weather...), from its language's `semanticClasses`; REVIEW. A head's frame says which classes make sense in each of its slots (`expects`); a composed sentence that puts a noun outside them is marked absurd, never refused.",
+            min_length=1,
+        ),
+    ] = None
+    frame: Annotated[
+        dict[UdRelation, FrameSlot] | None,
+        Field(
+            description="What it takes as a head (ADR 0186: a verb, a predicate, an adposition), by UD relation: its valency; REVIEW. A slot licenses the relation for the words that fit it (core `realisePhrase`, `findHeads`); what it requires grammatically blocks a swap that breaks it (`putsAt`, `swapsAt`); what it `expects` only marks one absurd.",
+            min_length=1,
         ),
     ] = None
     classifiers: Annotated[
@@ -8758,6 +8945,13 @@ class LanguageDeclaration(BaseModel):
         | None,
         Field(
             description="Where a UD value covers two meanings and this language means the other (ADR 0164): the gloss label its Leipzig line writes in place of the shared table's (lexicons/gloss-labels.yaml), with why. grc: Aspect=Perf is the perfect, PRF, not a perfective. Several values joined by + are labelled together where a word has each (grc: Tense=Past+Aspect=Perf, the aorist, AOR).",
+            min_length=1,
+        ),
+    ] = None
+    semanticClasses: Annotated[
+        dict[Slug, SemanticClasses] | None,
+        Field(
+            description="The semantic classes its lexemes' `semantic` and its heads' frames' `expects` name (ADR 0186): person, animal, food, drink, place, time, weather..., each with what it holds. Data, never code; REVIEW.",
             min_length=1,
         ),
     ] = None

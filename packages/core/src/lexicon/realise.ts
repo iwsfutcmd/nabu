@@ -34,7 +34,7 @@ import {
   type Unit,
 } from "./realise-pattern.ts";
 import { accentuate, compileProsody, type AccentMode, type CompiledProsody } from "./accent.ts";
-import { compileStress, isStressMode, STRESS_RULES, syllablesBeforeStress, type CompiledStress, type StressMode } from "./stress.ts";
+import { compileStress, isStressMode, placeStress, STRESS_RULES, syllablesAfterStress, syllablesBeforeStress, type CompiledStress, type StressMode } from "./stress.ts";
 
 type Condition = RealisationRule["when"];
 
@@ -139,6 +139,9 @@ export type RealiseError =
       readonly listed?: string;
       /** In a phrase: the relation no host of its part of speech merges by. */
       readonly rel?: string;
+      /** In a phrase: the semantic class a host takes only words of (`semantic`), or none of (`notSemantic`), that the word's base is not, or is, of. */
+      readonly semantic?: string;
+      readonly notSemantic?: string;
     }
   /** Two lexemes of a token bring the same feature (ADR 0158: no value is brought twice). */
   | { readonly kind: "twice"; readonly feature: string; readonly lexemes: readonly string[] }
@@ -506,6 +509,11 @@ export const compileLanguage = (declared: LanguageDeclaration, lexicon: Lexicon)
     };
   });
   const stemIds = new Set(stems.map((s) => s.source.id));
+  // A stem is a template or a gap (`none`), never both; a gap is no branch a learner gets right.
+  for (const s of declared.stems ?? []) {
+    if ((s.template === undefined) === (s.none !== true)) errors.push(`stems ${s.id} (${s.form}${s.class === undefined ? "" : `, ${s.class}`}): a stem has \`template\` or is \`none\`, one of the two`);
+    if (s.none === true && s.branch !== undefined) errors.push(`stems ${s.id} (${s.form}${s.class === undefined ? "" : `, ${s.class}`}): a stem that is none has no branch`);
+  }
 
   const patterns = new Map<string, Pattern>();
   const conditionPatterns = (where: string, c: Condition | undefined): void => {
@@ -825,7 +833,9 @@ const fillTemplate = (lang: CompiledLanguage, template: string, base: RadicalFor
 };
 
 /**
- * The stem of a base for a stem choice: the first of its ids the base has a template for. A class the lexeme states
+ * The stem of a base for a stem choice: the first of its ids the base has a template for. A template that is a gap
+ * (`none`: apc's hollow Form I passive participle) wins as any would, and the word has no such cell (no-rule): the
+ * choice never falls back past it to its next id. A class the lexeme states
  * (`classes`, passed over with blocking off) counts as its root class does, and a template of it before one of the
  * class its radicals give: a verb that is of a weak class without its letters (hbo לָקַח, a I-nun verb: JM § 72j).
  * A template that names a `context` holds only in it, before one that names none (hbo's pausal stems: JM § 32d).
@@ -842,7 +852,7 @@ const stemOf = (lang: CompiledLanguage, choice: StemChoice, base: RadicalForm, c
   }
   const ids = typeof choice === "string" ? [choice] : (choice as readonly string[]);
   for (const id of ids) {
-    let best: { readonly template: string; readonly score: number; readonly branch: string | undefined } | undefined;
+    let best: { readonly template: string | undefined; readonly score: number; readonly branch: string | undefined } | undefined;
     for (const s of lang.stems) {
       if (s.source.id !== id || s.source.form !== base.form) continue;
       const ofStated = s.source.class !== undefined && stated.includes(s.source.class);
@@ -855,6 +865,7 @@ const stemOf = (lang: CompiledLanguage, choice: StemChoice, base: RadicalForm, c
       if (best === undefined || score > best.score) best = { template: s.source.template, score, branch: s.source.branch };
     }
     if (best !== undefined) {
+      if (best.template === undefined) return err({ kind: "no-rule", cell });
       const filled = fillTemplate(lang, best.template, base);
       if (filled === undefined) return err({ kind: "template", stem: id, root: root ?? "" });
       return ok(best.branch === undefined ? { text: filled } : { text: filled, branch: best.branch });
@@ -1173,6 +1184,8 @@ export const realise = (lang: CompiledLanguage, lexeme: string, cell: UdFeatures
   }
   // Speech levels keep lexemes apart only as they merge (ADR 0175): no word outside the merge is said in none.
   if (options.unsaid === true) return err({ kind: "no-rule", cell });
+  const own = lang.lexemes.get(lexemeId(lexeme));
+  if (own !== undefined && !hasCell(own, cell)) return err({ kind: "no-rule", cell });
   const built = build(lang, lexeme, cell, options);
   if (!built.ok) return built;
   if (built.value.whole) return ok(realisation(built.value, built.value.units, built.value.steps));
@@ -1671,6 +1684,18 @@ const storesFor = (base: Lexeme, lexeme: Lexeme, word: UdFeatures, blocking: boo
   );
 
 /**
+ * Whether a base has a cell (a defective paradigm, the owner on #368): every cell where it states none (`cells`), else
+ * one whose values hold one it states, or one that gives none of them another value and that a form or stem it stores
+ * stands in (es hay's 3sg, and its listed había, which names no person; never a first person's imperfect).
+ */
+const hasCell = (base: Lexeme, cell: UdFeatures): boolean => {
+  if (base.cells === undefined) return true;
+  if (base.cells.some((c) => hasValues(cell, c))) return true;
+  const agrees = base.cells.some((c) => Object.keys(c).every((k) => cell[k] === undefined || hasValues(cell, { [k]: c[k] as string })));
+  return agrees && (base.forms ?? []).some((f) => (f.form !== undefined || f.stem !== undefined) && f.feats !== undefined && hasValues(cell, f.feats));
+};
+
+/**
  * What a word on this base requires before any lexeme is merged with it (ADR 0158): its category's
  * `requires`, or the base's own where it states them (a lexeme that never inflects: apc badd, 3am,
  * `requires: []`).
@@ -1830,6 +1855,8 @@ const assess = (
   // but where the forms a learner mixing registers builds are asked for (`RealiseOptions.unsaid`).
   const scoped = saidInNone(lang, [base, ...lexemes]);
   if (scoped !== undefined && !unsaid) return err({ kind: "scope", lexemes: scoped });
+  // A word in a cell its base lacks (`cells`: a defective paradigm, #368), complete or not, is none of its words.
+  if (!hasCell(base, cell)) return err({ kind: "no-rule", cell });
   return ok({ cell, brought, required, missing, waiting });
 };
 
@@ -2333,6 +2360,14 @@ const ontoWords = (lang: CompiledLanguage, given: readonly WrittenLexeme[], onto
  * 2026-12-01) the order a token lists them in does not matter: each side of its base is written in the order
  * `mergeOrder` derives, ties as listed.
  */
+/**
+ * Where a realised form's stress falls, in syllables from its end (0: the last), by the notation's `stress` as the stress
+ * rule reads it (its marks, else the last syllable); undefined for a language that states none, or a form with no
+ * nucleus (#341).
+ */
+export const stressFromEnd = (lang: CompiledLanguage, form: string): number | undefined =>
+  lang.stress === undefined ? undefined : syllablesAfterStress(placeStress(unitsOf(form.normalize("NFC")), lang.stress).units, lang.stress);
+
 export const realiseToken = (lang: CompiledLanguage, given: readonly WrittenLexeme[], options: RealiseOptions = {}): Result<Realisation, RealiseError> => {
   const baseAt = given.length === 1 ? 0 : given.findIndex((w) => w.base === true);
   if (baseAt < 0) return given.length > 1 && options.word === undefined ? equals(lang, given, options) : err({ kind: "no-rule", cell: {} });

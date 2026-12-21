@@ -681,8 +681,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Antes yo era muy alto.
-      tokens: [{surface: Antes, lexeme: antes}, {surface: yo, lexeme: yo}, {surface: era, lexemes: [{lexeme: ser, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: muy, lexeme: muy}, {surface: alto,
-          lexemes: [{lexeme: alto, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      tokens: [{surface: Antes, lexeme: antes}, {surface: yo, lexeme: yo}, {surface: era, lexemes: [{lexeme: ser, base: true, n: 3}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: muy, lexeme: muy}, {surface: alto, lexemes: [{lexeme: alto, base: true, n: 5, head: 3, rel: xcomp}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: Antes yo era muy alto
   translations:
     en: (Before, I was|I used to be) very tall.

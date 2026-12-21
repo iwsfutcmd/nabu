@@ -440,8 +440,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¡Ella es tan cubana!
-      tokens: [{surface: Ella, lexeme: ella}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tan, lexeme: tan}, {surface: cubana, lexemes: [{lexeme: cubano,
-              base: true}, {lexeme: fem}, {lexeme: sg}]}]
+      tokens: [{surface: Ella, lexeme: ella}, {surface: es, lexemes: [{lexeme: ser, base: true, n: 2}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tan, lexeme: tan}, {surface: cubana, lexemes: [{lexeme: cubano, base: true, n: 4, head: 2, rel: xcomp}, {lexeme: fem}, {lexeme: sg}]}]
       reverse: |-
         Ella es tan cubana
         ¡es tan cubana

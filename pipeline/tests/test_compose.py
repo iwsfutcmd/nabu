@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import unicodedata
 from pathlib import Path
 from typing import cast
 
@@ -14,14 +15,18 @@ from nabu.compose import (
     Composed,
     add_to_reverse,
     beside_choice,
+    beside_ids,
     candidates,
     compose,
+    edge_ids,
+    plain_line,
     respell,
+    reverse_lines,
 )
 from nabu.lexicon import load_language
 from nabu.schema.models import LexicalSwaps
 
-from .conftest import CoreCli, compiled_course
+from .conftest import ROOT, CoreCli, compiled_course
 
 
 def _chg(core_cli: CoreCli) -> dict[tuple[str, str], Composed]:
@@ -140,6 +145,23 @@ def test_a_noun_given_another_lexeme_ships(core_cli: CoreCli) -> None:
         for f in c.forms.values():
             said = says(f.model_dump(mode="json", by_alias=True, exclude_none=True)["text"])
             assert said not in gated, c.id
+
+
+def test_a_swap_its_verbs_frame_finds_absurd_ships_marked(core_cli: CoreCli) -> None:
+    # yue's verbs state frames (ADR 0186, REVIEW): 搭 takes a vehicle, so 我搭老師返工
+    # (a teacher for the metro) is made, its accept set as any, and marked absurd; a vehicle
+    # put in is not marked.
+    _diags, compiled = compiled_course(core_cli, "yue")
+    assert compiled is not None
+    composed = [c for unit in compiled.units for c in unit.composed or []]
+    absurd = [c for c in composed if c.swap.absurd]
+    assert absurd and all(c.swap.kind == "lexical" for c in absurd)
+    source = yaml.safe_load((ROOT / "lexicons/yue/lexemes.yaml").read_text(encoding="utf-8"))
+    classes = {x["id"]: x.get("semantic") for x in source["lexemes"]}
+    for c in absurd:
+        assert classes[str(c.swap.lexeme)], c.id
+    plain = [c for c in composed if c.swap.kind == "lexical" and not c.swap.absurd]
+    assert plain
 
 
 def test_candidates_are_taught_open_and_in_a_fixed_order(core_cli: CoreCli) -> None:
@@ -313,7 +335,16 @@ def test_a_word_beside_a_changed_one_is_written_as_the_course_writes_them() -> N
     assert beside_choice(stream, {2: ["νύξ"]}, {2: False}, surfaces, set()) == {2: "νύξ"}
 
 
-def test_grc_composes_its_graves_and_enclitics_as_the_course_writes_them(core_cli: CoreCli) -> None:
+def test_a_pointed_course_reads_beside_from_its_vocalization_layer() -> None:
+    # hbo spells its words in its vocalized layer (`pointed`): the spirant after a vowel, the
+    # conjunctive dagesh and וָ are chosen by the word before (#298); plene and defective are free.
+    profile = load_profiles()["hbo-Hebr/tiberian"]
+    chosen = {"spirant", "dagesh-conjunctive", "waw-before-stress"}
+    assert beside_ids(profile, "vocalized") == chosen
+    assert beside_ids(profile) == set()
+
+
+def test_grc_composes_its_graves_and_enclitics_by_writing_beside(core_cli: CoreCli) -> None:
     _diags, compiled = compiled_course(core_cli, "grc")
     assert compiled is not None and compiled.tokens is not None
     made = compose(
@@ -330,8 +361,9 @@ def test_grc_composes_its_graves_and_enclitics_as_the_course_writes_them(core_cl
     assert texts[("s.02.3", "hyios")] == "ὁ υἱὸς καὶ ἡ μήτηρ."
     # νῦν νὺξ ἐστιν: ἡμέρα, a paroxytone, keeps the enclitic's accent (ἡμέρα ἐστίν).
     assert texts[("s.01.30", "hemera")] == "νῦν ἡμέρα ἐστίν."
-    # οὐχ ἡμέρα ἐστίν: νύξ would need οὐ, which no sentence writes before it: not composed.
-    assert ("s.01.29", "nyx") not in texts
+    # οὐχ ἡμέρα ἐστίν: νύξ takes οὐ before its consonant, and the enclitic after an oxytone no
+    # accent, as the profile's `writing.beside` says, though no sentence writes them so (#338).
+    assert texts[("s.01.29", "nyx")] == "οὐ νύξ ἐστιν."
 
 
 def test_a_pointed_course_composes_its_words_pointed(core_cli: CoreCli) -> None:
@@ -352,13 +384,16 @@ def test_a_pointed_course_composes_its_words_pointed(core_cli: CoreCli) -> None:
 def test_a_composed_word_has_every_reading_the_course_pins(core_cli: CoreCli) -> None:
     # Every hbo word pins its tiberian reading (from the Codex); the rules make none, so a word
     # the course never writes (הֲטוֹבָה, s.cf01.23 with אֲנִי) leaves its sentence uncomposed,
-    # and one it writes (טוֹבָה, s.cf01.24) ships with the course's reading.
+    # and one it writes (אָדָם, s.cf01.2) ships with the course's reading. טוֹבָה (s.cf01.24 with
+    # אֲנִי) is written too, but its first letter's dagesh is chosen by the word before it
+    # (`dagesh-conjunctive`, `beside`), and the course never writes it after הֲלֹא (#298).
     _diags, compiled = compiled_course(core_cli, "hbo")
     assert compiled is not None
     composed = {c.id: c for unit in compiled.units for c in unit.composed or []}
     assert composed
     assert "s.cf01.23.c2-ani" not in composed
-    assert "s.cf01.24.c3-ani" in composed
+    assert "s.cf01.24.c3-ani" not in composed
+    assert any(i.startswith("s.cf01.2.") and i.endswith("-adam") for i in composed)
     for c in composed.values():
         for form in c.forms.values():
             for t in form.text.tokens:
@@ -427,9 +462,74 @@ def test_a_word_written_by_the_next_is_not_guessed(core_cli: CoreCli) -> None:
     assert ("s.cv08.10", "farba") not in made
 
 
-def test_a_noun_said_of_the_subject_keeps_its_number(core_cli: CoreCli) -> None:
-    # sk Ja som brat (s.cf01.3): brat is stated as byť's xcomp, agreeing in number, so the merge
-    # refuses my sme brat; ty si brat is made.
+def test_a_noun_said_of_the_subject_follows_it(core_cli: CoreCli) -> None:
+    # sk Ja som brat (s.cf01.3): brat is stated as byť's xcomp, agreeing in number, so a swapped
+    # subject remakes it (#318, the owner on #453): my sme bratia, never my sme brat.
     made = _sk(core_cli)
     assert made[("s.cf01.3", "ty")].text == "Ty si brat."
-    assert ("s.cf01.3", "my") not in made
+    assert made[("s.cf01.3", "my")].text == "My sme bratia."
+
+
+def test_a_reverse_line_keeps_the_authors_alternatives(core_cli: CoreCli) -> None:
+    # #291, #260: a line of the authored set that writes the sentence's words one by one is
+    # written again with the words put in: the other words keep their alternatives and the
+    # set's spelling, a word put in is written as reverse sets write it (hbo: no points).
+    hbo = "hbo-Hebr/tiberian"
+    reverse = "אני ידעתי את האיש\n(אנכי|אנוכי) ידעתי את האיש\nידעתי את האיש"
+    surfaces = ["אָנֹכִי", "יָדַעְתִּי", "אֶת", "הָאִישׁ"]
+    made = reverse_lines(
+        core_cli,
+        hbo,
+        [(reverse, surfaces, {1: None}), (reverse, surfaces, {4: "הָאָדָם"})],
+        plain=True,
+    )
+    # Only the line whose words take the sentence's (אנכי, not אני) is written again.
+    assert made == [["ידעתי את האיש"], ["(אנכי|אנוכי) ידעתי את האדם"]]
+    assert plain_line(core_cli, hbo, "אֶת־אָחִי אֲנִי מְבַקֶּשֶׁת׃") == "את אחי אני מבקשת"
+    # es: an optional subject is a word of its own; a line in another order writes none.
+    es = "es-Latn/standard"
+    made = reverse_lines(
+        core_cli,
+        es,
+        [("[Tú] eres cubano\nEres tú cubano", ["Tú", "eres", "cubano"], {3: "cubana"})],
+    )
+    assert made == [["[Tú] eres cubana"]]
+
+
+def test_a_pointed_courses_composed_accept_sets_are_plain(core_cli: CoreCli) -> None:
+    # #260, #291: hbo's reverse sets are written without points, the composed ones too, and a
+    # composed set keeps the alternatives its source's set gives the words left as they were.
+    _diags, compiled = compiled_course(core_cli, "hbo")
+    assert compiled is not None
+    orth = "hbo-Hebr/tiberian"
+    composed = {str(c.id): c for u in compiled.units for c in u.composed or []}
+    assert composed
+    for c in composed.values():
+        reverse = str(c.forms[orth].reverse or "")
+        assert reverse and not any(unicodedata.category(x) == "Mn" for x in reverse), c.id
+    # (s.13.25 with אָח for its first word: its source's spellings of the words left as they were)
+    assert "(ואלהיך|ואלוהיך) (אלהי|אלוהי)" in str(composed["s.13.25.c1-ah"].forms[orth].reverse)
+
+
+def test_a_copied_word_does_not_keep_the_context_it_was_written_in(core_cli: CoreCli) -> None:
+    # #292: a word put in a new place is not copied with what its first place gave it: hbo's
+    # spirant after a word ending in a vowel (בָאת, written after מִזֶּה, never after אַתְּ) nor a
+    # pausal form (שְׁמֶךָ) where no pause stands.
+    _diags, compiled = compiled_course(core_cli, "hbo")
+    assert compiled is not None and compiled.tokens is not None
+    orth = "hbo-Hebr/tiberian"
+    profiles = load_profiles()
+    assert {"spirant", "dagesh-conjunctive"} <= edge_ids(profiles[orth], "vocalized")
+    made = compose(
+        compiled.tokens,
+        compiled.units,
+        compiled.lexicon,
+        orth,
+        profiles,
+        core_cli,
+        pointed=compiled.pointed,
+    )
+    texts = {c.text for c in made}
+    assert "גַּם אַתְּ בָאת׃" not in texts
+    shem = {c.text for c in made if c.item == "s.cf05.6"}
+    assert "שָׁמַעְתִּי אֶת־שְׁמֶךָ׃" not in shem

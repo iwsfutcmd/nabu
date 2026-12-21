@@ -12,10 +12,11 @@ noun it owns, which takes no article (the construct: bet Rami); a pronoun owner 
 `Person[psor]`, `Number[psor]` and `Gender[psor]` onto its noun, never the noun's own person (ADR 0166). The object
 suffixes bring `Person[obj]` and the rest likewise.
 
-Not stated yet (REVIEW): an attributive adjective after a definite noun takes the article too (el bet el kbir), a predicate
-does not (el bet kbir); with no definiteness value, a predicate after a definite noun is found as an attribute (the
-agreement is the same), and the course states such subjects on their tokens. A plural that names no person may take a
-feminine singular verb or adjective (deflected agreement); the phrase states only the plural.
+Definiteness (#261, Kline 2022, pp. 11-12; REVIEW): the article (el, hal) is a lexeme that brings `Definite=Def`; a noun
+or an adjective without it is indefinite (its role's `default`). An attributive adjective shares its noun's definiteness
+(`agrees`): el bet el kbir, bet kbir. So an adjective without the article after a definite noun is no attribute but its
+predicate (el bet kbir, the house is big), and `findHeads` finds the noun its subject. Not stated yet: a plural that names
+no person may take a feminine singular verb or adjective (deflected agreement, #474); the phrase states only the plural.
 
 To try one, open the phrase explorer in debug mode (the course's Data pages link it), or write the phrase in this page's
 shorthand into its address: `#/apc/apc-Arab/standard/phrases/w=ana>2:nsubj *ra7,perf-3ms` (words apart by spaces, each
@@ -98,6 +99,7 @@ its lexemes apart by commas, the base marked *, then `>head:rel`).
 | a daughter, little: the feminine | <bdi lang="apc-Arab" dir="rtl">بنت زغيرة</bdi> | **zghir** + fs |
 | children, well: the plural | <bdi lang="apc-Arab" dir="rtl">ولاد منيحين</bdi> | **mni7** + pl |
 | Rami's house: the construct | <bdi lang="apc-Arab" dir="rtl">بيت رامي</bdi> | rami |
+| the big house: the article on both | <bdi lang="apc-Arab" dir="rtl">البيت الكبير</bdi> | el + **kbir** + ms |
 
 ## What the rules refuse
 
@@ -106,13 +108,15 @@ its lexemes apart by commas, the base marked *, then `>head:rel`).
 | ✗ twice Gender (ms, siyyara) | An adjective that does not agree: a car is feminine, kbir masculine. |
 | ✗ attach kbir (at after) | An adjective before its noun: it follows it (`at: after`). |
 | ✗ twice Person (1, 2) | Two subjects marking two persons on one verb: the person is marked twice. |
+| ✗ twice Definite (el, bet) | An attribute with the article after a noun without it: a house is indefinite. |
 
 ## Heads found by the merge
 
 A course's tokens may state no head: core `findHeads` finds them by the same merge. A word attaches onto another by a
 relation of its part of speech's `on` only where the two, merged, are what the sentence writes and the head marks a value
 the word decides. Where two heads would take a word (two predicates joined by w or aw, a subject in two clauses, a name
-called beside a pronoun: Rami, enta jou3an?), the course states it on its token (`n`, `head`, `rel`). Each row is a
+called beside a pronoun: Rami, enta jou3an?, a time or place noun beside the subject: el ta2s 7elo el yom), the course
+states it on its token (`n`, `head`, `rel`; the time or place noun `obl`, an ordinal's noun `nmod`). Each row is a
 course sentence's tokens.
 
 | sentence | the words | found | unsettled |
@@ -120,7 +124,10 @@ course sentence's tokens.
 | s.past.1: a verb with no subject: nothing to find | <bdi lang="apc-Arab" dir="rtl">رحت</bdi> | none |  |
 | ana-ra7t: the verb's ending marks its subject | <bdi lang="apc-Arab" dir="rtl">أنا رحت</bdi> | 1 → 2 nsubj |  |
 | hiyye-lebneniyye: a predicate's gender and number mark its subject | <bdi lang="apc-Arab" dir="rtl">هي لبنانية</bdi> | 1 → 2 nsubj |  |
-| bet-kbir: an attribute marks nothing on its noun: the course states it (amod) | <bdi lang="apc-Arab" dir="rtl">بيت كبير</bdi> | none |  |
+| bet-kbir: a noun and an adjective that could head each other: neither is found | <bdi lang="apc-Arab" dir="rtl">بيت كبير</bdi> | none |  |
+| ebn-ra7: a noun beside a verb that may leave its subject out: not proven | <bdi lang="apc-Arab" dir="rtl">إبن راح</bdi> | none |  |
+| el-bet-kbir: a bare adjective after a definite noun: its predicate, the noun its subject | <bdi lang="apc-Arab" dir="rtl">البيت كبير</bdi> | 1 → 2 nsubj |  |
+| el-bet-el-kbir: the article on both: an attribute, or a definite predicate (the house is the big one): neither is found | <bdi lang="apc-Arab" dir="rtl">البيت الكبير</bdi> | none |  |
 
 ## Left out
 

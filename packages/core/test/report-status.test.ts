@@ -164,6 +164,20 @@ describe("what came of a claim about an answer", () => {
     expect(claimStatus(yue, claim(3, "translate-tap.l2-l1", "s.6", "Bonjour !", { support: "fr" }), grader)).toBe("unchecked");
   });
 
+  it("a claim on a gate card is graded against the gate's accept set, on any track (#479)", () => {
+    const apc = loadCourse("apc", "apc-Arab/standard");
+    const gate = (n: number, template: "gate-produce" | "gate-understand", text: string): AnswerReported => ({
+      ...claim(n, template, "s.cf03.31", text),
+      course: "apc",
+      orthography: "apc-Arab/standard" as OrthographyId,
+    });
+    const apcGrader = createGrader(apc);
+    // كيف إنت؟ "How are you?" (to a man) takes كيفك too.
+    expect(claimStatus(apc, gate(1, "gate-produce", "\u0643\u064a\u0641\u0643"), apcGrader)).toBe("accepted");
+    expect(claimStatus(apc, gate(2, "gate-produce", "\u0648\u064a\u0646 \u0625\u0646\u062a"), apcGrader)).toBe("pending");
+    expect(claimStatus(apc, gate(3, "gate-understand", "How are you?"), apcGrader)).toBe("accepted");
+  });
+
   it("an item the course no longer has is gone", () => {
     expect(claimStatus(yue, claim(1, "translate-type.l1-l2", "s.gone", "早晨"), grader)).toBe("gone");
     expect(claimStatus(yue, claim(2, "story-complete", "yue.story.gone/3", "早晨"), grader)).toBe("gone");

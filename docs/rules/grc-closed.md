@@ -53,7 +53,7 @@ The generator writes the sentence's accents as editions do (CGCG §24.33-24.39):
 word; an enclitic (εἰμί's and φημί's present but εἶ, με, μου, μοι, σε, σου, σοι, τις, γε) unaccented after an
 oxytone, a perispomenon or a paroxytone (a two-syllable enclitic after a paroxytone keeps its accent), adding an
 acute to a proparoxytone or properispomenon host or to a proclitic; ἔστι(ν) first in its clause and after οὐκ, μή,
-καί, ἀλλά, εἰ (§24.34 n. 1; the existential ἔστι μοι is written so in its spec); the movable ν before a vowel or a
+καί, ἀλλά, εἰ (§24.34 n. 1), and the existential ἔστι wherever it stands (§26.10: a token's `context: existential`, #339); the movable ν before a vowel or a
 pause, and both ways in the accept set; οὐ, οὐκ, οὐχ, οὔ and ἐκ, ἐξ by the next word.
 These are the choices the polytonic profile's `writing.beside` makes for the gate builder, and authored lines
 follow them too (#310, 2026-12-20; REVIEW): a two-syllable enclitic is cited as core spells it (ἐσμέν, ἐστέ) and
@@ -79,9 +79,15 @@ Then the vocabulary phase (`phase: vocabulary`), cv01-cv10: the main track's u01
 renamed, each node introducing only what the track has not met by then (49 lessons, 411 sentences, ten stories).
 Every closed lexeme is introduced in the closed phase (`track.closed-late`, `track.closed-untaught` clean).
 
-## Open questions (REVIEW, #266)
+## Rulings (2026-12-20, #266; REVIEW)
 
-- Which adverbs count as closed, and ἔχω and ἄλλος with them.
-- The main track writes οὐκ εἰμὶ and Ἀθηναῖος εἰμί where CGCG §24.38-24.39 gives οὔκ εἰμι and Ἀθηναῖός εἰμι; the
-  track follows the grammar.
-- οἶδα is tagged present in its first person and perfect in its second (οἶσθα), as the main track has it.
+The owner does not read Greek: questions 1 and 2 are Claude's calls from the references, question 3 the owner's.
+
+- **The closed list stays as drafted** (`closed.also`): ἔχω (the owner's fa ruling of 2026-11-29: have, want, can,
+  must), ἄλλος (CGCG §29.48), the correlative adverbs (§8.2), ἄνω, κάτω, ὄπισθεν, the time and degree adverbs and the
+  particles (μέν, δή, γε, οὖν, ναί, ὦ) as function words. οἴκαδε, οἴκοι, πρῴ and the ordinals stay open.
+- **A proclitic or properispomenon before an enclitic, in every track:** a proclitic takes an acute (οὔκ εἰμι), a
+  properispomenon adds one on its last syllable (Ἀθηναῖός εἰμι): CGCG §24.38-24.39; Smyth, *Greek Grammar* (1920)
+  §§180, 183. The main track's u04 lines and u10's οὐκ before εἰμί's enclitic forms are written so, as
+  `writing.beside` writes them (test_gate_builder.py pins u04's against the builder).
+- **οἶδα is a perfect** (the owner): tagged by form, `oida+perf+1sg` beside οἶσθα's `oida+perf+2sg`.

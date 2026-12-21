@@ -10,7 +10,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import type { LanguageDeclaration, Lexicon, OrthographyProfile } from "@nabu/schema";
 import { parse } from "yaml";
-import { compileLanguage, compileSpeller, findHeads, phraseVariants, realisePhrase, spell, type PhraseRealisedWord, type PhraseWord } from "../src/lexicon/index.ts";
+import { compileLanguage, compileSpeller, findHeads, phraseVariants, realisePhrase, spell, swapsAt, type PhraseRealisedWord, type PhraseWord } from "../src/lexicon/index.ts";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
 const declared = parse(readFileSync(`${ROOT}/lexicons/sk/language.yaml`, "utf8")) as LanguageDeclaration;
@@ -196,6 +196,50 @@ const refused = [
 for (const [key, spec, why] of refused) out += `| ${phrase(`refused/${key}`, spec).text} | ${why} |\n`;
 
 out += `
+## A noun said of the subject, and a subject swapped
+
+A noun said of the subject after byť is stated on its token (\`xcomp\` of byť) and takes its subject's number
+(\`agrees: [Number]\`): *my sme bratia*. A group noun (language.yaml's semantic class \`group\`: rodina, tím) keeps its own number
+(\`notSemantic: group\` on the agreeing host; another host for the class agrees in nothing): *my sme rodina*. The owner's
+ruling on #453 (2026-12-20). Written so, a singular after a plural subject is refused, so the compiler catches the slip.
+The number is read off the subject itself (\`controller: nsubj\`, ADR 0187), never off byť: a vy addressing one person
+politely (\`Polite: Form\`, chosen on its token) takes a plural verb and a singular or plural noun (*vy ste brat*; Naughton
+2012 pp. 7, 133, 150), a plain vy a plural one. With no subject, byť stands for it (*ste bratia*).
+A subject swapped (core \`swapsAt\`, ADR 0171) remakes its verb and what agrees with the phrase that changed: the noun's
+number is taken away and found again (#318), but a group noun's is its own.
+
+| | the phrase |
+|---|---|
+`;
+const PREDICATES = [
+  ["my-bratia", "*my,nom>2:nsubj *byť,pres,1pl *brat,nom.pl>2:xcomp", "a plural subject, a plural noun"],
+  ["my-rodina", "*my,nom>2:nsubj *byť,pres,1pl *rodina,nom.sg>2:xcomp", "a group noun keeps its own number"],
+  ["my-tim", "*my,nom>2:nsubj *byť,pres,1pl *tím,nom.sg>2:xcomp", "tím, a group noun"],
+  ["refused/my-brat", "*my,nom>2:nsubj *byť,pres,1pl *brat,nom.sg>2:xcomp", "refused: a singular noun said of a plural subject"],
+  ["vy-polite-brat", "*vy@Polite=Form,nom>2:nsubj *byť,pres,2pl *brat,nom.sg>2:xcomp", "a polite vy (one person): a singular noun"],
+  ["vy-polite-bratia", "*vy@Polite=Form,nom>2:nsubj *byť,pres,2pl *brat,nom.pl>2:xcomp", "a polite vy: a plural noun too"],
+  ["vy-bratia", "*vy,nom>2:nsubj *byť,pres,2pl *brat,nom.pl>2:xcomp", "a plain vy (several people): a plural noun"],
+  ["refused/vy-brat", "*vy,nom>2:nsubj *byť,pres,2pl *brat,nom.sg>2:xcomp", "refused: a plain vy with a singular noun"],
+  ["ste-bratia", "*byť,pres,2pl *brat,nom.pl>1:xcomp", "no subject: the noun reads byť's number"],
+  ["refused/ste-brat", "*byť,pres,2pl *brat,nom.sg>1:xcomp", "refused: no subject, byť's plural, a singular noun"],
+] as const;
+for (const [key, spec, why] of PREDICATES) out += `| ${why} | ${phrase(`predicate/${key}`, spec).text} |\n`;
+out += `\n| sentence | the swaps |\n|---|---|\n`;
+const SWAPPED = [
+  ["ja-brat", "*ja,nom>2:nsubj *byť,pres,1sg *brat,nom.sg>2:xcomp", "ja som brat: the noun takes the new subject's number"],
+  ["ja-rodina", "*ja,nom>2:nsubj *byť,pres,1sg *rodina,nom.sg>2:xcomp", "ja som rodina: a group noun keeps its own"],
+  ["ty-brat", "*ty,nom>2:nsubj *byť,pres,2sg *brat,nom.sg>2:xcomp", "ty si brat: vy remakes bratia, a polite vy keeps brat"],
+] as const;
+for (const [id, spec, why] of SWAPPED) {
+  const words = parsePhrase(spec);
+  const r = swapsAt(lang.value, words, 1, { spellings: false });
+  const shown = r.ok ? r.value.map((x) => ({ lexeme: x.lexeme, ...(x.chosen !== undefined && { chosen: x.chosen }), words: x.words.map((w) => ({ n: w.n, added: w.added, removed: w.removed, realisation: { form: w.realisation.form } })) })) : [];
+  vectors.push({ id: `phrase-swaps/sk/${id}`, op: "phrase-swaps", args: { lang: "sk", words, n: 1, spellings: false }, expected: r.ok ? { ok: true, value: shown } : { ok: false, error: r.error }, note: `${spec}: ${why}.` });
+  const text = !r.ok ? `✗ ${r.error.kind}` : r.value.map((x) => `${spelled(x.words)}${x.chosen === undefined ? "" : ` (${Object.entries(x.chosen).map(([f, v]) => `${f}=${v}`).join(", ")})`}`).join("<br>");
+  out += `| ${why} | ${text} |\n`;
+}
+
+out += `
 ## Heads found by the merge
 
 A course's tokens may state no head: core \`findHeads\` finds them by the same merge. A word attaches onto another by a
@@ -240,12 +284,13 @@ What the prompt does not decide, the learner may choose (ADR 0085): the phrase s
 \`phraseVariants\`, language.yaml \`drop\`), and the one merge makes each variant. A Slovak subject pronoun is usually left
 out, the verb's ending saying who (Mistrík p. 54): \`drop\`, in every person (an English "he" or "she" is what the
 ending and the context say; the past's ending keeps the gender). Two exceptions, both general mechanisms:
-- \`notBefore: [{Reflex: 'Yes'}, {Mood: Cnd}]\`: never where the reflexive sa or si, or the conditional's by, comes
-  next. Clitics stand second; left first, they would open the clause (*Ja sa volám Dominik* takes *Volám sa Dominik*,
-  written by its author, never *Sa volám Dominik*; *On by chcel ísť*, never *By chcel ísť*). The other clitics (mi, ti,
-  ho, mu; the auxiliary som of the past) are not told apart by their values from the long forms (mne, tebe, jeho, jemu;
-  the copula som, which may open a clause), so nothing states them yet; no course sentence has a subject pronoun before
-  one (#251).
+- \`notBefore: [{Reflex: 'Yes'}, {Mood: Cnd}, {Variant: Short}, {rel: aux}]\`: never where the reflexive sa or si, the
+  conditional's by, a short pronoun (mi, ti, ma, ťa, mu, ho, ju: \`Variant: Short\`, UD's, #484) or the past auxiliary
+  som, si, sme, ste comes next. Clitics stand second; left first, they would open the clause (*Ja sa volám Dominik* takes
+  *Volám sa Dominik*, written by its author, never *Sa volám Dominik*; *On by chcel ísť*, never *By chcel ísť*; *Ja ti
+  dám*, never *Ti dám*). The past auxiliary has the copula's values, and the copula may open a clause (*Som doma*), so
+  the entry names its relation instead: its token states \`rel: aux\` (UD's) on the -l form (*Ja som robil*, never *Som
+  robil*; the subject left out, the author writes *Robil som*), #251.
 - A word another word depends on is never left out (core, every language): *ani ja*, *i ja* (me neither, me too) keep
   their pronoun; *ani nechcem* means "I don't even want".
 A noun subject is never left out. \`nabu variants ../courses/sk --write\` adds the variants to the accept sets.
@@ -259,8 +304,14 @@ const VARIANTS = [
   ["ona-past", "*ona@Number=Sing,nom>2:nsubj *robiť,pst.f", "ona in the past: left out, the -la keeps her gender"],
   ["ja-sa", "*ja,nom>3:nsubj *sa,acc *volať-sa,pres,1sg", "ja before sa: stays"],
   ["on-by", "*on@Number=Sing;Animacy=Anim,nom>3:nsubj *by,cnd *chcieť,pst.m", "on before by: stays"],
+  ["ja-ti", "*ja,nom>3:nsubj *ty@Variant=Short,dat *dať,pres,1sg", "ja before a short pronoun: stays"],
+  ["ja-som-past", "*ja,nom>3:nsubj *byť,pres,1sg>3:aux *robiť,pst.m", "ja before the past auxiliary: stays"],
+  ["my-sme-past", "*my,nom>3:nsubj *byť,pres,1pl>3:aux *robiť,pst.pl", "my before the past auxiliary: stays"],
+  ["ja-som-cop", "*ja,nom>2:nsubj *byť,pres,1sg doma", "ja before the copula: left out"],
   ["ani-ja", "ani>2:advmod *ja,nom>3:nsubj neg,*chcieť,pres,1sg", "ani ja: stays"],
   ["noun", "*brat,nom.sg>2:nsubj *robiť,pres,3sg", "a noun: stays"],
+  ["vy-polite-brat", "*vy@Polite=Form,nom>2:nsubj *byť,pres,2pl *brat,nom.sg>2:xcomp", "a polite vy with a singular noun: left out, the noun kept (ADR 0187)"],
+  ["vy-bratia", "*vy,nom>2:nsubj *byť,pres,2pl *brat,nom.pl>2:xcomp", "a plain vy with a plural noun: left out"],
 ] as const;
 for (const [id, spec, why] of VARIANTS) {
   const words = parsePhrase(spec);
@@ -279,7 +330,7 @@ writeFileSync(
   `${JSON.stringify(
     {
       $comment:
-        "Slovak subjects marking their person and number (and in the past their gender) on their verb, demonstratives, possessives, adjectives and dva agreeing with their noun, prepositions governing its case (merging across words: `marks`, `agrees`, `as`), heads found by the merge (`find-heads`), and the subject pronoun left out but before sa or si or where a particle is about it (`phrase-variants`, `drop` with `notBefore`); docs/rules/sk-phrases.md, written with these by packages/core/scripts/sk-phrases.ts. Every form is REVIEW.",
+        "Slovak subjects marking their person and number (and in the past their gender) on their verb, demonstratives, possessives, adjectives and dva agreeing with their noun, prepositions governing its case (merging across words: `marks`, `agrees`, `as`), a noun said of the subject taking its number unless it is a group noun (`notSemantic`), a subject swapped remaking it (`phrase-swaps`), heads found by the merge (`find-heads`), and the subject pronoun left out but before sa, si, by, a short pronoun or the past auxiliary (`rel: aux`) or where a particle is about it (`phrase-variants`, `drop` with `notBefore`); docs/rules/sk-phrases.md, written with these by packages/core/scripts/sk-phrases.ts. Every form is REVIEW.",
       vectors,
     },
     null,

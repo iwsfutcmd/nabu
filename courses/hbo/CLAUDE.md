@@ -49,8 +49,11 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lex
   qatal with or without its pronoun (ברח, הוא ברח, והוא ברח; never וברח), a weqatal's yiqtol, a pronoun before a plain
   qatal/yiqtol; only Codex-attested forms; vav forms only where every English line has its "and".
 - The gate builder writes hbo's words pointed and its reverse sets plain, sof pasuq at the end, maqaf after אֶת, אֶל, עַל,
-  כָּל, מִן, and after מַה before a begadkefat with dagesh (the profile's `writing`); it pins no reading: fill them from
-  nabu.audio.pointing and read each one's stress. Write a spec's prefixes after their base (`sadeh+sg+be+ha`). Lesson lines of issue #63: `llm:claude@hbo-atoms-v1`.
+  כָּל, מִן, and after מַה before a begadkefat with dagesh (the profile's `writing`); a new word's reading is drafted
+  from its points by nabu.audio.pointing (the tiberian scheme's `drafted` plug-in, #370), bound or not as the maqaf
+  says. `nabu readings ../courses/hbo --scheme tiberian --fill` (#341) pins readings with each word's stress where the
+  rules put it (core-cli `stress-from-end`) on tokens that have none, keeping pinned ones and leaving pausal words to
+  you. Review each: a qamets before a shewa (gadol or qatan) is pointing's guess. Write a spec's prefixes after their base (`sadeh+sg+be+ha`). Lesson lines of issue #63: `llm:claude@hbo-atoms-v1`.
   Second words of #357 (`llm:claude@hbo-second-words-v2`): new nouns taught bare (no article, prefix or plural) so
   the gates have hosts for those atoms; keep them so in lessons.
 - Gate pools (#66): `llm:claude@hbo-gates-v1`, specs and generator in the library at nabu/notes/hbo/gates-v1/ (its README
@@ -66,7 +69,18 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lex
   Second words v4 (#242, `llm:claude@hbo-second-words-v4`): closed-first lesson node hbo.cv08.second-words copies
   main-track lines (each Codex-attested) that write an atom on its main-track host; it introduces hirah, hemit, sur.
   A lesson line on a word a closed-first gate asks uses that host up: check `gate.missing` (לֶאֱכֹל was dropped so
-  `rule:hbo-preposition|hataf` keeps its gate).
+  `rule:hbo-preposition|hataf` keeps its gate). A second batch (2026-12-21; specs, scripts and a WLC index recipe in
+  the library at nabu/notes/hbo/second-words-v4/) adds lines on both tracks, each word Codex-attested, and introduces
+  et.time, nicham, laqach, raah.evil on closed-first. Where only two words take an atom, lessons write one and the
+  other stays the gate's new host (ADR 0172 `paired`): עֵת and יָם are `doubling` (עִתּוֹ, יַמִּים), written bare in
+  lessons, their suffixed and plural forms asked by gates (`llm:claude@hbo-gates-v5`), as are closed-first's אַדְמָתוֹ,
+  אַדְמָתִי. A lesson line that writes a gate's new host (הֶחָכָם, נְתַתִּיךְ on main, יִשְׁלַח on closed-first) costs that
+  gate: diff the bundle's gate `tests` before and after, not only `gate.missing`.
+  Rule gaps of #501 (`llm:claude@hbo-rule-gaps-501`, docs/rules/hbo.md): lesson lines on both tracks host the
+  III-he apparent plurals (מִקְנֵיהֶם, מַרְאֶיהָ; מִקְנֶה introduced at u10 and, with מַרְאֶה, on cv08) and -hā after -û,
+  whose gates (`llm:claude@hbo-gates-v6`) are יִרְאוּהָ, תִּשְׁמְעוּהָ (main) and אִכְלוּהָ, שִׁמְעוּהָ (closed-first);
+  specs in the library at nabu/notes/hbo/rule-gaps-501/. A form the Codex lacks may be deduced from Joüon–Muraoka's
+  paradigms (the owner, 2026-12-21), REVIEW; later Hebrew (Ben Sira, Qumran, medieval grammarians) only confirms one.
 
 ## Closed-first track
 - hbo's closed-first track: units/cf01-cf11 and cv01-cv08, drafted sentences (the owner, 2026-12-01); readings the
