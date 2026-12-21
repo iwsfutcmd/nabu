@@ -4,6 +4,7 @@
  * session id. When it cannot be sent, it waits on the device and goes when the browser is back online.
  * The forms say reports become public issues.
  */
+import { reportIdOf } from "@nabu/core/reports";
 import { expect, test, type Page, type Route } from "@playwright/test";
 import { logOf } from "./solver.ts";
 
@@ -40,12 +41,14 @@ test("a correction goes to the intake at once, without device, user or session i
   const [{ url, fields }] = posted as [Posted];
   const [event] = (await logOf(page, "fa")).filter((e) => e.type === "sentence_reported");
   expect(url.pathname).toBe("/v1/projects/nabu-test/databases/(default)/documents/nabu_reports");
-  expect(url.searchParams.get("documentId")).toBe(event?.id);
+  // Named by an id made from the event's, never the event's UUIDv7, which carries the time (#439).
+  expect(url.searchParams.get("documentId")).toBe(reportIdOf(event?.id ?? ""));
+  expect(url.searchParams.get("documentId")).not.toBe(event?.id);
   expect(url.searchParams.get("key")).toBe("test-key");
   expect(fields["status"]?.stringValue).toBe("new");
   expect(fields["kind"]?.stringValue).toBe("correction");
   const payload = JSON.parse(fields["payload"]?.stringValue ?? "{}") as Record<string, unknown>;
-  expect(payload).toMatchObject({ v: 1, kind: "correction", id: event?.id, course: "fa", item: "s.5", note: "@someone the comma #1" });
+  expect(payload).toMatchObject({ v: 1, kind: "correction", id: reportIdOf(event?.id ?? ""), course: "fa", item: "s.5", note: "@someone the comma #1" });
   for (const key of ["device", "user", "session", "clientTime", "tz"]) expect(payload).not.toHaveProperty(key);
   // Sent: nothing waits on the device.
   expect(await page.evaluate(() => localStorage.getItem("nabu.reports.pending"))).toBeNull();

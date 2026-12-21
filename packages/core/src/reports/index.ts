@@ -3,7 +3,8 @@
  * - **What leaves the device** (`submissionOf`): a correction (sentence_reported) or a claim about
  *   an answer (answer_reported), with no device, user or session id, and only the local date.
  * - **The intake document** (`intakeDocumentOf`): the Firestore document the app creates, one per
- *   report, named by the event's id so a retried send is the same document.
+ *   report, named by `reportIdOf` its event's id: the same each send, so a retry is the same
+ *   document, and carrying no time (an event's v7 id would, #439).
  * - **The GitHub issue** (`issueOf`, `reportSection`): one issue per sentence or story line,
  *   quoting it from the bundle with its accept sets, and one section per report.
  *
@@ -22,13 +23,16 @@ import { allSentences, type CourseView } from "../lesson/course.ts";
 import { err, ok, type Result } from "../result.ts";
 import { graphemeCount, graphemes } from "../text/graphemes.ts";
 import { surfaceOf } from "../text/tagged-text.ts";
+import { reportIdOf } from "./report-id.ts";
+
+export { reportIdOf } from "./report-id.ts";
 
 /** The Firestore collection the app writes reports to. */
 export const REPORTS_COLLECTION = "nabu_reports";
 
 /** A report as it leaves the device. */
 export const submissionOf = (event: SentenceReported | AnswerReported): ReportSubmission => {
-  const common = { v: 1 as const, id: event.id, course: event.course, orthography: event.orthography, support: event.support, bundle: event.bundle, reportedOn: event.localDate };
+  const common = { v: 1 as const, id: reportIdOf(event.id), course: event.course, orthography: event.orthography, support: event.support, bundle: event.bundle, reportedOn: event.localDate };
   if (event.type === "sentence_reported") {
     const correction: CorrectionSubmission = {
       ...common,

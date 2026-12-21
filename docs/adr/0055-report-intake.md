@@ -27,12 +27,13 @@ without hosting the API.
   The Pages build writes the file from repository variables; without it, nothing is sent.
 - **What is sent: the submission** (`schemas/report.schema.json`, @nabu/core/reports
   `submissionOf`).
-  - It has the event's id, course, orthography, support language and bundle, and only the local
-    date.
+  - It has an id made from the event's (`reportIdOf`: SHA-256 of it, as a UUID; the event's v7 id
+    would carry the time, #439), course, orthography, support language and bundle, and only the
+    local date.
   - A correction keeps what was shown and what changed; a claim keeps its item, template, text
     and kind (`accept` or `reject`).
   - It carries no device, user or session id.
-- **How it is sent.** One document per report, named by the event's id. A retry cannot
+- **How it is sent.** One document per report, named by that id (the same on every send). A retry cannot
   duplicate it: 409 means it is already there.
   - Sends that fail wait on the device (localStorage) and go when the browser is online again.
   - A refusal for good (a 4xx other than 408 or 429) is dropped. The report is still in the

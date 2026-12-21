@@ -4381,7 +4381,7 @@ class CorrectionSubmission(BaseModel):
     id: Annotated[
         str,
         Field(
-            description="The event's id: a retried submission is the same document.",
+            description="Made from the event's id (core reportIdOf: SHA-256, as a version 8 UUID), never the id itself, whose UUIDv7 carries the time (#439). The same on every send: a retried submission is the same document.",
             pattern="^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
         ),
     ]
@@ -4422,7 +4422,7 @@ class AnswerSubmission(BaseModel):
     id: Annotated[
         str,
         Field(
-            description="The event's id: a retried submission is the same document.",
+            description="Made from the event's id (core reportIdOf: SHA-256, as a version 8 UUID), never the id itself, whose UUIDv7 carries the time (#439). The same on every send: a retried submission is the same document.",
             pattern="^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
         ),
     ]

@@ -7800,7 +7800,7 @@ export interface CorrectionSubmission {
   readonly v: 1;
   readonly kind: "correction";
   /**
-   * The event's id: a retried submission is the same document.
+   * Made from the event's id (core reportIdOf: SHA-256, as a version 8 UUID), never the id itself, whose UUIDv7 carries the time (#439). The same on every send: a retried submission is the same document.
    */
   readonly id: string;
   readonly course: string;
@@ -7833,7 +7833,7 @@ export interface AnswerSubmission {
   readonly v: 1;
   readonly kind: "accept" | "reject";
   /**
-   * The event's id: a retried submission is the same document.
+   * Made from the event's id (core reportIdOf: SHA-256, as a version 8 UUID), never the id itself, whose UUIDv7 carries the time (#439). The same on every send: a retried submission is the same document.
    */
   readonly id: string;
   readonly course: string;
