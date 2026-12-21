@@ -116,7 +116,7 @@ jobs:
       - name: pnpm (version from package.json#packageManager)
         run: corepack enable && pnpm --version
       - name: uv
-        run: pipx install uv==0.11.32 && uv --version
+        uses: ./.github/actions/uv
       # The .deb files are cached: Azure's Ubuntu mirror has stalled for ten minutes on ffmpeg's hundred packages.
       # apt still checks the index and downloads only what a point release changed.
       - name: This month (the apt cache's key, so it is refreshed monthly rather than saved by every run)
@@ -193,7 +193,7 @@ jobs:
       - name: pnpm (version from package.json#packageManager)
         run: corepack enable && pnpm --version
       - name: uv
-        run: pipx install uv==0.11.32 && uv --version
+        uses: ./.github/actions/uv
       - run: pnpm install --frozen-lockfile
       - uses: ./.github/actions/bundles
         with:
@@ -315,7 +315,8 @@ jobs:
       - name: pnpm (version from package.json#packageManager)
         run: corepack enable && pnpm --version
       - name: uv
-        run: pipx install uv==0.11.32 && uv --version
+        id: uv
+        uses: ./.github/actions/uv
       # The .deb files are cached: Azure's Ubuntu mirror has stalled for ten minutes on ffmpeg's hundred packages.
       # apt still checks the index and downloads only what a point release changed.
       - name: This month (the apt cache's key, so it is refreshed monthly rather than saved by every run)
@@ -365,6 +366,16 @@ jobs:
           # Nightly, every course is compiled here afresh rather than read from the bundles job's
           # kept compiles: an input the digest leaves out (compiler/stamp.py) shows there.
           NABU_FRESH_COMPILES: ${{ github.event_name == 'schedule' && '1' || '' }}
+      # Every group this job syncs is a superset of the other jobs' (checks, the bundles action), so its
+      # cache serves them all (.github/actions/uv).
+      - name: Keep uv's wheels built from source for the next runs (main only)
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.uv.outputs.hit != 'true'
+        run: uv cache prune --ci && du -sh ~/.cache/uv
+      - if: github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.uv.outputs.hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ~/.cache/uv
+          key: uv-${{ runner.os }}-noble-${{ hashFiles('pipeline/uv.lock') }}
       - name: Keep each test's time for the next runs (main only)
         if: always() && github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: actions/cache/save@v4
@@ -420,13 +431,13 @@ jobs:
         run: docker compose -f deploy/compose.yaml -f deploy/compose.ci.yaml logs
 
   visual:
-    name: Visual matrix (Playwright, shard ${{ matrix.shard }} of 4)
+    name: Visual matrix (Playwright, shard ${{ matrix.shard }} of 3)
     needs: bundles
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4]
+        shard: [1, 2, 3]
     # Baselines are generated in this exact image (pnpm test:visual:update), so
     # screenshots compare pixel for pixel. Keep the tag in sync with @playwright/test.
     container:
@@ -451,8 +462,8 @@ jobs:
           name: fonts
           path: packages/ui/src/fonts/built
       - run: pnpm --filter @nabu/ui build-storybook
-      # About 1,100 screenshots: a quarter on each runner.
-      - run: pnpm --filter @nabu/ui test:visual --shard=${{ matrix.shard }}/4
+      # About 1,100 tests, a third on each runner (none skipped: a skipped test still takes a place in a shard).
+      - run: pnpm --filter @nabu/ui test:visual --shard=${{ matrix.shard }}/3
       - name: Upload report on failure
         if: failure()
         uses: actions/upload-artifact@v5

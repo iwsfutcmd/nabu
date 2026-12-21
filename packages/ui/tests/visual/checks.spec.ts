@@ -7,7 +7,7 @@ import { inkOutside, platformFonts, settle } from "./checks.ts";
 import { storyUrl } from "./matrix.ts";
 
 test.describe("visual check fixtures", () => {
-  test.skip(({ viewport }) => (viewport?.width ?? 0) < 1000, "viewport-independent");
+  // Desktop only: the mobile project leaves this file out (playwright.config.ts).
 
   test.beforeEach(async ({ page }) => {
     await page.goto(storyUrl("fixtures-visual-checks--clipped", { pseudoLocale: "off" }));

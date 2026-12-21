@@ -38,7 +38,14 @@ export default defineConfig({
     timezoneId: "UTC",
   },
   projects: [
-    { name: "mobile", use: { viewport: { width: 390, height: 844 }, isMobile: false, hasTouch: true } },
+    // The story walk, the check fixtures and the dark pass run on one viewport (desktop): left out of mobile's
+    // collection, not skipped in it, since a skipped test still takes its place in a shard (one of four shards
+    // ran 322 skips and 54 tests on 2026-12-21).
+    {
+      name: "mobile",
+      use: { viewport: { width: 390, height: 844 }, isMobile: false, hasTouch: true },
+      testIgnore: ["**/stories.spec.ts", "**/checks.spec.ts", "**/theme.spec.ts"],
+    },
     { name: "desktop", use: { viewport: { width: 1280, height: 900 } } },
   ],
   webServer: {
