@@ -125,7 +125,7 @@ out += `
 A course's tokens may state no head: core \`findHeads\` finds them by the same merge. A word attaches onto another by a
 relation of its part of speech's \`on\` only where the two, merged, are what the sentence writes and the head marks a value
 the word decides: its person and number, never one its part of speech brings of itself (a noun's third person). A subject
-that two heads would take (a verb and the subjunctive after it: من می‌خواهم بخرم; two clauses: من خسته هستم اما شاد هستم)
+that two heads would take (a verb and the subjunctive after it: من می\u200cخواهم بخرم; two clauses: من خسته هستم اما شاد هستم)
 is stated on its token in the source (\`n\`, \`head\`, \`rel\`), to the first finite verb. Each row is a course sentence's
 tokens.
 

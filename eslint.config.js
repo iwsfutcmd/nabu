@@ -44,6 +44,7 @@ export default defineConfig(
     rules: {
       "nabu/locale-case": "error",
       "nabu/no-code-unit-text-ops": "error",
+      "nabu/no-literal-invisibles": "error",
       "@typescript-eslint/consistent-type-imports": ["error", { fixStyle: "inline-type-imports" }],
       "@typescript-eslint/no-unused-vars": ["error", { argsIgnorePattern: "^_", varsIgnorePattern: "^_", destructuredArrayIgnorePattern: "^_" }],
     },

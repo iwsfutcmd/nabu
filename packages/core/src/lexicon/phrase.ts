@@ -495,7 +495,7 @@ export const realisePhrase = (lang: CompiledLanguage, words: readonly PhraseWord
       return [{ subset, cell, open: [] as readonly string[] }, ...(marking && open.length > 0 ? [...asWritten, { subset, cell, open }] : [])];
     });
     // Where no lexeme leaves a feature its dependents leave unmarked without a value (fa: every person ending says a
-    // number), it takes the feature's other values instead: کتاب‌ها هست for کتاب‌ها هستند (Yousef p. 178).
+    // number), it takes the feature's other values instead: کتاب\u200cها هست for کتاب\u200cها هستند (Yousef p. 178).
     if (marking && left !== undefined) {
       const others = marked.filter((m) => left.has(m.feature));
       const kept0 = marked.filter((m) => !left.has(m.feature));

@@ -34,6 +34,13 @@ including `const` aliases and `surfaceOf()`), it reports:
 
 Use `graphemes()`/`graphemeCount()` from `@nabu/core/text`.
 
+## nabu/no-literal-invisibles
+
+Everywhere, the whole file (strings, templates, regular expressions, comments). A literal invisible
+character (ZWNJ, ZWJ, bidi controls and isolates, ALM, soft hyphen, zero-width space, BOM, word
+joiner and the other format characters) is reported: write it as an escape, `\u200c`. Variation
+selectors are left alone.
+
 ## nabu/locale-case
 
 `toLowerCase()`/`toUpperCase()` take no locale, so they are always reported.
