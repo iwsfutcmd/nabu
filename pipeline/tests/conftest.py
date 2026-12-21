@@ -17,6 +17,8 @@ from nabu.compiler import Diagnostics, compile_course, load_profiles, saved
 from nabu.compiler.build import Compiled
 from nabu.corecli import CoreCli
 
+from .schedule import CACHE_KEY, KEPT_FROM, deal
+
 ROOT = Path(__file__).resolve().parents[2]
 SCHEMAS = ROOT / "schemas"
 PROFILES = ROOT / "profiles"
@@ -55,6 +57,9 @@ _shared_key = pytest.StashKey[str]()
 
 
 def pytest_configure(config: pytest.Config) -> None:
+    cache = _cache(config)
+    if not hasattr(config, "workerinput") and cache is not None:
+        config.pluginmanager.register(_Times(cache), "nabu-test-times")
     if not hasattr(config, "workerinput") and _SHARED not in os.environ:
         os.environ[_SHARED] = tempfile.mkdtemp(prefix="nabu-compiles-")
         config.stash[_shared_key] = os.environ[_SHARED]
@@ -65,6 +70,56 @@ def pytest_unconfigure(config: pytest.Config) -> None:
     if shared is not None:
         shutil.rmtree(shared, ignore_errors=True)
         os.environ.pop(_SHARED, None)
+
+
+# The longest tests first on every worker (tests/schedule.py), by what each took last run.
+def _cache(config: pytest.Config) -> pytest.Cache | None:
+    return getattr(config, "cache", None)
+
+
+def _times(cache: pytest.Cache) -> dict[str, float]:
+    kept = cast(object, cache.get(CACHE_KEY, {}))  # pyright: ignore[reportUnknownMemberType]
+    if not isinstance(kept, dict):
+        return {}
+    return {
+        str(k): float(v)
+        for k, v in cast(dict[object, object], kept).items()
+        if isinstance(v, int | float)
+    }
+
+
+def pytest_collection_modifyitems(config: pytest.Config, items: list[pytest.Item]) -> None:
+    workerinput = getattr(config, "workerinput", None)
+    cache = _cache(config)
+    if workerinput is None or cache is None:
+        return
+    times = _times(cache)
+    if times:
+        order = deal([item.nodeid for item in items], times, int(workerinput["workercount"]))
+        items[:] = [items[i] for i in order]
+
+
+class _Times:
+    """What each test took (setup, call and teardown), kept in pytest's cache at the end. Registered
+    on the controlling process alone, which under xdist gets every worker's reports."""
+
+    def __init__(self, cache: pytest.Cache) -> None:
+        self.cache = cache
+        self.measured: dict[str, float] = {}
+
+    def pytest_runtest_logreport(self, report: pytest.TestReport) -> None:
+        self.measured[report.nodeid] = self.measured.get(report.nodeid, 0.0) + report.duration
+
+    def pytest_sessionfinish(self) -> None:
+        if not self.measured:
+            return
+        times = _times(self.cache)
+        for nodeid, seconds in self.measured.items():
+            if seconds >= KEPT_FROM:
+                times[nodeid] = round(seconds, 2)
+            else:
+                times.pop(nodeid, None)
+        self.cache.set(CACHE_KEY, times)
 
 
 #: Where `pnpm bundles` keeps each course's compile, and its bundles (compiler/saved.py).
