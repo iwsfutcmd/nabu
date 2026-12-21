@@ -6,6 +6,8 @@ them all."""
 from __future__ import annotations
 
 import json
+import os
+from collections.abc import Iterator
 from enum import StrEnum
 from pathlib import Path
 from typing import Annotated, Any
@@ -169,14 +171,21 @@ def build(
             "(compiler/saved.py). A course is built again where its kept compile is out of date."
         ),
     ] = None,
+    jobs: Annotated[
+        int,
+        typer.Option(
+            help="Courses compiled side by side, each in a process of its own "
+            "(compiler/batch.py); 0: one a CPU core.",
+            min=0,
+        ),
+    ] = 0,
 ) -> None:
     """Compile courses into content-addressed bundles (gameplan §7.5). A course whose bundle in
     --out was built from the same inputs is left as it is (ADR 0178: compiler/stamp.py)."""
-    from nabu.analyzers import analyzers_by_tool
-    from nabu.compiler import compile_course, load_profiles, saved, stamp, write_bundle
+    from nabu.compiler import saved, stamp
+    from nabu.compiler.batch import Options
     from nabu.compiler.build import lexicons_dir
     from nabu.compiler.package import canonical
-    from nabu.corecli import CoreCli
 
     paths = _course_paths(courses)
     if not paths:
@@ -213,73 +222,53 @@ def build(
         _write_index(out, index, failed=failed, many=len(paths) > 1, canonical=canonical)
         _prune(out, courses, built)
         raise typer.Exit(code=0)
-    profiles = load_profiles()
-    analyzers = analyzers_by_tool()
-    with CoreCli() as cli:
-        for course in pending:
-            diags, compiled = compile_course(course, cli, profiles, analyzers)
-            for d in diags.sorted():
-                typer.echo(d.format(), err=True)
-            errors = len(diags.errors)
-            warnings = sum(1 for d in diags.items if d.severity == "warning")
-            summary = f"{errors} errors, {warnings} warnings"
-            if compiled is None or errors or (strict and warnings):
-                typer.echo(f"✗ {course} ({summary})", err=True)
-                failed = True
-            elif check:
-                typer.echo(f"✓ {compiled.course.id} ({summary})")
-            else:
-                if release:
-                    from nabu.compiler.release import release as release_of
-
-                    full = compiled
-                    compiled, report = release_of(compiled)
-                    if not compiled.units:
-                        typer.echo(f"✗ {course}: nothing reviewed yet, so no release", err=True)
-                        failed = True
-                        continue
-                    kept = ", ".join(f"{v} {k}" for k, v in sorted(report.kept.items()))
-                    dropped = ", ".join(f"{v} {k}" for k, v in sorted(report.dropped.items()) if v)
-                    typer.echo(f"  release: kept {kept}; left out {dropped or 'nothing'}")
-                    lexical = sum(
-                        1 for u in full.units for c in u.composed or [] if c.swap.kind == "lexical"
-                    )
-                    if lexical and not report.lexical:
-                        from nabu.review import MIN_LEXICAL_SAMPLE
-
-                        why = (
-                            f"{len(report.rejected)} rejected sentences still compose as they "
-                            f"were read: {', '.join(report.rejected)}"
-                            if report.rejected
-                            else f"composed-review.yaml signs off {report.signed} of the "
-                            f"{MIN_LEXICAL_SAMPLE} lexical swaps needed (`nabu review sample "
-                            "--top-up`)"
-                        )
-                        typer.echo(f"  release: no lexical swap, since {why}", err=True)
-                    if report.stale:
-                        typer.echo(
-                            f"  release: {len(report.stale)} composed sentences in "
-                            "composed-review.yaml no longer compose as they were read, so do "
-                            f"not count: {', '.join(report.stale)}",
-                            err=True,
-                        )
-                manifest = write_bundle(
-                    compiled, profiles, analyzers, out / compiled.course.id, release=release
-                )
-                # A course's folder is its id: a stamp under another name would never be read.
-                if compiled.course.id == course.name:
-                    stamp.write(out / compiled.course.id, digests.get(course))
-                    if keep_compiled is not None and not release:
-                        saved.save(
-                            keep_compiled, course.name, saved.digest_of(course), diags, compiled
-                        )
-                typer.echo(f"✓ {compiled.course.id} → {manifest['id']} ({summary})")
-                index.append(_index_entry(compiled.course.id, manifest))
-                built.add(compiled.course.id)
+    options = Options(
+        out=out, strict=strict, check=check, release=release, keep_compiled=keep_compiled
+    )
+    workers = min(jobs or os.cpu_count() or 1, len(pending))
+    for outcome in _build_pending(pending, digests, options, workers):
+        for text, err in outcome.lines:
+            typer.echo(text, err=err)
+        failed = failed or outcome.failed
+        if outcome.built is not None and outcome.manifest is not None:
+            index.append(_index_entry(outcome.built, outcome.manifest))
+            built.add(outcome.built)
     _write_index(out, index, failed=failed, many=len(paths) > 1, canonical=canonical)
     if not failed and not check:
         _prune(out, courses, built)
     raise typer.Exit(code=1 if failed else 0)
+
+
+def _build_pending(
+    pending: list[Path], digests: dict[Path, str | None], options: Any, workers: int
+) -> Iterator[Any]:
+    """Each pending course's build (compiler/batch.py `Outcome`), in course order: in this process
+    where one worker builds, else in `workers` processes of their own, the largest courses first."""
+    from nabu.compiler.batch import build_course, build_in_worker, cost
+
+    if workers <= 1:
+        from nabu.analyzers import analyzers_by_tool
+        from nabu.compiler import load_profiles
+        from nabu.corecli import CoreCli
+
+        profiles = load_profiles()
+        analyzers = analyzers_by_tool()
+        with CoreCli() as cli:
+            for course in pending:
+                yield build_course(course, digests.get(course), options, cli, profiles, analyzers)
+        return
+    import multiprocessing
+    from concurrent.futures import ProcessPoolExecutor
+
+    # spawn: a worker starts clean, with no core-cli or open pipe of this process's.
+    context = multiprocessing.get_context("spawn")
+    with ProcessPoolExecutor(max_workers=workers, mp_context=context) as pool:
+        largest_first = sorted(pending, key=cost, reverse=True)
+        futures = {
+            c: pool.submit(build_in_worker, c, digests.get(c), options) for c in largest_first
+        }
+        for course in pending:
+            yield futures[course].result()
 
 
 def _index_entry(course_id: str, manifest: dict[str, Any]) -> dict[str, Any]:
