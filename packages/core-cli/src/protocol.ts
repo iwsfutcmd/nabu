@@ -8,7 +8,11 @@
  */
 import { caseFold, checkTaggedText, glossLabel, segmentSpelling, type Realisation, type RealiseError, type Result, compileProfile, compileSpeller, spell, spelledAs, spellingKey, type Speller, readingProjection, readingScheme, type ReadingProjection, type SpellingProjection, compileAcceptSet, compileGlossary, glossText, glossTokens, glossUnits, gradeReading, gradeVowels, graphemes, grade, lexiconKey, parseExemplarSet, readingSyllables, type CompiledAcceptSet, type CompiledGlossary, type CompiledProfile, type GlossEntry, type LexemeForm, type WordForm } from "@nabu/core";
 import { TONE_SYSTEMS } from "@nabu/core/speech";
-import { directionOf, scriptOf } from "@nabu/i18n";
+// The modules themselves, not the package's index: the index brings the UI catalogs into core-cli's import
+// graph, which the bundle stamp digests (packages/core-cli/scripts/inputs.ts), so a UI string edit rebuilt
+// every course.
+import { scriptOf } from "@nabu/i18n/locale";
+import { directionOf } from "@nabu/i18n/script";
 import { formKey, homophoneScheme, homophoneTable, otherSpellings, paradigmWords, parseFormKey } from "@nabu/core/lesson";
 import type { BundleLexicon, GlossLabels, Notation, OrthographyProfile, TaggedText, Token } from "@nabu/schema";
 import { loadGlossLabels, loadLanguage, loadProfileData, loadProfiles } from "./load.ts";
