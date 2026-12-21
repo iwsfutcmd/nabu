@@ -36,6 +36,6 @@ alternative takes the auxiliary where no subject is written (`lacks: [Person]`).
 - Compiling a course checks its tokens, not its phrases, so a line that leaves the auxiliary out is not reported; the
   composer passes over a line core refuses. No line of sk lacks it (3,247 forms put through `realisePhrase`).
 - One story line was refused, rightly: *Ahoj, Lucka! Kde si bola cez víkend?* had Lucka found as the subject. Its
-  token now says `vocative`, as apc's do.
+  token now says `vocative`, a role sk's nouns and names take in the nominative, marking nothing (REVIEW).
 - The conditional (*čítal by som*) is the same: som there is `aux` of the -l form too.
 - Vectors: conformance/realise-sk-phrases.json, `auxiliary/*` and `phrase-swaps/sk/*`.
