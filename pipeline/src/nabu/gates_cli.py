@@ -125,6 +125,15 @@ def build_command(
             " variants the phrase rules give.",
         ),
     ] = False,
+    lessons: Annotated[
+        bool,
+        typer.Option(
+            "--lessons",
+            help="Write lesson sentences, not gates (no `gate: true`): a new word's first lines"
+            " (a line naming its unit may use what that unit introduces), or an ending a track's"
+            " lessons must write.",
+        ),
+    ] = False,
 ) -> None:
     """Gate sentences from spec lines of lexemes (nabu.gate_builder's docstring has the format):
     each word realised and spelled by core in every orthography (a word the course writes with
@@ -178,6 +187,7 @@ def build_command(
             author,
             at,
             set(units) if units else None,
+            lessons,
         )
         for b in result.built:
             texts = " | ".join(b.texts.values())
@@ -198,7 +208,7 @@ def build_command(
         except typer.Exit:
             # The course no longer compiles at all (its diagnostics are printed): nothing says
             # which sentence broke it, so take out all this run wrote (issue #200).
-            gb.unwrite(written, lambda s: str(s["id"]) not in ours)
+            gb.unwrite(written, lambda s: str(s["id"]) not in ours, lessons)
             typer.echo(f"✗ the course stopped compiling: {len(ours)} taken out again", err=True)
             raise
     refused: dict[str, list[str]] = {}
@@ -227,7 +237,7 @@ def build_command(
             text = add_to_reverse(text, line, texts)
         path.write_text(text, encoding="utf-8")
     if refused:
-        gb.unwrite(written, lambda s: str(s["id"]) not in refused)
+        gb.unwrite(written, lambda s: str(s["id"]) not in refused, lessons)
         for sid, why in refused.items():
             typer.echo(f"✗ {sid} taken out: {why[0]}", err=True)
     added = sum(len(t) for _, t in (c for cs in edits.values() for c in cs))

@@ -783,3 +783,32 @@ def test_grc_the_existential_esti_is_accented_wherever_it_stands(
     assert forms[0]["tokens"][1]["readings"]["attic"] == "ἔστῐ"
     assert "ἔστι" not in forms[1]["text"]
     assert "context" not in forms[1]["tokens"][1]
+
+
+def test_unwrite_takes_lesson_lines_out_with_lessons(tmp_path: Path) -> None:
+    """Issue #366: `--lessons` writes lesson sentences; what the compiler refuses of them is taken
+    out again, though they are no gates."""
+    unit = tmp_path / "u01.yaml"
+    unit.write_text(
+        "id: u01\nsentences:\n- id: s.u01.1\n  node: n1\n- id: s.u01.2\n  node: n1\n",
+        encoding="utf-8",
+    )
+    assert unwrite([unit], lambda s: s["id"] != "s.u01.2") == {}
+    taken = unwrite([unit], lambda s: s["id"] != "s.u01.2", lessons=True)
+    assert taken == {unit: ["s.u01.2"]}
+    assert unit.read_text(encoding="utf-8") == "id: u01\nsentences:\n- id: s.u01.1\n  node: n1\n"
+
+
+def test_a_line_naming_its_unit_may_use_what_the_unit_introduces(tmp_path: Path) -> None:
+    """Issue #366: a new word's first lesson line is placed on the node introducing it, the
+    unit's latest such node where the line uses several."""
+    from nabu.gate_builder import _introduced, _node_order  # pyright: ignore[reportPrivateUsage]
+
+    unit = tmp_path / "u01.yaml"
+    unit.write_text(
+        "id: u01\nnodes:\n- {id: n1, kind: lesson, introduces: ['lexeme:a', 'lexeme:b']}\n"
+        "- id: n2\n  kind: lesson\n  introduces:\n  - lexeme:c\n- {id: n3, kind: story}\n",
+        encoding="utf-8",
+    )
+    assert _introduced(unit) == {"lexeme:a": "n1", "lexeme:b": "n1", "lexeme:c": "n2"}
+    assert _node_order(unit) == ["n1", "n2", "n3"]

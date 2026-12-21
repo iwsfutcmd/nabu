@@ -488,6 +488,22 @@ class Course:
     before: set[tuple[str, str]] = field(default_factory=lambda: set())
 
 
+def _introduced(path: Path) -> dict[str, str]:
+    """Each lexeme a node of the unit file introduces, with the node."""
+    data = cast(dict[str, Any], yaml.safe_load(path.read_text(encoding="utf-8")) or {})
+    return {
+        str(x): str(n["id"])
+        for n in cast(list[dict[str, Any]], data.get("nodes") or [])
+        for x in cast(list[Any], n.get("introduces") or [])
+    }
+
+
+def _node_order(path: Path) -> list[str]:
+    """The unit file's node ids, in order."""
+    data = cast(dict[str, Any], yaml.safe_load(path.read_text(encoding="utf-8")) or {})
+    return [str(n["id"]) for n in cast(list[dict[str, Any]], data.get("nodes") or [])]
+
+
 def unit_files(path: Path) -> list[tuple[str, Path]]:
     """Each unit file course.yaml lists, with its track, in the course's order."""
     doc = cast(dict[str, Any], yaml.safe_load((path / "course.yaml").read_text(encoding="utf-8")))
@@ -1504,9 +1520,11 @@ def build(
     author: str | None,
     at: str = "unit",
     only: set[str] | None = None,
+    lessons: bool = False,
 ) -> Result:
     """Every spec line as a gate sentence of its unit (nothing written); with `only`, those
-    that go in these units alone (the others are passed over)."""
+    that go in these units alone (the others are passed over); with `lessons`, as lesson
+    sentences (no `gate`: a new word's first lines, or an ending a track's lessons must write)."""
     built: list[Built] = []
     refused: list[tuple[SpecLine, list[str]]] = []
     nexts: dict[str, list[Any]] = {}
@@ -1548,6 +1566,15 @@ def build(
         untaught = sorted(
             x for x in needs if x not in f and not ((e := lang.get(x)) is not None and is_zero(e))
         )
+        # A line naming its unit may use what a node of that unit introduces (a new word's first
+        # lesson line: `nabu gates build` then writes it there, and its author takes `gate` off);
+        # it is placed on that node.
+        presents = (
+            {x: n for x, n in _introduced(course.files[spec.unit]).items() if x in needs}
+            if spec.unit is not None and spec.unit in course.files
+            else {}
+        )
+        untaught = [x for x in untaught if x not in presents]
         unwritten = sorted({a for a in took if a in place.every_atom and a not in fa})
         warnings: list[str] = []
         if spec.unit is None:
@@ -1587,7 +1614,13 @@ def build(
             continue
         if only is not None and unit not in only:
             continue
-        node = best[2] if at == "node" and spec.unit is None else place.last[unit][2]
+        node = (
+            max(presents.values(), key=_node_order(course.files[spec.unit]).index)
+            if presents
+            else best[2]
+            if at == "node" and spec.unit is None
+            else place.last[unit][2]
+        )
         path = course.files[unit]
         if path.name not in nexts:
             ids = _ID.findall(path.read_text(encoding="utf-8"))
@@ -1639,7 +1672,7 @@ def build(
                     reverse.append(line)
             forms[orth] = {"text": written.text, "tokens": toks, "reverse": "\n".join(reverse)}
             texts[orth] = written.text
-        sentence: dict[str, Any] = {"id": sid, "node": node, "gate": True}
+        sentence: dict[str, Any] = {"id": sid, "node": node, **({} if lessons else {"gate": True})}
         if spec.tags:
             sentence["tags"] = copy.deepcopy(spec.tags)
         sentence |= {
@@ -1681,10 +1714,10 @@ def write(course: Course, built: Sequence[Built]) -> dict[Path, list[str]]:
 
 
 def unwrite(
-    files: Iterable[Path], keep: Callable[[Mapping[str, Any]], bool]
+    files: Iterable[Path], keep: Callable[[Mapping[str, Any]], bool], lessons: bool = False
 ) -> dict[Path, list[str]]:
-    """Take out of each unit file the gate sentences `keep(sentence)` says no to; the ids taken
-    out, by file. The rest of each file is left as it is."""
+    """Take out of each unit file the gate sentences (with `lessons`, any sentences) `keep(sentence)`
+    says no to; the ids taken out, by file. The rest of each file is left as it is."""
     out: dict[Path, list[str]] = {}
     for f in files:
         text = f.read_text(encoding="utf-8")
@@ -1692,7 +1725,7 @@ def unwrite(
         drop = {
             str(s["id"])
             for s in cast(list[dict[str, Any]], doc.get("sentences") or [])
-            if s.get("gate") and not keep(s)
+            if (lessons or s.get("gate")) and not keep(s)
         }
         if not drop:
             continue

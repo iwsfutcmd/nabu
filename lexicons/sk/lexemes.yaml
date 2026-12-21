@@ -311,6 +311,11 @@ lexemes:
   feats: {Animacy: Anim}
   gloss: {en: Baláž (a surname)}
   form: Baláž
+- id: lexeme:balážová
+  pos: PROPN
+  gloss: {en: 'Balážová (a woman''s surname; Baláž, a man''s)'}
+  notes: {en: 'A woman''s surname in -ová declines like an adjective: s pani Balážovou, with Mrs Balážová. REVIEW (#366: a second host of the zero nominative with tóthová; Mistrík p. 51).'}
+  form: Balážov+á
 - id: lexeme:bez
   pos: ADP
   feats: {Case: Gen}
@@ -1636,6 +1641,13 @@ lexemes:
   gloss: {en: 'maybe, perhaps'}
   notes: {en: 'Mistrík pp. 94-97. REVIEW (closed-first track).'}
   form: možno
+- id: lexeme:mráz
+  pos: NOUN
+  feats: {Animacy: Inan}
+  classes: [shortening, gen-u]
+  gloss: {en: frost}
+  notes: {en: 'Its long á shortens before an ending: mrazu, mrazy (Mistrík p. 31). REVIEW (#366: a second host of the shortening on closed-first).'}
+  form: mráz
 - id: lexeme:musieť
   pos: VERB
   feats: {Aspect: Imp}
@@ -1988,6 +2000,13 @@ lexemes:
   gloss: {en: around; past}
   notes: {en: 'With the genitive: okolo jazera, around the lake.'}
   form: okolo
+- id: lexeme:október
+  pos: NOUN
+  feats: {Animacy: Inan}
+  classes: [fleeting, stroj]
+  gloss: {en: October}
+  notes: {en: 'v októbri, in October (Mistrík p. 32-33: októbra). REVIEW (#366: a host of the stroj declension beside the months the lessons write).'}
+  form: október
 - id: lexeme:on
   pos: PRON
   feats: {Gender: Masc, Person: '3', PronType: Prs}
@@ -2389,6 +2408,7 @@ lexemes:
 - id: lexeme:prečítať
   pos: VERB
   feats: {Aspect: Perf}
+  classes: [passive-ny]  # REVIEW: a perfective in -ať has its passive in -aný (prečítaný; Mistrík p. 75), #366
   gloss: {en: to read (to the end)}
   notes: {en: Perfective of čítať.}
   form: prečít+a+ť
@@ -2398,6 +2418,13 @@ lexemes:
   gloss: {en: 'by, near, at'}
   notes: {en: 'With the locative: pri univerzite, by the university.'}
   form: pri
+- id: lexeme:priniesť
+  pos: VERB
+  feats: {Aspect: Perf}
+  classes: [niest]
+  gloss: {en: 'to bring (on foot)'}
+  notes: {en: 'Perfective of niesť''s pair priniesť / prinášať: its present says the future (prinesiem, I will bring); past priniesol, priniesla (Mistrík p. 80, the niesť paradigm). REVIEW (#366).'}
+  form: prinies+ť
 - id: lexeme:pristať
   pos: VERB
   feats: {Aspect: Perf}
@@ -2859,6 +2886,12 @@ lexemes:
   pos: ADV
   gloss: {en: 'so, then; that is'}
   form: teda
+- id: lexeme:telefonovať
+  pos: VERB
+  feats: {Aspect: Imp}
+  gloss: {en: 'to phone, to make a call'}
+  notes: {en: 'telefonujem, telefonuješ (the pracovať paradigm; Mistrík p. 83 lists it). With the dative: telefonujem mame. REVIEW (#366).'}
+  form: telefonov+a+ť
 - id: lexeme:televízia
   pos: NOUN
   gloss: {en: 'television, TV'}
@@ -2870,6 +2903,11 @@ lexemes:
   gloss: {en: 'that, this; the one (to: that, it)'}
   notes: {en: 'Ten (masculine), tá (feminine), to (neuter). To je …: that is …, this is …, it is …'}
   form: ten
+- id: lexeme:tenký
+  pos: ADJ
+  gloss: {en: thin}
+  notes: {en: 'Comparative tenší: the k drops before -ší, as in sladký, sladší (Mistrík p. 49). REVIEW (#366).'}
+  form: tenk+ý
 - id: lexeme:tento
   pos: DET
   feats: {PronType: Dem}
@@ -3409,6 +3447,12 @@ lexemes:
   form: zl+ý
   forms:
   - {feats: {Degree: 'Cmp,Sup'}, stem: hor, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
+- id: lexeme:zmúdrieť
+  pos: VERB
+  feats: {Aspect: Perf}
+  gloss: {en: 'to grow wiser, to come to one''s senses'}
+  notes: {en: 'Perfective: its present says the future. Zmúdrej! Wise up! (the rozumieť paradigm with ochorieť: zmúdrejú, zmúdrej; Mistrík p. 78-80). REVIEW (#366).'}
+  form: zmúdr+ie+ť
 - id: lexeme:zrelý
   pos: ADJ
   gloss: {en: ripe}
@@ -3571,6 +3615,13 @@ lexemes:
   classes: [no-degree]
   gloss: {en: 'sixth; o šiestej: at six'}
   form: šiest+y
+- id: lexeme:šiť
+  pos: VERB
+  feats: {Aspect: Imp}
+  classes: [zut]
+  gloss: {en: to sew}
+  notes: {en: 'šijem, šiješ, šije (the žuť paradigm with piť and žiť; Mistrík p. 82). REVIEW (#366).'}
+  form: ši+ť
 - id: lexeme:škola
   pos: NOUN
   gloss: {en: school}
@@ -3636,6 +3687,12 @@ lexemes:
   pos: PART
   gloss: {en: '(emphasis, in questions: a ty že kde? and you, where are you going?)'}
   form: že
+- id: lexeme:žiak
+  pos: NOUN
+  feats: {Animacy: Anim}
+  gloss: {en: 'pupil, schoolboy'}
+  notes: {en: 'Plural žiaci: k becomes c before -i (Mistrík p. 29: žiak, žiaci). A schoolgirl is a žiačka. REVIEW (#366).'}
+  form: žiak
 - id: lexeme:žilina
   pos: PROPN
   gloss: {en: Žilina (a town in the north-west of Slovakia)}

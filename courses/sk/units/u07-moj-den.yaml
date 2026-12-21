@@ -10,7 +10,7 @@ nodes:
 - {id: sk.u07.cas, kind: lesson, introduces: ['lexeme:hodina', 'lexeme:o', 'lexeme:šiesty', 'lexeme:práca', 'lexeme:siedmy', 'lexeme:ôsmy']}
 - {id: sk.u07.dni, kind: lesson, introduces: ['lexeme:dnes', 'lexeme:pondelok', 'lexeme:pracovať', 'lexeme:utorok', 'lexeme:streda', 'lexeme:štvrtok', 'lexeme:piatok', 'lexeme:sobota', 'lexeme:spať', 'lexeme:nedeľa',
     'lexeme:deň']}
-- {id: sk.u07.videt, kind: lesson, introduces: ['lexeme:vidieť', 'lexeme:stretnúť', 'lexeme:smena', 'lexeme:večer', 'lexeme:vracať-sa', 'lexeme:domov', 'lexeme:ponáhľať-sa', 'lexeme:báť-sa']}
+- {id: sk.u07.videt, kind: lesson, introduces: ['lexeme:vidieť', 'lexeme:stretnúť', 'lexeme:smena', 'lexeme:večer', 'lexeme:vracať-sa', 'lexeme:domov', 'lexeme:ponáhľať-sa', 'lexeme:báť-sa', 'lexeme:balážová']}
 - {id: sk.u07.story, kind: story}
 sentences:
 - id: s.u07.1
@@ -1002,6 +1002,49 @@ sentences:
       reverse: Vidím vašu izbu
   translations:
     en: I (see|can see) your room.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u07.78
+  node: sk.u07.videt
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    sk-Latn/standard:
+      text: Vidíš Balážovú?
+      tokens: [{surface: Vidíš, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: Balážovú, lexemes: [{lexeme: balážová, surface: Balážov, base: true}, {lexeme: acc.sg,
+              surface: ú}]}]
+      reverse: Vidíš Balážovú
+  translations:
+    en: (Do you see|Can you see) (Mrs )?Balážová?
+  provenance:
+    author: llm:claude@sk-lessons-366
+    status: draft
+- id: s.u07.79
+  node: sk.u07.videt
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Balážová je doma.
+      tokens: [{surface: Balážová, lexemes: [{lexeme: balážová, surface: Balážov, base: true}, {lexeme: nom.sg, surface: á}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
+        {surface: doma, lexeme: doma}]
+      reverse: Balážová je doma
+  translations:
+    en: (Mrs )?Balážová is (at home|home).
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u07.80
+  node: sk.u07.videt
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Vidím Tóthovú.
+      tokens: [{surface: Vidím, lexemes: [{lexeme: vidieť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Tóthovú, lexemes: [{lexeme: tóthová, surface: Tóthov, base: true}, {lexeme: acc.sg, surface: ú}]}]
+      reverse: Vidím Tóthovú
+  translations:
+    en: I (see|can see) (Mrs )?Tóthová.
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft

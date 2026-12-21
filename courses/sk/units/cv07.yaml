@@ -27,6 +27,7 @@ nodes:
   - lexeme:prejsť
   - lexeme:most
   - lexeme:ďaleko
+  - lexeme:prísť
 - id: sk.cv07.bus
   kind: lesson
   introduces:
@@ -1771,6 +1772,156 @@ sentences:
       reverse: Idem k trom domom
   translations:
     en: (I'm|I am) going (to|towards) three houses.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv07.135
+  node: sk.cv07.way
+  forms:
+    sk-Latn/standard:
+      text: Prídem zajtra.
+      tokens: [{surface: Prídem, lexemes: [{lexeme: prísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: zajtra, lexeme: zajtra}]
+      reverse: Prídem zajtra
+  translations:
+    en: I('ll| will) come tomorrow.
+  provenance:
+    author: llm:claude@sk-lessons-366
+    status: draft
+- id: s.cv07.136
+  node: sk.cv07.bus
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: V Žiline je veľa lotérií.
+      tokens: [{surface: V, lexeme: v}, {surface: Žiline, lexemes: [{lexeme: žilina, base: true}, {lexeme: loc.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
+        {surface: veľa, lexeme: veľa}, {surface: lotérií, lexemes: [{lexeme: lotéria, base: true}, {lexeme: gen.pl}]}]
+      reverse: V Žiline je veľa lotérií
+  translations:
+    en: (In Žilina there are|There are) (a lot of|many) lotteries( in Žilina)?.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv07.137
+  node: sk.cv07.bus
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Koľko je tu lotérií?
+      tokens: [{surface: Koľko, lexeme: koľko}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tu, lexeme: tu}, {surface: lotérií, lexemes: [{lexeme: lotéria,
+              base: true}, {lexeme: gen.pl}]}]
+      reverse: Koľko je tu lotérií
+  translations:
+    en: How many lotteries are (there )?(here|there)?
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv07.138
+  node: sk.cv07.bus
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Samko prišiel domov.
+      tokens: [{surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: prišiel, lexemes: [{lexeme: prísť, base: true}, {lexeme: pst.m}]}, {surface: domov, lexeme: domov}]
+      reverse: Samko prišiel domov
+  translations:
+    en: Samko (came|has come) home.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv07.139
+  node: sk.cv07.bus
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Dedko prišiel včera.
+      tokens: [{surface: Dedko, lexemes: [{lexeme: dedko, base: true}, {lexeme: nom.sg}]}, {surface: prišiel, lexemes: [{lexeme: prísť, base: true}, {lexeme: pst.m}]}, {surface: včera, lexeme: včera}]
+      reverse: Dedko prišiel včera
+  translations:
+    en: (Grandpa|Grandad) came yesterday.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv07.141
+  node: sk.cv07.bus
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Samko hovorí o prácach.
+      tokens: [{surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: hovorí, lexemes: [{lexeme: hovoriť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: o, lexeme: o},
+        {surface: prácach, lexemes: [{lexeme: práca, surface: prác, base: true}, {lexeme: loc.pl, surface: ach}]}]
+      reverse: Samko hovorí o prácach
+  translations:
+    en: Samko (is talking|talks) about (the )?jobs.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv07.142
+  node: sk.cv07.bus
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Nemám televíziu.
+      tokens: [{surface: Nemám, lexemes: [{lexeme: neg, surface: Ne}, {lexeme: mať, surface: m, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: ám}]}, {surface: televíziu, lexemes: [{lexeme: televízia,
+              base: true}, {lexeme: acc.sg}]}]
+      reverse: Nemám televíziu
+  translations:
+    en: I (don't|do not) have a (TV|television).
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv07.144
+  node: sk.cv07.bus
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Televízie sú drahé.
+      tokens: [{surface: Televízie, lexemes: [{lexeme: televízia, surface: Televízi, base: true}, {lexeme: nom.pl, surface: e}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]},
+        {surface: drahé, lexemes: [{lexeme: drahý, surface: drah, base: true}, {lexeme: fem}, {lexeme: nom.pl, surface: é}]}]
+      reverse: Televízie sú drahé
+  translations:
+    en: (TVs|Televisions) are expensive.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv07.145
+  node: sk.cv07.bus
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Dedko hovorí o prácach.
+      tokens: [{surface: Dedko, lexemes: [{lexeme: dedko, base: true}, {lexeme: nom.sg}]}, {surface: hovorí, lexemes: [{lexeme: hovoriť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: o, lexeme: o},
+        {surface: prácach, lexemes: [{lexeme: práca, surface: prác, base: true}, {lexeme: loc.pl, surface: ach}]}]
+      reverse: Dedko hovorí o prácach
+  translations:
+    en: (Grandpa|Grandad) (is talking|talks) about (the )?jobs.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv07.147
+  node: sk.cv07.bus
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Samko hovorí o televíziách.
+      tokens: [{surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: hovorí, lexemes: [{lexeme: hovoriť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: o, lexeme: o},
+        {surface: televíziách, lexemes: [{lexeme: televízia, surface: televízi, base: true}, {lexeme: loc.pl, surface: ách}]}]
+      reverse: Samko hovorí o televíziách
+  translations:
+    en: Samko (is talking|talks) about (the )?(TV stations|TV channels|televisions).
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv07.148
+  node: sk.cv07.bus
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Babka hovorí o televíziách.
+      tokens: [{surface: Babka, lexemes: [{lexeme: babka, base: true}, {lexeme: nom.sg}]}, {surface: hovorí, lexemes: [{lexeme: hovoriť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: o, lexeme: o},
+        {surface: televíziách, lexemes: [{lexeme: televízia, surface: televízi, base: true}, {lexeme: loc.pl, surface: ách}]}]
+      reverse: Babka hovorí o televíziách
+  translations:
+    en: (Grandma|Granny) (is talking|talks) about (the )?(TV stations|TV channels|televisions).
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft

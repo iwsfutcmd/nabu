@@ -36,10 +36,15 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lex
 - One-word atoms have a second word (the owner, 2026-12-19, #232): the lessons write the atom on one, the gate asks
   the other (`paired`). ochorieť (rozumieť's 3pl, commands), vešať (vraciam), báť sa (stoja), tunel (v hoteli), strýko
   (dedkami), srdce (vajec's -ce, main); vajec's inserted e stays vajce's own (no other neuter in -jce). REVIEW.
+  #366 B/C (llm:claude@sk-lessons-366, library lessons366.txt's second part): šiť (zut 1sg/2sg, main), zmúdrieť (+ie+ť
+  commands, both tracks; rozumieť's are odd and stay unwritten), balážová (zero nominative, its accusative on main),
+  tenký (-ký comparative, main), žiak (k → c plural, both), október (stroj, main), priniesť (niesť's root, main),
+  telefonovať (-uj-, main); on closed-first žiť, povedať, prečítať, ľahký, angličan, prísť, pomôcť, cestovať, mráz
+  (shortening). prečítať has `passive-ny`. Their gates: extra5.txt, extra6.txt. REVIEW.
 - Gate pools (#87): `llm:claude@sk-gates-v1`, written by `nabu gates build` from the library's specs
   (`nabu/notes/sk/gates/`: README, gen.py, closed.py, words.py, dump.py, sk.txt, extra*.txt). Rebuild with `nabu gates
   unwrite ... --author llm:claude@sk-gates-v1` and then build again. The specs are the source, not the gate YAML.
-  The targets no gate reaches yet are on #366. Lesson lines written for gates (`llm:claude@sk-lessons-366`, library
+  Every gate target has its gates (#366). Lesson lines written for gates (`llm:claude@sk-lessons-366`, library
   `lessons366.txt`): an ending one track's lessons write, every track's lessons must write (the builder refuses the
   other track's gates as untaught), so a one-word ending goes on both tracks' lessons or neither. Pronouns after prepositions take `@PrepCase=Pre`
   in the specs.

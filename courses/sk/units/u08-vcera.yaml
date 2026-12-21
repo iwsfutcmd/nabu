@@ -7,7 +7,7 @@ title:
 cefr: A2
 nodes:
 - {id: sk.u08.vcera, kind: lesson, introduces: ['lexeme:pst.f', 'lexeme:pst.m', 'lexeme:pst.pl', 'lexeme:včera']}
-- {id: sk.u08.robit, kind: lesson, introduces: ['lexeme:robiť', 'lexeme:variť', 'lexeme:čítať', 'lexeme:pozerať', 'lexeme:film', 'lexeme:televízia', 'lexeme:ochorieť', 'lexeme:vešať']}
+- {id: sk.u08.robit, kind: lesson, introduces: ['lexeme:robiť', 'lexeme:variť', 'lexeme:čítať', 'lexeme:pozerať', 'lexeme:film', 'lexeme:televízia', 'lexeme:ochorieť', 'lexeme:vešať', 'lexeme:zmúdrieť']}
 - {id: sk.u08.nie, kind: lesson, introduces: ['lexeme:nič']}
 - {id: sk.u08.uz, kind: lesson, introduces: ['lexeme:už', 'lexeme:ešte', 'lexeme:cez', 'lexeme:víkend', 'lexeme:minulý', 'lexeme:týždeň']}
 - {id: sk.u08.minule, kind: lesson, introduces: ['lexeme:dostať', 'lexeme:povedať', 'lexeme:že', 'lexeme:unavený']}
@@ -955,6 +955,18 @@ sentences:
     en: Samko (drank|was drinking) beer yesterday.
   provenance:
     author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u08.76
+  node: sk.u08.robit
+  forms:
+    sk-Latn/standard:
+      text: Samko zmúdrel.
+      tokens: [{surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: zmúdrel, lexemes: [{lexeme: zmúdrieť, surface: zmúdr, base: true}, {lexeme: pst.m, surface: el}]}]
+      reverse: Samko zmúdrel
+  translations:
+    en: Samko has (grown wiser|come to his senses|wised up).
+  provenance:
+    author: llm:claude@sk-lessons-366
     status: draft
 stories:
 - id: sk.story.u08

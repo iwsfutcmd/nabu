@@ -9,7 +9,7 @@ nodes:
 - {id: sk.u11.zajtra, kind: lesson, introduces: ['lexeme:zajtra', 'lexeme:fut']}
 - {id: sk.u11.vid, kind: lesson, introduces: ['lexeme:urobiť', 'lexeme:obed', 'lexeme:písať', 'lexeme:list', 'lexeme:napísať', 'lexeme:celý', 'lexeme:prečítať']}
 - {id: sk.u11.kupit, kind: lesson, introduces: ['lexeme:kupovať', 'lexeme:uvariť', 'lexeme:večera']}
-- {id: sk.u11.volat, kind: lesson, introduces: ['lexeme:zavolať', 'lexeme:volať', 'lexeme:mobil', 'lexeme:budúci', 'lexeme:niekedy', 'lexeme:vždy', 'lexeme:výborne', 'lexeme:dat']}
+- {id: sk.u11.volat, kind: lesson, introduces: ['lexeme:zavolať', 'lexeme:volať', 'lexeme:mobil', 'lexeme:budúci', 'lexeme:niekedy', 'lexeme:vždy', 'lexeme:výborne', 'lexeme:dat', 'lexeme:telefonovať']}
 - {id: sk.u11.story, kind: story}
 sentences:
 - id: s.u11.1
@@ -978,6 +978,32 @@ sentences:
       reverse: Lucka a Samko zajtra ochorejú
   translations:
     en: Lucka and Samko will get sick tomorrow.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u11.79
+  node: sk.u11.volat
+  forms:
+    sk-Latn/standard:
+      text: Lucka telefonovala.
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: telefonovala, lexemes: [{lexeme: telefonovať, surface: telefonov, base: true}, {lexeme: pst.f, surface: ala}]}]
+      reverse: Lucka telefonovala
+  translations:
+    en: Lucka (made a phone call|phoned|called|was on the phone).
+  provenance:
+    author: llm:claude@sk-lessons-366
+    status: draft
+- id: s.u11.80
+  node: sk.u11.volat
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Lucka telefonuje.
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: telefonuje, lexemes: [{lexeme: telefonovať, surface: telefonuj, base: true}, {lexeme: pres}, {lexeme: 3sg,
+              surface: e}]}]
+      reverse: Lucka telefonuje
+  translations:
+    en: Lucka is (on the phone|phoning|calling).
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
