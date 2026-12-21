@@ -11,10 +11,11 @@ input left out of this list shows there.
 
 The code is what a build runs, not every file beside it (#325): the pipeline's modules are the
 import closure of `nabu build` (cli.py's own imports and its `build` command's, followed through
-every module they import), and core's are core-cli's import graph (packages/core-cli/scripts/
-inputs.ts, from esbuild's metafile). A change to the planner, the gate builder or the reference
-relay then rebuilds no course. Where the graph cannot be read (no Node, no esbuild), every file of
-the packages core-cli runs on is digested instead.
+every module they import), and core's is the code core-cli runs as esbuild bundles it
+(packages/core-cli/scripts/inputs.ts --digest, #537): types, comments and whitespace are gone, so
+a change to the planner, the gate builder or the reference relay, or a comment, a type or a moved
+file in core, rebuilds no course. Where it cannot be bundled (no Node, no esbuild),
+every file of the packages core-cli runs on is digested instead.
 """
 
 from __future__ import annotations
@@ -38,7 +39,7 @@ STAMP = ".built-from"
 no client reads it."""
 
 # Bump to rebuild every course whatever the digest says (a change to what the digest covers).
-_VERSION = "2"
+_VERSION = "3"
 
 _SHARED_DIRS = (
     "schemas",
@@ -47,7 +48,7 @@ _SHARED_DIRS = (
     # Read by the pipeline as data too (nabu.paths.I18N_GENERATED), not only through core-cli.
     "packages/i18n/src/generated",
 )
-# Where core-cli's import graph cannot be read: every file of the packages it runs on.
+# Where core-cli's code cannot be bundled: every file of the packages it runs on.
 _CORE_DIRS = (
     "packages/schema/src",
     "packages/core/src",
@@ -151,19 +152,39 @@ def pipeline_files(src: Path | None = None) -> list[Path]:
     return sorted(seen)
 
 
-def core_files() -> list[Path]:
-    """The workspace files core-cli runs (its import graph), or, where that cannot be read, every
-    file of the packages it runs on."""
+def _core_cli(*args: str) -> str | None:
+    """What packages/core-cli/scripts/inputs.ts prints with these arguments, or None where it cannot
+    run."""
     node = shutil.which("node")
     script = REPO / _CORE_INPUTS
-    if node is not None and script.is_file():
-        done = subprocess.run(
-            [node, str(script)], capture_output=True, text=True, check=False, cwd=REPO
-        )
-        listed = [REPO / line for line in done.stdout.splitlines() if line]
-        if done.returncode == 0 and listed and all(path.is_file() for path in listed):
-            return [script, *listed]
+    if node is None or not script.is_file():
+        return None
+    done = subprocess.run(
+        [node, str(script), *args], capture_output=True, text=True, check=False, cwd=REPO
+    )
+    return done.stdout if done.returncode == 0 else None
+
+
+def core_files() -> list[Path]:
+    """The workspace files core-cli's code is bundled from (its import graph), or, where that cannot
+    be read, every file of the packages it runs on."""
+    out = _core_cli()
+    listed = [REPO / line for line in (out or "").splitlines() if line]
+    if listed and all(path.is_file() for path in listed):
+        return [REPO / _CORE_INPUTS, *listed]
+    return _core_dir_files()
+
+
+def _core_dir_files() -> list[Path]:
     return [path for name in _CORE_DIRS for path in _files(REPO / name)]
+
+
+def core_code_digest(entry: Path | None = None) -> str | None:
+    """The sha256 of the code core-cli runs (or of entry's), as esbuild bundles it without types,
+    comments or whitespace; None where it cannot be bundled."""
+    out = _core_cli("--digest", *(("--entry", str(entry)) if entry is not None else ()))
+    digest = (out or "").strip()
+    return digest if len(digest) == 64 else None
 
 
 @cache
@@ -180,7 +201,13 @@ def shared_digest() -> str:
     h.update(b"\0pipeline\0")
     _digest_files(h, pipeline_files())
     h.update(b"\0core\0")
-    _digest_files(h, core_files())
+    code = core_code_digest()
+    if code is not None:
+        # The script decides what the digest leaves out, so it is an input too.
+        _digest_files(h, [REPO / _CORE_INPUTS])
+        h.update(f"bundled {code}\0".encode())
+    else:
+        _digest_files(h, _core_dir_files())
     _digest_files(h, (REPO / name for name in _SHARED_FILES if (REPO / name).is_file()))
     return h.hexdigest()
 

@@ -105,3 +105,54 @@ def test_core_cli_s_inputs_leave_out_the_ui_catalogs() -> None:
     assert "packages/i18n/src/script.ts" in core
     assert not [p for p in core if p.startswith("packages/i18n/messages/")]
     assert "packages/i18n/src/catalog.ts" not in core
+
+
+def test_core_s_digest_leaves_out_what_does_not_change_behaviour(tmp_path: Path) -> None:
+    # #537: core-cli's code is digested as esbuild bundles it, so a comment, a type, a
+    # reformatting or a moved file rebuilds no course; what the code does, its names and the JSON
+    # data it inlines still count.
+    entry = tmp_path / "main.ts"
+    helper = tmp_path / "helper.ts"
+    data = tmp_path / "data.json"
+
+    def digest(main: str, help_: str, table: str = '{"a": 1}') -> str | None:
+        for path in tmp_path.rglob("*.ts"):
+            path.unlink()
+        entry.write_text(main, encoding="utf-8")
+        helper.write_text(help_, encoding="utf-8")
+        data.write_text(table, encoding="utf-8")
+        return stamp.core_code_digest(entry)
+
+    main = (
+        'import { twice } from "./helper.ts";\nimport data from "./data.json";\n'
+        "console.log(twice(data.a));\n"
+    )
+    helper_ = "export function twice(n: number): number {\n  const m = n;\n  return m * 2;\n}\n"
+    base = digest(main, helper_)
+    assert base is not None and len(base) == 64
+    assert digest(main, helper_) == base, "deterministic"
+
+    commented = (
+        "// Doubles.\ntype Count = number;\n/** Twice n. */\n"
+        "export function twice(n: Count): number {\n"
+        "    const m = n; /* the same */ return m * 2;\n}\n"
+    )
+    assert digest(main, commented) == base, "a comment, a type and spacing"
+
+    (tmp_path / "lib").mkdir(exist_ok=True)
+    moved = tmp_path / "lib" / "helper.ts"
+    for path in tmp_path.rglob("*.ts"):
+        path.unlink()
+    entry.write_text(main.replace("./helper.ts", "./lib/helper.ts"), encoding="utf-8")
+    moved.write_text(helper_, encoding="utf-8")
+    assert stamp.core_code_digest(entry) == base, "a moved file"
+
+    assert digest(main, helper_.replace("* 2", "* 3")) != base, "what the code does"
+    assert digest(main.replace("twice", "double"), helper_.replace("twice", "double")) != base, (
+        "a function's name"
+    )
+    assert digest(main, helper_, '{"a": 2}') != base, "inlined data"
+
+
+def test_the_shared_digest_reads_core_s_bundled_code() -> None:
+    assert stamp.core_code_digest() is not None, "core-cli bundles here (Node and esbuild)"
