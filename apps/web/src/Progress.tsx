@@ -24,6 +24,7 @@ import { useTranslator } from "@nabu/ui";
 import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent, type JSX, type RefObject } from "react";
 import { Button, Form, Input, Label, Text, TextField } from "react-aria-components";
 import styles from "./App.module.css";
+import { buildBackup, serializeBackup } from "./backup.ts";
 import { DeviceCopy, Restore } from "./Restore.tsx";
 import { ProfileForm, Reminders } from "./social.tsx";
 import { forgetCalibration, loadCalibration, serverAllowed, setServerAllowed } from "./voice.ts";
@@ -57,13 +58,27 @@ const save = (blob: Blob, name: string): void => {
   const a = document.createElement("a");
   a.href = url;
   a.download = name;
+  document.body.append(a);
   a.click();
-  URL.revokeObjectURL(url);
+  a.remove();
+  // Delay revoking: WebKit (iOS Safari and Chrome on iOS) reads blob URLs asynchronously after click.
+  setTimeout(() => URL.revokeObjectURL(url), 60_000);
 };
 
 const download = async (store: EventStore): Promise<void> => {
-  const events = await store.allEvents();
-  save(new Blob(events.map((e) => `${JSON.stringify(e)}\n`), { type: "application/x-ndjson" }), "nabu-events.jsonl");
+  const backup = await buildBackup(store);
+  save(new Blob([serializeBackup(backup)], { type: "application/json" }), "nabu-backup.json");
+};
+
+const copyBackup = async (store: EventStore): Promise<boolean> => {
+  if (typeof navigator === "undefined" || navigator.clipboard?.writeText === undefined) return false;
+  try {
+    const backup = await buildBackup(store);
+    await navigator.clipboard.writeText(serializeBackup(backup));
+    return true;
+  } catch {
+    return false;
+  }
 };
 
 /**
@@ -394,6 +409,10 @@ export const Progress = ({ store, sync, courses }: { store: EventStore; sync: Sy
   const t = useTranslator();
   const state = useSyncExternalStore(sync.subscribe, sync.get);
   const [deleted, setDeleted] = useState(false);
+  const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "failed">("idle");
+  const copy = (): void => {
+    void copyBackup(store).then((ok) => setCopyStatus(ok ? "copied" : "failed"));
+  };
   return (
     <section className={`${styles.course} ${styles.progress}`} data-progress="" aria-labelledby="progress-title">
       <h2 className={styles.courseName} id="progress-title">
@@ -428,7 +447,15 @@ export const Progress = ({ store, sync, courses }: { store: EventStore; sync: Sy
         <Button className={styles.textButton} onPress={() => void download(store)} data-action="export">
           {t.format("app.progress.export")}
         </Button>
+        <Button className={styles.textButton} onPress={copy} data-action="export-copy">
+          {t.format("app.progress.copy")}
+        </Button>
       </div>
+      {copyStatus !== "idle" && (
+        <p className={styles.notice} role={copyStatus === "failed" ? "alert" : "status"} data-export-copy={copyStatus}>
+          {t.format(copyStatus === "copied" ? "app.progress.copied" : "app.progress.copy-failed")}
+        </p>
+      )}
       <Restore store={store} sync={sync} courses={courses} />
       <Voice signedIn={state.account !== undefined} />
     </section>
