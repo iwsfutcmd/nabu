@@ -10,7 +10,7 @@ nodes:
 - {id: sk.u09.hladat, kind: lesson, introduces: ['lexeme:hľadať', 'lexeme:poschodie', 'lexeme:prvý', 'lexeme:druhý', 'lexeme:tretí', 'lexeme:balkón', 'lexeme:výťah']}
 - {id: sk.u09.kde-kam, kind: lesson, introduces: ['lexeme:drahý', 'lexeme:lacný', 'lexeme:tento', 'lexeme:teraz']}
 - {id: sk.u09.o-po-pri, kind: lesson, introduces: ['lexeme:o', 'lexeme:po', 'lexeme:pri', 'lexeme:blízko']}
-- {id: sk.u09.mesiace, kind: lesson, introduces: ['lexeme:mesiac', 'lexeme:január', 'lexeme:máj', 'lexeme:júl', 'lexeme:august', 'lexeme:september', 'lexeme:december']}
+- {id: sk.u09.mesiace, kind: lesson, introduces: ['lexeme:mesiac', 'lexeme:január', 'lexeme:máj', 'lexeme:júl', 'lexeme:august', 'lexeme:september', 'lexeme:december', 'lexeme:október']}
 - {id: sk.u09.story, kind: story}
 sentences:
 - id: s.u09.1
@@ -1269,6 +1269,74 @@ sentences:
       reverse: Hľadám vašu izbu
   translations:
     en: (I'm|I am) looking for your room.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u09.100
+  node: sk.u09.mesiace
+  forms:
+    sk-Latn/standard:
+      text: Teraz je október.
+      tokens: [{surface: Teraz, lexeme: teraz}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: október, lexemes: [{lexeme: október, base: true}, {lexeme: nom.sg}]}]
+      reverse: Teraz je október
+  translations:
+    en: It is October (now|at the moment).
+  provenance:
+    author: llm:claude@sk-lessons-366
+    status: draft
+- id: s.u09.101
+  node: sk.u09.mesiace
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Pani Balážová je v práci.
+      tokens: [{surface: Pani, lexemes: [{lexeme: pani, base: true}, {lexeme: nom.sg}]}, {surface: Balážová, lexemes: [{lexeme: balážová, surface: Balážov, base: true}, {lexeme: nom.sg, surface: á}]}, {
+          surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: v, lexeme: v}, {surface: práci, lexemes: [{lexeme: práca, base: true}, {lexeme: loc.sg}]}]
+      reverse: Pani Balážová je v práci
+  translations:
+    en: Mrs Balážová is at work.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u09.102
+  node: sk.u09.mesiace
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Žiaci sú v škole.
+      tokens: [{surface: Žiaci, lexemes: [{lexeme: žiak, surface: Žiac, base: true}, {lexeme: nom.pl, surface: i}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {
+          surface: v, lexeme: v}, {surface: škole, lexemes: [{lexeme: škola, base: true}, {lexeme: loc.sg}]}]
+      reverse: Žiaci sú v škole
+  translations:
+    en: The (pupils|schoolchildren) are (at|in) school.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u09.103
+  node: sk.u09.mesiace
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: V októbri som v Bratislave.
+      tokens: [{surface: V, lexeme: v}, {surface: októbri, lexemes: [{lexeme: október, surface: októbr, base: true}, {lexeme: loc.sg, surface: i}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {
+              lexeme: pres}, {lexeme: 1sg}]}, {surface: v, lexeme: v}, {surface: Bratislave, lexemes: [{lexeme: bratislava, base: true}, {lexeme: loc.sg}]}]
+      reverse: V októbri som v Bratislave
+  translations:
+    en: (In October I('m| am) in Bratislava|I('m| am) in Bratislava in October).
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u09.104
+  node: sk.u09.mesiace
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Hľadám Tóthovú.
+      tokens: [{surface: Hľadám, lexemes: [{lexeme: hľadať, surface: Hľad, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: ám}]}, {surface: Tóthovú, lexemes: [{lexeme: tóthová, surface: Tóthov, base: true},
+            {lexeme: acc.sg, surface: ú}]}]
+      reverse: Hľadám Tóthovú
+  translations:
+    en: I('m| am) looking for (Mrs )?Tóthová.
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft

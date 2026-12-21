@@ -16,6 +16,8 @@ nodes:
   - lexeme:lekár
   - lexeme:rodina
   - lexeme:babka
+  - lexeme:povedať
+  - lexeme:pomôcť
 - id: sk.cv03.birthday
   kind: lesson
   introduces:
@@ -24,6 +26,7 @@ nodes:
   - lexeme:lopta
   - lexeme:kúpiť
   - lexeme:darček
+  - lexeme:žiak
 - id: sk.cv03.colours
   kind: lesson
   introduces:
@@ -2028,6 +2031,72 @@ sentences:
       reverse: Dominik má šesť darčekov
   translations:
     en: Dominik has six presents.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv03.143
+  node: sk.cv03.birthday
+  forms:
+    sk-Latn/standard:
+      text: Samko je žiak.
+      tokens: [{surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: žiak, lexemes: [
+            {lexeme: žiak, base: true}, {lexeme: nom.sg}]}]
+      reverse: Samko je žiak
+  translations:
+    en: Samko is a (pupil|schoolboy).
+  provenance:
+    author: llm:claude@sk-lessons-366
+    status: draft
+- id: s.cv03.144
+  node: sk.cv03.family
+  forms:
+    sk-Latn/standard:
+      text: Mama povedala áno.
+      tokens: [{surface: Mama, lexemes: [{lexeme: mama, base: true}, {lexeme: nom.sg}]}, {surface: povedala, lexemes: [{lexeme: povedať, surface: poved, base: true}, {lexeme: pst.f, surface: ala}]}, {surface: áno,
+          lexeme: áno}]
+      reverse: Mama povedala áno
+  translations:
+    en: (Mum|Mom) said yes.
+  provenance:
+    author: llm:claude@sk-lessons-366
+    status: draft
+- id: s.cv03.145
+  node: sk.cv03.family
+  forms:
+    sk-Latn/standard:
+      text: Pomôžem mame.
+      tokens: [{surface: Pomôžem, lexemes: [{lexeme: pomôcť, surface: Pomôž, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: em}]}, {surface: mame, lexemes: [{lexeme: mama, surface: mam, base: true},
+            {lexeme: dat.sg, surface: e}]}]
+      reverse: Pomôžem mame
+  translations:
+    en: I('ll| will) help (Mum|Mom|my mum|my mom).
+  provenance:
+    author: llm:claude@sk-lessons-366
+    status: draft
+- id: s.cv03.146
+  node: sk.cv03.colours
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Poviem mame.
+      tokens: [{surface: Poviem, lexemes: [{lexeme: povedať, surface: Povie, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: m}]}, {surface: mame, lexemes: [{lexeme: mama, surface: mam, base: true},
+            {lexeme: dat.sg, surface: e}]}]
+      reverse: Poviem mame
+  translations:
+    en: I('ll| will) tell (Mum|Mom|my mum|my mom).
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv03.147
+  node: sk.cv03.colours
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Čo poviem?
+      tokens: [{surface: Čo, lexemes: [{lexeme: čo, base: true}, {lexeme: acc}]}, {surface: poviem, lexemes: [{lexeme: povedať, surface: povie, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: m}]}]
+      reverse: Čo poviem
+  translations:
+    en: What (will|shall) I say?
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft

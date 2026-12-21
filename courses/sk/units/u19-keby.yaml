@@ -589,6 +589,20 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
+- id: s.u19.46
+  node: sk.u19.aby
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Na Slovensku je veľa lotérií.
+      tokens: [{surface: Na, lexeme: na}, {surface: Slovensku, lexemes: [{lexeme: slovensko, base: true}, {lexeme: loc.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
+        {surface: veľa, lexeme: veľa}, {surface: lotérií, lexemes: [{lexeme: lotéria, base: true}, {lexeme: gen.pl}]}]
+      reverse: Na Slovensku je veľa lotérií
+  translations:
+    en: (In Slovakia there are|There are) (a lot of|many) lotteries( in Slovakia)?.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
 stories:
 - id: sk.story.u19
   node: sk.u19.story

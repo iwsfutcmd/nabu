@@ -9,7 +9,7 @@ nodes:
 - {id: sk.u04.mesto, kind: lesson, introduces: ['lexeme:mesto', 'lexeme:žilina', 'lexeme:námestie', 'lexeme:ulica', 'lexeme:obchod', 'lexeme:kaviareň']}
 - {id: sk.u04.mnozne, kind: lesson, introduces: ['lexeme:nom.pl', 'lexeme:3pl']}
 - {id: sk.u04.praca, kind: lesson, introduces: ['lexeme:zdravotný', 'lexeme:sestra', 'lexeme:elektrikár', 'lexeme:vodič', 'lexeme:učiteľ', 'lexeme:učiteľka', 'lexeme:lekár', 'lexeme:lekárka', 'lexeme:2pl']}
-- {id: sk.u04.muzi, kind: lesson, introduces: ['lexeme:študent', 'lexeme:dobrý', 'lexeme:anim', 'lexeme:študentka', 'lexeme:kamarát', 'lexeme:kamarátka']}
+- {id: sk.u04.muzi, kind: lesson, introduces: ['lexeme:študent', 'lexeme:dobrý', 'lexeme:anim', 'lexeme:študentka', 'lexeme:kamarát', 'lexeme:kamarátka', 'lexeme:žiak']}
 - {id: sk.u04.pocet, kind: lesson, introduces: ['lexeme:mať', 'lexeme:nemocnica', 'lexeme:park', 'lexeme:kostol', 'lexeme:škola', 'lexeme:univerzita']}
 - {id: sk.u04.story, kind: story}
 sentences:
@@ -521,6 +521,19 @@ sentences:
     en: How is Liam?
   provenance:
     author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u04.48
+  node: sk.u04.muzi
+  forms:
+    sk-Latn/standard:
+      text: Rudo je žiak.
+      tokens: [{surface: Rudo, lexemes: [{lexeme: rudo, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: žiak, lexemes: [{lexeme: žiak,
+              base: true}, {lexeme: nom.sg}]}]
+      reverse: Rudo je žiak
+  translations:
+    en: Rudo is a (pupil|schoolboy).
+  provenance:
+    author: llm:claude@sk-lessons-366
     status: draft
 stories:
 - id: sk.story.u04

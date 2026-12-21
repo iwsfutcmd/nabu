@@ -24,6 +24,7 @@ nodes:
   - lexeme:írsko
   - lexeme:slovák
   - lexeme:slovenka
+  - lexeme:angličan
 - id: sk.cv01.study
   kind: lesson
   introduces:
@@ -34,6 +35,8 @@ nodes:
   - lexeme:bratislava
   - lexeme:slovenčina
   - lexeme:rozumieť
+  - lexeme:žiť
+  - lexeme:prečítať
 - id: sk.cv01.story
   kind: story
 sentences:
@@ -1393,6 +1396,100 @@ sentences:
       reverse: A Liam že kde
   translations:
     en: And where is Liam?
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv01.97
+  node: sk.cv01.study
+  forms:
+    sk-Latn/standard:
+      text: Dominik žil v Bratislave.
+      tokens: [{surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: žil, lexemes: [{lexeme: žiť, surface: ži, base: true}, {lexeme: pst.m, surface: l}]}, {surface: v,
+          lexeme: v}, {surface: Bratislave, lexemes: [{lexeme: bratislava, base: true}, {lexeme: loc.sg}]}]
+      reverse: Dominik žil v Bratislave
+  translations:
+    en: Dominik lived in Bratislava.
+  provenance:
+    author: llm:claude@sk-lessons-366
+    status: draft
+- id: s.cv01.98
+  node: sk.cv01.study
+  forms:
+    sk-Latn/standard:
+      text: Prečítam knihu.
+      tokens: [{surface: Prečítam, lexemes: [{lexeme: prečítať, surface: Prečít, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: am}]}, {surface: knihu, lexemes: [{lexeme: kniha, base: true}, {lexeme: acc.sg}]}]
+      reverse: Prečítam knihu
+  translations:
+    en: I('ll| will) read the book( to the end)?.
+  provenance:
+    author: llm:claude@sk-lessons-366
+    status: draft
+- id: s.cv01.99
+  node: sk.cv01.from
+  forms:
+    sk-Latn/standard:
+      text: Liam nie je Angličan.
+      tokens: [{surface: Liam, lexemes: [{lexeme: liam, base: true}, {lexeme: nom.sg}]}, {surface: nie, lexeme: nie}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
+        {surface: Angličan, lexemes: [{lexeme: angličan, base: true}, {lexeme: nom.sg}]}]
+      reverse: Liam nie je Angličan
+  translations:
+    en: Liam (is not|isn't) (English|an Englishman).
+  provenance:
+    author: llm:claude@sk-lessons-366
+    status: draft
+- id: s.cv01.100
+  node: sk.cv01.study
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Kniha je prečítaná.
+      tokens: [{surface: Kniha, lexemes: [{lexeme: kniha, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: prečítaná, lexemes: [
+            {lexeme: prečítať, base: true}, {lexeme: pass}, {lexeme: fem}, {lexeme: nom.sg}]}]
+      reverse: Kniha je prečítaná
+  translations:
+    en: The book (is|has been) read.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv01.101
+  node: sk.cv01.study
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Tá kniha je už prečítaná.
+      tokens: [{surface: Tá, lexemes: [{lexeme: ten, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: kniha, lexemes: [{lexeme: kniha, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [
+            {lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: už, lexeme: už}, {surface: prečítaná, lexemes: [{lexeme: prečítať, base: true}, {lexeme: pass}, {lexeme: fem}, {lexeme: nom.sg}]}]
+      reverse: Tá kniha je už prečítaná
+  translations:
+    en: That book (is|has been) read already.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv01.102
+  node: sk.cv01.study
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Aj Angličania sú tu.
+      tokens: [{surface: Aj, lexeme: aj}, {surface: Angličania, lexemes: [{lexeme: angličan, surface: Angličan, base: true}, {lexeme: nom.pl, surface: ia}]}, {surface: sú, lexemes: [{lexeme: byť, base: true},
+            {lexeme: pres}, {lexeme: 3pl}]}, {surface: tu, lexeme: tu}]
+      reverse: Aj Angličania sú tu
+  translations:
+    en: The English(men| people)? are here too.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv01.103
+  node: sk.cv01.study
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Angličania sú doma.
+      tokens: [{surface: Angličania, lexemes: [{lexeme: angličan, surface: Angličan, base: true}, {lexeme: nom.pl, surface: ia}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]},
+        {surface: doma, lexeme: doma}]
+      reverse: Angličania sú doma
+  translations:
+    en: The English(men| people)? are (at home|home).
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft

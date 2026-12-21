@@ -744,6 +744,34 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
+- id: s.u20.59
+  node: sk.u20.treba
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: List je prečítaný.
+      tokens: [{surface: List, lexemes: [{lexeme: list, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: prečítaný, lexemes: [
+            {lexeme: prečítať, base: true}, {lexeme: pass}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}]
+      reverse: List je prečítaný
+  translations:
+    en: The letter (is|has been) read.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u20.60
+  node: sk.u20.treba
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Kniha je už prečítaná.
+      tokens: [{surface: Kniha, lexemes: [{lexeme: kniha, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: už, lexeme: už},
+        {surface: prečítaná, lexemes: [{lexeme: prečítať, base: true}, {lexeme: pass}, {lexeme: fem}, {lexeme: nom.sg}]}]
+      reverse: Kniha je už prečítaná
+  translations:
+    en: The book (is|has been) read already.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
 stories:
 - id: sk.story.u20
   node: sk.u20.story

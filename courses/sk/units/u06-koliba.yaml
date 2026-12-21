@@ -11,7 +11,7 @@ nodes:
 - {id: sk.u06.instr, kind: lesson, introduces: ['lexeme:s', 'lexeme:ins.sg', 'lexeme:mlieko', 'lexeme:cukor', 'lexeme:ins']}
 - {id: sk.u06.dat-si, kind: lesson, introduces: ['lexeme:dať-si', 'lexeme:si.refl', 'lexeme:jesť', 'lexeme:jedálny', 'lexeme:lístok', 'lexeme:milý', 'lexeme:čašníčka', 'lexeme:čašník']}
 - {id: sk.u06.doprava, kind: lesson, introduces: ['lexeme:vlak', 'lexeme:autobus', 'lexeme:riadiť', 'lexeme:trolejbus', 'lexeme:do', 'lexeme:spolu']}
-- {id: sk.u06.pozvat, kind: lesson, introduces: ['lexeme:pozvať', 'lexeme:žiť', 'lexeme:niesť', 'lexeme:pred', 'lexeme:mačka', 'lexeme:pod', 'lexeme:nad', 'lexeme:za']}
+- {id: sk.u06.pozvat, kind: lesson, introduces: ['lexeme:pozvať', 'lexeme:žiť', 'lexeme:niesť', 'lexeme:pred', 'lexeme:mačka', 'lexeme:pod', 'lexeme:nad', 'lexeme:za', 'lexeme:priniesť']}
 - {id: sk.u06.story, kind: story}
 sentences:
 - id: s.u06.1
@@ -1680,6 +1680,64 @@ sentences:
       reverse: Čo pije Dominik
   translations:
     en: What (does Dominik drink|is Dominik drinking)?
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u06.133
+  node: sk.u06.pozvat
+  forms:
+    sk-Latn/standard:
+      text: Lucka chce priniesť darček.
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: chce, lexemes: [{lexeme: chcieť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: priniesť, lexemes: [
+            {lexeme: priniesť, base: true}, {lexeme: inf}]}, {surface: darček, lexemes: [{lexeme: darček, base: true}, {lexeme: acc.sg}]}]
+      reverse: Lucka chce priniesť darček
+  translations:
+    en: Lucka wants to bring a (present|gift).
+  provenance:
+    author: llm:claude@sk-lessons-366
+    status: draft
+- id: s.u06.134
+  node: sk.u06.pozvat
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Kde sú žiaci?
+      tokens: [{surface: Kde, lexeme: kde}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: žiaci, lexemes: [{lexeme: žiak, surface: žiac, base: true}, {lexeme: nom.pl,
+              surface: i}]}]
+      reverse: Kde sú žiaci
+  translations:
+    en: Where are the (pupils|schoolchildren)?
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u06.135
+  node: sk.u06.pozvat
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Prinesiem darček.
+      tokens: [{surface: Prinesiem, lexemes: [{lexeme: priniesť, surface: Prines, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: iem}]}, {surface: darček, lexemes: [{lexeme: darček, base: true}, {
+              lexeme: acc.sg}]}]
+      reverse: Prinesiem darček
+  translations:
+    en: I('ll| will) bring a (present|gift).
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u06.136
+  node: sk.u06.pozvat
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    sk-Latn/standard:
+      text: Prinesieš chlieb?
+      tokens: [{surface: Prinesieš, lexemes: [{lexeme: priniesť, surface: Prines, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ieš}]}, {surface: chlieb, lexemes: [{lexeme: chlieb, base: true}, {
+              lexeme: acc.sg}]}]
+      reverse: Prinesieš chlieb
+  translations:
+    en: (Will you|Are you going to) bring (the )?bread?
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft

@@ -9,7 +9,7 @@ nodes:
 - {id: sk.u12.pacit, kind: lesson, introduces: ['lexeme:páčiť-sa', 'lexeme:dat.sg', 'lexeme:my']}
 - {id: sk.u12.chutit, kind: lesson, introduces: ['lexeme:chutiť']}
 - {id: sk.u12.dat, kind: lesson, introduces: ['lexeme:dať', 'lexeme:kvet', 'lexeme:k', 'lexeme:dedko', 'lexeme:strýko']}
-- {id: sk.u12.pomoct, kind: lesson, introduces: ['lexeme:pomôcť', 'lexeme:pomáhať', 'lexeme:záhrada', 'lexeme:vnučka', 'lexeme:sliepka', 'lexeme:vajce', 'lexeme:čerstvý']}
+- {id: sk.u12.pomoct, kind: lesson, introduces: ['lexeme:pomôcť', 'lexeme:pomáhať', 'lexeme:záhrada', 'lexeme:vnučka', 'lexeme:sliepka', 'lexeme:vajce', 'lexeme:čerstvý', 'lexeme:šiť']}
 - {id: sk.u12.story, kind: story}
 sentences:
 - id: s.u12.1
@@ -785,6 +785,92 @@ sentences:
       reverse: Lucka ide k vám
   translations:
     en: Lucka is coming to you.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u12.64
+  node: sk.u12.pomoct
+  forms:
+    sk-Latn/standard:
+      text: Babka rada šije.
+      tokens: [{surface: Babka, lexemes: [{lexeme: babka, base: true}, {lexeme: nom.sg}]}, {surface: rada, lexemes: [{lexeme: rád, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: šije, lexemes: [
+            {lexeme: šiť, surface: ši, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: je}]}]
+      reverse: Babka rada šije
+  translations:
+    en: (Grandma|Granny) likes (to sew|sewing).
+  provenance:
+    author: llm:claude@sk-lessons-366
+    status: draft
+- id: s.u12.65
+  node: sk.u12.pomoct
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Šijem dnes.
+      tokens: [{surface: Šijem, lexemes: [{lexeme: šiť, surface: Ši, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: jem}]}, {surface: dnes, lexeme: dnes}]
+      reverse: Šijem dnes
+  translations:
+    en: (Today I('m| am) sewing|I('m| am) sewing today).
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u12.66
+  node: sk.u12.pomoct
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Šijem darček pre mamu.
+      tokens: [{surface: Šijem, lexemes: [{lexeme: šiť, surface: Ši, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: jem}]}, {surface: darček, lexemes: [{lexeme: darček, base: true}, {lexeme: acc.sg}]},
+        {surface: pre, lexeme: pre}, {surface: mamu, lexemes: [{lexeme: mama, base: true}, {lexeme: acc.sg}]}]
+      reverse: Šijem darček pre mamu
+  translations:
+    en: I('m| am) sewing a (present|gift) for (Mum|Mom|my mum|my mom).
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u12.67
+  node: sk.u12.pomoct
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    sk-Latn/standard:
+      text: Čo šiješ?
+      tokens: [{surface: Čo, lexemes: [{lexeme: čo, base: true}, {lexeme: acc}]}, {surface: šiješ, lexemes: [{lexeme: šiť, surface: ši, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ješ}]}]
+      reverse: Čo šiješ
+  translations:
+    en: What are you sewing?
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u12.68
+  node: sk.u12.pomoct
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    sk-Latn/standard:
+      text: Šiješ dnes?
+      tokens: [{surface: Šiješ, lexemes: [{lexeme: šiť, surface: Ši, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ješ}]}, {surface: dnes, lexeme: dnes}]
+      reverse: Šiješ dnes
+  translations:
+    en: Are you sewing today?
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.u12.69
+  node: sk.u12.pomoct
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Telefonujem mame.
+      tokens: [{surface: Telefonujem, lexemes: [{lexeme: telefonovať, surface: Telefonuj, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: em}]}, {surface: mame, lexemes: [{lexeme: mama, surface: mam,
+              base: true}, {lexeme: dat.sg, surface: e}]}]
+      reverse: Telefonujem mame
+  translations:
+    en: I('m| am) (phoning|calling|ringing) (Mum|Mom|my mum|my mom).
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft

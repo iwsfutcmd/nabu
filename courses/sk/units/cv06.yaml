@@ -17,6 +17,7 @@ nodes:
   - lexeme:zrelý
   - lexeme:kilo
   - lexeme:stáť
+  - lexeme:ľahký
 - id: sk.cv06.vegetables
   kind: lesson
   introduces:
@@ -2092,6 +2093,62 @@ sentences:
       reverse: Hovoríme o drahých bytoch
   translations:
     en: (We're|We are) talking about the expensive flats.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv06.148
+  node: sk.cv06.fruit
+  forms:
+    sk-Latn/standard:
+      text: Jablko je ľahké.
+      tokens: [{surface: Jablko, lexemes: [{lexeme: jablko, surface: Jablk, base: true}, {lexeme: nom.sg, surface: o}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
+        {surface: ľahké, lexemes: [{lexeme: ľahký, surface: ľahk, base: true}, {lexeme: neut}, {lexeme: nom.sg, surface: é}]}]
+      reverse: Jablko je ľahké
+  translations:
+    en: The apple is light.
+  provenance:
+    author: llm:claude@sk-lessons-366
+    status: draft
+- id: s.cv06.149
+  node: sk.cv06.price
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Jablko je ľahšie.
+      tokens: [{surface: Jablko, lexemes: [{lexeme: jablko, surface: Jablk, base: true}, {lexeme: nom.sg, surface: o}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
+        {surface: ľahšie, lexemes: [{lexeme: ľahký, surface: ľah, base: true}, {lexeme: cmp, surface: š}, {lexeme: neut}, {lexeme: nom.sg, surface: ie}]}]
+      reverse: Jablko je ľahšie
+  translations:
+    en: The apple is lighter.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv06.150
+  node: sk.cv06.price
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Kniha je ľahšia než auto.
+      tokens: [{surface: Kniha, lexemes: [{lexeme: kniha, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: ľahšia, lexemes: [
+            {lexeme: ľahký, surface: ľah, base: true}, {lexeme: cmp, surface: š}, {lexeme: fem}, {lexeme: nom.sg, surface: ia}]}, {surface: než, lexeme: než}, {surface: auto, lexemes: [{lexeme: auto, base: true},
+            {lexeme: nom.sg}]}]
+      reverse: Kniha je ľahšia než auto
+  translations:
+    en: (The|A) book is lighter than (a|the) car.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv06.151
+  node: sk.cv06.price
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Žiaci sa boja.
+      tokens: [{surface: Žiaci, lexemes: [{lexeme: žiak, surface: Žiac, base: true}, {lexeme: nom.pl, surface: i}]}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}, {surface: boja, lexemes: [
+            {lexeme: báť-sa, surface: boj, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: a}]}]
+      reverse: Žiaci sa boja
+  translations:
+    en: The (pupils|schoolchildren) are (afraid|scared).
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft

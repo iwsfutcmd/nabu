@@ -2627,6 +2627,92 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
+- id: s.cv05.184
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Dedko žije v Žiline.
+      tokens: [{surface: Dedko, lexemes: [{lexeme: dedko, base: true}, {lexeme: nom.sg}]}, {surface: žije, lexemes: [{lexeme: žiť, surface: ži, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: je}]},
+        {surface: v, lexeme: v}, {surface: Žiline, lexemes: [{lexeme: žilina, base: true}, {lexeme: loc.sg}]}]
+      reverse: Dedko žije v Žiline
+  translations:
+    en: (Grandpa|Grandad) lives in Žilina.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.185
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Strýkovia sú doma.
+      tokens: [{surface: Strýkovia, lexemes: [{lexeme: strýko, surface: Strýk, base: true}, {lexeme: nom.pl, surface: ovia}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]},
+        {surface: doma, lexeme: doma}]
+      reverse: Strýkovia sú doma
+  translations:
+    en: The uncles are (at home|home).
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.186
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Moji strýkovia sú tu.
+      tokens: [{surface: Moji, lexemes: [{lexeme: môj, surface: Moj, base: true}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.pl, surface: i}]}, {surface: strýkovia, lexemes: [{lexeme: strýko, surface: strýk,
+              base: true}, {lexeme: nom.pl, surface: ovia}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: tu, lexeme: tu}]
+      reverse: Moji strýkovia sú tu
+  translations:
+    en: My uncles are here.
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.187
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Dedko pomohol mame.
+      tokens: [{surface: Dedko, lexemes: [{lexeme: dedko, base: true}, {lexeme: nom.sg}]}, {surface: pomohol, lexemes: [{lexeme: pomôcť, base: true}, {lexeme: pst.m}]}, {surface: mame, lexemes: [{lexeme: mama,
+              surface: mam, base: true}, {lexeme: dat.sg, surface: e}]}]
+      reverse: Dedko pomohol mame
+  translations:
+    en: (Grandpa|Grandad) helped (Mum|Mom).
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.188
+  node: sk.cv05.late
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Bojím sa.
+      tokens: [{surface: Bojím, lexemes: [{lexeme: báť-sa, surface: Boj, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: ím}]}, {surface: sa, lexemes: [{lexeme: sa, base: true}, {lexeme: acc}]}]
+      reverse: Bojím sa
+  translations:
+    en: I('m| am) (afraid|scared).
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
+- id: s.cv05.189
+  node: sk.cv05.late
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    sk-Latn/standard:
+      text: Nebojíš sa?
+      tokens: [{surface: Nebojíš, lexemes: [{lexeme: neg, surface: Ne}, {lexeme: báť-sa, surface: boj, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: íš}]}, {surface: sa, lexemes: [{lexeme: sa, base: true},
+            {lexeme: acc}]}]
+      reverse: Nebojíš sa
+  translations:
+    en: (Aren't you|Are you not) (afraid|scared)?
+  provenance:
+    author: llm:claude@sk-gates-v1
+    status: draft
 stories:
 - id: sk.story.cv05
   node: sk.cv05.story
