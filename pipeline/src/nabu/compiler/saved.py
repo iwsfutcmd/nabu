@@ -15,12 +15,22 @@ from __future__ import annotations
 
 import dataclasses
 import hashlib
+import os
 import pickle
 from pathlib import Path
 
 from nabu.compiler import stamp
 from nabu.compiler.build import Compiled, lexicons_dir
 from nabu.compiler.diagnostics import Diagnostics
+from nabu.paths import REPO
+
+KEPT = REPO / "pipeline" / ".compiled"
+"""Where `pnpm bundles` keeps each course's compile (`nabu build --keep-compiled`)."""
+BUNDLES = REPO / "apps" / "web" / "public" / "bundles"
+"""Where `pnpm bundles` builds each course's bundle."""
+FRESH = "NABU_FRESH_COMPILES"
+"""Set to 1, nothing reads a kept compile: every course is compiled afresh (CI's nightly run, where
+an input the digest leaves out shows)."""
 
 # Bump when what is saved changes shape: older files are then never read.
 _VERSION = 1
@@ -101,3 +111,16 @@ def load(saved_dir: Path, course: Path, bundle_dir: Path) -> tuple[Diagnostics, 
             return None
         audio[rel] = (blob, lic, by)
     return diags, dataclasses.replace(lean, audio_files=audio)
+
+
+def kept(course: Path) -> tuple[Diagnostics, Compiled] | None:
+    """The compile `pnpm bundles` kept of one of the repository's courses (courses/<id>), while its
+    inputs still give the digest it was kept under; None for any other folder (a copy, a course
+    elsewhere), where there is none, or with NABU_FRESH_COMPILES=1. Never change what it returns:
+    a command that edits a course compiles it again."""
+    if os.environ.get(FRESH) == "1":
+        return None
+    course = course.resolve()
+    if course.parent != (REPO / "courses").resolve():
+        return None
+    return load(KEPT, course, BUNDLES / course.name)
