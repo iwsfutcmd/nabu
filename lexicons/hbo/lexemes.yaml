@@ -1127,7 +1127,6 @@ lexemes:
   gloss: {en: 'sight, appearance; vision'}
   form: מַרְאֶה
   allomorphs:  # an apparent plural before some suffixes: the stem's -ê written with yod, as in the plural (JM § 96Ce). REVIEW
-  - {form: "מַרְא\u05B5י", before: {with: ['lexeme:sfx-3mp']}}  # מַרְאֵיהֶם (Dn 1:15, Gn 41:21)
   - {form: "מַרְא\u05B6י", before: {with: ['lexeme:sfx-3fs']}}  # מַרְאֶיהָ, by the same (not in the Codex). REVIEW
 - id: lexeme:matay
   pos: ADV
@@ -1208,7 +1207,6 @@ lexemes:
   gloss: {en: 'livestock, cattle'}
   form: מִקְנֶה
   allomorphs:  # an apparent plural before some suffixes: the stem's -ê written with yod, as in the plural (JM § 96Ce). REVIEW
-  - {form: "מִקְנ\u05B5י", before: {with: ['lexeme:sfx-3mp']}}  # מִקְנֵיהֶם (1 Sm 23:5, Jer 49:32)
   - {form: "מִקְנ\u05B6י", before: {with: ['lexeme:sfx-3fs']}}  # מִקְנֶיהָ, by the same (not in the Codex). REVIEW
 - id: lexeme:mishenet
   pos: NOUN
@@ -1697,6 +1695,7 @@ lexemes:
   - {form: "ـ\u05B8\u05ABנו\u05BC", after: {pos: VERB, endsIn: "א", with: ['lexeme:perf-3ms']}}  # the same after a quiescent alef: בְּרָאָנוּ (Mal 2:10; JM § 78)
   - {form: "ـ\u05B5\u05ABנו\u05BC", after: {endsIn: "{CLOSE}"}}  # after a bare final consonant: the singular noun's series, its vowel on the carrier (JM P1, pp. 618-619)
   - {form: "ـ\u05B5\u05ABנו\u05BC", after: {pos: NOUN, endsIn: "{L}{QAM}+?ה"}}  # after a feminine's -â, which is -āṯ- before it (rule:hbo-feminine-suffix: רָעָתָם; JM § 94, P5; REVIEW)
+  - {form: "ـ\u05B5\u05ABנו\u05BC", after: {pos: NOUN, endsIn: "{L}{SEG}ה"}}  # after a noun in -eh, which goes before it (rule:hbo-iii-he-noun): מִקְנֵנוּ (Ex 10:26); JM § 96Bf, paradigm 20. REVIEW
   - {form: "ـ\u05B5\u05ABנו\u05BC", after: {endsIn: "{CLOSE}{SDOT}"}}  # REVIEW: the same after a final שׁ or שׂ
   - {form: "נ\u05A4ו\u05BC", spelled: {hbo-Hebr/tiberian: [נו]}}
 - id: lexeme:sfx-1cs
@@ -1719,6 +1718,7 @@ lexemes:
   - {form: "ـ\u05B4י", after: {class: light-prep}}  # בִּי, לִי (JM § 103b)
   - {form: "ـ\u05B4י", after: {endsIn: "{CLOSE}"}}  # after a bare final consonant: the singular noun's series, its vowel on the carrier (JM P1, pp. 618-619)
   - {form: "ـ\u05B4י", after: {pos: NOUN, endsIn: "{L}{QAM}+?ה"}}  # after a feminine's -â, which is -āṯ- before it (rule:hbo-feminine-suffix: רָעָתָם; JM § 94, P5; REVIEW)
+  - {form: "ـ\u05B4י", after: {pos: NOUN, endsIn: "{L}{SEG}ה"}}  # after a noun in -eh, which goes before it (rule:hbo-iii-he-noun): שָׂדִי (Ru 4:3); JM § 96Bf, paradigm 20. REVIEW
   - {form: "ـ\u05B4י", after: {endsIn: "{CLOSE}{SDOT}"}}  # REVIEW: the same after a final שׁ or שׂ
   - {form: "נ\u05B4\u05A4י", after: {pos: VERB, endsIn: ".{PAT}"}, spelled: {hbo-Hebr/tiberian: [ני]}}  # a verb's -anî (JM § 61)
   - {form: "נ\u05B4\u05A4י", after: {endsIn: "ו\u05B9"}, spelled: {hbo-Hebr/tiberian: [ני]}}  # after -ô: כָּמוֹנִי (JM § 103j). REVIEW
@@ -1747,6 +1747,7 @@ lexemes:
   - {form: "ـ\u05B8ך", after: {class: light-prep}}  # לָךְ (JM § 103b)
   - {form: "ـ\u05B5ך", after: {endsIn: "{CLOSE}"}}  # after a bare final consonant: the singular noun's series, its vowel on the carrier (JM P1, pp. 618-619)
   - {form: "ـ\u05B5ך", after: {pos: NOUN, endsIn: "{L}{QAM}+?ה"}}  # after a feminine's -â, which is -āṯ- before it (rule:hbo-feminine-suffix: רָעָתָם; JM § 94, P5; REVIEW)
+  - {form: "ـ\u05B5ך", after: {pos: NOUN, endsIn: "{L}{SEG}ה"}}  # after a noun in -eh, which goes before it (rule:hbo-iii-he-noun): שָׂדֵךְ (paradigm 20); JM § 96Bf, paradigm 20. REVIEW
   - {form: "ـ\u05B5ך", after: {endsIn: "{CLOSE}{SDOT}"}}  # REVIEW: the same after a final שׁ or שׂ
   - {form: "ך", spelled: {hbo-Hebr/tiberian: [ך]}}
 - id: lexeme:sfx-2mp
@@ -1762,6 +1763,7 @@ lexemes:
   - {form: "ـ\u05B8כ\u05B6ם", after: {class: light-prep}}  # לָכֶם (JM § 103b)
   - {form: "ـ\u05B0כ\u05B6ם", after: {endsIn: "{CLOSE}"}}  # after a bare final consonant: the singular noun's series, its vowel on the carrier (JM P1, pp. 618-619)
   - {form: "ـ\u05B0כ\u05B6ם", after: {pos: NOUN, endsIn: "{L}{QAM}+?ה"}}  # after a feminine's -â, which is -āṯ- before it (rule:hbo-feminine-suffix: רָעָתָם; JM § 94, P5; REVIEW)
+  - {form: "ـ\u05B5כ\u05B6ם", after: {pos: NOUN, endsIn: "{L}{SEG}ה"}}  # after a noun in -eh, which goes before it (rule:hbo-iii-he-noun): מִקְנֵכֶם (Gn 47:16); JM § 96Bf, paradigm 20. REVIEW
   - {form: "ـ\u05B0כ\u05B6ם", after: {endsIn: "{CLOSE}{SDOT}"}}  # REVIEW: the same after a final שׁ or שׂ
   - {form: "כ\u05B6ם", spelled: {hbo-Hebr/tiberian: [כם]}}
 - id: lexeme:sfx-2ms
@@ -1778,6 +1780,7 @@ lexemes:
   - {form: "ـ\u05B6יך\u05B8\u05A4", after: {class: plural-only}}  # a noun plural of itself, as God (אֱלֹהֶיךָ)
   - {form: "ـ\u05B0ך\u05B8", after: {endsIn: "{CLOSE}"}}  # after a bare final consonant: the singular noun's series, its vowel on the carrier (JM P1, pp. 618-619)
   - {form: "ـ\u05B0ך\u05B8", after: {pos: NOUN, endsIn: "{L}{QAM}+?ה"}}  # after a feminine's -â, which is -āṯ- before it (rule:hbo-feminine-suffix: רָעָתָם; JM § 94, P5; REVIEW)
+  - {form: "ـ\u05B0ך\u05B8", after: {pos: NOUN, endsIn: "{L}{SEG}ה"}}  # after a noun in -eh, which goes before it (rule:hbo-iii-he-noun): שָׂדְךָ, in pause שָׂדֶךָ; JM § 96Bf, paradigm 20. REVIEW
   - {form: "ـ\u05B0ך\u05B8", after: {endsIn: "{CLOSE}{SDOT}"}}  # REVIEW: the same after a final שׁ or שׂ
   - {form: "כ\u05B8\u05BCה", after: {class: suffix-plene}, spelled: {hbo-Hebr/tiberian: [כה]}}
   - {form: "ך\u05B8", after: {endsIn: ".{SHV}"}}  # stressed after no vowel or a reduced one: נַפְשְׁךָ, בִּנְךָ, רֵעֲךָ (JM § 94; REVIEW)
@@ -1804,6 +1807,7 @@ lexemes:
   - {form: "ـ\u05B6ה\u05B8\u05A4", after: {pos: VERB, endsIn: "א", feats: {VerbForm: Fin}}, spelled: {hbo-Hebr/tiberian: [ה]}}  # the same after a quiescent alef: וַיִּקְרָאֶהָ (JM § 78). REVIEW
   - {form: "ـ\u05B8ה\u05BC", after: {endsIn: "{CLOSE}"}}  # after a bare final consonant: the singular noun's series, its vowel on the carrier (JM P1, pp. 618-619)
   - {form: "ـ\u05B8ה\u05BC", after: {pos: NOUN, endsIn: "{L}{QAM}+?ה"}}  # after a feminine's -â, which is -āṯ- before it (rule:hbo-feminine-suffix: רָעָתָם; JM § 94, P5; REVIEW)
+  - {form: "ـ\u05B8ה\u05BC", after: {pos: NOUN, endsIn: "{L}{SEG}ה"}}  # after a noun in -eh, which goes before it (rule:hbo-iii-he-noun): שָׂדָהּ; JM § 96Bf, paradigm 20. REVIEW
   - {form: "ـ\u05B8ה\u05BC", after: {endsIn: "{CLOSE}{SDOT}"}}  # REVIEW: the same after a final שׁ or שׂ
   - {form: "ה\u05B8\u05A4", after: {pos: VERB, endsIn: "ו\u05BC"}, spelled: {hbo-Hebr/tiberian: [ה]}}  # after the ending -û: רָאוּהָ (Song 6:9), as -ûhû (JM § 61-62). REVIEW
   - {form: "ה\u05B8\u05A4", after: {endsIn: "{L}{SEG}י"}, spelled: {hbo-Hebr/tiberian: [ה]}}  # after an apparent plural's -ê: מַרְאֶיהָ, מִקְנֶיהָ (JM § 96Ce; not in the Codex). REVIEW
@@ -1828,7 +1832,7 @@ lexemes:
   - {form: "ـ\u05B8ם", after: {endsIn: "{CLOSE}"}}  # after a bare final consonant: the singular noun's series, its vowel on the carrier (JM P1, pp. 618-619)
   - {form: "ـ\u05B8ם", after: {pos: NOUN, endsIn: "{L}{QAM}+?ה"}}  # after a feminine's -â, which is -āṯ- before it (rule:hbo-feminine-suffix: רָעָתָם; JM § 94, P5; REVIEW)
   - {form: "ـ\u05B8ם", after: {endsIn: "{CLOSE}{SDOT}"}}  # REVIEW: the same after a final שׁ or שׂ
-  - {form: "ה\u05B6ם", after: {endsIn: "{L}{TSE}י"}, spelled: {hbo-Hebr/tiberian: [הם]}}  # after an apparent plural's -ê: מִקְנֵיהֶם, מַרְאֵיהֶם (1 Sm 23:5, Dn 1:15; JM § 96Ce)
+  - {form: "ה\u05B6ם", after: {pos: NOUN, endsIn: "{L}{SEG}ה"}, spelled: {hbo-Hebr/tiberian: [הם]}}  # after a noun in -eh, its -ê then written as the plural's (rule:hbo-iii-he-noun): מִקְנֵיהֶם, מַרְאֵיהֶם (1 Sm 23:5, Dn 1:15; JM § 96Ce)
   - {form: "ם", spelled: {hbo-Hebr/tiberian: [ם]}}
 - id: lexeme:sfx-3ms
   pos: PRON
@@ -1847,6 +1851,7 @@ lexemes:
   - {form: "ـ\u05B8\u05ABיו", after: {class: plural-series}}  # אֵלָיו, עָלָיו (the plural noun's series: JM § 103m, P1)
   - {form: "ـ\u05B8\u05ABיו", after: {pos: NOUN, feats: {Number: 'Dual,Plur'}}}  # the plural noun's own series (JM § 94, P1: דְּבָרֶיךָ)
   - {form: "ـ\u05B8\u05ABיו", after: {class: plural-only}}  # a noun plural of itself, as God (אֱלֹהֶיךָ)
+  - {form: "ـ\u05B5ה\u05A4ו\u05BC", after: {pos: NOUN, endsIn: "{L}{SEG}ה"}, spelled: {hbo-Hebr/tiberian: [הו]}}  # after a noun in -eh, which goes before it (rule:hbo-iii-he-noun): שָׂדֵהוּ, מִקְנֵהוּ (JM § 96Bf, paradigm 20). REVIEW
   - {form: "ו", after: {endsIn: "{L}{FULL}י"}, spelled: {hbo-Hebr/tiberian: [ו]}}
   - {form: "ה\u05A4ו\u05BC", after: {endsIn: "ו\u05B9"}, spelled: {hbo-Hebr/tiberian: [הו]}}  # after -ô: כָּמוֹהוּ (JM § 103j). REVIEW
   - {form: "ה\u05A4ו\u05BC", after: {endsIn: ".{TSE}"}, spelled: {hbo-Hebr/tiberian: [הו]}}

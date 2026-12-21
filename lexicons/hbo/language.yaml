@@ -186,7 +186,7 @@ rules:
   branches: {he: {en: "before hĕ or a he with shewa"}, yod: {en: "before yə"}, shureq: {en: "before b, m, p or a shewa"}, hataf: {en: "before a guttural with a short vowel"}, reduced: {en: "before a syllable a reduction closed"}}
 - id: 'rule:hbo-construct'
   name: {en: "a noun bound to the next (the construct)"}
-  branches: {plural: {en: "in the masculine plural"}, dual: {en: "in the dual"}, feminine: {en: "in the feminine singular in -â"}, diphthong: {en: "in a noun with -ay- or -āwe-"}, closed: {en: "in its last syllable"}, pretonic: {en: "before its last syllable"}, shewa: {en: "where two shewas would begin it"}, hataf: {en: "after a guttural at its start"}, same: {en: "in a noun whose bound form is its own"}}
+  branches: {plural: {en: "in the masculine plural"}, dual: {en: "in the dual"}, feminine: {en: "in the feminine singular in -â"}, diphthong: {en: "in a noun with -ay- or -āwe-"}, eh: {en: "in a noun in -eh"}, closed: {en: "in its last syllable"}, pretonic: {en: "before its last syllable"}, shewa: {en: "where two shewas would begin it"}, hataf: {en: "after a guttural at its start"}, same: {en: "in a noun whose bound form is its own"}}
 - id: 'rule:hbo-dagesh-lene'
   name: {en: "b, g, d, k, p, t after a closed syllable"}
   branches: {closed: {en: "after a syllable that ends in a consonant"}}
@@ -217,6 +217,9 @@ rules:
 - id: 'rule:hbo-heavy-suffix'
   name: {en: "a verb's last syllable before -ḵā"}
   branches: {segol: {en: "after a tsere"}, guttural: {en: "before a guttural"}}
+- id: 'rule:hbo-iii-he-noun'
+  name: {en: "a noun in -eh before a suffix"}
+  branches: {suffix: {en: "before a suffix that begins with a vowel"}, apparent-plural: {en: "before -hem"}}
 - id: 'rule:hbo-interrogative'
   name: {en: "the question word hă-"}
   branches: {guttural: {en: "before a guttural"}}
@@ -818,6 +821,10 @@ phonology:
 - {id: 'rule:hbo-feminine-suffix', branch: suffix, when: {pos: NOUN, feats: {Number: Sing}}, find: "{L}{QAM}ה+ו\u05B9", to: "{L}ת+ו\u05B9"}
 - {id: 'rule:hbo-feminine-suffix', branch: suffix, when: {pos: NOUN, feats: {Number: Sing}}, find: "{L}{QAM}+ה{ANYV}+", to: "{L}+ת{ANYV}+"}
 - {id: 'rule:hbo-feminine-suffix', branch: suffix, when: {pos: NOUN, feats: {Number: Sing}}, find: "{L}{QAM}+ה+ו\u05B9", to: "{L}+ת+ו\u05B9"}
+# A noun in -eh (מִקְנֶה, שָׂדֶה) loses it before a suffix that begins with a vowel (שָׂדִי, מִקְנֵהוּ); before -hem its -ê is written
+# with yod, as the plural's (the "apparent plural": מִקְנֵיהֶם, מַרְאֵיהֶם, מִשְׁתֵּיהֶם: JM § 96Bf, 96Ce, paradigm 20). REVIEW
+- {id: 'rule:hbo-iii-he-noun', branch: suffix, when: {pos: NOUN, feats: {Number: Sing}}, find: "{L}{SEG}ה{ANYV}+", to: "{L}{ANYV}+"}
+- {id: 'rule:hbo-iii-he-noun', branch: apparent-plural, when: {pos: NOUN, feats: {Number: Sing}}, find: "{L}{SEG}ה+ה{SEG}ם", to: "{L}\u05B5י+ה{SEG}ם"}
 # The feminine's -â gives way to the plural's -ôṯ (JM § 90; P5).
 - {id: 'rule:hbo-feminine-plural', branch: plural, when: {pos: NOUN}, find: ".{QAM}ה+ו\u05B9ת", at: end, to: ".∅+ו\u05B9ת"}
 - {id: 'rule:hbo-feminine-plural', branch: plural, when: {pos: ADJ}, find: ".{QAM}ה+ו\u05B9ת", at: end, to: ".∅+ו\u05B9ת"}
@@ -844,6 +851,7 @@ phonology:
 - {id: 'rule:hbo-construct', branch: dual, when: {pos: NOUN, feats: {Definite: Cons}}, find: "{L}{PAT}י{HIR}ם", at: end, to: "{L}\u05B5י"}
 - {id: 'rule:hbo-construct', branch: feminine, when: {pos: NOUN, feats: {Definite: Cons, Number: Sing, Gender: Fem}}, find: "{L}{QAM}ה", at: end, to: "{L}\u05B7ת"}
 # A diphthong contracts in the construct (class diphthong: בַּ֫יִת, בֵּית; תָּ֫וֶךְ, תּוֹךְ; JM § 96Af, Ag).
+- {id: 'rule:hbo-construct', branch: eh, when: {pos: NOUN, feats: {Definite: Cons, Number: Sing}}, find: "{L}{SEG}ה", at: end, to: "{L}\u05B5ה"}  # a noun in -eh: שְׂדֵה, מַעֲשֵׂה, מַטֵּה (JM § 96Bf). REVIEW
 - {id: 'rule:hbo-construct', branch: diphthong, when: {pos: NOUN, feats: {Definite: Cons}, class: diphthong}, find: "{L}\u05B7י\u05B4", to: "{L}\u05B5י"}
 - {id: 'rule:hbo-construct', branch: diphthong, when: {pos: NOUN, feats: {Definite: Cons}, class: diphthong}, find: "{L}\u05B7י\u05B0", to: "{L}\u05B5י"}
 - {id: 'rule:hbo-construct', branch: diphthong, when: {pos: NOUN, feats: {Definite: Cons}, class: diphthong}, find: "{L}\u05B8ו\u05B6", to: "{L}∅ו\u05B9\u05AB"}
