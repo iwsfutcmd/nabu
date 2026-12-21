@@ -289,7 +289,12 @@ listed by hand:
   '3', Number: Plur}}]`; S 5.2.1, 6.3.1), a noun subject's too (atlar qildi);
 - a copula's person may be left out beside its subject pronoun, for the first and second persons and the third plural
   (`beside: true`; S 4.3.3: män bay), never with the pronoun gone, never beside ul (ul ini reads "that brother");
-- a pronoun of the same part of speech, values and glosses may stand for the subject (biz, bizlär).
+- a pronoun of the same part of speech, values and glosses may stand for the subject (biz, bizlär);
+- a noun after a cardinal may be plural (`opens: {Number: Plur}` on NUM, ADR 0189, #505): "usually in the singular",
+  the plural where plurality is emphasised (Eckmann 1966 §94), which no English prompt says. toqquz at yoq, toqquz atlar
+  yoq; where it is the subject, its verb may take -lar too. Not after bir (Number=Sing, as UD has it), nor on a counting
+  word (pāra), yaš (years of age) or yaǧač (a league). Durations (qirq kün) take both. The numeral states its noun
+  (`rel: nummod`); a compound's last word does. On 2026-12-21 it added 119 variants to 117 sentences.
 
 Each variant is made by the one merge (the head's lexemes for what it leaves unmarked taken away and not found again).
 A composed sentence's accept set is its text and its variants (`nabu compose` lists them, 3,121 on 2026-12-08). The

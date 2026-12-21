@@ -254,7 +254,8 @@ What the prompt does not decide, the learner may choose (ADR 0085): the subject 
 pronoun may be left out where its verb or copula still marks one of its values (chg is pro-drop: S 4.3.3); a third
 person's -lAr may be left out on the verb or the copula (S 5.2.1, 6.3.1); a copula's person may be left out beside its
 subject pronoun (S 4.3.3: män bay), never with the pronoun gone; and a pronoun of the same values and meaning may stand
-for it (biz, bizlär). A predicate with no copula marks nothing: its subject stays. Every row is REVIEW.
+for it (biz, bizlär). A numeral's noun may take the plural, its number stressed (Eckmann 1966 §94; \`opens\`, ADR 0189),
+but not after bir, nor a counting word or a measure. A predicate with no copula marks nothing: its subject stays. Every row is REVIEW.
 
 | phrase | the variants |
 |---|---|
@@ -267,11 +268,17 @@ const VARIANTS = [
   ["copula-3pl", "*ular,nom>2:nsubj *yakhshi,dur,cop.pl", "a third person's copula"],
   ["no-copula", "*man,nom>2:nsubj *ini,nom", "no copula: nothing marked, nothing left out"],
   ["biz", "*biz,nom>2:nsubj *kat,past,pp1p", "biz or bizlär"],
+  ["numeral", "toqquz>2:nummod *at,nom>3:nsubj yoq", "a numeral's noun, singular or, its number stressed, plural (#505)"],
+  ["numeral-verb", "uch>2:nummod *kishi,nom>3:nsubj *kal,past,p3", "the verb of the plural noun with -lAr or without"],
+  ["numeral-case", "ikki>2:nummod *kitab,acc", "the plural before the case"],
+  ["numeral-one", "bir>2:nummod *at,nom", "bir is singular: no plural"],
+  ["numeral-clf", "yatti>2:nummod *para,nom", "a counting word: no plural"],
+  ["numeral-age", "ikki>2:nummod *yash,loc", "years of age: no plural"],
 ] as const;
 for (const [id, spec, why] of VARIANTS) {
   const words = parsePhrase(spec);
   const r = phraseVariants(lang.value, words, { spellings: false });
-  const shown = r.ok ? r.value.map((x) => ({ dropped: x.dropped, left: x.left, alike: x.alike, words: x.words.map((w) => ({ n: w.n, realisation: { form: w.realisation.form } })) })) : [];
+  const shown = r.ok ? r.value.map((x) => ({ dropped: x.dropped, left: x.left, alike: x.alike, ...(x.opened !== undefined && { opened: x.opened }), words: x.words.map((w) => ({ n: w.n, realisation: { form: w.realisation.form } })) })) : [];
   vectors.push({ id: `phrase-variants/chg/${id}`, op: "phrase-variants", args: { lang: "chg", words, spellings: false }, expected: r.ok ? { ok: true, value: shown } : { ok: false, error: r.error }, note: `${spec}: ${why}.` });
   const made = realisePhrase(lang.value, words, { spellings: false });
   const self = made.ok ? spelled(made.value) : "✗";
