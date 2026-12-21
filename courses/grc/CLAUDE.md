@@ -44,7 +44,7 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lex
 - Pools: main 933, closed-first 931 (`llm:claude@grc-gates-v1`), from the generator and specs in the library
   (`nabu/notes/grc/gates`: gen.py over `nabu gates` measure's targets, closed.py for the closed lexemes; its note gives
   the order). An atom no lesson or story of a track writes is no gate target (#359); `gate.missing`
-  lists the written ones the pools do not cover yet (48 after #359). A new main unit line can collide with a gate
+  lists the written ones the pools do not cover yet (47 after #339). A new main unit line can collide with a gate
   (`gate.seen` crosses tracks): rewrite the gate.
 - `nabu gates build` writes the same sandhi as data (#226): the polytonic profile's `writing.beside` says which of its
   `spell` statement's `beside` variations a word takes beside its neighbours (grave, enclitic, accented, esti, ouk,
@@ -56,7 +56,9 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lex
   token's `context: existential` (a spec word's `~existential`), which `writing.beside` writes ἔστι wherever it stands
   (CGCG 24.34 n. 1, 26.10; #339): annotate every such token, gen.py's cf03 line included when it is rerun. The movable ν is written as CGCG 1.39 has it
   and accepted both ways before a consonant (#339): a reverse line writes such a word `εἰσι[ν]`, and the builder's
-  `nu` entry is `optional`. A lemma whose form lacks a
+  `nu` entry is `optional`. A line the course elides (ἦ δ’ ὅς) takes the full form in its reverse set too. τις is
+  cited with the notation's grave (τῐ̀ς, stem τῐ̀ν) like εἰμί's forms; prosody's `grave` moves it to the new ending
+  (τινὸς, spelled τινος, or τινός where the word before calls for it; #339). A lemma whose form lacks a
   length gets a reading without it: fix the form, not the reading. A length a circumflex hides in the lemma but an
   acute shows elsewhere is marked beside it (Κῡ͂ρος, Κῡ́ρου; -ῑ͂τῐς; νύξ's stem νῠ́κτ: #337).
 

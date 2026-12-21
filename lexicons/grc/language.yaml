@@ -306,6 +306,7 @@ notation:
     shortAtEnd: "[{αι}{οι}]"
     acute: "\u0301"
     circumflex: "\u0342"
+    grave: "\u0300"
     limit: "-"
   sets:
     # C a consonant; LAB, VEL, DEN the labial, velar and dental stops (ζ with them: CGCG 1.91); STOP any stop.
@@ -432,7 +433,8 @@ phonology:  # in order, each once over the whole form
 # The accent (CGCG 24): a finite verb's is recessive (24.16-24.19), and so are comparatives (24.32); a noun's,
 # an adjective's, a pronoun's and the article's persistent (24.14, 24.21), on the ending in the genitive and dative of
 # an oxytone of the first and second declension (a circumflex: 24.22) and of a one-syllable stem (24.23); an oxytone
-# whose cited ending gave way to another takes the acute on the new one (only such a lemma: an enclitic, τις, has none).
+# whose cited ending gave way to another takes the acute on the new one; an enclitic cited with the notation's grave
+# (τῐ̀ς) the grave there.
 # A name is recessive (24.26), which shows in a σ-stem's vocative (Σώκρατες).
 - {id: 'rule:grc-accent', branch: recessive, accent: recessive, when: {pos: VERB}}
 # The aorist infinitive is accented on its second-to-last syllable (CGCG 24.18: παιδεῦσαι, μεῖναι, γενέσθαι,
@@ -461,6 +463,10 @@ phonology:  # in order, each once over the whole form
 - {id: 'rule:grc-accent', branch: oxytone, accent: oxytone, when: {ends: ᾱ́, feats: {Case: 'Acc,Dat,Gen,Nom,Voc'}}}
 - {id: 'rule:grc-accent', branch: oxytone, accent: oxytone, when: {ends: ὁ, feats: {Case: 'Acc,Dat,Gen,Nom,Voc'}}}
 - {id: 'rule:grc-accent', branch: oxytone, accent: oxytone, when: {ends: ής, feats: {Case: 'Acc,Dat,Gen,Nom,Voc'}}}
+# An enclitic cited with the notation's grave (τῐ̀ς) keeps it on its new ending, accented only where the sentence calls
+# for it (CGCG 7.24, 24.33-24.39: λόγου τινός; #339). REVIEW: the genitive plural takes the grave too, so its accented
+# spelling is τινών where editions write τινῶν: the notation has no mark for a circumflex taken only beside a word.
+- {id: 'rule:grc-accent', branch: oxytone, accent: oxytone, when: {ends: τῐ̀ς, feats: {Case: 'Acc,Dat,Gen,Nom,Voc'}}}
 - {id: 'rule:grc-accent', branch: persistent, accent: persistent, when: {feats: {Case: 'Acc,Dat,Gen,Nom,Voc'}}}
 # Contraction (CGCG 1.58-1.63, 12.15-12.17), the accent as it stood (24.12): on the first vowel, a circumflex on the
 # result; on the second, an acute; on neither, none. A stem's ᾰ with e-sounds is ᾱ, with genuine ει or ῃ ᾳ, with

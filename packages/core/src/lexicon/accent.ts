@@ -13,7 +13,9 @@
  *   second-to-last syllable it is a circumflex where that syllable is long and the last short, an
  *   acute where not; on the last it stays as it was. A form with no accent is left so.
  * - oxytone: a form with no accent takes an acute on its last syllable (an oxytone whose cited ending,
- *   the accent with it, gave way to another); a form with one is left so.
+ *   the accent with it, gave way to another); a form with one is left so. A form whose only accent is
+ *   the notation's `grave` (an enclitic's, taken only where the sentence calls for it) takes the grave
+ *   on its last syllable instead (τῐ̀ς, τῐνὸς).
  * - ultima: every accent goes, and the last syllable takes one: a circumflex where it is long, an acute
  *   where it is short (the genitive and dative of a first- or second-declension oxytone; of a
  *   monosyllabic third-declension stem).
@@ -42,6 +44,7 @@ export interface CompiledProsody {
   readonly shortAtEnd: ReadonlySet<string>;
   readonly acute: string;
   readonly circumflex: string;
+  readonly grave: string | undefined;
   readonly limit: string | undefined;
 }
 
@@ -72,6 +75,7 @@ export const compileProsody = (prosody: Prosody): Result<CompiledProsody, readon
     shortAtEnd: set("shortAtEnd", prosody.shortAtEnd),
     acute: mark("acute", prosody.acute),
     circumflex: mark("circumflex", prosody.circumflex),
+    grave: prosody.grave === undefined ? undefined : mark("grave", prosody.grave),
     limit: prosody.limit?.normalize("NFC"),
   };
   for (const d of compiled.diphthongs) if (Array.from(d).length !== 2) errors.push(`notation.prosody.diphthongs: ${JSON.stringify(d)} is not two letters`);
@@ -139,6 +143,22 @@ const accentOf = (units: readonly Unit[], n: Nucleus, p: CompiledProsody): "acut
   return undefined;
 };
 
+/** Whether a nucleus carries `mark`. */
+const hasMark = (units: readonly Unit[], n: Nucleus, mark: string): boolean =>
+  n.at.some((k) => decomposed(units[k] as Unit & { readonly kind: "letter" }).marks.includes(mark));
+
+/** A form with its `grave` taken off every nucleus and put on the last one's last letter. */
+const moveGrave = (units: readonly Unit[], nuclei: readonly Nucleus[], grave: string): readonly Unit[] => {
+  const out = [...units];
+  const put = (i: number, add: boolean): void => {
+    const { letter, marks } = decomposed(out[i] as Unit & { readonly kind: "letter" });
+    out[i] = unitsOf(`${letter}${marks.filter((m) => m !== grave).join("")}${add ? grave : ""}`)[0] as Unit;
+  };
+  for (const x of nuclei) for (const i of x.at) put(i, false);
+  put((nuclei.at(-1) as Nucleus).at.at(-1) as number, true);
+  return out;
+};
+
 /** A letter unit with its accents removed and `accent` (a mark) added, as one NFC unit. */
 const withAccent = (u: Unit & { readonly kind: "letter" }, p: CompiledProsody, accent: string | undefined): Unit => {
   const { letter, marks } = decomposed(u);
@@ -168,6 +188,8 @@ export const accentuate = (units: readonly Unit[], mode: AccentMode, p: Compiled
     type = (k === n - 2 && long[k] === true && !ultimaLong) || (k === n - 1 && long[k] === true) ? "circumflex" : "acute";
   } else if (mode === "oxytone") {
     if (nuclei.some((x) => accentOf(units, x, p) !== undefined)) return { units, changed: false };
+    const grave = p.grave;
+    if (grave !== undefined && nuclei.some((x) => hasMark(units, x, grave))) return { units: moveGrave(units, nuclei, grave), changed: true };
     k = n - 1;
     type = "acute";
   } else if (mode === "ultima" || (mode === "penult" && n === 1)) {
