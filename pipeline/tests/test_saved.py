@@ -5,9 +5,12 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import pytest
+
 from nabu.compiler import saved
 from nabu.compiler.build import Compiled
 from nabu.compiler.diagnostics import Diagnostics
+from nabu.paths import REPO
 from nabu.schema.models import CourseSource
 
 from .test_stamp import course_in
@@ -55,3 +58,23 @@ def test_nothing_is_kept_without_a_digest(tmp_path: Path) -> None:
     assert not (tmp_path / "xx.pickle").exists()
     assert not saved.is_current(tmp_path, "xx", None)
     assert not saved.is_current(tmp_path, "yy", "abc"), "none kept"
+
+
+def test_only_a_course_of_the_repository_is_read_kept(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # `nabu gates build` and the tests read a kept compile (saved.kept); a copy of a course, which
+    # a test or command may have edited, is always compiled.
+    course, _ = course_in(tmp_path)
+    assert saved.kept(course) is None, "not under courses/ of the repository"
+    calls: list[Path] = []
+
+    def load(_saved: Path, course: Path, _bundle: Path) -> None:
+        calls.append(course)
+
+    monkeypatch.setattr(saved, "load", load)
+    saved.kept(REPO / "courses" / "fa")
+    assert calls == [(REPO / "courses" / "fa").resolve()]
+    monkeypatch.setenv(saved.FRESH, "1")
+    assert saved.kept(REPO / "courses" / "fa") is None
+    assert len(calls) == 1, "NABU_FRESH_COMPILES=1 reads nothing kept"

@@ -28,8 +28,13 @@ from nabu.schema.models import LexicalSwaps
 
 from .conftest import ROOT, CoreCli, compiled_course
 
+_CHG: dict[tuple[str, str], Composed] = {}
+
 
 def _chg(core_cli: CoreCli) -> dict[tuple[str, str], Composed]:
+    """chg's sentences composed, once a worker (25 s each time): tests only read them."""
+    if _CHG:
+        return _CHG
     _diags, compiled = compiled_course(core_cli, "chg")
     assert compiled is not None and compiled.tokens is not None
     made = compose(
@@ -40,7 +45,8 @@ def _chg(core_cli: CoreCli) -> dict[tuple[str, str], Composed]:
         {},
         core_cli,
     )
-    return {(c.item, c.lexeme.removeprefix("lexeme:")): c for c in made}
+    _CHG.update({(c.item, c.lexeme.removeprefix("lexeme:")): c for c in made})
+    return _CHG
 
 
 def test_a_subject_swapped_remakes_its_verb(core_cli: CoreCli) -> None:

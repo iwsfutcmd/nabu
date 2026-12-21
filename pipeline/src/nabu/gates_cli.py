@@ -38,8 +38,13 @@ def _compile(
     course: Path, cli: CoreCli, profiles: dict[str, OrthographyProfile], mending: bool = False
 ) -> tuple[Diagnostics, Compiled]:
     from nabu.analyzers import analyzers_by_tool
-    from nabu.compiler import compile_course
+    from nabu.compiler import compile_course, saved
 
+    # The compile `pnpm bundles` kept of a course of courses/ whose inputs are unchanged, but never
+    # to mend: that one reads what was just written.
+    kept = None if mending else saved.kept(course)
+    if kept is not None:
+        return kept
     diags, compiled = compile_course(
         course, cli, profiles, analyzers_by_tool(), audio=False, mending=mending
     )

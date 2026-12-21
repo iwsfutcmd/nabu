@@ -304,6 +304,9 @@ jobs:
     # Skipped where nothing the pipeline reads changed (.github/scripts/ci-changes.sh).
     if: needs.changes.outputs.pipeline == 'true'
     runs-on: ubuntu-24.04
+    # Its pytest takes 10-20 minutes as hosts vary (2026-12-21): a hung test fails at 40, not at
+    # GitHub's 6 hours.
+    timeout-minutes: 40
     steps:
       - *checkout-full
       - *checkout-wait

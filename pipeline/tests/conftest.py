@@ -122,19 +122,10 @@ class _Times:
         self.cache.set(CACHE_KEY, times)
 
 
-#: Where `pnpm bundles` keeps each course's compile, and its bundles (compiler/saved.py).
-KEPT_COMPILES = ROOT / "pipeline" / ".compiled"
-BUNDLES = ROOT / "apps" / "web" / "public" / "bundles"
-#: Compile every course here rather than read a kept compile (CI's nightly run: an input the
-#: digest leaves out shows there).
-FRESH_COMPILES = os.environ.get("NABU_FRESH_COMPILES") == "1"
-
-
 def _compile(cli: CoreCli, course: str) -> tuple[Diagnostics, Compiled | None]:
-    if not FRESH_COMPILES:
-        kept = saved.load(KEPT_COMPILES, ROOT / "courses" / course, BUNDLES / course)
-        if kept is not None:
-            return kept
+    kept = saved.kept(ROOT / "courses" / course)
+    if kept is not None:
+        return kept
     return compile_course(ROOT / "courses" / course, cli, load_profiles(), analyzers_by_tool())
 
 
