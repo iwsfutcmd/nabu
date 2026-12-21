@@ -343,7 +343,15 @@ jobs:
       - name: uv sync (all groups but speech, tts and omnivoice; committed audio needs no speech model)
         run: uv sync --frozen --all-groups --no-group speech --no-group tts --no-group omnivoice
         working-directory: pipeline
-      - name: pytest (pytest-xdist, a worker per core; the slowest tests listed)
+      # What each test took last time (pytest's cache), so every worker starts with its share of the long
+      # tests (pipeline/tests/schedule.py). Main's runs save it; a pull request reads the newest.
+      - name: Each test's time on main's last run
+        uses: actions/cache/restore@v4
+        with:
+          path: pipeline/.pytest_cache
+          key: pytest-times-${{ github.run_id }}
+          restore-keys: pytest-times-
+      - name: pytest (pytest-xdist, a worker per core, the longest tests first; the slowest listed)
         run: pnpm --filter @nabu/pipeline test --durations=25
         env:
           # Tests that need PyCantonese, hazm or PyICU fail instead of skipping.
@@ -351,6 +359,12 @@ jobs:
           # Nightly, every course is compiled here afresh rather than read from the bundles job's
           # kept compiles: an input the digest leaves out (compiler/stamp.py) shows there.
           NABU_FRESH_COMPILES: ${{ github.event_name == 'schedule' && '1' || '' }}
+      - name: Keep each test's time for the next runs (main only)
+        if: always() && github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/cache/save@v4
+        with:
+          path: pipeline/.pytest_cache
+          key: pytest-times-${{ github.run_id }}
 
   deploy:
     name: Self-hosted instance (deploy/compose.yaml over HTTPS, smoke test)
