@@ -120,6 +120,17 @@ describe("the GitHub issue", () => {
     expect(issue.body).not.toContain("The current bundle has no");
   });
 
+  it("a gate sentence on another track is quoted with its accept set, not reported gone (#479)", () => {
+    // apc's s.cf03.31 is a gate of the closed-first track: in a unit's `gates`, and not in the main view's units.
+    const apc = loadCourse("apc", "apc-Arab/standard");
+    expect(apc.units.some((u) => (u.gates ?? []).some((g) => g.id === "s.cf03.31"))).toBe(false);
+    const s = submissionOf({ ...claim, orthography: "apc-Arab/standard" as OrthographyId, exercise: { id: "gate-produce:s.cf03.31", template: "gate-produce", item: "s.cf03.31", parts: [] }, text: "كيفك" });
+    const issue = issueOf(s, apc);
+    expect(issue.body).not.toContain("The current bundle has no");
+    expect(issue.body).toContain("Accepted answers in apc-Arab/standard");
+    expect(issue.body).toContain("كيف إنت");
+  });
+
   it("says so when the bundle no longer has the item", () => {
     const issue = issueOf(submissionOf({ ...correction, item: "s.gone" }), loadCourse("fa"));
     expect(issue.body).toContain("The current bundle has no s.gone in fa");
