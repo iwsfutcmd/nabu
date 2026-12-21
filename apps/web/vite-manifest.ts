@@ -33,9 +33,9 @@ export const lightToken = (name: string, css: string = readFileSync(TOKENS, "utf
 
 /** The icons (public/icons), as the manifest lists them; index.html links the favicon and Apple's icon. */
 const ICONS = [
-  { src: "icons/nabu.svg", sizes: "any", type: "image/svg+xml" },
-  { src: "icons/nabu-192.png", sizes: "192x192", type: "image/png" },
-  { src: "icons/nabu-512.png", sizes: "512x512", type: "image/png" },
+  { src: "icons/nabu.svg", sizes: "any", type: "image/svg+xml", purpose: "any" },
+  { src: "icons/nabu-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
+  { src: "icons/nabu-512.png", sizes: "512x512", type: "image/png", purpose: "any" },
   // The whole square is background: each platform cuts its own shape from it.
   { src: "icons/nabu-maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
 ] as const;
@@ -55,6 +55,7 @@ export const webManifest = async (): Promise<Record<string, unknown>> => {
     display: "standalone",
     background_color: page,
     theme_color: page,
+    categories: ["education"],
     icons: ICONS,
   };
 };
