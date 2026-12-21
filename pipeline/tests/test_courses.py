@@ -108,6 +108,11 @@ EXPECTED_WARNINGS = {
         # two short of their own sentences. Listed on #66.
         # Allomorphs #388 stated (כָּמוֹהוּ, שְׁמַרְתִּ֫יו, the hollow perfect's -tem): no gate
         # sentence asks them yet (#242).
+        # The imperfect's -ehā and -ēm (#523: וַיֶּאֱהָבֶהָ, וַיִּתְּנֵם): no lesson writes them yet (#242).
+        ("gate.missing", "lexeme:sfx-3fs|form=ـֶהָ֤ (closed-first)"),
+        ("gate.missing", "lexeme:sfx-3fs|form=ـֶהָ֤ (main)"),
+        ("gate.missing", "lexeme:sfx-3mp|form=ـֵם (closed-first)"),
+        ("gate.missing", "lexeme:sfx-3mp|form=ـֵם (main)"),
         ("gate.missing", "lexeme:kemo|form=כָמוֹ (closed-first)"),
         ("gate.missing", "lexeme:kemo|form=כָמוֹ (main)"),
         ("gate.missing", "lexeme:perf-1cs|form=תִי (main)"),
