@@ -813,3 +813,22 @@ Each fix is tied to the Codex; every one REVIEW.
   -hem after -ēy and -hā (now also after a verb's -û: רָאוּהָ Song 6:9, יֹאכְלוּהָ Lev 6:9, עִזְבוּהָ Jer 51:9) have
   hosts on both tracks.
 - **Not yet:** a III-he noun with other suffixes (שָׂדֶה: שָׂדֵהוּ, שָׂדָהּ, שָׂדְךָ, JM paradigm 20) is not modelled: #512.
+
+## Verbs before an object suffix (#523, #513, #495; 2026-12-21)
+
+Checked against every suffixed verb of the Codex whose lexeme the lexicon has (2,753 words, by the morphology of
+OpenScriptures' WLC): the rules gave 562 as the Codex writes them, and now give 1,047. Every one REVIEW.
+
+- **The suffixes choose the suffixed stem alike:** -āh/-ehā, -ām/-ēm and -ānû/-ēnû now `selects` it as -ô and -anî did
+  (לְקָחָהּ Dt 20:7, נְתָנָם 1 Sm 14:10); -ḵā takes the perfect's (נְתָנְךָ 1 Sm 24:11, its kaf without dagesh).
+- **The imperfect's forms:** -ēm (וַיִּתְּנֵם); the 3fs is -ehā after a full vowel, an alef or a III-he verb (וַיֶּאֱהָבֶהָ Gn 24:67,
+  וַיִּקָּחֶהָ, וַיַּעֲשֶׂהָ) and -āh after a reduced one (וַיִּתְּנָהּ, וַיִּלְכְּדָהּ), where -ehā stands free (וַיִּזְכְּרֶהָ; JM § 61f).
+- **The perfect's second vowel**, open before -û, -ô or -ḵā, is long (`pretonic/lengthening`: שְׁלָחוֹ, עֲזָבוּנִי, שְׁמָרוּהוּ; JM § 62).
+- **Stems added before a suffix:** I-nun (וַיִּתְּנֵהוּ, וַיִּקָּחֵהוּ, וַיִּשָּׂאֵהוּ), I-yod, I-alef (יֹאכְלֵם) and hollow qal, I-yod hiphil
+  (תּוֹשִׁיעֵנוּ); the yod of a wayyiqtol whose prefix reduces is not doubled (וַיְמִיתֵהוּ; JM § 18m).
+- **Plurals in -û:** a I-ayin III-he imperfect is יַעֲשׂוּ, יַעֲשׂוּהָ (Mic 2:1). An a-verb keeps ā before a suffix: תִשְׁמָעוּהָ (Jer
+  13:17), שְׁמָעוּנִי (Gn 23:8); an o-verb's imperative and אָכַל's keep theirs (עִזְבוּהָ, אִכְלוּהָ). The gates s.09.106 and
+  s.cv08.111, deduced for #501 as תִּשְׁמְעוּהָ and שִׁמְעוּהָ, are corrected.
+- **Pause:** אָמַר's yiqtol keeps ē in its t- forms (תֹּאמֵר 1 Kgs 5:20, Pr 1:21) beside יֹאמַר (Is 10:8); an infinitive has no
+  dagesh lene before -éḵā (לְהָרְגֶךָ Gn 27:42, עָבְדֶךָ Job 39:9; שָׁכְבְּךָ out of pause).
+- **Not the rules':** two irregular forms found once, שִׂימָהּ and יְשִׂימָם.

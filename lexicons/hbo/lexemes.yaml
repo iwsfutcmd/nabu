@@ -1685,6 +1685,7 @@ lexemes:
   pos: PRON
   'on': {at: after, complete: true}
   feats: {Number: Plur, Person: '1', PronType: Prs}
+  selects: [impf-s, inf-s, ptc-s, impv-s, perf-s]  # a verb's stem before a suffix that begins with a vowel where its conjugation has one, else the conjugation's own (JM § 61-62)
   gloss: {en: 'our; us (the suffix -ēnû, -nû)'}
   allomorphs:
   - {form: "ـ\u05B4ינ\u05A4ו\u05BC", after: {class: construct-i, feats: {Number: Sing}}, spelled: {hbo-Hebr/tiberian: [ינו]}}  # אָבִינוּ (JM § 98, nos. 1-2).
@@ -1692,6 +1693,8 @@ lexemes:
   - {form: "ـ\u05B5ינ\u05A4ו\u05BC", after: {pos: NOUN, feats: {Number: 'Dual,Plur'}}}  # the plural noun's own series (JM § 94, P1: דְּבָרֶיךָ)
   - {form: "ـ\u05B5ינ\u05A4ו\u05BC", after: {class: plural-only}}  # a noun plural of itself, as God (אֱלֹהֶיךָ)
   - {form: "ـ\u05B8\u05ABנו\u05BC", after: {class: light-prep}}  # לָנוּ (JM § 103b)
+  - {form: "ـ\u05B8\u05ABנו\u05BC", after: {pos: VERB, endsIn: "{CLOSE}", with: ['lexeme:perf-3ms']}}  # the perfect's -ānû: שְׁלָחָנוּ, נְתָנָנוּ (JM § 61d)
+  - {form: "ـ\u05B8\u05ABנו\u05BC", after: {pos: VERB, endsIn: "א", with: ['lexeme:perf-3ms']}}  # the same after a quiescent alef: בְּרָאָנוּ (Mal 2:10; JM § 78)
   - {form: "ـ\u05B5\u05ABנו\u05BC", after: {endsIn: "{CLOSE}"}}  # after a bare final consonant: the singular noun's series, its vowel on the carrier (JM P1, pp. 618-619)
   - {form: "ـ\u05B5\u05ABנו\u05BC", after: {pos: NOUN, endsIn: "{L}{QAM}+?ה"}}  # after a feminine's -â, which is -āṯ- before it (rule:hbo-feminine-suffix: רָעָתָם; JM § 94, P5; REVIEW)
   - {form: "ـ\u05B5\u05ABנו\u05BC", after: {endsIn: "{CLOSE}{SDOT}"}}  # REVIEW: the same after a final שׁ or שׂ
@@ -1708,6 +1711,7 @@ lexemes:
   - {form: "ـ\u05B7נ\u05B4\u05A4י", after: {pos: VERB, endsIn: "{CLOSE}", with: ['lexeme:perf-3ms']}, spelled: {hbo-Hebr/tiberian: [ני]}}  # the perfect's -anî after a consonant (JM § 61d, P2)
   - {form: "ـ\u05B7נ\u05B4\u05A4י", after: {pos: VERB, endsIn: "א", with: ['lexeme:perf-3ms']}, spelled: {hbo-Hebr/tiberian: [ני]}}  # the same after a quiescent alef (JM § 78: הִשִּׁיאַנִי)
   - {form: "ـ\u05B5נ\u05B4\u05A4י", after: {pos: VERB, endsIn: "{CLOSE}", feats: {VerbForm: Fin}}, spelled: {hbo-Hebr/tiberian: [ני]}}  # the imperfect's and the imperative's -ēnî (JM § 61d, P2)
+  - {form: "ـ\u05B5נ\u05B4\u05A4י", after: {pos: VERB, endsIn: "{CLOSE}{SDOT}", feats: {VerbForm: Fin}, notWith: ['lexeme:perf-3ms']}, spelled: {hbo-Hebr/tiberian: [ני]}}  # the same after a final שׁ or שׂ: עָשֵׂנִי. REVIEW
   - {form: "ـ\u05B5נ\u05B4\u05A4י", after: {pos: VERB, endsIn: "א", feats: {VerbForm: Fin}}, spelled: {hbo-Hebr/tiberian: [ני]}}  # the same after a quiescent alef (JM § 78: הִשִּׁיאַנִי)
   - {form: "ـ\u05B7י", after: {class: plural-series}}  # אֵלַי (the plural noun's series: JM § 103m, P1)
   - {form: "ـ\u05B7י", after: {pos: NOUN, feats: {Number: 'Dual,Plur'}}}  # the plural noun's own series (JM § 94, P1: דְּבָרֶיךָ)
@@ -1764,7 +1768,7 @@ lexemes:
   pos: PRON
   'on': {at: after, complete: true}
   feats: {Gender: Masc, Number: Sing, Person: '2', PronType: Prs}
-  selects: [inf-s, ptc-s, impf-c]  # the infinitive's and participle's stem before a suffix where they have one, else the conjugation's own (JM § 61-62); the imperfect keeps its own before -ḵā (rule:hbo-heavy-suffix)
+  selects: [inf-s, ptc-s, impf-c, perf-s]  # the infinitive's, participle's and perfect's stem before a suffix where they have one (נְתָנְךָ), else the conjugation's own (JM § 61-62); the imperfect keeps its own before -ḵā (rule:hbo-heavy-suffix)
   gloss: {en: 'your; you (said to a man: the suffix -ḵā)'}
   allomorphs:
   - {form: "ـ\u05B0ך\u05B8", after: {with: ['lexeme:energic']}}  # after the energic nun, which goes into it: -ekkā (rule:hbo-energic; JM § 61f)
@@ -1783,12 +1787,21 @@ lexemes:
   pos: PRON
   'on': {at: after, complete: true}
   feats: {Gender: Fem, Number: Sing, Person: '3', PronType: Prs}
+  selects: [impf-s, inf-s, ptc-s, impv-s, perf-s]  # a verb's stem before a suffix that begins with a vowel where its conjugation has one, else the conjugation's own (JM § 61-62)
   gloss: {en: 'her; it (f.) (the suffix -āh, -hā)'}
   allomorphs:
   - {form: "ـ\u05B6יה\u05B8\u05A4", after: {class: plural-series}}  # עָלֶיהָ (the plural noun's series: JM § 103m, P1)
   - {form: "ـ\u05B6יה\u05B8\u05A4", after: {pos: NOUN, feats: {Number: 'Dual,Plur'}}}  # the plural noun's own series (JM § 94, P1: דְּבָרֶיךָ)
   - {form: "ـ\u05B6יה\u05B8\u05A4", after: {class: plural-only}}  # a noun plural of itself, as God (אֱלֹהֶיךָ)
   - {form: "ـ\u05B8ה\u05BC", after: {class: light-prep}}  # לָהּ, בָּהּ (JM § 103b)
+  - {form: "ـ\u05B8ה\u05BC", after: {pos: VERB, endsIn: "א", with: ['lexeme:perf-3ms']}}  # the same after a quiescent alef: מְצָאָהּ (JM § 78)
+  - {form: "ـ\u05B6ה\u05B8\u05A4", after: {pos: VERB, endsIn: "+{L}{SHVND}{CLOSE}", feats: {VerbForm: Fin}, notWith: ['lexeme:perf-3ms']}, spelled: {hbo-Hebr/tiberian: [ה]}}  # a III-he imperfect's -ehā, its he gone: וַיַּשְׁקֶהָ (JM § 79k). REVIEW
+  - {form: "ـ\u05B6ה\u05B8\u05A4", after: {pos: VERB, endsIn: "+{L}{HPA}{CLOSE}", feats: {VerbForm: Fin}, notWith: ['lexeme:perf-3ms']}, spelled: {hbo-Hebr/tiberian: [ה]}}  # the same of a I-guttural: וַיַּעֲשֶׂהָ. REVIEW
+  - {form: "ـ\u05B8ה\u05BC", after: {pos: VERB, endsIn: "{L}{SHV}{CLOSE}", feats: {VerbForm: Fin}, notWith: ['lexeme:perf-3ms']}}  # the imperfect's -āh after a reduced vowel: וַיִּתְּנָהּ, וַיִּלְכְּדָהּ (18 of the Codex's 24; JM § 61f). REVIEW
+  - {form: "ـ\u05B6ה\u05B8\u05A4", after: {pos: VERB, endsIn: "{L}{SHV}{CLOSE}", feats: {VerbForm: Fin}, notWith: ['lexeme:perf-3ms']}, spelled: {hbo-Hebr/tiberian: [ה]}, free: true}  # beside it -ehā: וַיִּזְכְּרֶהָ, וַיַּחְשְׁבֶהָ (JM § 61f). REVIEW
+  - {form: "ـ\u05B6ה\u05B8\u05A4", after: {pos: VERB, endsIn: "{CLOSE}", feats: {VerbForm: Fin}, notWith: ['lexeme:perf-3ms']}, spelled: {hbo-Hebr/tiberian: [ה]}}  # the imperfect's -ehā after a full vowel: וַיֶּאֱהָבֶהָ (Gn 24:67), וַיִּקָּחֶהָ (JM § 61f). REVIEW
+  - {form: "ـ\u05B6ה\u05B8\u05A4", after: {pos: VERB, endsIn: "{CLOSE}{SDOT}", feats: {VerbForm: Fin}, notWith: ['lexeme:perf-3ms']}, spelled: {hbo-Hebr/tiberian: [ה]}}  # the same after a final שׁ or שׂ: וַיַּעֲשֶׂהָ (Jer 18:4). REVIEW
+  - {form: "ـ\u05B6ה\u05B8\u05A4", after: {pos: VERB, endsIn: "א", feats: {VerbForm: Fin}}, spelled: {hbo-Hebr/tiberian: [ה]}}  # the same after a quiescent alef: וַיִּקְרָאֶהָ (JM § 78). REVIEW
   - {form: "ـ\u05B8ה\u05BC", after: {endsIn: "{CLOSE}"}}  # after a bare final consonant: the singular noun's series, its vowel on the carrier (JM P1, pp. 618-619)
   - {form: "ـ\u05B8ה\u05BC", after: {pos: NOUN, endsIn: "{L}{QAM}+?ה"}}  # after a feminine's -â, which is -āṯ- before it (rule:hbo-feminine-suffix: רָעָתָם; JM § 94, P5; REVIEW)
   - {form: "ـ\u05B8ה\u05BC", after: {endsIn: "{CLOSE}{SDOT}"}}  # REVIEW: the same after a final שׁ or שׂ
@@ -1799,6 +1812,7 @@ lexemes:
   pos: PRON
   'on': {at: after, complete: true}
   feats: {Gender: Masc, Number: Plur, Person: '3', PronType: Prs}
+  selects: [impf-s, inf-s, ptc-s, impv-s, perf-s]  # a verb's stem before a suffix that begins with a vowel where its conjugation has one, else the conjugation's own (JM § 61-62)
   gloss: {en: 'their; them (the suffix -ām, -hem)'}
   allomorphs:
   - {form: "ـ\u05B5יה\u05B6ם", after: {class: plural-series}}  # אֲלֵיהֶם (the plural noun's series: JM § 103m, P1)
@@ -1807,6 +1821,10 @@ lexemes:
   - {form: "ـ\u05B8ם", after: {class: light-prep, with: ['lexeme:et']}}  # אֹתָם (JM § 103k)
   - {form: "ـ\u05B8ם", after: {class: light-prep, with: ['lexeme:be']}}  # בָּם, the course's (beside בָּהֶם: JM § 103b)
   - {form: "ـ\u05B8ה\u05B6ם", after: {class: light-prep}}  # לָהֶם (JM § 103b)
+  - {form: "ـ\u05B8ם", after: {pos: VERB, endsIn: "א", with: ['lexeme:perf-3ms']}}  # the same after a quiescent alef: בְּרָאָם (JM § 78)
+  - {form: "ـ\u05B5ם", after: {pos: VERB, endsIn: "{CLOSE}", feats: {VerbForm: Fin}, notWith: ['lexeme:perf-3ms']}}  # the imperfect's and the imperative's -ēm: וַיִּתְּנֵם, כָּתְבֵם (JM § 61d, P2)
+  - {form: "ـ\u05B5ם", after: {pos: VERB, endsIn: "{CLOSE}{SDOT}", feats: {VerbForm: Fin}, notWith: ['lexeme:perf-3ms']}}  # the same after a final שׁ or שׂ: יַעֲשֵׂם, וַיִּתְפְּשֵׂם. REVIEW
+  - {form: "ـ\u05B5ם", after: {pos: VERB, endsIn: "א", feats: {VerbForm: Fin}}}  # the same after a quiescent alef: וַיִּמְצָאֵם (JM § 78)
   - {form: "ـ\u05B8ם", after: {endsIn: "{CLOSE}"}}  # after a bare final consonant: the singular noun's series, its vowel on the carrier (JM P1, pp. 618-619)
   - {form: "ـ\u05B8ם", after: {pos: NOUN, endsIn: "{L}{QAM}+?ה"}}  # after a feminine's -â, which is -āṯ- before it (rule:hbo-feminine-suffix: רָעָתָם; JM § 94, P5; REVIEW)
   - {form: "ـ\u05B8ם", after: {endsIn: "{CLOSE}{SDOT}"}}  # REVIEW: the same after a final שׁ or שׂ
@@ -1824,6 +1842,7 @@ lexemes:
   - {form: "ـו\u05B9", after: {pos: VERB, endsIn: "{CLOSE}", with: ['lexeme:perf-3ms']}, spelled: {hbo-Hebr/tiberian: [ו]}}  # the perfect's -ô (JM § 61d)
   - {form: "ـו\u05B9", after: {pos: VERB, endsIn: "א", with: ['lexeme:perf-3ms']}, spelled: {hbo-Hebr/tiberian: [ו]}}  # the same after a quiescent alef (JM § 78: הִשִּׁיאַנִי)
   - {form: "ـ\u05B5ה\u05A4ו\u05BC", after: {pos: VERB, endsIn: "{CLOSE}", feats: {VerbForm: Fin}}, spelled: {hbo-Hebr/tiberian: [הו]}}  # the imperfect's and the imperative's -ēhû (JM § 61d, P2)
+  - {form: "ـ\u05B5ה\u05A4ו\u05BC", after: {pos: VERB, endsIn: "{CLOSE}{SDOT}", feats: {VerbForm: Fin}, notWith: ['lexeme:perf-3ms']}, spelled: {hbo-Hebr/tiberian: [הו]}}  # the same after a final שׁ or שׂ: וַיַּעֲשֵׂהוּ (2 Chr 24:14). REVIEW
   - {form: "ـ\u05B5ה\u05A4ו\u05BC", after: {pos: VERB, endsIn: "א", feats: {VerbForm: Fin}}, spelled: {hbo-Hebr/tiberian: [הו]}}  # the same after a quiescent alef (JM § 78: הִשִּׁיאַנִי)
   - {form: "ـ\u05B8\u05ABיו", after: {class: plural-series}}  # אֵלָיו, עָלָיו (the plural noun's series: JM § 103m, P1)
   - {form: "ـ\u05B8\u05ABיו", after: {pos: NOUN, feats: {Number: 'Dual,Plur'}}}  # the plural noun's own series (JM § 94, P1: דְּבָרֶיךָ)
