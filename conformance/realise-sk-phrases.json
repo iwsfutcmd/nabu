@@ -271,10 +271,7 @@
       "lexemes": [
        {
         "lexeme": "lexeme:ono",
-        "base": true,
-        "feats": {
-         "Number": "Sing"
-        }
+        "base": true
        },
        {
         "lexeme": "lexeme:nom"
@@ -325,7 +322,7 @@
      }
     ]
    },
-   "note": "*ono@Number=Sing,nom>2:nsubj *byť,pres,1sg."
+   "note": "*ono,nom>2:nsubj *byť,pres,1sg."
   },
   {
    "id": "realise/sk/phrase/byt/my",
@@ -1180,10 +1177,7 @@
       "lexemes": [
        {
         "lexeme": "lexeme:ono",
-        "base": true,
-        "feats": {
-         "Number": "Sing"
-        }
+        "base": true
        },
        {
         "lexeme": "lexeme:nom"
@@ -1234,7 +1228,7 @@
      }
     ]
    },
-   "note": "*ono@Number=Sing,nom>2:nsubj *robiť,pres,1sg."
+   "note": "*ono,nom>2:nsubj *robiť,pres,1sg."
   },
   {
    "id": "realise/sk/phrase/robit/my",
@@ -2119,10 +2113,7 @@
       "lexemes": [
        {
         "lexeme": "lexeme:ono",
-        "base": true,
-        "feats": {
-         "Number": "Sing"
-        }
+        "base": true
        },
        {
         "lexeme": "lexeme:nom"
@@ -2170,7 +2161,7 @@
      }
     ]
    },
-   "note": "*ono@Number=Sing,nom>2:nsubj *robiť,pst.m."
+   "note": "*ono,nom>2:nsubj *robiť,pst.m."
   },
   {
    "id": "realise/sk/phrase/past/my",
@@ -3074,10 +3065,7 @@
       "lexemes": [
        {
         "lexeme": "lexeme:ono",
-        "base": true,
-        "feats": {
-         "Number": "Sing"
-        }
+        "base": true
        },
        {
         "lexeme": "lexeme:nom"
@@ -3125,7 +3113,7 @@
      }
     ]
    },
-   "note": "*ono@Number=Sing,nom>2:nsubj *robiť,pst.f."
+   "note": "*ono,nom>2:nsubj *robiť,pst.f."
   },
   {
    "id": "realise/sk/phrase/past-f/my",
@@ -9980,6 +9968,394 @@
     ]
    },
    "note": "*ty,nom>2:nsubj *byť,pres,2sg *brat,nom.sg>2:xcomp: ty si brat: vy remakes bratia, a polite vy keeps brat."
+  },
+  {
+   "id": "phrase-swaps/sk/on-tu",
+   "op": "phrase-swaps",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:on",
+        "base": true,
+        "feats": {
+         "Number": "Sing",
+         "Animacy": "Anim"
+        }
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:byť",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:3sg"
+       }
+      ]
+     }
+    ],
+    "n": 1,
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "lexeme": "lexeme:ja",
+      "words": [
+       {
+        "n": 1,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "ja"
+        }
+       },
+       {
+        "n": 2,
+        "added": [
+         "lexeme:1sg"
+        ],
+        "removed": [
+         "lexeme:3sg"
+        ],
+        "realisation": {
+         "form": "som"
+        }
+       }
+      ]
+     },
+     {
+      "lexeme": "lexeme:my",
+      "words": [
+       {
+        "n": 1,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "my"
+        }
+       },
+       {
+        "n": 2,
+        "added": [
+         "lexeme:1pl"
+        ],
+        "removed": [
+         "lexeme:3sg"
+        ],
+        "realisation": {
+         "form": "sme"
+        }
+       }
+      ]
+     },
+     {
+      "lexeme": "lexeme:ona",
+      "words": [
+       {
+        "n": 1,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "ona"
+        }
+       },
+       {
+        "n": 2,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "je"
+        }
+       }
+      ]
+     },
+     {
+      "lexeme": "lexeme:ono",
+      "words": [
+       {
+        "n": 1,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "ono"
+        }
+       },
+       {
+        "n": 2,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "je"
+        }
+       }
+      ]
+     },
+     {
+      "lexeme": "lexeme:ty",
+      "words": [
+       {
+        "n": 1,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "ty"
+        }
+       },
+       {
+        "n": 2,
+        "added": [
+         "lexeme:2sg"
+        ],
+        "removed": [
+         "lexeme:3sg"
+        ],
+        "realisation": {
+         "form": "si"
+        }
+       }
+      ]
+     },
+     {
+      "lexeme": "lexeme:vy",
+      "words": [
+       {
+        "n": 1,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "vy"
+        }
+       },
+       {
+        "n": 2,
+        "added": [
+         "lexeme:2pl"
+        ],
+        "removed": [
+         "lexeme:3sg"
+        ],
+        "realisation": {
+         "form": "ste"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "note": "*on@Number=Sing;Animacy=Anim,nom>2:nsubj *byť,pres,3sg: on je: ja, ty, my and vy choose no number or animacy, so on's stay behind (#509)."
+  },
+  {
+   "id": "phrase-swaps/sk/oni-tu",
+   "op": "phrase-swaps",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:on",
+        "base": true,
+        "feats": {
+         "Number": "Plur",
+         "Animacy": "Anim"
+        }
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:byť",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:3pl"
+       }
+      ]
+     }
+    ],
+    "n": 1,
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "lexeme": "lexeme:ja",
+      "words": [
+       {
+        "n": 1,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "ja"
+        }
+       },
+       {
+        "n": 2,
+        "added": [
+         "lexeme:1sg"
+        ],
+        "removed": [
+         "lexeme:3pl"
+        ],
+        "realisation": {
+         "form": "som"
+        }
+       }
+      ]
+     },
+     {
+      "lexeme": "lexeme:my",
+      "words": [
+       {
+        "n": 1,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "my"
+        }
+       },
+       {
+        "n": 2,
+        "added": [
+         "lexeme:1pl"
+        ],
+        "removed": [
+         "lexeme:3pl"
+        ],
+        "realisation": {
+         "form": "sme"
+        }
+       }
+      ]
+     },
+     {
+      "lexeme": "lexeme:ona",
+      "words": [
+       {
+        "n": 1,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "ony"
+        }
+       },
+       {
+        "n": 2,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "sú"
+        }
+       }
+      ]
+     },
+     {
+      "lexeme": "lexeme:ono",
+      "words": [
+       {
+        "n": 1,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "ono"
+        }
+       },
+       {
+        "n": 2,
+        "added": [
+         "lexeme:3sg"
+        ],
+        "removed": [
+         "lexeme:3pl"
+        ],
+        "realisation": {
+         "form": "je"
+        }
+       }
+      ]
+     },
+     {
+      "lexeme": "lexeme:ty",
+      "words": [
+       {
+        "n": 1,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "ty"
+        }
+       },
+       {
+        "n": 2,
+        "added": [
+         "lexeme:2sg"
+        ],
+        "removed": [
+         "lexeme:3pl"
+        ],
+        "realisation": {
+         "form": "si"
+        }
+       }
+      ]
+     },
+     {
+      "lexeme": "lexeme:vy",
+      "words": [
+       {
+        "n": 1,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "vy"
+        }
+       },
+       {
+        "n": 2,
+        "added": [
+         "lexeme:2pl"
+        ],
+        "removed": [
+         "lexeme:3pl"
+        ],
+        "realisation": {
+         "form": "ste"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "note": "*on@Number=Plur;Animacy=Anim,nom>2:nsubj *byť,pres,3pl: oni sú: ona chooses its number too, so it is ony."
   },
   {
    "id": "realise/sk/phrase/auxiliary/ja-som-bola",

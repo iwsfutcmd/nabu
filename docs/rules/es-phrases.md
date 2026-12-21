@@ -166,6 +166,7 @@ se: a lexeme that merges onto a verb, `on`), though nos stores the values nosotr
 is made again (#318): a noun or an adjective said of the subject (`xcomp` of ser or estar, stated on its token) takes
 its new number, and its article or possessive with it, but a group noun (class `group`: familia, gente, pueblo, club)
 keeps its own (the owner on #453, 2026-12-20). Its gender stays as written: es's pronouns store none (#465).
+A value a token chose is kept only where the new lexeme `chooses` it too (#478): *nosotros* with Number=Plur gives *yo soy*.
 
 | phrase | swapped |
 |---|---|
@@ -175,3 +176,5 @@ keeps its own (the owner on #453, 2026-12-20). Its gender stays as written: es's
 | <bdi lang="es-Latn-CU">yo soy mi hermano</bdi>: a noun said of the subject, and its possessive | <bdi lang="es-Latn-CU">ellos son mis hermanos</bdi><br><bdi lang="es-Latn-CU">nosotros somos mis hermanos</bdi><br><bdi lang="es-Latn-CU">tú eres mi hermano</bdi><br><bdi lang="es-Latn-CU">usted es mi hermano</bdi><br><bdi lang="es-Latn-CU">ustedes son mis hermanos</bdi><br><bdi lang="es-Latn-CU">él es mi hermano</bdi> |
 | <bdi lang="es-Latn-CU">yo soy el último</bdi>: el último: the article on an adjective | <bdi lang="es-Latn-CU">ellos son los últimos</bdi><br><bdi lang="es-Latn-CU">nosotros somos los últimos</bdi><br><bdi lang="es-Latn-CU">tú eres el último</bdi><br><bdi lang="es-Latn-CU">usted es el último</bdi><br><bdi lang="es-Latn-CU">ustedes son los últimos</bdi><br><bdi lang="es-Latn-CU">él es el último</bdi> |
 | <bdi lang="es-Latn-CU">yo soy mi familia</bdi>: a group noun keeps its own number | <bdi lang="es-Latn-CU">ellos son mi familia</bdi><br><bdi lang="es-Latn-CU">nosotros somos mi familia</bdi><br><bdi lang="es-Latn-CU">tú eres mi familia</bdi><br><bdi lang="es-Latn-CU">usted es mi familia</bdi><br><bdi lang="es-Latn-CU">ustedes son mi familia</bdi><br><bdi lang="es-Latn-CU">él es mi familia</bdi> |
+| <bdi lang="es-Latn-CU">nosotros somos hermanos</bdi>: a value the token chose of what its lexeme has is not the new one's (#478) | <bdi lang="es-Latn-CU">ellos son hermanos</bdi><br><bdi lang="es-Latn-CU">tú eres hermano</bdi><br><bdi lang="es-Latn-CU">usted es hermano</bdi><br><bdi lang="es-Latn-CU">ustedes son hermanos</bdi><br><bdi lang="es-Latn-CU">yo soy hermano</bdi><br><bdi lang="es-Latn-CU">él es hermano</bdi> |
+| <bdi lang="es-Latn-CU">nosotros comíamos</bdi>: the imperfect: yo, él and usted take sg.verb (comía) | <bdi lang="es-Latn-CU">ellos comían</bdi><br><bdi lang="es-Latn-CU">tú comías</bdi><br><bdi lang="es-Latn-CU">usted comía</bdi><br><bdi lang="es-Latn-CU">ustedes comían</bdi><br><bdi lang="es-Latn-CU">yo comía</bdi><br><bdi lang="es-Latn-CU">él comía</bdi> |

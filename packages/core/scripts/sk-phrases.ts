@@ -81,7 +81,7 @@ const SUBJECTS = [
   ["*ty,nom", "ty", "you (one, familiar)"],
   ["*on@Number=Sing;Animacy=Anim,nom", "on", "he"],
   ["*ona@Number=Sing,nom", "ona", "she"],
-  ["*ono@Number=Sing,nom", "ono", "it"],
+  ["*ono,nom", "ono", "it"],
   ["*my,nom", "my", "we"],
   ["*vy,nom", "vy", "you (several, or polite)"],
   ["*ona@Number=Plur,nom", "ony", "they (women, or things)"],
@@ -233,6 +233,8 @@ const SWAPPED = [
   ["ja-brat", "*ja,nom>2:nsubj *byť,pres,1sg *brat,nom.sg>2:xcomp", "ja som brat: the noun takes the new subject's number"],
   ["ja-rodina", "*ja,nom>2:nsubj *byť,pres,1sg *rodina,nom.sg>2:xcomp", "ja som rodina: a group noun keeps its own"],
   ["ty-brat", "*ty,nom>2:nsubj *byť,pres,2sg *brat,nom.sg>2:xcomp", "ty si brat: vy remakes bratia, a polite vy keeps brat"],
+  ["on-tu", "*on@Number=Sing;Animacy=Anim,nom>2:nsubj *byť,pres,3sg", "on je: ja, ty, my and vy choose no number or animacy, so on's stay behind (#509)"],
+  ["oni-tu", "*on@Number=Plur;Animacy=Anim,nom>2:nsubj *byť,pres,3pl", "oni sú: ona chooses its number too, so it is ony"],
 ] as const;
 const swaps = (id: string, spec: string, why: string): string => {
   const words = parsePhrase(spec);

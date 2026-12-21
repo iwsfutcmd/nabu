@@ -1066,7 +1066,8 @@ export const swapsAt = (lang: CompiledLanguage, words: readonly PhraseWord[], n:
       ...(other.chooses ?? []).filter((f) => read.has(f) && base.feats?.[f] === undefined).flatMap((f) => (lang.declared.features?.[f] ?? []).map((v) => ({ [f]: v }))),
     ];
     for (const chosen of choices) {
-      const put = { ...base, lexeme: id, ...(chosen !== undefined && { feats: { ...base.feats, ...chosen } }) };
+      const kept = putIn(lang, base, entry, other);
+      const put = chosen === undefined ? kept : { ...kept, feats: { ...kept.feats, ...chosen } };
       const swapped = words.map((w) => (w.n === n ? { ...w, lexemes: w.lexemes.map((l) => (l === base ? put : l)) } : w));
       const r = realisePhrase(lang, swapped, options, new Map(), true);
       if (!r.ok) continue;
@@ -1083,6 +1084,19 @@ export const swapsAt = (lang: CompiledLanguage, words: readonly PhraseWord[], n:
     }
   }
   return ok(out);
+};
+
+/**
+ * `base` with `other` in its lexeme's place (#478, #509). A value the token chose of what either lexeme has or
+ * `chooses` is that lexeme's: it stays only where `other` chooses it too (sk on's Animacy is not ja's; es nosotros'
+ * Number is not yo's). One neither states (a demonstrative's gender) is the token's, and stays.
+ */
+const putIn = (lang: CompiledLanguage, base: WrittenLexeme, entry: Lexeme, other: Lexeme): WrittenLexeme => {
+  const { feats, ...rest } = base;
+  if (feats === undefined) return { ...rest, lexeme: other.id };
+  const states = (l: Lexeme, f: string): boolean => (l.chooses ?? []).includes(f) || (lang.own.get(l.id) ?? l.feats ?? {})[f] !== undefined;
+  const kept = Object.entries(feats).filter(([f]) => (other.chooses ?? []).includes(f) || (!states(entry, f) && !states(other, f)));
+  return { ...rest, lexeme: other.id, ...(kept.length > 0 && { feats: Object.fromEntries(kept) }) };
 };
 
 /**
@@ -1115,7 +1129,7 @@ export const putsAt = (lang: CompiledLanguage, words: readonly PhraseWord[], n: 
   for (const id of [...new Set(lexemes.map(lexemeId))]) {
     const other = lang.lexemes.get(id);
     if (other === undefined || id === entry.id || elsewhere.has(id) || phrase(id) || other.pos !== entry.pos || ownOf(other) !== ownOf(entry) || glossOf(other) === glossOf(entry)) continue;
-    const put = { ...base, lexeme: id };
+    const put = putIn(lang, base, entry, other);
     const swapped = words.map((w) => (w.n === n ? { ...w, lexemes: w.lexemes.map((l) => (l === base ? put : l)) } : w));
     // Grammatical valency (ADR 0186): a swap that breaks a frame is not made; one that only makes little sense is marked.
     const found = swapFindings(lang, words, swapped);

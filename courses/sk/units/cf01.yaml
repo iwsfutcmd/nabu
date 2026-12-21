@@ -156,8 +156,8 @@ sentences:
   forms:
     sk-Latn/standard:
       text: On je brat.
-      tokens: [{surface: 'On', lexemes: [{lexeme: 'on', base: true, feats: {Number: Sing, Animacy: Anim}}, {lexeme: nom}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: brat,
-          lexemes: [{lexeme: brat, base: true}, {lexeme: nom.sg}]}]
+      tokens: [{surface: 'On', lexemes: [{lexeme: 'on', base: true, feats: {Number: Sing, Animacy: Anim}}, {lexeme: nom}]}, {surface: je, lexemes: [{lexeme: byť, base: true, n: 2}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: brat,
+          lexemes: [{lexeme: brat, base: true, n: 3, head: 2, rel: xcomp}, {lexeme: nom.sg}]}]
       reverse: |-
         On je brat
         Je brat
@@ -190,7 +190,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Ono je tu.
-      tokens: [{surface: Ono, lexemes: [{lexeme: ono, base: true, feats: {Number: Sing}}, {lexeme: nom}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tu, lexeme: tu}]
+      tokens: [{surface: Ono, lexemes: [{lexeme: ono, base: true}, {lexeme: nom}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tu, lexeme: tu}]
       reverse: |-
         Ono je tu
         Je tu

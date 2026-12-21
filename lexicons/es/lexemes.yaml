@@ -124,6 +124,7 @@ lexemes:
   - {form: a, after: {feats: {Mood: Sub, Tense: Pres}}, base: {endsIn: '[eií]r'}}  # REVIEW: rule:es-er|subj-sg, rule:es-ir|subj-sg
   - {form: e, after: {feats: {Mood: Imp}}, base: {ends: ar}}  # REVIEW: rule:es-ar|imp-3sg
   - {form: a, after: {feats: {Mood: Imp}}, base: {endsIn: '[eií]r'}}  # REVIEW: rule:es-er|imp-3sg, rule:es-ir|imp-3sg
+  - {none: true, base: {endsIn: '[aeií]r'}}  # every other cell: the imperfect and the conditional take sg.verb (comía, never a bare comer)
   - {form: '', after: {pos: VERB}}  # REVIEW: rule:es-impersonal: nothing (hay)
 - id: lexeme:a
   pos: ADP

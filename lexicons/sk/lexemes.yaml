@@ -2065,8 +2065,8 @@ lexemes:
   - {feats: {Case: Ins, Gender: Fem, Number: Plur}, form: nimi, status: listed, statement: {author: 'llm:claude@sk-rules-v1', status: draft}}
 - id: lexeme:ono
   pos: PRON
-  feats: {Gender: Neut, Person: '3', PronType: Prs}
-  chooses: [Number, PrepCase, Variant]
+  feats: {Gender: Neut, Number: Sing, Person: '3', PronType: Prs}  # its plural is ony, lexeme:ona's (REVIEW)
+  chooses: [PrepCase, Variant]
   gloss: {en: it (neuter)}
   form: ono
   forms:
