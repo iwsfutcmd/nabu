@@ -23,7 +23,8 @@ jobs:
   file:
     if: ${{ vars.NABU_FIREBASE_PROJECT != '' }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    # A build of the courses whose inputs changed since main's cached one can take a while.
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -31,7 +32,11 @@ jobs:
           node-version-file: .node-version
           package-manager-cache: false
       - run: corepack enable && pnpm --version
-      - run: pnpm install --frozen-lockfile --filter @nabu/api...
+      - run: pipx install uv==0.11.32 && uv --version
+      - run: pnpm install --frozen-lockfile
+      # The bundles the filer quotes items from (ADR 0178: built, never committed). Without them every
+      # issue said "The current bundle has no <item>" (#479, #511). From CI's cache where it can.
+      - uses: ./.github/actions/bundles
       - name: File new reports
         run: node apps/api/scripts/file-reports.ts
         env:

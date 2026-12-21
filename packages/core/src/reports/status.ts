@@ -12,10 +12,10 @@
  *   options, a filled blank leaves the rest of the sentence out of the claim, a story line has no
  *   accept set and a spoken answer's claim is about the scoring: those are `unchecked`.
  */
-import type { AnswerReported, LearnerEvent, SentenceReported } from "@nabu/schema";
+import type { AnswerReported, BundleSentence, LearnerEvent, SentenceReported } from "@nabu/schema";
 import { literalAccept } from "../accept/notation.ts";
 import { correctionStatus, latestCorrections, later, type CorrectionStatus } from "../corrections/index.ts";
-import { allSentences, entryOf, type CourseView, type Grader } from "../lesson/course.ts";
+import { entryOf, type CourseView, type Grader } from "../lesson/course.ts";
 import { surfaceOf } from "../text/tagged-text.ts";
 
 /**
@@ -29,25 +29,41 @@ import { surfaceOf } from "../text/tagged-text.ts";
 export type ClaimStatus = "accepted" | "rejected" | "pending" | "gone" | "unchecked";
 
 /** Templates whose claimed text is the whole answer an accept set grades. */
-const CHECKED: ReadonlySet<string> = new Set(["translate-type.l1-l2", "translate-tap.l1-l2", "translate-tap.l2-l1", "listen-type", "listen-tap"]);
+const CHECKED: ReadonlySet<string> = new Set(["translate-type.l1-l2", "translate-tap.l1-l2", "translate-tap.l2-l1", "listen-type", "listen-tap", "gate-produce", "gate-understand"]);
 
-/** Whether the course still has the item: a sentence, a word (a lexeme or a letter), or a story (its questions' items are "story/step"). */
+/**
+ * A sentence a report can name: a lesson's or a gate's (ADR 0172: shipped in a unit's `gates`, never its
+ * `sentences`), on any track of the course (ADR 0162: a view holds one track's units). Without the gates,
+ * every claim made on a gate card read as `gone` (#479).
+ */
+export const reportedSentence = (course: CourseView, item: string): BundleSentence | undefined => {
+  const units = course.allUnits ?? course.units;
+  for (const unit of units) {
+    const found = unit.sentences.find((s) => s.id === item) ?? unit.gates?.find((s) => s.id === item);
+    if (found !== undefined) return found;
+  }
+  return undefined;
+};
+
+/** Whether the course still has the item: a sentence (a gate's too), a word (a lexeme or a letter), or a story (its questions' items are "story/step"). */
 const present = (course: CourseView, item: string): boolean =>
-  allSentences(course).some((s) => s.id === item) ||
+  reportedSentence(course, item) !== undefined ||
   entryOf(course, item)?.id === item ||
   course.units.some((u) => (u.stories ?? []).some((s) => item === s.id || item.startsWith(`${s.id}/`)));
 
 /** The accept set the claimed answer is graded against, as the course has it now, and its orthography. */
 const acceptOf = (course: CourseView, report: AnswerReported): { readonly orthography: string; readonly accept: string } | undefined => {
-  const sentence = allSentences(course).find((s) => s.id === report.exercise.item);
+  const sentence = reportedSentence(course, report.exercise.item);
   const form = sentence?.forms[report.orthography];
   switch (report.exercise.template) {
-    // Into the target language: the form's `reverse` (as the lesson templates grade it).
+    // Into the target language: the form's `reverse` (as the lesson templates and a production gate grade it).
     case "translate-type.l1-l2":
     case "translate-tap.l1-l2":
+    case "gate-produce":
       return form?.reverse === undefined ? undefined : { orthography: report.orthography, accept: form.reverse };
     // Into the support language: its translation's accept set.
-    case "translate-tap.l2-l1": {
+    case "translate-tap.l2-l1":
+    case "gate-understand": {
       const accept = report.support === course.supportKey ? sentence?.translations[course.supportKey]?.accept : undefined;
       return accept === undefined ? undefined : { orthography: course.support, accept };
     }
