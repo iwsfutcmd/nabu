@@ -59,7 +59,7 @@ const NO_VERTICAL: ReadonlySet<string> = new Set([
 const DARK_PAGE = "rgb(22, 22, 20)";
 
 test.describe("dark theme", () => {
-  test.skip(({ viewport }) => (viewport?.width ?? 0) < 1000, "one viewport is enough for the dark pass");
+  // Desktop only: the mobile project leaves this file out (playwright.config.ts).
 
   test("has stories to check", () => {
     expect(STORIES.length).toBeGreaterThan(10);
