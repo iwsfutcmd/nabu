@@ -105,7 +105,7 @@ sentences:
   forms:
     chg-Arab/standard:
       text: اون ایکی یاش.
-      tokens: [{surface: اون, lexeme: 'on', readings: {schluessel: 'on'}}, {surface: ایکی, lexeme: ikki, readings: {schluessel: ikki}}, {surface: یاش, lexemes: [{lexeme: yash, base: true}, {lexeme: nom}],
+      tokens: [{surface: اون, lexeme: 'on', readings: {schluessel: 'on'}}, {surface: ایکی, lexeme: ikki, n: 2, head: 3, rel: nummod, readings: {schluessel: ikki}}, {surface: یاش, lexemes: [{lexeme: yash, base: true, n: 3}, {lexeme: nom}],
           readings: {schluessel: yaš}}]
       reverse: اون ایکی یاش
   translations:
@@ -120,8 +120,8 @@ sentences:
   forms:
     chg-Arab/standard:
       text: من اون ایکی یاشته پادشاه بولدوم.
-      tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: اون, lexeme: 'on', readings: {schluessel: 'on'}}, {surface: ایکی, lexeme: ikki,
-          readings: {schluessel: ikki}}, {surface: یاشته, lexemes: [{lexeme: yash, surface: یاش, base: true}, {lexeme: loc, surface: ته}], readings: {schluessel: yašta}}, {surface: پادشاه, lexemes: [{lexeme: padishah,
+      tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: اون, lexeme: 'on', readings: {schluessel: 'on'}}, {surface: ایکی, lexeme: ikki, n: 3, head: 4, rel: nummod,
+          readings: {schluessel: ikki}}, {surface: یاشته, lexemes: [{lexeme: yash, surface: یاش, base: true, n: 4}, {lexeme: loc, surface: ته}], readings: {schluessel: yašta}}, {surface: پادشاه, lexemes: [{lexeme: padishah,
               base: true}, {lexeme: nom}], readings: {schluessel: pādišāh}}, {surface: بولدوم, lexemes: [{lexeme: bol, surface: بول, base: true}, {lexeme: past, surface: دو}, {lexeme: pp1s, surface: م}],
           readings: {schluessel: boldum}}]
       reverse: |-
@@ -139,8 +139,8 @@ sentences:
   forms:
     chg-Arab/standard:
       text: "اینی اون یاشته\u200cدور."
-      tokens: [{surface: اینی, lexemes: [{lexeme: ini, base: true}, {lexeme: nom}], readings: {schluessel: ini}}, {surface: اون, lexeme: 'on', readings: {schluessel: 'on'}}, {surface: "یاشته\u200cدور", lexemes: [
-            {lexeme: yash, surface: یاش, base: true}, {lexeme: loc, surface: "ته\u200c"}, {lexeme: dur, surface: دور}], readings: {schluessel: yašta·dur}}]
+      tokens: [{surface: اینی, lexemes: [{lexeme: ini, base: true}, {lexeme: nom}], readings: {schluessel: ini}}, {surface: اون, lexeme: 'on', n: 2, head: 3, rel: nummod, readings: {schluessel: 'on'}}, {surface: "یاشته\u200cدور", lexemes: [
+            {lexeme: yash, surface: یاش, base: true, n: 3}, {lexeme: loc, surface: "ته\u200c"}, {lexeme: dur, surface: دور}], readings: {schluessel: yašta·dur}}]
       reverse: "اینی اون یاشته\u200cدور"
   translations:
     en: |-

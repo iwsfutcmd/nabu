@@ -277,8 +277,10 @@ sentences:
   forms:
     chg-Arab/standard:
       text: تورت کشی ییب توکاتا المایدور.
-      tokens: [{surface: تورت, lexeme: tort, readings: {schluessel: tört}}, {surface: کشی, lexemes: [{lexeme: kishi, base: true}, {lexeme: nom}], readings: {schluessel: kiši}}, {surface: ییب, lexemes: [{lexeme: ye, surface: یی, base: true}, {lexeme: cv-p, surface: ب}], readings: {schluessel: yep}}, {surface: توکاتا, lexemes: [{lexeme: tugat, surface: توکات, base: true}, {lexeme: cv-a, surface: ا}], readings: {schluessel: tügätä}}, {surface: المایدور, lexemes: [{lexeme: al, surface: ال, base: true}, {lexeme: neg, surface: ما}, {lexeme: pres, surface: ی}, {lexeme: p3.dur, surface: دور}], readings: {schluessel: almaydur}}]
-      reverse: تورت (کشی|کیشی) ییب توکاتا (المایدور|آلمایدور)
+      tokens: [{surface: تورت, lexeme: tort, n: 1, head: 2, rel: nummod, readings: {schluessel: tört}}, {surface: کشی, lexemes: [{lexeme: kishi, base: true, n: 2}, {lexeme: nom}], readings: {schluessel: kiši}}, {surface: ییب, lexemes: [{lexeme: ye, surface: یی, base: true}, {lexeme: cv-p, surface: ب}], readings: {schluessel: yep}}, {surface: توکاتا, lexemes: [{lexeme: tugat, surface: توکات, base: true}, {lexeme: cv-a, surface: ا}], readings: {schluessel: tügätä}}, {surface: المایدور, lexemes: [{lexeme: al, surface: ال, base: true}, {lexeme: neg, surface: ما}, {lexeme: pres, surface: ی}, {lexeme: p3.dur, surface: دور}], readings: {schluessel: almaydur}}]
+      reverse: |-
+        تورت (کشی|کیشی) ییب توکاتا (المایدور|آلمایدور)
+        تورت کشیلار ییب توکاتا (المایدور|آلمایدور)
   translations:
     en: Four (people|men) (cannot|can't) finish (eating it|it).
 - id: s.07.27
@@ -611,10 +613,12 @@ sentences:
   forms:
     chg-Arab/standard:
       text: اندجانده ایکی کون اولتوردوق.
-      tokens: [{surface: اندجانده, lexemes: [{lexeme: andijan, surface: اندجان, base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: Andijānda}}, {surface: ایکی, lexeme: ikki, readings: {schluessel: ikki}},
-        {surface: کون, lexemes: [{lexeme: kun, base: true}, {lexeme: nom}], readings: {schluessel: kün}}, {surface: اولتوردوق, lexemes: [{lexeme: oltur, surface: اولتور, base: true}, {lexeme: past, surface: دو},
+      tokens: [{surface: اندجانده, lexemes: [{lexeme: andijan, surface: اندجان, base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: Andijānda}}, {surface: ایکی, lexeme: ikki, n: 3, head: 4, rel: nummod, readings: {schluessel: ikki}},
+        {surface: کون, lexemes: [{lexeme: kun, base: true, n: 4}, {lexeme: nom}], readings: {schluessel: kün}}, {surface: اولتوردوق, lexemes: [{lexeme: oltur, surface: اولتور, base: true}, {lexeme: past, surface: دو},
             {lexeme: pp1p, surface: ق}], readings: {schluessel: olturduq}}]
-      reverse: اندجانده ایکی کون اولتوردوق
+      reverse: |-
+        اندجانده ایکی کون اولتوردوق
+        اندجانده ایکی کونلار اولتوردوق
   translations:
     en: We stayed in Andijan (for|) two days.
   provenance:
@@ -692,9 +696,11 @@ sentences:
   forms:
     chg-Arab/standard:
       text: الته کون اولتوردوق.
-      tokens: [{surface: الته, lexeme: alta, readings: {schluessel: altä}}, {surface: کون, lexemes: [{lexeme: kun, base: true}, {lexeme: nom}], readings: {schluessel: kün}}, {surface: اولتوردوق, lexemes: [
+      tokens: [{surface: الته, lexeme: alta, n: 1, head: 2, rel: nummod, readings: {schluessel: altä}}, {surface: کون, lexemes: [{lexeme: kun, base: true, n: 2}, {lexeme: nom}], readings: {schluessel: kün}}, {surface: اولتوردوق, lexemes: [
             {lexeme: oltur, surface: اولتور, base: true}, {lexeme: past, surface: دو}, {lexeme: pp1p, surface: ق}], readings: {schluessel: olturduq}}]
-      reverse: الته کون اولتوردوق
+      reverse: |-
+        الته کون اولتوردوق
+        الته کونلار اولتوردوق
   translations:
     en: We stayed (for|) six days.
   provenance:
@@ -841,9 +847,11 @@ sentences:
   forms:
     chg-Arab/standard:
       text: اون کون اولتوردوم.
-      tokens: [{surface: اون, lexeme: 'on', readings: {schluessel: 'on'}}, {surface: کون, lexemes: [{lexeme: kun, base: true}, {lexeme: nom}], readings: {schluessel: kün}}, {surface: اولتوردوم, lexemes: [
+      tokens: [{surface: اون, lexeme: 'on', n: 1, head: 2, rel: nummod, readings: {schluessel: 'on'}}, {surface: کون, lexemes: [{lexeme: kun, base: true, n: 2}, {lexeme: nom}], readings: {schluessel: kün}}, {surface: اولتوردوم, lexemes: [
             {lexeme: oltur, surface: اولتور, base: true}, {lexeme: past, surface: دو}, {lexeme: pp1s, surface: م}], readings: {schluessel: olturdum}}]
-      reverse: اون کون اولتوردوم
+      reverse: |-
+        اون کون اولتوردوم
+        اون کونلار اولتوردوم
   translations:
     en: I stayed (for|) ten days.
   provenance:
@@ -855,9 +863,11 @@ sentences:
   forms:
     chg-Arab/standard:
       text: توقوز کون اولتوردوم.
-      tokens: [{surface: توقوز, lexeme: toqquz, readings: {schluessel: toqquz}}, {surface: کون, lexemes: [{lexeme: kun, base: true}, {lexeme: nom}], readings: {schluessel: kün}}, {surface: اولتوردوم, lexemes: [
+      tokens: [{surface: توقوز, lexeme: toqquz, n: 1, head: 2, rel: nummod, readings: {schluessel: toqquz}}, {surface: کون, lexemes: [{lexeme: kun, base: true, n: 2}, {lexeme: nom}], readings: {schluessel: kün}}, {surface: اولتوردوم, lexemes: [
             {lexeme: oltur, surface: اولتور, base: true}, {lexeme: past, surface: دو}, {lexeme: pp1s, surface: م}], readings: {schluessel: olturdum}}]
-      reverse: توقوز کون اولتوردوم
+      reverse: |-
+        توقوز کون اولتوردوم
+        توقوز کونلار اولتوردوم
   translations:
     en: I stayed (for|) nine days.
   provenance:
@@ -1027,7 +1037,7 @@ stories:
       forms:
         chg-Arab/standard:
           text: "انداق روایت قیلدیلار کیم، بیر قیرغاولنی اشکنه\u200cسی بیله تورت کیشی ییب توکاتا المایدور."
-          tokens: [{surface: انداق, lexeme: andaq, readings: {schluessel: andaq}}, {surface: روایت, lexemes: [{lexeme: riwayat-qil, base: true}, {lexeme: nom}], readings: {schluessel: riwāyat}}, {surface: قیلدیلار, lexemes: [{lexeme: riwayat-qil, surface: قیل, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}, {lexeme: p3pl, surface: لار}], readings: {schluessel: qildilar}}, {surface: کیم, lexeme: kim.that, readings: {schluessel: kim}}, {surface: بیر, lexeme: bir, readings: {schluessel: bir}}, {surface: قیرغاولنی, lexemes: [{lexeme: qirghawul, surface: قیرغاول, base: true}, {lexeme: acc, surface: نی}], readings: {schluessel: qirǧawulni}}, {surface: "اشکنه\u200cسی", lexemes: [{lexeme: ishkina, surface: "اشکنه\u200c", base: true}, {lexeme: poss3, surface: سی}, {lexeme: nom}], readings: {schluessel: iškina·si}}, {surface: بیله, lexeme: bila, readings: {schluessel: bilä}}, {surface: تورت, lexeme: tort, readings: {schluessel: tört}}, {surface: کیشی, lexemes: [{lexeme: kishi, base: true}, {lexeme: nom}], readings: {schluessel: kiši}}, {surface: ییب, lexemes: [{lexeme: ye, surface: یی, base: true}, {lexeme: cv-p, surface: ب}], readings: {schluessel: yep}}, {surface: توکاتا, lexemes: [{lexeme: tugat, surface: توکات, base: true}, {lexeme: cv-a, surface: ا}], readings: {schluessel: tügätä}}, {surface: المایدور, lexemes: [{lexeme: al, surface: ال, base: true}, {lexeme: neg, surface: ما}, {lexeme: pres, surface: ی}, {lexeme: p3.dur, surface: دور}], readings: {schluessel: almaydur}}]
+          tokens: [{surface: انداق, lexeme: andaq, readings: {schluessel: andaq}}, {surface: روایت, lexemes: [{lexeme: riwayat-qil, base: true}, {lexeme: nom}], readings: {schluessel: riwāyat}}, {surface: قیلدیلار, lexemes: [{lexeme: riwayat-qil, surface: قیل, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}, {lexeme: p3pl, surface: لار}], readings: {schluessel: qildilar}}, {surface: کیم, lexeme: kim.that, readings: {schluessel: kim}}, {surface: بیر, lexeme: bir, readings: {schluessel: bir}}, {surface: قیرغاولنی, lexemes: [{lexeme: qirghawul, surface: قیرغاول, base: true}, {lexeme: acc, surface: نی}], readings: {schluessel: qirǧawulni}}, {surface: "اشکنه\u200cسی", lexemes: [{lexeme: ishkina, surface: "اشکنه\u200c", base: true}, {lexeme: poss3, surface: سی}, {lexeme: nom}], readings: {schluessel: iškina·si}}, {surface: بیله, lexeme: bila, readings: {schluessel: bilä}}, {surface: تورت, lexeme: tort, n: 13, head: 14, rel: nummod, readings: {schluessel: tört}}, {surface: کیشی, lexemes: [{lexeme: kishi, base: true, n: 14}, {lexeme: nom}], readings: {schluessel: kiši}}, {surface: ییب, lexemes: [{lexeme: ye, surface: یی, base: true}, {lexeme: cv-p, surface: ب}], readings: {schluessel: yep}}, {surface: توکاتا, lexemes: [{lexeme: tugat, surface: توکات, base: true}, {lexeme: cv-a, surface: ا}], readings: {schluessel: tügätä}}, {surface: المایدور, lexemes: [{lexeme: al, surface: ال, base: true}, {lexeme: neg, surface: ما}, {lexeme: pres, surface: ی}, {lexeme: p3.dur, surface: دور}], readings: {schluessel: almaydur}}]
       translations:
         en: They tell that four men cannot finish one pheasant with its stew.
   - choose:

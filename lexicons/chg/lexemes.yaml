@@ -559,7 +559,7 @@ lexemes:
   readings: {schluessel: binafša}
 - id: lexeme:bir
   pos: NUM
-  feats: {NumType: Card}
+  feats: {NumType: Card, Number: Sing}  # as UD gives one: it opens no plural (#505)
   gloss: {en: 'one; a, an'}
   form: "bi\u0329r"
   spelled: {chg-Arab/standard: [بیر, بر]}
@@ -2179,7 +2179,7 @@ lexemes:
   realises: {Number: Plur}
   'on': {at: after, pos: [NOUN, PROPN, PRON, ADV]}
   gloss: {en: '-lar, -lär: the plural'}
-  notes: {en: '-lar after a back vowel (a, o, u: atlar "horses"), -lär after a front one (ä, ö, ü, and mostly i, e: öylär "houses"); the script writes both لار. After a number the noun stays singular: üč aṭ "three horses".'}
+  notes: {en: '-lar after a back vowel (a, o, u: atlar "horses"), -lär after a front one (ä, ö, ü, and mostly i, e: öylär "houses"); the script writes both لار. After a number the noun is usually singular: üč aṭ "three horses"; üč aṭlar stresses that they are many.'}
   allomorphs:
   - {form: "lAr"}  # REVIEW: S 3.2 (p. 12): -lar/-lär, لار
   - {form: "\u00B7lAr", free: true}  # REVIEW: after a half-space, as the course writes it

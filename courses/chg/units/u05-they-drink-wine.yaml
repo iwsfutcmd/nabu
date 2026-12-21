@@ -880,9 +880,11 @@ sentences:
   forms:
     chg-Arab/standard:
       text: سکز کتاب بار.
-      tokens: [{surface: سکز, lexeme: sakkiz, readings: {schluessel: säkkiz}}, {surface: کتاب, lexemes: [{lexeme: kitab, base: true}, {lexeme: nom}], readings: {schluessel: kitāb}}, {surface: بار, lexeme: bar,
+      tokens: [{surface: سکز, lexeme: sakkiz, n: 1, head: 2, rel: nummod, readings: {schluessel: säkkiz}}, {surface: کتاب, lexemes: [{lexeme: kitab, base: true, n: 2}, {lexeme: nom}], readings: {schluessel: kitāb}}, {surface: بار, lexeme: bar,
           readings: {schluessel: bar}}]
-      reverse: سکز کتاب بار
+      reverse: |-
+        سکز کتاب بار
+        سکز کتابلار بار
   translations:
     en: There are eight books.
   provenance:
@@ -908,8 +910,10 @@ sentences:
   forms:
     chg-Arab/standard:
       text: اوچ کتاب.
-      tokens: [{surface: اوچ, lexeme: uch, readings: {schluessel: üč}}, {surface: کتاب, lexemes: [{lexeme: kitab, base: true}, {lexeme: nom}], readings: {schluessel: kitāb}}]
-      reverse: اوچ کتاب
+      tokens: [{surface: اوچ, lexeme: uch, n: 1, head: 2, rel: nummod, readings: {schluessel: üč}}, {surface: کتاب, lexemes: [{lexeme: kitab, base: true, n: 2}, {lexeme: nom}], readings: {schluessel: kitāb}}]
+      reverse: |-
+        اوچ کتاب
+        اوچ کتابلار
   translations:
     en: Three books.
   provenance:
@@ -921,9 +925,11 @@ sentences:
   forms:
     chg-Arab/standard:
       text: یتی کتاب بار.
-      tokens: [{surface: یتی, lexeme: yatti, readings: {schluessel: yätti}}, {surface: کتاب, lexemes: [{lexeme: kitab, base: true}, {lexeme: nom}], readings: {schluessel: kitāb}}, {surface: بار, lexeme: bar,
+      tokens: [{surface: یتی, lexeme: yatti, n: 1, head: 2, rel: nummod, readings: {schluessel: yätti}}, {surface: کتاب, lexemes: [{lexeme: kitab, base: true, n: 2}, {lexeme: nom}], readings: {schluessel: kitāb}}, {surface: بار, lexeme: bar,
           readings: {schluessel: bar}}]
-      reverse: یتی کتاب بار
+      reverse: |-
+        یتی کتاب بار
+        یتی کتابلار بار
   translations:
     en: There are seven books.
   provenance:

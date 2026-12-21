@@ -57,8 +57,10 @@ sentences:
   forms:
     chg-Arab/standard:
       text: الیک پهلوان.
-      tokens: [{surface: الیک, lexeme: allik, readings: {schluessel: ällik}}, {surface: پهلوان, lexemes: [{lexeme: pahlawan, base: true}, {lexeme: nom}], readings: {schluessel: pahlawān}}]
-      reverse: (الیک|ایللیک) (پهلوان|فهلوان)
+      tokens: [{surface: الیک, lexeme: allik, n: 1, head: 2, rel: nummod, readings: {schluessel: ällik}}, {surface: پهلوان, lexemes: [{lexeme: pahlawan, base: true, n: 2}, {lexeme: nom}], readings: {schluessel: pahlawān}}]
+      reverse: |-
+        (الیک|ایللیک) (پهلوان|فهلوان)
+        (الیک|ایللیک) پهلوانلار
   translations:
     en: Fifty (champions|heroes|warriors).
 - id: s.17.6
@@ -84,8 +86,10 @@ sentences:
   forms:
     chg-Arab/standard:
       text: زیور شاهنینک اونک یانیده الیک پهلوان بار ایردی.
-      tokens: [{surface: زیور, lexemes: [{lexeme: ziwar, base: true}, {lexeme: nom}], readings: {schluessel: Zīwar}}, {surface: شاهنینک, lexemes: [{lexeme: shah, surface: شاه, base: true}, {lexeme: gen, surface: نینک}], readings: {schluessel: Šāhniŋ}}, {surface: اونک, lexeme: on.right, readings: {schluessel: oŋ}}, {surface: یانیده, lexemes: [{lexeme: yan, surface: یان, base: true}, {lexeme: poss3, surface: ی}, {lexeme: loc, surface: ده}], readings: {schluessel: yanida}}, {surface: الیک, lexeme: allik, readings: {schluessel: ällik}}, {surface: پهلوان, lexemes: [{lexeme: pahlawan, base: true}, {lexeme: nom}], readings: {schluessel: pahlawān}}, {surface: بار, lexeme: bar, readings: {schluessel: bar}}, {surface: ایردی, lexemes: [{lexeme: er, surface: ایر, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: erdi}}]
-      reverse: زیور شاهنینک اونک (یانیده|یانیدا) (الیک|ایللیک) (پهلوان|فهلوان) بار (ایردی|ایدی)
+      tokens: [{surface: زیور, lexemes: [{lexeme: ziwar, base: true}, {lexeme: nom}], readings: {schluessel: Zīwar}}, {surface: شاهنینک, lexemes: [{lexeme: shah, surface: شاه, base: true}, {lexeme: gen, surface: نینک}], readings: {schluessel: Šāhniŋ}}, {surface: اونک, lexeme: on.right, readings: {schluessel: oŋ}}, {surface: یانیده, lexemes: [{lexeme: yan, surface: یان, base: true}, {lexeme: poss3, surface: ی}, {lexeme: loc, surface: ده}], readings: {schluessel: yanida}}, {surface: الیک, lexeme: allik, n: 8, head: 9, rel: nummod, readings: {schluessel: ällik}}, {surface: پهلوان, lexemes: [{lexeme: pahlawan, base: true, n: 9}, {lexeme: nom}], readings: {schluessel: pahlawān}}, {surface: بار, lexeme: bar, readings: {schluessel: bar}}, {surface: ایردی, lexemes: [{lexeme: er, surface: ایر, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: erdi}}]
+      reverse: |-
+        زیور شاهنینک اونک (یانیده|یانیدا) (الیک|ایللیک) (پهلوان|فهلوان) بار (ایردی|ایدی)
+        زیور شاهنینک اونک (یانیده|یانیدا) (الیک|ایللیک) پهلوانلار بار (ایردی|ایدی)
   translations:
     en: (On|At) Ziwar Shah's right (side|) there were fifty (champions|heroes|warriors).
 - id: s.17.9
@@ -188,8 +192,10 @@ sentences:
   forms:
     chg-Arab/standard:
       text: بو شهرغه کلکالی اوچ کون بولدی.
-      tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: شهرغه, lexemes: [{lexeme: shahar, surface: شهر, base: true}, {lexeme: dat, surface: غه}], readings: {schluessel: šahargä}}, {surface: کلکالی, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: gali, surface: کالی}], readings: {schluessel: kälgäli}}, {surface: اوچ, lexeme: uch, readings: {schluessel: üč}}, {surface: کون, lexemes: [{lexeme: kun, base: true}, {lexeme: nom}], readings: {schluessel: kün}}, {surface: بولدی, lexemes: [{lexeme: bol, surface: بول, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: boldi}}]
-      reverse: بو (شهرغه|شهرکه|شهرقه|شهرغا) (کلکالی|کلکلی|کیلکالی|کیلکلی) اوچ کون بولدی
+      tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: شهرغه, lexemes: [{lexeme: shahar, surface: شهر, base: true}, {lexeme: dat, surface: غه}], readings: {schluessel: šahargä}}, {surface: کلکالی, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: gali, surface: کالی}], readings: {schluessel: kälgäli}}, {surface: اوچ, lexeme: uch, n: 6, head: 7, rel: nummod, readings: {schluessel: üč}}, {surface: کون, lexemes: [{lexeme: kun, base: true, n: 7}, {lexeme: nom}], readings: {schluessel: kün}}, {surface: بولدی, lexemes: [{lexeme: bol, surface: بول, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: boldi}}]
+      reverse: |-
+        بو (شهرغه|شهرکه|شهرقه|شهرغا) (کلکالی|کلکلی|کیلکالی|کیلکلی) اوچ کون بولدی
+        بو (شهرغه|شهرکه|شهرقه|شهرغا) (کلکالی|کلکلی|کیلکالی|کیلکلی) اوچ کونلار بولدی
   translations:
     en: It has been three days since (we|I|he|she|they) came to this (city|town).
 - id: s.17.19
@@ -392,10 +398,12 @@ sentences:
     chg-Arab/standard:
       text: بو اوینی الغالی ایکی ییل بولدی.
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: اوینی, lexemes: [{lexeme: oy, surface: اوی, base: true}, {lexeme: acc, surface: نی}], readings: {schluessel: öyni}}, {surface: الغالی,
-          lexemes: [{lexeme: al, surface: ال, base: true}, {lexeme: gali, surface: غالی}], readings: {schluessel: alǧali}}, {surface: ایکی, lexeme: ikki, readings: {schluessel: ikki}}, {surface: ییل, lexemes: [
-            {lexeme: yil, base: true}, {lexeme: nom}], readings: {schluessel: yil}}, {surface: بولدی, lexemes: [{lexeme: bol, surface: بول, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {
+          lexemes: [{lexeme: al, surface: ال, base: true}, {lexeme: gali, surface: غالی}], readings: {schluessel: alǧali}}, {surface: ایکی, lexeme: ikki, n: 6, head: 7, rel: nummod, readings: {schluessel: ikki}}, {surface: ییل, lexemes: [
+            {lexeme: yil, base: true, n: 7}, {lexeme: nom}], readings: {schluessel: yil}}, {surface: بولدی, lexemes: [{lexeme: bol, surface: بول, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {
             schluessel: boldi}}]
-      reverse: بو اوینی الغالی ایکی ییل بولدی
+      reverse: |-
+        بو اوینی الغالی ایکی ییل بولدی
+        بو اوینی الغالی ایکی ییللار بولدی
   translations:
     en: It has been two years since (I|we|he|she|they|you) bought this house.
   provenance:
@@ -408,9 +416,11 @@ sentences:
     chg-Arab/standard:
       text: سمرقندغه بارغالی اوچ آی بولدی.
       tokens: [{surface: سمرقندغه, lexemes: [{lexeme: samarqand, surface: سمرقند, base: true}, {lexeme: dat, surface: غه}], readings: {schluessel: Samarqandǧa}}, {surface: بارغالی, lexemes: [{lexeme: bar.go,
-              surface: بار, base: true}, {lexeme: gali, surface: غالی}], readings: {schluessel: barǧali}}, {surface: اوچ, lexeme: uch, readings: {schluessel: üč}}, {surface: آی, lexemes: [{lexeme: ay.month,
-              base: true}, {lexeme: nom}], readings: {schluessel: ay}}, {surface: بولدی, lexemes: [{lexeme: bol, surface: بول, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: boldi}}]
-      reverse: سمرقندغه بارغالی اوچ آی بولدی
+              surface: بار, base: true}, {lexeme: gali, surface: غالی}], readings: {schluessel: barǧali}}, {surface: اوچ, lexeme: uch, n: 5, head: 6, rel: nummod, readings: {schluessel: üč}}, {surface: آی, lexemes: [{lexeme: ay.month,
+              base: true, n: 6}, {lexeme: nom}], readings: {schluessel: ay}}, {surface: بولدی, lexemes: [{lexeme: bol, surface: بول, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: boldi}}]
+      reverse: |-
+        سمرقندغه بارغالی اوچ آی بولدی
+        سمرقندغه بارغالی اوچ آیلار بولدی
   translations:
     en: It has been three months since (I|we|he|she|they|you) went to Samarkand.
   provenance:
@@ -521,7 +531,7 @@ stories:
       forms:
         chg-Arab/standard:
           text: "زیور شاه\u200cنینک اونک یانیدا الیک فهلوان…، سول یانیدا اللیک فهلوان…."
-          tokens: [{surface: زیور, lexemes: [{lexeme: ziwar, base: true}, {lexeme: nom}], readings: {schluessel: Zīwar}}, {surface: "شاه\u200cنینک", lexemes: [{lexeme: shah, surface: "شاه\u200c", base: true}, {lexeme: gen, surface: نینک}], readings: {schluessel: Šah·niŋ}}, {surface: اونک, lexeme: on.right, readings: {schluessel: oŋ}}, {surface: یانیدا, lexemes: [{lexeme: yan, surface: یان, base: true}, {lexeme: poss3, surface: ی}, {lexeme: loc, surface: دا}], readings: {schluessel: yanida}}, {surface: الیک, lexeme: allik, readings: {schluessel: ällik}}, {surface: فهلوان, lexemes: [{lexeme: pahlawan, base: true}, {lexeme: nom}], readings: {schluessel: ṗahlawān}}, {surface: سول, lexeme: sol, readings: {schluessel: sol}}, {surface: یانیدا, lexemes: [{lexeme: yan, surface: یان, base: true}, {lexeme: poss3, surface: ی}, {lexeme: loc, surface: دا}], readings: {schluessel: yanida}}, {surface: اللیک, lexeme: allik, readings: {schluessel: ällik}}, {surface: فهلوان, lexemes: [{lexeme: pahlawan, base: true}, {lexeme: nom}], readings: {schluessel: ṗahlawān}}]
+          tokens: [{surface: زیور, lexemes: [{lexeme: ziwar, base: true}, {lexeme: nom}], readings: {schluessel: Zīwar}}, {surface: "شاه\u200cنینک", lexemes: [{lexeme: shah, surface: "شاه\u200c", base: true}, {lexeme: gen, surface: نینک}], readings: {schluessel: Šah·niŋ}}, {surface: اونک, lexeme: on.right, readings: {schluessel: oŋ}}, {surface: یانیدا, lexemes: [{lexeme: yan, surface: یان, base: true}, {lexeme: poss3, surface: ی}, {lexeme: loc, surface: دا}], readings: {schluessel: yanida}}, {surface: الیک, lexeme: allik, n: 8, head: 9, rel: nummod, readings: {schluessel: ällik}}, {surface: فهلوان, lexemes: [{lexeme: pahlawan, base: true, n: 9}, {lexeme: nom}], readings: {schluessel: ṗahlawān}}, {surface: سول, lexeme: sol, readings: {schluessel: sol}}, {surface: یانیدا, lexemes: [{lexeme: yan, surface: یان, base: true}, {lexeme: poss3, surface: ی}, {lexeme: loc, surface: دا}], readings: {schluessel: yanida}}, {surface: اللیک, lexeme: allik, n: 14, head: 15, rel: nummod, readings: {schluessel: ällik}}, {surface: فهلوان, lexemes: [{lexeme: pahlawan, base: true, n: 15}, {lexeme: nom}], readings: {schluessel: ṗahlawān}}]
       translations:
         en: On Ziwar Shah’s right were fifty champions …, and on his left fifty champions …
   - line:

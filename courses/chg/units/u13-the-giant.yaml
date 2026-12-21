@@ -176,8 +176,10 @@ sentences:
   forms:
     chg-Arab/standard:
       text: ایکی تاغنینک اراسی.
-      tokens: [{surface: ایکی, lexeme: ikki, readings: {schluessel: ikki}}, {surface: تاغنینک, lexemes: [{lexeme: tagh, surface: تاغ, base: true}, {lexeme: gen, surface: نینک}], readings: {schluessel: taǧniŋ}}, {surface: اراسی, lexemes: [{lexeme: ara, surface: ارا, base: true}, {lexeme: poss3, surface: سی}, {lexeme: nom}], readings: {schluessel: arasi}}]
-      reverse: (ایکی|اکی) تاغنینک اراسی
+      tokens: [{surface: ایکی, lexeme: ikki, n: 1, head: 2, rel: nummod, readings: {schluessel: ikki}}, {surface: تاغنینک, lexemes: [{lexeme: tagh, surface: تاغ, base: true, n: 2}, {lexeme: gen, surface: نینک}], readings: {schluessel: taǧniŋ}}, {surface: اراسی, lexemes: [{lexeme: ara, surface: ارا, base: true}, {lexeme: poss3, surface: سی}, {lexeme: nom}], readings: {schluessel: arasi}}]
+      reverse: |-
+        (ایکی|اکی) تاغنینک اراسی
+        (ایکی|اکی) تاغلارنینک اراسی
   translations:
     en: (The space|) between (the|) two mountains.
 - id: s.13.19

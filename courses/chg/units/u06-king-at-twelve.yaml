@@ -270,7 +270,7 @@ sentences:
   forms:
     chg-Arab/standard:
       text: اون ایکی یاشته.
-      tokens: [{surface: اون, lexeme: 'on', readings: {schluessel: 'on'}}, {surface: ایکی, lexeme: ikki, readings: {schluessel: ikki}}, {surface: یاشته, lexemes: [{lexeme: yash, surface: یاش, base: true}, {lexeme: loc, surface: ته}], readings: {schluessel: yašta}}]
+      tokens: [{surface: اون, lexeme: 'on', readings: {schluessel: 'on'}}, {surface: ایکی, lexeme: ikki, n: 2, head: 3, rel: nummod, readings: {schluessel: ikki}}, {surface: یاشته, lexemes: [{lexeme: yash, surface: یاش, base: true, n: 3}, {lexeme: loc, surface: ته}], readings: {schluessel: yašta}}]
       reverse: اون (ایکی|اکی) (یاشته|یاشده|یاشتا)
   translations:
     en: At (twelve years of age|the age of twelve|twelve).
@@ -279,7 +279,7 @@ sentences:
   forms:
     chg-Arab/standard:
       text: اول اون ایکی یاشته پادشاه بولدی.
-      tokens: [{surface: اول, lexemes: [{lexeme: ul, base: true}, {lexeme: nom}], readings: {schluessel: ul}}, {surface: اون, lexeme: 'on', readings: {schluessel: 'on'}}, {surface: ایکی, lexeme: ikki, readings: {schluessel: ikki}}, {surface: یاشته, lexemes: [{lexeme: yash, surface: یاش, base: true}, {lexeme: loc, surface: ته}], readings: {schluessel: yašta}}, {surface: پادشاه, lexemes: [{lexeme: padishah, base: true}, {lexeme: nom}], readings: {schluessel: pādišāh}}, {surface: بولدی, lexemes: [{lexeme: bol, surface: بول, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: boldi}}]
+      tokens: [{surface: اول, lexemes: [{lexeme: ul, base: true}, {lexeme: nom}], readings: {schluessel: ul}}, {surface: اون, lexeme: 'on', readings: {schluessel: 'on'}}, {surface: ایکی, lexeme: ikki, n: 3, head: 4, rel: nummod, readings: {schluessel: ikki}}, {surface: یاشته, lexemes: [{lexeme: yash, surface: یاش, base: true, n: 4}, {lexeme: loc, surface: ته}], readings: {schluessel: yašta}}, {surface: پادشاه, lexemes: [{lexeme: padishah, base: true}, {lexeme: nom}], readings: {schluessel: pādišāh}}, {surface: بولدی, lexemes: [{lexeme: bol, surface: بول, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: boldi}}]
       reverse: |-
         اول اون (ایکی|اکی) (یاشته|یاشده|یاشتا) (پادشاه|بادشاه|فادشاه) بولدی
         اون (ایکی|اکی) (یاشته|یاشده|یاشتا) (پادشاه|بادشاه|فادشاه) بولدی
@@ -290,8 +290,10 @@ sentences:
   forms:
     chg-Arab/standard:
       text: ییکرمه کشی کلدی.
-      tokens: [{surface: ییکرمه, lexeme: yigirma, readings: {schluessel: yigirmä}}, {surface: کشی, lexemes: [{lexeme: kishi, base: true}, {lexeme: nom}], readings: {schluessel: kiši}}, {surface: کلدی, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: käldi}}]
-      reverse: (ییکرمه|یکرمی|ییکرمی) (کشی|کیشی) (کلدی|کیلدی)
+      tokens: [{surface: ییکرمه, lexeme: yigirma, n: 1, head: 2, rel: nummod, readings: {schluessel: yigirmä}}, {surface: کشی, lexemes: [{lexeme: kishi, base: true, n: 2}, {lexeme: nom}], readings: {schluessel: kiši}}, {surface: کلدی, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: käldi}}]
+      reverse: |-
+        (ییکرمه|یکرمی|ییکرمی) (کشی|کیشی) (کلدی|کیلدی)
+        (ییکرمه|یکرمی|ییکرمی) کشیلار (کلدی|کیلدی)
   translations:
     en: Twenty (people|men) came.
 - id: s.06.27
@@ -299,8 +301,10 @@ sentences:
   forms:
     chg-Arab/standard:
       text: اوتوز قوی بار.
-      tokens: [{surface: اوتوز, lexeme: ottuz, readings: {schluessel: ottuz}}, {surface: قوی, lexemes: [{lexeme: qoy, base: true}, {lexeme: nom}], readings: {schluessel: qoy}}, {surface: بار, lexeme: bar, readings: {schluessel: bar}}]
-      reverse: اوتوز قوی بار
+      tokens: [{surface: اوتوز, lexeme: ottuz, n: 1, head: 2, rel: nummod, readings: {schluessel: ottuz}}, {surface: قوی, lexemes: [{lexeme: qoy, base: true, n: 2}, {lexeme: nom}], readings: {schluessel: qoy}}, {surface: بار, lexeme: bar, readings: {schluessel: bar}}]
+      reverse: |-
+        اوتوز قوی بار
+        اوتوز قویلار بار
   translations:
     en: There are thirty sheep.
 - id: s.06.28
@@ -308,8 +312,10 @@ sentences:
   forms:
     chg-Arab/standard:
       text: قیرق کون.
-      tokens: [{surface: قیرق, lexeme: qirq, readings: {schluessel: qirq}}, {surface: کون, lexemes: [{lexeme: kun, base: true}, {lexeme: nom}], readings: {schluessel: kün}}]
-      reverse: قیرق کون
+      tokens: [{surface: قیرق, lexeme: qirq, n: 1, head: 2, rel: nummod, readings: {schluessel: qirq}}, {surface: کون, lexemes: [{lexeme: kun, base: true, n: 2}, {lexeme: nom}], readings: {schluessel: kün}}]
+      reverse: |-
+        قیرق کون
+        قیرق کونلار
   translations:
     en: Forty days.
 - id: s.06.29
@@ -317,8 +323,10 @@ sentences:
   forms:
     chg-Arab/standard:
       text: الیک ییل.
-      tokens: [{surface: الیک, lexeme: allik, readings: {schluessel: ällik}}, {surface: ییل, lexemes: [{lexeme: yil, base: true}, {lexeme: nom}], readings: {schluessel: yil}}]
-      reverse: (الیک|ایللیک) (ییل|یل)
+      tokens: [{surface: الیک, lexeme: allik, n: 1, head: 2, rel: nummod, readings: {schluessel: ällik}}, {surface: ییل, lexemes: [{lexeme: yil, base: true, n: 2}, {lexeme: nom}], readings: {schluessel: yil}}]
+      reverse: |-
+        (الیک|ایللیک) (ییل|یل)
+        (الیک|ایللیک) ییللار
   translations:
     en: Fifty years.
 - id: s.06.30
@@ -335,8 +343,10 @@ sentences:
   forms:
     chg-Arab/standard:
       text: یوز ییل.
-      tokens: [{surface: یوز, lexeme: yuz, readings: {schluessel: yüz}}, {surface: ییل, lexemes: [{lexeme: yil, base: true}, {lexeme: nom}], readings: {schluessel: yil}}]
-      reverse: یوز (ییل|یل)
+      tokens: [{surface: یوز, lexeme: yuz, n: 1, head: 2, rel: nummod, readings: {schluessel: yüz}}, {surface: ییل, lexemes: [{lexeme: yil, base: true, n: 2}, {lexeme: nom}], readings: {schluessel: yil}}]
+      reverse: |-
+        یوز (ییل|یل)
+        یوز ییللار
   translations:
     en: ((A|One) hundred|100) years.
 - id: s.06.32
@@ -344,10 +354,11 @@ sentences:
   forms:
     chg-Arab/standard:
       text: بیر مینک آط.
-      tokens: [{surface: بیر, lexeme: bir, readings: {schluessel: bir}}, {surface: مینک, lexeme: ming, readings: {schluessel: miŋ}}, {surface: آط, lexemes: [{lexeme: at, base: true}, {lexeme: nom}], readings: {schluessel: aṭ}}]
+      tokens: [{surface: بیر, lexeme: bir, readings: {schluessel: bir}}, {surface: مینک, lexeme: ming, n: 2, head: 3, rel: nummod, readings: {schluessel: miŋ}}, {surface: آط, lexemes: [{lexeme: at, base: true, n: 3}, {lexeme: nom}], readings: {schluessel: aṭ}}]
       reverse: |-
         (بیر|بر) مینک (آط|آت|ات)
         مینک (آط|آت|ات)
+        (بیر|بر) مینک آطلار
   translations:
     en: ((A|One) thousand|1,000) horses.
 - id: s.06.33
@@ -1129,9 +1140,11 @@ sentences:
   forms:
     chg-Arab/standard:
       text: الیک قوی بار.
-      tokens: [{surface: الیک, lexeme: allik, readings: {schluessel: ällik}}, {surface: قوی, lexemes: [{lexeme: qoy, base: true}, {lexeme: nom}], readings: {schluessel: qoy}}, {surface: بار, lexeme: bar,
+      tokens: [{surface: الیک, lexeme: allik, n: 1, head: 2, rel: nummod, readings: {schluessel: ällik}}, {surface: قوی, lexemes: [{lexeme: qoy, base: true, n: 2}, {lexeme: nom}], readings: {schluessel: qoy}}, {surface: بار, lexeme: bar,
           readings: {schluessel: bar}}]
-      reverse: الیک قوی بار
+      reverse: |-
+        الیک قوی بار
+        الیک قویلار بار
   translations:
     en: There are fifty sheep.
   provenance:
@@ -1143,9 +1156,11 @@ sentences:
   forms:
     chg-Arab/standard:
       text: الیک کشی کلدی.
-      tokens: [{surface: الیک, lexeme: allik, readings: {schluessel: ällik}}, {surface: کشی, lexemes: [{lexeme: kishi, base: true}, {lexeme: nom}], readings: {schluessel: kiši}}, {surface: کلدی, lexemes: [
+      tokens: [{surface: الیک, lexeme: allik, n: 1, head: 2, rel: nummod, readings: {schluessel: ällik}}, {surface: کشی, lexemes: [{lexeme: kishi, base: true, n: 2}, {lexeme: nom}], readings: {schluessel: kiši}}, {surface: کلدی, lexemes: [
             {lexeme: kal, surface: کل, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: käldi}}]
-      reverse: الیک کشی کلدی
+      reverse: |-
+        الیک کشی کلدی
+        الیک کشیلار کلدی
   translations:
     en: Fifty (people|men) came.
   provenance:
@@ -1157,9 +1172,11 @@ sentences:
   forms:
     chg-Arab/standard:
       text: بش کتاب الدیم.
-      tokens: [{surface: بش, lexeme: bash, readings: {schluessel: bäš}}, {surface: کتاب, lexemes: [{lexeme: kitab, base: true}, {lexeme: nom}], readings: {schluessel: kitāb}}, {surface: الدیم, lexemes: [
+      tokens: [{surface: بش, lexeme: bash, n: 1, head: 2, rel: nummod, readings: {schluessel: bäš}}, {surface: کتاب, lexemes: [{lexeme: kitab, base: true, n: 2}, {lexeme: nom}], readings: {schluessel: kitāb}}, {surface: الدیم, lexemes: [
             {lexeme: al, surface: ال, base: true}, {lexeme: past, surface: دی}, {lexeme: pp1s, surface: م}], readings: {schluessel: aldim}}]
-      reverse: بش کتاب الدیم
+      reverse: |-
+        بش کتاب الدیم
+        بش کتابلار الدیم
   translations:
     en: I (bought|got|took) five books.
   provenance:
@@ -1228,9 +1245,11 @@ sentences:
   forms:
     chg-Arab/standard:
       text: ایکی کتاب الدیم.
-      tokens: [{surface: ایکی, lexeme: ikki, readings: {schluessel: ikki}}, {surface: کتاب, lexemes: [{lexeme: kitab, base: true}, {lexeme: nom}], readings: {schluessel: kitāb}}, {surface: الدیم, lexemes: [
+      tokens: [{surface: ایکی, lexeme: ikki, n: 1, head: 2, rel: nummod, readings: {schluessel: ikki}}, {surface: کتاب, lexemes: [{lexeme: kitab, base: true, n: 2}, {lexeme: nom}], readings: {schluessel: kitāb}}, {surface: الدیم, lexemes: [
             {lexeme: al, surface: ال, base: true}, {lexeme: past, surface: دی}, {lexeme: pp1s, surface: م}], readings: {schluessel: aldim}}]
-      reverse: ایکی کتاب الدیم
+      reverse: |-
+        ایکی کتاب الدیم
+        ایکی کتابلار الدیم
   translations:
     en: I (bought|got|took) two books.
   provenance:
@@ -1242,9 +1261,11 @@ sentences:
   forms:
     chg-Arab/standard:
       text: ایکی قیز کلدی.
-      tokens: [{surface: ایکی, lexeme: ikki, readings: {schluessel: ikki}}, {surface: قیز, lexemes: [{lexeme: qiz, base: true}, {lexeme: nom}], readings: {schluessel: qiz}}, {surface: کلدی, lexemes: [{
+      tokens: [{surface: ایکی, lexeme: ikki, n: 1, head: 2, rel: nummod, readings: {schluessel: ikki}}, {surface: قیز, lexemes: [{lexeme: qiz, base: true, n: 2}, {lexeme: nom}], readings: {schluessel: qiz}}, {surface: کلدی, lexemes: [{
               lexeme: kal, surface: کل, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: käldi}}]
-      reverse: ایکی قیز کلدی
+      reverse: |-
+        ایکی قیز کلدی
+        ایکی قیزلار کلدی
   translations:
     en: Two girls came.
   provenance:
@@ -1269,8 +1290,10 @@ sentences:
   forms:
     chg-Arab/standard:
       text: مینک کشی.
-      tokens: [{surface: مینک, lexeme: ming, readings: {schluessel: miŋ}}, {surface: کشی, lexemes: [{lexeme: kishi, base: true}, {lexeme: nom}], readings: {schluessel: kiši}}]
-      reverse: مینک کشی
+      tokens: [{surface: مینک, lexeme: ming, n: 1, head: 2, rel: nummod, readings: {schluessel: miŋ}}, {surface: کشی, lexemes: [{lexeme: kishi, base: true, n: 2}, {lexeme: nom}], readings: {schluessel: kiši}}]
+      reverse: |-
+        مینک کشی
+        مینک کشیلار
   translations:
     en: A thousand (people|men).
   provenance:
@@ -1282,9 +1305,11 @@ sentences:
   forms:
     chg-Arab/standard:
       text: مینک قوی بار.
-      tokens: [{surface: مینک, lexeme: ming, readings: {schluessel: miŋ}}, {surface: قوی, lexemes: [{lexeme: qoy, base: true}, {lexeme: nom}], readings: {schluessel: qoy}}, {surface: بار, lexeme: bar, readings: {
+      tokens: [{surface: مینک, lexeme: ming, n: 1, head: 2, rel: nummod, readings: {schluessel: miŋ}}, {surface: قوی, lexemes: [{lexeme: qoy, base: true, n: 2}, {lexeme: nom}], readings: {schluessel: qoy}}, {surface: بار, lexeme: bar, readings: {
             schluessel: bar}}]
-      reverse: مینک قوی بار
+      reverse: |-
+        مینک قوی بار
+        مینک قویلار بار
   translations:
     en: There are a thousand sheep.
   provenance:
@@ -1296,9 +1321,11 @@ sentences:
   forms:
     chg-Arab/standard:
       text: اون کشی کلدی.
-      tokens: [{surface: اون, lexeme: 'on', readings: {schluessel: 'on'}}, {surface: کشی, lexemes: [{lexeme: kishi, base: true}, {lexeme: nom}], readings: {schluessel: kiši}}, {surface: کلدی, lexemes: [
+      tokens: [{surface: اون, lexeme: 'on', n: 1, head: 2, rel: nummod, readings: {schluessel: 'on'}}, {surface: کشی, lexemes: [{lexeme: kishi, base: true, n: 2}, {lexeme: nom}], readings: {schluessel: kiši}}, {surface: کلدی, lexemes: [
             {lexeme: kal, surface: کل, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: käldi}}]
-      reverse: اون کشی کلدی
+      reverse: |-
+        اون کشی کلدی
+        اون کشیلار کلدی
   translations:
     en: Ten (people|men) came.
   provenance:
@@ -1310,9 +1337,11 @@ sentences:
   forms:
     chg-Arab/standard:
       text: اوتوز کتاب بار.
-      tokens: [{surface: اوتوز, lexeme: ottuz, readings: {schluessel: ottuz}}, {surface: کتاب, lexemes: [{lexeme: kitab, base: true}, {lexeme: nom}], readings: {schluessel: kitāb}}, {surface: بار, lexeme: bar,
+      tokens: [{surface: اوتوز, lexeme: ottuz, n: 1, head: 2, rel: nummod, readings: {schluessel: ottuz}}, {surface: کتاب, lexemes: [{lexeme: kitab, base: true, n: 2}, {lexeme: nom}], readings: {schluessel: kitāb}}, {surface: بار, lexeme: bar,
           readings: {schluessel: bar}}]
-      reverse: اوتوز کتاب بار
+      reverse: |-
+        اوتوز کتاب بار
+        اوتوز کتابلار بار
   translations:
     en: There are thirty books.
   provenance:
@@ -1324,7 +1353,7 @@ sentences:
   forms:
     chg-Arab/standard:
       text: اوتوز یاشته پادشاه بولدی.
-      tokens: [{surface: اوتوز, lexeme: ottuz, readings: {schluessel: ottuz}}, {surface: یاشته, lexemes: [{lexeme: yash, surface: یاش, base: true}, {lexeme: loc, surface: ته}], readings: {schluessel: yašta}},
+      tokens: [{surface: اوتوز, lexeme: ottuz, n: 1, head: 2, rel: nummod, readings: {schluessel: ottuz}}, {surface: یاشته, lexemes: [{lexeme: yash, surface: یاش, base: true, n: 2}, {lexeme: loc, surface: ته}], readings: {schluessel: yašta}},
         {surface: پادشاه, lexemes: [{lexeme: padishah, base: true}, {lexeme: nom}], readings: {schluessel: pādišāh}}, {surface: بولدی, lexemes: [{lexeme: bol, surface: بول, base: true}, {lexeme: past, surface: دی},
             {lexeme: p3}], readings: {schluessel: boldi}}]
       reverse: اوتوز یاشته پادشاه بولدی
@@ -1372,8 +1401,10 @@ sentences:
   forms:
     chg-Arab/standard:
       text: قیرق قوی.
-      tokens: [{surface: قیرق, lexeme: qirq, readings: {schluessel: qirq}}, {surface: قوی, lexemes: [{lexeme: qoy, base: true}, {lexeme: nom}], readings: {schluessel: qoy}}]
-      reverse: قیرق قوی
+      tokens: [{surface: قیرق, lexeme: qirq, n: 1, head: 2, rel: nummod, readings: {schluessel: qirq}}, {surface: قوی, lexemes: [{lexeme: qoy, base: true, n: 2}, {lexeme: nom}], readings: {schluessel: qoy}}]
+      reverse: |-
+        قیرق قوی
+        قیرق قویلار
   translations:
     en: Forty sheep.
   provenance:
@@ -1385,9 +1416,11 @@ sentences:
   forms:
     chg-Arab/standard:
       text: قیرق کشی کلدی.
-      tokens: [{surface: قیرق, lexeme: qirq, readings: {schluessel: qirq}}, {surface: کشی, lexemes: [{lexeme: kishi, base: true}, {lexeme: nom}], readings: {schluessel: kiši}}, {surface: کلدی, lexemes: [
+      tokens: [{surface: قیرق, lexeme: qirq, n: 1, head: 2, rel: nummod, readings: {schluessel: qirq}}, {surface: کشی, lexemes: [{lexeme: kishi, base: true, n: 2}, {lexeme: nom}], readings: {schluessel: kiši}}, {surface: کلدی, lexemes: [
             {lexeme: kal, surface: کل, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: käldi}}]
-      reverse: قیرق کشی کلدی
+      reverse: |-
+        قیرق کشی کلدی
+        قیرق کشیلار کلدی
   translations:
     en: Forty (people|men) came.
   provenance:
@@ -1435,8 +1468,10 @@ sentences:
   forms:
     chg-Arab/standard:
       text: توقسان ییل.
-      tokens: [{surface: توقسان, lexeme: toqsan, readings: {schluessel: toqsan}}, {surface: ییل, lexemes: [{lexeme: yil, base: true}, {lexeme: nom}], readings: {schluessel: yil}}]
-      reverse: توقسان ییل
+      tokens: [{surface: توقسان, lexeme: toqsan, n: 1, head: 2, rel: nummod, readings: {schluessel: toqsan}}, {surface: ییل, lexemes: [{lexeme: yil, base: true, n: 2}, {lexeme: nom}], readings: {schluessel: yil}}]
+      reverse: |-
+        توقسان ییل
+        توقسان ییللار
   translations:
     en: Ninety years.
   provenance:
@@ -1448,9 +1483,11 @@ sentences:
   forms:
     chg-Arab/standard:
       text: توقسان قوی بار.
-      tokens: [{surface: توقسان, lexeme: toqsan, readings: {schluessel: toqsan}}, {surface: قوی, lexemes: [{lexeme: qoy, base: true}, {lexeme: nom}], readings: {schluessel: qoy}}, {surface: بار, lexeme: bar,
+      tokens: [{surface: توقسان, lexeme: toqsan, n: 1, head: 2, rel: nummod, readings: {schluessel: toqsan}}, {surface: قوی, lexemes: [{lexeme: qoy, base: true, n: 2}, {lexeme: nom}], readings: {schluessel: qoy}}, {surface: بار, lexeme: bar,
           readings: {schluessel: bar}}]
-      reverse: توقسان قوی بار
+      reverse: |-
+        توقسان قوی بار
+        توقسان قویلار بار
   translations:
     en: There are ninety sheep.
   provenance:
@@ -1462,9 +1499,11 @@ sentences:
   forms:
     chg-Arab/standard:
       text: تورت آط الدوق.
-      tokens: [{surface: تورت, lexeme: tort, readings: {schluessel: tört}}, {surface: آط, lexemes: [{lexeme: at, base: true}, {lexeme: nom}], readings: {schluessel: aṭ}}, {surface: الدوق, lexemes: [{lexeme: al,
+      tokens: [{surface: تورت, lexeme: tort, n: 1, head: 2, rel: nummod, readings: {schluessel: tört}}, {surface: آط, lexemes: [{lexeme: at, base: true, n: 2}, {lexeme: nom}], readings: {schluessel: aṭ}}, {surface: الدوق, lexemes: [{lexeme: al,
               surface: ال, base: true}, {lexeme: past, surface: دو}, {lexeme: pp1p, surface: ق}], readings: {schluessel: alduq}}]
-      reverse: تورت آط الدوق
+      reverse: |-
+        تورت آط الدوق
+        تورت آطلار الدوق
   translations:
     en: We (bought|got|took) four horses.
   provenance:
@@ -1504,8 +1543,10 @@ sentences:
   forms:
     chg-Arab/standard:
       text: یتی کون.
-      tokens: [{surface: یتی, lexeme: yatti, readings: {schluessel: yätti}}, {surface: کون, lexemes: [{lexeme: kun, base: true}, {lexeme: nom}], readings: {schluessel: kün}}]
-      reverse: یتی کون
+      tokens: [{surface: یتی, lexeme: yatti, n: 1, head: 2, rel: nummod, readings: {schluessel: yätti}}, {surface: کون, lexemes: [{lexeme: kun, base: true, n: 2}, {lexeme: nom}], readings: {schluessel: kün}}]
+      reverse: |-
+        یتی کون
+        یتی کونلار
   translations:
     en: Seven days.
   provenance:
@@ -1517,8 +1558,10 @@ sentences:
   forms:
     chg-Arab/standard:
       text: ییکرمه کون.
-      tokens: [{surface: ییکرمه, lexeme: yigirma, readings: {schluessel: yigirmä}}, {surface: کون, lexemes: [{lexeme: kun, base: true}, {lexeme: nom}], readings: {schluessel: kün}}]
-      reverse: ییکرمه کون
+      tokens: [{surface: ییکرمه, lexeme: yigirma, n: 1, head: 2, rel: nummod, readings: {schluessel: yigirmä}}, {surface: کون, lexemes: [{lexeme: kun, base: true, n: 2}, {lexeme: nom}], readings: {schluessel: kün}}]
+      reverse: |-
+        ییکرمه کون
+        ییکرمه کونلار
   translations:
     en: Twenty days.
   provenance:
@@ -1530,9 +1573,11 @@ sentences:
   forms:
     chg-Arab/standard:
       text: ییکرمه قوی الدوق.
-      tokens: [{surface: ییکرمه, lexeme: yigirma, readings: {schluessel: yigirmä}}, {surface: قوی, lexemes: [{lexeme: qoy, base: true}, {lexeme: nom}], readings: {schluessel: qoy}}, {surface: الدوق, lexemes: [
+      tokens: [{surface: ییکرمه, lexeme: yigirma, n: 1, head: 2, rel: nummod, readings: {schluessel: yigirmä}}, {surface: قوی, lexemes: [{lexeme: qoy, base: true, n: 2}, {lexeme: nom}], readings: {schluessel: qoy}}, {surface: الدوق, lexemes: [
             {lexeme: al, surface: ال, base: true}, {lexeme: past, surface: دو}, {lexeme: pp1p, surface: ق}], readings: {schluessel: alduq}}]
-      reverse: ییکرمه قوی الدوق
+      reverse: |-
+        ییکرمه قوی الدوق
+        ییکرمه قویلار الدوق
   translations:
     en: We (bought|got|took) twenty sheep.
   provenance:
@@ -1544,8 +1589,10 @@ sentences:
   forms:
     chg-Arab/standard:
       text: یوز کشی.
-      tokens: [{surface: یوز, lexeme: yuz, readings: {schluessel: yüz}}, {surface: کشی, lexemes: [{lexeme: kishi, base: true}, {lexeme: nom}], readings: {schluessel: kiši}}]
-      reverse: یوز کشی
+      tokens: [{surface: یوز, lexeme: yuz, n: 1, head: 2, rel: nummod, readings: {schluessel: yüz}}, {surface: کشی, lexemes: [{lexeme: kishi, base: true, n: 2}, {lexeme: nom}], readings: {schluessel: kiši}}]
+      reverse: |-
+        یوز کشی
+        یوز کشیلار
   translations:
     en: A hundred (people|men).
   provenance:
@@ -1557,8 +1604,10 @@ sentences:
   forms:
     chg-Arab/standard:
       text: یوز کتاب.
-      tokens: [{surface: یوز, lexeme: yuz, readings: {schluessel: yüz}}, {surface: کتاب, lexemes: [{lexeme: kitab, base: true}, {lexeme: nom}], readings: {schluessel: kitāb}}]
-      reverse: یوز کتاب
+      tokens: [{surface: یوز, lexeme: yuz, n: 1, head: 2, rel: nummod, readings: {schluessel: yüz}}, {surface: کتاب, lexemes: [{lexeme: kitab, base: true, n: 2}, {lexeme: nom}], readings: {schluessel: kitāb}}]
+      reverse: |-
+        یوز کتاب
+        یوز کتابلار
   translations:
     en: A hundred books.
   provenance:
@@ -1781,7 +1830,7 @@ stories:
       forms:
         chg-Arab/standard:
           text: "رمضان ایی، تاریخ سیکیز یوز توقسان توقوزدا، فرغانه ولایتی\u200cده اون ایکی یاشته بادشاه بولدوم."
-          tokens: [{surface: رمضان, lexemes: [{lexeme: ramzan, base: true}, {lexeme: nom}], readings: {schluessel: Ramżān}}, {surface: ایی, lexemes: [{lexeme: ay.month, surface: ای, base: true}, {lexeme: poss3, surface: ی}, {lexeme: nom}], readings: {schluessel: ayi}}, {surface: تاریخ, lexemes: [{lexeme: tarikh, surface: تاریخ, base: true}, {lexeme: nom}, {lexeme: ezafe, surface: ''}], readings: {schluessel: tārīḫ-i}}, {surface: سیکیز, lexeme: sakkiz, readings: {schluessel: säkkiz}}, {surface: یوز, lexeme: yuz, readings: {schluessel: yüz}}, {surface: توقسان, lexeme: toqsan, readings: {schluessel: toqsan}}, {surface: توقوزدا, lexemes: [{lexeme: toqquz, surface: توقوز, base: true}, {lexeme: loc, surface: دا}], readings: {schluessel: toqquzda}}, {surface: فرغانه, lexemes: [{lexeme: farghana, base: true}, {lexeme: nom}], readings: {schluessel: Farǧāna}}, {surface: "ولایتی\u200cده", lexemes: [{lexeme: wilayat, surface: ولایت, base: true}, {lexeme: poss3, surface: "ی\u200c"}, {lexeme: loc, surface: ده}], readings: {schluessel: wilāyati·dä}}, {surface: اون, lexeme: 'on', readings: {schluessel: 'on'}}, {surface: ایکی, lexeme: ikki, readings: {schluessel: ikki}}, {surface: یاشته, lexemes: [{lexeme: yash, surface: یاش, base: true}, {lexeme: loc, surface: ته}], readings: {schluessel: yašta}}, {surface: بادشاه, lexemes: [{lexeme: padishah, base: true}, {lexeme: nom}], readings: {schluessel: pādišāh}}, {surface: بولدوم, lexemes: [{lexeme: bol, surface: بول, base: true}, {lexeme: past, surface: دو}, {lexeme: pp1s, surface: م}], readings: {schluessel: boldum}}]
+          tokens: [{surface: رمضان, lexemes: [{lexeme: ramzan, base: true}, {lexeme: nom}], readings: {schluessel: Ramżān}}, {surface: ایی, lexemes: [{lexeme: ay.month, surface: ای, base: true}, {lexeme: poss3, surface: ی}, {lexeme: nom}], readings: {schluessel: ayi}}, {surface: تاریخ, lexemes: [{lexeme: tarikh, surface: تاریخ, base: true}, {lexeme: nom}, {lexeme: ezafe, surface: ''}], readings: {schluessel: tārīḫ-i}}, {surface: سیکیز, lexeme: sakkiz, readings: {schluessel: säkkiz}}, {surface: یوز, lexeme: yuz, readings: {schluessel: yüz}}, {surface: توقسان, lexeme: toqsan, readings: {schluessel: toqsan}}, {surface: توقوزدا, lexemes: [{lexeme: toqquz, surface: توقوز, base: true}, {lexeme: loc, surface: دا}], readings: {schluessel: toqquzda}}, {surface: فرغانه, lexemes: [{lexeme: farghana, base: true}, {lexeme: nom}], readings: {schluessel: Farǧāna}}, {surface: "ولایتی\u200cده", lexemes: [{lexeme: wilayat, surface: ولایت, base: true}, {lexeme: poss3, surface: "ی\u200c"}, {lexeme: loc, surface: ده}], readings: {schluessel: wilāyati·dä}}, {surface: اون, lexeme: 'on', readings: {schluessel: 'on'}}, {surface: ایکی, lexeme: ikki, n: 16, head: 17, rel: nummod, readings: {schluessel: ikki}}, {surface: یاشته, lexemes: [{lexeme: yash, surface: یاش, base: true, n: 17}, {lexeme: loc, surface: ته}], readings: {schluessel: yašta}}, {surface: بادشاه, lexemes: [{lexeme: padishah, base: true}, {lexeme: nom}], readings: {schluessel: pādišāh}}, {surface: بولدوم, lexemes: [{lexeme: bol, surface: بول, base: true}, {lexeme: past, surface: دو}, {lexeme: pp1s, surface: م}], readings: {schluessel: boldum}}]
       translations:
         en: In the month of Ramadan, in the year 899, in the country of Ferghana, I became king at twelve years of age.
   - choose:

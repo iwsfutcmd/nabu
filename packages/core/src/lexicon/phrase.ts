@@ -277,7 +277,7 @@ export const realisePhrase = (lang: CompiledLanguage, words: readonly PhraseWord
           if (!w.ok) return w;
           if (w.value.value !== undefined) others[f] = w.value.value;
         }
-        const verdict = hostVerdict(headBase.value, base.value, host.conditions, others, others, new Set(), blocking);
+        const verdict = hostVerdict(headBase.value, base.value, host.conditions, others, others, new Set(), blocking, new Set(head.lexemes.map((l) => lexemeId(l.lexeme))));
         judged.push({ host, kind: verdict.kind, ...(verdict.kind === "refuses" && { error: verdict.error }), ...(verdict.kind === "waits" && { waits: verdict.features }) });
       }
       // Of the hosts that take it, the first whose government (`as`) the word's own values agree with: mr's object with
