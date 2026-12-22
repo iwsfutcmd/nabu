@@ -30,6 +30,13 @@ export type Check =
   | { readonly kind: "regen"; readonly langs: readonly string[] }
   /** `pnpm codegen` leaves packages/schema and the Pydantic models as committed. */
   | { readonly kind: "codegen" }
+  /**
+   * pipeline/tests/fixtures/make_lint_fixtures.py leaves pipeline/tests/fixtures/lints as committed: its fixtures
+   * copy rules and lexemes out of the lexicons (#566).
+   */
+  | { readonly kind: "lint-fixtures" }
+  /** ESLint over these changed files, as `pnpm lint` reads them (paths from the repository root; some may be deleted). */
+  | { readonly kind: "eslint"; readonly files: readonly string[] }
   /** These pytest files (paths under pipeline/). */
   | { readonly kind: "pytest"; readonly files: readonly string[] }
   /** These vitest files, each in its package (paths from the repository root). */
@@ -45,6 +52,15 @@ const CONFORMANCE_CODE = /^packages\/core\/src\/(?:accept|match|normalize|profil
 
 /** Pipeline code the compiler runs: a change reaches every course's compile. A floor under `compilerCode`. */
 const COMPILER_CODE = /^pipeline\/src\/nabu\/(?:compiler|forms|paradigms|parity)\b/u;
+
+/**
+ * What make_lint_fixtures.py reads or writes. Any lexicon, not only those it reads today (apc, chg): it takes about
+ * two seconds, and a list of languages here would go stale when a fixture copies from another.
+ */
+const LINT_FIXTURE_INPUT = /^(?:lexicons\/[^/]+\/|pipeline\/tests\/fixtures\/(?:clean\.yaml$|make_lint_fixtures\.py$|lints\/)|pipeline\/src\/nabu\/yamlio\.py$)/u;
+
+/** What `pnpm lint` gives ESLint: every package's and app's scripts (the config's own ignores apply on top). */
+const ESLINT_FILE = /^(?:packages|apps)\/[^/]+\/.+\.[cm]?[jt]sx?$/u;
 
 /**
  * The checks for these changed paths (repository-relative, `/`-separated), each kind once, in the order they
@@ -65,6 +81,8 @@ export const checksFor = (
   let conformance = false;
   let codegen = false;
   let catalogs = false;
+  let lintFixtures = false;
+  const eslint = new Set<string>();
   const pytest = new Set<string>();
   const vitest = new Set<string>();
 
@@ -97,6 +115,8 @@ export const checksFor = (
     if (lang !== undefined) langs.add(lang);
     if (file.startsWith("schemas/")) codegen = true;
     if (file.startsWith("packages/i18n/messages/")) catalogs = true;
+    if (LINT_FIXTURE_INPUT.test(file)) lintFixtures = true;
+    if (ESLINT_FILE.test(file)) eslint.add(file);
     if (COMPILER_CODE.test(file) || compiler.has(file)) everyCourse = true;
     // A pipeline module's own test file (nabu/compiler/stamp.py → tests/test_stamp.py), and any changed test.
     const module = /^pipeline\/src\/nabu\/(?:.+\/)?([a-z_0-9]+)\.py$/u.exec(file)?.[1];
@@ -118,6 +138,8 @@ export const checksFor = (
   if (conformance) checks.push({ kind: "conformance" });
   if (codegen) checks.push({ kind: "codegen" });
   if (catalogs) checks.push({ kind: "catalogs" });
+  if (lintFixtures) checks.push({ kind: "lint-fixtures" });
+  if (eslint.size > 0) checks.push({ kind: "eslint", files: [...eslint].sort() });
   if (pytest.size > 0) checks.push({ kind: "pytest", files: [...pytest].sort() });
   if (vitest.size > 0) checks.push({ kind: "vitest", files: [...vitest].sort() });
   return checks;

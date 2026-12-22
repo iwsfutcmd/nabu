@@ -4,10 +4,12 @@
  *
  * - the vectors and tables packages/core's scripts write from a lexicon's rules (`<lang>-phrases.ts`, arb's
  *   verb and nominal tables and vectors): conformance/realise-*.json, spell-*.json, docs/rules/*.md;
+ * - the compiler's lint fixtures, which copy rules and lexemes from the lexicons (make_lint_fixtures.py, #566):
+ *   pipeline/tests/fixtures/lints;
  * - core's golden files (UPDATE_GOLDEN=1 over the tests that keep them).
  *
  * Run from the repository root: `pnpm regen` for every language, `pnpm regen chg es` for those languages' scripts
- * (the goldens are always rewritten). It lists what moved; read every change before committing it. A vector that
+ * (the fixtures and goldens are always rewritten). It lists what moved; read every change before committing it. A vector that
  * moves is a claim about the language that moved: a reviewer's (REVIEW) as much as before.
  *
  * Not here, on purpose: tests/test_courses.py `EXPECTED_WARNINGS`, each entry with the reason it is let through
@@ -45,8 +47,10 @@ for (const { script, args } of jobs) {
   console.log(`regen: ${script} ${args.join(" ")}`.trimEnd());
   execFileSync(process.execPath, [`scripts/${script}`, ...args], { cwd: CORE, stdio: "inherit" });
 }
+console.log("regen: make_lint_fixtures.py");
+execFileSync("uv", ["run", "--frozen", "python", "tests/fixtures/make_lint_fixtures.py"], { cwd: resolve(ROOT, "pipeline"), stdio: "inherit" });
 console.log(`regen: UPDATE_GOLDEN=1 vitest run ${GOLDEN_TESTS.join(" ")}`);
 execFileSync("pnpm", ["exec", "vitest", "run", ...GOLDEN_TESTS], { cwd: CORE, stdio: "inherit", env: { ...process.env, UPDATE_GOLDEN: "1" } });
 
-const moved = execFileSync("git", ["status", "--short", "--", "conformance", "docs/rules", "packages/core/test/golden"], { cwd: ROOT, encoding: "utf8" });
+const moved = execFileSync("git", ["status", "--short", "--", "conformance", "docs/rules", "packages/core/test/golden", "pipeline/tests/fixtures/lints"], { cwd: ROOT, encoding: "utf8" });
 console.log(moved === "" ? "regen: nothing moved." : `regen: moved (read every change before committing it):\n${moved}`);
