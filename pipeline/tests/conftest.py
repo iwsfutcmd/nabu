@@ -16,7 +16,7 @@ from nabu.compiler import Diagnostics, compile_course, load_profiles, saved
 from nabu.compiler.build import Compiled
 from nabu.corecli import CoreCli
 
-from .schedule import CACHE_KEY, KEPT_FROM, deal
+from .schedule import CACHE_KEY, KEPT_FROM, committed, deal, shard_of, split
 
 ROOT = Path(__file__).resolve().parents[2]
 SCHEMAS = ROOT / "schemas"
@@ -88,11 +88,19 @@ def _times(cache: pytest.Cache) -> dict[str, float]:
 
 
 def pytest_collection_modifyitems(config: pytest.Config, items: list[pytest.Item]) -> None:
+    # This runner's share of the suite (CI's runners: NABU_PYTEST_SHARD=k/n), split by the committed
+    # times alone so every runner splits alike (tests/schedule.py).
+    shard = os.environ.get("NABU_PYTEST_SHARD")
+    if shard:
+        k, n = shard_of(shard)
+        keep = set(split([item.nodeid for item in items], committed(), n)[k - 1])
+        config.hook.pytest_deselected(items=[x for i, x in enumerate(items) if i not in keep])
+        items[:] = [x for i, x in enumerate(items) if i in keep]
     workerinput = getattr(config, "workerinput", None)
     cache = _cache(config)
-    if workerinput is None or cache is None:
+    if workerinput is None:
         return
-    times = _times(cache)
+    times = (_times(cache) if cache is not None else {}) or committed()
     if times:
         order = deal([item.nodeid for item in items], times, int(workerinput["workercount"]))
         items[:] = [items[i] for i in order]
