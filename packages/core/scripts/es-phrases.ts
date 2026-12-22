@@ -232,6 +232,7 @@ se: a lexeme that merges onto a verb, \`on\`), though nos stores the values noso
 is made again (#318): a noun or an adjective said of the subject (\`xcomp\` of ser or estar, stated on its token) takes
 its new number, and its article or possessive with it, but a group noun (class \`group\`: familia, gente, pueblo, club)
 keeps its own (the owner on #453, 2026-12-20). Its gender stays as written: es's pronouns store none (#465).
+A value a token chose is kept only where the new lexeme \`chooses\` it too (#478): *nosotros* with Number=Plur gives *yo soy*.
 
 | phrase | swapped |
 |---|---|
@@ -243,6 +244,8 @@ const SWAPS = [
   ["yo-hermano", "yo>2:nsubj *ser,pres,1sg *mi,masc,sg>4:det *hermano,masc,sg>2:xcomp", "a noun said of the subject, and its possessive"],
   ["yo-ultimo", "yo>2:nsubj *ser,pres,1sg *el,masc,sg>4:det *último,masc,sg>2:xcomp", "el último: the article on an adjective"],
   ["yo-familia", "yo>2:nsubj *ser,pres,1sg *mi,fem,sg>4:det *familia,sg>2:xcomp", "a group noun keeps its own number"],
+  ["nosotros-number", "nosotros@Number=Plur>2:nsubj *ser,pres,1pl *hermano,masc,pl>2:xcomp", "a value the token chose of what its lexeme has is not the new one's (#478)"],
+  ["nosotros-impf", "nosotros>2:nsubj *comer,impf,1pl", "the imperfect: yo, él and usted take sg.verb (comía)"],
 ] as const;
 for (const [id, spec, why] of SWAPS) {
   const words = parsePhrase(spec);

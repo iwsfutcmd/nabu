@@ -6686,6 +6686,474 @@
     ]
    },
    "note": "yo>2:nsubj *ser,pres,1sg *mi,fem,sg>4:det *familia,sg>2:xcomp: a group noun keeps its own number."
+  },
+  {
+   "id": "phrase-swaps/es/nosotros-number",
+   "op": "phrase-swaps",
+   "args": {
+    "lang": "es",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:nosotros",
+        "feats": {
+         "Number": "Plur"
+        }
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ser",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1pl"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:hermano",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:masc"
+       },
+       {
+        "lexeme": "lexeme:pl"
+       }
+      ],
+      "head": 2,
+      "rel": "xcomp"
+     }
+    ],
+    "n": 1,
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "lexeme": "lexeme:ellos",
+      "words": [
+       {
+        "n": 1,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "ellos"
+        }
+       },
+       {
+        "n": 2,
+        "added": [
+         "lexeme:3pl"
+        ],
+        "removed": [
+         "lexeme:1pl"
+        ],
+        "realisation": {
+         "form": "son"
+        }
+       },
+       {
+        "n": 3,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "hermano+s"
+        }
+       }
+      ]
+     },
+     {
+      "lexeme": "lexeme:tú",
+      "words": [
+       {
+        "n": 1,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "tú"
+        }
+       },
+       {
+        "n": 2,
+        "added": [
+         "lexeme:2sg"
+        ],
+        "removed": [
+         "lexeme:1pl"
+        ],
+        "realisation": {
+         "form": "eres"
+        }
+       },
+       {
+        "n": 3,
+        "added": [
+         "lexeme:sg"
+        ],
+        "removed": [
+         "lexeme:pl"
+        ],
+        "realisation": {
+         "form": "hermano"
+        }
+       }
+      ]
+     },
+     {
+      "lexeme": "lexeme:usted",
+      "words": [
+       {
+        "n": 1,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "usted"
+        }
+       },
+       {
+        "n": 2,
+        "added": [
+         "lexeme:3sg"
+        ],
+        "removed": [
+         "lexeme:1pl"
+        ],
+        "realisation": {
+         "form": "es"
+        }
+       },
+       {
+        "n": 3,
+        "added": [
+         "lexeme:sg"
+        ],
+        "removed": [
+         "lexeme:pl"
+        ],
+        "realisation": {
+         "form": "hermano"
+        }
+       }
+      ]
+     },
+     {
+      "lexeme": "lexeme:ustedes",
+      "words": [
+       {
+        "n": 1,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "ustedes"
+        }
+       },
+       {
+        "n": 2,
+        "added": [
+         "lexeme:3pl"
+        ],
+        "removed": [
+         "lexeme:1pl"
+        ],
+        "realisation": {
+         "form": "son"
+        }
+       },
+       {
+        "n": 3,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "hermano+s"
+        }
+       }
+      ]
+     },
+     {
+      "lexeme": "lexeme:yo",
+      "words": [
+       {
+        "n": 1,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "yo"
+        }
+       },
+       {
+        "n": 2,
+        "added": [
+         "lexeme:1sg"
+        ],
+        "removed": [
+         "lexeme:1pl"
+        ],
+        "realisation": {
+         "form": "soy"
+        }
+       },
+       {
+        "n": 3,
+        "added": [
+         "lexeme:sg"
+        ],
+        "removed": [
+         "lexeme:pl"
+        ],
+        "realisation": {
+         "form": "hermano"
+        }
+       }
+      ]
+     },
+     {
+      "lexeme": "lexeme:él",
+      "words": [
+       {
+        "n": 1,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "él"
+        }
+       },
+       {
+        "n": 2,
+        "added": [
+         "lexeme:3sg"
+        ],
+        "removed": [
+         "lexeme:1pl"
+        ],
+        "realisation": {
+         "form": "es"
+        }
+       },
+       {
+        "n": 3,
+        "added": [
+         "lexeme:sg"
+        ],
+        "removed": [
+         "lexeme:pl"
+        ],
+        "realisation": {
+         "form": "hermano"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "note": "nosotros@Number=Plur>2:nsubj *ser,pres,1pl *hermano,masc,pl>2:xcomp: a value the token chose of what its lexeme has is not the new one's (#478)."
+  },
+  {
+   "id": "phrase-swaps/es/nosotros-impf",
+   "op": "phrase-swaps",
+   "args": {
+    "lang": "es",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:nosotros"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:comer",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:impf"
+       },
+       {
+        "lexeme": "lexeme:1pl"
+       }
+      ]
+     }
+    ],
+    "n": 1,
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "lexeme": "lexeme:ellos",
+      "words": [
+       {
+        "n": 1,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "ellos"
+        }
+       },
+       {
+        "n": 2,
+        "added": [
+         "lexeme:3pl"
+        ],
+        "removed": [
+         "lexeme:1pl"
+        ],
+        "realisation": {
+         "form": "com+ían"
+        }
+       }
+      ]
+     },
+     {
+      "lexeme": "lexeme:tú",
+      "words": [
+       {
+        "n": 1,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "tú"
+        }
+       },
+       {
+        "n": 2,
+        "added": [
+         "lexeme:2sg"
+        ],
+        "removed": [
+         "lexeme:1pl"
+        ],
+        "realisation": {
+         "form": "com+ías"
+        }
+       }
+      ]
+     },
+     {
+      "lexeme": "lexeme:usted",
+      "words": [
+       {
+        "n": 1,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "usted"
+        }
+       },
+       {
+        "n": 2,
+        "added": [
+         "lexeme:sg.verb"
+        ],
+        "removed": [
+         "lexeme:1pl"
+        ],
+        "realisation": {
+         "form": "com+ía"
+        }
+       }
+      ]
+     },
+     {
+      "lexeme": "lexeme:ustedes",
+      "words": [
+       {
+        "n": 1,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "ustedes"
+        }
+       },
+       {
+        "n": 2,
+        "added": [
+         "lexeme:3pl"
+        ],
+        "removed": [
+         "lexeme:1pl"
+        ],
+        "realisation": {
+         "form": "com+ían"
+        }
+       }
+      ]
+     },
+     {
+      "lexeme": "lexeme:yo",
+      "words": [
+       {
+        "n": 1,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "yo"
+        }
+       },
+       {
+        "n": 2,
+        "added": [
+         "lexeme:sg.verb"
+        ],
+        "removed": [
+         "lexeme:1pl"
+        ],
+        "realisation": {
+         "form": "com+ía"
+        }
+       }
+      ]
+     },
+     {
+      "lexeme": "lexeme:él",
+      "words": [
+       {
+        "n": 1,
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "él"
+        }
+       },
+       {
+        "n": 2,
+        "added": [
+         "lexeme:sg.verb"
+        ],
+        "removed": [
+         "lexeme:1pl"
+        ],
+        "realisation": {
+         "form": "com+ía"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "note": "nosotros>2:nsubj *comer,impf,1pl: the imperfect: yo, él and usted take sg.verb (comía)."
   }
  ]
 }
