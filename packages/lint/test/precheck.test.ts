@@ -26,6 +26,7 @@ describe("precheck: the checks a diff can break (#405)", () => {
       { kind: "goldens" },
       { kind: "regen", langs: ["yue"] },
       { kind: "conformance" },
+      { kind: "lint-fixtures" },
     ]);
   });
 
@@ -52,6 +53,7 @@ describe("precheck: the checks a diff can break (#405)", () => {
   it("a pipeline module runs its own test file; a changed test runs itself", () => {
     expect(checksFor(["pipeline/src/nabu/compiler/stamp.py"], COURSES, TESTS)).toContainEqual({ kind: "pytest", files: ["tests/test_stamp.py"] });
     expect(checksFor(["pipeline/tests/test_lints.py", "packages/core/test/due.test.ts"], COURSES, TESTS)).toEqual([
+      { kind: "eslint", files: ["packages/core/test/due.test.ts"] },
       { kind: "pytest", files: ["tests/test_lints.py"] },
       { kind: "vitest", files: ["packages/core/test/due.test.ts"] },
     ]);
@@ -61,13 +63,26 @@ describe("precheck: the checks a diff can break (#405)", () => {
     expect(kinds(["schemas/course-source.schema.json"])).toEqual(["codegen"]);
     expect(kinds(["packages/i18n/messages/en.json"])).toEqual(["catalogs"]);
     expect(kinds(["conformance/grade.json"])).toEqual(["conformance"]);
-    expect(kinds(["packages/core/src/match/join.ts"])).toEqual(["conformance"]);
-    expect(kinds(["packages/core/scripts/chg-phrases.ts"])).toEqual(["regen", "conformance"]);
+    expect(kinds(["packages/core/src/match/join.ts"])).toEqual(["conformance", "eslint"]);
+    expect(kinds(["packages/core/scripts/chg-phrases.ts"])).toEqual(["regen", "conformance", "eslint"]);
+  });
+
+  it("runs ESLint on the changed scripts of packages and apps, and on nothing else (#566)", () => {
+    const linted = ["apps/web/public/theme.js", "packages/core/src/learner/plan.ts", "packages/ui/.storybook/preview.tsx"];
+    const others = ["packages/ui/src/tokens.css", "packages/core/package.json", "eslint.config.js", "docs/prototypes/lzh-qieyun/probe.mjs"];
+    expect(checksFor([...others, ...linted], COURSES, TESTS)).toEqual([{ kind: "eslint", files: linted }]);
+  });
+
+  it("whatever make_lint_fixtures.py reads or writes checks the lint fixtures (#566)", () => {
+    for (const file of ["lexicons/chg/language.yaml", "lexicons/apc/lexemes.yaml", "pipeline/src/nabu/yamlio.py"]) expect(kinds([file]), file).toContain("lint-fixtures");
+    for (const file of ["clean.yaml", "make_lint_fixtures.py", "lints/grading.variant-missing.yaml"])
+      expect(kinds([`pipeline/tests/fixtures/${file}`]), file).toEqual(["lint-fixtures"]);
+    for (const file of ["courses/es/units/u01.yaml", "pipeline/tests/test_lints.py", "lexicons/gloss-labels.yaml"]) expect(kinds([file]), file).not.toContain("lint-fixtures");
   });
 
   it("lists each kind once, bundles before what reads them", () => {
     const checks = checksFor(["courses/es/a.yaml", "courses/apc/b.yaml", "lexicons/es/lexemes.yaml"], COURSES, TESTS);
-    expect(checks.map((c) => c.kind)).toEqual(["bundles", "courses", "placement", "goldens", "regen", "conformance"]);
+    expect(checks.map((c) => c.kind)).toEqual(["bundles", "courses", "placement", "goldens", "regen", "conformance", "lint-fixtures"]);
     expect(checks[1]).toEqual({ kind: "courses", courses: ["apc", "es"] });
   });
 });

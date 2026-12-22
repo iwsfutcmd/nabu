@@ -128,6 +128,22 @@ const commandsOf = (check: Check): readonly (readonly [string, string, readonly 
       return [["codegen is current", "sh", ["-c", "pnpm codegen && git diff --exit-code -- packages/schema pipeline/src/nabu/schema"], ROOT]];
     case "catalogs":
       return [["UI catalogs", "pnpm", ["check:catalogs"], ROOT]];
+    case "lint-fixtures":
+      // git status, as CI does: a new lint's fixture is an untracked file, which git diff does not show.
+      return [
+        [
+          "lint fixtures as committed (make_lint_fixtures.py rewrites; commit them)",
+          "sh",
+          ["-c", 'uv run --frozen python tests/fixtures/make_lint_fixtures.py && moved=$(git status --porcelain -- tests/fixtures/lints) && printf "%s\\n" "$moved" && [ -z "$moved" ]'],
+          pipeline,
+        ],
+      ];
+    case "eslint": {
+      const files = check.files.filter((f) => existsSync(join(ROOT, f)));
+      if (files.length === 0) return [];
+      // A changed file the config ignores (generated code, the lint package's own fixtures) is no warning here.
+      return [[`eslint: ${String(files.length)} changed file(s)`, "pnpm", ["exec", "eslint", "--no-warn-ignored", ...files], ROOT]];
+    }
     case "pytest":
       return [[`pytest ${check.files.join(" ")}`, "uv", ["run", "--frozen", "pytest", "-q", ...check.files], pipeline]];
     case "vitest": {
