@@ -3,7 +3,8 @@
 - Status: Proposed
 - Date: 2026-12-21
 - Amends: [0171](0171-composed-sentences.md) (accept sets by rule, core `phraseVariants`)
-- Issue: #505 (and the learner's report #511)
+- Amended: 2026-12-21 (#474, below)
+- Issue: #505 (and the learner's report #511), #474
 
 ## Context
 
@@ -33,3 +34,22 @@ or on yaǧač (a league).
 - A new numeral line that states its noun must take the plural (`grading.variant-missing`).
 - Whether a duration's plural (*qirq künlär*) should be accepted is the reviewer's to say; it is one `lacks` away.
 - Vectors: conformance/realise-chg-phrases.json, `phrase-variants/chg/numeral*`.
+
+## Amendment (#474): other values in place of the plural (`unmarked`'s `as`)
+
+A Levantine plural that names no person has its verb and adjective in the plural or in the feminine singular (Kline 2022,
+pp. 11-12; Al-Masri 2015, pp. 105, 140; the owner on #261, 2026-12-20: accept both). `opens` cannot say it: the host has
+a value already, the values go together, and the condition is on the noun, not on what it merges onto. `unmarked`, which
+already says what a host need not take of a word and where, does: an entry may give, beside `leave`, the values taken
+instead (`as`), and a semantic class the word must have or not (`semantic`, `notSemantic`, ADR 0186, as a host may).
+
+- On a host with `marks`, the head takes them (el dafeter mrattabin, mrattabe). On one with `agrees`, the word itself does
+  (siyyarat mni7in, siyyarat mni7a), and `where` and the class are read off the word it agrees with.
+- `phraseVariants` makes each by the one merge, and each word chooses alone (an adjective in the plural beside a verb in
+  the feminine singular is taken: REVIEW).
+- A word written with all the values of `as` is right as it is, so `realisePhrase` keeps them, `findHeads` finds its
+  subject, and its variants are the plural: the course may write either way.
+- apc's nouns of people have the class `person`; a noun with none names no person (REVIEW). No new feature: arb and fa
+  store `Animacy`, but in apc a value of its own would also keep a lexical swap from putting a thing in a person's place,
+  which the owner allows (#161).
+- Vectors: conformance/realise-apc-phrases.json, `phrase-variants/apc/things*`, `people*`.

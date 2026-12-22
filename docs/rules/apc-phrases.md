@@ -15,8 +15,14 @@ suffixes bring `Person[obj]` and the rest likewise.
 Definiteness (#261, Kline 2022, pp. 11-12; REVIEW): the article (el, hal) is a lexeme that brings `Definite=Def`; a noun
 or an adjective without it is indefinite (its role's `default`). An attributive adjective shares its noun's definiteness
 (`agrees`): el bet el kbir, bet kbir. So an adjective without the article after a definite noun is no attribute but its
-predicate (el bet kbir, the house is big), and `findHeads` finds the noun its subject. Not stated yet: a plural that names
-no person may take a feminine singular verb or adjective (deflected agreement, #474); the phrase states only the plural.
+predicate (el bet kbir, the house is big), and `findHeads` finds the noun its subject.
+
+Deflected agreement (#474; REVIEW): a plural that names no person takes the plural or the feminine singular alike, on its
+verb, its predicate and its adjective (el siyyarat ghalyin, el siyyarat ghalye). Al-Masri (2015), pp. 105 and 140, has a
+non-human plural's verb feminine singular; Kline (2022), pp. 11-12, has the plural as the usual adjective for things as for
+people, and the feminine singular as possible. So the course may write either (`unmarked`'s `as`), and the accept sets
+take both. A noun names a person where its entry says `semantic: [person]` (ADR 0186): its plural takes the plural alone.
+Not stated: the feminine plural in -at (Kline p. 12, for a few nouns; Al-Masri p. 24), which the course does not teach.
 
 To try one, open the phrase explorer in debug mode (the course's Data pages link it), or write the phrase in this page's
 shorthand into its address: `#/apc/apc-Arab/standard/phrases/w=ana>2:nsubj *ra7,perf-3ms` (words apart by spaces, each
@@ -37,6 +43,7 @@ its lexemes apart by commas, the base marked *, then `>head:rel`).
 | ebn | the son | <bdi lang="apc-Arab" dir="rtl">إبن راح</bdi> | **ra7** + perf-3ms |
 | bent | the daughter | <bdi lang="apc-Arab" dir="rtl">بنت راحت</bdi> | **ra7** + perf-3fs (in place of perf-3ms) |
 | wlad | the children | <bdi lang="apc-Arab" dir="rtl">ولاد راحوا</bdi> | **ra7** + perf-3pl (in place of perf-3ms) |
+| siyyara | the cars | <bdi lang="apc-Arab" dir="rtl">سيارات راحوا</bdi> | **ra7** + perf-3pl (in place of perf-3ms) |
 | rami | Rami | <bdi lang="apc-Arab" dir="rtl">رامي راح</bdi> | **ra7** + perf-3ms |
 
 ## byru7, he goes: the present's prefixes and endings
@@ -54,6 +61,7 @@ its lexemes apart by commas, the base marked *, then `>head:rel`).
 | ebn | the son | <bdi lang="apc-Arab" dir="rtl">إبن بيروح</bdi> | ind + impf-3 + **ra7** + ms.verb |
 | bent | the daughter | <bdi lang="apc-Arab" dir="rtl">بنت بتروح</bdi> | ind + impf-3fs + **ra7** (in place of impf-3, ms.verb) |
 | wlad | the children | <bdi lang="apc-Arab" dir="rtl">ولاد بيروحوا</bdi> | ind + impf-3 + **ra7** + pl.verb (in place of ms.verb) |
+| siyyara | the cars | <bdi lang="apc-Arab" dir="rtl">سيارات بيروحوا</bdi> | ind + impf-3 + **ra7** + pl.verb (in place of ms.verb) |
 | rami | Rami | <bdi lang="apc-Arab" dir="rtl">رامي بيروح</bdi> | ind + impf-3 + **ra7** + ms.verb |
 
 ## raye7, going: a participle's gender and number
@@ -71,6 +79,7 @@ its lexemes apart by commas, the base marked *, then `>head:rel`).
 | ebn | the son | <bdi lang="apc-Arab" dir="rtl">إبن رايح</bdi> | **ra7** + ptcp + ms |
 | bent | the daughter | <bdi lang="apc-Arab" dir="rtl">بنت رايحة</bdi> | **ra7** + ptcp + fs (in place of ms) |
 | wlad | the children | <bdi lang="apc-Arab" dir="rtl">ولاد رايحين</bdi> | **ra7** + ptcp + pl (in place of ms) |
+| siyyara | the cars | <bdi lang="apc-Arab" dir="rtl">سيارات رايحين</bdi> | **ra7** + ptcp + pl (in place of ms) |
 | rami | Rami | <bdi lang="apc-Arab" dir="rtl">رامي رايح</bdi> | **ra7** + ptcp + ms |
 
 ## mni7, well: a predicate's gender and number
@@ -88,6 +97,7 @@ its lexemes apart by commas, the base marked *, then `>head:rel`).
 | ebn | the son | <bdi lang="apc-Arab" dir="rtl">إبن منيح</bdi> | **mni7** + ms |
 | bent | the daughter | <bdi lang="apc-Arab" dir="rtl">بنت منيحة</bdi> | **mni7** + fs (in place of ms) |
 | wlad | the children | <bdi lang="apc-Arab" dir="rtl">ولاد منيحين</bdi> | **mni7** + pl (in place of ms) |
+| siyyara | the cars | <bdi lang="apc-Arab" dir="rtl">سيارات منيحين</bdi> | **mni7** + pl (in place of ms) |
 | rami | Rami | <bdi lang="apc-Arab" dir="rtl">رامي منيح</bdi> | **mni7** + ms |
 
 ## Adjectives and owners
@@ -100,6 +110,9 @@ its lexemes apart by commas, the base marked *, then `>head:rel`).
 | children, well: the plural | <bdi lang="apc-Arab" dir="rtl">ولاد منيحين</bdi> | **mni7** + pl |
 | Rami's house: the construct | <bdi lang="apc-Arab" dir="rtl">بيت رامي</bdi> | rami |
 | the big house: the article on both | <bdi lang="apc-Arab" dir="rtl">البيت الكبير</bdi> | el + **kbir** + ms |
+| cars, good: the plural | <bdi lang="apc-Arab" dir="rtl">سيارات منيحين</bdi> | **mni7** + pl |
+| cars, good: the feminine singular, as a plural that names no person may take | <bdi lang="apc-Arab" dir="rtl">سيارات منيحة</bdi> | **mni7** + fs |
+| the good cars, in the feminine singular | <bdi lang="apc-Arab" dir="rtl">السيارات المنيحة</bdi> | el + **mni7** + fs |
 
 ## What the rules refuse
 
@@ -108,6 +121,8 @@ its lexemes apart by commas, the base marked *, then `>head:rel`).
 | ✗ twice Gender (ms, siyyara) | An adjective that does not agree: a car is feminine, kbir masculine. |
 | ✗ attach kbir (at after) | An adjective before its noun: it follows it (`at: after`). |
 | ✗ twice Person (1, 2) | Two subjects marking two persons on one verb: the person is marked twice. |
+| ✗ twice Number (fs, wlad) | A feminine singular beside a plural that names people: children are people. |
+| ✗ twice Number (ms, siyyara) | A masculine singular beside a plural: neither the plural nor the feminine singular. |
 | ✗ twice Definite (el, bet) | An attribute with the article after a noun without it: a house is indefinite. |
 
 ## Heads found by the merge
@@ -127,6 +142,8 @@ course sentence's tokens.
 | bet-kbir: a noun and an adjective that could head each other: neither is found | <bdi lang="apc-Arab" dir="rtl">بيت كبير</bdi> | none |  |
 | ebn-ra7: a noun beside a verb that may leave its subject out: not proven | <bdi lang="apc-Arab" dir="rtl">إبن راح</bdi> | none |  |
 | el-bet-kbir: a bare adjective after a definite noun: its predicate, the noun its subject | <bdi lang="apc-Arab" dir="rtl">البيت كبير</bdi> | 1 → 2 nsubj |  |
+| el-siyyarat-mni7a: a feminine singular predicate beside a plural that names no person: the plural its subject | <bdi lang="apc-Arab" dir="rtl">السيارات منيحة</bdi> | 1 → 2 nsubj |  |
+| el-wlad-mni7a: the same beside a plural that names people: not its subject | <bdi lang="apc-Arab" dir="rtl">الولاد منيحة</bdi> | none |  |
 | el-bet-el-kbir: the article on both: an attribute, or a definite predicate (the house is the big one): neither is found | <bdi lang="apc-Arab" dir="rtl">البيت الكبير</bdi> | none |  |
 
 ## Left out
@@ -134,7 +151,8 @@ course sentence's tokens.
 What the prompt does not decide, the learner may choose (ADR 0085): the phrase says what a sentence may leave out (core
 `phraseVariants`, language.yaml `drop`), and the one merge makes each variant. A subject pronoun may be left out before a
 verb that says its person; never beside a participle or an adjective, which say none (ana ray7a, ana fer7ane); a noun
-subject never is. A composed sentence (`open`, ADR 0171), which no persons tag decides, takes either gender after ana. `nabu variants ../courses/apc --write` adds them to the accept sets. Every row is REVIEW.
+subject never is. A plural that names no person has its verb, predicate or adjective in the plural or the feminine singular
+(#474). A composed sentence (`open`, ADR 0171), which no persons tag decides, takes either gender after ana. `nabu variants ../courses/apc --write` adds them to the accept sets. Every row is REVIEW.
 
 | phrase | the variants |
 |---|---|
@@ -143,6 +161,17 @@ subject never is. A composed sentence (`open`, ADR 0171), which no persons tag d
 | <bdi lang="apc-Arab" dir="rtl">أنا رايحة</bdi>: a participle says no person: the pronoun stays | none |
 | <bdi lang="apc-Arab" dir="rtl">هي لبنانية</bdi>: a predicate says no person: the pronoun stays | none |
 | <bdi lang="apc-Arab" dir="rtl">بنت راحت</bdi>: a noun subject stays | none |
+| <bdi lang="apc-Arab" dir="rtl">سيارات راحوا</bdi>: a plural that names no person: its verb plural or feminine singular | <bdi lang="apc-Arab" dir="rtl">سيارات راحت</bdi> |
+| <bdi lang="apc-Arab" dir="rtl">سيارات راحت</bdi>: the same, written in the feminine singular | <bdi lang="apc-Arab" dir="rtl">سيارات راحوا</bdi> |
+| <bdi lang="apc-Arab" dir="rtl">سيارات بيروحوا</bdi>: the present | <bdi lang="apc-Arab" dir="rtl">سيارات بتروح</bdi> |
+| <bdi lang="apc-Arab" dir="rtl">سيارات رايحين</bdi>: a participle | <bdi lang="apc-Arab" dir="rtl">سيارات رايحة</bdi> |
+| <bdi lang="apc-Arab" dir="rtl">السيارات منيحين</bdi>: a predicate | <bdi lang="apc-Arab" dir="rtl">السيارات منيحة</bdi> |
+| <bdi lang="apc-Arab" dir="rtl">سيارات منيحين</bdi>: an adjective | <bdi lang="apc-Arab" dir="rtl">سيارات منيحة</bdi> |
+| <bdi lang="apc-Arab" dir="rtl">السيارات المنيحة</bdi>: an adjective with the article, written in the feminine singular | <bdi lang="apc-Arab" dir="rtl">السيارات المنيحين</bdi> |
+| <bdi lang="apc-Arab" dir="rtl">السيارات المنيحين راحوا</bdi>: an adjective and a verb, each either way | <bdi lang="apc-Arab" dir="rtl">السيارات المنيحة راحوا</bdi><br><bdi lang="apc-Arab" dir="rtl">السيارات المنيحين راحت</bdi><br><bdi lang="apc-Arab" dir="rtl">السيارات المنيحة راحت</bdi> |
+| <bdi lang="apc-Arab" dir="rtl">ولاد راحوا</bdi>: a plural that names people: the plural alone | none |
+| <bdi lang="apc-Arab" dir="rtl">ولاد منيحين</bdi>: its adjective too | none |
+| <bdi lang="apc-Arab" dir="rtl">سيارة راحت</bdi>: one thing: its own gender | none |
 | <bdi lang="apc-Arab" dir="rtl">أنا فرحانة</bdi>: composed (open): ana says no gender, so the predicate takes either | <bdi lang="apc-Arab" dir="rtl">أنا فرحان</bdi> |
 | <bdi lang="apc-Arab" dir="rtl">أنا رحت</bdi>: composed (open): the past's I says no gender, so nothing more | <bdi lang="apc-Arab" dir="rtl">رحت</bdi> |
 | <bdi lang="apc-Arab" dir="rtl">هي لبنانية</bdi>: composed (open): hiyye says her gender, so nothing more | none |
