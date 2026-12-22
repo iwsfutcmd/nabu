@@ -546,6 +546,25 @@ own:
           Person: '3'
         notes:
           en: 'A name, as a noun: Bābur bardi.'
+      NUM:
+        'on':
+          rel: nummod
+          at: before
+          pos:
+          - NOUN
+          lacks:
+          - NounType
+          - lexeme:yash
+          - lexeme:yaghach
+          opens:
+            Number: Plur
+          or:
+          - rel: nummod
+            pos:
+            - NOUN
+        notes:
+          en: A numeral stands before its noun, which stays singular (toqquz at) or, where its number is stressed, takes the plural (toqquz atlar; Eckmann 1966 §94); its verb or predicate may then take
+            -lAr too, or leave it out as after any plural. bir (one, a) never has a plural after it. REVIEW.
       CCONJ:
         'on':
           rel: cc
