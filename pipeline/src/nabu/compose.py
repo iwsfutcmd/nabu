@@ -26,8 +26,6 @@ from dataclasses import dataclass, field
 from itertools import pairwise
 from typing import Any, Literal, cast
 
-import yaml
-
 from nabu import sandhi, yamlio
 from nabu.corecli import CoreCli
 from nabu.forms import Site, TokenReport, language_args
@@ -1333,7 +1331,7 @@ def add_to_reverse(text: str, line: int, lines: Sequence[str]) -> str:
         j += 1
     while j - 1 > i and not rows[j - 1].strip():
         j -= 1
-    old = str(yaml.safe_load("".join(r[indent:] for r in rows[i:j]))["reverse"])
+    old = str(yamlio.load("".join(r[indent:] for r in rows[i:j]))["reverse"])
     first = old.split("\n", 1)[0]
     added: list[str] = []
     for got in lines:

@@ -21,7 +21,6 @@ from pathlib import Path
 from typing import Any, ClassVar
 
 import pytest
-import yaml
 
 from nabu import yamlio
 from nabu.audio import espeak, jyutping
@@ -128,7 +127,7 @@ def yue_copy(tmp_path: Path) -> Path:
     shutil.copytree(ROOT / "courses" / "yue", course, ignore=shutil.ignore_patterns("audio"))
     (tmp_path / "lexicons").symlink_to(ROOT / "lexicons")
     path = course / "course.yaml"
-    data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    data = yamlio.load(path.read_text(encoding="utf-8"))
     assert len(data["units"]) > 1 and "audio" in data
     data["units"] = ["units/intro.yaml"]
     data.pop("tracks", None)  # the closed-first track's units are not in the copy's one unit
@@ -141,7 +140,7 @@ def yue_copy(tmp_path: Path) -> Path:
 
 def _said_by_a_woman(unit_file: Path, sentence_id: str) -> None:
     """Tags a sentence of a unit file as a woman's (ADR 0147: who speaks is a tag)."""
-    data = yaml.safe_load(unit_file.read_text(encoding="utf-8"))
+    data = yamlio.load(unit_file.read_text(encoding="utf-8"))
     said = next(s for s in data["sentences"] if s["id"] == sentence_id)
     tags = said.setdefault("tags", [])
     persons = next((t["persons"] for t in tags if "persons" in t), None)
@@ -342,7 +341,7 @@ def test_prune_forms_lets_the_clips_of_forms_go(tmp_path: Path) -> None:
     alone = _keep_a_clip(tmp_path, BUILT, b"a built word")
     recorded = {**_keep_a_clip(tmp_path, "lexeme:kif+lexeme:poss-2ms", b"a recording")}
     adir = audio_dir(tmp_path)
-    index = yaml.safe_load((adir / "index.yaml").read_text(encoding="utf-8"))
+    index = yamlio.load((adir / "index.yaml").read_text(encoding="utf-8"))
     for clip in index["clips"]:
         if clip["item"] == recorded["item"]:
             clip["synthetic"] = False
@@ -808,7 +807,7 @@ def _keep_a_clip(course: Path, item: str, sound: bytes) -> dict[str, Any]:
     }
     index = adir / "index.yaml"
     clips: list[dict[str, Any]] = (
-        yaml.safe_load(index.read_text(encoding="utf-8"))["clips"] if index.exists() else []
+        yamlio.load(index.read_text(encoding="utf-8"))["clips"] if index.exists() else []
     )
     index.write_text(yamlio.dump({"version": 1, "clips": [*clips, entry]}), encoding="utf-8")
     return entry

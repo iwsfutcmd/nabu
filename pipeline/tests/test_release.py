@@ -9,7 +9,6 @@ from pathlib import Path
 from typing import Any, cast
 
 import pytest
-import yaml
 from typer.testing import CliRunner
 
 from nabu import yamlio
@@ -56,11 +55,11 @@ def _build(
 def _sign_off(course: Path, unit_file: str, sentences: set[str], stories: set[str]) -> None:
     """Marks sentences and stories of a unit file reviewed, as `nabu review apply` does (its own
     tests are tests/test_review.py), each keeping its author: its own, else the course's."""
-    author = yaml.safe_load((course / "course.yaml").read_text(encoding="utf-8"))["provenance"][
+    author = yamlio.load((course / "course.yaml").read_text(encoding="utf-8"))["provenance"][
         "author"
     ]
     path = course / unit_file
-    unit = cast(dict[str, list[dict[str, Any]]], yaml.safe_load(path.read_text(encoding="utf-8")))
+    unit = cast(dict[str, list[dict[str, Any]]], yamlio.load(path.read_text(encoding="utf-8")))
     signed = [
         *(s for s in unit.get("sentences") or [] if s["id"] in sentences),
         *(s for s in unit.get("stories") or [] if s["id"] in stories),

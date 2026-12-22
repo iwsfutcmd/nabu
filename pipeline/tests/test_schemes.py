@@ -9,8 +9,8 @@ import json
 from typing import Any
 
 import pytest
-import yaml
 
+from nabu import yamlio
 from nabu.compiler import load_profiles
 from nabu.schema.models import CourseSource
 from nabu.schemes import (
@@ -57,7 +57,7 @@ def test_core_gets_the_same_data() -> None:
         (ROOT / "packages/schema/src/generated/schemes.json").read_text(encoding="utf-8")
     )
     source = [
-        yaml.safe_load(p.read_text(encoding="utf-8"))
+        yamlio.load(p.read_text(encoding="utf-8"))
         for p in sorted((ROOT / "profiles/schemes").glob("*.yaml"))
     ]
     assert generated == source
@@ -72,7 +72,7 @@ def test_every_reading_named_anywhere_has_a_scheme() -> None:
             if layer.kind == "reading" and layer.scheme is not None:
                 scheme(layer.scheme)
     for path in sorted((ROOT / "courses").glob("*/course.yaml")):
-        course = CourseSource.model_validate(yaml.safe_load(path.read_text(encoding="utf-8")))
+        course = CourseSource.model_validate(yamlio.load(path.read_text(encoding="utf-8")))
         for voice in course.audio.voices or [] if course.audio is not None else []:
             if voice.reading != "text":
                 scheme(voice.reading)

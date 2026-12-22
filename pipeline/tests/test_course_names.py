@@ -10,7 +10,6 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-import yaml
 
 from nabu import yamlio
 from nabu.compiler import compile_course
@@ -23,7 +22,7 @@ NAMES = re.compile(r"^(course\.name|orthography|reading\.scheme)\.|^player\.tone
 
 
 def source_of(course: str) -> dict[str, Any]:
-    return yaml.safe_load((ROOT / "courses" / course / "course.yaml").read_text(encoding="utf-8"))
+    return yamlio.load((ROOT / "courses" / course / "course.yaml").read_text(encoding="utf-8"))
 
 
 @pytest.mark.parametrize("course", COURSES)
@@ -58,7 +57,7 @@ def test_a_name_may_hold_what_its_own_language_writes_invisibly(
     """text.invisible reads a name as text in its own language: a Persian name keeps its ZWNJ in a
     course in Latin letters, an English name may not hold one."""
     zwnj = "\u200c"
-    source = yaml.safe_load((FIXTURES / "clean.yaml").read_text(encoding="utf-8"))
+    source = yamlio.load((FIXTURES / "clean.yaml").read_text(encoding="utf-8"))
     draft = {"author": "llm:test@fixture", "status": "draft"}
     source["names"]["fa"] = {"course": f"ازبکی{zwnj}ها", "provenance": draft}
     path = tmp_path / "course.yaml"

@@ -10,8 +10,8 @@ from collections.abc import Callable
 from functools import cache
 
 import regex
-import yaml
 
+from nabu import yamlio
 from nabu.paths import PROFILES
 from nabu.schema.models import OrthographyProfile
 
@@ -19,7 +19,7 @@ from nabu.schema.models import OrthographyProfile
 @cache
 def _profile(orthography: str) -> OrthographyProfile | None:
     for path in sorted(PROFILES.glob("*.yaml")):
-        data = yaml.safe_load(path.read_text(encoding="utf-8"))
+        data = yamlio.load(path.read_text(encoding="utf-8"))
         if data.get("id") == orthography:
             return OrthographyProfile.model_validate(data)
     return None

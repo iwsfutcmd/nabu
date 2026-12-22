@@ -8,8 +8,6 @@ import shutil
 from pathlib import Path
 from typing import Any, cast
 
-import yaml
-
 from nabu import yamlio
 from nabu.analyzers import analyzers_by_tool
 from nabu.compiler import compile_course, load_profiles
@@ -24,7 +22,7 @@ from nabu.gates import (
 
 from .conftest import FIXTURES, CoreCli
 
-CLEAN: dict[str, Any] = yaml.safe_load((FIXTURES / "clean.yaml").read_text(encoding="utf-8"))
+CLEAN: dict[str, Any] = yamlio.load((FIXTURES / "clean.yaml").read_text(encoding="utf-8"))
 GATE: dict[str, Any] = {
     "id": "s.gate.1",
     "node": "basics.1",
@@ -143,14 +141,14 @@ def test_a_gate_sentence_tests_what_is_new_in_it(core_cli: CoreCli, tmp_path: Pa
     (tmp_path / "lexicons").symlink_to(repo / "lexicons")
     # The course's own pool (#95) out, so this gate is the only one.
     for path in sorted((course / "units").glob("*.yaml")):
-        source = cast(dict[str, Any], yaml.safe_load(path.read_text(encoding="utf-8")))
+        source = cast(dict[str, Any], yamlio.load(path.read_text(encoding="utf-8")))
         sentences = cast(list[dict[str, Any]], source.get("sentences") or [])
         kept = [s for s in sentences if not s.get("gate")]
         if len(kept) != len(sentences):
             source["sentences"] = kept
             path.write_text(yamlio.dump(source), encoding="utf-8")
     unit_file = course / "units" / "cv03.yaml"
-    unit = yaml.safe_load(unit_file.read_text(encoding="utf-8"))
+    unit = yamlio.load(unit_file.read_text(encoding="utf-8"))
     unit["sentences"].append(MUSHUK)
     unit_file.write_text(yamlio.dump(unit), encoding="utf-8")
     diags, compiled = compile_course(

@@ -17,8 +17,8 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-import yaml
 
+from nabu import yamlio
 from nabu.audio import providers
 from nabu.audio.course import (
     audio_dir,
@@ -310,7 +310,7 @@ def test_live_the_course_voice_speaks_lebanese() -> None:
     from nabu.audio.qa import cer, transcribe
     from nabu.speech.setup import profiles, recognizer_of
 
-    source = yaml.safe_load((ROOT / "courses" / "apc" / "course.yaml").read_text("utf-8"))
+    source = yamlio.load((ROOT / "courses" / "apc" / "course.yaml").read_text("utf-8"))
     v = AudioVoice.model_validate(source["audio"]["voices"][0])
     adir = audio_dir(ROOT / "courses" / "apc")
     tts = OmniVoiceProvider(v, reference_of(adir, read_index(adir), v.voice))

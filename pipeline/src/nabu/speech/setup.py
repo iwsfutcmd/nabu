@@ -18,8 +18,7 @@ from dataclasses import dataclass
 from functools import cache
 from typing import Any
 
-import yaml
-
+from nabu import yamlio
 from nabu.paths import I18N_GENERATED, PROFILES
 from nabu.schema.models import OrthographyProfile
 from nabu.schema.models import Recognizer as RecognizerSetup
@@ -94,7 +93,7 @@ def profiles() -> dict[str, OrthographyProfile]:
     """Every orthography profile, by id."""
     out: dict[str, OrthographyProfile] = {}
     for path in sorted(PROFILES.glob("*.yaml")):
-        data = yaml.safe_load(path.read_text(encoding="utf-8"))
+        data = yamlio.load(path.read_text(encoding="utf-8"))
         profile = OrthographyProfile.model_validate(data)
         out[profile.id] = profile
     return out

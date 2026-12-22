@@ -32,6 +32,7 @@ from typing import cast
 
 import yaml
 
+from nabu import yamlio
 from nabu.paths import REPO
 
 STAMP = ".built-from"
@@ -213,7 +214,7 @@ def course_digest(course: Path, lexicons: Path, *, release: bool) -> str | None:
     if not course_file.is_file():
         return None
     try:
-        doc = yaml.safe_load(course_file.read_text(encoding="utf-8"))
+        doc = yamlio.load(course_file.read_text(encoding="utf-8"))
     except yaml.YAMLError:
         return None
     if not isinstance(doc, dict):

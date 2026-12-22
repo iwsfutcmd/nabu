@@ -42,6 +42,7 @@ from typing import Any, cast
 import regex
 import yaml
 
+from nabu import yamlio
 from nabu.notation import canonical_map, escape, literal
 from nabu.schema.models import SentenceCorrection
 from nabu.vocalization import remark, unmarker, word_mark
@@ -201,7 +202,7 @@ def lexicon_file(course: Path) -> tuple[Path, tuple[str, ...]] | None:
     course_file = course / "course.yaml"
     if not course_file.is_file():
         return None
-    data = yaml.safe_load(course_file.read_text(encoding="utf-8"))
+    data = yamlio.load(course_file.read_text(encoding="utf-8"))
     if not isinstance(data, dict):
         return None
     data = cast(dict[str, Any], data)
@@ -224,7 +225,7 @@ def lexeme_of(course: Path, item: str) -> str | None:
     path = course / "aliases.yaml"
     if not path.is_file():
         return None
-    table: Any = yaml.safe_load(path.read_text(encoding="utf-8"))
+    table: Any = yamlio.load(path.read_text(encoding="utf-8"))
     found: Any = cast(dict[str, Any], table).get("aliases") if isinstance(table, dict) else None
     aliases = cast(dict[str, Any], found) if isinstance(found, dict) else {}
     alias = aliases.get(item)
@@ -653,7 +654,7 @@ def apply(rows: list[SentenceCorrection], courses: Path, cli: Any) -> Outcome:
             continue
         texts[entry.file] = _apply_edits(texts[entry.file], edits)
         # The edited file must still read as YAML with the corrected values.
-        yaml.safe_load(texts[entry.file])
+        yamlio.load(texts[entry.file])
         applied.where = where
         out.applied.append(applied)
         out.files[entry.file] = texts[entry.file]

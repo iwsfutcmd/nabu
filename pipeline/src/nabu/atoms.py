@@ -27,6 +27,7 @@ from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
 from typing import Any, cast
 
+from nabu import yamlio
 from nabu.corecli import CoreCli
 from nabu.forms import LAYER, TokenReport, language_args
 from nabu.lexicon import Language
@@ -700,14 +701,13 @@ def report(
 def scheme_relations() -> tuple[dict[str, str], dict[str, str]]:
     """Each reading scheme stating `of`: the orthography it reads, and the profile its answers
     are graded by (`answer`)."""
-    import yaml
 
     from nabu.paths import REPO
 
     of: dict[str, str] = {}
     answer: dict[str, str] = {}
     for f in sorted((REPO / "profiles" / "schemes").glob("*.yaml")):
-        d = yaml.safe_load(f.read_text(encoding="utf-8"))
+        d = yamlio.load(f.read_text(encoding="utf-8"))
         if d.get("of"):
             of[str(d["id"])] = str(d["of"])
             if d.get("answer"):

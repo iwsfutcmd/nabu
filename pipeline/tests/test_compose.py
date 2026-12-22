@@ -7,8 +7,7 @@ import unicodedata
 from pathlib import Path
 from typing import cast
 
-import yaml
-
+from nabu import yamlio
 from nabu.compiler.build import load_profiles
 from nabu.compiler.gates import gate_texts, says
 from nabu.compose import (
@@ -95,7 +94,7 @@ def test_a_variant_joins_its_reverse_set() -> None:
     unit = 'x:\n  forms:\n    o:\n      text: "a b."\n      reverse: "a b\\nb"\n  next: 1\n'
     out = add_to_reverse(unit, 5, ["a c.", "b."])
     # Without the sentence's full stop, which the set's first line lacks; b is there already.
-    assert yaml.safe_load(out) == {
+    assert yamlio.load(out) == {
         "x": {"forms": {"o": {"text": "a b.", "reverse": "a b\nb\na c"}}, "next": 1}
     }
     assert add_to_reverse(unit, 5, ["b."]) == unit
@@ -162,7 +161,7 @@ def test_a_swap_its_verbs_frame_finds_absurd_ships_marked(core_cli: CoreCli) -> 
     composed = [c for unit in compiled.units for c in unit.composed or []]
     absurd = [c for c in composed if c.swap.absurd]
     assert absurd and all(c.swap.kind == "lexical" for c in absurd)
-    source = yaml.safe_load((ROOT / "lexicons/yue/lexemes.yaml").read_text(encoding="utf-8"))
+    source = yamlio.load((ROOT / "lexicons/yue/lexemes.yaml").read_text(encoding="utf-8"))
     classes = {x["id"]: x.get("semantic") for x in source["lexemes"]}
     for c in absurd:
         assert classes[str(c.swap.lexeme)], c.id
@@ -215,7 +214,7 @@ def test_an_ezafe_takes_only_a_noun_the_course_writes_with_it(core_cli: CoreCli)
 
     units = Path(__file__).parents[2] / "courses" / "chg" / "units"
     for path in sorted(units.glob("*.yaml")):
-        visit(yaml.safe_load(path.read_text(encoding="utf-8")))
+        visit(yamlio.load(path.read_text(encoding="utf-8")))
     lang, errors = load_language(Path(__file__).parents[2] / "lexicons", "chg")
     assert lang is not None, errors
     phrases = {k for k, c in lang.composites.items() if "phrase" in c}

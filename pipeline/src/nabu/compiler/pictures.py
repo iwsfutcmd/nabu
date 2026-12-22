@@ -11,8 +11,8 @@ from pathlib import Path
 from typing import Any, cast
 
 import regex
-import yaml
 
+from nabu import yamlio
 from nabu.paths import REPO
 
 LEXICONS = REPO / "lexicons"
@@ -128,7 +128,7 @@ def _folder_users(files: tuple[tuple[Path, int], ...]) -> dict[Path, list[Pictur
     for file, _ in files:
         data = cast(
             dict[str, Any],
-            yaml.load(file.read_text(encoding="utf-8"), Loader=yaml.CSafeLoader) or {},
+            yamlio.load(file.read_text(encoding="utf-8")) or {},
         )
         language = file.parent.name
         entries = cast(list[dict[str, Any]], data.get("lexemes") or [])

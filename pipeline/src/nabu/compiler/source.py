@@ -9,6 +9,7 @@ from typing import Any, cast
 
 import yaml
 
+from nabu import yamlio
 from nabu.compiler.diagnostics import Loc
 
 Path_ = tuple[str | int, ...]
@@ -58,7 +59,7 @@ def _build(node: yaml.Node, path: Path_, lines: dict[Path_, int], loader: yaml.S
 
 def load_doc(path: Path, display: str) -> Doc:
     text = path.read_text(encoding="utf-8")
-    loader = yaml.SafeLoader(text)
+    loader = yamlio.Loader(text)
     try:
         node = loader.get_single_node()
         lines: dict[Path_, int] = {}

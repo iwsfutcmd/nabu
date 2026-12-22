@@ -8,13 +8,13 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-import yaml
 from hypothesis import given
 from hypothesis import strategies as st
 from jsonschema import Draft202012Validator
 from pydantic import BaseModel, TypeAdapter, ValidationError
 from referencing import Registry, Resource
 
+from nabu import yamlio
 from nabu.schema import LangTag, MessageCatalog, OrthographyProfile, ScriptedLangTag, TaggedText
 from nabu.schema.models import NfcStep
 
@@ -30,7 +30,7 @@ MODELS: dict[str, type[BaseModel]] = {
 
 def load(path: Path) -> Any:
     text = path.read_text(encoding="utf-8")
-    return json.loads(text) if path.suffix == ".json" else yaml.safe_load(text)
+    return json.loads(text) if path.suffix == ".json" else yamlio.load(text)
 
 
 def registry() -> Registry[Any]:

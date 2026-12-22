@@ -21,8 +21,8 @@ from dataclasses import dataclass
 from functools import cache
 
 import regex
-import yaml
 
+from nabu import yamlio
 from nabu.paths import PROFILES
 from nabu.schema.models import ReadingScheme
 
@@ -36,7 +36,7 @@ def schemes() -> dict[str, ReadingScheme]:
     """Every reading scheme in profiles/schemes, by id."""
     out: dict[str, ReadingScheme] = {}
     for path in sorted(SCHEMES.glob("*.yaml")):
-        data = ReadingScheme.model_validate(yaml.safe_load(path.read_text(encoding="utf-8")))
+        data = ReadingScheme.model_validate(yamlio.load(path.read_text(encoding="utf-8")))
         if f"{data.id}.yaml" != path.name:
             raise ValueError(f"profiles/schemes/{path.name}: its id is {data.id}")
         out[data.id] = data

@@ -34,6 +34,7 @@ from typing import cast
 
 import yaml
 
+from nabu import yamlio
 from nabu.corrections import Edit, flow_scalar
 from nabu.provenance import signed_off
 from nabu.schema.models import (
@@ -155,7 +156,7 @@ def load_composed_review(course_dir: Path) -> ComposedReview | None:
     path = course_dir / COMPOSED_REVIEW
     if not path.is_file():
         return None
-    return ComposedReview.model_validate(yaml.safe_load(path.read_text(encoding="utf-8")))
+    return ComposedReview.model_validate(yamlio.load(path.read_text(encoding="utf-8")))
 
 
 #: How many signed-off lexical swaps, still composed as they were read, a course's sample needs
