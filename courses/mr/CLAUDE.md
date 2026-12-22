@@ -31,7 +31,8 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lex
   -ला, or none, leaves a past verb neutral (n + 3sg; an oblique `obj` merges only onto that: Dhongade & Wali pp.
   179-182). तू alone of the doers is marked there too, by `2sg.subj` (-स, UD's [subj] layer) after the object's agreement
   or the neutral ending (तू आंबा खाल्लास, पोळी खाल्लीस, मुलाला पाहिलेस; #458, REVIEW), never `2sg`; in a negative it is on
-  नाही (केले नाहीस). A subject pronoun drops where its verb marks it: a personal one or the distal तो/ती/ते (`Deixis: Remt`),
+  नाही (केले नाहीस). Write -स in every line; an answer may leave it out beside तू (`unmarked`; `nabu variants` adds it),
+  never with तू left out too. A subject pronoun drops where its verb marks it: a personal one or the distal तो/ती/ते (`Deixis: Remt`),
   never हा (`Prox`) nor a noun (#245; `nabu variants ../courses/mr --write`).
 - Composed sentences (ADR 0171, #81): `composed: true`, noun swaps one each. Idioms whose noun a swap would make
   nonsense are phrase lexemes (ADR 0170): काम करणे, जेवण करणे, भूक लागणे, तहान लागणे, पाऊस पडणे (kam-kar, jevan-kar,
