@@ -142,16 +142,16 @@ labels:
 - {feats: {Case: Gen, Number: Sing}, gloss: {en: 'the genitive: of, ''s (τοῦ παιδός, of the child)'}}
 - {feats: {Case: Gen, Number: Plur}, gloss: {en: 'the genitive plural: of (the) … (τῶν ἀδελφῶν, of the brothers, or of the sisters)'}}
 - {feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Fut, VerbForm: Fin}, gloss: {en: 'the future, I: I will do (ἀκούσομαι, I will hear)'}}
-# The role each slot of a frame plays (ADR 0190), the first rule that fits; a slot's own `role` overrides it.
-# Of two nominatives beside εἰμί, the one with the article is described (ὁ παῖς Ἕλλην ἐστίν), else a name
-# beside a common noun (Ξανθίππη γυνή ἐστιν); order says nothing, since a predicate may stand first. REVIEW.
+# The role each slot of a frame plays (ADR 0190), the first rule that fits; a slot's own `role` overrides it. REVIEW.
 roles:
-- {rel: nsubj, with: [xcomp], role: theme, prefer: [{with: det}, {pos: [PROPN]}]}
-- {rel: xcomp, role: attribute}
 - {rel: nsubj, with: [obj], role: agent}
 - {rel: obj, role: patient}
 - {rel: iobj, role: recipient}
 - {rel: nsubj, role: agent}
+# Which of two nominatives beside εἰμί is described, its subject (ADR 0190): the one that refers more plainly, a name
+# (Ξανθίππη ἡ Σωκράτους γυνή ἐστιν), else the noun with the article (ὁ παῖς Ἕλλην ἐστίν). Order says nothing, since a
+# predicate may stand first. REVIEW.
+predication: {subject: [{pos: [PROPN]}, {with: {rel: det}}]}
 # Merging across words (ADR 0158 carried to phrases; docs/rules/grc-phrases.md): a word merges onto its head's phrase
 # by its part of speech's `on`. Drafted 2026-12-18 (#59) from CGCG chapters 26-27 and 31; every ruling REVIEW.
 phrase:

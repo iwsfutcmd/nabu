@@ -10045,7 +10045,111 @@
      "unsettled": []
     }
    },
-   "note": "s.u03.4: two nouns beside sein: the one before it is described."
+   "note": "s.u03.4: a name and a noun beside sein: the name is described."
+  },
+  {
+   "id": "find-heads/bar/name-after-sein",
+   "op": "find-heads",
+   "args": {
+    "lang": "bar",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:mei",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:ms"
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:bruader",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sg"
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:sein",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:3sg"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:der",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:ms"
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ]
+     },
+     {
+      "n": 5,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:hannes",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sg"
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "found": [
+      {
+       "n": 2,
+       "head": 3,
+       "rel": "xcomp"
+      },
+      {
+       "n": 5,
+       "head": 3,
+       "rel": "nsubj"
+      }
+     ],
+     "unsettled": []
+    }
+   },
+   "note": "name-after-sein: the name after the verb (Mei Bruader isch der Hannes): still the one described."
   },
   {
    "id": "find-heads/bar/s.cv07.3",
@@ -10134,7 +10238,7 @@
      "unsettled": []
     }
    },
-   "note": "s.cv07.3: who is called, and the name."
+   "note": "s.cv07.3: who is called, and the name, which is the predicate of hoaßn wherever it stands."
   },
   {
    "id": "find-heads/bar/s.cv01.13",

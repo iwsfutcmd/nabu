@@ -641,7 +641,7 @@ lexemes:
 - id: lexeme:hoaßn
   pos: VERB
   classes: [strong]
-  frame: {nsubj: {pos: [PRON, NOUN, PROPN], as: {Case: Nom}}, xcomp: {at: after, pos: [NOUN, PROPN], as: {Case: Nom}}}  # REVIEW (ADR 0190): who is called, and the name
+  frame: {nsubj: {pos: [PRON, NOUN, PROPN], as: {Case: Nom}}, xcomp: {of: nsubj, pos: [PROPN], as: {Case: Nom}}}  # REVIEW (ADR 0190): who is called, and the name, always the predicate
   gloss: {en: to be called}
   notes: {en: 'I hoaß Lena: my name is Lena. Wia hoasch du? What''s your name? Politely: wia hoaßn Sie?'}
   form: hoaß
@@ -1386,7 +1386,7 @@ lexemes:
 - id: lexeme:sein
   pos: AUX
   classes: [strong, past]
-  frame: {nsubj: {pos: [PRON, NOUN, PROPN], as: {Case: Nom}}, xcomp: {at: after, pos: [NOUN, PROPN], as: {Case: Nom}}}  # REVIEW (ADR 0190): who or what is described, and what is said of it
+  frame: {nsubj: {pos: [PRON, NOUN, PROPN], as: {Case: Nom}}, xcomp: {of: nsubj, pos: [NOUN, PROPN], as: {Case: Nom}}}  # REVIEW (ADR 0190): who or what is described, and what is said of it
   gloss: {en: to be}
   notes: {en: 'I bin, du bisch, er isch, mir sein, es seids, sie sein. The past: i bin gwesn, or i wor (the one verb with a past of its own).'}
   form: sei

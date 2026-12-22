@@ -828,7 +828,6 @@ type ThetaRole = Annotated[
         "agent",
         "patient",
         "theme",
-        "attribute",
         "experiencer",
         "stimulus",
         "recipient",
@@ -839,7 +838,7 @@ type ThetaRole = Annotated[
         "goal",
     ],
     Field(
-        description="The part an argument plays in what its head says (ADR 0190): UD has no roles, so these are named as VerbNet names them, a small set. agent: who does it; patient: what it is done to or changes; theme: what moves, is somewhere, or is described; attribute: what is said of the theme (a predicate noun); experiencer: who feels, perceives or knows; stimulus: what is felt or perceived; recipient: who is given or told; beneficiary: for whom; instrument: with what; location: where; source: from where; goal: to where.",
+        description="The part an argument plays in what its head says (ADR 0190): UD has no roles, so these are named as VerbNet names them, a small set. agent: who does it; patient: what it is done to or changes; theme: what moves, is somewhere, or is described; experiencer: who feels, perceives or knows; stimulus: what is felt or perceived; recipient: who is given or told; beneficiary: for whom; instrument: with what; location: where; source: from where; goal: to where. A predicate noun plays none: it is what is said, not an argument.",
         title="ThetaRole",
     ),
 ]
@@ -1872,18 +1871,62 @@ type ConditionNamesAdditionalProperty1 = Annotated[
 ]
 
 
-class RolePreference(BaseModel):
+class RoleRule(BaseModel):
     """
-    One test of a role rule's `prefer`: `before`, the one standing before the head where the other stands after it (Marta je Poľka); `pos`, one of these parts of speech (a name over a common noun); `with`, one with a word before it merging onto it by this relation (det: the noun with the article, grc).
+    One rule of a language's `roles` (ADR 0190): a slot by `rel` that meets every condition plays `role`.
     """
 
     model_config = ConfigDict(
         extra="forbid",
         frozen=True,
     )
-    before: Literal[True] | None = None
+    rel: Annotated[UdRelation, Field(description="The slot's relation.")]
+    pos: Annotated[
+        list[PartOfSpeech] | None,
+        Field(description="The head's parts of speech; absent, any.", min_length=1),
+    ] = None
+    with_: Annotated[
+        list[UdRelation] | None,
+        Field(
+            alias="with",
+            description="Other relations the head's frame has slots for (nsubj with obj: a transitive's subject).",
+            min_length=1,
+        ),
+    ] = None
+    as_: Annotated[
+        UdFeatures | None,
+        Field(alias="as", description="Values the slot governs (its `as`: a dative subject)."),
+    ] = None
+    has: Annotated[
+        UdFeatures | None,
+        Field(
+            description="Values the head has as written (Voice Pass: the subject is the patient). Never met where only the lexeme is known."
+        ),
+    ] = None
+    role: ThetaRole
+
+
+class With(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    rel: UdRelation
+    has: UdFeatures | None = None
+
+
+class SubjectTest(BaseModel):
+    """
+    One test of `predication`: `pos`, a noun of one of these parts of speech (a name); `with`, one with a word before it that merges onto it by `rel` and has the values of `has` (its article: bar der, Definite=Def, never a); `before`, the one before the head where the other is after it.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
     pos: Annotated[list[PartOfSpeech] | None, Field(min_length=1)] = None
-    with_: Annotated[UdRelation | None, Field(alias="with")] = None
+    with_: Annotated[With | None, Field(alias="with")] = None
+    before: Literal[True] | None = None
 
 
 type VowelsAdditionalProperty = Annotated[str, Field(min_length=1)]
@@ -3145,6 +3188,12 @@ class FrameSlot(BaseModel):
         Field(
             alias="as",
             description="Values the word in it has as written (government: a predicate noun's nominative, ADR 0190). A word without them does not stand in it. Said of the word, where `has` is said of its lexeme.",
+        ),
+    ] = None
+    of: Annotated[
+        UdRelation | None,
+        Field(
+            description="The word in it is a predicate said of the word in this other slot of the frame (ADR 0190: a copula's `xcomp` of its `nsubj`, Marta je Poľka): no argument of the head, which gives neither a role; the predicate gives its subject one. The language's `predication` says which of two nouns is which."
         ),
     ] = None
     role: Annotated[
@@ -5539,46 +5588,17 @@ class GlossLabels(BaseModel):
     labels: Annotated[list[Label1], Field(description="One row per UD value.", min_length=1)]
 
 
-class RoleRule(BaseModel):
+class Predication(BaseModel):
     """
-    One rule of a language's `roles` (ADR 0190): a slot by `rel` that meets every condition plays `role`.
+    Which of two nouns beside a head whose frame has a predicate's slot (`of`) is described, its subject, and which is said of it (ADR 0190; core `findHeads`): `subject`, tests in turn, the first that exactly one of the two meets where the other fits the predicate's slot; the more referential noun first (a name, then a definite noun), the order last. `across`: only two that stand on either side of the head (beside each other they may be a title and its name, or one noun explaining the other). Where no test decides, both stay unsettled and the sentence states them. REVIEW.
     """
 
     model_config = ConfigDict(
         extra="forbid",
         frozen=True,
     )
-    rel: Annotated[UdRelation, Field(description="The slot's relation.")]
-    pos: Annotated[
-        list[PartOfSpeech] | None,
-        Field(description="The head's parts of speech; absent, any.", min_length=1),
-    ] = None
-    with_: Annotated[
-        list[UdRelation] | None,
-        Field(
-            alias="with",
-            description="Other relations the head's frame has slots for (nsubj with obj: a transitive's subject).",
-            min_length=1,
-        ),
-    ] = None
-    as_: Annotated[
-        UdFeatures | None,
-        Field(alias="as", description="Values the slot governs (its `as`: a dative subject)."),
-    ] = None
-    has: Annotated[
-        UdFeatures | None,
-        Field(
-            description="Values the head has as written (Voice Pass: the subject is the patient). Never met where only the lexeme is known."
-        ),
-    ] = None
-    role: ThetaRole
-    prefer: Annotated[
-        list[RolePreference] | None,
-        Field(
-            description="Of several words that could each stand in the slot, which does (the owner on #472: roles dictate what is the subject): each test in turn, the first that exactly one of them meets. The one left over takes the head's other slot it fits; where none decides, or it fits none, both stay unsettled and the sentence states them.",
-            min_length=1,
-        ),
-    ] = None
+    across: Literal[True] | None = None
+    subject: Annotated[list[SubjectTest], Field(min_length=1)]
 
 
 class Notation(BaseModel):
@@ -9067,6 +9087,7 @@ class LanguageDeclaration(BaseModel):
             min_length=1,
         ),
     ] = None
+    predication: Predication | None = None
     closed: Annotated[
         ClosedClasses | None,
         Field(
