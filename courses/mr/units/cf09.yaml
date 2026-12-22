@@ -13,6 +13,7 @@ nodes:
   - lexeme:amba
   - lexeme:kha
   - lexeme:ne
+  - lexeme:2sg.subj
   - lexeme:vac
   - lexeme:kar
 - id: mr.cf09.something
@@ -84,6 +85,48 @@ sentences:
   translations:
     en: They read the books.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf09.65
+  node: mr.cf09.ate
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
+  forms:
+    mr-Deva/standard:
+      text: तू काय खाल्लेस?
+      tokens: [{surface: तू, lexemes: [{lexeme: tu, base: true}, {lexeme: dir}], readings: {marathi-transcription: tū}}, {surface: काय, lexemes: [{lexeme: kay, base: true}, {lexeme: dir}], readings: {marathi-transcription: kāy}}, {surface: खाल्लेस, lexemes: [{lexeme: kha, base: true}, {lexeme: pst}, {lexeme: n}, {lexeme: 3sg}, {lexeme: 2sg.subj}], readings: {marathi-transcription: khālles}}]
+      reverse: |-
+        तू काय खाल्लेस?
+        काय खाल्लेस?
+  translations:
+    en: What did you eat?
+  provenance: {author: 'llm:claude@mr-2sg-past-v1', status: draft}
+- id: s.cf09.66
+  node: mr.cf09.ate
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
+  forms:
+    mr-Deva/standard:
+      text: तू आंबा खाल्लास.
+      tokens: [{surface: तू, lexemes: [{lexeme: tu, base: true}, {lexeme: dir}], readings: {marathi-transcription: tū}}, {surface: आंबा, lexemes: [{lexeme: amba, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: āṁbā}}, {surface: खाल्लास, lexemes: [{lexeme: kha, base: true}, {lexeme: pst}, {lexeme: m}, {lexeme: 3sg}, {lexeme: 2sg.subj}], readings: {marathi-transcription: khāllās}}]
+      reverse: |-
+        तू आंबा खाल्लास.
+        आंबा खाल्लास.
+  translations:
+    en: You ate (a|the) mango.
+  provenance: {author: 'llm:claude@mr-2sg-past-v1', status: draft}
+- id: s.cf09.67
+  node: mr.cf09.ate
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
+  forms:
+    mr-Deva/standard:
+      text: तू पुस्तक वाचलेस का?
+      tokens: [{surface: तू, lexemes: [{lexeme: tu, base: true}, {lexeme: dir}], readings: {marathi-transcription: tū}}, {surface: पुस्तक, lexemes: [{lexeme: pustak, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: pustak}}, {surface: वाचलेस, lexemes: [{lexeme: vac, base: true}, {lexeme: pst}, {lexeme: n}, {lexeme: 3sg}, {lexeme: 2sg.subj}], readings: {marathi-transcription: vācles}}, {surface: का, lexeme: ka.q, readings: {marathi-transcription: kā}}]
+      reverse: |-
+        तू पुस्तक वाचलेस का?
+        पुस्तक वाचलेस का?
+  translations:
+    en: Did you read (the|a) book?
+  provenance: {author: 'llm:claude@mr-2sg-past-v1', status: draft}
 - id: s.cf09.6
   node: mr.cf09.something
   forms:
@@ -119,6 +162,20 @@ sentences:
   translations:
     en: Did he do (something|anything)?
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf09.68
+  node: mr.cf09.something
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
+  forms:
+    mr-Deva/standard:
+      text: तू काय केलेस?
+      tokens: [{surface: तू, lexemes: [{lexeme: tu, base: true}, {lexeme: dir}], readings: {marathi-transcription: tū}}, {surface: काय, lexemes: [{lexeme: kay, base: true}, {lexeme: dir}], readings: {marathi-transcription: kāy}}, {surface: केलेस, lexemes: [{lexeme: kar, base: true}, {lexeme: pst}, {lexeme: n}, {lexeme: 3sg}, {lexeme: 2sg.subj}], readings: {marathi-transcription: keles}}]
+      reverse: |-
+        तू काय केलेस?
+        काय केलेस?
+  translations:
+    en: What did you do?
+  provenance: {author: 'llm:claude@mr-2sg-past-v1', status: draft}
 - id: s.cf09.9
   node: mr.cf09.how
   tags:
@@ -730,3 +787,20 @@ sentences:
   translations:
     en: How is Amit?
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.cf09.69
+  node: mr.cf09.why
+  gate: true
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
+  forms:
+    mr-Deva/standard:
+      text: तू पुस्तके वाचलीस का?
+      tokens: [{surface: तू, lexemes: [{lexeme: tu, base: true}, {lexeme: dir}], readings: {marathi-transcription: tū}}, {surface: पुस्तके, lexemes: [{lexeme: pustak, base: true}, {lexeme: dir.pl}], readings: {
+            marathi-transcription: pustake}}, {surface: वाचलीस, lexemes: [{lexeme: vac, surface: वाच, base: true}, {lexeme: pst, surface: ल}, {lexeme: 3pl, surface: ी}, {lexeme: 2sg.subj, surface: स}, {
+              lexeme: n}], readings: {marathi-transcription: vāclīs}}, {surface: का, lexeme: ka.q, readings: {marathi-transcription: kā}}]
+      reverse: |-
+        तू पुस्तके वाचलीस का?
+        पुस्तके वाचलीस का?
+  translations:
+    en: Did you read (|the )books?
+  provenance: {author: 'llm:claude@mr-2sg-past-v1', status: draft}

@@ -11,6 +11,7 @@ nodes:
   kind: lesson
   introduces:
   - lexeme:ne
+  - lexeme:2sg.subj
 - id: mr.u08.saw
   kind: lesson
   introduces:
@@ -110,6 +111,48 @@ sentences:
   translations:
     en: I drank (|(some|the) )tea.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.u08.294
+  node: mr.u08.ate
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
+  forms:
+    mr-Deva/standard:
+      text: तू काय खाल्लेस?
+      tokens: [{surface: तू, lexemes: [{lexeme: tu, base: true}, {lexeme: dir}], readings: {marathi-transcription: tū}}, {surface: काय, lexemes: [{lexeme: kay, base: true}, {lexeme: dir}], readings: {marathi-transcription: kāy}}, {surface: खाल्लेस, lexemes: [{lexeme: kha, base: true}, {lexeme: pst}, {lexeme: n}, {lexeme: 3sg}, {lexeme: 2sg.subj}], readings: {marathi-transcription: khālles}}]
+      reverse: |-
+        तू काय खाल्लेस?
+        काय खाल्लेस?
+  translations:
+    en: What did you eat?
+  provenance: {author: 'llm:claude@mr-2sg-past-v1', status: draft}
+- id: s.u08.295
+  node: mr.u08.ate
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
+  forms:
+    mr-Deva/standard:
+      text: तू आंबा खाल्लास.
+      tokens: [{surface: तू, lexemes: [{lexeme: tu, base: true}, {lexeme: dir}], readings: {marathi-transcription: tū}}, {surface: आंबा, lexemes: [{lexeme: amba, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: āṁbā}}, {surface: खाल्लास, lexemes: [{lexeme: kha, base: true}, {lexeme: pst}, {lexeme: m}, {lexeme: 3sg}, {lexeme: 2sg.subj}], readings: {marathi-transcription: khāllās}}]
+      reverse: |-
+        तू आंबा खाल्लास.
+        आंबा खाल्लास.
+  translations:
+    en: You ate (a|the) mango.
+  provenance: {author: 'llm:claude@mr-2sg-past-v1', status: draft}
+- id: s.u08.296
+  node: mr.u08.ate
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
+  forms:
+    mr-Deva/standard:
+      text: तू पोळी खाल्लीस का?
+      tokens: [{surface: तू, lexemes: [{lexeme: tu, base: true}, {lexeme: dir}], readings: {marathi-transcription: tū}}, {surface: पोळी, lexemes: [{lexeme: poli, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: poḷī}}, {surface: खाल्लीस, lexemes: [{lexeme: kha, base: true}, {lexeme: pst}, {lexeme: f}, {lexeme: 3sg}, {lexeme: 2sg.subj}], readings: {marathi-transcription: khāllīs}}, {surface: का, lexeme: ka.q, readings: {marathi-transcription: kā}}]
+      reverse: |-
+        तू पोळी खाल्लीस का?
+        पोळी खाल्लीस का?
+  translations:
+    en: Did you eat (a|the) (chapati|roti)?
+  provenance: {author: 'llm:claude@mr-2sg-past-v1', status: draft}
 - id: s.u08.7
   node: mr.u08.saw
   forms:
@@ -184,6 +227,20 @@ sentences:
   translations:
     en: We (saw|watched) a (film|movie) with (|our )friends.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.u08.297
+  node: mr.u08.saw
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
+  forms:
+    mr-Deva/standard:
+      text: तू राहुलला पाहिलेस का?
+      tokens: [{surface: तू, lexemes: [{lexeme: tu, base: true}, {lexeme: dir}], readings: {marathi-transcription: tū}}, {surface: राहुलला, lexemes: [{lexeme: rahul, surface: राहुल, base: true}, {lexeme: obl.sg}, {lexeme: la, surface: ला}], readings: {marathi-transcription: rāhullā}}, {surface: पाहिलेस, lexemes: [{lexeme: pah, base: true}, {lexeme: pst}, {lexeme: n}, {lexeme: 3sg}, {lexeme: 2sg.subj}], readings: {marathi-transcription: pāhiles}}, {surface: का, lexeme: ka.q, readings: {marathi-transcription: kā}}]
+      reverse: |-
+        तू राहुलला पाहिलेस का?
+        राहुलला पाहिलेस का?
+  translations:
+    en: Did you see Rahul?
+  provenance: {author: 'llm:claude@mr-2sg-past-v1', status: draft}
 - id: s.u08.13
   node: mr.u08.did
   forms:
@@ -255,6 +312,20 @@ sentences:
   translations:
     en: We (learned|learnt) Marathi.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.u08.298
+  node: mr.u08.did
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
+  forms:
+    mr-Deva/standard:
+      text: तू काय केलेस?
+      tokens: [{surface: तू, lexemes: [{lexeme: tu, base: true}, {lexeme: dir}], readings: {marathi-transcription: tū}}, {surface: काय, lexemes: [{lexeme: kay, base: true}, {lexeme: dir}], readings: {marathi-transcription: kāy}}, {surface: केलेस, lexemes: [{lexeme: kar, base: true}, {lexeme: pst}, {lexeme: n}, {lexeme: 3sg}, {lexeme: 2sg.subj}], readings: {marathi-transcription: keles}}]
+      reverse: |-
+        तू काय केलेस?
+        काय केलेस?
+  translations:
+    en: What did you do?
+  provenance: {author: 'llm:claude@mr-2sg-past-v1', status: draft}
 - id: s.u08.19
   node: mr.u08.brought
   forms:
@@ -1056,6 +1127,57 @@ sentences:
   translations:
     en: The children eat bananas with milk
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.u08.300
+  node: mr.u08.said
+  gate: true
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
+  forms:
+    mr-Deva/standard:
+      text: तू दूध आणलेस.
+      tokens: [{surface: तू, lexemes: [{lexeme: tu, base: true}, {lexeme: dir}], readings: {marathi-transcription: tū}}, {surface: दूध, lexemes: [{lexeme: dudh, base: true}, {lexeme: dir.sg}], readings: {
+            marathi-transcription: dūdh}}, {surface: आणलेस, lexemes: [{lexeme: an, surface: आण, base: true}, {lexeme: pst, surface: ल}, {lexeme: 3sg, surface: े}, {lexeme: 2sg.subj, surface: स}, {lexeme: n}],
+          readings: {marathi-transcription: āṇles}}]
+      reverse: |-
+        तू दूध आणलेस.
+        दूध आणलेस.
+  translations:
+    en: You brought (|(some|the) )milk.
+  provenance: {author: 'llm:claude@mr-2sg-past-v1', status: draft}
+- id: s.u08.301
+  node: mr.u08.said
+  gate: true
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
+  forms:
+    mr-Deva/standard:
+      text: तू गाणी ऐकलीस का?
+      tokens: [{surface: तू, lexemes: [{lexeme: tu, base: true}, {lexeme: dir}], readings: {marathi-transcription: tū}}, {surface: गाणी, lexemes: [{lexeme: gane, base: true}, {lexeme: dir.pl}], readings: {
+            marathi-transcription: gāṇī}}, {surface: ऐकलीस, lexemes: [{lexeme: aik, surface: ऐक, base: true}, {lexeme: pst, surface: ल}, {lexeme: 3pl, surface: ी}, {lexeme: 2sg.subj, surface: स}, {lexeme: n}],
+          readings: {marathi-transcription: aiklīs}}, {surface: का, lexeme: ka.q, readings: {marathi-transcription: kā}}]
+      reverse: |-
+        तू गाणी ऐकलीस का?
+        गाणी ऐकलीस का?
+  translations:
+    en: Did you (hear|listen to) (|the )songs?
+  provenance: {author: 'llm:claude@mr-2sg-past-v1', status: draft}
+- id: s.u08.302
+  node: mr.u08.said
+  gate: true
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
+  forms:
+    mr-Deva/standard:
+      text: तू फोन आणलास का?
+      tokens: [{surface: तू, lexemes: [{lexeme: tu, base: true}, {lexeme: dir}], readings: {marathi-transcription: tū}}, {surface: फोन, lexemes: [{lexeme: phon, base: true}, {lexeme: dir.sg}], readings: {
+            marathi-transcription: phon}}, {surface: आणलास, lexemes: [{lexeme: an, surface: आण, base: true}, {lexeme: pst, surface: ल}, {lexeme: 3sg, surface: ा}, {lexeme: 2sg.subj, surface: स}, {lexeme: m}],
+          readings: {marathi-transcription: āṇlās}}, {surface: का, lexeme: ka.q, readings: {marathi-transcription: kā}}]
+      reverse: |-
+        तू फोन आणलास का?
+        फोन आणलास का?
+  translations:
+    en: Did you bring (a|the|your) phone?
+  provenance: {author: 'llm:claude@mr-2sg-past-v1', status: draft}
 stories:
 - id: mr.story.u08
   node: mr.u08.story
@@ -1093,9 +1215,9 @@ stories:
       speaker: rahul
       forms:
         mr-Deva/standard:
-          text: तिथे काय केले?
-          tokens: [{surface: तिथे, lexeme: tithe, readings: {marathi-transcription: tithe}}, {surface: काय, lexemes: [{lexeme: kay, base: true}, {lexeme: dir}], readings: {marathi-transcription: kāy}}, {surface: केले, lexemes: [
-                {lexeme: kar, base: true}, {lexeme: pst}, {lexeme: n}, {lexeme: 3sg}], readings: {marathi-transcription: kele}}]
+          text: तिथे काय केलेस?
+          tokens: [{surface: तिथे, lexeme: tithe, readings: {marathi-transcription: tithe}}, {surface: काय, lexemes: [{lexeme: kay, base: true}, {lexeme: dir}], readings: {marathi-transcription: kāy}}, {surface: केलेस, lexemes: [
+                {lexeme: kar, base: true}, {lexeme: pst}, {lexeme: n}, {lexeme: 3sg}, {lexeme: 2sg.subj}], readings: {marathi-transcription: keles}}]
       translations:
         en: What did you do there?
   - line:

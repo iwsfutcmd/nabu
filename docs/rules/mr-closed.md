@@ -165,6 +165,7 @@ one whose past is regular (बोलला, वाचले), a verb of motion f
 | bound | 1sg | -īn, -en, -e, -o | I (मी): the verb's ending | cf02 | mr.cf02.not |
 | bound | 2pl | -āl, -āt, -ā | you all, or you politely (तुम्ही): the verb's ending | cf02 | mr.cf02.who |
 | bound | 2sg | -śīl, -īs, -ās, -es, -os | you (तू): the verb's ending | cf02 | mr.cf02.not |
+| bound | 2sg.subj | -s | you (तू), the doer: -स after the ending that agrees with the object (Dhongade & Wali 2009, p. 183) | cf09 | mr.cf09.ate |
 | bound | 3sg | -īl, -el, -ī, -e, -ā, -o | he, she, it: the verb's ending | cf02 | mr.cf02.not |
 | bound | f | ∅ | feminine (agreeing) | cf03 | mr.cf03.my |
 | bound | m | ∅ | masculine (agreeing) | cf03 | mr.cf03.my |
@@ -180,4 +181,4 @@ one whose past is regular (बोलला, वाचले), a verb of motion f
 | bound | imp.pl | -ā | -आ: the command to several, or politely (तुम्ही) | cf11 | mr.cf11.commands |
 | bound | imp.sg | ∅ | the command to one (तू): the stem alone | cf11 | mr.cf11.commands |
 
-104 closed lexemes.
+105 closed lexemes.

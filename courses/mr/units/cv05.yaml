@@ -1321,6 +1321,23 @@ sentences:
   translations:
     en: Father gives money for (the |)milk
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.cv05.451
+  node: mr.cv05.colours
+  gate: true
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
+  forms:
+    mr-Deva/standard:
+      text: तू चहा आणलास.
+      tokens: [{surface: तू, lexemes: [{lexeme: tu, base: true}, {lexeme: dir}], readings: {marathi-transcription: tū}}, {surface: चहा, lexemes: [{lexeme: caha, base: true}, {lexeme: dir.sg}], readings: {
+            marathi-transcription: cahā}}, {surface: आणलास, lexemes: [{lexeme: an, surface: आण, base: true}, {lexeme: pst, surface: ल}, {lexeme: 3sg, surface: ा}, {lexeme: 2sg.subj, surface: स}, {lexeme: m}],
+          readings: {marathi-transcription: āṇlās}}]
+      reverse: |-
+        तू चहा आणलास.
+        चहा आणलास.
+  translations:
+    en: You brought (|(some|the) )tea.
+  provenance: {author: 'llm:claude@mr-2sg-past-v1', status: draft}
 stories:
 - id: mr.story.cv05
   node: mr.cv05.story

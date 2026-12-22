@@ -641,6 +641,20 @@ sentences:
   translations:
     en: I drank (|(some|the) )tea.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cv06.680
+  node: mr.cv06.ate
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
+  forms:
+    mr-Deva/standard:
+      text: तू पोळी खाल्लीस का?
+      tokens: [{surface: तू, lexemes: [{lexeme: tu, base: true}, {lexeme: dir}], readings: {marathi-transcription: tū}}, {surface: पोळी, lexemes: [{lexeme: poli, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: poḷī}}, {surface: खाल्लीस, lexemes: [{lexeme: kha, base: true}, {lexeme: pst}, {lexeme: f}, {lexeme: 3sg}, {lexeme: 2sg.subj}], readings: {marathi-transcription: khāllīs}}, {surface: का, lexeme: ka.q, readings: {marathi-transcription: kā}}]
+      reverse: |-
+        तू पोळी खाल्लीस का?
+        पोळी खाल्लीस का?
+  translations:
+    en: Did you eat (a|the) (chapati|roti)?
+  provenance: {author: 'llm:claude@mr-2sg-past-v1', status: draft}
 - id: s.cv06.43
   node: mr.cv06.saw
   forms:
@@ -715,6 +729,20 @@ sentences:
   translations:
     en: We (saw|watched) a (film|movie) with (|our )friends.
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cv06.681
+  node: mr.cv06.saw
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
+  forms:
+    mr-Deva/standard:
+      text: तू राहुलला पाहिलेस का?
+      tokens: [{surface: तू, lexemes: [{lexeme: tu, base: true}, {lexeme: dir}], readings: {marathi-transcription: tū}}, {surface: राहुलला, lexemes: [{lexeme: rahul, surface: राहुल, base: true}, {lexeme: obl.sg}, {lexeme: la, surface: ला}], readings: {marathi-transcription: rāhullā}}, {surface: पाहिलेस, lexemes: [{lexeme: pah, base: true}, {lexeme: pst}, {lexeme: n}, {lexeme: 3sg}, {lexeme: 2sg.subj}], readings: {marathi-transcription: pāhiles}}, {surface: का, lexeme: ka.q, readings: {marathi-transcription: kā}}]
+      reverse: |-
+        तू राहुलला पाहिलेस का?
+        राहुलला पाहिलेस का?
+  translations:
+    en: Did you see Rahul?
+  provenance: {author: 'llm:claude@mr-2sg-past-v1', status: draft}
 - id: s.cv06.49
   node: mr.cv06.did
   forms:
@@ -1823,9 +1851,9 @@ stories:
       speaker: rahul
       forms:
         mr-Deva/standard:
-          text: तिथे काय केले?
-          tokens: [{surface: तिथे, lexeme: tithe, readings: {marathi-transcription: tithe}}, {surface: काय, lexemes: [{lexeme: kay, base: true}, {lexeme: dir}], readings: {marathi-transcription: kāy}}, {surface: केले, lexemes: [
-                {lexeme: kar, base: true}, {lexeme: pst}, {lexeme: n}, {lexeme: 3sg}], readings: {marathi-transcription: kele}}]
+          text: तिथे काय केलेस?
+          tokens: [{surface: तिथे, lexeme: tithe, readings: {marathi-transcription: tithe}}, {surface: काय, lexemes: [{lexeme: kay, base: true}, {lexeme: dir}], readings: {marathi-transcription: kāy}}, {surface: केलेस, lexemes: [
+                {lexeme: kar, base: true}, {lexeme: pst}, {lexeme: n}, {lexeme: 3sg}, {lexeme: 2sg.subj}], readings: {marathi-transcription: keles}}]
       translations:
         en: What did you do there?
   - line:
