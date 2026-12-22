@@ -114,6 +114,38 @@ describe("a gate's pass on a line that leaves its target out", () => {
   });
 });
 
+describe("a gate's pass on a line that leaves its ending unmarked", () => {
+  // mr s.u08.300 तू दूध आणलेस "You brought milk": -स may be left out beside तू (language.yaml `unmarked`, #458), so the
+  // tested word is written, without what is tested.
+  const mr = loadCourse("mr");
+  const g = createGrader(mr);
+  const found = gateSentences(mr).find(({ sentence }) => sentence.id === "s.u08.300");
+  const test = (found?.sentence.tests ?? []).find((t) => t.target === "lexeme:2sg.subj");
+  const card = found === undefined || test === undefined ? undefined : makeGate(mr, found.sentence, test, "production");
+  if (card?.template !== "gate-produce") throw new Error("s.u08.300 has no production gate on -स");
+  const graded = (text: string) => gradeExercise(card, { tag: "text", text }, g);
+
+  it("accepts तू without -स and -स without तू, never neither", () => {
+    for (const text of ["तू दूध आणलेस", "तू दूध आणले", "दूध आणलेस"]) expect(isCorrect(graded(text).verdict), text).toBe(true);
+    expect(isCorrect(graded("दूध आणले").verdict)).toBe(false);
+  });
+
+  it("logs the line without -स unwritten: neither a pass nor a miss", () => {
+    expect(gateWrites(card, graded("दूध आणलेस"), mr.profiles)).toBe(true);
+    const log = (text: string, n: number): AnswerSubmitted => {
+      const e = learnerEventOf({ type: "answer_submitted", ex: card, response: { tag: "text", text }, graded: graded(text) } as never, mr, meta(n), session, { latencyMs: 3000 });
+      if (e?.type !== "answer_submitted") throw new Error("no answer event");
+      return e;
+    };
+    const plain = log("तू दूध आणले", 1);
+    expect(plain.outcome.gate).toMatchObject({ tested: false, others: [], unwritten: true });
+    const state = both([plain]);
+    expect(state.gates["lexeme:2sg.subj"]?.production ?? []).toEqual([]);
+    expect(state.gates["lexeme:2sg.subj"]?.missed).toBeUndefined();
+    expect(both([log("तू दूध आणलेस", 2)]).gates["lexeme:2sg.subj"]?.production).toEqual(["2026-03-02"]);
+  });
+});
+
 describe("a claim on a gate", () => {
   it("credits the target where the claimed text writes it", () => {
     const card = cardOn("lexeme:biz");

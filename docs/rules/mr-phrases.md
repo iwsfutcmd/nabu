@@ -15,9 +15,12 @@ neutral, the neuter third person singular (त्याने मुलाला
 Of the doers, तू alone is marked on such a past verb as well: after the agreement with the object, or the neutral ending,
 stands -स (`2sg.subj`, UD's [subj] layer: तू आंबा खाल्लास, तू पोळी खाल्लीस, तू मुलाला पाहिलेस: Dhongade & Wali
 2009, pp. 182-185, whose n. 2 finds it in every aspect and context; Masica 1991, p. 261; Pandharipande 2007, p. 775;
-#458). It is obligatory here: Navalkar (1894, § 222) gives no -स in the paradigm of तूं's older form त्वां, and one
-example of Pandharipande's (p. 781) leaves it out, neither stated as a choice of today's standard. In a negative नाही
-carries it (केले नाहीस: Dhongade & Wali, p. 228). तुम्ही stands as it did: its -त there is not modelled yet.
+#458). The course writes it always; an answer may leave it out while तू itself stands (`unmarked`, `beside`: तू आंबा
+खाल्ला, below), since nothing else then says who ate (never आंबा खाल्ला alone). REVIEW: that it may be left out in speech
+is read from an adult's question in Dhongade & Wali's Appendix B (p. 305); Pandharipande's example (46), p. 781, has तू
+with an unmarked verb, and Navalkar (1894, § 222) gives no -स with तूं's older form त्वां; no source states it as a
+choice. A child's line there (p. 317) says little: the appendix finds her person endings not yet right (p. 323). In a negative
+नाही carries it (केले नाहीस: Dhongade & Wali, p. 228). तुम्ही stands as it did: its -त there is not modelled yet (#577).
 
 An adjective in -ā, a possessive or a determiner before its noun takes its gender, number and case (`agrees`: मोठा घोडा,
 मोठ्या घरात, माझी बहीण). A noun or a name heads a third person's phrase. Dhongade & Wali (2009), pp. 91-93; Pandharipande
@@ -148,7 +151,7 @@ each its lexemes apart by commas, the base marked *, then `>head:rel`).
 | ✗ twice Person (1, 2) | Two subjects marking two persons on one verb. |
 | ✗ twice Gender (m, ghar) | An adjective in another gender than its noun's (मोठा घर). |
 | ✗ twice Case (obl.sg, pah) | A past verb agreeing with an object that takes -ला (मी मुलाला पाहिला): the verb is neutral. |
-| ✗ twice Case (dir, kha) | तू with a past verb that lacks its -स (तू आंबा खाल्ला). |
+| ✗ twice Case (dir, kha) | तू with a past verb written without its -स (तू आंबा खाल्ला): a course line writes it; only an answer may leave it out (Left out, below). |
 | ✗ twice Case (dir, pah) | The same where the verb is neutral (तू मुलाला पाहिले). |
 | ✗ twice Person (mi, kha) | -स with another subject (मी आंबा खाल्लास). |
 | ✗ twice Case (obl, kha) | -स with a doer in -ने (त्याने आंबा खाल्लास). |
@@ -179,7 +182,8 @@ subject out freely, its verb's agreement keeping who is meant (Dhongade & Wali 2
 or the distal तो, ती, ते, Marathi's third person pronoun (p. 49; `drop: {where:
 [{PronType: Prs}, {PronType: Dem, Deixis: Remt}]}`: जातो for मी जातो, गेला for तो गेला). The proximal हा, ही, हे says this
 one, which a prompt with *this* decides; a noun subject, and a subject with -ने, whose verb says only its object, never
-are. `nabu variants ../courses/mr --write` adds them to the accept sets. Every row is REVIEW.
+are. तू beside a past verb may instead stand without the verb's -स (`unmarked`), never both left out.
+`nabu variants ../courses/mr --write` adds them to the accept sets. Every row is REVIEW.
 
 | phrase | the variants |
 |---|---|
@@ -187,8 +191,9 @@ are. `nabu variants ../courses/mr --write` adds them to the accept sets. Every r
 | <bdi lang="mr-Deva">तुम्ही गेलात</bdi>: the ending says you | <bdi lang="mr-Deva">गेलात</bdi> |
 | <bdi lang="mr-Deva">तो गेला</bdi>: the ending says he | <bdi lang="mr-Deva">गेला</bdi> |
 | <bdi lang="mr-Deva">मी आंबा खातो</bdi>: the ending says I, an object beside it | <bdi lang="mr-Deva">आंबा खातो</bdi> |
-| <bdi lang="mr-Deva">तू आंबा खाल्लास</bdi>: -स says you | <bdi lang="mr-Deva">आंबा खाल्लास</bdi> |
-| <bdi lang="mr-Deva">तू मुलाला पाहिलेस</bdi>: -स says you, the verb neutral | <bdi lang="mr-Deva">मुलाला पाहिलेस</bdi> |
+| <bdi lang="mr-Deva">तू आंबा खाल्लास</bdi>: -स says you; beside तू it may be left out | <bdi lang="mr-Deva">तू आंबा खाल्ला</bdi><br><bdi lang="mr-Deva">आंबा खाल्लास</bdi> |
+| <bdi lang="mr-Deva">तू मुलाला पाहिलेस</bdi>: -स says you, the verb neutral | <bdi lang="mr-Deva">तू मुलाला पाहिले</bdi><br><bdi lang="mr-Deva">मुलाला पाहिलेस</bdi> |
+| <bdi lang="mr-Deva">आंबा खाल्लास</bdi>: without तू, only -स says you: it stays | none |
 | <bdi lang="mr-Deva">मी आंबा खाल्ला</bdi>: the verb says the mango, not I | none |
 | <bdi lang="mr-Deva">हा राहुल आहे</bdi>: this one: the proximal stays | none |
 | <bdi lang="mr-Deva">त्याने पुस्तक वाचले</bdi>: the verb says the book, not who read it | none |

@@ -153,6 +153,10 @@ phrase:
         as: {Case: Nom, Person: '2', Number: Sing}
         marks: {Person: 'Person[subj]', Number: 'Number[subj]'}
         drop: true
+        # Left out in speech while तू stands (तू आंबा खाल्ला): D&W Appendix B p. 305, Pandharipande 2007 p. 781 (46); no
+        # source states it as a choice (#458). REVIEW.
+        unmarked:
+        - {leave: [Person, Number], where: {Person: '2', Number: Sing}, beside: true}
       - rel: nsubj
         pos: [VERB]
         has: {Tense: Past, Subcat: Tran}
@@ -177,7 +181,7 @@ phrase:
         pos: [VERB]
         has: {Tense: Past, Subcat: Tran, Gender: Neut, Number: Sing, Person: '3'}
         as: {Case: Obl}
-    notes: {en: 'A subject pronoun in the direct case stands before its verb and marks its person and number there (मी जातो, तू जातोस, आम्ही जातो, ते जातात); it may be left out, since the ending says the person (a personal pronoun, or the distal तो, ती, ते; never हा, this one). Its gender is not marked: मी and तू have none of their own (the speaker''s and the listener''s gender is the sentence''s `persons` tag), and a demonstrative''s is chosen on its token (ती गेली), so the verb keeps the gender it is written with. In the past of a verb with an object, the verb takes its object''s values instead (मी आंबा खाल्ला); an object pronoun with -ला (मला) leaves it neutral (सीमाने मला पाहिले). तू alone of the doers is marked there too, by -स after the agreement with the object (तू आंबा खाल्लास), and may then be left out (आंबा खाल्लास).'}
+    notes: {en: 'A subject pronoun in the direct case stands before its verb and marks its person and number there (मी जातो, तू जातोस, आम्ही जातो, ते जातात); it may be left out, since the ending says the person (a personal pronoun, or the distal तो, ती, ते; never हा, this one). Its gender is not marked: मी and तू have none of their own (the speaker''s and the listener''s gender is the sentence''s `persons` tag), and a demonstrative''s is chosen on its token (ती गेली), so the verb keeps the gender it is written with. In the past of a verb with an object, the verb takes its object''s values instead (मी आंबा खाल्ला); an object pronoun with -ला (मला) leaves it neutral (सीमाने मला पाहिले). तू alone of the doers is marked there too, by -स after the agreement with the object (तू आंबा खाल्लास), and may then be left out (आंबा खाल्लास); beside तू the -स may be left out instead (तू आंबा खाल्ला).'}
   NOUN:
     'on':
       rel: nsubj

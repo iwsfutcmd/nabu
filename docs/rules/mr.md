@@ -92,7 +92,9 @@ order the rules read them, each with its condition.
   `Person[subj]` and `Number[subj]` and merges only onto the past of a verb with an object (खाल्लास, खाल्लीस, खाल्लेस,
   खाल्ल्यास); `2sg`, the verb's own agreement, no longer merges there. Dhongade & Wali (2009) pp. 183, 185 n. 2, 228;
   Masica (1991) p. 261; Pandharipande (2007) p. 775. REVIEW: Navalkar (1894) § 222 gives no -स with त्वां, and
-  Pandharipande's example (46), p. 781, leaves it out; the course teaches it as obligatory, accepting nothing without it.
+  Pandharipande's example (46), p. 781, leaves it out, as does an adult's question in
+  Dhongade & Wali's Appendix B (p. 305). So the course writes -स always and an answer may leave it out beside तू
+  (`unmarked`: तू आंबा खाल्ला), never where तू is left out too.
 - **The past's classes** (D&W p. 81, `pst`'s allomorphs, all REVIEW): `past-it` -इतल- (सांगणे, सांगितला),
   `past-t` -तल- (घेणे, घेतला), `past-a` -आल- (निघणे, निघाला; मिळणे, मिळाला), `past-i` -इल- (पाहणे, पाहिला;
   राहणे, राहिला: D&W's -i- is optional; the course writes it). Class `helping-i` puts an i after a stem's h before
