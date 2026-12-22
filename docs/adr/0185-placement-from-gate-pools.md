@@ -1,6 +1,8 @@
 # 0185. Placement probes from gate pools; a gate passed in placement is a gate pass
 
-- Status: Proposed
+- Status: Accepted (the owner, 2026-12-22,
+  [#552](https://github.com/iwsfutcmd/nabu/issues/552#issuecomment-7967359776): "Accept … 0185 …"; "Yes, placement
+  tests shouldn't really "count" in memory, other than determining placement.")
 - Date: 2026-12-20
 - Amends: [0077](0077-adaptive-placement.md) and [0180](0180-placement-by-evidence.md) (where a block's probes come
   from) and [0173](0173-the-gate.md) (what counts as a gate pass, and what uses a gate sentence up)
@@ -50,3 +52,9 @@ unhinted try in a test-out is weak evidence against a target, and placement only
   readiness.
 - Gate sentences are drawn on by placement and gates both; since placement uses nothing up, the pool sizes `nabu gates`
   measures are unchanged.
+
+## The owner's comment on accepting (2026-12-22)
+
+"Yes, placement tests shouldn't really 'count' in memory, other than determining placement." This confirms the reading
+above: a miss in placement is not a gate miss. Read whole, it may also reverse ruling 2 (a gate passed in placement
+counts as a gate pass), which this ADR builds. That is asked in [#602](https://github.com/iwsfutcmd/nabu/issues/602); until it is answered a pass counts, as built.

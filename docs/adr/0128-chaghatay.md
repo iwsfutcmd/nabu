@@ -5,7 +5,7 @@
 - Amends: [0124](0124-script-tracks-from-the-profile.md) (a romanization scheme `forms`)
 - Amended by: [0129](0129-chaghatay-arabic-with-word-ruby.md) (one orthography, the Arabic; Schluessel's
   transliteration a reading shown as ruby over each word; Nastaliq)
-- Amended by: [0179](0179-chaghatay-negative-aorist.md) (Proposed: the aorist's negative -mas is -ma- and the aorist's -s)
+- Amended by: [0179](0179-chaghatay-negative-aorist.md) (the aorist's negative -mas is -ma- and the aorist's -s)
 
 ## Context
 

@@ -1,6 +1,10 @@
 # 0187. A predicate agrees with its head's subject (`controller`)
 
-- Status: Proposed
+- Status: Proposed. Not accepted as written (the owner, 2026-12-22, #552: "I think we should actually separate these (and
+  other things like it) into two lexemes. They're (sychronically) semantically distinct enough, and they also demonstrate
+  a difference in grammar, which implies they should actually be considered basically homophones"): vy to several people
+  and vy to one person politely are to be two lexemes, in place of `chooses: [Polite]` ([#598](https://github.com/iwsfutcmd/nabu/issues/598)). Built as below until
+  then; `controller`, which ADR 0188 (accepted) reads too, is expected to stay
 - Date: 2026-12-21
 - Amends: [0158](0158-merging-lexemes.md) as carried to phrases (a word's `agrees`, `has`, `lacks` and `needs` are read
   off its host's phrase, the word it merges onto)

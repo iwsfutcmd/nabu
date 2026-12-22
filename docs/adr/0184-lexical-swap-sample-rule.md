@@ -1,6 +1,7 @@
 # 0184. The release rule for lexical swaps: twenty read, stale ones dropped, rejections kept
 
-- Status: Proposed
+- Status: Accepted (the owner, 2026-12-22,
+  [#552](https://github.com/iwsfutcmd/nabu/issues/552#issuecomment-7967359776): "Accept … 0184 …")
 - Date: 2026-12-20
 - Amends: [0171](0171-composed-sentences.md) (Rulings of 2026-12-15, "Releases, by kind": "`release` keeps a course's
   lexical swaps while the sample signs off at least one lexical swap and every sentence it names is still composed as

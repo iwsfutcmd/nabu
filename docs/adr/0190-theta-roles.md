@@ -1,6 +1,7 @@
 # 0190. Theta roles are worked out from a head's frame; predication says which noun is a copula's subject
 
-- Status: Proposed
+- Status: Accepted (the owner, 2026-12-22,
+  [#552](https://github.com/iwsfutcmd/nabu/issues/552#issuecomment-7967359776): "Accept … 0190 …")
 - Date: 2026-12-21
 - Amends: [0186](0186-valency-frames.md) (a frame's slots, by UD relation)
 - Issues: #538, #472 (case 1)

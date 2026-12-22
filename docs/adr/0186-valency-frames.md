@@ -1,6 +1,7 @@
 # 0186. Valency frames: grammatical valency blocks a swap, semantic classes only mark it
 
-- Status: Proposed
+- Status: Accepted (the owner, 2026-12-22,
+  [#552](https://github.com/iwsfutcmd/nabu/issues/552#issuecomment-7967359776): "Accept … 0186 …")
 - Date: 2026-12-20
 - Amends: [0171](0171-composed-sentences.md) (its amendment of 2026-12-14, `lexicalSwaps`: another lexeme in a noun's
   place wherever core `putsAt` accepts it; and CLAUDE.md's "never list verbs until the rules state valency")
