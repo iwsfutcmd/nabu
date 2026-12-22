@@ -113,11 +113,6 @@ EXPECTED_WARNINGS = {
         # two short of their own sentences. Listed on #66.
         # Allomorphs #388 stated (כָּמוֹהוּ, שְׁמַרְתִּ֫יו, the hollow perfect's -tem): no gate
         # sentence asks them yet (#242).
-        # The imperfect's -ehā and -ēm (#523: וַיֶּאֱהָבֶהָ, וַיִּתְּנֵם): no lesson writes them yet (#242).
-        ("gate.missing", "lexeme:sfx-3fs|form=ـֶהָ֤ (closed-first)"),
-        ("gate.missing", "lexeme:sfx-3fs|form=ـֶהָ֤ (main)"),
-        ("gate.missing", "lexeme:sfx-3mp|form=ـֵם (closed-first)"),
-        ("gate.missing", "lexeme:sfx-3mp|form=ـֵם (main)"),
         ("gate.missing", "lexeme:kemo|form=כָמוֹ (closed-first)"),
         ("gate.missing", "lexeme:kemo|form=כָמוֹ (main)"),
         ("gate.missing", "lexeme:perf-1cs|form=תִי (main)"),
@@ -133,7 +128,9 @@ EXPECTED_WARNINGS = {
         ("gate.missing", "lexeme:pl|after.class=plural-only (main)"),
         ("gate.missing", "lexeme:pl|after.class=plural-ot (closed-first)"),
         ("gate.missing", "lexeme:sfx-1cp|else (closed-first)"),
+        # The suffix -î's bare yod is written on הִנְנִי alone (#242).
         ("gate.missing", "lexeme:sfx-1cs|else (closed-first)"),
+        ("gate.missing", "lexeme:sfx-1cs|else (main)"),
         ("gate.missing", "lexeme:sfx-1cs|form=נִ֤י (closed-first)"),
         (
             "gate.missing",
@@ -146,9 +143,7 @@ EXPECTED_WARNINGS = {
             "lexeme:sfx-2ms|after.class=construct-i;after.feats.Number=Sing (closed-first)",
         ),
         ("gate.missing", "lexeme:sfx-2ms|else (closed-first)"),
-        # Nouns in -eh with -hem and -ḵem (#512): no other noun of the course hosts them yet (#242).
-        ("gate.missing", "lexeme:sfx-2mp|after.endsIn={L}{SEG}ה;after.pos=NOUN (closed-first)"),
-        ("gate.missing", "lexeme:sfx-2mp|after.endsIn={L}{SEG}ה;after.pos=NOUN (main)"),
+        # Nouns in -eh with -hem (#512): no other noun of the course hosts it yet (#242).
         ("gate.missing", "lexeme:sfx-3mp|after.endsIn={L}{SEG}ה;after.pos=NOUN (closed-first)"),
         ("gate.missing", "lexeme:sfx-3mp|after.endsIn={L}{SEG}ה;after.pos=NOUN (main)"),
         ("gate.missing", "rule:hbo-iii-he-noun|apparent-plural (closed-first)"),
@@ -161,7 +156,6 @@ EXPECTED_WARNINGS = {
         ("gate.missing", "lexeme:sfx-3ms|after.endsIn={L}{FULL}י (closed-first)"),
         ("gate.missing", "lexeme:sfx-3ms|after.endsIn={L}{FULL}י (main)"),
         ("gate.missing", "lexeme:sfx-3ms|form=ה֤וּ (closed-first)"),
-        ("gate.missing", "lexeme:sfx-3ms|form=ـֵה֤וּ (closed-first)"),
         ("gate.missing", "rule:hbo-construct|hataf (closed-first)"),
         ("gate.missing", "rule:hbo-interrogative|guttural (closed-first)"),
         ("gate.missing", "rule:hbo-interrogative|guttural (main)"),
@@ -177,8 +171,6 @@ EXPECTED_WARNINGS = {
         ("gate.missing", "rule:hbo-plural-suffix|dual (closed-first)"),
         ("gate.missing", "rule:hbo-plural-suffix|dual (main)"),
         ("gate.missing", "rule:hbo-preposition|shewa (closed-first)"),
-        ("gate.missing", "rule:hbo-pretonic|lengthening (closed-first)"),
-        ("gate.missing", "rule:hbo-pretonic|lengthening (main)"),
         ("gate.missing", "rule:hbo-quiescent-alef|prefix (closed-first)"),
         ("gate.missing", "rule:hbo-quiescent-alef|prefix (main)"),
         ("gate.missing", "rule:hbo-reduction|hataf (main)"),

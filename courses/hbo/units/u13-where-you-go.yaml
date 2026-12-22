@@ -914,6 +914,36 @@ sentences:
   provenance:
     author: llm:claude@hbo-gates-v6
     status: draft
+- id: s.13.70
+  node: hbo.u13.where-you-die
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: עֲזָבוֹ׃
+      tokens: [{surface: עֲזָבוֹ, lexemes: [{lexeme: azav, surface: עֲזָב, base: true}, {lexeme: qatal}, {lexeme: perf-3ms}, {lexeme: sfx-3ms, surface: וֹ}], readings: {tiberian: ʿăzāḇô}}]
+      reverse: |-
+        (הוא |)עזבו
+        (הוא |)עזב אתו
+  translations:
+    en: He left him.
+  provenance:
+    author: llm:claude@hbo-gates-v8
+    status: draft
+- id: s.13.71
+  node: hbo.u13.where-you-die
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: עֲזָבוּנִי׃
+      tokens: [{surface: עֲזָבוּנִי, lexemes: [{lexeme: azav, surface: עֲזָב, base: true}, {lexeme: qatal}, {lexeme: perf-3cp, surface: וּ}, {lexeme: sfx-1cs, surface: נִי}], readings: {tiberian: ʿăzāḇû́nî}}]
+      reverse: |-
+        (הם |המה |)עזבוני
+        (הם |המה |)עזבו אתי
+  translations:
+    en: They forsook me.
+  provenance:
+    author: llm:claude@hbo-gates-v8
+    status: draft
 stories:
 - id: hbo.story.where-you-go
   node: hbo.u13.story

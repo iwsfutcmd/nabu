@@ -12,7 +12,7 @@ nodes:
 - {id: hbo.u06.your-fathers-house, kind: lesson, introduces: ['lexeme:bayit', 'lexeme:av', 'lexeme:moledet']}
 - {id: hbo.u06.i-will-show-you, kind: lesson, introduces: ['lexeme:hirah', 'lexeme:yiqtol']}
 - {id: hbo.u06.a-great-nation, kind: lesson, introduces: ['lexeme:coh', 'lexeme:goy', 'lexeme:gadol', 'lexeme:shem', 'lexeme:berakhah', 'lexeme:barakh', 'lexeme:gadal']}
-- {id: hbo.u06.as-he-said, kind: lesson, introduces: ['lexeme:ke', 'lexeme:dibber']}
+- {id: hbo.u06.as-he-said, kind: lesson, introduces: ['lexeme:ke', 'lexeme:dibber', 'lexeme:chavvah']}
 - {id: hbo.u06.story, kind: story}
 sentences:
 - id: s.06.1
@@ -746,6 +746,19 @@ sentences:
     en: He walks about.
   provenance:
     author: llm:claude@hbo-second-words-v5
+    status: draft
+- id: s.06.59
+  node: hbo.u06.as-he-said
+  forms:
+    hbo-Hebr/tiberian:
+      text: שֵׁם הָאִשָּׁה חַוָּה׃
+      tokens: [{surface: שֵׁם, lexemes: [{lexeme: shem, base: true}, {lexeme: sg}, {lexeme: cons}], readings: {tiberian: šēm}}, {surface: הָאִשָּׁה, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ishah,
+              surface: אִשָּׁה, base: true}, {lexeme: sg}], readings: {tiberian: hāʾiššâ}}, {surface: חַוָּה, lexeme: chavvah, readings: {tiberian: ḥawwâ}}]
+      reverse: שם האשה חוה
+  translations:
+    en: The woman's name is Eve.
+  provenance:
+    author: llm:claude@hbo-second-words-v6
     status: draft
 stories:
 - id: hbo.story.go-forth
