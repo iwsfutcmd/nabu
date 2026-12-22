@@ -1,6 +1,6 @@
 /**
  * Theta roles (ADR 0190): the part each argument plays, worked out from its head's frame by the language's `roles` and
- * overridden by a slot's own; and which of two nouns beside a copula is its subject. The languages' own data is pinned
+ * overridden by a slot's own; and which of two nouns beside a copula is its subject, by the language's `predication`. The languages' own data is pinned
  * by the `find-heads` and `frame-roles` vectors of conformance/realise-*-phrases.json.
  */
 import { readFileSync } from "node:fs";
@@ -66,11 +66,28 @@ describe("a slot's role (ADR 0190)", () => {
   });
 });
 
+describe("a copula (ADR 0190)", () => {
+  it("gives no role, to its predicate or its subject", () => {
+    const roles: LanguageDeclaration["roles"] = [{ rel: "nsubj", role: "agent" }];
+    const byt = { id: "lexeme:x", pos: "AUX", frame: { nsubj: {}, xcomp: { of: "nsubj" } } } as Lexeme;
+    expect(frameRoles({ roles }, byt)).toEqual([{ rel: "nsubj" }, { rel: "xcomp" }]);
+  });
+});
+
 describe("which of two nouns is the subject (ADR 0190, #472)", () => {
   const sk = language("sk");
 
-  it("is the one the language's role prefers, the other said of it", () => {
+  it("is the name on either side, the other said of it, else the first", () => {
     expect(heads(sk, "*marta,nom.sg *byť,pres,3sg *poľka,nom.sg")).toEqual(["1 nsubj", "3 xcomp"]);
+    expect(heads(sk, "*poľka,nom.sg *byť,pres,3sg *marta,nom.sg")).toEqual(["1 xcomp", "3 nsubj"]);
+    expect(heads(sk, "*marta,nom.sg *byť,pres,3sg *lucka,nom.sg")).toEqual(["1 nsubj", "3 xcomp"]);
+  });
+
+  it("reads bar's definite article, never a possessive or an indefinite, and hoaßn's predicate is a name", () => {
+    const bar = language("bar");
+    expect(heads(bar, "*mei,ms,nom *bruader,sg,nom *sein,pres,3sg *der,ms,nom *hannes,sg,nom").filter((r) => /nsubj|xcomp/u.test(r))).toEqual(["2 xcomp", "5 nsubj"]);
+    expect(heads(bar, "*mei,ms,nom *bruader,sg,nom *sein,pres,3sg *der,ms,nom *freind,sg,nom").filter((r) => /nsubj|xcomp/u.test(r))).toEqual(["2 xcomp", "5 nsubj"]);
+    expect(heads(bar, "*mei,fs,nom *freindin,sg,nom *hoaßn,pres,3sg *giulia,sg,nom").filter((r) => /nsubj|xcomp/u.test(r))).toEqual(["2 nsubj", "4 xcomp"]);
   });
 
   it("is unsettled where both stand on one side, or a conjunction stands between", () => {
@@ -82,14 +99,16 @@ describe("which of two nouns is the subject (ADR 0190, #472)", () => {
     expect(heads(sk, "*lucka,nom.sg *byť,pres,3sg ako>4:case *samko,nom.sg")).toEqual(["1?", "4?"]);
   });
 
-  it("is unsettled where the language states no roles, or its verb no frame", () => {
-    const { roles: _, ...rest } = sk.declared;
+  it("is unsettled where the language states no predication, or its verb no frame", () => {
+    const { predication: _, ...rest } = sk.declared;
     expect(heads(language("sk", () => rest as LanguageDeclaration), "*marta,nom.sg *byť,pres,3sg *poľka,nom.sg")).toEqual(["1?", "3?"]);
     expect(heads(sk, "*lucka,nom.sg *piť,pres,3sg *samko,nom.sg")).toEqual(["1?", "3?"]);
   });
 
-  it("reads grc's article, and leaves two names alone", () => {
+  it("reads grc's names, then its article, in any order, and leaves two names alone", () => {
     const grc = language("grc");
+    expect(heads(grc, "*ho,masc,nom.sg *pais,masc,nom.sg *hellen,nom.sg *eimi,pres,3sg").filter((r) => /nsubj|xcomp/u.test(r))).toEqual(["2 nsubj", "3 xcomp"]);
+    expect(heads(grc, "*xanthippe,nom.sg *ho,fem,nom.sg *gyne,nom.sg *eimi,pres,3sg").filter((r) => /nsubj|xcomp/u.test(r))).toEqual(["1 nsubj", "3 xcomp"]);
     expect(heads(grc, "*theos,nom.sg *eimi,pres,3sg *ho,masc,nom.sg *asklepios,nom.sg")).toEqual(["1 xcomp", "4 nsubj"]);
     expect(heads(grc, "*sokrates,nom.sg *eimi,pres,3sg *kriton,nom.sg")).toEqual(["1?", "3?"]);
   });

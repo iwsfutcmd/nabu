@@ -278,8 +278,8 @@ the word decides: its person and number, never one its part of speech brings of 
 pronoun subject is found; a demonstrative, an adjective or a preposition is not (agreement proves no head), and a sentence
 that needs one states it. A subject two verbs would take (*My ideme na vandrovku; poď, budeme traja*) is stated on its
 token in the source (\`n\`, \`head\`, \`rel\`), to the first verb; so is a particle's word (*ani ja*). Of two nominatives
-beside byť the one before it is described, the subject, and the one after it said of it (*Marta je Poľka*), by the role
-each slot of byť's frame plays (language.yaml \`roles\`, ADR 0190); two joined or compared stay unsettled. Each row is a
+on either side of byť a name is described, the subject, else the first, and the other is said of it (*Marta je Poľka*;
+language.yaml \`predication\`, ADR 0190); two joined or compared stay unsettled. Each row is a
 course sentence's tokens.
 
 | sentence | the words | found | unsettled |
@@ -289,7 +289,8 @@ const FOUND = [
   ["s.u01.15", "*ja,nom *sa,acc *volať-sa,pres,1sg *dominik,nom.sg", "the verb's ending marks its subject"],
   ["s.cf04.1", "*ja,nom *čítať,pres,1sg", "a regular verb"],
   ["s.u02.11", "*rozumieť,pres,1sg *ja,nom neg,*hovoriť,pres,1sg", "a subject two verbs could take: unsettled"],
-  ["s.u02.9", "*marta,nom.sg *byť,pres,3sg *poľka,nom.sg", "two nominatives beside byť: the one before it is described"],
+  ["s.u02.9", "*marta,nom.sg *byť,pres,3sg *poľka,nom.sg", "two nominatives beside byť: the name is described"],
+  ["name-after-byť", "*brat,nom.sg *byť,pres,3sg *rudo,nom.sg", "the name after the verb (Brat je Rudo): still the one described"],
   ["s.u18.3", "*liam,nom.sg *byť,pres,3sg než *samko,nom.sg", "one compared, after než: unsettled"],
 ] as const;
 for (const [id, spec, why] of FOUND) {
