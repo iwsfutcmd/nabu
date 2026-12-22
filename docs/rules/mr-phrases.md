@@ -10,8 +10,16 @@ in the past with its object in the direct case (`obj`), whatever its subject (�
 subject takes -ने, or none: मी, आम्ही); in the present and future it agrees with its subject as any verb does. Where the
 object takes -ला (an animate or definite one, in the oblique) or is left unsaid, the past verb agrees with neither: it is
 neutral, the neuter third person singular (त्याने मुलाला पाहिले, मी खाल्ले: Dhongade & Wali 2009, pp. 179-182), so a
--ला object (`obj` in the oblique) merges only onto a neutral verb. An
-adjective in -ā, a possessive or a determiner before its noun takes its gender, number and case (`agrees`: मोठा घोडा,
+-ला object (`obj` in the oblique) merges only onto a neutral verb.
+
+Of the doers, तू alone is marked on such a past verb as well: after the agreement with the object, or the neutral ending,
+stands -स (`2sg.subj`, UD's [subj] layer: तू आंबा खाल्लास, तू पोळी खाल्लीस, तू मुलाला पाहिलेस: Dhongade & Wali
+2009, pp. 182-185, whose n. 2 finds it in every aspect and context; Masica 1991, p. 261; Pandharipande 2007, p. 775;
+#458). It is obligatory here: Navalkar (1894, § 222) gives no -स in the paradigm of तूं's older form त्वां, and one
+example of Pandharipande's (p. 781) leaves it out, neither stated as a choice of today's standard. In a negative नाही
+carries it (केले नाहीस: Dhongade & Wali, p. 228). तुम्ही stands as it did: its -त there is not modelled yet.
+
+An adjective in -ā, a possessive or a determiner before its noun takes its gender, number and case (`agrees`: मोठा घोडा,
 मोठ्या घरात, माझी बहीण). A noun or a name heads a third person's phrase. Dhongade & Wali (2009), pp. 91-93; Pandharipande
 (2007). Every form is REVIEW.
 
@@ -99,6 +107,20 @@ each its lexemes apart by commas, the base marked *, then `>head:rel`).
 | Seema saw me (मला) | <bdi lang="mr-Deva">सीमाने मला पाहिले</bdi> | **sima** + obl.sg + ne · **mi** + obl + la · **pah** + pst + n + 3sg |
 | I ate (its object unsaid: neutral too) | <bdi lang="mr-Deva">मी खाल्ले</bdi> | **mi** + dir · **kha** + pst + n + 3sg |
 
+## khāllās, you ate: तू takes -स after the ending that agrees with the object
+
+| | the phrase | the words |
+|---|---|---|
+| you ate a mango | <bdi lang="mr-Deva">तू आंबा खाल्लास</bdi> | **tu** + dir · **amba** + dir.sg · **kha** + m + pst + 3sg + 2sg.subj |
+| you ate a chapati | <bdi lang="mr-Deva">तू पोळी खाल्लीस</bdi> | **tu** + dir · **poli** + dir.sg · **kha** + f + pst + 3sg + 2sg.subj (in place of m) |
+| you ate a banana | <bdi lang="mr-Deva">तू केळे खाल्लेस</bdi> | **tu** + dir · **kele** + dir.sg · **kha** + n + pst + 3sg + 2sg.subj (in place of m) |
+| you ate mangoes | <bdi lang="mr-Deva">तू आंबे खाल्लेस</bdi> | **tu** + dir · **amba** + dir.pl · **kha** + m + pst + 3pl + 2sg.subj (in place of 3sg) |
+| you ate chapatis | <bdi lang="mr-Deva">तू पोळ्या खाल्ल्यास</bdi> | **tu** + dir · **poli** + dir.pl · **kha** + f + pst + 3pl + 2sg.subj (in place of m, 3sg) |
+| you ate bananas | <bdi lang="mr-Deva">तू केळी खाल्लीस</bdi> | **tu** + dir · **kele** + dir.pl · **kha** + n + pst + 3pl + 2sg.subj (in place of m, 3sg) |
+| you saw the boy (his -ला: neutral, then -स) | <bdi lang="mr-Deva">तू मुलाला पाहिलेस</bdi> | **tu** + dir · **mulga** + obl.sg + la · **pah** + n + pst + 3sg + 2sg.subj |
+| you ate (its object unsaid) | <bdi lang="mr-Deva">तू खाल्लेस</bdi> | **tu** + dir · **kha** + n + pst + 3sg + 2sg.subj |
+| you did not eat (नाही says तू, the verb does not) | <bdi lang="mr-Deva">तू खाल्ले नाहीस</bdi> | **tu** + dir · **kha** + pst + n + 3sg · **nahi** + prs + 2sg |
+
 ## khāto, eats: in the present a verb with an object agrees with its subject
 
 | | the phrase | the words |
@@ -126,6 +148,12 @@ each its lexemes apart by commas, the base marked *, then `>head:rel`).
 | ✗ twice Person (1, 2) | Two subjects marking two persons on one verb. |
 | ✗ twice Gender (m, ghar) | An adjective in another gender than its noun's (मोठा घर). |
 | ✗ twice Case (obl.sg, pah) | A past verb agreeing with an object that takes -ला (मी मुलाला पाहिला): the verb is neutral. |
+| ✗ twice Case (dir, kha) | तू with a past verb that lacks its -स (तू आंबा खाल्ला). |
+| ✗ twice Case (dir, pah) | The same where the verb is neutral (तू मुलाला पाहिले). |
+| ✗ twice Person (mi, kha) | -स with another subject (मी आंबा खाल्लास). |
+| ✗ twice Case (obl, kha) | -स with a doer in -ने (त्याने आंबा खाल्लास). |
+| ✗ incomplete Mood | The same with a name (राहुलने आंबा खाल्लास). |
+| ✗ twice Case (dir, kha) | A third person doer without -ने (तो आंबा खाल्ला). |
 
 ## Heads found by the merge
 
@@ -139,14 +167,16 @@ only by its part of speech. Each row is a phrase as a course sentence writes it.
 |---|---|---|---|
 | subject: a pronoun's person on its verb | <bdi lang="mr-Deva">मी जातो</bdi> | 1 → 2 nsubj |  |
 | noun: a noun subject: its case and number are its own, which its part of speech requires (#249) | <bdi lang="mr-Deva">मुलगी आली</bdi> | 1 → 2 nsubj |  |
+| you-object: तू by its -स, the object by the verb's agreement | <bdi lang="mr-Deva">तू आंबा खाल्लास</bdi> | 1 → 3 nsubj, 2 → 3 obj |  |
+| you-negative: तू by नाही's ending, never the past verb's | <bdi lang="mr-Deva">तू खाल्ले नाहीस</bdi> | 1 → 3 nsubj |  |
 | two-verbs: a subject before two verbs: unsettled | <bdi lang="mr-Deva">मी चहा पिते आणि जाते</bdi> | none | 1: 3 nsubj or 5 nsubj |
 
 ## Left out
 
 What the prompt does not decide, the learner may choose (ADR 0085): a subject pronoun may be left out where the verb's
-ending says its person and number: Marathi leaves a pronoun subject out freely, its verb's agreement keeping who is
-meant (Dhongade & Wali 2009, pp. 202, 272): a personal pronoun, or the distal तो, ती, ते, Marathi's third person pronoun
-(p. 49; `drop: {where:
+ending says its person and number (तू before a past verb with its -स too: आंबा खाल्लास): Marathi leaves a pronoun
+subject out freely, its verb's agreement keeping who is meant (Dhongade & Wali 2009, pp. 202, 272): a personal pronoun,
+or the distal तो, ती, ते, Marathi's third person pronoun (p. 49; `drop: {where:
 [{PronType: Prs}, {PronType: Dem, Deixis: Remt}]}`: जातो for मी जातो, गेला for तो गेला). The proximal हा, ही, हे says this
 one, which a prompt with *this* decides; a noun subject, and a subject with -ने, whose verb says only its object, never
 are. `nabu variants ../courses/mr --write` adds them to the accept sets. Every row is REVIEW.
@@ -157,6 +187,9 @@ are. `nabu variants ../courses/mr --write` adds them to the accept sets. Every r
 | <bdi lang="mr-Deva">तुम्ही गेलात</bdi>: the ending says you | <bdi lang="mr-Deva">गेलात</bdi> |
 | <bdi lang="mr-Deva">तो गेला</bdi>: the ending says he | <bdi lang="mr-Deva">गेला</bdi> |
 | <bdi lang="mr-Deva">मी आंबा खातो</bdi>: the ending says I, an object beside it | <bdi lang="mr-Deva">आंबा खातो</bdi> |
+| <bdi lang="mr-Deva">तू आंबा खाल्लास</bdi>: -स says you | <bdi lang="mr-Deva">आंबा खाल्लास</bdi> |
+| <bdi lang="mr-Deva">तू मुलाला पाहिलेस</bdi>: -स says you, the verb neutral | <bdi lang="mr-Deva">मुलाला पाहिलेस</bdi> |
+| <bdi lang="mr-Deva">मी आंबा खाल्ला</bdi>: the verb says the mango, not I | none |
 | <bdi lang="mr-Deva">हा राहुल आहे</bdi>: this one: the proximal stays | none |
 | <bdi lang="mr-Deva">त्याने पुस्तक वाचले</bdi>: the verb says the book, not who read it | none |
 | <bdi lang="mr-Deva">मुलगी आली</bdi>: a noun stays | none |

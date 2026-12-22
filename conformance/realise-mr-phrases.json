@@ -3505,6 +3505,801 @@
    "note": "*mi,dir>2:nsubj *kha,pst,n,3sg."
   },
   {
+   "id": "realise/mr/phrase/you/mango",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "mr",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:tu",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dir"
+       }
+      ],
+      "head": 3,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:amba",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dir.sg"
+       }
+      ],
+      "head": 3,
+      "rel": "obj"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kha",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pst"
+       },
+       {
+        "lexeme": "lexeme:m"
+       },
+       {
+        "lexeme": "lexeme:3sg"
+       },
+       {
+        "lexeme": "lexeme:2sg.subj"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "tū"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "āṁb+ā"
+      }
+     },
+     {
+      "n": 3,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "khāl_+l+ā+s"
+      }
+     }
+    ]
+   },
+   "note": "*tu,dir>3:nsubj *amba,dir.sg>3:obj *kha,pst,m,3sg,2sg.subj."
+  },
+  {
+   "id": "realise/mr/phrase/you/chapati",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "mr",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:tu",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dir"
+       }
+      ],
+      "head": 3,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:poli",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dir.sg"
+       }
+      ],
+      "head": 3,
+      "rel": "obj"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kha",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pst"
+       },
+       {
+        "lexeme": "lexeme:m"
+       },
+       {
+        "lexeme": "lexeme:3sg"
+       },
+       {
+        "lexeme": "lexeme:2sg.subj"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "tū"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "poḷ+ī"
+      }
+     },
+     {
+      "n": 3,
+      "added": [
+       "lexeme:f"
+      ],
+      "removed": [
+       "lexeme:m"
+      ],
+      "realisation": {
+       "form": "khāl_+l+ī+s"
+      }
+     }
+    ]
+   },
+   "note": "*tu,dir>3:nsubj *poli,dir.sg>3:obj *kha,pst,m,3sg,2sg.subj."
+  },
+  {
+   "id": "realise/mr/phrase/you/banana",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "mr",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:tu",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dir"
+       }
+      ],
+      "head": 3,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kele",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dir.sg"
+       }
+      ],
+      "head": 3,
+      "rel": "obj"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kha",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pst"
+       },
+       {
+        "lexeme": "lexeme:m"
+       },
+       {
+        "lexeme": "lexeme:3sg"
+       },
+       {
+        "lexeme": "lexeme:2sg.subj"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "tū"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "keḷ+e"
+      }
+     },
+     {
+      "n": 3,
+      "added": [
+       "lexeme:n"
+      ],
+      "removed": [
+       "lexeme:m"
+      ],
+      "realisation": {
+       "form": "khāl_+l+e+s"
+      }
+     }
+    ]
+   },
+   "note": "*tu,dir>3:nsubj *kele,dir.sg>3:obj *kha,pst,m,3sg,2sg.subj."
+  },
+  {
+   "id": "realise/mr/phrase/you/mangoes",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "mr",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:tu",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dir"
+       }
+      ],
+      "head": 3,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:amba",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dir.pl"
+       }
+      ],
+      "head": 3,
+      "rel": "obj"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kha",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pst"
+       },
+       {
+        "lexeme": "lexeme:m"
+       },
+       {
+        "lexeme": "lexeme:3sg"
+       },
+       {
+        "lexeme": "lexeme:2sg.subj"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "tū"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "āṁb+e"
+      }
+     },
+     {
+      "n": 3,
+      "added": [
+       "lexeme:3pl"
+      ],
+      "removed": [
+       "lexeme:3sg"
+      ],
+      "realisation": {
+       "form": "khāl_+l+e+s"
+      }
+     }
+    ]
+   },
+   "note": "*tu,dir>3:nsubj *amba,dir.pl>3:obj *kha,pst,m,3sg,2sg.subj."
+  },
+  {
+   "id": "realise/mr/phrase/you/chapatis",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "mr",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:tu",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dir"
+       }
+      ],
+      "head": 3,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:poli",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dir.pl"
+       }
+      ],
+      "head": 3,
+      "rel": "obj"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kha",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pst"
+       },
+       {
+        "lexeme": "lexeme:m"
+       },
+       {
+        "lexeme": "lexeme:3sg"
+       },
+       {
+        "lexeme": "lexeme:2sg.subj"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "tū"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "poḷ+_yā"
+      }
+     },
+     {
+      "n": 3,
+      "added": [
+       "lexeme:f",
+       "lexeme:3pl"
+      ],
+      "removed": [
+       "lexeme:m",
+       "lexeme:3sg"
+      ],
+      "realisation": {
+       "form": "khāl_+l+_yā+s"
+      }
+     }
+    ]
+   },
+   "note": "*tu,dir>3:nsubj *poli,dir.pl>3:obj *kha,pst,m,3sg,2sg.subj."
+  },
+  {
+   "id": "realise/mr/phrase/you/bananas",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "mr",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:tu",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dir"
+       }
+      ],
+      "head": 3,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kele",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dir.pl"
+       }
+      ],
+      "head": 3,
+      "rel": "obj"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kha",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pst"
+       },
+       {
+        "lexeme": "lexeme:m"
+       },
+       {
+        "lexeme": "lexeme:3sg"
+       },
+       {
+        "lexeme": "lexeme:2sg.subj"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "tū"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "keḷ+ī"
+      }
+     },
+     {
+      "n": 3,
+      "added": [
+       "lexeme:n",
+       "lexeme:3pl"
+      ],
+      "removed": [
+       "lexeme:m",
+       "lexeme:3sg"
+      ],
+      "realisation": {
+       "form": "khāl_+l+ī+s"
+      }
+     }
+    ]
+   },
+   "note": "*tu,dir>3:nsubj *kele,dir.pl>3:obj *kha,pst,m,3sg,2sg.subj."
+  },
+  {
+   "id": "realise/mr/phrase/you/neutral",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "mr",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:tu",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dir"
+       }
+      ],
+      "head": 3,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:mulga",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:obl.sg"
+       },
+       {
+        "lexeme": "lexeme:la"
+       }
+      ],
+      "head": 3,
+      "rel": "obj"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:pah",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pst"
+       },
+       {
+        "lexeme": "lexeme:n"
+       },
+       {
+        "lexeme": "lexeme:3sg"
+       },
+       {
+        "lexeme": "lexeme:2sg.subj"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "tū"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "mulā=lā"
+      }
+     },
+     {
+      "n": 3,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "pāh+il+e+s"
+      }
+     }
+    ]
+   },
+   "note": "*tu,dir>3:nsubj *mulga,obl.sg,la>3:obj *pah,pst,n,3sg,2sg.subj."
+  },
+  {
+   "id": "realise/mr/phrase/you/unsaid",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "mr",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:tu",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dir"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kha",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pst"
+       },
+       {
+        "lexeme": "lexeme:n"
+       },
+       {
+        "lexeme": "lexeme:3sg"
+       },
+       {
+        "lexeme": "lexeme:2sg.subj"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "tū"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "khāl_+l+e+s"
+      }
+     }
+    ]
+   },
+   "note": "*tu,dir>2:nsubj *kha,pst,n,3sg,2sg.subj."
+  },
+  {
+   "id": "realise/mr/phrase/you/negative",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "mr",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:tu",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dir"
+       }
+      ],
+      "head": 3,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kha",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pst"
+       },
+       {
+        "lexeme": "lexeme:n"
+       },
+       {
+        "lexeme": "lexeme:3sg"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:nahi",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:prs"
+       },
+       {
+        "lexeme": "lexeme:2sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "tū"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "khāl_+l+e"
+      }
+     },
+     {
+      "n": 3,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "nāhīs"
+      }
+     }
+    ]
+   },
+   "note": "*tu,dir>3:nsubj *kha,pst,n,3sg *nahi,prs,2sg."
+  },
+  {
    "id": "realise/mr/phrase/trans-present/girl",
    "op": "realise-phrase",
    "args": {
@@ -4352,6 +5147,453 @@
    "note": "*mi,dir>3:nsubj *mulga,obl.sg,la>3:obj *pah,pst,m,3sg: word."
   },
   {
+   "id": "realise/mr/phrase/refused/you-unmarked",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "mr",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:tu",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dir"
+       }
+      ],
+      "head": 3,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:amba",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dir.sg"
+       }
+      ],
+      "head": 3,
+      "rel": "obj"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kha",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pst"
+       },
+       {
+        "lexeme": "lexeme:m"
+       },
+       {
+        "lexeme": "lexeme:3sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": false,
+    "error": {
+     "kind": "word",
+     "n": 1,
+     "error": {
+      "kind": "twice",
+      "feature": "Case",
+      "lexemes": [
+       "lexeme:dir",
+       "lexeme:kha"
+      ]
+     }
+    }
+   },
+   "note": "*tu,dir>3:nsubj *amba,dir.sg>3:obj *kha,pst,m,3sg: word."
+  },
+  {
+   "id": "realise/mr/phrase/refused/you-unmarked-neutral",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "mr",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:tu",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dir"
+       }
+      ],
+      "head": 3,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:mulga",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:obl.sg"
+       },
+       {
+        "lexeme": "lexeme:la"
+       }
+      ],
+      "head": 3,
+      "rel": "obj"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:pah",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pst"
+       },
+       {
+        "lexeme": "lexeme:n"
+       },
+       {
+        "lexeme": "lexeme:3sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": false,
+    "error": {
+     "kind": "word",
+     "n": 1,
+     "error": {
+      "kind": "twice",
+      "feature": "Case",
+      "lexemes": [
+       "lexeme:dir",
+       "lexeme:pah"
+      ]
+     }
+    }
+   },
+   "note": "*tu,dir>3:nsubj *mulga,obl.sg,la>3:obj *pah,pst,n,3sg: word."
+  },
+  {
+   "id": "realise/mr/phrase/refused/i-marked",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "mr",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:mi",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dir"
+       }
+      ],
+      "head": 3,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:amba",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dir.sg"
+       }
+      ],
+      "head": 3,
+      "rel": "obj"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kha",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pst"
+       },
+       {
+        "lexeme": "lexeme:m"
+       },
+       {
+        "lexeme": "lexeme:3sg"
+       },
+       {
+        "lexeme": "lexeme:2sg.subj"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": false,
+    "error": {
+     "kind": "word",
+     "n": 1,
+     "error": {
+      "kind": "twice",
+      "feature": "Person",
+      "lexemes": [
+       "lexeme:mi",
+       "lexeme:kha"
+      ]
+     }
+    }
+   },
+   "note": "*mi,dir>3:nsubj *amba,dir.sg>3:obj *kha,pst,m,3sg,2sg.subj: word."
+  },
+  {
+   "id": "realise/mr/phrase/refused/he-marked",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "mr",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:to",
+        "base": true,
+        "feats": {
+         "Gender": "Masc",
+         "Number": "Sing"
+        }
+       },
+       {
+        "lexeme": "lexeme:obl"
+       },
+       {
+        "lexeme": "lexeme:ne"
+       }
+      ],
+      "head": 3,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:amba",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dir.sg"
+       }
+      ],
+      "head": 3,
+      "rel": "obj"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kha",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pst"
+       },
+       {
+        "lexeme": "lexeme:m"
+       },
+       {
+        "lexeme": "lexeme:3sg"
+       },
+       {
+        "lexeme": "lexeme:2sg.subj"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": false,
+    "error": {
+     "kind": "word",
+     "n": 1,
+     "error": {
+      "kind": "twice",
+      "feature": "Case",
+      "lexemes": [
+       "lexeme:obl",
+       "lexeme:kha"
+      ]
+     }
+    }
+   },
+   "note": "*to@Gender=Masc&Number=Sing,obl,ne>3:nsubj *amba,dir.sg>3:obj *kha,pst,m,3sg,2sg.subj: word."
+  },
+  {
+   "id": "realise/mr/phrase/refused/rahul-marked",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "mr",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:rahul",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:obl.sg"
+       },
+       {
+        "lexeme": "lexeme:ne"
+       }
+      ],
+      "head": 3,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:amba",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dir.sg"
+       }
+      ],
+      "head": 3,
+      "rel": "obj"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kha",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pst"
+       },
+       {
+        "lexeme": "lexeme:m"
+       },
+       {
+        "lexeme": "lexeme:3sg"
+       },
+       {
+        "lexeme": "lexeme:2sg.subj"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": false,
+    "error": {
+     "kind": "incomplete",
+     "n": 3,
+     "missing": [
+      "Mood"
+     ]
+    }
+   },
+   "note": "*rahul,obl.sg,ne>3:nsubj *amba,dir.sg>3:obj *kha,pst,m,3sg,2sg.subj: incomplete."
+  },
+  {
+   "id": "realise/mr/phrase/refused/he-direct",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "mr",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:to",
+        "base": true,
+        "feats": {
+         "Gender": "Masc",
+         "Number": "Sing"
+        }
+       },
+       {
+        "lexeme": "lexeme:dir"
+       }
+      ],
+      "head": 3,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:amba",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dir.sg"
+       }
+      ],
+      "head": 3,
+      "rel": "obj"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kha",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pst"
+       },
+       {
+        "lexeme": "lexeme:m"
+       },
+       {
+        "lexeme": "lexeme:3sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": false,
+    "error": {
+     "kind": "word",
+     "n": 1,
+     "error": {
+      "kind": "twice",
+      "feature": "Case",
+      "lexemes": [
+       "lexeme:dir",
+       "lexeme:kha"
+      ]
+     }
+    }
+   },
+   "note": "*to@Gender=Masc&Number=Sing,dir>3:nsubj *amba,dir.sg>3:obj *kha,pst,m,3sg: word."
+  },
+  {
    "id": "find-heads/mr/subject",
    "op": "find-heads",
    "args": {
@@ -4458,6 +5700,149 @@
     }
    },
    "note": "noun: a noun subject: its case and number are its own, which its part of speech requires (#249)."
+  },
+  {
+   "id": "find-heads/mr/you-object",
+   "op": "find-heads",
+   "args": {
+    "lang": "mr",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:tu",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dir"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:amba",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dir.sg"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kha",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pst"
+       },
+       {
+        "lexeme": "lexeme:m"
+       },
+       {
+        "lexeme": "lexeme:3sg"
+       },
+       {
+        "lexeme": "lexeme:2sg.subj"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "found": [
+      {
+       "n": 1,
+       "head": 3,
+       "rel": "nsubj"
+      },
+      {
+       "n": 2,
+       "head": 3,
+       "rel": "obj"
+      }
+     ],
+     "unsettled": []
+    }
+   },
+   "note": "you-object: तू by its -स, the object by the verb's agreement."
+  },
+  {
+   "id": "find-heads/mr/you-negative",
+   "op": "find-heads",
+   "args": {
+    "lang": "mr",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:tu",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dir"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kha",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pst"
+       },
+       {
+        "lexeme": "lexeme:n"
+       },
+       {
+        "lexeme": "lexeme:3sg"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:nahi",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:prs"
+       },
+       {
+        "lexeme": "lexeme:2sg"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "found": [
+      {
+       "n": 1,
+       "head": 3,
+       "rel": "nsubj"
+      }
+     ],
+     "unsettled": []
+    }
+   },
+   "note": "you-negative: तू by नाही's ending, never the past verb's."
   },
   {
    "id": "find-heads/mr/two-verbs",
@@ -4829,6 +6214,242 @@
     ]
    },
    "note": "*mi,dir>3:nsubj *amba,dir.sg *kha,prs,m,1sg: the ending says I, an object beside it."
+  },
+  {
+   "id": "phrase-variants/mr/drop-tu-object",
+   "op": "phrase-variants",
+   "args": {
+    "lang": "mr",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:tu",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dir"
+       }
+      ],
+      "head": 3,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:amba",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dir.sg"
+       }
+      ],
+      "head": 3,
+      "rel": "obj"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kha",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pst"
+       },
+       {
+        "lexeme": "lexeme:m"
+       },
+       {
+        "lexeme": "lexeme:3sg"
+       },
+       {
+        "lexeme": "lexeme:2sg.subj"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "dropped": [
+       1
+      ],
+      "left": [],
+      "alike": [],
+      "words": [
+       {
+        "n": 2,
+        "realisation": {
+         "form": "āṁb+ā"
+        }
+       },
+       {
+        "n": 3,
+        "realisation": {
+         "form": "khāl_+l+ā+s"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "note": "*tu,dir>3:nsubj *amba,dir.sg>3:obj *kha,pst,m,3sg,2sg.subj: -स says you."
+  },
+  {
+   "id": "phrase-variants/mr/drop-tu-neutral",
+   "op": "phrase-variants",
+   "args": {
+    "lang": "mr",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:tu",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dir"
+       }
+      ],
+      "head": 3,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:mulga",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:obl.sg"
+       },
+       {
+        "lexeme": "lexeme:la"
+       }
+      ],
+      "head": 3,
+      "rel": "obj"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:pah",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pst"
+       },
+       {
+        "lexeme": "lexeme:n"
+       },
+       {
+        "lexeme": "lexeme:3sg"
+       },
+       {
+        "lexeme": "lexeme:2sg.subj"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "dropped": [
+       1
+      ],
+      "left": [],
+      "alike": [],
+      "words": [
+       {
+        "n": 2,
+        "realisation": {
+         "form": "mulā=lā"
+        }
+       },
+       {
+        "n": 3,
+        "realisation": {
+         "form": "pāh+il+e+s"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "note": "*tu,dir>3:nsubj *mulga,obl.sg,la>3:obj *pah,pst,n,3sg,2sg.subj: -स says you, the verb neutral."
+  },
+  {
+   "id": "phrase-variants/mr/keep-i-object",
+   "op": "phrase-variants",
+   "args": {
+    "lang": "mr",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:mi",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dir"
+       }
+      ],
+      "head": 3,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:amba",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dir.sg"
+       }
+      ],
+      "head": 3,
+      "rel": "obj"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kha",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pst"
+       },
+       {
+        "lexeme": "lexeme:m"
+       },
+       {
+        "lexeme": "lexeme:3sg"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": []
+   },
+   "note": "*mi,dir>3:nsubj *amba,dir.sg>3:obj *kha,pst,m,3sg: the verb says the mango, not I."
   },
   {
    "id": "phrase-variants/mr/keep-ha",
