@@ -724,11 +724,14 @@ def compose_command(
     word of a part of speech the course lists (`lexicalSwaps`) with the lexemes it takes, its head
     made again by the merge across words and each changed word spelled by core. Each is listed with
     the lexemes it needs that the course has not taught at the sentence's place. In the course's
-    first orthography; story lines are left as they are. Nothing is written."""
+    first orthography; story lines are left as they are. Nothing is written. Last, for each
+    orthography, how many lines core refuses as they are written, and why (#560: a relation no
+    phrase role states): the composer passes over those."""
     from nabu.analyzers import analyzers_by_tool
     from nabu.compiler import compile_course, load_profiles
-    from nabu.compose import compose, format_report
+    from nabu.compose import compose, format_report, refusals
     from nabu.corecli import CoreCli
+    from nabu.heads import find
 
     profiles = load_profiles()
     with CoreCli() as cli:
@@ -739,6 +742,7 @@ def compose_command(
             typer.echo(f"✗ {course} does not compile, or its language has no rules", err=True)
             raise typer.Exit(code=1)
         orth = compiled.orthographies[0]
+        forms = {o: find(compiled.tokens, o, cli) for o in compiled.orthographies}
         made = compose(
             compiled.tokens,
             compiled.units,
@@ -746,12 +750,18 @@ def compose_command(
             orth,
             profiles,
             cli,
+            forms=forms[orth],
             lexical=compiled.course.lexicalSwaps,
             written=compiled.written,
             pointed=compiled.pointed,
         )
+        passed = [(o, refusals(compiled.tokens, forms[o], cli)) for o in compiled.orthographies]
     for line in format_report(made):
         typer.echo(line)
+    for o, lines in passed:
+        typer.echo(f"{o}: {lines[0]}")
+        for line in lines[1:]:
+            typer.echo(line)
 
 
 @app.command("variants")

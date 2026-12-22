@@ -198,6 +198,24 @@ export const realisePhrase = (lang: CompiledLanguage, words: readonly PhraseWord
     return [first, ...(or ?? []).map((c) => ({ ...c, at: on.at }) as MergeOn)].map((conditions, index) => ({ conditions, index })).filter((h) => h.conditions.rel === word.rel);
   };
 
+  // What the words that merge onto word `n` bring onto its phrase of `feature` (`brings`), but for `exclude`.
+  const broughtOnto = (n: number, feature: string, exclude?: number): Result<Derived[], PhraseError> => {
+    const brought: Derived[] = [];
+    for (const d of words) {
+      if (d.head !== n || d.n === exclude) continue;
+      const base = baseLexemeOf(d);
+      if (!base.ok) return base;
+      if (!candidates(d, base.value).some((h) => h.conditions.brings?.includes(feature) === true)) continue;
+      const host = hostFor(d);
+      if (!host.ok) return host;
+      if (host.value?.conditions.brings?.includes(feature) !== true) continue;
+      const theirs = phraseValue(d.n, feature);
+      if (!theirs.ok) return theirs;
+      if (theirs.value.value !== undefined) brought.push({ feature, value: theirs.value.value, by: "brings", from: d.n });
+    }
+    return ok(brought);
+  };
+
   // A feature's value for the phrase `n` heads, but for what `exclude` brings: what a word or a lexeme brings onto it,
   // else what its head's part of speech realises onto it, else its head word's own, else its part of speech's `default`.
   const phraseValue = (n: number, feature: string, exclude?: number): Result<Derived | { readonly value?: string; readonly by?: undefined }, PhraseError> => {
@@ -207,19 +225,9 @@ export const realisePhrase = (lang: CompiledLanguage, words: readonly PhraseWord
     try {
       const word = wordAt(n);
       if (!word.ok) return word;
-      const brought: Derived[] = [];
-      for (const d of words) {
-        if (d.head !== n || d.n === exclude) continue;
-        const base = baseLexemeOf(d);
-        if (!base.ok) return base;
-        if (!candidates(d, base.value).some((h) => h.conditions.brings?.includes(feature) === true)) continue;
-        const host = hostFor(d);
-        if (!host.ok) return host;
-        if (host.value?.conditions.brings?.includes(feature) !== true) continue;
-        const theirs = phraseValue(d.n, feature);
-        if (!theirs.ok) return theirs;
-        if (theirs.value.value !== undefined) brought.push({ feature, value: theirs.value.value, by: "brings", from: d.n });
-      }
+      const words0 = broughtOnto(n, feature, exclude);
+      if (!words0.ok) return words0;
+      const brought: Derived[] = [...words0.value];
       for (const w of word.value.lexemes) {
         if (w.base === true) continue;
         const lexeme = lang.lexemes.get(lexemeId(w.lexeme));
@@ -236,7 +244,8 @@ export const realisePhrase = (lang: CompiledLanguage, words: readonly PhraseWord
       if (!base.ok) return base;
       const realised = base.value.pos === undefined ? undefined : roles[base.value.pos]?.realises?.[feature];
       if (realised !== undefined) return ok({ feature, value: realised, by: "realises" });
-      const own = word.value.realisation.feats?.[feature];
+      // A bound lexeme written as a word of its own has what it realises onto a host (apc's article in Arabizi: el bet).
+      const own = word.value.realisation.feats?.[feature] ?? base.value.realises?.[feature];
       if (own !== undefined) return ok({ value: own });
       const fallback = base.value.pos === undefined ? undefined : roles[base.value.pos]?.default?.[feature];
       return ok(fallback === undefined ? {} : { feature, value: fallback, by: "realises" });
@@ -519,7 +528,26 @@ export const realisePhrase = (lang: CompiledLanguage, words: readonly PhraseWord
     // A value it shares that its own part of speech's `default` gives is had where no lexeme brings one (apc: an adjective
     // with no article after a noun with none, both indefinite; a lexeme brings only the article's Def).
     const ownDefault = baseEntry.pos === undefined ? undefined : roles[baseEntry.pos]?.default;
-    const missingValues = agrees.filter((d) => given[d.feature] === undefined && ownDefault?.[d.feature] !== d.value);
+    // One that a word merging onto it brings is had too (apc Arabizi el bet el kbir: the adjective's own article, apart).
+    const apart = new Set<string>();
+    for (const d of agrees) {
+      if (given[d.feature] !== undefined) continue;
+      const theirs = broughtOnto(n, d.feature);
+      if (!theirs.ok) return theirs;
+      const other = theirs.value.find((b) => !fitsGiven({ value: b.value, by: "" }, d.value));
+      if (other !== undefined) return err({ kind: "word", n, error: { kind: "twice", feature: d.feature, lexemes: [`${other.from ?? ""}`, lexemeId(headId)] } });
+      if (theirs.value.length > 0) apart.add(d.feature);
+    }
+    // Values of its own its host must have too, where it has any (`fits`: es al and del, their article's masculine).
+    for (const f of c?.fits ?? []) {
+      const g = given[f];
+      if (g === undefined || word.head === undefined) continue;
+      const theirs = phraseValue(word.head, f, n);
+      if (!theirs.ok) return theirs;
+      const v = theirs.value.value;
+      if (v !== undefined && !fitsGiven(g, v)) return err({ kind: "word", n, error: { kind: "twice", feature: f, lexemes: [g.by, lexemeId(headId)] } });
+    }
+    const missingValues = agrees.filter((d) => given[d.feature] === undefined && !apart.has(d.feature) && ownDefault?.[d.feature] !== d.value);
     if (missingValues.length === 0 && !marking) {
       const realised = realiseToken(lang, word.lexemes, realiseOptions);
       if (!realised.ok) return err({ kind: "word", n, error: realised.error });
@@ -785,8 +813,17 @@ export const findHeads = (lang: CompiledLanguage, words: readonly PhraseWord[], 
   const takes = new Map<number, { head: number; rel: string; evidence: ReadonlySet<string>; given: ReadonlySet<string> }[]>();
   // Relations proven by a head's list alone (government by lexeme), which a stated word under that head contests.
   const byList = new Set<string>();
+  const isClitic = (w: PhraseWord): boolean => {
+    const base = baseOf(w);
+    const entry = base === undefined ? undefined : lang.lexemes.get(lexemeId(base.lexeme));
+    return entry?.pos === "PRON" && entry.on !== undefined;
+  };
+  // A word with a preposition of its own is no head's subject (es Daniel va a ir con él: él is con's, not va's).
+  const hasCase = new Set(words.flatMap((d) => (d.rel === "case" && d.head !== undefined ? [d.head] : [])));
   for (const [i, w] of words.entries()) {
-    if (w.head !== undefined || w.rel !== undefined || marksItself(w)) continue;
+    if (w.head !== undefined || w.rel !== undefined || hasCase.has(w.n) || marksItself(w)) continue;
+    // Nor is a pronoun that is a clitic (a lexeme with `on`) its verb's subject by agreement: es me baño, nos bañamos.
+    if (isClitic(w)) continue;
     const pos = posOf(w);
     const on = pos === undefined ? undefined : roles[pos]?.on;
     if (on === undefined) continue;

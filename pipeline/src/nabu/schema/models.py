@@ -788,6 +788,9 @@ type OutsideItem = Annotated[
 type Agree = Annotated[str, Field(pattern="^[A-Z][A-Za-z0-9]*(\\[[a-z0-9]+\\])?$")]
 
 
+type Fit = Annotated[str, Field(pattern="^[A-Z][A-Za-z0-9]*(\\[[a-z0-9]+\\])?$")]
+
+
 type Bring = Annotated[str, Field(pattern="^[A-Z][A-Za-z0-9]*(\\[[a-z0-9]+\\])?$")]
 
 
@@ -3477,6 +3480,15 @@ type ExemplarsExtraItem = Annotated[str, Field(min_length=1)]
 
 
 type Letter1 = Annotated[str, Field(min_length=1)]
+
+
+class NeverItem(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    word: Annotated[str, Field(min_length=1)]
+    next: Annotated[str, Field(min_length=1)]
 
 
 class BesideWord(BaseModel):
@@ -7663,6 +7675,7 @@ class OrItem(BaseModel):
     notSemantic: Slug | None = None
     as_: Annotated[UdFeatures | None, Field(alias="as")] = None
     listed: Literal["classifiers"] | None = None
+    fits: Annotated[list[Fit] | None, Field(min_length=1)] = None
     brings: Annotated[list[Bring] | None, Field(min_length=1)] = None
     marks: Marks | None = None
     marksOnly: MarksOnly | None = None
@@ -7782,6 +7795,13 @@ class MergeOn(BaseModel):
         Field(
             alias="as",
             description="In a phrase, values it has on this host (government: arb's owner is genitive; a plural that names no person takes a feminine singular adjective).",
+        ),
+    ] = None
+    fits: Annotated[
+        list[Fit] | None,
+        Field(
+            description="In a phrase, features of which the word's own value, where it has one, must be its host's: it is given none (es al and del, written with a masculine singular article: al parque, never al casa; a and en, which have no gender, say nothing of it).",
+            min_length=1,
         ),
     ] = None
     brings: Annotated[
@@ -8184,6 +8204,13 @@ class Writing(BaseModel):
         bool | None,
         Field(
             description="Whether a sentence's first word (and each after `. ? !`) is written with a capital where the profile states a case locale: false for an orthography that writes its sentences in lower case (sitelen Lasina). Absent: true."
+        ),
+    ] = None
+    never: Annotated[
+        list[NeverItem] | None,
+        Field(
+            description="Two words the orthography never writes side by side, each a pattern found in the written word: it writes something else there (es de el is del, a el is al). The composer makes no sentence that would (ADR 0171).",
+            min_length=1,
         ),
     ] = None
     space: Annotated[

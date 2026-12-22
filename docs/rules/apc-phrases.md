@@ -114,6 +114,24 @@ its lexemes apart by commas, the base marked *, then `>head:rel`).
 | cars, good: the feminine singular, as a plural that names no person may take | <bdi lang="apc-Arab" dir="rtl">سيارات منيحة</bdi> | **mni7** + fs |
 | the good cars, in the feminine singular | <bdi lang="apc-Arab" dir="rtl">السيارات المنيحة</bdi> | el + **mni7** + fs |
 
+## Prepositions and determiners
+
+A preposition (`case`) stands before its noun, which may be definite or not and does not change (Kline 2022, p. 50); so
+does a determiner (`det`). The article brings `Definite=Def` onto its noun from a word of its own (Arabizi el bet) as it
+does inside one word (البيت), and so does a preposition written with it (3al bet), whose token states `det` (#560).
+REVIEW.
+
+| | the phrase |
+|---|---|
+| a preposition before an indefinite noun | <bdi lang="apc-Arab" dir="rtl">ب بيت</bdi> |
+| before a definite noun | <bdi lang="apc-Arab" dir="rtl">مع البنت</bdi> |
+| before a name | <bdi lang="apc-Arab" dir="rtl">من بيروت</bdi> |
+| the article a word apart, on the noun and its adjective | <bdi lang="apc-Arab" dir="rtl">ال بيت ال كبير</bdi> |
+| a preposition written with the article | <bdi lang="apc-Arab" dir="rtl">عال بيت ال كبير</bdi> |
+| a determiner that brings no definiteness | <bdi lang="apc-Arab" dir="rtl">كل يوم</bdi> |
+| refused: a preposition after its noun | ✗ attach b (at before) |
+| refused: an attribute with the article, a word apart, after a noun without it | ✗ twice Definite (2, bet) |
+
 ## What the rules refuse
 
 | | |

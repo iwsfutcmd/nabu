@@ -18,9 +18,11 @@ from nabu.compose import (
     candidates,
     compose,
     plain_line,
+    refusals,
     respell,
     reverse_lines,
 )
+from nabu.heads import find
 from nabu.lexicon import load_language
 from nabu.schema.models import LexicalSwaps
 
@@ -45,6 +47,28 @@ def _chg(core_cli: CoreCli) -> dict[tuple[str, str], Composed]:
     )
     _CHG.update({(c.item, c.lexeme.removeprefix("lexeme:")): c for c in made})
     return _CHG
+
+
+_ES: list[Composed] = []
+
+
+def _es(core_cli: CoreCli) -> list[Composed]:
+    """es's sentences composed as its compile makes them, once a worker."""
+    if not _ES:
+        _diags, compiled = compiled_course(core_cli, "es")
+        assert compiled is not None and compiled.tokens is not None
+        _ES.extend(
+            compose(
+                compiled.tokens,
+                compiled.units,
+                compiled.lexicon,
+                "es-Latn/standard",
+                load_profiles(),
+                core_cli,
+                lexical=LexicalSwaps.model_validate({"pos": ["NOUN"], "each": 1}),
+            )
+        )
+    return _ES
 
 
 def test_a_subject_swapped_remakes_its_verb(core_cli: CoreCli) -> None:
@@ -545,3 +569,31 @@ def test_a_copied_word_does_not_keep_the_context_it_was_written_in(core_cli: Cor
         for c in u.composed or []
     }
     assert {"וָיוֹם", "אוֹר וָיוֹם", "עֶרֶב וָיוֹם"} <= shipped
+
+
+def test_a_line_with_a_preposition_is_composed(core_cli: CoreCli) -> None:
+    # es and apc (#560): a preposition is a word of the phrase (`rel: case`), so its line composes,
+    # but never into one the language does not write.
+    texts = {c.item: set[str]() for c in _es(core_cli)}
+    for c in _es(core_cli):
+        texts[c.item].add(c.text)
+    assert "Ellos vienen con nosotros." not in texts.get("s.u10.11", set())
+    assert "¿Ellos vienen con nosotros?" in texts["s.u10.11"]
+    # A pronoun after a preposition is no subject: Daniel va a ir con él al médico.
+    assert not any("van" in t for t in texts.get("s.u18.13", set()))
+    # A subject of two verbs, one of which says no person: Yo iría con ustedes, pero hoy trabajo.
+    assert not any(t.startswith("Ellos") for t in texts.get("s.u19.29", set()))
+    every = {t for ts in texts.values() for t in ts}
+    assert not any(" de el " in t or " a el " in t for t in every)
+    assert "Ese poema me llegó al presión, abuela." not in every
+
+
+def test_the_lines_core_refuses_are_reported(core_cli: CoreCli) -> None:
+    _diags, compiled = compiled_course(core_cli, "es")
+    assert compiled is not None and compiled.tokens is not None
+    forms = find(compiled.tokens, "es-Latn/standard", core_cli)
+    lines = refusals(compiled.tokens, forms, core_cli)
+    assert "passed over: core refuses them" in lines[0]
+    # Why, with where one stands (yo canto como él: como's `case` is no phrase role's).
+    assert any("attach case SCONJ" in x and "es/units/" in x for x in lines[1:])
+    assert not any("attach case ADP" in x for x in lines)

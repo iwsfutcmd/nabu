@@ -1,7 +1,10 @@
-# An orthography that loses nothing states its correspondences as an empty list. Not a real profile.
+# An orthography that loses nothing states its correspondences as an empty list; two words it never writes side by side. Not a real profile.
 id: tok-Latn/standard
 lang: tok-Latn
 segmentation: { content: whitespace, runtime: grapheme }
 normalize: [nfc]
 sound: { from: reading, scheme: lasina }
 correspondences: []
+writing:
+  never:
+    - { word: "^de$", next: "^el$" }

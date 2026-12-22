@@ -106,6 +106,17 @@
           "description": "Whether a sentence's first word (and each after `. ? !`) is written with a capital where the profile states a case locale: false for an orthography that writes its sentences in lower case (sitelen Lasina). Absent: true.",
           "type": "boolean"
         },
+        "never": {
+          "description": "Two words the orthography never writes side by side, each a pattern found in the written word: it writes something else there (es de el is del, a el is al). The composer makes no sentence that would (ADR 0171).",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["word", "next"],
+            "properties": { "word": { "type": "string", "minLength": 1 }, "next": { "type": "string", "minLength": 1 } }
+          }
+        },
         "space": {
           "description": "What stands between two words, and after a written mark, where the profile has no `wordMark`: the empty string for a script written without spaces (Han). Absent: a space.",
           "type": "string",

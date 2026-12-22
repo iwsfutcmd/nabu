@@ -32,7 +32,7 @@ from nabu.forms import Site, TokenReport, language_args
 from nabu.heads import FormHeads, find, word_of
 from nabu.notation import escape, segments, unbracketed
 from nabu.schema import OrthographyProfile
-from nabu.schema.models import BundleLexicon, BundleUnit, LexicalSwaps
+from nabu.schema.models import BundleLexicon, BundleUnit, LexicalSwaps, Writing
 from nabu.schemes import schemes
 
 #: The kinds of swap (the bundle's `swap.kind`).
@@ -234,6 +234,24 @@ def respell(text: str, surfaces: Sequence[str], words: Mapping[int, str | None])
         else:
             out = ["".join(out).rstrip()]
     return "".join(out) + text[at:]
+
+
+def _never_written(
+    writing: Writing, surfaces: Sequence[str], put: Mapping[int, str | None], text: str
+) -> bool:
+    """Whether `text` writes side by side two words its orthography never does (`writing.never`:
+    es de el), one of them put in (`put`, by word number)."""
+    words = [put.get(k, x) for k, x in enumerate(surfaces, 1)]
+    return any(
+        a is not None
+        and b is not None
+        and (k in put or k + 1 in put)
+        and f"{a} {b}" in text
+        and any(
+            sandhi.matches(x.word, a) and sandhi.matches(x.next, b) for x in writing.never or []
+        )
+        for k, (a, b) in enumerate(pairwise(words), 1)
+    )
 
 
 def phrase_words(f: FormHeads) -> list[dict[str, Any]]:
@@ -1176,6 +1194,8 @@ def compose(
         text = respell("".join(t for _, t in texts[f.item]), surfaces, put)
         if text is None:
             continue
+        if writing is not None and _never_written(writing, surfaces, put, text):
+            continue
         unvaried = (
             respell("".join(t for _, t in texts[f.item]), surfaces, {**put, **plain})
             if plain
@@ -1271,6 +1291,48 @@ def format_report(composed: Sequence[Composed]) -> list[str]:
         readings = " ".join(r for t in c.changed for r in t.readings.values())
         lines.append(f"{c.file}:{c.line}: {c.item} {was} → {short}: {c.text} {readings}{lack}")
         lines.extend(f"    also {v}" for v in c.variants)
+    return lines
+
+
+def refusals(report: TokenReport, forms: Sequence[FormHeads], cli: CoreCli) -> list[str]:
+    """How many of the course's sentences core refuses to realise as they are written, and why:
+    nothing is swapped in one (#560). By reason (core's error, the relation or feature it names,
+    and the word's part of speech), the most frequent first, each with where one stands."""
+    pos = {str(x.id): str(x.pos) for x in report.lang.lexicon.lexemes if x.pos is not None}
+    whole = [f for f in forms if f.error is None]
+    made = cli.batch(
+        [
+            {
+                "op": "realise-phrase",
+                **language_args(report.lang),
+                "words": phrase_words(f),
+                "spellings": False,
+            }
+            for f in whole
+        ]
+    )
+    found: dict[str, list[FormHeads]] = {}
+    for f in forms:
+        if f.error is not None:
+            found.setdefault(f"heads: {f.error}", []).append(f)
+    for f, result in zip(whole, made, strict=True):
+        if result["ok"]:
+            continue
+        error = result["error"]
+        inner = error.get("error", error)
+        lexeme = inner.get("lexeme")
+        names = [
+            str(inner["kind"]),
+            str(inner.get("rel") or inner.get("feature") or " ".join(inner.get("missing") or [])),
+            pos.get(_id(str(lexeme)), "") if lexeme is not None else "",
+        ]
+        found.setdefault(" ".join(x for x in names if x), []).append(f)
+    refused = sum(len(v) for v in found.values())
+    lines = [f"{refused} of {len(forms)} sentences and story lines passed over: core refuses them"]
+    for why, where in sorted(found.items(), key=lambda x: (-len(x[1]), x[0])):
+        one = where[0]
+        said = " ".join(one.surfaces)
+        lines.append(f"  {len(where)} {why}: {one.file}:{one.line}: {one.item} {said}")
     return lines
 
 

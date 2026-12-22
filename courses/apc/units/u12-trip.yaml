@@ -701,13 +701,13 @@ sentences:
   forms:
     apc-Arab/standard:
       text: أنا تعبان، ما رح اطلع الليلة.
-      tokens: [{surface: أنا, lexeme: ana}, {surface: تعبان, lexemes: [{lexeme: ta3ban, base: true}, {lexeme: ms}]}, {surface: ما, lexeme: ma}, {surface: رح, lexeme: ra7.fut}, {surface: اطلع, lexemes: [{lexeme: sub}, {lexeme: impf-1sg}, {lexeme: tele3, base: true}]}, {surface: الليلة, lexemes: [{lexeme: el, surface: ال, n: 6, head: 7, rel: det}, {lexeme: lele, surface: ليلة, base: true, n: 7}, {lexeme: sg}]}]
+      tokens: [{surface: أنا, lexeme: ana, n: 1, head: 2, rel: nsubj}, {surface: تعبان, lexemes: [{lexeme: ta3ban, base: true, n: 2}, {lexeme: ms}]}, {surface: ما, lexeme: ma}, {surface: رح, lexeme: ra7.fut}, {surface: اطلع, lexemes: [{lexeme: sub}, {lexeme: impf-1sg}, {lexeme: tele3, base: true}]}, {surface: الليلة, lexemes: [{lexeme: el, surface: ال, n: 6, head: 7, rel: det}, {lexeme: lele, surface: ليلة, base: true, n: 7}, {lexeme: sg}]}]
       reverse: |-
         [أنا] تعبان ما (رح|لح) اطلع الليلة
         أنا تعبان ما بطلع الليلة
     apc-Latn/arabizi:
       text: ana ta3ban, ma ra7 etla3 el lele.
-      tokens: [{surface: ana, lexeme: ana}, {surface: ta3ban, lexemes: [{lexeme: ta3ban, base: true}, {lexeme: ms}]}, {surface: ma, lexeme: ma}, {surface: ra7, lexeme: ra7.fut}, {surface: etla3, lexemes: [{lexeme: sub}, {lexeme: impf-1sg}, {lexeme: tele3, base: true}]}, {surface: el, lexeme: el, n: 6, head: 7, rel: det}, {surface: lele, lexemes: [{lexeme: lele, base: true, n: 7}, {lexeme: sg}]}]
+      tokens: [{surface: ana, lexeme: ana, n: 1, head: 2, rel: nsubj}, {surface: ta3ban, lexemes: [{lexeme: ta3ban, base: true, n: 2}, {lexeme: ms}]}, {surface: ma, lexeme: ma}, {surface: ra7, lexeme: ra7.fut}, {surface: etla3, lexemes: [{lexeme: sub}, {lexeme: impf-1sg}, {lexeme: tele3, base: true}]}, {surface: el, lexeme: el, n: 6, head: 7, rel: det}, {surface: lele, lexemes: [{lexeme: lele, base: true, n: 7}, {lexeme: sg}]}]
       reverse: |-
         [ana] (ta3ban|ta3ben|t3ban) ma (ra7|la7|rah) (etla3|itla3|otla3) (el|l|il) (lele|leile|leyle)
         ana ta3ban ma betla3 el lele
