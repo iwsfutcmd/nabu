@@ -11404,7 +11404,75 @@
      "unsettled": []
     }
    },
-   "note": "s.u02.9: two nominatives beside byť: the one before it is described."
+   "note": "s.u02.9: two nominatives beside byť: the name is described."
+  },
+  {
+   "id": "find-heads/sk/name-after-byť",
+   "op": "find-heads",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:brat",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:byť",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:3sg"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:rudo",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "found": [
+      {
+       "n": 1,
+       "head": 2,
+       "rel": "xcomp"
+      },
+      {
+       "n": 3,
+       "head": 2,
+       "rel": "nsubj"
+      }
+     ],
+     "unsettled": []
+    }
+   },
+   "note": "name-after-byť: the name after the verb (Brat je Rudo): still the one described."
   },
   {
    "id": "find-heads/sk/s.u18.3",

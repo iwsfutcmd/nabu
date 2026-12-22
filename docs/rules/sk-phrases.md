@@ -251,8 +251,8 @@ the word decides: its person and number, never one its part of speech brings of 
 pronoun subject is found; a demonstrative, an adjective or a preposition is not (agreement proves no head), and a sentence
 that needs one states it. A subject two verbs would take (*My ideme na vandrovku; poď, budeme traja*) is stated on its
 token in the source (`n`, `head`, `rel`), to the first verb; so is a particle's word (*ani ja*). Of two nominatives
-beside byť the one before it is described, the subject, and the one after it said of it (*Marta je Poľka*), by the role
-each slot of byť's frame plays (language.yaml `roles`, ADR 0190); two joined or compared stay unsettled. Each row is a
+on either side of byť a name is described, the subject, else the first, and the other is said of it (*Marta je Poľka*;
+language.yaml `predication`, ADR 0190); two joined or compared stay unsettled. Each row is a
 course sentence's tokens.
 
 | sentence | the words | found | unsettled |
@@ -260,7 +260,8 @@ course sentence's tokens.
 | s.u01.15: the verb's ending marks its subject | <bdi lang="sk">ja sa volám Dominik</bdi> | 1 → 3 nsubj |  |
 | s.cf04.1: a regular verb | <bdi lang="sk">ja čítam</bdi> | 1 → 2 nsubj |  |
 | s.u02.11: a subject two verbs could take: unsettled | <bdi lang="sk">rozumiem ja nehovorím</bdi> | none | 2: 1 nsubj or 3 nsubj |
-| s.u02.9: two nominatives beside byť: the one before it is described | <bdi lang="sk">Marta je Poľka</bdi> | 1 → 2 nsubj, 3 → 2 xcomp |  |
+| s.u02.9: two nominatives beside byť: the name is described | <bdi lang="sk">Marta je Poľka</bdi> | 1 → 2 nsubj, 3 → 2 xcomp |  |
+| name-after-byť: the name after the verb (Brat je Rudo): still the one described | <bdi lang="sk">brat je Rudo</bdi> | 1 → 2 xcomp, 3 → 2 nsubj |  |
 | s.u18.3: one compared, after než: unsettled | <bdi lang="sk">Liam je než Samko</bdi> | none | 1: 2 nsubj; 4: 2 nsubj |
 
 ## Left out
