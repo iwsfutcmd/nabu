@@ -9,7 +9,7 @@ title:
 cefr: A2
 nodes:
 - {id: hbo.u12.hear-o-israel, kind: lesson, introduces: ['lexeme:sfx-1cp']}
-- {id: hbo.u12.with-all-your-heart, kind: lesson, introduces: ['lexeme:levav', 'lexeme:nefesh', 'lexeme:meod']}
+- {id: hbo.u12.with-all-your-heart, kind: lesson, introduces: ['lexeme:levav', 'lexeme:nefesh', 'lexeme:meod', 'lexeme:koach']}
 - {id: hbo.u12.these-words, kind: lesson, introduces: ['lexeme:shinnen']}
 - {id: hbo.u12.sitting-and-walking, kind: lesson, introduces: ['lexeme:yashav', 'lexeme:derekh', 'lexeme:shakhav']}
 - {id: hbo.u12.story, kind: story}
@@ -951,6 +951,95 @@ sentences:
     en: There is no way.
   provenance:
     author: llm:claude@hbo-gates-v3
+    status: draft
+- id: s.12.72
+  node: hbo.u12.with-all-your-heart
+  forms:
+    hbo-Hebr/tiberian:
+      text: כֹּחַ יְהוָה גָּדוֹל׃
+      tokens: [{surface: כֹּחַ, lexemes: [{lexeme: koach, base: true}, {lexeme: sg}, {lexeme: cons}], readings: {tiberian: kōaḥ}}, {surface: יְהוָה, lexeme: yhwh, readings: {tiberian: ʾăḏōnāy}}, {surface: גָּדוֹל,
+          lexemes: [{lexeme: gadol, base: true}, {lexeme: ms}], readings: {tiberian: gāḏôl}}]
+      reverse: |-
+        כח יהוה גדול
+        גדול כח יהוה
+  translations:
+    en: The LORD's strength is great.
+  provenance:
+    author: llm:claude@hbo-second-words-v7
+    status: draft
+- id: s.12.73
+  node: hbo.u12.with-all-your-heart
+  forms:
+    hbo-Hebr/tiberian:
+      text: כֹּחוֹ גָּדוֹל מְאֹד׃
+      tokens: [{surface: כֹּחוֹ, lexemes: [{lexeme: koach, surface: כֹּח, base: true}, {lexeme: sg}, {lexeme: sfx-3ms, surface: וֹ}], readings: {tiberian: kōḥô}}, {surface: גָּדוֹל, lexemes: [{lexeme: gadol,
+              base: true}, {lexeme: ms}], readings: {tiberian: gāḏôl}}, {surface: מְאֹד, lexeme: meod, readings: {tiberian: məʾōḏ}}]
+      reverse: |-
+        כחו גדול מאד
+        גדול מאד כחו
+        גדול כחו מאד
+  translations:
+    en: His strength is very great.
+  provenance:
+    author: llm:claude@hbo-second-words-v7
+    status: draft
+- id: s.12.74
+  node: hbo.u12.sitting-and-walking
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: כֹּחֲךָ גָּדוֹל׃
+      tokens: [{surface: כֹּחֲךָ, lexemes: [{lexeme: koach, surface: כֹּחֲ, base: true}, {lexeme: sg}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: kōḥăḵā}}, {surface: גָּדוֹל, lexemes: [{lexeme: gadol,
+              base: true}, {lexeme: ms}], readings: {tiberian: gāḏôl}}]
+      reverse: |-
+        כחך גדול
+        גדול כחך
+  translations:
+    en: Your strength is great.
+  provenance:
+    author: llm:claude@hbo-gates-v9
+    status: draft
+- id: s.12.75
+  node: hbo.u12.sitting-and-walking
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: כֹּחֲךָ טוֹב׃
+      tokens: [{surface: כֹּחֲךָ, lexemes: [{lexeme: koach, surface: כֹּחֲ, base: true}, {lexeme: sg}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: kōḥăḵā}}, {surface: טוֹב, lexemes: [{lexeme: tov,
+              base: true}, {lexeme: ms}], readings: {tiberian: ṭôḇ}}]
+      reverse: |-
+        כחך טוב
+        טוב כחך
+  translations:
+    en: Your strength is good.
+  provenance:
+    author: llm:claude@hbo-gates-v9
+    status: draft
+- id: s.12.76
+  node: hbo.u12.sitting-and-walking
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: כֹּחֲךָ גָּדוֹל מְאֹד׃
+      tokens: [{surface: כֹּחֲךָ, lexemes: [{lexeme: koach, surface: כֹּחֲ, base: true}, {lexeme: sg}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: kōḥăḵā}}, {surface: גָּדוֹל, lexemes: [{lexeme: gadol,
+              base: true}, {lexeme: ms}], readings: {tiberian: gāḏôl}}, {surface: מְאֹד, lexeme: meod, readings: {tiberian: məʾōḏ}}]
+      reverse: |-
+        כחך גדול מאד
+        גדול מאד כחך
+        גדול כחך מאד
+  translations:
+    en: Your strength is very great.
+  provenance:
+    author: llm:claude@hbo-gates-v9
     status: draft
 stories:
 - id: hbo.story.hear-o-israel

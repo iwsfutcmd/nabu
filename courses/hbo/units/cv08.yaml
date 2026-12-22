@@ -51,6 +51,9 @@ nodes:
   - lexeme:nicham
   - lexeme:laqach
   - lexeme:raah.evil
+  - lexeme:aher
+  - lexeme:adamdam
+  - lexeme:koach
 - id: hbo.cv08.story
   kind: story
 sentences:
@@ -2088,6 +2091,239 @@ sentences:
     en: He killed him.
   provenance:
     author: llm:claude@hbo-gates-v8
+    status: draft
+- id: s.cv08.144
+  node: hbo.cv08.second-words
+  forms:
+    hbo-Hebr/tiberian:
+      text: אֲדַמְדֶּמֶת הָאֲדָמָה׃
+      tokens: [{surface: אֲדַמְדֶּמֶת, lexemes: [{lexeme: adamdam, surface: אֲדַמְדֶּמֶ, base: true}, {lexeme: fs, surface: ת}], readings: {tiberian: ʾăḏamdémeṯ}}, {surface: הָאֲדָמָה, lexemes: [{lexeme: ha,
+              surface: הָ}, {lexeme: adamah, surface: אֲדָמָה, base: true}, {lexeme: sg}], readings: {tiberian: hāʾăḏāmâ}}]
+      reverse: |-
+        האדמה אדמדמת
+        אדמדמת האדמה
+  translations:
+    en: The ground is reddish.
+  provenance:
+    author: llm:claude@hbo-second-words-v7
+    status: draft
+- id: s.cv08.145
+  node: hbo.cv08.second-words
+  forms:
+    hbo-Hebr/tiberian:
+      text: הַכַּד הָאֲדַמְדֶּמֶת טוֹבָה׃
+      tokens: [{surface: הַכַּד, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: kad, surface: כַּד, base: true}, {lexeme: sg}], readings: {tiberian: hakkaḏ}}, {surface: הָאֲדַמְדֶּמֶת, lexemes: [{lexeme: ha,
+              surface: הָ}, {lexeme: adamdam, surface: אֲדַמְדֶּמֶ, base: true}, {lexeme: fs, surface: ת}], readings: {tiberian: hāʾăḏamdémeṯ}}, {surface: טוֹבָה, lexemes: [{lexeme: tov, base: true}, {
+              lexeme: fs}], readings: {tiberian: ṭôḇâ}}]
+      reverse: |-
+        הכד האדמדמת טובה
+        טובה הכד האדמדמת
+  translations:
+    en: The reddish jar is good.
+  provenance:
+    author: llm:claude@hbo-second-words-v7
+    status: draft
+- id: s.cv08.146
+  node: hbo.cv08.second-words
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֵּה אִישׁ אַחֵר׃
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: אִישׁ, lexemes: [{lexeme: ish, base: true}, {lexeme: sg}], readings: {tiberian: ʾîš}}, {surface: אַחֵר, lexemes: [
+            {lexeme: aher, base: true}, {lexeme: ms}], readings: {tiberian: ʾaḥēr}}]
+      reverse: הנה איש אחר
+  translations:
+    en: Here is another man.
+  provenance:
+    author: llm:claude@hbo-second-words-v7
+    status: draft
+- id: s.cv08.147
+  node: hbo.cv08.second-words
+  forms:
+    hbo-Hebr/tiberian:
+      text: הָאִישׁ הָאַחֵר בַּשָּׂדֶה׃
+      tokens: [{surface: הָאִישׁ, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ish, surface: אִישׁ, base: true}, {lexeme: sg}], readings: {tiberian: hāʾîš}}, {surface: הָאַחֵר, lexemes: [{lexeme: ha, surface: הָ},
+            {lexeme: aher, surface: אַחֵר, base: true}, {lexeme: ms}], readings: {tiberian: hāʾaḥēr}}, {surface: בַּשָּׂדֶה, lexemes: [{lexeme: be, surface: בַּ}, {lexeme: ha, surface: ''}, {lexeme: sadeh,
+              surface: שָּׂדֶה, base: true}, {lexeme: sg}], readings: {tiberian: baśśāḏeh}}]
+      reverse: |-
+        האיש האחר בשדה
+        בשדה האיש האחר
+  translations:
+    en: The other man is in the field.
+  provenance:
+    author: llm:claude@hbo-second-words-v7
+    status: draft
+- id: s.cv08.148
+  node: hbo.cv08.second-words
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: רוּחֲךָ טוֹבָה׃
+      tokens: [{surface: רוּחֲךָ, lexemes: [{lexeme: ruach, surface: רוּחֲ, base: true}, {lexeme: sg}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: rûḥăḵā}}, {surface: טוֹבָה, lexemes: [{lexeme: tov,
+              base: true}, {lexeme: fs}], readings: {tiberian: ṭôḇâ}}]
+      reverse: |-
+        רוחך טובה
+        טובה רוחך
+  translations:
+    en: Your spirit is good.
+  provenance:
+    author: llm:claude@hbo-second-words-v7
+    status: draft
+- id: s.cv08.149
+  node: hbo.cv08.second-words
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: רֵעֲךָ בַּבַּיִת׃
+      tokens: [{surface: רֵעֲךָ, lexemes: [{lexeme: rea, surface: רֵעֲ, base: true}, {lexeme: sg}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: rēʿăḵā}}, {surface: בַּבַּיִת, lexemes: [{lexeme: be,
+              surface: בַּ}, {lexeme: ha, surface: ''}, {lexeme: bayit, surface: בַּיִת, base: true}, {lexeme: sg}], readings: {tiberian: babbáyiṯ}}]
+      reverse: |-
+        רעך בבית
+        בבית רעך
+  translations:
+    en: Your neighbour is in the house.
+  provenance:
+    author: llm:claude@hbo-second-words-v7
+    status: draft
+- id: s.cv08.150
+  node: hbo.cv08.second-words
+  forms:
+    hbo-Hebr/tiberian:
+      text: כֹּחַ יְהוָה גָּדוֹל׃
+      tokens: [{surface: כֹּחַ, lexemes: [{lexeme: koach, base: true}, {lexeme: sg}, {lexeme: cons}], readings: {tiberian: kōaḥ}}, {surface: יְהוָה, lexeme: yhwh, readings: {tiberian: ʾăḏōnāy}}, {surface: גָּדוֹל,
+          lexemes: [{lexeme: gadol, base: true}, {lexeme: ms}], readings: {tiberian: gāḏôl}}]
+      reverse: |-
+        כח יהוה גדול
+        גדול כח יהוה
+  translations:
+    en: The LORD's strength is great.
+  provenance:
+    author: llm:claude@hbo-second-words-v7
+    status: draft
+- id: s.cv08.151
+  node: hbo.cv08.second-words
+  forms:
+    hbo-Hebr/tiberian:
+      text: כֹּחוֹ גָּדוֹל׃
+      tokens: [{surface: כֹּחוֹ, lexemes: [{lexeme: koach, surface: כֹּח, base: true}, {lexeme: sg}, {lexeme: sfx-3ms, surface: וֹ}], readings: {tiberian: kōḥô}}, {surface: גָּדוֹל, lexemes: [{lexeme: gadol,
+              base: true}, {lexeme: ms}], readings: {tiberian: gāḏôl}}]
+      reverse: |-
+        כחו גדול
+        גדול כחו
+  translations:
+    en: His strength is great.
+  provenance:
+    author: llm:claude@hbo-second-words-v7
+    status: draft
+- id: s.cv08.152
+  node: hbo.cv08.second-words
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הָאִשָּׁה הָאַחֶרֶת בַּבַּיִת׃
+      tokens: [{surface: הָאִשָּׁה, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ishah, surface: אִשָּׁה, base: true}, {lexeme: sg}], readings: {tiberian: hāʾiššâ}}, {surface: הָאַחֶרֶת, lexemes: [{lexeme: ha,
+              surface: הָ}, {lexeme: aher, surface: אַחֶרֶת, base: true}, {lexeme: fs}], readings: {tiberian: hāʾaḥéreṯ}}, {surface: בַּבַּיִת, lexemes: [{lexeme: be, surface: בַּ}, {lexeme: ha, surface: ''},
+            {lexeme: bayit, surface: בַּיִת, base: true}, {lexeme: sg}], readings: {tiberian: babbáyiṯ}}]
+      reverse: |-
+        האשה האחרת בבית
+        בבית האשה האחרת
+  translations:
+    en: The other woman is in the house.
+  provenance:
+    author: llm:claude@hbo-gates-v9
+    status: draft
+- id: s.cv08.153
+  node: hbo.cv08.second-words
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הָאִשָּׁה הָאַחֶרֶת טוֹבָה׃
+      tokens: [{surface: הָאִשָּׁה, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ishah, surface: אִשָּׁה, base: true}, {lexeme: sg}], readings: {tiberian: hāʾiššâ}}, {surface: הָאַחֶרֶת, lexemes: [{lexeme: ha,
+              surface: הָ}, {lexeme: aher, surface: אַחֶרֶת, base: true}, {lexeme: fs}], readings: {tiberian: hāʾaḥéreṯ}}, {surface: טוֹבָה, lexemes: [{lexeme: tov, base: true}, {lexeme: fs}], readings: {
+            tiberian: ṭôḇâ}}]
+      reverse: |-
+        האשה האחרת טובה
+        טובה האשה האחרת
+  translations:
+    en: The other woman is good.
+  provenance:
+    author: llm:claude@hbo-gates-v9
+    status: draft
+- id: s.cv08.154
+  node: hbo.cv08.second-words
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: אִשָּׁה אַחֶרֶת בַּשָּׂדֶה׃
+      tokens: [{surface: אִשָּׁה, lexemes: [{lexeme: ishah, base: true}, {lexeme: sg}], readings: {tiberian: ʾiššâ}}, {surface: אַחֶרֶת, lexemes: [{lexeme: aher, surface: אַחֶרֶ, base: true}, {lexeme: fs,
+              surface: ת}], readings: {tiberian: ʾaḥéreṯ}}, {surface: בַּשָּׂדֶה, lexemes: [{lexeme: be, surface: בַּ}, {lexeme: ha, surface: ''}, {lexeme: sadeh, surface: שָּׂדֶה, base: true}, {lexeme: sg}],
+          readings: {tiberian: baśśāḏeh}}]
+      reverse: |-
+        אשה אחרת בשדה
+        בשדה אשה אחרת
+  translations:
+    en: Another woman is in the field.
+  provenance:
+    author: llm:claude@hbo-gates-v9
+    status: draft
+- id: s.cv08.155
+  node: hbo.cv08.second-words
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: אִשָּׁה אַחֶרֶת בַּבַּיִת׃
+      tokens: [{surface: אִשָּׁה, lexemes: [{lexeme: ishah, base: true}, {lexeme: sg}], readings: {tiberian: ʾiššâ}}, {surface: אַחֶרֶת, lexemes: [{lexeme: aher, surface: אַחֶרֶ, base: true}, {lexeme: fs,
+              surface: ת}], readings: {tiberian: ʾaḥéreṯ}}, {surface: בַּבַּיִת, lexemes: [{lexeme: be, surface: בַּ}, {lexeme: ha, surface: ''}, {lexeme: bayit, surface: בַּיִת, base: true}, {lexeme: sg}],
+          readings: {tiberian: babbáyiṯ}}]
+      reverse: |-
+        אשה אחרת בבית
+        בבית אשה אחרת
+  translations:
+    en: Another woman is in the house.
+  provenance:
+    author: llm:claude@hbo-gates-v9
+    status: draft
+- id: s.cv08.156
+  node: hbo.cv08.second-words
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: כֹּחֲךָ כַּמֶּלֶךְ׃
+      tokens: [{surface: כֹּחֲךָ, lexemes: [{lexeme: koach, surface: כֹּחֲ, base: true}, {lexeme: sg}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: kōḥăḵā}}, {surface: כַּמֶּלֶךְ, lexemes: [{lexeme: ke,
+              surface: כַּ}, {lexeme: ha}, {lexeme: melekh, surface: מֶּלֶךְ, base: true}, {lexeme: sg}], readings: {tiberian: kamméleḵ}}]
+      reverse: |-
+        כחך כמלך
+        כחך ככח המלך
+  translations:
+    en: Your strength is like the king's.
+  provenance:
+    author: llm:claude@hbo-gates-v9
+    status: draft
+- id: s.cv08.157
+  node: hbo.cv08.second-words
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: כֹּחֲךָ כְּכֹחַ הַמֶּלֶךְ׃
+      tokens: [{surface: כֹּחֲךָ, lexemes: [{lexeme: koach, surface: כֹּחֲ, base: true}, {lexeme: sg}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: kōḥăḵā}}, {surface: כְּכֹחַ, lexemes: [{lexeme: ke,
+              surface: כְּ}, {lexeme: koach, surface: כֹחַ, base: true}, {lexeme: sg}, {lexeme: cons}], readings: {tiberian: kəḵōaḥ}}, {surface: הַמֶּלֶךְ, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: melekh,
+              surface: מֶּלֶךְ, base: true}, {lexeme: sg}], readings: {tiberian: hamméleḵ}}]
+      reverse: |-
+        כחך ככח המלך
+        כחך כמלך
+  translations:
+    en: Your strength is like the king's strength.
+  provenance:
+    author: llm:claude@hbo-gates-v9
     status: draft
 stories:
 - id: hbo.story.cv08

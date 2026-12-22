@@ -213,7 +213,7 @@ rules:
   branches: {helping-vowel: {en: "in the ending for 'you' (a woman)"}}
 - id: 'rule:hbo-hataf'
   name: {en: "a guttural that closes a syllable"}
-  branches: {guttural: {en: "after a tsere"}}
+  branches: {guttural: {en: "before -ḵā, -ḵem"}}
 - id: 'rule:hbo-heavy-suffix'
   name: {en: "a verb's last syllable before -ḵā"}
   branches: {segol: {en: "after a tsere"}, guttural: {en: "before a guttural"}}
@@ -354,6 +354,8 @@ notation:
     # A segol or patah (a segolate's vowels).
     SP: "[{\u05B6} {\u05B6\u05BC} {\u05B6\u05C1} {\u05B6\u05C2} {\u05B6\u05BC\u05C1} {\u05B6\u05BC\u05C2} {\u05B7} {\u05B7\u05BC} {\u05B7\u05C1} {\u05B7\u05C2} {\u05B7\u05BC\u05C1} {\u05B7\u05BC\u05C2}]"
     QAM: "[{\u05B8} {\u05B8\u05BC} {\u05B8\u05C1} {\u05B8\u05C2} {\u05B8\u05BC\u05C1} {\u05B8\u05BC\u05C2}]"
+    # A tsere or qamets (the long i and a that the segolate feminine ending makes segol).
+    TQ: "[{\u05B5} {\u05B5\u05BC} {\u05B5\u05C1} {\u05B5\u05C2} {\u05B5\u05BC\u05C1} {\u05B5\u05BC\u05C2} {\u05B8} {\u05B8\u05BC} {\u05B8\u05C1} {\u05B8\u05C2} {\u05B8\u05BC\u05C1} {\u05B8\u05BC\u05C2}]"
     HOL: "[{\u05B9} {\u05B9\u05BC} {\u05B9\u05C1} {\u05B9\u05C2} {\u05B9\u05BC\u05C1} {\u05B9\u05BC\u05C2}]"
     QIB: "[{\u05BB} {\u05BB\u05BC} {\u05BB\u05C1} {\u05BB\u05C2} {\u05BB\u05BC\u05C1} {\u05BB\u05BC\u05C2}]"
     FULL: "[{\u05B4} {\u05B4\u05BC} {\u05B4\u05C1} {\u05B4\u05C2} {\u05B4\u05BC\u05C1} {\u05B4\u05BC\u05C2} {\u05B5} {\u05B5\u05BC} {\u05B5\u05C1} {\u05B5\u05C2} {\u05B5\u05BC\u05C1} {\u05B5\u05BC\u05C2} {\u05B6} {\u05B6\u05BC} {\u05B6\u05C1} {\u05B6\u05C2} {\u05B6\u05BC\u05C1} {\u05B6\u05BC\u05C2} {\u05B7} {\u05B7\u05BC} {\u05B7\u05C1} {\u05B7\u05C2} {\u05B7\u05BC\u05C1} {\u05B7\u05BC\u05C2} {\u05B8} {\u05B8\u05BC} {\u05B8\u05C1} {\u05B8\u05C2} {\u05B8\u05BC\u05C1} {\u05B8\u05BC\u05C2} {\u05B9} {\u05B9\u05BC} {\u05B9\u05C1} {\u05B9\u05C2} {\u05B9\u05BC\u05C1} {\u05B9\u05BC\u05C2} {\u05BB} {\u05BB\u05BC} {\u05BB\u05C1} {\u05BB\u05C2} {\u05BB\u05BC\u05C1} {\u05BB\u05BC\u05C2}]"
@@ -874,15 +876,17 @@ phonology:
 # The numeral two, dual of itself, as a noun (שְׁנֵיהֶם: JM § 100c), its stress mark on the patah.
 - {id: 'rule:hbo-plural-suffix', branch: dual, when: {pos: NUM}, find: "{L}{PATS}י{HIR}ם{ANYV}+", to: "{L}{ANYV}+"}
 # An adjective whose feminine is -eṯ (class fem-et: הָאַחֶ֫רֶת, 1 Kgs 3:22) makes a segolate of its last syllable, its tsere
-# segol and stressed, as the participle's יֹשֶׁ֫בֶת does (JM § 89).
-- {id: 'rule:hbo-segolate', branch: feminine, when: {class: fem-et}, find: "{L}{TSE}{L}{SEG}+ת", to: "{L}\u05B6\u05AB{L}{SEG}+ת"}
+# (אַחֵר) or qamets (אֲדַמְדָּם, אֲדַמְדֶּ֫מֶת, Lv 13:24) segol and stressed, as the participle's יֹשֶׁ֫בֶת does: one ending, of the
+# nouns with a short a and with a short i (JM § 89g). REVIEW.
+- {id: 'rule:hbo-segolate', branch: feminine, when: {class: fem-et}, find: "{L}{TQ}{L}{SEG}+ת", to: "{L}\u05B6\u05AB{L}{SEG}+ת"}
 # A diphthong contracts before an ending too (בֵּיתוֹ, בֵּיתְךָ, עֵינַיִם: JM § 96Af), the stress taken off for the stress
 # rule; a short tsere (class short-tsere) is a shewa (בְּנִי, שְׁמוֹ). REVIEW.
 - {id: 'rule:hbo-diphthong', branch: suffix, when: {pos: NOUN, class: diphthong, feats: {Number: 'Sing,Dual'}}, find: "{L}{PAT}י{HIR}", before: "{L}*+", to: "{L}\u05B5י", unstress: true}
 - {id: 'rule:hbo-diphthong', branch: suffix, when: {pos: NOUN, class: diphthong, feats: {Number: 'Sing,Dual'}}, find: "{L}{QAM}ו{SEG}", before: "{L}*+", to: "{L}∅ו\u05B9", unstress: true}
 - {id: 'rule:hbo-short-tsere', branch: suffix, when: {pos: NOUN, class: short-tsere, feats: {Number: Sing}}, find: "{L}{TSE}", before: "{L}*+", to: "{L}\u05B0", unstress: true}
-# A guttural's vocal shewa, after a long vowel, is hataf patah (רֵעֲךָ: JM § 21). REVIEW.
-- {id: 'rule:hbo-hataf', branch: guttural, when: {pos: NOUN}, find: "{G}{SHVND}+", after: ".{TSE}", to: "{G}\u05B2+"}
+# A noun's last guttural has hataf patah, never a bare shewa, before -ḵā, -ḵem (רֵעֲךָ, רוּחֲךָ, זַרְעֲךָ), whatever vowel is
+# before it: its syllable is unstressed (JM §§ 21f, 22a-b). The Codex has no bare shewa there. REVIEW.
+- {id: 'rule:hbo-hataf', branch: guttural, when: {pos: NOUN}, find: "{G}{SHVND}+", to: "{G}\u05B2+"}
 # A segolate before an ending (JM §§ 88C, 96A; Lambdin § 74): its stem CaCC (CiCC: segolate-i), a guttural's shewa
 # hataf patah; in the plural CəCāC (a guttural's shewa hataf patah); the stress taken off for the stress rule. REVIEW.
 - {id: 'rule:hbo-segolate', branch: singular, when: {pos: NOUN, class: segolate, feats: {Number: 'Sing,Dual'}}, find: "{L}{SP}{G}{SP}", before: "{L}*+", to: "{L}\u05B7{G}\u05B2", unstress: true}

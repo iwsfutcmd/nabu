@@ -128,9 +128,6 @@ EXPECTED_WARNINGS = {
         ("gate.missing", "lexeme:pl|after.class=plural-only (main)"),
         ("gate.missing", "lexeme:pl|after.class=plural-ot (closed-first)"),
         ("gate.missing", "lexeme:sfx-1cp|else (closed-first)"),
-        # The suffix -î's bare yod is written on הִנְנִי alone (#242).
-        ("gate.missing", "lexeme:sfx-1cs|else (closed-first)"),
-        ("gate.missing", "lexeme:sfx-1cs|else (main)"),
         ("gate.missing", "lexeme:sfx-1cs|form=נִ֤י (closed-first)"),
         (
             "gate.missing",
