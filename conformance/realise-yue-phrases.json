@@ -2612,6 +2612,41 @@
    "note": "書 呢,*本>1:clf: word."
   },
   {
+   "id": "frame-roles/yue/食",
+   "op": "frame-roles",
+   "args": {
+    "lang": "yue",
+    "lexeme": "lexeme:食"
+   },
+   "expected": [
+    {
+     "rel": "nsubj",
+     "role": "agent"
+    },
+    {
+     "rel": "obj",
+     "role": "patient"
+    }
+   ],
+   "note": "a transitive verb: who does it, and what it is done to."
+  },
+  {
+   "id": "frame-roles/yue/落",
+   "op": "frame-roles",
+   "args": {
+    "lang": "yue",
+    "lexeme": "lexeme:落"
+   },
+   "expected": [
+    {
+     "rel": "obj",
+     "role": "theme",
+     "derived": "patient"
+    }
+   ],
+   "note": "an override: rain is not acted on, it falls."
+  },
+  {
    "id": "find-heads/yue/this-book",
    "op": "find-heads",
    "args": {

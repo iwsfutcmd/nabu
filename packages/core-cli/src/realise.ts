@@ -11,7 +11,7 @@
  */
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { atomInventory, compileLanguage, findHeads, paradigm, realise, phraseVariants, putsAt, realisePhrase, realiseToken, stressFromEnd, swapsAt, tokenHosts, type CompiledLanguage, type PhraseWord, type WrittenLexeme } from "@nabu/core/lexicon";
+import { atomInventory, compileLanguage, findHeads, frameRoles, paradigm, realise, phraseVariants, putsAt, realisePhrase, realiseToken, stressFromEnd, swapsAt, tokenHosts, type CompiledLanguage, type PhraseWord, type WrittenLexeme } from "@nabu/core/lexicon";
 import type { LanguageDeclaration, Lexicon, UdFeatures } from "@nabu/schema";
 import { Ajv2020, type ValidateFunction } from "ajv/dist/2020.js";
 import { parse } from "yaml";
@@ -164,6 +164,13 @@ export const REALISE_OPS: Readonly<Record<string, (args: Args) => unknown>> = {
   "realise-phrase": (a) => realisePhrase(languageOf(a), phraseWords(a), a["blocking"] === false ? { blocking: false } : {}),
   /** The heads of a phrase's words that state none (`words` as realise-phrase's), found by the merge: each word attached where the two merged are what is written and the head marks it; the rest unsettled. `spellings: false` as realise-token's. */
   "find-heads": (a) => findHeads(languageOf(a), phraseWords(a), options(a)),
+  /** The role each slot of a lexeme's frame plays (`lexeme`; ADR 0190), by the language's `roles` or the slot's own, in the frame's order. */
+  "frame-roles": (a) => {
+    const lang = languageOf(a);
+    const lexeme = lang.lexemes.get(lexemeArg(a));
+    if (lexeme === undefined) throw new Error(`no lexeme ${lexemeArg(a)}`);
+    return frameRoles(lang.declared, lexeme, a["written"] === undefined ? undefined : feats(a["written"], "written"));
+  },
   /** Each lexeme put in word `n`'s place that differs from its base only in what its head marks (`words` with their relations, as realise-phrase's), with the phrase the merge then makes. */
   "phrase-swaps": (a) => {
     if (typeof a["n"] !== "number") throw new Error('"n" must be a word\'s n');

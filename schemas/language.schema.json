@@ -121,6 +121,12 @@
         "properties": { "gloss": { "description": "What the class holds, by support language.", "type": "object", "minProperties": 1, "additionalProperties": { "type": "string", "minLength": 1 } } }
       }
     },
+    "roles": {
+      "description": "The role each slot of a frame plays unless the slot states its own (ADR 0190; core `frameRoles`): the first rule that fits gives it. REVIEW.",
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/RoleRule" }
+    },
     "closed": {
       "title": "ClosedClasses",
       "description": "Which lexemes are closed-class (ADR 0162): those of these parts of speech, every bound lexeme (`realises`), and those named in `also` (copulas, have, modals, light verbs, pronominal adverbs: the owner's choice per language), less those in `except`. A closed-first track teaches them before its vocabulary phase.",
@@ -216,6 +222,40 @@
     }
   },
   "$defs": {
+    "RoleRule": {
+      "title": "RoleRule",
+      "description": "One rule of a language's `roles` (ADR 0190): a slot by `rel` that meets every condition plays `role`.",
+      "type": "object",
+      "required": ["rel", "role"],
+      "additionalProperties": false,
+      "properties": {
+        "rel": { "description": "The slot's relation.", "$ref": "common.schema.json#/$defs/UdRelation" },
+        "pos": { "description": "The head's parts of speech; absent, any.", "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "common.schema.json#/$defs/PartOfSpeech" } },
+        "with": { "description": "Other relations the head's frame has slots for (nsubj with obj: a transitive's subject).", "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "common.schema.json#/$defs/UdRelation" } },
+        "as": { "description": "Values the slot governs (its `as`: a dative subject).", "$ref": "common.schema.json#/$defs/UdFeatures" },
+        "has": { "description": "Values the head has as written (Voice Pass: the subject is the patient). Never met where only the lexeme is known.", "$ref": "common.schema.json#/$defs/UdFeatures" },
+        "role": { "$ref": "common.schema.json#/$defs/ThetaRole" },
+        "prefer": {
+          "description": "Of several words that could each stand in the slot, which does (the owner on #472: roles dictate what is the subject): each test in turn, the first that exactly one of them meets. The one left over takes the head's other slot it fits; where none decides, or it fits none, both stay unsettled and the sentence states them.",
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/RolePreference" }
+        }
+      }
+    },
+    "RolePreference": {
+      "title": "RolePreference",
+      "description": "One test of a role rule's `prefer`: `before`, the one standing before the head where the other stands after it (Marta je Poľka); `pos`, one of these parts of speech (a name over a common noun); `with`, one with a word before it merging onto it by this relation (det: the noun with the article, grc).",
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 1,
+      "additionalProperties": false,
+      "properties": {
+        "before": { "const": true },
+        "pos": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "common.schema.json#/$defs/PartOfSpeech" } },
+        "with": { "$ref": "common.schema.json#/$defs/UdRelation" }
+      }
+    },
     "Notation": {
       "title": "Notation",
       "description": "How the language writes a lexical form (ADR 0145; docs/lexical-forms/<lang>.md): the signs for its vowels, its long vowels and no vowel, the marks a letter carries in the order the notation names them, and the named sets a profile's `spell` refers to as {name}. Read by @nabu/core (`compileSpeller`); never shipped in a bundle.",

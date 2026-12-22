@@ -165,9 +165,11 @@ relation of its part of speech's `on` only where the two, merged, are what the s
 the word decides: its person and number. So a pronoun subject is found; an article, an adjective or a preposition is not
 (agreement proves no head), and a sentence that needs one states it. A noun's case and number come in one lexeme
 (nom.sg); a value no host marks onto a noun is its own, so a noun subject is found like a pronoun (#249). Of two
-nominatives beside one verb (ὁ Ἀσκληπιὸς θεός ἐστιν, a subject and its predicate) neither is proven, and both stay
-unsettled, unless the verb marks more of one (a pronoun's person beside a noun's number) or one's case is its alone (a
-neuter's dir.sg is Acc,Nom,Voc). A subject two verbs would take (ἐγὼ δέ, ὥσπερ οὖν οὐκ οἶδα, οὐδὲ
+nominatives beside one verb neither is proven, and both stay unsettled, unless the verb marks more of one (a pronoun's
+person beside a noun's number) or one's case is its alone (a neuter's dir.sg is Acc,Nom,Voc). Beside εἰμί the noun with
+the article is described, the subject, and the other said of it (ὁ Ἀσκληπιὸς θεός ἐστιν), else a name beside a common
+noun (Ξανθίππη μήτηρ ἐστίν), by the role each slot of εἰμί's frame plays (language.yaml `roles`, ADR 0190); where that is
+wrong (Ξανθίππη ἡ Σωκράτους γυνή ἐστιν, a name and an article) the source states both. A subject two verbs would take (ἐγὼ δέ, ὥσπερ οὖν οὐκ οἶδα, οὐδὲ
 οἴομαι) is stated on its token in the source (`n`, `head`, `rel`), to the main clause's verb. Each row is a course
 sentence's tokens.
 
@@ -177,7 +179,10 @@ sentence's tokens.
 | s.01.22: a pronoun subject before its verb | <bdi lang="grc">ἐγώ εἰμί</bdi> | 1 → 2 nsubj |  |
 | s.10.27: a subject two verbs would take: unsettled | <bdi lang="grc">ἐγώ δέ ὥσπερ οὖν οὐ οἶδα οὐδέ οἴομαι</bdi> | none | 1: 6 nsubj or 8 nsubj |
 | s.02.20: a noun subject, its case and number in one lexeme | `ho,masc,nom.sg *pater,nom.sg *hyios,acc.sg *echo,pres,3sg` | 2 → 4 nsubj |  |
-| s.08.28: two nominatives beside one verb: unsettled | `ho,masc,nom.sg *asklepios,nom.sg *theos,nom.sg *eimi,pres,3sg` | none | 2: 4 nsubj; 3: 4 nsubj |
+| s.08.28: two nominatives beside εἰμί: the one with the article is described | `ho,masc,nom.sg *asklepios,nom.sg *theos,nom.sg *eimi,pres,3sg` | 2 → 4 nsubj, 3 → 4 xcomp |  |
+| s.02.11: two nominatives with no article: the name is described | <bdi lang="grc">Ξανθίππη μήτηρ ἐστίν</bdi> | 1 → 3 nsubj, 2 → 3 xcomp |  |
+| s.01.44: two joined by a conjunction: unsettled | <bdi lang="grc">ἡμέρα ἐστίν ἤ νύξ</bdi> | none | 1: 2 nsubj; 4: 2 nsubj |
+| s.10.285: a neuter plural fits both slots of εἰμί and agrees in neither: no predicate | `ho,neut,dir.pl *oikidion,dir.pl entautha *eimi,pres,3sg` | none |  |
 | s.10.43: a nominative beside a neuter's Acc,Nom,Voc: the nominative alone is the subject | `ho,fem,nom.sg *meter,nom.sg ho,neut,dir.sg *paidion,dir.sg *thelazo,aor,3sg` | 2 → 5 nsubj |  |
 
 ## Left out, and left unmarked

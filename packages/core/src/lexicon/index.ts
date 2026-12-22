@@ -4,3 +4,4 @@ export { allomorphAtom, allomorphPattern, atomInventory, compileLanguage, type C
 export { clausesOf, findHeads, frameFindings, phraseVariants, putsAt, realisePhrase, swapsAt, type Derived, type FoundHead, type FrameFinding, type FrameSlot, type HeadSearch, type PhraseError, type PhraseRealisedWord, type PhraseSwap, type PhraseVariant, type PhraseWord, type UnsettledHead } from "./phrase.ts";
 export { glossLabel, type Labelled, type UnlabelledValue } from "./gloss-label.ts";
 export { segmentSpelling } from "./segment.ts";
+export { frameRoles, type RoleRule, type SlotRole, type ThetaRole } from "./roles.ts";
