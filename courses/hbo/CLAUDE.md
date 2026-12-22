@@ -109,3 +109,5 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lex
   even where its form is the absolute (קוֹל יְהוָה), or a swap puts an absolute in its place.
 - Composed sentences (issue #65): `composed: true`, nouns swapped. The rules make no tiberian reading, so only words the
   course writes stand in them (with its readings); a sentence needing another is not composed.
+  Of the pointing variations, only the spirant and the dagesh conjunctive are the word before's choice (`beside` in the
+  profile, REVIEW); וָ is the word's own stress's, so a word the course writes with it (וָיוֹם) is copied so (#461).

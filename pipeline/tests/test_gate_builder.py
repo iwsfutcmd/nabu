@@ -245,6 +245,12 @@ def test_hbo_doubles_the_letter_after_mah_but_leaves_other_edges_to_the_course(
         written("ishah+sg yom+sg")
         == "\u05d0\u05b4\u05e9\u05b8\u05bc\u05c1\u05d4 \u05d9\u05d5\u05b9\u05dd\u05c3"
     )
+    # A word the course writes with a qamets under its vav (laylah wayom) keeps it after
+    # another word: its own stress chooses it, no word beside it (#461).
+    assert (
+        written("or+sg yom+sg+we")
+        == "\u05d0\u05d5\u05b9\u05e8 \u05d5\u05b8\u05d9\u05d5\u05b9\u05dd\u05c3"
+    )
 
 
 def test_hbo_reverse_is_the_text_s_letters_and_a_bound_reading_follows_the_maqaf(

@@ -17,7 +17,6 @@ from nabu.compose import (
     beside_ids,
     candidates,
     compose,
-    edge_ids,
     plain_line,
     respell,
     reverse_lines,
@@ -341,10 +340,11 @@ def test_a_word_beside_a_changed_one_is_written_as_the_course_writes_them() -> N
 
 
 def test_a_pointed_course_reads_beside_from_its_vocalization_layer() -> None:
-    # hbo spells its words in its vocalized layer (`pointed`): the spirant after a vowel, the
-    # conjunctive dagesh and וָ are chosen by the word before (#298); plene and defective are free.
+    # hbo spells its words in its vocalized layer (`pointed`): the spirant after a vowel and the
+    # conjunctive dagesh are chosen by the word before (#298); וָ is by the word's own stress (#461),
+    # and plene and defective are free.
     profile = load_profiles()["hbo-Hebr/tiberian"]
-    chosen = {"spirant", "dagesh-conjunctive", "waw-before-stress"}
+    chosen = {"spirant", "dagesh-conjunctive"}
     assert beside_ids(profile, "vocalized") == chosen
     assert beside_ids(profile) == set()
 
@@ -524,7 +524,6 @@ def test_a_copied_word_does_not_keep_the_context_it_was_written_in(core_cli: Cor
     assert compiled is not None and compiled.tokens is not None
     orth = "hbo-Hebr/tiberian"
     profiles = load_profiles()
-    assert {"spirant", "dagesh-conjunctive"} <= edge_ids(profiles[orth], "vocalized")
     made = compose(
         compiled.tokens,
         compiled.units,
@@ -538,3 +537,11 @@ def test_a_copied_word_does_not_keep_the_context_it_was_written_in(core_cli: Cor
     assert "גַּם אַתְּ בָאת׃" not in texts
     shem = {c.text for c in made if c.item == "s.cf05.6"}
     assert "שָׁמַעְתִּי אֶת־שְׁמֶךָ׃" not in shem
+    # #461: וָ is chosen by its word's own stress, not by the word before, so וָיוֹם, which the
+    # course writes after לַיְלָה alone, is put after another word too.
+    shipped = {
+        "".join(str(t.surface) for t in c.forms[orth].text.tokens)
+        for u in compiled.units
+        for c in u.composed or []
+    }
+    assert {"וָיוֹם", "אוֹר וָיוֹם", "עֶרֶב וָיוֹם"} <= shipped
