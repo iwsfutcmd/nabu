@@ -1,6 +1,7 @@
 # 0182. Feedback about the app or a course goes through the report intake
 
-- Status: Proposed
+- Status: Accepted (the owner, 2026-12-22,
+  [#552](https://github.com/iwsfutcmd/nabu/issues/552#issuecomment-7967359776): "Accept … 0182 …")
 - Date: 2026-12-20
 - Amends: [0055](0055-report-intake.md) (what the intake takes)
 - Issues: #430 (a general channel), from #176

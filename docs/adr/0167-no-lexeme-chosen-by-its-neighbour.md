@@ -1,6 +1,8 @@
 # 0167. No lexeme's form is chosen by its neighbour
 
-- Status: Proposed
+- Status: Accepted (the owner, 2026-12-22,
+  [#552](https://github.com/iwsfutcmd/nabu/issues/552#issuecomment-7967359776): "Accept … 0167 …"; "Accept, but make
+  sure that if endings change strictly due to phonology or phonotactics, they still belong to the same lexeme.")
 - Date: 2026-12-02
 - Builds on [0158](0158-morphology-is-merging-lexemes.md) (morphology is merging lexemes; the citation form is a
   named merge) and [0159](0159-learning-merged-lexemes.md) (lexemes only, each by contrast; a zero credited only

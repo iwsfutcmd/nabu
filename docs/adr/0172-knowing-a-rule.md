@@ -1,6 +1,8 @@
 # 0172. What is taught: knowing a rule, not a word's form
 
-- Status: Proposed (a first draft, the start of a longer project)
+- Status: Accepted (the owner, 2026-12-22,
+  [#552](https://github.com/iwsfutcmd/nabu/issues/552#issuecomment-7967359776): "Accept … 0172 …"). It is a first
+  draft, the start of a longer project.
 - Built (§8): step 1 (`nabu atoms`), steps 2 and 3 for chg (`rule:chg-linking-vowel`; every atom on two words of
   each track) and step 4 (atoms traced in core, `Realisation.allomorphs` and `Spelled.atoms`; each sentence's
   `atoms` in the bundles of the courses with gate sentences, chg and jv, format 15); of §2, the fold's `supplied`,

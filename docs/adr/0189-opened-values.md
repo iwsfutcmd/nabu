@@ -1,6 +1,8 @@
 # 0189. A value a dependent opens on its head (`opens`)
 
-- Status: Proposed
+- Status: Accepted (the owner, 2026-12-22,
+  [#552](https://github.com/iwsfutcmd/nabu/issues/552#issuecomment-7967359776): "Accept … 0189 …"; "Yep, we need to be
+  able to handle this kind of free variation, if it's grammatical in a language.")
 - Date: 2026-12-21
 - Amends: [0171](0171-composed-sentences.md) (accept sets by rule, core `phraseVariants`)
 - Amended: 2026-12-21 (#474, below)

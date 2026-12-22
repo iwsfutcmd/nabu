@@ -1,6 +1,7 @@
 # 0180. Placement by evidence: probes that cover and decide, a pass rule that discounts guessing, a search that places only what it saw
 
-- Status: Proposed
+- Status: Accepted (the owner, 2026-12-22,
+  [#552](https://github.com/iwsfutcmd/nabu/issues/552#issuecomment-7967359776): "Accept … 0180 …")
 - Date: 2026-12-19
 - Amends: [0077](0077-adaptive-placement.md) (its blocks of four, its pass rule and its search) and
   [0111](0111-placement-seeds-words.md) (what a placement seeds)

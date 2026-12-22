@@ -1,6 +1,8 @@
 # 0169. Marathi: the standard language in Devanagari, with a phonemic transcription as ruby
 
-- Status: Proposed
+- Status: Accepted (the owner, 2026-12-22,
+  [#552](https://github.com/iwsfutcmd/nabu/issues/552#issuecomment-7967359776): "Accept … 0169 …"; "Seems fine. For
+  the open question: check the refs.")
 - Date: 2026-12-03
 - The owner asked for "a full Marathi course. Two tracks, as is now standard", making do with the library and
   Claude's own knowledge.

@@ -1,6 +1,10 @@
 # 0176. A lexeme's stratum: which words a rule of borrowed grammar takes
 
-- Status: Proposed (nothing here is built)
+- Status: Accepted (the owner, 2026-12-22,
+  [#552](https://github.com/iwsfutcmd/nabu/issues/552#issuecomment-7967359776): "Accept … 0176 …"; "Good, but don't
+  worry about giving every N/Adj an origin. Let's go with a marked/unmarked approach, and rather than giving them an
+  origin, just have a mark for, e.g. ezafe-able (if it is indeed a class and not just a set of closed expressions)").
+  Nothing here is built.
 - Date: 2026-12-14
 - Builds on [0175](0175-speech-levels.md) (a lexical feature with `scopes`: a word is said where every lexeme it is
   made of is said, the merge refusing the rest), [0158](0158-morphology-is-merging-lexemes.md) (a bound lexeme says what

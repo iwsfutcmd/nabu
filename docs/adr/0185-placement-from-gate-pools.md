@@ -1,6 +1,8 @@
 # 0185. Placement probes from gate pools; a gate passed in placement is a gate pass
 
-- Status: Proposed
+- Status: Accepted (the owner, 2026-12-22,
+  [#552](https://github.com/iwsfutcmd/nabu/issues/552#issuecomment-7967359776): "Accept … 0185 …"; "Yes, placement
+  tests shouldn't really "count" in memory, other than determining placement.")
 - Date: 2026-12-20
 - Amends: [0077](0077-adaptive-placement.md) and [0180](0180-placement-by-evidence.md) (where a block's probes come
   from) and [0173](0173-the-gate.md) (what counts as a gate pass, and what uses a gate sentence up)

@@ -1,6 +1,7 @@
 # 0179. Chaghatay: the aorist's negative is the negative and the aorist; the collective -äw; andaq, näččä and munčä; the narrative's -tur
 
-- Status: Proposed
+- Status: Accepted (the owner, 2026-12-22,
+  [#552](https://github.com/iwsfutcmd/nabu/issues/552#issuecomment-7967359776): "Accept … 0179 …")
 - Date: 2026-12-18
 - Amends: [0128](0128-chaghatay.md) (its 2026-11-24 note: "The aorist's negative -mas stays one lexeme, `aor-neg`")
 - Builds on [0158](0158-morphology-is-merging-lexemes.md) (every value a word has is brought by one lexeme) and
