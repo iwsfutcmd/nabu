@@ -660,7 +660,7 @@ lexemes:
   - {spelled: {grc-Grek/polytonic: [εἴ]}}
 - id: lexeme:eimi
   pos: AUX
-  frame: {nsubj: {pos: [PRON, NOUN, PROPN], as: {Case: Nom}}, xcomp: {pos: [NOUN, PROPN], as: {Case: Nom}}}  # REVIEW (ADR 0190): who or what is described, and what is said of it
+  frame: {nsubj: {pos: [PRON, NOUN, PROPN], as: {Case: Nom}}, xcomp: {of: nsubj, pos: [NOUN, PROPN], as: {Case: Nom}}}  # REVIEW (ADR 0190): who or what is described, and what is said of it
   gloss: {en: to be}
   notes: {en: 'εἰμί I am, εἶ you are, ἐστί(ν) he, she, it is. εἰμί and ἐστί lean on the word before them (they are enclitics) and lose their own accent after many words: νύξ ἐστιν; after οὐκ it is ἔστιν.'}
   form: εἰμῐ́
@@ -896,7 +896,7 @@ lexemes:
   notes: {en: 'εἷς for a man or masculine word, μία feminine, ἕν neuter.'}
   form: εἷς
 - id: lexeme:hellen
-  pos: PROPN
+  pos: NOUN  # REVIEW: a common noun, one of a people (as sk Poľka), not one person's name (ADR 0190)
   feats: {Gender: Masc}
   classes: [third]
   gloss: {en: a Greek}

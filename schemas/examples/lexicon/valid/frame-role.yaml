@@ -1,4 +1,4 @@
-# A frame slot that overrides the role its language's roles give, and one that governs a case (ADR 0190).
+# A frame slot that overrides the role its language's roles give, and one that governs a case; a copula's predicate slot, said of its subject (ADR 0190).
 language: yue
 license: CC-BY-SA-4.0
 provenance: {author: 'human:fixture', status: draft}
@@ -7,3 +7,7 @@ lexemes:
     pos: VERB
     gloss: {en: 'to fall; to go down'}
     frame: {obj: {at: after, role: theme}, nsubj: {as: {Case: Nom}}}
+  - id: lexeme:係
+    pos: AUX
+    gloss: {en: to be}
+    frame: {nsubj: {}, xcomp: {of: nsubj}}

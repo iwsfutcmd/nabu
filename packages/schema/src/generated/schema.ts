@@ -374,7 +374,7 @@ export type Slug2 = string;
  */
 export type UdFeatures5 = Readonly<Record<string, string>>;
 /**
- * The part an argument plays in what its head says (ADR 0190): UD has no roles, so these are named as VerbNet names them, a small set. agent: who does it; patient: what it is done to or changes; theme: what moves, is somewhere, or is described; attribute: what is said of the theme (a predicate noun); experiencer: who feels, perceives or knows; stimulus: what is felt or perceived; recipient: who is given or told; beneficiary: for whom; instrument: with what; location: where; source: from where; goal: to where.
+ * The part an argument plays in what its head says (ADR 0190): UD has no roles, so these are named as VerbNet names them, a small set. agent: who does it; patient: what it is done to or changes; theme: what moves, is somewhere, or is described; experiencer: who feels, perceives or knows; stimulus: what is felt or perceived; recipient: who is given or told; beneficiary: for whom; instrument: with what; location: where; source: from where; goal: to where. A predicate noun plays none: it is what is said, not an argument.
  *
  * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
  * via the `definition` "ThetaRole".
@@ -383,7 +383,6 @@ export type ThetaRole =
   | "agent"
   | "patient"
   | "theme"
-  | "attribute"
   | "experiencer"
   | "stimulus"
   | "recipient"
@@ -579,7 +578,6 @@ export type ThetaRole1 =
   | "agent"
   | "patient"
   | "theme"
-  | "attribute"
   | "experiencer"
   | "stimulus"
   | "recipient"
@@ -1209,7 +1207,8 @@ export interface NabuSchemaIndex {
   readonly KeyboardLayout: KeyboardLayout;
   readonly LanguageDeclaration: LanguageDeclaration;
   readonly RoleRule: RoleRule;
-  readonly RolePreference: RolePreference;
+  readonly Predication: Predication;
+  readonly SubjectTest: SubjectTest;
   readonly Notation: Notation;
   readonly Prosody: Prosody;
   readonly LexicalStress: LexicalStress;
@@ -4537,6 +4536,10 @@ export interface FrameSlot {
    */
   readonly lacks?: readonly string[];
   readonly as?: UdFeatures13;
+  /**
+   * A Universal Dependencies relation, with its subtype where it has one: det, case, nsubj, obl, nmod:poss.
+   */
+  readonly of?: string;
   readonly role?: ThetaRole1;
   /**
    * The clause is ungrammatical without it (*The man sent.).
@@ -4658,6 +4661,7 @@ export interface LanguageDeclaration {
    * @minItems 1
    */
   readonly roles?: readonly RoleRule[];
+  readonly predication?: Predication;
   readonly closed?: ClosedClasses;
   /**
    * For each category, the cells shown after its lemma wherever a word is presented as itself, in order (docs/rules-design.md, stage 4; the owner's answer 1: an apc verb is cited by its he-past, the he-present beside it). The compiler lists each among the category's cells and spells it from the rules; a lexeme the rules give no form for there shows none.
@@ -4761,26 +4765,36 @@ export interface RoleRule {
   readonly as?: UdFeatures14;
   readonly has?: UdFeatures15;
   readonly role: ThetaRole;
-  /**
-   * Of several words that could each stand in the slot, which does (the owner on #472: roles dictate what is the subject): each test in turn, the first that exactly one of them meets. The one left over takes the head's other slot it fits; where none decides, or it fits none, both stay unsettled and the sentence states them.
-   *
-   * @minItems 1
-   */
-  readonly prefer?: readonly RolePreference[];
 }
 /**
- * One test of a role rule's `prefer`: `before`, the one standing before the head where the other stands after it (Marta je Poľka); `pos`, one of these parts of speech (a name over a common noun); `with`, one with a word before it merging onto it by this relation (det: the noun with the article, grc).
+ * Which of two nouns beside a head whose frame has a predicate's slot (`of`) is described, its subject, and which is said of it (ADR 0190; core `findHeads`): `subject`, tests in turn, the first that exactly one of the two meets where the other fits the predicate's slot; the more referential noun first (a name, then a definite noun), the order last. `across`: only two that stand on either side of the head (beside each other they may be a title and its name, or one noun explaining the other). Where no test decides, both stay unsettled and the sentence states them. REVIEW.
  *
  * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
- * via the `definition` "RolePreference".
+ * via the `definition` "Predication".
  */
-export interface RolePreference {
-  readonly before?: true;
+export interface Predication {
+  readonly across?: true;
+  /**
+   * @minItems 1
+   */
+  readonly subject: readonly SubjectTest[];
+}
+/**
+ * One test of `predication`: `pos`, a noun of one of these parts of speech (a name); `with`, one with a word before it that merges onto it by `rel` and has the values of `has` (its article: bar der, Definite=Def, never a); `before`, the one before the head where the other is after it.
+ *
+ * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
+ * via the `definition` "SubjectTest".
+ */
+export interface SubjectTest {
   /**
    * @minItems 1
    */
   readonly pos?: readonly PartOfSpeech[];
-  readonly with?: UdRelation;
+  readonly with?: {
+    readonly rel: UdRelation;
+    readonly has?: UdFeatures1;
+  };
+  readonly before?: true;
 }
 /**
  * Which lexemes are closed-class (ADR 0162): those of these parts of speech, every bound lexeme (`realises`), and those named in `also` (copulas, have, modals, light verbs, pronominal adverbs: the owner's choice per language), less those in `except`. A closed-first track teaches them before its vocabulary phase.

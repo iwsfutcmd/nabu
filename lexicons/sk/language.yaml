@@ -250,15 +250,15 @@ notation:
     CL2: "[nrlmvdp]"
     CS: "[szkhc]"
     NLR: "[bcčdďfghjkľmnňpqsštťvwxzž]"
-# The role each slot of a frame plays (ADR 0190), the first rule that fits; a slot's own `role` overrides it.
-# Of two nominatives beside byť, the one before it is described (Marta je Poľka). REVIEW.
+# The role each slot of a frame plays (ADR 0190), the first rule that fits; a slot's own `role` overrides it. REVIEW.
 roles:
-- {rel: nsubj, with: [xcomp], role: theme, prefer: [{before: true}]}
-- {rel: xcomp, role: attribute}
 - {rel: nsubj, with: [obj], role: agent}
 - {rel: obj, role: patient}
 - {rel: iobj, role: recipient}
 - {rel: nsubj, role: agent}
+# Which of two nominatives on either side of byť is described, its subject (ADR 0190): the one that refers more plainly,
+# a name, else the first. Slovak has no article to say which noun is definite. REVIEW.
+predication: {across: true, subject: [{pos: [PROPN]}, {before: true}]}
 # Merging across words (ADR 0158 carried to phrases; docs/rules/sk-phrases.md): what a word of each part of speech
 # does in its phrase. Every ruling REVIEW (drafted 2026-12-18, #85), from Mistrík (1988).
 phrase:

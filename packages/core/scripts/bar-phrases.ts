@@ -204,8 +204,9 @@ masculine noun), and a sentence that needs one states it. A subject two verbs wo
 Milch) is stated on its token in the source (\`n\`, \`head\`, \`rel\`), to the first verb. A noun's \`sg\` brings its number,
 which no host marks onto a noun: it is the noun's own, and a noun subject is found (#249). Of two nominatives beside one
 verb, the one the verb marks more of is its subject (Sie isch Giulia: the pronoun's person beside the name's number). Of two
-alike beside sein or hoaßn the one before it is described, the subject, and the one after it said of it (\`xcomp\`: Hannes
-isch mei Bruader), by the role each slot of the verb's frame plays (language.yaml \`roles\`, ADR 0190); two on one side
+alike on either side of sein or hoaßn, the one that refers more plainly is described, the subject, and the other said of it
+(\`xcomp\`; language.yaml \`predication\`, ADR 0190): a name (Hannes isch mei Bruader, Mei Bruader isch der Hannes: Hannes
+in both), else a noun with the definite article, else the first; beside hoaßn only a name is said. Two on one side
 (der Herr Gruber isch do) stay unsettled. Each row is a course sentence's tokens.
 
 | sentence | the words | found | unsettled |
@@ -216,8 +217,9 @@ const FOUND = [
   ["s.u02.4", "*sein,pres,2sg *du,nom va *brixn,sg,dat", "a subject after its verb, in a question"],
   ["s.u04.4", "*mir,nom *essn,pres,1pl *brot,sg,acc und *trinkn,pres,1pl *milch,sg,acc", "a subject before two verbs: unsettled"],
   ["s.u01.34", "*sie,nom *sein,pres,3sg *giulia,sg,nom", "a pronoun and a name beside sein: the pronoun's person proves it"],
-  ["s.u03.4", "*hannes,sg,nom *sein,pres,3sg *mei,ms,nom *bruader,sg,nom", "two nouns beside sein: the one before it is described"],
-  ["s.cv07.3", "*mei,fs,nom *freindin,sg,nom *hoaßn,pres,3sg *giulia,sg,nom", "who is called, and the name"],
+  ["s.u03.4", "*hannes,sg,nom *sein,pres,3sg *mei,ms,nom *bruader,sg,nom", "a name and a noun beside sein: the name is described"],
+  ["name-after-sein", "*mei,ms,nom *bruader,sg,nom *sein,pres,3sg *der,ms,nom *hannes,sg,nom", "the name after the verb (Mei Bruader isch der Hannes): still the one described"],
+  ["s.cv07.3", "*mei,fs,nom *freindin,sg,nom *hoaßn,pres,3sg *giulia,sg,nom", "who is called, and the name, which is the predicate of hoaßn wherever it stands"],
   ["s.cv01.13", "*der,ms,nom *herr,sg,nom *gruber,sg,nom *sein,pres,3sg do", "a title and a name on one side of sein: unsettled"],
 ] as const;
 for (const [id, spec, why] of FOUND) {
