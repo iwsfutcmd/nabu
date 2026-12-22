@@ -8,7 +8,7 @@ merges onto its head's phrase as a lexeme merges onto its word, by its part of s
   (the -l form) its gender and number: the verb takes them, by `mergeFor`, in place of the ending it was given. A noun or
   a name heads a third person's phrase (`realises: {Person: '3'}`). It stands before or after its verb, so its side is
   not stated. The personal pronouns store their person (ja, my 1; ty, vy 2; on, ona, ono 3), as fa's do. In the past
-  the auxiliary (bol som) is its own word, a clitic the tables leave out: the -l form alone shows the agreement.
+  a first or second person has its auxiliary (som, si, sme, ste), a word of its own that agrees with it (below).
 - In a copular sentence the subject depends on the copula (byť), whose ending says its person, where UD would hang it on
   the predicate: a departure, as fa's and bar's.
 - A demonstrative or possessive (`det`), an adjective (`amod`) and dva, tri, štyri (`nummod`) before their noun take
@@ -65,13 +65,13 @@ its lexemes apart by commas, the base marked *, then `>head:rel`).
 
 | subject | | the phrase | the verb |
 |---|---|---|---|
-| ja | I | <bdi lang="sk">ja robil</bdi> | **robiť** + pst.m |
-| ty | you (one, familiar) | <bdi lang="sk">ty robil</bdi> | **robiť** + pst.m |
+| ja | I | <bdi lang="sk">ja som robil</bdi> | **robiť** + pst.m |
+| ty | you (one, familiar) | <bdi lang="sk">ty si robil</bdi> | **robiť** + pst.m |
 | on | he | <bdi lang="sk">on robil</bdi> | **robiť** + pst.m |
 | ona | she | <bdi lang="sk">ona robila</bdi> | **robiť** + pst.f (in place of pst.m) |
 | ono | it | <bdi lang="sk">ono robilo</bdi> | **robiť** + pst.n (in place of pst.m) |
-| my | we | <bdi lang="sk">my robili</bdi> | **robiť** + pst.pl (in place of pst.m) |
-| vy | you (several, or polite) | <bdi lang="sk">vy robili</bdi> | **robiť** + pst.pl (in place of pst.m) |
+| my | we | <bdi lang="sk">my sme robili</bdi> | **robiť** + pst.pl (in place of pst.m) |
+| vy | you (several, or polite) | <bdi lang="sk">vy ste robili</bdi> | **robiť** + pst.pl (in place of pst.m) |
 | ony | they (women, or things) | <bdi lang="sk">ony robili</bdi> | **robiť** + pst.pl (in place of pst.m) |
 | oni | they (men, or people) | <bdi lang="sk">oni robili</bdi> | **robiť** + pst.pl (in place of pst.m) |
 | brat | the brother | <bdi lang="sk">brat robil</bdi> | **robiť** + pst.m |
@@ -84,13 +84,13 @@ its lexemes apart by commas, the base marked *, then `>head:rel`).
 
 | subject | | the phrase | the verb |
 |---|---|---|---|
-| ja | I | <bdi lang="sk">ja robila</bdi> | **robiť** + pst.f |
-| ty | you (one, familiar) | <bdi lang="sk">ty robila</bdi> | **robiť** + pst.f |
+| ja | I | <bdi lang="sk">ja som robila</bdi> | **robiť** + pst.f |
+| ty | you (one, familiar) | <bdi lang="sk">ty si robila</bdi> | **robiť** + pst.f |
 | on | he | <bdi lang="sk">on robil</bdi> | **robiť** + pst.m (in place of pst.f) |
 | ona | she | <bdi lang="sk">ona robila</bdi> | **robiť** + pst.f |
 | ono | it | <bdi lang="sk">ono robilo</bdi> | **robiť** + pst.n (in place of pst.f) |
-| my | we | <bdi lang="sk">my robili</bdi> | **robiť** + pst.pl (in place of pst.f) |
-| vy | you (several, or polite) | <bdi lang="sk">vy robili</bdi> | **robiť** + pst.pl (in place of pst.f) |
+| my | we | <bdi lang="sk">my sme robili</bdi> | **robiť** + pst.pl (in place of pst.f) |
+| vy | you (several, or polite) | <bdi lang="sk">vy ste robili</bdi> | **robiť** + pst.pl (in place of pst.f) |
 | ony | they (women, or things) | <bdi lang="sk">ony robili</bdi> | **robiť** + pst.pl (in place of pst.f) |
 | oni | they (men, or people) | <bdi lang="sk">oni robili</bdi> | **robiť** + pst.pl (in place of pst.f) |
 | brat | the brother | <bdi lang="sk">brat robil</bdi> | **robiť** + pst.m (in place of pst.f) |
@@ -218,6 +218,28 @@ number is taken away and found again (#318), but a group noun's is its own.
 | ja som brat: the noun takes the new subject's number | <bdi lang="sk">my sme bratia</bdi><br><bdi lang="sk">on je brat</bdi><br><bdi lang="sk">ona je brat</bdi><br><bdi lang="sk">ono je brat</bdi><br><bdi lang="sk">ty si brat</bdi><br><bdi lang="sk">vy ste bratia</bdi><br><bdi lang="sk">vy ste brat</bdi> (Polite=Form) |
 | ja som rodina: a group noun keeps its own | <bdi lang="sk">my sme rodina</bdi><br><bdi lang="sk">on je rodina</bdi><br><bdi lang="sk">ona je rodina</bdi><br><bdi lang="sk">ono je rodina</bdi><br><bdi lang="sk">ty si rodina</bdi><br><bdi lang="sk">vy ste rodina</bdi> |
 | ty si brat: vy remakes bratia, a polite vy keeps brat | <bdi lang="sk">ja som brat</bdi><br><bdi lang="sk">my sme bratia</bdi><br><bdi lang="sk">on je brat</bdi><br><bdi lang="sk">ona je brat</bdi><br><bdi lang="sk">ono je brat</bdi><br><bdi lang="sk">vy ste bratia</bdi><br><bdi lang="sk">vy ste brat</bdi> (Polite=Form) |
+
+## The past auxiliary
+
+A first or second person's past has its auxiliary (som, si, sme, ste), a third person's none (*ja som bola*, *ona bola*):
+the auxiliary's role reads its verb's tense and the subject's person (`controller: nsubj`), agrees with the subject, and is
+`required` there (ADR 0188, REVIEW). With no subject written it stands as its ending says (*bola som*).
+
+| what | the phrase |
+|---|---|
+| the first person with its auxiliary | <bdi lang="sk">ja som bola</bdi> |
+| no subject written: the auxiliary says it | <bdi lang="sk">bola som</bdi> |
+| a third person, none | <bdi lang="sk">ona bola</bdi> |
+| a name, none | <bdi lang="sk">Lucka čítala</bdi> |
+| someone addressed is no subject | <bdi lang="sk">Lucka si bola</bdi> |
+| refused: a first person without it | ✗ required |
+| refused: a third person with one | ✗ attach byť |
+| refused: another person's | ✗ twice Person (2sg, byť) |
+
+| sentence | the swaps |
+|---|---|
+| ja som bola: the auxiliary is the new subject's; never a third person's | <bdi lang="sk">my sme boli</bdi><br><bdi lang="sk">ty si bola</bdi><br><bdi lang="sk">vy ste boli</bdi> |
+| ona bola: only a third person, which has none | <bdi lang="sk">on bol</bdi><br><bdi lang="sk">ono bolo</bdi> |
 
 ## Heads found by the merge
 

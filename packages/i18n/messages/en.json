@@ -5066,6 +5066,10 @@
       "message": "Not complete yet: the word, or the phrase it merges onto, still lacks a value.",
       "description": "Debug mode, the phrase explorer: a word or its host's phrase still needs a value some lexeme must bring (its missing features follow, as code)."
     },
+    "rules.phrase.error.required": {
+      "message": "It needs another word that depends on it, by this relation.",
+      "description": "Debug mode, the phrase explorer: a word that must have a dependent of a certain kind has none, such as a Slovak past tense whose subject is I or you, without its auxiliary (the relation follows, as code)."
+    },
     "rules.phrase.error.no-merge": {
       "message": "No set of lexemes brings the values this word must have.",
       "description": "Debug mode, the phrase explorer: the merge found no lexemes that give the word the values its head gives it."
