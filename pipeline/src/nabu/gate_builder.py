@@ -1284,10 +1284,11 @@ class Words:
         was = t.by_orth[orth]
         if t.copied.get(orth) and not by:
             # As the course writes it, read as its sentence reads it (`in_context`): already so, or
-            # a way core's spellings of the word alone do not have (hbo's et bound by a maqaf).
+            # a way no neighbour chooses (`beside`), the course's own: free (hbo's וָיוֹם, #461),
+            # or one core's spellings of the word alone do not have (hbo's et bound by a maqaf).
             spelled = t.spellings.get(orth) or {}
             others = cast(list[dict[str, Any]], spelled.get("alternatives") or [])
-            ways = {_nfc(str(x["spelling"])) for x in [spelled, *others] if x}
+            ways = {_nfc(str(x["spelling"])) for x in others if ids & set(x["by"])}
             now = _nfc(str(was["surface"]))
             if now == _nfc(surface) or now not in ways:
                 return

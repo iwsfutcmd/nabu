@@ -494,25 +494,6 @@ def beside_settled(profile: OrthographyProfile | None, layer: str | None = None)
     return bool(stated) and beside_ids(profile, layer) <= stated
 
 
-def edge_ids(profile: OrthographyProfile | None, layer: str | None = None) -> set[str]:
-    """The ids of the spelling alternatives a rule takes at a word's edge (`at`: start or end), in
-    the profile's `spell` or its layer's: the word beside chooses them (hbo's spirant after a
-    word ending in a vowel, the dagesh conjunctive), so a word written so in one sentence is not
-    written so in another place on that account (#292)."""
-    if profile is None:
-        return set()
-    spell: Any = profile.spell
-    if layer is not None:
-        spell = next((a.spell for a in profile.annotations or [] if str(a.id) == layer), None)
-    if spell is None:
-        return set()
-    out: set[str] = set()
-    for rule in cast(list[Any], spell.rules):
-        if rule.at is not None:
-            out.update(str(a.id) for a in cast(list[Any], rule.alternatives or []))
-    return out
-
-
 def course_pairs(
     texts: Mapping[str, Sequence[tuple[str, str]]],
 ) -> set[tuple[str | None, str | None]]:
@@ -750,8 +731,6 @@ def compose(
     layer = (pointed or {}).get(orth)
     beside: set[str] = beside_ids(profiles.get(orth), layer) if spells_orth else set()
     pairs: set[tuple[str | None, str | None]] = course_pairs(texts) if beside else set()
-    edge: set[str] = edge_ids(profiles.get(orth), layer) if spells_orth else set()
-    edge_pairs = pairs if pairs or not edge else course_pairs(texts)
     # Where the profile says which variation a word takes beside its neighbours (`writing.beside`:
     # grc's sandhi, sk's v/vo), the changed words and the words beside them are written by it, as
     # the gate builder writes them (#338); `beside_choice` (the course's own pairs) where it does
@@ -1056,27 +1035,6 @@ def compose(
                     ]
             readings = {latin[lat]: str(next(spelled)["spelling"]) for lat in latin}
             writes = course.get(written_key(w["lexemes"], str(w["realisation"]["form"])))
-            if writes and edge and surface is not None:
-                # A way the course wrote for its neighbour there (an alternative at the word's
-                # edge: hbo's בָאת after a vowel) is the way here only where the course writes it
-                # after what stands before it here; else core's spelling, or another way the
-                # course writes (#292).
-                alternatives = cast(list[dict[str, Any]], got["alternatives"])
-                edged = {str(x["spelling"]) for x in alternatives if _by(edge, x)} - {surface}
-                order = _stream(texts[f.item], len(f.sites)) or []
-                at = order.index(int(w["n"])) if int(w["n"]) in order else -1
-                ahead = order[at - 1] if at > 0 else None
-                prev = f.sites[ahead - 1].surface if isinstance(ahead, int) else ahead
-                writes = (
-                    Counter(
-                        {
-                            x: c
-                            for x, c in writes.items()
-                            if x[0] not in edged or (prev, x[0]) in edge_pairs
-                        }
-                    )
-                    or None
-                )
             k = int(w["n"])
             replaced_site = f.sites[k - 1]
             old = replaced_site.surface
