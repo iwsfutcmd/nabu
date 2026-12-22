@@ -402,6 +402,7 @@ two shewas at a word's start are hireq and a silent shewa, a hataf before a shew
 - **doubling** (עַם, אֵם, כַּד, הַר): a geminate root's last letter doubles before an ending, a tsere before it hireq,
   and a guttural or resh, never doubled, lengthens the vowel before it (עַמִּי, אִמּוֹ, כַּדָּהּ, הָרִים: §§ 20, 98d). The
   article before an unstressed הָ is הֶ (הֶהָרִים), before a stressed one הָ (הָהָר, הָהָרָה).
+  בַּת is of it too, with a stored stem בִּת before every suffix (בִּתִּי, בִּתְּךָ, בִּתּוֹ: § 98, no. 5; #242, REVIEW).
 - **qamets-kept** (was `geminate`; רָעָה): a qamets reduction leaves, of a geminate root (רָעָתָם: §§ 96, 98). יוֹם and
   בֵּן left the class on 2026-12-19 (issue #241): their plurals' qamets is pretonic before the light suffixes
   (יָמֶיךָ, בָּנֶיךָ) and reduces in the construct and before the heavy ones (יְמֵי, בְּנֵיהֶם).
