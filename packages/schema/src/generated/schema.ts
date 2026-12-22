@@ -3087,6 +3087,10 @@ export interface MergeOn {
     /**
      * @minItems 1
      */
+    readonly fits?: readonly string[];
+    /**
+     * @minItems 1
+     */
     readonly brings?: readonly string[];
     readonly marks?: Marks;
     readonly marksOnly?: MarksOnly;
@@ -3120,6 +3124,12 @@ export interface MergeOn {
    */
   readonly listed?: "classifiers";
   readonly as?: UdFeatures5;
+  /**
+   * In a phrase, features of which the word's own value, where it has one, must be its host's: it is given none (es al and del, written with a masculine singular article: al parque, never al casa; a and en, which have no gender, say nothing of it).
+   *
+   * @minItems 1
+   */
+  readonly fits?: readonly string[];
   /**
    * Features whose value it brings onto its host's phrase, its own phrase's value (a word) or its own (a lexeme): arb's owner, word or pronoun suffix, brings its definiteness onto the construct. What a phrase is brought stands outside its head word's own value.
    *
@@ -7642,6 +7652,15 @@ export interface Writing {
    * Whether a sentence's first word (and each after `. ? !`) is written with a capital where the profile states a case locale: false for an orthography that writes its sentences in lower case (sitelen Lasina). Absent: true.
    */
   readonly capitalise?: boolean;
+  /**
+   * Two words the orthography never writes side by side, each a pattern found in the written word: it writes something else there (es de el is del, a el is al). The composer makes no sentence that would (ADR 0171).
+   *
+   * @minItems 1
+   */
+  readonly never?: readonly {
+    readonly word: string;
+    readonly next: string;
+  }[];
   /**
    * What stands between two words, and after a written mark, where the profile has no `wordMark`: the empty string for a script written without spaces (Han). Absent: a space.
    */

@@ -157,8 +157,8 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo quiero que ella venga.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: que, lexeme: que}, {surface: ella, lexeme: ella}, {surface: venga,
-          lexemes: [{lexeme: venir, base: true}, {lexeme: subj}, {lexeme: sg.verb}]}]
+      tokens: [{surface: Yo, lexeme: yo, n: 1, head: 2, rel: nsubj}, {surface: quiero, lexemes: [{lexeme: querer, base: true, n: 2}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: que, lexeme: que}, {surface: ella, lexeme: ella, n: 4, head: 5, rel: nsubj}, {surface: venga,
+          lexemes: [{lexeme: venir, base: true, n: 5}, {lexeme: subj}, {lexeme: sg.verb}]}]
       reverse: '[Yo] quiero que ella venga'
   translations:
     en: I want her to come.

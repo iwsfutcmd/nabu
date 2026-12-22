@@ -318,7 +318,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Mis hermanos y yo nos bañábamos en el río.
-      tokens: [{surface: Mis, lexemes: [{lexeme: mi, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: hermanos, lexemes: [{lexeme: hermano, base: true, n: 2}, {lexeme: masc}, {lexeme: pl}]}, {surface: y, lexeme: y}, {surface: yo, lexeme: yo}, {surface: nos, lexeme: nos, feats: {Number: Plur}}, {surface: bañábamos, lexemes: [{lexeme: bañarse, base: true}, {lexeme: impf}, {lexeme: 1pl}]}, {surface: en, lexeme: en, n: 7, head: 9, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true, n: 8, head: 9, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: río, lexemes: [{lexeme: río, base: true, n: 9}, {lexeme: sg}]}]
+      tokens: [{surface: Mis, lexemes: [{lexeme: mi, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: hermanos, lexemes: [{lexeme: hermano, base: true, n: 2}, {lexeme: masc}, {lexeme: pl}]}, {surface: y, lexeme: y}, {surface: yo, lexeme: yo}, {surface: nos, lexeme: nos, feats: {Number: Plur}, n: 5, head: 6, rel: 'expl:pv'}, {surface: bañábamos, lexemes: [{lexeme: bañarse, base: true, n: 6}, {lexeme: impf}, {lexeme: 1pl}]}, {surface: en, lexeme: en, n: 7, head: 9, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true, n: 8, head: 9, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: río, lexemes: [{lexeme: río, base: true, n: 9}, {lexeme: sg}]}]
       reverse: |-
         Mis hermanos y yo nos bañábamos en el río
         Mis hermanos y yo nadábamos en el río.
@@ -440,7 +440,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Nos acostábamos con las gallinas, muy temprano.
-      tokens: [{surface: Nos, lexeme: nos, feats: {Number: Plur}}, {surface: acostábamos, lexemes: [{lexeme: acostarse, base: true}, {lexeme: impf}, {lexeme: 1pl}]}, {surface: con, lexeme: con, n: 3, head: 5, rel: case}, {surface: las, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: pl}]}, {surface: gallinas, lexemes: [{lexeme: gallina, base: true, n: 5}, {lexeme: pl}]}, {surface: muy, lexeme: muy}, {surface: temprano, lexeme: temprano}]
+      tokens: [{surface: Nos, lexeme: nos, feats: {Number: Plur}, n: 1, head: 2, rel: 'expl:pv'}, {surface: acostábamos, lexemes: [{lexeme: acostarse, base: true, n: 2}, {lexeme: impf}, {lexeme: 1pl}]}, {surface: con, lexeme: con, n: 3, head: 5, rel: case}, {surface: las, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: pl}]}, {surface: gallinas, lexemes: [{lexeme: gallina, base: true, n: 5}, {lexeme: pl}]}, {surface: muy, lexeme: muy}, {surface: temprano, lexeme: temprano}]
       reverse: |-
         [Nosotros] nos acostábamos con las gallinas [muy temprano]
         [Nosotros] nos acostábamos muy temprano [con las gallinas]
@@ -662,7 +662,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Nos acostábamos con las gallinas. ¡Muy temprano!
-          tokens: [{surface: Nos, lexeme: nos, feats: {Number: Plur}}, {surface: acostábamos, lexemes: [{lexeme: acostarse, base: true}, {lexeme: impf}, {lexeme: 1pl}]}, {surface: con, lexeme: con, n: 3, head: 5, rel: case}, {surface: las, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: pl}]}, {surface: gallinas, lexemes: [{lexeme: gallina, base: true, n: 5}, {lexeme: pl}]}, {surface: Muy, lexeme: muy}, {surface: temprano, lexeme: temprano}]
+          tokens: [{surface: Nos, lexeme: nos, feats: {Number: Plur}, n: 1, head: 2, rel: 'expl:pv'}, {surface: acostábamos, lexemes: [{lexeme: acostarse, base: true, n: 2}, {lexeme: impf}, {lexeme: 1pl}]}, {surface: con, lexeme: con, n: 3, head: 5, rel: case}, {surface: las, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: pl}]}, {surface: gallinas, lexemes: [{lexeme: gallina, base: true, n: 5}, {lexeme: pl}]}, {surface: Muy, lexeme: muy}, {surface: temprano, lexeme: temprano}]
       translations:
         en: We went to bed with the chickens. Very early!
   - choose:

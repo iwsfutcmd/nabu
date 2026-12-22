@@ -6277,6 +6277,39 @@
     "ok": true,
     "value": [
      {
+      "dropped": [],
+      "left": [
+       {
+        "n": 1,
+        "features": [
+         "Person",
+         "Number"
+        ]
+       }
+      ],
+      "alike": [],
+      "words": [
+       {
+        "n": 1,
+        "realisation": {
+         "form": "tū"
+        }
+       },
+       {
+        "n": 2,
+        "realisation": {
+         "form": "āṁb+ā"
+        }
+       },
+       {
+        "n": 3,
+        "realisation": {
+         "form": "khāl_+l+ā"
+        }
+       }
+      ]
+     },
+     {
       "dropped": [
        1
       ],
@@ -6299,7 +6332,7 @@
      }
     ]
    },
-   "note": "*tu,dir>3:nsubj *amba,dir.sg>3:obj *kha,pst,m,3sg,2sg.subj: -स says you."
+   "note": "*tu,dir>3:nsubj *amba,dir.sg>3:obj *kha,pst,m,3sg,2sg.subj: -स says you; beside तू it may be left out."
   },
   {
    "id": "phrase-variants/mr/drop-tu-neutral",
@@ -6366,6 +6399,39 @@
     "ok": true,
     "value": [
      {
+      "dropped": [],
+      "left": [
+       {
+        "n": 1,
+        "features": [
+         "Person",
+         "Number"
+        ]
+       }
+      ],
+      "alike": [],
+      "words": [
+       {
+        "n": 1,
+        "realisation": {
+         "form": "tū"
+        }
+       },
+       {
+        "n": 2,
+        "realisation": {
+         "form": "mulā=lā"
+        }
+       },
+       {
+        "n": 3,
+        "realisation": {
+         "form": "pāh+il+e"
+        }
+       }
+      ]
+     },
+     {
       "dropped": [
        1
       ],
@@ -6389,6 +6455,56 @@
     ]
    },
    "note": "*tu,dir>3:nsubj *mulga,obl.sg,la>3:obj *pah,pst,n,3sg,2sg.subj: -स says you, the verb neutral."
+  },
+  {
+   "id": "phrase-variants/mr/keep-s-alone",
+   "op": "phrase-variants",
+   "args": {
+    "lang": "mr",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:amba",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dir.sg"
+       }
+      ],
+      "head": 2,
+      "rel": "obj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kha",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pst"
+       },
+       {
+        "lexeme": "lexeme:m"
+       },
+       {
+        "lexeme": "lexeme:3sg"
+       },
+       {
+        "lexeme": "lexeme:2sg.subj"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": []
+   },
+   "note": "*amba,dir.sg>2:obj *kha,pst,m,3sg,2sg.subj: without तू, only -स says you: it stays."
   },
   {
    "id": "phrase-variants/mr/keep-i-object",

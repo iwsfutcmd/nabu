@@ -624,6 +624,10 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
   before the new word's first letter, else no sentence. A noun or adjective said of a subject is stated `xcomp` of
   the copula (sk, es) and agrees in number; a swap remakes what agrees with what changed (`remake`, #318), but a noun of
   the semantic class `group` keeps its number (`on.notSemantic`, read off the word itself; the owner on #453: familia, rodina).
+- `nabu compose` ends with the lines core refuses, so the composer passes over, and why (#560): a relation with no phrase
+  role is the usual cause. A word with a `case` word of its own, or a clitic pronoun, is never
+  found as a subject. `on.fits`: a value a word has
+  of its own must be its host's (es al, del). A profile's `writing.never`: two words never written side by side (de el).
 - `lexicalSwaps: {pos, each}` (Proposed): Python picks candidates, core decides (`putsAt`). The composer drops a sentence
   that says what a gate says. Valency is a lexeme's `frame` (ADR 0186, REVIEW): its grammatical slots (`required`, `has`,
   `lacks`) block a swap; `expects` against a noun's `semantic` classes (language.yaml `semanticClasses`) only marks it

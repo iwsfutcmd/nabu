@@ -92,7 +92,13 @@ phrase:
       has: {Person: '1,2,3'}
       marks: {Person: Person, Number: Number}
       drop: true
-    notes: {en: 'A subject pronoun marks its person and number on its verb: yo hablo, tú hablas, nosotros hablamos. It may be left out (hablo), since the ending says who is meant; Cuban Spanish keeps it more than most (¿Qué tú quieres?). Usted and ustedes take the third person.'}
+      or:
+      - rel: nsubj
+        pos: [VERB, AUX]
+        has: {VerbForm: Fin}
+        lacks: [Person]
+        marks: {Person: Person, Number: Number}
+    notes: {en: 'A subject pronoun marks its person and number on its verb: yo hablo, tú hablas, nosotros hablamos. It may be left out (hablo), since the ending says who is meant; Cuban Spanish keeps it more than most (¿Qué tú quieres?). Usted and ustedes take the third person. Beside a verb whose ending says only that it is one person (yo iría, yo era: I, he or she) it is as much the subject, but is not left out: nothing else would say who. REVIEW.'}
   NOUN:
     'on':
       rel: nsubj
@@ -123,6 +129,19 @@ phrase:
       agrees: [Gender, Number]
       or: [{rel: det, pos: [PRON], agrees: [Number]}, {rel: det, pos: [ADJ], agrees: [Gender, Number]}]
     notes: {en: 'An article, a possessive, a demonstrative or another determiner takes its noun''s gender and number: el carro, la casa, los carros, las casas; mi casa, mis casas; esta casa. It mostly stands before its noun, but a demonstrative may follow (la casa esta), so its side is not stated. The article also makes a noun of an adjective and takes its values (el último, la última, los últimos). Mismo also stands after a pronoun and takes its number (yo mismo, nosotros mismos); its gender is the speaker''s or the referent''s, which a pronoun without one (yo, tú) does not say, so it is not stated.'}
+  CCONJ:
+    'on':
+      rel: cc
+      at: before
+      pos: [PRON]
+    notes: {en: 'A conjunction before a subject pronoun set against the subject before it is that pronoun''s (su padre construyó el bohío, y ella construyó una familia): left out, the pronoun would leave the second verb to the first subject, so it stays (core: never a word with words of its own). A departure from UD, which hangs it on the clause''s verb; stated on its token only where the subjects differ (#560). REVIEW.'}
+  ADP:
+    'on':
+      rel: case
+      at: before
+      pos: [NOUN, PROPN, PRON, ADJ, DET, NUM]
+      fits: [Gender, Number]
+    notes: {en: 'A preposition stands before the noun, name, pronoun or numeral it is said of, or a word standing as one (de la vieja, a las dos), and any determiner of it: en la cocina, de Cuba, con él. It takes and gives nothing: a noun shows no case. Yo and tú have a form of their own after it (para mí, contigo), chosen on their tokens. Al and del are words of their own that hold the article el, so they store its gender and number, which their noun must have (`fits`: al parque, never al casa). Al alma, a feminine noun that takes el, is not made by the rules (#560). No grammar of Spanish is in the reference library. REVIEW.'}
   ADJ:
     'on':
       rel: amod

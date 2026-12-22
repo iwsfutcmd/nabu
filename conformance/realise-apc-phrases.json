@@ -3620,6 +3620,512 @@
    "note": "el,*siyyara,pl.sound el,*mni7,fs>1:amod."
   },
   {
+   "id": "realise/apc/phrase/preposition/indefinite",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "apc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:b"
+       }
+      ],
+      "head": 2,
+      "rel": "case"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:bet",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "بْ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "بٜيت"
+      }
+     }
+    ]
+   },
+   "note": "b>2:case *bet,sg."
+  },
+  {
+   "id": "realise/apc/phrase/preposition/definite",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "apc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ma3"
+       }
+      ],
+      "head": 2,
+      "rel": "case"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:el"
+       },
+       {
+        "lexeme": "lexeme:bent",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "مَع"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "ا۟ل+بِنْت"
+      }
+     }
+    ]
+   },
+   "note": "ma3>2:case el,*bent,sg."
+  },
+  {
+   "id": "realise/apc/phrase/preposition/name",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "apc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:men"
+       }
+      ],
+      "head": 2,
+      "rel": "case"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:beirut"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "مِن"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "بٜيرُوت"
+      }
+     }
+    ]
+   },
+   "note": "men>2:case beirut."
+  },
+  {
+   "id": "realise/apc/phrase/preposition/article-apart",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "apc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:el"
+       }
+      ],
+      "head": 2,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:bet",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sg"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:el"
+       }
+      ],
+      "head": 4,
+      "rel": "det"
+     },
+     {
+      "n": 4,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kbir",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:ms"
+       }
+      ],
+      "head": 2,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "ا۟ل"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "بٜيت"
+      }
+     },
+     {
+      "n": 3,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "ا۟ل"
+      }
+     },
+     {
+      "n": 4,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "كْبِير"
+      }
+     }
+    ]
+   },
+   "note": "el>2:det *bet,sg el>4:det *kbir,ms>2:amod."
+  },
+  {
+   "id": "realise/apc/phrase/preposition/with-article",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "apc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:3a",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:el"
+       }
+      ],
+      "head": 2,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:bet",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sg"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:el"
+       }
+      ],
+      "head": 4,
+      "rel": "det"
+     },
+     {
+      "n": 4,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kbir",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:ms"
+       }
+      ],
+      "head": 2,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "عَ+ا۟ل"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "بٜيت"
+      }
+     },
+     {
+      "n": 3,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "ا۟ل"
+      }
+     },
+     {
+      "n": 4,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "كْبِير"
+      }
+     }
+    ]
+   },
+   "note": "*3a,el>2:det *bet,sg el>4:det *kbir,ms>2:amod."
+  },
+  {
+   "id": "realise/apc/phrase/preposition/kell",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "apc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kell"
+       }
+      ],
+      "head": 2,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:yom",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "كِلّ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "يٝوم"
+      }
+     }
+    ]
+   },
+   "note": "kell>2:det *yom,sg."
+  },
+  {
+   "id": "realise/apc/phrase/preposition/refused/after",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "apc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:bet",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sg"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:b"
+       }
+      ],
+      "head": 1,
+      "rel": "case"
+     }
+    ]
+   },
+   "expected": {
+    "ok": false,
+    "error": {
+     "kind": "word",
+     "n": 2,
+     "error": {
+      "kind": "attach",
+      "lexeme": "lexeme:b",
+      "at": "before"
+     }
+    }
+   },
+   "note": "*bet,sg b>1:case: word."
+  },
+  {
+   "id": "realise/apc/phrase/preposition/refused/article-apart",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "apc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:bet",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sg"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:el"
+       }
+      ],
+      "head": 3,
+      "rel": "det"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kbir",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:ms"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": false,
+    "error": {
+     "kind": "word",
+     "n": 3,
+     "error": {
+      "kind": "twice",
+      "feature": "Definite",
+      "lexemes": [
+       "2",
+       "lexeme:bet"
+      ]
+     }
+    }
+   },
+   "note": "*bet,sg el>3:det *kbir,ms>1:amod: word."
+  },
+  {
    "id": "realise/apc/phrase/refused/agreement",
    "op": "realise-phrase",
    "args": {

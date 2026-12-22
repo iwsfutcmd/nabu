@@ -119,6 +119,21 @@ the owner on #453): REVIEW.
 | a group noun keeps its own number | <bdi lang="es-Latn-CU">nosotros somos familia</bdi> |
 | refused: a singular adjective said of a plural subject | ✗ twice Number (sg, ser) |
 
+## Prepositions
+
+A preposition (`case`) stands before its noun, name, pronoun or numeral and any determiner of it. It gives and takes
+nothing: a noun shows no case (#560). A line with one is a phrase as any other: its subject may be left out or swapped,
+and another noun may stand in the preposition's place for it. The source states every one. REVIEW.
+
+| | the phrase |
+|---|---|
+| before a noun and its article | <bdi lang="es-Latn-CU">en la casa</bdi> |
+| before a name | <bdi lang="es-Latn-CU">de Cuba</bdi> |
+| before a pronoun | <bdi lang="es-Latn-CU">con él</bdi> |
+| al, a word of its own, holds the article | <bdi lang="es-Latn-CU">al parque</bdi> |
+| refused: al before a feminine noun (`fits`) | ✗ twice Gender (al, casa) |
+| refused: after its noun | ✗ attach en (at before) |
+
 ## What the rules refuse
 
 | | |
@@ -139,6 +154,8 @@ states it. Each row is a course sentence's tokens.
 | sentence | the words | found | unsettled |
 |---|---|---|---|
 | s.cf01.8: a pronoun before its verb | <bdi lang="es-Latn-CU">él es cubano</bdi> | 1 → 2 nsubj |  |
+| s.u18.13: a pronoun with a preposition is no subject (#560) | <bdi lang="es-Latn-CU">va con él</bdi> | none |  |
+| s.u19.29: a subject of two verbs, one of which does not say its person: neither (#560) | <bdi lang="es-Latn-CU">yo iría trabajo</bdi> | none | 1: 2 nsubj or 3 nsubj |
 | s.cf05.10: a pronoun after its verb, in a Cuban question | <bdi lang="es-Latn-CU">qué tú sabes</bdi> | 2 → 3 nsubj |  |
 
 ## Left out
@@ -156,6 +173,9 @@ adds the variants to the accept sets.
 | <bdi lang="es-Latn-CU">qué quieres tú</bdi>: tú after its verb: left out | <bdi lang="es-Latn-CU">qué quieres</bdi> |
 | <bdi lang="es-Latn-CU">ella es</bdi>: ella: left out | <bdi lang="es-Latn-CU">es</bdi> |
 | <bdi lang="es-Latn-CU">el niño habla</bdi>: a noun subject: stays | none |
+| <bdi lang="es-Latn-CU">yo vivo en la casa</bdi>: a line with a preposition: yo left out (#560) | <bdi lang="es-Latn-CU">vivo en la casa</bdi> |
+| <bdi lang="es-Latn-CU">yo iría</bdi>: yo beside a verb that does not say its person: stays (#560) | none |
+| <bdi lang="es-Latn-CU">y ella vive</bdi>: y ella, set against an earlier subject: stays (#560) | none |
 | <bdi lang="es-Latn-CU">yo mismo hice</bdi>: yo with mismo of its own: stays | none |
 
 ## Swapped
@@ -172,6 +192,8 @@ A value a token chose is kept only where the new lexeme `chooses` it too (#478):
 |---|---|
 | <bdi lang="es-Latn-CU">yo volví</bdi>: yo before its verb | <bdi lang="es-Latn-CU">ellos volvieron</bdi><br><bdi lang="es-Latn-CU">nosotros volvimos</bdi><br><bdi lang="es-Latn-CU">tú volviste</bdi><br><bdi lang="es-Latn-CU">usted volvió</bdi><br><bdi lang="es-Latn-CU">ustedes volvieron</bdi><br><bdi lang="es-Latn-CU">él volvió</bdi> |
 | <bdi lang="es-Latn-CU">nosotros hablamos</bdi>: nosotros: never nos | <bdi lang="es-Latn-CU">ellos hablan</bdi><br><bdi lang="es-Latn-CU">tú hablas</bdi><br><bdi lang="es-Latn-CU">usted habla</bdi><br><bdi lang="es-Latn-CU">ustedes hablan</bdi><br><bdi lang="es-Latn-CU">yo hablo</bdi><br><bdi lang="es-Latn-CU">él habla</bdi> |
+| <bdi lang="es-Latn-CU">yo vivo en la casa</bdi>: a line with a preposition (#560) | <bdi lang="es-Latn-CU">ellos viven en la casa</bdi><br><bdi lang="es-Latn-CU">nosotros vivimos en la casa</bdi><br><bdi lang="es-Latn-CU">tú vives en la casa</bdi><br><bdi lang="es-Latn-CU">usted vive en la casa</bdi><br><bdi lang="es-Latn-CU">ustedes viven en la casa</bdi><br><bdi lang="es-Latn-CU">él vive en la casa</bdi> |
+| <bdi lang="es-Latn-CU">yo iría</bdi>: the conditional: a verb that says one person, not which (#560) | <bdi lang="es-Latn-CU">ellos irían</bdi><br><bdi lang="es-Latn-CU">nosotros iríamos</bdi><br><bdi lang="es-Latn-CU">tú irías</bdi><br><bdi lang="es-Latn-CU">usted iría</bdi><br><bdi lang="es-Latn-CU">ustedes irían</bdi><br><bdi lang="es-Latn-CU">él iría</bdi> |
 | <bdi lang="es-Latn-CU">yo soy cubano</bdi>: an adjective said of the subject takes its number | <bdi lang="es-Latn-CU">ellos son cubanos</bdi><br><bdi lang="es-Latn-CU">nosotros somos cubanos</bdi><br><bdi lang="es-Latn-CU">tú eres cubano</bdi><br><bdi lang="es-Latn-CU">usted es cubano</bdi><br><bdi lang="es-Latn-CU">ustedes son cubanos</bdi><br><bdi lang="es-Latn-CU">él es cubano</bdi> |
 | <bdi lang="es-Latn-CU">yo soy mi hermano</bdi>: a noun said of the subject, and its possessive | <bdi lang="es-Latn-CU">ellos son mis hermanos</bdi><br><bdi lang="es-Latn-CU">nosotros somos mis hermanos</bdi><br><bdi lang="es-Latn-CU">tú eres mi hermano</bdi><br><bdi lang="es-Latn-CU">usted es mi hermano</bdi><br><bdi lang="es-Latn-CU">ustedes son mis hermanos</bdi><br><bdi lang="es-Latn-CU">él es mi hermano</bdi> |
 | <bdi lang="es-Latn-CU">yo soy el último</bdi>: el último: the article on an adjective | <bdi lang="es-Latn-CU">ellos son los últimos</bdi><br><bdi lang="es-Latn-CU">nosotros somos los últimos</bdi><br><bdi lang="es-Latn-CU">tú eres el último</bdi><br><bdi lang="es-Latn-CU">usted es el último</bdi><br><bdi lang="es-Latn-CU">ustedes son los últimos</bdi><br><bdi lang="es-Latn-CU">él es el último</bdi> |

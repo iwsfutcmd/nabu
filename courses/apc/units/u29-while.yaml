@@ -46,7 +46,9 @@ sentences:
       text: da22etli hiyye w 3am testanna el bus.
       tokens: [{surface: da22etli, lexemes: [{lexeme: de22, surface: da22et, base: true, n: 1}, {lexeme: perf-3fs}, {lexeme: la-1sg, surface: li}]}, {surface: hiyye, lexeme: hiyye, n: 3, head: 1, rel: nsubj}, {surface: w, lexeme: w}, {surface: 3am, lexeme: 3am}, {surface: testanna, lexemes: [{lexeme: sub}, {lexeme: impf-3fs}, {lexeme: stanna, base: true}]}, {surface: el,
           lexeme: el, n: 7, head: 8, rel: det}, {surface: bus, lexemes: [{lexeme: bus, base: true, n: 8}, {lexeme: sg}]}]
-      reverse: da22etli hiyye w 3am testanna el bus
+      reverse: |-
+        da22etli hiyye w 3am testanna el bus
+        da22etli w 3am testanna el bus
   translations:
     en: She called me while she was waiting for the bus.
 - id: s.while.3
@@ -97,7 +99,9 @@ sentences:
     apc-Latn/arabizi:
       text: de7ek huwwe w 3am ye2ra el ktab.
       tokens: [{surface: de7ek, lexemes: [{lexeme: de7ek, base: true, n: 1}, {lexeme: perf-3ms}]}, {surface: huwwe, lexeme: huwwe, n: 2, head: 1, rel: nsubj}, {surface: w, lexeme: w}, {surface: 3am, lexeme: 3am}, {surface: ye2ra, lexemes: [{lexeme: sub}, {lexeme: impf-3}, {lexeme: 2ara, base: true}, {lexeme: ms.verb}]}, {surface: el, lexeme: el, n: 6, head: 7, rel: det}, {surface: ktab, lexemes: [{lexeme: ktab, base: true, n: 7}, {lexeme: sg}]}]
-      reverse: de7ek huwwe w 3am ye2ra el ktab
+      reverse: |-
+        de7ek huwwe w 3am ye2ra el ktab
+        de7ek w 3am ye2ra el ktab
   translations:
     en: He laughed while (he was|) reading the book.
 - id: s.while.6
@@ -112,7 +116,7 @@ sentences:
       reverse: عرفت هيك أنا و ببيروت
     apc-Latn/arabizi:
       text: 3reft hek ana w b Beirut.
-      tokens: [{surface: 3reft, lexemes: [{lexeme: 3eref, base: true}, {lexeme: perf-1sg}]}, {surface: hek, lexeme: hek}, {surface: ana, lexeme: ana}, {surface: w, lexeme: w}, {surface: b, lexeme: b,
+      tokens: [{surface: 3reft, lexemes: [{lexeme: 3eref, base: true}, {lexeme: perf-1sg}]}, {surface: hek, lexeme: hek}, {surface: ana, lexeme: ana, n: 3, head: 6, rel: nsubj}, {surface: w, lexeme: w}, {surface: b, lexeme: b,
           n: 5, head: 6, rel: case}, {surface: Beirut, lexeme: beirut, n: 6}]
       reverse: 3reft hek ana w b Beirut
   translations:

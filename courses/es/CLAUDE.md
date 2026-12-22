@@ -40,6 +40,10 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lex
   rule reads it), bringing nothing: a role their form does not show is meaning, not grammar (the owner, 2026-12-09);
   lo `Case: Acc` and le `Case: Dat` are their own. Before a finite verb, words apart.
   A new es token lists its lexemes, never `feats` on its base (but a pronoun's own values).
+- Phrases (docs/rules/es-phrases.md, REVIEW): a preposition states `case` onto its noun (#560); al and del store Masc,
+  Sing. A reflexive nos, me, te or se beside its subject states `expl:pv` onto its verb, so the line is not composed
+  (a swap would leave the pronoun behind: ellos me levantan). A conjunction before a subject set against the one before it states `cc` onto that pronoun (y ella
+  construyó una familia), which is then never left out. `nabu compose ../courses/es` ends with the lines passed over.
 
 ## Gates (#50, 2026-12-19)
 - Both tracks' gate pools (`gate: true`, author llm:claude@es-gates-v1) were built by `nabu gates build` from specs in
