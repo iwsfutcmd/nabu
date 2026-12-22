@@ -63,8 +63,10 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
   owner. Never push to main. One deliverable a PR; a PR that finishes an issue says `Closes #N`. CI
   (.github/workflows/ci.yml) stays green.
   A pull request that changes only Markdown outside prompts/ runs no CI job but `changes` and `CI passed` (ci.yml); nor
-  does one below its stack's top once the top contains its head (the top's run tests it), and pytest and core's tests
-  run only where something they read changed (.github/scripts/ci-changes.sh). Main's pushes run everything.
+  does one below its stack's top once the top contains its head: the top's run tests it, and posts `CI passed` on it on
+  passing (.github/scripts/ci-cover.sh). Until then it shows `Covered by #N` and cannot merge; if #N is closed, re-run
+  its CI. Pytest and core's tests run only where something they read changed (.github/scripts/ci-changes.sh). Main's
+  pushes run everything.
 - A PR you open you watch until it is merged or closed (the owner, 2026-12-18): subscribe to its activity at once,
   unasked, and fix every CI failure it shows by a new commit on its branch.
 - Stack PRs by default (the owner, 2026-12-17, 2026-12-18), dependent or not: a new PR's base is the head branch of the

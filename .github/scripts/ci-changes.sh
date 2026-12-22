@@ -7,6 +7,8 @@
 # Pushes to main, the nightly run and runs by hand do everything. When anything cannot be read (the
 # diff, the stacks API), everything runs.
 set -uo pipefail
+# shellcheck source=.github/scripts/stack.sh
+. "$(dirname "$0")/stack.sh"
 
 out() {
   echo "$1=$2" >> "$GITHUB_OUTPUT"
@@ -23,28 +25,13 @@ everything() {
 [ "${EVENT:?}" = pull_request ] || everything
 
 # A pull request below the top of an open stack (GitHub's stacks, CLAUDE.md "Stack PRs") is covered by
-# the top's run once the top's head contains this one's: the stack merges into main whole, and main's
-# push runs everything. Until then (a lower branch pushed, not yet merged upward) it runs as usual.
-stack=$(gh api "repos/${REPO:?}/stacks" --jq "[.[] | select(.open) | [.pull_requests[] | select(.state == \"open\")]
-  | select(any(.number == ${PR:?}))][0] // []") || stack='[]'
-top=$(jq -r '.[-1].number // empty' <<<"$stack")
+# the top's run once the top's head contains this one's: it runs nothing, and gets its "CI passed" when
+# the top's run passes (ci-cover.sh). Until then (a lower branch pushed, not yet merged upward) it runs as usual.
+stack=$(stack_of "${PR:?}") || stack=
+top=$(awk 'END { print $1 }' <<<"$stack")
 if [ -n "$top" ] && [ "$top" != "$PR" ]; then
-  top_sha=$(jq -r '.[-1].head.sha' <<<"$stack")
-  status=$(gh api "repos/$REPO/compare/${HEAD:?}...$top_sha" --jq .status) || status=
-  # When part of a stack merges, GitHub replays the rest onto their new bases: each head is then a new
-  # commit the top's history lacks (diverged), though the top holds the same changes. Those count as
-  # covered when every commit of this pull request has an equal one in the top (`git cherry`, by
-  # patch id), and none is a merge, whose resolution a patch id would not see. On 2026-12-21 a merge
-  # of five PRs started full CI for the five left above them at once.
-  if [ "$status" = diverged ] && git fetch -q origin "$top_sha" 2>/dev/null \
-    && [ -z "$(git rev-list --merges "${BASE:?}..$HEAD")" ]; then
-    cherry=$(git cherry "$top_sha" "$HEAD" "$BASE") || cherry=+
-    if [ -n "$cherry" ] && ! grep -q '^+' <<<"$cherry"; then
-      echo "Every commit of $HEAD is in #$top, the top of its stack, as replayed after a merge."
-      status=identical
-    fi
-  fi
-  if [ "$status" = ahead ] || [ "$status" = identical ]; then
+  top_sha=$(awk 'END { print $2 }' <<<"$stack")
+  if contains "${HEAD:?}" "$top_sha" "${BASE:?}"; then
     echo "Covered by #$top, the top of this pull request's stack: its head contains $HEAD."
     out code false
     out pipeline false
@@ -52,7 +39,7 @@ if [ -n "$top" ] && [ "$top" != "$PR" ]; then
     out covered_by "$top"
     exit 0
   fi
-  echo "The top of this stack (#$top) does not contain $HEAD yet ($status): this run tests it."
+  echo "The top of this stack (#$top) does not contain $HEAD yet: this run tests it."
 fi
 
 files=$(git diff --name-only "${BASE:?}...${HEAD:?}") || everything
