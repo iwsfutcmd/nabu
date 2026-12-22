@@ -41,7 +41,6 @@ from pathlib import Path
 from typing import Any, cast
 
 import regex
-import yaml
 
 from nabu import yamlio
 from nabu.audio import espeak
@@ -152,7 +151,7 @@ def read_index(adir: Path) -> AudioIndex:
     path = adir / INDEX
     if not path.exists():
         return AudioIndex(version=1, clips=[])
-    return AudioIndex.model_validate(yaml.safe_load(path.read_text(encoding="utf-8")))
+    return AudioIndex.model_validate(yamlio.load(path.read_text(encoding="utf-8")))
 
 
 def write_index(adir: Path, index: AudioIndex) -> None:
@@ -363,7 +362,7 @@ def pinned_voices(adir: Path, voices: Sequence[AudioVoice]) -> dict[str, str]:
     path = adir / ASSIGNMENT
     if not path.is_file():
         return {}
-    data = cast("dict[str, Any]", yaml.safe_load(path.read_text(encoding="utf-8")) or {})
+    data = cast("dict[str, Any]", yamlio.load(path.read_text(encoding="utf-8")) or {})
     cast_ids = {v.id for v in voices}
     pinned = cast("dict[str, Any]", data.get("voices") or {})
     return {str(item): str(voice) for item, voice in pinned.items() if str(voice) in cast_ids}

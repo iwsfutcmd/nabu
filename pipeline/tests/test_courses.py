@@ -9,8 +9,8 @@ from typing import Any, cast
 
 import pytest
 import regex
-import yaml
 
+from nabu import yamlio
 from nabu.analyzers import analyzers_by_tool
 from nabu.compiler import Diagnostics, load_profiles, write_bundle
 from nabu.compiler.build import Compiled
@@ -523,7 +523,7 @@ def test_every_word_the_vocalization_knows_is_marked(core_cli: CoreCli, course: 
     assert profile.match and profile.match.marks
     marks = regex.compile(profile.match.marks.set)
     root = COURSES / course
-    source = yaml.safe_load((root / "vocalization.yaml").read_text(encoding="utf-8"))
+    source = yamlio.load((root / "vocalization.yaml").read_text(encoding="utf-8"))
     words = {
         marks.sub("", unicodedata.normalize("NFC", k)): unicodedata.normalize("NFC", v)
         for k, v in source["words"].items()

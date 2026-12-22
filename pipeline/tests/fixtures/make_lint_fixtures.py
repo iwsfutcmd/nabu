@@ -16,12 +16,10 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
-import yaml
-
 from nabu import yamlio
 
 HERE = Path(__file__).parent
-CLEAN: dict[str, Any] = yaml.safe_load((HERE / "clean.yaml").read_text(encoding="utf-8"))
+CLEAN: dict[str, Any] = yamlio.load((HERE / "clean.yaml").read_text(encoding="utf-8"))
 DRAFT = {"author": "human:fixture", "status": "draft"}
 
 
@@ -374,7 +372,7 @@ APC: dict[str, Any] = {
             }
         ],
         # The notation apc's profiles spell from (lexicons/apc/language.yaml).
-        notation=yaml.safe_load(
+        notation=yamlio.load(
             (HERE.parents[2] / "lexicons" / "apc" / "language.yaml").read_text(encoding="utf-8")
         )["notation"],
     ),
@@ -887,9 +885,7 @@ def _chg_unaccounted(c: Course) -> None:
 def _chg_misread(c: Course) -> None:
     """qizil (its form, which spells قزل) read qizel: a reading Schluessel's statement
     relates to the letters, which the form does not spell in his Latin."""
-    chg = yaml.safe_load(
-        (HERE.parents[2] / "lexicons" / "chg" / "language.yaml").read_text("utf-8")
-    )
+    chg = yamlio.load((HERE.parents[2] / "lexicons" / "chg" / "language.yaml").read_text("utf-8"))
     c["own"]["language"]["notation"] = chg["notation"]
     c["own"]["lexicon"]["lexemes"][0]["form"] = "qizil"
     unit(c)["sentences"][0]["forms"][CHG_ORTH]["tokens"][0]["readings"] = {"schluessel": "qizel"}
@@ -900,8 +896,8 @@ def _chg_variant_missing(c: Course) -> None:
     reverse set takes only the sentence, never کتتیم, its subject left out (chg is pro-drop:
     language.yaml's `drop`)."""
     root = HERE.parents[2] / "lexicons" / "chg"
-    declared = yaml.safe_load((root / "language.yaml").read_text("utf-8"))
-    entries = yaml.safe_load((root / "lexemes.yaml").read_text("utf-8"))["lexemes"]
+    declared = yamlio.load((root / "language.yaml").read_text("utf-8"))
+    entries = yamlio.load((root / "lexemes.yaml").read_text("utf-8"))["lexemes"]
     keep = {"lexeme:man", "lexeme:nom", "lexeme:kat", "lexeme:past", "lexeme:pp1s"}
     c["own"]["language"] = {**c["own"]["language"], **declared}
     c["own"]["lexicon"]["lexemes"] = [e for e in entries if e["id"] in keep]
@@ -944,12 +940,12 @@ def _apc_form_otherwise(c: Course) -> None:
     entry["spelled"] = {APC_ORTH: ["bet"]}
 
 
-APC_LANGUAGE: dict[str, Any] = yaml.safe_load(
+APC_LANGUAGE: dict[str, Any] = yamlio.load(
     (HERE.parents[2] / "lexicons" / "apc" / "language.yaml").read_text(encoding="utf-8")
 )
 APC_LEXEMES: dict[str, Any] = {
     str(e["id"]): e
-    for e in yaml.safe_load(
+    for e in yamlio.load(
         (HERE.parents[2] / "lexicons" / "apc" / "lexemes.yaml").read_text(encoding="utf-8")
     )["lexemes"]
 }

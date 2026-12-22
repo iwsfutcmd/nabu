@@ -1,7 +1,6 @@
 from pathlib import Path
 
-import yaml
-
+from nabu import yamlio
 from nabu.compiler import compile_course
 from nabu.importers.librelingo import import_course, write
 
@@ -37,7 +36,7 @@ def test_an_imported_course_is_one_file_with_its_own_lexicon_and_compiles(
     imported = import_course(FIXTURES / "librelingo", "uz-from-librelingo", "uz-Latn/standard")
     write(imported, tmp_path / "course")
     assert sorted(p.name for p in (tmp_path / "course").iterdir()) == ["course.yaml"]
-    data = yaml.safe_load((tmp_path / "course" / "course.yaml").read_text(encoding="utf-8"))
+    data = yamlio.load((tmp_path / "course" / "course.yaml").read_text(encoding="utf-8"))
     assert [u["id"] for u in data["units"]] == ["basics"]
     assert data["own"]["lexicon"]["language"] == data["own"]["language"]["id"] == "uz"
     assert [e["id"] for e in data["own"]["lexicon"]["lexemes"]] == [

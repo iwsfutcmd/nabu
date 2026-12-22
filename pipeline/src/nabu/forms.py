@@ -24,8 +24,7 @@ from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any, cast
 
-import yaml
-
+from nabu import yamlio
 from nabu.corecli import CoreCli
 from nabu.formkey import form_key
 from nabu.lexicon import Language
@@ -141,7 +140,7 @@ def pointed_in(folder: Path, profiles: Mapping[str, OrthographyProfile]) -> list
     courses = folder.parent.parent / "courses"
     vocalized = False
     for course in courses.glob("*/course.yaml"):
-        source = cast(dict[str, Any], yaml.safe_load(course.read_text(encoding="utf-8")) or {})
+        source = cast(dict[str, Any], yamlio.load(course.read_text(encoding="utf-8")) or {})
         if source.get("lexicon") == folder.name and (course.parent / "vocalization.yaml").is_file():
             vocalized = True
     if vocalized:
@@ -1083,7 +1082,7 @@ def _unneeded_stems(
 
     if not sites:
         return set()
-    loaded = cast(dict[str, Any], yaml.safe_load(text) or {})
+    loaded = cast(dict[str, Any], yamlio.load(text) or {})
     entries = cast(list[dict[str, Any]], loaded.get("lexemes") or [])
     candidates = {
         (str(e["id"]), i)
@@ -1127,7 +1126,7 @@ def course_sites(
 
     sites: list[Site] = []
     for course_file in sorted((folder.parent.parent / "courses").glob("*/course.yaml")):
-        data = yaml.safe_load(course_file.read_text(encoding="utf-8"))
+        data = yamlio.load(course_file.read_text(encoding="utf-8"))
         if not isinstance(data, dict) or cast(dict[str, Any], data).get("lexicon") != folder.name:
             continue
         _, compiled = compile_course(
@@ -1155,7 +1154,7 @@ def prune(
         raise ValueError("; ".join(e.message for e in errors))
     path = folder / "lexemes.yaml"
     text = path.read_text(encoding="utf-8")
-    before = cast(dict[str, Any], yaml.safe_load(text))
+    before = cast(dict[str, Any], yamlio.load(text))
     sites = course_sites(folder, profiles, cli)
     pinned = check_pinned(lang, sites, profiles, cli)
     drop = {(p.lexeme, p.index) for p in pinned if p.redundant and p.spelled_only}
@@ -1188,7 +1187,7 @@ def prune(
     removed = [key(p) for p in pinned if (p.lexeme, p.index) in drop]
     kept = [key(p) for p in pinned if (p.lexeme, p.index) not in drop]
     result = _without(text, drop)
-    after = cast(dict[str, Any], yaml.safe_load(result))
+    after = cast(dict[str, Any], yamlio.load(result))
     expected: list[dict[str, Any]] = []
     for e in cast(list[dict[str, Any]], before["lexemes"]):
         forms = [
@@ -1233,7 +1232,7 @@ def prune_spellings(
                 drop.setdefault(str(entry.id), set()).add(str(path[1]))
     path = folder / "lexemes.yaml"
     text = path.read_text(encoding="utf-8")
-    before = cast(dict[str, Any], yaml.safe_load(text))
+    before = cast(dict[str, Any], yamlio.load(text))
     lines = text.split("\n")
     out: list[str] = []
     removed: list[str] = []
@@ -1277,7 +1276,7 @@ def prune_spellings(
         out.append(line)
     result = "\n".join(out)
     gone = {tuple(r.split(" ", 1)) for r in removed}
-    after = cast(dict[str, Any], yaml.safe_load(result))
+    after = cast(dict[str, Any], yamlio.load(result))
     expected: list[dict[str, Any]] = []
     for e in cast(list[dict[str, Any]], before["lexemes"]):
         spelled = {

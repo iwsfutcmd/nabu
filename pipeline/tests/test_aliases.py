@@ -10,8 +10,8 @@ from pathlib import Path
 from typing import Any, cast
 
 import pytest
-import yaml
 
+from nabu import yamlio
 from nabu.lexicon import load_language
 from nabu.paths import REPO
 from nabu.schema.models import AliasTable
@@ -20,7 +20,7 @@ COURSES = sorted(p.parent.name for p in (REPO / "courses").glob("*/course.yaml")
 
 
 def _doc(path: Path) -> dict[str, Any]:
-    return cast(dict[str, Any], yaml.safe_load(path.read_text(encoding="utf-8")))
+    return cast(dict[str, Any], yamlio.load(path.read_text(encoding="utf-8")))
 
 
 def _targets(alias: dict[str, Any]) -> list[str]:

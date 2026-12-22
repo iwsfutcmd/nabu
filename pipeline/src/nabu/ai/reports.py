@@ -18,6 +18,7 @@ from typing import Any, cast
 
 import yaml
 
+from nabu import yamlio
 from nabu.notation import literal
 from nabu.schema.models import AnswerReport
 from nabu.yamlio import INVISIBLE
@@ -83,7 +84,7 @@ def locate(units: Iterable[Path], sentence: str, orthography: str) -> Located | 
             key, value = reverse
             block = cast(str | None, getattr(value, "style", None)) in ("|", ">")
             span = text[value.start_mark.index : value.end_mark.index]
-            current = str(yaml.safe_load(span) if block else value.value)
+            current = str(yamlio.load(span) if block else value.value)
             start, end = value.start_mark.index, value.end_mark.index
             return Located(file, current, start, end, block, key.start_mark.column + 2)
     return None

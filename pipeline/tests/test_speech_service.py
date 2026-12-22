@@ -16,6 +16,7 @@ from typing import Any
 
 import pytest
 
+from nabu import yamlio
 from nabu.speech.service import Request, align, parse, serve
 
 SPEECH = os.environ.get("NABU_SPEECH") == "1"
@@ -210,11 +211,10 @@ def decode(clip: Path) -> bytes:
     not SPEECH, reason="needs the speech models (uv sync --group speech; NABU_SPEECH=1)"
 )
 def test_real_models_hear_a_committed_clip(watched: Path) -> None:
-    import yaml
 
     from nabu.speech.service import score
 
-    index = yaml.safe_load((REPO / "courses/fa/audio/index.yaml").read_text(encoding="utf-8"))
+    index = yamlio.load((REPO / "courses/fa/audio/index.yaml").read_text(encoding="utf-8"))
     clip = next(
         c for c in index["clips"] if c["item"] == "s.13" and c["speed"] == "normal"
     )  # من مریم هستم

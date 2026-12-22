@@ -7,7 +7,8 @@ from pathlib import Path
 from typing import Any, cast
 
 import pytest
-import yaml
+
+from nabu import yamlio
 
 from .conftest import ROOT
 
@@ -20,7 +21,7 @@ def test_there_are_workflows() -> None:
 
 @pytest.mark.parametrize("path", WORKFLOWS, ids=lambda p: p.name)
 def test_a_workflow_parses_and_every_job_has_steps(path: Path) -> None:
-    workflow = cast(dict[str, Any], yaml.safe_load(path.read_text(encoding="utf-8")))
+    workflow = cast(dict[str, Any], yamlio.load(path.read_text(encoding="utf-8")))
     jobs = cast(dict[str, dict[str, Any]], workflow["jobs"])
     assert jobs
     for name, job in jobs.items():

@@ -28,6 +28,8 @@ from typing import Any, cast
 import regex
 import yaml
 
+from nabu import yamlio
+
 HANT = "yue-Hant-HK/standard"
 LATN = "yue-Latn/jyutping"
 #: The ruby layer of the Jyutping orthography: each word's characters.
@@ -439,7 +441,7 @@ def rewrite_unit(source: str, lex: Lexicon) -> tuple[str, list[str]]:
             base = _indent(line)
             j = _block_end(lines, i + 1, base)
             block = lines[i:j]
-            form = yaml.safe_load("\n".join(x[base:] for x in block))[HANT]
+            form = yamlio.load("\n".join(x[base:] for x in block))[HANT]
             out += block
             latin = latin_of(form, lex, report)
             # The Jyutping block right after it stays if it says the same, else is written again.
@@ -457,13 +459,13 @@ def rewrite_unit(source: str, lex: Lexicon) -> tuple[str, list[str]]:
         name = _HANT_SCALAR.match(line)
         if name and _parent_key(lines, i) == "name:":
             # A character's name, one key a line: its Jyutping is the line after it.
-            hant = yaml.safe_load(name.group(2))
+            hant = yamlio.load(name.group(2))
             if isinstance(hant, str):
                 latin_name = word_text(hant, lex, report)
                 out.append(line)
                 after = _LATN_SCALAR.match(lines[i + 1]) if i + 1 < len(lines) else None
                 if after and after.group(1) == name.group(1):
-                    same = yaml.safe_load(after.group(2)) == latin_name
+                    same = yamlio.load(after.group(2)) == latin_name
                     fresh = f"{name.group(1)}{LATN}: {_scalar_line(latin_name)}"
                     out.append(lines[i + 1] if same else fresh)
                     i += 2
@@ -474,7 +476,7 @@ def rewrite_unit(source: str, lex: Lexicon) -> tuple[str, list[str]]:
         item = _FLOW_ITEM.match(line)
         if item:
             # A character written on one line: {id: …, name: {yue-Hant-HK/standard: …}}.
-            value = yaml.safe_load(item.group(2))
+            value = yamlio.load(item.group(2))
             spot = value.get("name") if isinstance(value, dict) else None  # pyright: ignore[reportUnknownMemberType, reportUnknownVariableType]
             if isinstance(spot, dict) and isinstance(spot.get(HANT), str):  # pyright: ignore[reportUnknownMemberType]
                 latin_name = word_text(str(spot[HANT]), lex, report)  # pyright: ignore[reportUnknownArgumentType]
@@ -491,7 +493,7 @@ def rewrite_unit(source: str, lex: Lexicon) -> tuple[str, list[str]]:
 
 def _says(block: list[str], base: int) -> Any:
     """What a written yue-Latn/jyutping block says, as data."""
-    return yaml.safe_load("\n".join(x[base:] for x in block))[LATN]
+    return yamlio.load("\n".join(x[base:] for x in block))[LATN]
 
 
 # ----------------------------------------------------------------------- and into the lexicon
@@ -641,7 +643,7 @@ def _declares_notation(path: Path, at: tuple[str, ...]) -> bool:
     declared = path.parent / "language.yaml"
     if at != ("lexemes",) or not declared.is_file():
         return False
-    data = yaml.safe_load(declared.read_text(encoding="utf-8"))
+    data = yamlio.load(declared.read_text(encoding="utf-8"))
     return isinstance(data, dict) and cast(dict[str, Any], data).get("notation") is not None
 
 
@@ -649,7 +651,7 @@ def rewrite_course(course: Path) -> list[Rewritten]:
     """Every file of a course with its Jyutping written in: each unit (a units/ folder's, and
     those course.yaml names), and the lexicon its words are spelled in. Nothing is written here."""
     course_file = course / "course.yaml" if course.is_dir() else course
-    data = cast(dict[str, Any], yaml.safe_load(course_file.read_text(encoding="utf-8")) or {})
+    data = cast(dict[str, Any], yamlio.load(course_file.read_text(encoding="utf-8")) or {})
     paths = sorted((course_file.parent / "units").glob("*.yaml"))
     for item in cast(list[Any], data.get("units") or []):
         if isinstance(item, str) and (course_file.parent / item) not in paths:
@@ -660,7 +662,7 @@ def rewrite_course(course: Path) -> list[Rewritten]:
         for u in cast(list[Any], data.get("units") or [])
         if isinstance(u, dict)
     ]
-    lex = lexicon_of([*(yaml.safe_load(s) for s in sources.values()), *inline])
+    lex = lexicon_of([*(yamlio.load(s) for s in sources.values()), *inline])
     out: list[Rewritten] = []
     for path, source in sources.items():
         new, unsure = rewrite_unit(source, lex)

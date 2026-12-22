@@ -6,8 +6,6 @@ import copy
 from pathlib import Path
 from typing import Any
 
-import yaml
-
 from nabu import yamlio
 from nabu.compiler import compile_course
 
@@ -18,7 +16,7 @@ GRC = "grc-Grek/polytonic"
 
 def _grc_course() -> dict[str, Any]:
     """The Greek lint fixture's course (one lesson sentence, ναί), read right."""
-    course = yaml.safe_load((FIXTURES / "lints" / "reading.spelling.yaml").read_text("utf-8"))
+    course = yamlio.load((FIXTURES / "lints" / "reading.spelling.yaml").read_text("utf-8"))
     sentence = course["units"][0]["sentences"][0]
     sentence["forms"][GRC]["tokens"][0]["readings"] = {"attic": "ναί"}
     return course

@@ -9,8 +9,6 @@ import dataclasses
 from pathlib import Path
 from typing import Any
 
-import yaml
-
 from nabu import yamlio
 from nabu.analyzers import analyzers_by_tool
 from nabu.compiler import compile_course, load_profiles
@@ -25,7 +23,7 @@ ANALYZERS = analyzers_by_tool()
 ORTH = "apc-Latn/arabizi"
 PAST_1SG = {"Aspect": "Perf", "Number": "Sing", "Person": "1"}
 #: The fixture pinning shereb's past 1sg as the rules give it (make_lint_fixtures `_apc_redundant`).
-BASE: dict[str, Any] = yaml.safe_load(
+BASE: dict[str, Any] = yamlio.load(
     (FIXTURES / "lints" / "form.redundant.yaml").read_text(encoding="utf-8")
 )
 
@@ -112,7 +110,7 @@ def test_principal_parts(core_cli: CoreCli, tmp_path: Path) -> None:
 
 def test_a_language_without_rules_has_no_paradigms(core_cli: CoreCli, tmp_path: Path) -> None:
     compiled = _compile(
-        core_cli, tmp_path, yaml.safe_load((FIXTURES / "clean.yaml").read_text(encoding="utf-8"))
+        core_cli, tmp_path, yamlio.load((FIXTURES / "clean.yaml").read_text(encoding="utf-8"))
     )
     lexicon = compiled.lexicon.model_dump(mode="json", by_alias=True, exclude_none=True)
     assert "cells" not in lexicon
@@ -122,7 +120,7 @@ def test_a_language_without_rules_has_no_paradigms(core_cli: CoreCli, tmp_path: 
 def test_a_spelling_outside_the_script_is_not_shipped(core_cli: CoreCli, tmp_path: Path) -> None:
     """A form whose Arabizi spelling keeps an Arabic letter (no `spell` rule for it) is null in
     the paradigm and reported (`form.spelling-script`), never shipped."""
-    course = yaml.safe_load(
+    course = yamlio.load(
         (FIXTURES / "lints" / "form.spelling-script.yaml").read_text(encoding="utf-8")
     )
     path = tmp_path / "course.yaml"

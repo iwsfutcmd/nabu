@@ -10,6 +10,8 @@ from typing import TYPE_CHECKING, Annotated, Any, cast
 import typer
 from typer.core import TyperGroup
 
+from nabu import yamlio
+
 if TYPE_CHECKING:
     from nabu.compiler.build import Compiled
     from nabu.compiler.diagnostics import Diagnostics
@@ -265,7 +267,6 @@ def unwrite_command(
 ) -> None:
     """Take the gate sentences `author` wrote (`gate: true`, its provenance) out of the course's
     unit files, to write them again from their specs; the rest of each file is left as it is."""
-    import yaml
 
     from nabu import gate_builder as gb
 
@@ -275,7 +276,7 @@ def unwrite_command(
         if track is not None and t != track:
             continue
         if units:
-            unit = cast(dict[str, Any], yaml.safe_load(f.read_text(encoding="utf-8")))
+            unit = cast(dict[str, Any], yamlio.load(f.read_text(encoding="utf-8")))
             if str(unit.get("id")) not in units:
                 continue
         files.append(f)

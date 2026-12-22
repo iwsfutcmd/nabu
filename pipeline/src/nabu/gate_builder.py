@@ -64,7 +64,6 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Any, cast
 
 import regex
-import yaml
 
 from nabu import sandhi, yamlio
 from nabu.compose import beside_ids, beside_settled, lexeme_key
@@ -491,7 +490,7 @@ class Course:
 
 def _introduced(path: Path) -> dict[str, str]:
     """Each lexeme a node of the unit file introduces, with the node."""
-    data = cast(dict[str, Any], yaml.safe_load(path.read_text(encoding="utf-8")) or {})
+    data = cast(dict[str, Any], yamlio.load(path.read_text(encoding="utf-8")) or {})
     return {
         str(x): str(n["id"])
         for n in cast(list[dict[str, Any]], data.get("nodes") or [])
@@ -501,13 +500,13 @@ def _introduced(path: Path) -> dict[str, str]:
 
 def _node_order(path: Path) -> list[str]:
     """The unit file's node ids, in order."""
-    data = cast(dict[str, Any], yaml.safe_load(path.read_text(encoding="utf-8")) or {})
+    data = cast(dict[str, Any], yamlio.load(path.read_text(encoding="utf-8")) or {})
     return [str(n["id"]) for n in cast(list[dict[str, Any]], data.get("nodes") or [])]
 
 
 def unit_files(path: Path) -> list[tuple[str, Path]]:
     """Each unit file course.yaml lists, with its track, in the course's order."""
-    doc = cast(dict[str, Any], yaml.safe_load((path / "course.yaml").read_text(encoding="utf-8")))
+    doc = cast(dict[str, Any], yamlio.load((path / "course.yaml").read_text(encoding="utf-8")))
     listed = [(MAIN, path / str(u)) for u in cast(list[Any], doc.get("units") or [])]
     for t in cast(list[dict[str, Any]], doc.get("tracks") or []):
         listed += [(str(t["id"]), path / str(u)) for u in cast(list[Any], t.get("units") or [])]
@@ -526,7 +525,7 @@ def read_course(
     marks: dict[str, Counter[bool]] = {}
     orths = list(compiled.orthographies)
     for track, f in unit_files(path):
-        unit = cast(dict[str, Any], yaml.safe_load(f.read_text(encoding="utf-8")))
+        unit = cast(dict[str, Any], yamlio.load(f.read_text(encoding="utf-8")))
         files[str(unit["id"])] = f
         tracks[str(unit["id"])] = track
         for s in cast(list[dict[str, Any]], unit.get("sentences") or []):
@@ -1657,7 +1656,7 @@ def unwrite(
     out: dict[Path, list[str]] = {}
     for f in files:
         text = f.read_text(encoding="utf-8")
-        doc = cast(dict[str, Any], yaml.safe_load(text))
+        doc = cast(dict[str, Any], yamlio.load(text))
         drop = {
             str(s["id"])
             for s in cast(list[dict[str, Any]], doc.get("sentences") or [])

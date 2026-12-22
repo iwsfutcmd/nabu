@@ -23,8 +23,6 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, cast
 
-import yaml
-
 from nabu import yamlio
 from nabu.notation import escape
 
@@ -55,7 +53,7 @@ def lexeme_name(surface: str) -> str:
 
 
 def _load(path: Path) -> Any:
-    return yaml.safe_load(path.read_text(encoding="utf-8"))
+    return yamlio.load(path.read_text(encoding="utf-8"))
 
 
 def _alternatives(item: dict[str, Any], main: str, alt: str) -> list[str]:

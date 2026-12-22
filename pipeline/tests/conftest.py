@@ -9,7 +9,6 @@ from pathlib import Path
 from typing import Any, cast
 
 import pytest
-import yaml
 
 from nabu import yamlio
 from nabu.analyzers import analyzers_by_tool
@@ -175,7 +174,7 @@ def trimmed_copy(
     )
     (parent / "courses" / "images").symlink_to(ROOT / "courses" / "images")
     path = out / "course.yaml"
-    data = cast(dict[str, Any], yaml.safe_load(path.read_text(encoding="utf-8")))
+    data = cast(dict[str, Any], yamlio.load(path.read_text(encoding="utf-8")))
     language = str(data["lexicon"])
     lexicons = parent / "lexicons"
     lexicons.mkdir()
@@ -200,7 +199,7 @@ def trimmed_copy(
     }
     if differs:
         file = lexicons / language / "lexemes.yaml"
-        lexicon = yaml.safe_load(file.read_text(encoding="utf-8"))
+        lexicon = yamlio.load(file.read_text(encoding="utf-8"))
         for lexeme in cast(list[dict[str, Any]], lexicon["lexemes"]):
             forms = [
                 f

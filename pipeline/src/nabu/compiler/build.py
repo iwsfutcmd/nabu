@@ -18,12 +18,11 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Any, cast
 
 import regex
-import yaml
 from pydantic import BaseModel, ValidationError
 
 from nabu import forms as lexical_forms
 from nabu import lexicon as lx
-from nabu import sitelen_pona
+from nabu import sitelen_pona, yamlio
 from nabu.analyzers import Analyzer, analyzers_by_tool
 from nabu.compiler import consistency
 from nabu.compiler import pictures as pics
@@ -87,9 +86,7 @@ CORRECT = ("CORRECT", "CORRECT_ALT")
 def load_profiles() -> dict[str, OrthographyProfile]:
     out: dict[str, OrthographyProfile] = {}
     for path in sorted(PROFILES.glob("*.yaml")):
-        profile = OrthographyProfile.model_validate(
-            yaml.safe_load(path.read_text(encoding="utf-8"))
-        )
+        profile = OrthographyProfile.model_validate(yamlio.load(path.read_text(encoding="utf-8")))
         out[profile.id] = profile
     return out
 
@@ -1127,7 +1124,7 @@ def compile_course(
     gate_units(ctx, course, units, compiled)
     aliases = course_file.parent / "aliases.yaml"
     if aliases.is_file():
-        compiled.aliases = yaml.safe_load(aliases.read_text(encoding="utf-8"))
+        compiled.aliases = yamlio.load(aliases.read_text(encoding="utf-8"))
     # The read sample of its composed sentences (ADR 0171), which a release asks of a lexical swap.
     from nabu.review import COMPOSED_REVIEW, load_composed_review
 

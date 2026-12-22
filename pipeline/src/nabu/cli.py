@@ -13,10 +13,9 @@ from pathlib import Path
 from typing import Annotated, Any
 
 import typer
-import yaml
 from pydantic import BaseModel, ValidationError
 
-from nabu import __version__
+from nabu import __version__, yamlio
 from nabu.paths import REPO
 from nabu.schema import OrthographyProfile, TaggedText
 
@@ -93,7 +92,7 @@ class Kind(StrEnum):
 
 def load_document(path: Path) -> Any:
     text = path.read_text(encoding="utf-8")
-    return json.loads(text) if path.suffix == ".json" else yaml.safe_load(text)
+    return json.loads(text) if path.suffix == ".json" else yamlio.load(text)
 
 
 def model_for(kind: Kind, data: Any) -> type[BaseModel]:

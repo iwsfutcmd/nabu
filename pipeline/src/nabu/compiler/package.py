@@ -20,8 +20,7 @@ from importlib import metadata
 from pathlib import Path
 from typing import Any, cast
 
-import yaml
-
+from nabu import yamlio
 from nabu.analyzers import Analyzer, versions
 from nabu.compiler.build import Compiled
 from nabu.compiler.script import latin_orthographies
@@ -326,9 +325,7 @@ def write_bundle(
                 continue
             seen.add(f"{role}:{ident}")
             raw = Path(path).read_text(encoding="utf-8")
-            data: dict[str, Any] = (
-                json.loads(raw) if path.endswith(".json") else yaml.safe_load(raw)
-            )
+            data: dict[str, Any] = json.loads(raw) if path.endswith(".json") else yamlio.load(raw)
             license_ = str(data.get("license", "MIT OR Apache-2.0"))
             put(role, ident, canonical(data), license_, str(data.get("source", "")) or None)
 

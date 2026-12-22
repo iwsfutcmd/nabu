@@ -14,6 +14,7 @@ from collections.abc import Iterable
 from pathlib import Path
 from typing import Any
 
+from nabu import yamlio
 from nabu.paths import I18N_GENERATED, PROFILES
 
 UNICODE_VERSION = "16.0.0"  # matches CLDR 49 (packages/i18n/src/generated/cldr-meta.json)
@@ -80,9 +81,8 @@ def hant_exemplars() -> set[str]:
 def hk_extras() -> set[str]:
     """The yue profile's `exemplarsExtra`: characters HK Cantonese writes that CLDR does not list
     (REVIEW there)."""
-    import yaml
 
-    profile = yaml.safe_load((PROFILES / "yue-Hant-HK.standard.yaml").read_text(encoding="utf-8"))
+    profile = yamlio.load((PROFILES / "yue-Hant-HK.standard.yaml").read_text(encoding="utf-8"))
     return set("".join(profile.get("exemplarsExtra") or []))
 
 

@@ -13,8 +13,8 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-import yaml
 
+from nabu import yamlio
 from nabu.ai.author import draft, load_course, prompt_values
 from nabu.ai.llm import PROMPTS, Model, NoModel, load_prompt, model_from_env, render
 from nabu.ai.reports import locate, pr_body, promote, read_export
@@ -273,7 +273,7 @@ def test_draft_writes_reviewable_sources_with_provenance_and_lints(tmp_path: Pat
         course, "uz.my", 2, Model("ollama", "qwen 2.5@test", "http://h", None, transport)
     )
     hash_ = load_prompt("author").hash
-    data = yaml.safe_load(out.read_text(encoding="utf-8"))
+    data = yamlio.load(out.read_text(encoding="utf-8"))
     assert out == course / "drafts" / "uz.my.yaml"
     assert [s["id"] for s in data["sentences"]] == ["draft.uz.my.1", "draft.uz.my.2"]
     provenance = {"author": f"llm:qwen-2.5-test@{hash_}", "status": "draft"}

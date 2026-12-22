@@ -15,6 +15,7 @@ import pytest
 import yaml
 from typer.testing import CliRunner
 
+from nabu import yamlio
 from nabu.cli import app
 from nabu.compiler.build import Compiled
 from nabu.corecli import CoreCli
@@ -162,7 +163,7 @@ def test_a_reviewed_provenance_is_one_flow_line() -> None:
         "{author: 'llm:claude@ec206a97f12b', status: reviewed, "
         "reviewedBy: 'human:ben', reviewedAt: '2026-11-06'}"
     )
-    assert yaml.safe_load(f"p: {text}")["p"]["reviewedAt"] == "2026-11-06"
+    assert yamlio.load(f"p: {text}")["p"]["reviewedAt"] == "2026-11-06"
 
 
 @pytest.fixture

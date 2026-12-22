@@ -19,8 +19,8 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-import yaml
 
+from nabu import yamlio
 from nabu.audio import espeak, providers
 from nabu.audio.cli import voices_to_align
 from nabu.audio.course import (
@@ -284,7 +284,7 @@ def test_live_the_course_voice_speaks_uzbek() -> None:
     from nabu.audio.qa import cer, transcribe
     from nabu.speech.setup import profiles, recognizer_of
 
-    source = yaml.safe_load((ROOT / "courses" / "uz" / "course.yaml").read_text("utf-8"))
+    source = yamlio.load((ROOT / "courses" / "uz" / "course.yaml").read_text("utf-8"))
     v = AudioVoice.model_validate(source["audio"]["voices"][0])
     adir = audio_dir(ROOT / "courses" / "uz")
     tts = NavoiyProvider(v, reference_of(adir, read_index(adir), v.voice))

@@ -5,9 +5,7 @@ from __future__ import annotations
 
 from typing import Any
 
-import yaml
-
-from nabu import sandhi
+from nabu import sandhi, yamlio
 from nabu.compiler import load_profiles
 from nabu.compose import beside_ids
 
@@ -15,7 +13,7 @@ from .conftest import ROOT, CoreCli
 
 PROFILES = load_profiles()
 GRC = PROFILES["grc-Grek/polytonic"]
-NOTATION = yaml.safe_load((ROOT / "lexicons/grc/language.yaml").read_text(encoding="utf-8"))[
+NOTATION = yamlio.load((ROOT / "lexicons/grc/language.yaml").read_text(encoding="utf-8"))[
     "notation"
 ]
 

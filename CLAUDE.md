@@ -151,7 +151,8 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
   first. Tests pin fa/yue/uz/apc intro.yaml's sentences, readings and glossary forms: change them with care.
 - A new lint needs a registry entry (pipeline/src/nabu/compiler/diagnostics.py) and a fixture: add a mutation to
   pipeline/tests/fixtures/make_lint_fixtures.py and run it. clean.yaml must stay diagnostic-free.
-- Write course YAML with nabu.yamlio.dump (keeps invisibles as \u escapes), never yaml.safe_dump.
+- Write course YAML with nabu.yamlio.dump (keeps invisibles as \u escapes), never yaml.safe_dump; read YAML with
+  nabu.yamlio.load (libyaml, about six times as fast), never yaml.safe_load (tests/test_yamlio.py).
 - Quote YAML values like "on"/"off"/"yes": PyYAML reads them as booleans; the JS parser does not.
 - Analyzers (PyCantonese, hazm) are a default uv group; PyICU is the `icu` group. NABU_REQUIRE_TOOLS=1 turns
   tool-dependent skips into failures (CI sets it).

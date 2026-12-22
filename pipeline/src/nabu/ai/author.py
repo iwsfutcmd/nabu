@@ -21,8 +21,6 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, cast
 
-import yaml
-
 from nabu import yamlio
 from nabu.ai.llm import Model, load_prompt, render
 from nabu.notation import literal
@@ -90,7 +88,7 @@ class Course:
 def _read(path: Path) -> dict[str, Any]:
     if not path.is_file():
         return {}
-    data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    data = yamlio.load(path.read_text(encoding="utf-8"))
     return cast(dict[str, Any], data) if isinstance(data, dict) else {}
 
 

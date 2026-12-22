@@ -8,9 +8,9 @@ from pathlib import Path
 from typing import Any, cast
 
 import pytest
-import yaml
 from typer.testing import CliRunner
 
+from nabu import yamlio
 from nabu.cli import app
 from nabu.compiler import load_profiles
 from nabu.gate_builder import (
@@ -310,7 +310,7 @@ bu kitab+nom issiq+dur . | This book is hot.
 
 
 def _sentences(path: Path) -> list[dict[str, Any]]:
-    doc = cast(dict[str, Any], yaml.safe_load(path.read_text(encoding="utf-8")))
+    doc = cast(dict[str, Any], yamlio.load(path.read_text(encoding="utf-8")))
     return cast(list[dict[str, Any]], doc["sentences"])
 
 
@@ -337,7 +337,7 @@ def test_build_writes_refuses_and_unwrites(core_cli: CoreCli, tmp_path: Path) ->
     assert out.exit_code == 1, out.output
     assert "taken out" in out.output and "gate.seen" in out.output
     [gate] = [s for s in _sentences(unit) if s.get("gate")]
-    nodes = cast(dict[str, Any], yaml.safe_load(lessons))["nodes"]
+    nodes = cast(dict[str, Any], yamlio.load(lessons))["nodes"]
     assert gate["node"] == [n["id"] for n in nodes if n.get("kind") == "lesson"][-1]
     assert gate["provenance"] == {"author": "llm:test@gate-builder", "status": "draft"}
     form = gate["forms"]["chg-Arab/standard"]
