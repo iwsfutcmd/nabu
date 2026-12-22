@@ -406,8 +406,8 @@ two shewas at a word's start are hireq and a silent shewa, a hataf before a shew
   vowel after the next consonant makes the long ā unstressed; a segolate's qamets is the pause's, and comes later
   (הָעָיִן, הָעָרֶב); a closed syllable's is short o (הָעָזְנִיָּה, הַחָכְמָה). Checked on the Codex's nouns with the article before חָ,
   הָ, עָ: 84 of 88 stems (1,667 of 1,684 words) come out right given bare; of the rest הָהָרָה is right with its
-  directional lexeme, and הֶחָדְרָה (the same ending on a segolate), הֶהָלְכוּא (the article on a verb) and לַבֶּהָרֶת (no article
-  before הָ at all, a fault of the count) are not the rule's. REVIEW.
+  directional lexeme, הֶחָדְרָה (the same ending on a segolate) is untested so, its noun not being in the lexicon,
+  הֶהָלְכוּא (the article on a finite verb) comes out wrong, and לַבֶּהָרֶת has no article before הָ (a fault of the count). REVIEW.
   בַּת is of it too, with a stored stem בִּת before every suffix (בִּתִּי, בִּתְּךָ, בִּתּוֹ: § 98, no. 5; #242, REVIEW).
 - **qamets-kept** (was `geminate`; רָעָה): a qamets reduction leaves, of a geminate root (רָעָתָם: §§ 96, 98). יוֹם and
   בֵּן left the class on 2026-12-19 (issue #241): their plurals' qamets is pretonic before the light suffixes
