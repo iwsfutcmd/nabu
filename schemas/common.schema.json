@@ -339,8 +339,8 @@
     },
     "ThetaRole": {
       "title": "ThetaRole",
-      "description": "The part an argument plays in what its head says (ADR 0190): UD has no roles, so these are named as VerbNet names them, a small set. agent: who does it; patient: what it is done to or changes; theme: what moves, is somewhere, or is described; attribute: what is said of the theme (a predicate noun); experiencer: who feels, perceives or knows; stimulus: what is felt or perceived; recipient: who is given or told; beneficiary: for whom; instrument: with what; location: where; source: from where; goal: to where.",
-      "enum": ["agent", "patient", "theme", "attribute", "experiencer", "stimulus", "recipient", "beneficiary", "instrument", "location", "source", "goal"]
+      "description": "The part an argument plays in what its head says (ADR 0190): UD has no roles, so these are named as VerbNet names them, a small set. agent: who does it; patient: what it is done to or changes; theme: what moves, is somewhere, or is described; experiencer: who feels, perceives or knows; stimulus: what is felt or perceived; recipient: who is given or told; beneficiary: for whom; instrument: with what; location: where; source: from where; goal: to where. A predicate noun plays none: it is what is said, not an argument.",
+      "enum": ["agent", "patient", "theme", "experiencer", "stimulus", "recipient", "beneficiary", "instrument", "location", "source", "goal"]
     },
     "Skill": {
       "description": "A skill asked of a part (ADR 0146). The six facets, and for a feature's use: `choose` (the value picked where the situation calls for it) and `read-off` (the value read off the form).",

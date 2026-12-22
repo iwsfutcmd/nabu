@@ -45,7 +45,9 @@ describe("gate pools", () => {
 /**
  * The longest a learner may take to be offered gates: the owner wants the first gate within 14 days on every track
  * (#160). Met since lessons give the nearest gates' skills slots of their own (`GATE.pullSlots`) and cycles are read in
- * course order (ADR 0181, #414): the slowest walk is uz/closed-first's (day 12, seed 41, 2026-12-20).
+ * course order (ADR 0181, #414), and since those slots stand outside a lesson's review cap, the nearest gate's skills
+ * first, an unready bound lexeme's counted (#563): the slowest walk is uz/closed-first's (day 13, seed 41, 2026-12-21;
+ * over seeds 1-5 too, no track is later than day 14).
  */
 const HORIZON = 14;
 /** A placed learner's walk (#282) waits on reviews and later lessons for a placed part: as long as the walks once were. */

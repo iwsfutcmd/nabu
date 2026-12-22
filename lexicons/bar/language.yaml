@@ -102,15 +102,16 @@ labels:
 - {feats: {Gender: Fem}, gloss: {en: 'feminine: di, a … -e'}, notes: {en: 'Di Mamme, a guate Suppe.'}}
 - {feats: {Gender: Neut}, gloss: {en: 'neuter: ''s, a … -s'}, notes: {en: '''s Haus, a schians Madl. Girls (Madl) and children (Kind) are neuter, as in German.'}}
 - {feats: {Number: Plur}, gloss: {en: 'plural'}, notes: {en: 'Kinder, Buabm, Heiser, Epfl: more than one. The article is di for every gender.'}}
-# The role each slot of a frame plays (ADR 0190), the first rule that fits; a slot's own `role` overrides it.
-# Of two nominatives beside sein or hoaßn, the one before it is described (Hannes isch mei Bruader). REVIEW.
+# The role each slot of a frame plays (ADR 0190), the first rule that fits; a slot's own `role` overrides it. REVIEW.
 roles:
-- {rel: nsubj, with: [xcomp], role: theme, prefer: [{before: true}]}
-- {rel: xcomp, role: attribute}
 - {rel: nsubj, with: [obj], role: agent}
 - {rel: obj, role: patient}
 - {rel: iobj, role: recipient}
 - {rel: nsubj, role: agent}
+# Which of two nominatives on either side of sein or hoaßn is described, its subject (ADR 0190): the one that refers more
+# plainly, a name (Mei Bruader isch der Hannes: Hannes), then a noun with the definite article, else the first. A
+# possessive says nothing of definiteness here (Definite is the articles'). REVIEW.
+predication: {across: true, subject: [{pos: [PROPN]}, {with: {rel: det, has: {Definite: Def}}}, {before: true}]}
 # Merging across words (ADR 0158 carried to phrases; docs/rules/bar-phrases.md). Drafted 2026-12-17, every ruling REVIEW.
 phrase:
   PRON:

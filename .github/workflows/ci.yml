@@ -299,13 +299,18 @@ jobs:
       - run: pnpm --filter @nabu/core exec vitest run --shard=${{ matrix.shard }}/3
 
   pipeline:
-    name: Pipeline tests (pytest, on every core)
+    name: Pipeline tests (pytest, on every core, runner ${{ matrix.shard }} of 2)
     needs: [changes, bundles]
     # Skipped where nothing the pipeline reads changed (.github/scripts/ci-changes.sh).
     if: needs.changes.outputs.pipeline == 'true'
     runs-on: ubuntu-24.04
-    # Its pytest takes 10-20 minutes as hosts vary (2026-12-21): a hung test fails at 40, not at
-    # GitHub's 6 hours.
+    # The suite took 10-20 minutes on one runner as hosts vary (2026-12-21), the run's longest job by
+    # far: two runners each take half by time (tests/schedule.py `split`, by tests/durations.json).
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2]
+    # A hung test fails at 40 minutes, not at GitHub's 6 hours.
     timeout-minutes: 40
     steps:
       - *checkout-full
@@ -353,17 +358,14 @@ jobs:
       - name: uv sync (all groups but speech, tts and omnivoice; committed audio needs no speech model)
         run: uv sync --frozen --all-groups --no-group speech --no-group tts --no-group omnivoice
         working-directory: pipeline
-      # What each test took last time (pytest's cache), so every worker starts with its share of the long
-      # tests (pipeline/tests/schedule.py). Main's runs save it; a pull request reads the newest.
-      - name: Each test's time on main's last run
-        uses: actions/cache/restore@v4
-        with:
-          path: pipeline/.pytest_cache
-          key: pytest-times-${{ github.run_id }}
-          restore-keys: pytest-times-
-      - name: pytest (pytest-xdist, a worker per core, the longest tests first; the slowest listed)
-        run: pnpm --filter @nabu/pipeline test --durations=25
+      # The longest tests first on every worker, by tests/durations.json (pipeline/tests/schedule.py).
+      # Every test of a second or more is listed, so `gh run view <run> --log | uv run python
+      # tests/durations.py` refreshes the times both runners split by.
+      - name: pytest (pytest-xdist, a worker per core, the longest tests first; those of 1 s or more listed)
+        run: pnpm --filter @nabu/pipeline test --durations=0 --durations-min=1
         env:
+          # This runner's half of the suite (tests/conftest.py).
+          NABU_PYTEST_SHARD: ${{ matrix.shard }}/2
           # Tests that need PyCantonese, hazm or PyICU fail instead of skipping.
           NABU_REQUIRE_TOOLS: "1"
           # Nightly, every course is compiled here afresh rather than read from the bundles job's
@@ -371,20 +373,14 @@ jobs:
           NABU_FRESH_COMPILES: ${{ github.event_name == 'schedule' && '1' || '' }}
       # Every group this job syncs is a superset of the other jobs' (checks, the bundles action), so its
       # cache serves them all (.github/actions/uv).
-      - name: Keep uv's wheels built from source for the next runs (main only)
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.uv.outputs.hit != 'true'
+      - name: Keep uv's wheels built from source for the next runs (main only, the first runner)
+        if: matrix.shard == 1 && github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.uv.outputs.hit != 'true'
         run: uv cache prune --ci && du -sh ~/.cache/uv
-      - if: github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.uv.outputs.hit != 'true'
+      - if: matrix.shard == 1 && github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.uv.outputs.hit != 'true'
         uses: actions/cache/save@v4
         with:
           path: ~/.cache/uv
           key: uv-${{ runner.os }}-noble-${{ hashFiles('pipeline/uv.lock') }}
-      - name: Keep each test's time for the next runs (main only)
-        if: always() && github.event_name == 'push' && github.ref == 'refs/heads/main'
-        uses: actions/cache/save@v4
-        with:
-          path: pipeline/.pytest_cache
-          key: pytest-times-${{ github.run_id }}
 
   deploy:
     name: Self-hosted instance (deploy/compose.yaml over HTTPS, smoke test)
