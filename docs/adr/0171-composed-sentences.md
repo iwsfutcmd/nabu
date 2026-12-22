@@ -8,6 +8,8 @@
   swaps with at least 20 read as still composed, stale entries dropped, rejections kept and blocking
 - Amended by [0186](0186-valency-frames.md) (Proposed, 2026-12-20, issue #161): a lexeme's valency frame blocks a swap
   that breaks its grammar and marks one that breaks only its sense (`absurd`, shipped with a note)
+- Amendment of 2026-12-22 (Proposed, issue #560): lines with a preposition compose in es and apc; what the composer
+  passes over is reported (at the end)
 - Date: 2026-12-08
 - The owner asked for recombination: cards on sentences no one wrote, made by the rules, "chg first". Their rulings
   (2026-12-03 to 2026-12-08): glosses stand in for a composed sentence's English; an absurd but grammatical sentence
@@ -197,3 +199,26 @@ its nouns state it (`semantic: [group]`), and a phrase role reads it off the wor
 where a pronoun subject says who. Every class, marking and role is REVIEW. es's predicate gender waits on its pronouns'
 gender (#465). The other composing courses whose predicates do not depend on the copula (apc and hbo, where the
 predicate heads its clause; grc's `amod` on the subject) take `remake` with no change of statement.
+
+## Amendment of 2026-12-22 (Proposed): lines with a preposition, and what is passed over (issue #560)
+
+The composer swaps nothing in a line core cannot realise as it is written, and said nothing of the lines it left. es and
+apc stated `case` on their prepositions with no phrase role for it, so every such line was left. Both now have an `ADP`
+role (`rel: case`, before its host, no agreement; Kline 2022, p. 50, for apc; REVIEW), apc a `DET` role too, for Arabizi's
+article, a word apart. `nabu compose` now ends with how many lines core refuses in each orthography, and why.
+
+Reading the new sentences showed five ways a line with a preposition went wrong, each settled in the rules:
+
+- A word with a `case` word of its own is no head's dependent by agreement (`findHeads`): *Daniel va a ir con él* has
+  Daniel for its subject, never él.
+- es's subject role takes a verb that says one person and not which (*yo iría*), with no `drop`. Such a verb had been
+  passed over, and the next one in the line took its subject (*Ellos iría con ustedes, pero hoy trabajan*).
+- A clitic pronoun (a `PRON` lexeme with `on`) is no subject by agreement, so es me and te can store their person. The
+  first-person guard (ADR 0183) now sees them: no *nosotros me levantamos*, which had shipped.
+- `on.fits`: a value a word has of its own must be its host's. es al and del store the gender and number of the article
+  they hold, so no feminine noun is put after one.
+- An orthography profile's `writing.never`: two words it never writes side by side (es *de el*, written del). The
+  composer makes no sentence that would.
+
+A lexeme written as a word of its own brings what it `realises` (Arabizi *el* its Definite=Def), and an agreeing word has
+a value that a word of its own brings (*el bet el kbir*).

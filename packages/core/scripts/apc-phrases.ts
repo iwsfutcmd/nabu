@@ -147,6 +147,19 @@ for (const [key, gloss, spec] of NOUNS) {
   const r = phrase(`noun/${key}`, spec);
   out += `| ${gloss} | ${r.text} | ${how(r.words?.[1])} |\n`;
 }
+out += `\n## Prepositions and determiners\n\nA preposition (\`case\`) stands before its noun, which may be definite or not and does not change (Kline 2022, p. 50); so\ndoes a determiner (\`det\`). The article brings \`Definite=Def\` onto its noun from a word of its own (Arabizi el bet) as it\ndoes inside one word (البيت), and so does a preposition written with it (3al bet), whose token states \`det\` (#560).\nREVIEW.\n\n| | the phrase |\n|---|---|\n`;
+const PREPOSITIONS = [
+  ["indefinite", "b>2:case *bet,sg", "a preposition before an indefinite noun"],
+  ["definite", "ma3>2:case el,*bent,sg", "before a definite noun"],
+  ["name", "men>2:case beirut", "before a name"],
+  ["article-apart", "el>2:det *bet,sg el>4:det *kbir,ms>2:amod", "the article a word apart, on the noun and its adjective"],
+  ["with-article", "*3a,el>2:det *bet,sg el>4:det *kbir,ms>2:amod", "a preposition written with the article"],
+  ["kell", "kell>2:det *yom,sg", "a determiner that brings no definiteness"],
+  ["refused/after", "*bet,sg b>1:case", "refused: a preposition after its noun"],
+  ["refused/article-apart", "*bet,sg el>3:det *kbir,ms>1:amod", "refused: an attribute with the article, a word apart, after a noun without it"],
+] as const;
+for (const [key, spec, why] of PREPOSITIONS) out += `| ${why} | ${phrase(`preposition/${key}`, spec).text} |\n`;
+
 out += `\n## What the rules refuse\n\n| | |\n|---|---|\n`;
 const refused = [
   ["agreement", "*siyyara,sg *kbir,ms>1:amod", "An adjective that does not agree: a car is feminine, kbir masculine."],

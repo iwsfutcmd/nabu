@@ -148,6 +148,17 @@ const PREDICATES = [
 ] as const;
 for (const [key, spec, why] of PREDICATES) out += `| ${why} | ${phrase(`predicate/${key}`, spec).text} |\n`;
 
+out += `\n## Prepositions\n\nA preposition (\`case\`) stands before its noun, name, pronoun or numeral and any determiner of it. It gives and takes\nnothing: a noun shows no case (#560). A line with one is a phrase as any other: its subject may be left out or swapped,\nand another noun may stand in the preposition's place for it. The source states every one. REVIEW.\n\n| | the phrase |\n|---|---|\n`;
+const PREPOSITIONS = [
+  ["en-la-casa", "en>3:case *el,fem,sg>3:det *casa,sg", "before a noun and its article"],
+  ["de-cuba", "de>2:case cuba", "before a name"],
+  ["con-él", "con>2:case él", "before a pronoun"],
+  ["al-parque", "al>2:case *parque,sg", "al, a word of its own, holds the article"],
+  ["refused/al-feminine", "al>2:case *casa,sg", "refused: al before a feminine noun (`fits`)"],
+  ["refused/after", "*casa,sg en>1:case", "refused: after its noun"],
+] as const;
+for (const [key, spec, why] of PREPOSITIONS) out += `| ${why} | ${phrase(`preposition/${key}`, spec).text} |\n`;
+
 out += `\n## What the rules refuse\n\n| | |\n|---|---|\n`;
 const refused = [
   ["gender", "*el,fem,sg>2:det *libro,sg", "A feminine article before a masculine noun: the article takes its noun's gender."],
@@ -171,6 +182,8 @@ states it. Each row is a course sentence's tokens.
 `;
 const FOUND = [
   ["s.cf01.8", "él *ser,pres,3sg *cubano,masc,sg", "a pronoun before its verb"],
+  ["s.u18.13", "*ir,pres,3sg con>3:case él", "a pronoun with a preposition is no subject (#560)"],
+  ["s.u19.29", "yo *ir,cond,sg.verb *trabajar,pres,1sg", "a subject of two verbs, one of which does not say its person: neither (#560)"],
   ["s.cf05.10", "Qué tú *saber,pres,2sg", "a pronoun after its verb, in a Cuban question"],
 ] as const;
 for (const [id, spec, why] of FOUND) {
@@ -210,6 +223,9 @@ const VARIANTS = [
   ["tú-after", "qué *querer,pres,2sg tú>2:nsubj", "tú after its verb: left out"],
   ["ella", "ella>2:nsubj *ser,pres,3sg", "ella: left out"],
   ["noun", "el>2:det *niño,masc,sg>3:nsubj *hablar,pres,3sg", "a noun subject: stays"],
+  ["yo-en-la-casa", "yo>2:nsubj *vivir,pres,1sg en>5:case *el,fem,sg>5:det *casa,sg", "a line with a preposition: yo left out (#560)"],
+  ["yo-cond", "yo>2:nsubj *ir,cond,sg.verb", "yo beside a verb that does not say its person: stays (#560)"],
+  ["y-ella", "y>2:cc ella>3:nsubj *vivir,pres,3sg", "y ella, set against an earlier subject: stays (#560)"],
   ["yo-mismo", "yo>3:nsubj *mismo,masc,sg>1:det *hacer,pret,1sg", "yo with mismo of its own: stays"],
 ] as const;
 for (const [id, spec, why] of VARIANTS) {
@@ -240,6 +256,8 @@ A value a token chose is kept only where the new lexeme \`chooses\` it too (#478
 const SWAPS = [
   ["yo", "yo>2:nsubj *volver,pret,1sg", "yo before its verb"],
   ["nosotros", "nosotros>2:nsubj *hablar,pres,1pl", "nosotros: never nos"],
+  ["yo-en-la-casa", "yo>2:nsubj *vivir,pres,1sg en>5:case *el,fem,sg>5:det *casa,sg", "a line with a preposition (#560)"],
+  ["yo-cond", "yo>2:nsubj *ir,cond,sg.verb", "the conditional: a verb that says one person, not which (#560)"],
   ["yo-cubano", "yo>2:nsubj *ser,pres,1sg *cubano,masc,sg>2:xcomp", "an adjective said of the subject takes its number"],
   ["yo-hermano", "yo>2:nsubj *ser,pres,1sg *mi,masc,sg>4:det *hermano,masc,sg>2:xcomp", "a noun said of the subject, and its possessive"],
   ["yo-ultimo", "yo>2:nsubj *ser,pres,1sg *el,masc,sg>4:det *último,masc,sg>2:xcomp", "el último: the article on an adjective"],

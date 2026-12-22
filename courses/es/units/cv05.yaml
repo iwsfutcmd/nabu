@@ -39,7 +39,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo me levanto temprano.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: me, lexeme: me}, {surface: levanto, lexemes: [{lexeme: levantarse, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: temprano, lexeme: temprano}]
+      tokens: [{surface: Yo, lexeme: yo}, {surface: me, lexeme: me, n: 2, head: 3, rel: 'expl:pv'}, {surface: levanto, lexemes: [{lexeme: levantarse, base: true, n: 3}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: temprano, lexeme: temprano}]
       reverse: '[Yo] me levanto temprano'
   translations:
     en: I get up early.
@@ -70,7 +70,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Yo me levanto a las seis.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: me, lexeme: me}, {surface: levanto, lexemes: [{lexeme: levantarse, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: a, lexeme: a}, {surface: las,
+      tokens: [{surface: Yo, lexeme: yo}, {surface: me, lexeme: me, n: 2, head: 3, rel: 'expl:pv'}, {surface: levanto, lexemes: [{lexeme: levantarse, base: true, n: 3}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: a, lexeme: a}, {surface: las,
           lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: pl}]}, {surface: seis, lexeme: seis}]
       reverse: '[Yo] me levanto a las seis'
   translations:
@@ -558,7 +558,9 @@ sentences:
       text: Nosotros nos duchamos temprano.
       tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: nos, lexeme: nos}, {surface: duchamos, lexemes: [{lexeme: ducharse, surface: duch, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: amos}]},
         {surface: temprano, lexeme: temprano}]
-      reverse: Nosotros nos duchamos temprano
+      reverse: |-
+        Nosotros nos duchamos temprano
+        nos duchamos temprano
   translations:
     en: We shower early.
   provenance:

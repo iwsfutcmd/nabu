@@ -92,6 +92,11 @@ spell:
   rules:
     - { find: "^agromercado$", to: agromercado, alternatives: [{ id: clipped, to: agro }] }
     - { find: "^televisión$", to: televisión, alternatives: [{ id: clipped, to: tele }] }
+# De and a before the article el are written del and al, words of their own in the course's lexicon: no composed sentence
+# puts them side by side (después de la novela, never después de el hambre). Él, he, is another word: de él. REVIEW.
+writing:
+  never:
+    - { word: "^([dD]e|[aA])$", next: "^el$" }
 layout: { vertical: none }
 # What the speech service scores (ADR 0116). REVIEW: per-language choices, to revisit with recorded learners.
 # Whisper writes Spanish (tier 1). Not the phones: eSpeak NG's es says Castilian (θ for c and z, every s), and Cuban

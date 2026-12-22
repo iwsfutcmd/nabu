@@ -74,6 +74,9 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lex
   subject beside a second noun that could be one (a time or place noun, `obl`: el ta2s 7elo el yom; bel shiti el ta2s
   bared), an ordinal's noun (`nmod`: hayde awwal marra), a subject of the first of two predicates. A relation inside one
   token (el's `det`, b's `case`) is no stated head (heads.py).
+- Prepositions state `case` and determiners `det` onto their noun (#560; Kline 2022 p. 50; REVIEW). In Arabizi the
+  article is a word apart and brings Definite as it does inside a word; 3al and bel state its `det`. A subject before
+  a predicate and a verb (ana ta3ban, ma ra7 etla3) is stated on the predicate, or a swap leaves that as it was.
 - Deflected agreement (#474, REVIEW; Kline 2022 pp. 11-12, Al-Masri 2015 pp. 105, 140): a plural that names no person has
   its verb, predicate and adjective in the plural or the feminine singular (el dafeter mrattabin, mrattabe): the phrase's
   `unmarked` with `as`. The course may write either; `nabu variants` adds the other. A noun of people says

@@ -154,6 +154,23 @@ phrase:
         agrees: [Gender, Number, Definite]
     default: {Definite: Ind}
     notes: {en: 'An adjective follows its noun and shares its gender, number and definiteness: bet kbir, siyyara kbire, el bet el kbir; after a plural its number alone, since the plural -in says no gender: wlad zghar, banet zghar. After a plural that names no person the feminine singular is as good (siyyarat ghalyin, siyyarat ghalye; Kline 2022, pp. 11-12). The article brings Definite=Def (el, hal); a noun or an adjective without it is indefinite (`default`). So an adjective without the article after a definite noun is no attribute but its predicate (el bet kbir: the house is big; Kline 2022, pp. 11-12), and the noun its subject. After a name it is a predicate (Maya ji3ane), so only a noun hosts it. REVIEW.'}
+  DET:
+    'on':
+      rel: det
+      at: before
+      pos: [NOUN, PROPN, ADJ, NUM, PRON, ADV]
+      brings: [Definite]
+    notes: {en: 'A determiner stands before its noun (kell yom, kam yom, nafs el shi) and shares nothing with it. The article, a word apart in Arabizi (el shay), brings Definite=Def onto its noun as it does inside one word (الشاي); kell and kam bring none (#560). REVIEW.'}
+  ADP:
+    'on':
+      rel: case
+      at: before
+      pos: [NOUN, PROPN, PRON, DET, NUM, ADJ, ADV]
+      or:
+      - rel: det
+        pos: [NOUN, PROPN, ADJ, NUM, PRON, ADV]
+        brings: [Definite]
+    notes: {en: 'A preposition stands before its noun, which may be definite or not and does not change (Kline 2022, p. 50: 7add el bet, ma3 sukkar). One written with the article in Arabizi (3al bet, bel matbakh), its token stating the article''s relation (`det`), brings its definiteness onto the noun (#560). REVIEW.'}
 labels:
 - {feats: {Gender: Fem, Number: Sing}, gloss: {en: 'feminine: a feminine noun (ahwe, madrase, teta), or the -e / -a ending on an adjective with one (kbir becomes kbire)'}, notes: {en: 'kbir becomes kbire, zghir becomes zghire. Arabic script: ة (كبيرة). Most nouns in -e / -a (ة) are feminine (ahwe, قهوة), not all (zalame, a man); some feminines have no ending (emm, mother; shams, the sun).'}, was: 'form:fem'}
 - {feats: {Gender: Fem}, pos: PROPN, gloss: {en: 'feminine: a feminine noun (ahwe, madrase, teta), or the -e / -a ending on an adjective with one (kbir becomes kbire)'}, notes: {en: 'kbir becomes kbire, zghir becomes zghire. Arabic script: ة (كبيرة). Most nouns in -e / -a (ة) are feminine (ahwe, قهوة), not all (zalame, a man); some feminines have no ending (emm, mother; shams, the sun).'}, was: 'form:fem'}
