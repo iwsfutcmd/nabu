@@ -211,6 +211,8 @@ Reading the new sentences showed five ways a line with a preposition went wrong,
 
 - A word with a `case` word of its own is no head's dependent by agreement (`findHeads`): *Daniel va a ir con él* has
   Daniel for its subject, never él.
+  So too sk *Lucka je ako Samko*, Lucka is like Samko: *ako* is Samko's `case`, so Lucka is the subject, where ADR 0190
+  left both nouns open.
 - es's subject role takes a verb that says one person and not which (*yo iría*), with no `drop`. Such a verb had been
   passed over, and the next one in the line took its subject (*Ellos iría con ustedes, pero hoy trabajan*).
 - A clitic pronoun (a `PRON` lexeme with `on`) is no subject by agreement, so es me and te can store their person. The

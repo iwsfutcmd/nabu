@@ -95,8 +95,10 @@ describe("which of two nouns is the subject (ADR 0190, #472)", () => {
     expect(heads(sk, "*marta,nom.sg *byť,pres,3sg a *poľka,nom.sg")).toEqual(["1?", "4?"]);
   });
 
-  it("is no word that has its own word of comparison", () => {
-    expect(heads(sk, "*lucka,nom.sg *byť,pres,3sg ako>4:case *samko,nom.sg")).toEqual(["1?", "4?"]);
+  it("is no word that has its own word of comparison, which leaves the other the subject, in either order", () => {
+    // Lucka je ako Samko, Lucka is like Samko: Samko is what she is compared with (#560), neither subject nor predicate.
+    expect(heads(sk, "*lucka,nom.sg *byť,pres,3sg ako>4:case *samko,nom.sg")).toEqual(["1 nsubj"]);
+    expect(heads(sk, "ako>2:case *samko,nom.sg *byť,pres,3sg *lucka,nom.sg")).toEqual(["4 nsubj"]);
   });
 
   it("is unsettled where the language states no predication, or its verb no frame", () => {
