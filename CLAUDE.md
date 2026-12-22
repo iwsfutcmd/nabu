@@ -629,7 +629,8 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
   `lacks`) block a swap; `expects` against a noun's `semantic` classes (language.yaml `semanticClasses`) only marks it
   `absurd`, shipped with a note on the card (core `frameFindings`). Never list verbs until their frames are stated.
   A slot's theta role (agent, theme, ...) is worked out by language.yaml `roles` (ADR 0190, REVIEW; core `frameRoles`); a
-  slot's own `role` is an override. A rule's `prefer` says which of two nouns is a copula's subject; a token's `rel` wins.
+  slot's own `role` is an override. A copula gives no role: its predicate slot (`of: nsubj`) is said of its subject, and
+  language.yaml `predication` says which of two nouns is the subject (the more referential one); a token's `rel` wins.
 - A grammatical swap puts a closed-class word for another (a pronoun); an open-class one is a lexical swap. A composed
   sentence's variants take every value its new subject leaves open (`phraseVariants` `open`: apc ana, either gender).
 - A spelling alternative marked `beside` (profile `spell`; grc's grave, enclitic accents, οὐκ) is chosen by the words

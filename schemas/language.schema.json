@@ -127,6 +127,7 @@
       "minItems": 1,
       "items": { "$ref": "#/$defs/RoleRule" }
     },
+    "predication": { "$ref": "#/$defs/Predication" },
     "closed": {
       "title": "ClosedClasses",
       "description": "Which lexemes are closed-class (ADR 0162): those of these parts of speech, every bound lexeme (`realises`), and those named in `also` (copulas, have, modals, light verbs, pronominal adverbs: the owner's choice per language), less those in `except`. A closed-first track teaches them before its vocabulary phase.",
@@ -234,26 +235,36 @@
         "with": { "description": "Other relations the head's frame has slots for (nsubj with obj: a transitive's subject).", "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "common.schema.json#/$defs/UdRelation" } },
         "as": { "description": "Values the slot governs (its `as`: a dative subject).", "$ref": "common.schema.json#/$defs/UdFeatures" },
         "has": { "description": "Values the head has as written (Voice Pass: the subject is the patient). Never met where only the lexeme is known.", "$ref": "common.schema.json#/$defs/UdFeatures" },
-        "role": { "$ref": "common.schema.json#/$defs/ThetaRole" },
-        "prefer": {
-          "description": "Of several words that could each stand in the slot, which does (the owner on #472: roles dictate what is the subject): each test in turn, the first that exactly one of them meets. The one left over takes the head's other slot it fits; where none decides, or it fits none, both stay unsettled and the sentence states them.",
-          "type": "array",
-          "minItems": 1,
-          "items": { "$ref": "#/$defs/RolePreference" }
-        }
+        "role": { "$ref": "common.schema.json#/$defs/ThetaRole" }
       }
     },
-    "RolePreference": {
-      "title": "RolePreference",
-      "description": "One test of a role rule's `prefer`: `before`, the one standing before the head where the other stands after it (Marta je Poľka); `pos`, one of these parts of speech (a name over a common noun); `with`, one with a word before it merging onto it by this relation (det: the noun with the article, grc).",
+    "Predication": {
+      "title": "Predication",
+      "description": "Which of two nouns beside a head whose frame has a predicate's slot (`of`) is described, its subject, and which is said of it (ADR 0190; core `findHeads`): `subject`, tests in turn, the first that exactly one of the two meets where the other fits the predicate's slot; the more referential noun first (a name, then a definite noun), the order last. `across`: only two that stand on either side of the head (beside each other they may be a title and its name, or one noun explaining the other). Where no test decides, both stay unsettled and the sentence states them. REVIEW.",
+      "type": "object",
+      "required": ["subject"],
+      "additionalProperties": false,
+      "properties": {
+        "across": { "const": true },
+        "subject": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/SubjectTest" } }
+      }
+    },
+    "SubjectTest": {
+      "title": "SubjectTest",
+      "description": "One test of `predication`: `pos`, a noun of one of these parts of speech (a name); `with`, one with a word before it that merges onto it by `rel` and has the values of `has` (its article: bar der, Definite=Def, never a); `before`, the one before the head where the other is after it.",
       "type": "object",
       "minProperties": 1,
       "maxProperties": 1,
       "additionalProperties": false,
       "properties": {
-        "before": { "const": true },
         "pos": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "common.schema.json#/$defs/PartOfSpeech" } },
-        "with": { "$ref": "common.schema.json#/$defs/UdRelation" }
+        "with": {
+          "type": "object",
+          "required": ["rel"],
+          "additionalProperties": false,
+          "properties": { "rel": { "$ref": "common.schema.json#/$defs/UdRelation" }, "has": { "$ref": "common.schema.json#/$defs/UdFeatures" } }
+        },
+        "before": { "const": true }
       }
     },
     "Notation": {
