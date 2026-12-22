@@ -88,7 +88,11 @@ order the rules read them, each with its condition.
   -ऊन, `sup` -आयला, `imp.sg` ∅ and `imp.pl` -आ. A finite tense then requires a person (`1sg` … `3pl`), whose
   allomorph reads the tense and the gender zero beside it: बोलतो, बोलते; बोललो, बोलले; बोलेन, बोलशील (pp. 24-30).
   The past agrees with its object where the doer takes -ने (p. 47): the generator writes that agreement, the rules
-  only the form.
+  only the form. With तू as the doer the verb takes -स after that agreement (#458): `2sg.subj`, which brings
+  `Person[subj]` and `Number[subj]` and merges only onto the past of a verb with an object (खाल्लास, खाल्लीस, खाल्लेस,
+  खाल्ल्यास); `2sg`, the verb's own agreement, no longer merges there. Dhongade & Wali (2009) pp. 183, 185 n. 2, 228;
+  Masica (1991) p. 261; Pandharipande (2007) p. 775. REVIEW: Navalkar (1894) § 222 gives no -स with त्वां, and
+  Pandharipande's example (46), p. 781, leaves it out; the course teaches it as obligatory, accepting nothing without it.
 - **The past's classes** (D&W p. 81, `pst`'s allomorphs, all REVIEW): `past-it` -इतल- (सांगणे, सांगितला),
   `past-t` -तल- (घेणे, घेतला), `past-a` -आल- (निघणे, निघाला; मिळणे, मिळाला), `past-i` -इल- (पाहणे, पाहिला;
   राहणे, राहिला: D&W's -i- is optional; the course writes it). Class `helping-i` puts an i after a stem's h before

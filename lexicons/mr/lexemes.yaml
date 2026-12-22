@@ -38,7 +38,8 @@ lexemes:
   - {form: ā}
 - id: lexeme:2sg
   realises: {Number: Sing, Person: '2'}
-  'on': {at: after, pos: [VERB, AUX], needs: [Tense]}
+  # Never on a past verb that takes an object, which agrees with that object: its -स is 2sg.subj's (#458).
+  'on': {at: after, pos: [VERB, AUX], needs: [Tense], lacks: [Subcat], or: [{pos: [VERB], has: {Subcat: Tran, Tense: 'Pres,Fut'}}]}
   gloss: {en: 'you (तू): the verb''s ending'}
   notes: {en: '-ओस, -एस in the present (बोलतोस, बोलतेस); -आस, -ईस in the past (गेलास, गेलीस); -शील in the future. Deshpande & Salpekar (1991); Pandharipande (2007). REVIEW.'}
   allomorphs:
@@ -47,6 +48,14 @@ lexemes:
   - {form: ās, after: {feats: {Tense: Past}}}
   - {form: es, after: {feats: {Gender: Fem}}}
   - {form: os}
+- id: lexeme:2sg.subj
+  realises: {'Number[subj]': Sing, 'Person[subj]': '2'}  # ADR 0166: the subject's person, beside the object's agreement (UD's [subj] layer)
+  'on': {at: after, pos: [VERB], has: {Subcat: Tran, Tense: Past}, needs: [Person, Number]}
+  gloss: {en: 'you (तू), the doer: -स after the ending that agrees with the object'}
+  notes: {en: 'तू आंबा खाल्लास, तू पोळी खाल्लीस, तू काय केलेस: in the past of a verb with an object, the verb agrees with the object and then takes -स for तू. Dhongade & Wali (2009) pp. 183, 185 n. 2; Masica
+      (1991) p. 261; Pandharipande (2007) p. 775. In a negative it is on नाही (केले नाहीस). REVIEW.'}
+  allomorphs:
+  - {form: s}
 - id: lexeme:3pl
   realises: {Number: Plur, Person: '3'}
   'on': {at: after, pos: [VERB, AUX], needs: [Tense]}

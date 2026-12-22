@@ -927,6 +927,23 @@ sentences:
   translations:
     en: Seema eats (a|the) ladoo with milk
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.cv02.112
+  node: mr.cv02.sweets
+  gate: true
+  tags:
+  - {persons: {addressee: sg, address: familiar}}
+  forms:
+    mr-Deva/standard:
+      text: तू मोदक खाल्लेस का?
+      tokens: [{surface: तू, lexemes: [{lexeme: tu, base: true}, {lexeme: dir}], readings: {marathi-transcription: tū}}, {surface: मोदक, lexemes: [{lexeme: modak, base: true}, {lexeme: dir.pl}], readings: {
+            marathi-transcription: modak}}, {surface: खाल्लेस, lexemes: [{lexeme: kha, surface: खाल्, base: true}, {lexeme: pst, surface: ल}, {lexeme: 3pl, surface: े}, {lexeme: 2sg.subj, surface: स}, {
+              lexeme: m}], readings: {marathi-transcription: khālles}}, {surface: का, lexeme: ka.q, readings: {marathi-transcription: kā}}]
+      reverse: |-
+        तू मोदक खाल्लेस का?
+        मोदक खाल्लेस का?
+  translations:
+    en: Did you eat (|the )modaks?
+  provenance: {author: 'llm:claude@mr-2sg-past-v1', status: draft}
 stories:
 - id: mr.story.cv02
   node: mr.cv02.story
