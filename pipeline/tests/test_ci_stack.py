@@ -98,7 +98,6 @@ class Repo:
             "REPO": "o/r",
             "EVENT": "pull_request",
             "DEFAULT_BRANCH": "main",
-            "BASE_REF": "main",
             "RUN_URL": "https://example.invalid/run",
             "POLL_SECONDS": "0",
         }
@@ -147,6 +146,7 @@ def test_a_covered_pull_request_runs_nothing_and_the_top_runs(repo: Repo) -> Non
         "pipeline": "true",
         "core": "true",
         "covered_by": "",
+        "stacked": "true",
     }
 
 
@@ -166,13 +166,14 @@ def test_a_top_of_prose_answers_for_what_is_untested_beneath(
     top = repo.commit("docs/a.md")
     repo.stack((1, low), (2, top))
     repo.checks(low, **beneath)
-    assert repo.changes(2, low, top, BASE_REF="low")["code"] == code
+    assert repo.changes(2, low, top)["code"] == code
 
 
 def test_prose_on_main_runs_nothing(repo: Repo) -> None:
     head = repo.commit("docs/a.md")
     repo.stack()
-    assert repo.changes(1, repo.main, head)["code"] == "false"
+    ran = repo.changes(1, repo.main, head)
+    assert (ran["code"], ran["stacked"]) == ("false", "false")
 
 
 def test_one_the_top_does_not_contain_yet_is_tested(repo: Repo) -> None:

@@ -4,6 +4,7 @@
 #   pipeline    the pipeline's tests (pytest) can be moved by the change
 #   core        @nabu/core's tests can be moved by the change
 #   covered_by  the pull request at the top of this one's stack, whose run tests this one's head ("" if none)
+#   stacked     it builds on another pull request, so its run may be the one that tests those beneath
 # Pushes to main, the nightly run and runs by hand do everything. When anything cannot be read (the
 # diff, the stacks API), everything runs.
 set -uo pipefail
@@ -23,6 +24,12 @@ everything() {
 }
 
 [ "${EVENT:?}" = pull_request ] || everything
+
+# Whether it builds on another pull request. Asked of the base's commit: in the event GitHub sends for a pull
+# request in a stack, the base's name is main, the whole stack's, though its commit is the one beneath (#607).
+stacked=true
+git merge-base --is-ancestor "${BASE:?}" "origin/${DEFAULT_BRANCH:?}" && stacked=false
+out stacked "$stacked"
 
 # A pull request below the top of an open stack (GitHub's stacks, CLAUDE.md "Stack PRs") is covered by
 # the top's run once the top's head contains this one's: it runs nothing, and gets its "CI passed" when
@@ -46,7 +53,7 @@ fi
 # (covered by this one), so it counts their changes too, back to main: a top of prose alone would else pass
 # them all untested. Where the commit it builds on has passed CI, only what comes after it.
 from=${BASE:?}
-if [ "${BASE_REF:?}" != "${DEFAULT_BRANCH:?}" ]; then
+if [ "$stacked" = true ]; then
   from=$(git merge-base "$BASE" "${HEAD:?}") || everything
   if [ "$(verdict "$from")" = passed ]; then
     echo "$from, beneath this pull request, has passed CI: only the changes since count."

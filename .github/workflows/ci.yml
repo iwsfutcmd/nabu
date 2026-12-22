@@ -41,6 +41,7 @@ jobs:
       pipeline: ${{ steps.diff.outputs.pipeline || 'true' }}
       core: ${{ steps.diff.outputs.core || 'true' }}
       covered_by: ${{ steps.diff.outputs.covered_by }}
+      stacked: ${{ steps.diff.outputs.stacked }}
     permissions:
       contents: read
       # The stacks API, to find this pull request's stack and its top.
@@ -71,7 +72,6 @@ jobs:
         env:
           EVENT: ${{ github.event_name }}
           BASE: ${{ github.event.pull_request.base.sha }}
-          BASE_REF: ${{ github.base_ref }}
           DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
           HEAD: ${{ github.event.pull_request.head.sha }}
           PR: ${{ github.event.pull_request.number }}
@@ -593,10 +593,10 @@ jobs:
             exit 1
           done
       # Every branch's commits but no file contents, as in `changes`. Only a pull request in a stack needs it:
-      # one covered, or one whose base is another's branch.
+      # one covered, or one that builds on another.
       - name: Checkout (history, no file contents)
         id: stacked
-        if: github.event_name == 'pull_request' && steps.superseded.outputs.superseded != 'true' && (needs.changes.outputs.covered_by || github.base_ref != github.event.repository.default_branch)
+        if: github.event_name == 'pull_request' && steps.superseded.outputs.superseded != 'true' && (needs.changes.outputs.covered_by || needs.changes.outputs.stacked == 'true')
         uses: actions/checkout@v5
         with: *history
       - name: CI passed, for the pull requests the top of the stack tested
