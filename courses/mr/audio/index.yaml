@@ -1051,13 +1051,15 @@ clips:
     status: pass
 - item: grapheme:sa
   speed: normal
-  file: clips/b03791066b34cd18.mp3
-  sha256: 2215fe0811bc7cdf60ee66587103337da6514cb53df4c231867b30be549211b8
-  durationMs: 610
+  file: clips/cbb2cc116b894529.mp3
+  sha256: 34d1096a14aa873a0e940bf6bbc1944645d6e622ca678e74c55faa3138c54921
+  durationMs: 810
   license: CC-BY-NC-4.0
   provenance:
     author: generated:omnivoice@k2-fsa/OmniVoice#c5fdb5ccb189668d56333f77ba2629f4cd7535f4+omnivoice-0.2.1
-    status: draft
+    status: reviewed
+    reviewedBy: human:ben
+    reviewedAt: '2026-12-22'
   synthetic: true
   synthesis:
     provider: omnivoice
@@ -1071,20 +1073,18 @@ clips:
       guidanceScale: 2.0
       dtype: bfloat16
       reference: be4de38eb69b8b50ed75d265584d76d4327ab9830e25d2e56f7ef69f90b2c785
-    inputHash: b03791066b34cd182716d92e21a6275ca3750300c4611d14f31df6f61a1a3c71
+    take: 1
+    inputHash: cbb2cc116b894529f1ea69e818a3ac77c4c27ebc9333ec5053daa9e0f81dfcb6
   timings:
   - token: 0
-    startMs: 203
-    endMs: 285
+    startMs: 425
+    endMs: 506
   timingSource: alignment
   qa:
     asrModel: whisper-large-v3-turbo
-    asrText: तू
+    asrText: स어
     cer: 1.0
     status: fail
-  rejected:
-    by: human:ben
-    at: '2026-12-21'
 - item: grapheme:sha
   speed: normal
   file: clips/13a97d9d4921cd08.mp3
