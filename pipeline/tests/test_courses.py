@@ -123,7 +123,6 @@ EXPECTED_WARNINGS = {
         ("gate.missing", "lexeme:du|form=ـַ֫יִם (main)"),
         ("gate.missing", "lexeme:hinneh|before.with=lexeme:sfx-1cs;context=pause (closed-first)"),
         ("gate.missing", "lexeme:hinneh|before.with=lexeme:sfx-1cs;context=pause (main)"),
-        ("gate.missing", "lexeme:mah|else (closed-first)"),
         ("gate.missing", "lexeme:mah|form=מֶה (closed-first)"),
         ("gate.missing", "lexeme:pl|after.class=plural-only (closed-first)"),
         ("gate.missing", "lexeme:pl|after.class=plural-only (main)"),

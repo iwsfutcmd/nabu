@@ -49,7 +49,8 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lex
   qatal with or without its pronoun (ברח, הוא ברח, והוא ברח; never וברח), a weqatal's yiqtol, a pronoun before a plain
   qatal/yiqtol; only Codex-attested forms; vav forms only where every English line has its "and".
 - The gate builder writes hbo's words pointed and its reverse sets plain, sof pasuq at the end, maqaf after אֶת, אֶל, עַל,
-  כָּל, מִן, and after מַה before a begadkefat with dagesh (the profile's `writing`); a new word's reading is drafted
+  כָּל, מִן, and after מַה, whose next letter it doubles (מַה־זֹּאת; the profile's `writing`, #436; gates
+  `llm:claude@hbo-gates-v7`); a new word's reading is drafted
   from its points by nabu.audio.pointing (the tiberian scheme's `drafted` plug-in, #370), bound or not as the maqaf
   says. `nabu readings ../courses/hbo --scheme tiberian --fill` (#341) pins readings with each word's stress where the
   rules put it (core-cli `stress-from-end`) on tokens that have none, keeping pinned ones and leaving pausal words to

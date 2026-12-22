@@ -48,7 +48,8 @@ variations whose entries hold there; a word the course writes so is copied, else
 A variation whose entry is `optional` (grc's elision) is written, and the reverse set also takes
 the line written without it (ἀλλὰ ἐγώ beside ἀλλ’ ἐγώ). A new word's readings in a scheme the
 course's tokens pin that states its own `spell` (grc's attic) are spelled by it (core-cli `spell`
-with `scheme`), taking the same variations.
+with `scheme`), taking the same variations. A course that writes its vowel marks (hbo) takes the
+variations of the layer that spells them (the letter doubled after מַה־).
 """
 
 from __future__ import annotations
@@ -66,7 +67,7 @@ import regex
 import yaml
 
 from nabu import sandhi, yamlio
-from nabu.compose import beside_ids, lexeme_key
+from nabu.compose import beside_ids, beside_settled, lexeme_key
 from nabu.forms import language_args
 from nabu.lexicon import LEXEME, Language
 from nabu.paradigms import is_zero
@@ -1006,7 +1007,9 @@ class Words:
                 _strip(t, trailing_joins(self.profiles[orth]))
                 by_orth[orth], copied[orth] = t, True
                 continue
-            spellings[orth] = self.spelling(orth, form)
+            # What `sandhi` chooses from: the spelling the text is written in, its layer's where the
+            # course writes its vowel marks (hbo: the doubling after מַה־ is the layer's, #436).
+            spellings[orth] = self.spelling(orth, form, self.marks_written(orth))
             reading_spellings[orth] = {
                 sid: self.spelling(sid, form, scheme=True) for sid in self.schemes[orth]
             }
@@ -1147,7 +1150,7 @@ class Words:
             for orth, was in t.by_orth.items():
                 if only is not None and orth != only:
                     continue
-                if not t.copied.get(orth) or self.beside(orth):
+                if not t.copied.get(orth) or self.settled(orth):
                     continue
                 known = self.course.known.get((orth, t.key)) or []
                 after = self.course.following.get((orth, t.key)) or []
@@ -1223,6 +1226,12 @@ class Words:
         if entries and tokens:
             self._sandhi(orth, entries, [w for w, _ in row], tokens)
 
+    def settled(self, orth: str) -> bool:
+        """Whether `writing.beside` says every variation the orthography's words take there."""
+        return bool(self.beside(orth)) and beside_settled(
+            self.profiles[orth], self.marks_written(orth)
+        )
+
     def beside(self, orth: str) -> list[BesideWriting]:
         """The orthography's `writing.beside` entries, where it spells (else none)."""
         profile = self.profiles[orth]
@@ -1252,7 +1261,7 @@ class Words:
         tokens: list[Token],
     ) -> None:
         """`sandhi` in one orthography (`nabu.sandhi`)."""
-        ids = beside_ids(self.profiles[orth])
+        ids = beside_ids(self.profiles[orth], self.marks_written(orth))
         n = len(tokens)
         written = sandhi.sandhi(
             entries,
@@ -1274,6 +1283,15 @@ class Words:
         """The token written `surface` (core's spelling with the variations `by`) in `orth`: as
         the course writes it so, else made afresh, its readings taking the same variations."""
         was = t.by_orth[orth]
+        if t.copied.get(orth) and not by:
+            # As the course writes it, read as its sentence reads it (`in_context`): already so, or
+            # a way core's spellings of the word alone do not have (hbo's et bound by a maqaf).
+            spelled = t.spellings.get(orth) or {}
+            others = cast(list[dict[str, Any]], spelled.get("alternatives") or [])
+            ways = {_nfc(str(x["spelling"])) for x in [spelled, *others] if x}
+            now = _nfc(str(was["surface"]))
+            if now == _nfc(surface) or now not in ways:
+                return
         known = self.course.known.get((orth, t.key)) or []
         same = next((k for k in known if _nfc(str(k["surface"])) == _nfc(surface)), None)
         if same is not None:

@@ -487,6 +487,15 @@ def beside_ids(profile: OrthographyProfile | None, layer: str | None = None) -> 
     }
 
 
+def beside_settled(profile: OrthographyProfile | None, layer: str | None = None) -> bool:
+    """Whether the profile's `writing.beside` says of every variation a sentence chooses
+    (`beside_ids`) where it stands (grc, sk); where it does not (hbo's spirant depends on accents
+    its text does not write, #436), the course's own lines still say."""
+    writing = None if profile is None else profile.writing
+    stated = {str(e.take) for e in (writing.beside or [] if writing is not None else [])}
+    return bool(stated) and beside_ids(profile, layer) <= stated
+
+
 def edge_ids(profile: OrthographyProfile | None, layer: str | None = None) -> set[str]:
     """The ids of the spelling alternatives a rule takes at a word's edge (`at`: start or end), in
     the profile's `spell` or its layer's: the word beside chooses them (hbo's spirant after a
@@ -747,10 +756,12 @@ def compose(
     edge_pairs = pairs if pairs or not edge else course_pairs(texts)
     # Where the profile says which variation a word takes beside its neighbours (`writing.beside`:
     # grc's sandhi, sk's v/vo), the changed words and the words beside them are written by it, as
-    # the gate builder writes them (#338); `beside_choice` (the course's own pairs) only where it
-    # states none. A word's readings in a scheme that spells (grc's attic) take the same variations.
+    # the gate builder writes them (#338); `beside_choice` (the course's own pairs) where it does
+    # not state every variation (hbo's spirant depends on accents its text does not write, #436).
+    # A word's readings in a scheme that spells (grc's attic) take the same variations.
     writing = profiles[orth].writing if orth in profiles else None
-    entries = list(writing.beside or []) if beside and writing is not None else []
+    settled = bool(beside) and beside_settled(profiles.get(orth), layer)
+    entries = list(writing.beside or []) if settled and writing is not None else []
     reading_schemes = sorted(
         sid
         for sid, scheme in schemes().items()
