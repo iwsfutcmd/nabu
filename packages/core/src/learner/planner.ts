@@ -602,11 +602,14 @@ export const plan = (course: CourseView, state: LearnerState, request: SessionRe
   let builtWordsWait = false;
   // The skills the gates nearest to opening wait on (issue #160) have slots of their own, after the skills' quotas
   // and the built word's: `GATE.pullSlots` cards a session, each showing one not yet covered, taken while one can be.
+  // They stand outside a lesson's review cap (#563): the words a gate waits on are mostly earlier ones, and a cap the
+  // lesson's review had filled left every one of them without a card, a word's own clip above all.
   const pulls = (c: Candidate): boolean => !selfRated(c) && keysOf(c).some((k) => pull.has(k) && !covered.has(k));
   const pullSlots = pull.size > 0 ? GATE.pullSlots : 0;
   let pulled = 0;
   const buildSlots = candidates.some(builds) ? 1 : 0;
   let built = 0;
+  const pullable = (c: Candidate): boolean => pulls(c) && sameOf(c.ex.template) < capOf(c.ex.template) && gated(c);
   const allowed = (c: Candidate): boolean => {
     const same = sameOf(c.ex.template);
     if (same >= capOf(c.ex.template)) return false;
@@ -721,7 +724,13 @@ export const plan = (course: CourseView, state: LearnerState, request: SessionRe
       : undefined;
     // The built word's own slot: once the sentences' slots are settled (filled, or none left to fill).
     const building = !mustPresent && owed === undefined && built < buildSlots && !builtWordsWait && affordableOf(builds, remaining);
-    const pulling = !mustPresent && owed === undefined && !building && pulled < pullSlots && remaining.some((c) => allowed(c) && pulls(c));
+    // The nearest gate's skills come first (`pull` lists them so): a gate waiting on one skill is not passed over for
+    // the words of one waiting on many.
+    const pullKey =
+      !mustPresent && owed === undefined && !building && pulled < pullSlots
+        ? [...pull].find((k) => !covered.has(k) && remaining.some((c) => pullable(c) && keysOf(c).includes(k)))
+        : undefined;
+    const pulling = pullKey !== undefined;
     // A review's next card is for a due facet not yet exercised, while one has a card the session
     // can take and still come near its target (as a typing slot is taken, `affordableOf`).
     const unaimed = aiming && owed === undefined && !building && !pulling ? new Set(dueKeys.filter((k) => !covered.has(k))) : undefined;
@@ -732,11 +741,10 @@ export const plan = (course: CourseView, state: LearnerState, request: SessionRe
     let best = -1;
     let bestScore = Number.NEGATIVE_INFINITY;
     for (const [i, c] of remaining.entries()) {
-      if (!allowed(c)) continue;
+      if (pullKey === undefined ? !allowed(c) : !(pullable(c) && keysOf(c).includes(pullKey))) continue;
       if (mustPresent && !presents(c).some((part) => missing.includes(part))) continue;
       if (owed !== undefined && !shows(c, owed.facet)) continue;
       if (building && !builds(c)) continue;
-      if (pulling && !pulls(c)) continue;
       if (aimNow && !aims(c)) continue;
       if (aimSpoken && !(selfRated(c) && aims(c))) continue;
       const s = score(c);

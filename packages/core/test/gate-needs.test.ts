@@ -16,9 +16,9 @@ import { simulate } from "./simulator.ts";
 describe("nearestGates", () => {
   const course = onTrack(loadCourse("jv", undefined), "closed-first");
   const log: LearnerEvent[] = [];
-  simulate("jv", undefined, 41, 1.3, (e) => log.push(e), { days: 8, gates: true, track: "closed-first" });
+  simulate("jv", undefined, 41, 1.3, (e) => log.push(e), { days: 7, gates: true, track: "closed-first" });
   const state = replay(log);
-  const today = log.at(-1)?.localDate ?? "2026-01-08";
+  const today = log.at(-1)?.localDate ?? "2026-01-07";
   const near = nearestGates(course, state, { today });
   const pool = new Map(gateIndex(course).pool.map((g) => [g.sentence.id, g.sentence]));
 
@@ -68,7 +68,7 @@ describe("nearestGates", () => {
         }
       }
     }
-    // This walk has one such target (seed 41, day 8), so the check is exercised.
+    // This walk has such targets (seed 41, day 7), so the check is exercised.
     expect(cases).toBeGreaterThan(0);
   });
 
@@ -108,6 +108,35 @@ describe("nearestGates", () => {
     const changed = nearestGates(course, { ...state, suspended: { ...state.suspended, [part]: 0 } }, { today });
     expect(changed.map((n) => n.sentence)).not.toContain(first.sentence);
     for (const n of changed) expect(pool.get(n.sentence)?.parts, n.sentence).not.toContain(part);
+  });
+});
+
+describe("nearestGates on a sentence resting on a bound lexeme not ready yet (#563)", () => {
+  // mr's closed-first track on day 3 (seed 41): every gate rests on the present (lexeme:prs), which waits on being
+  // produced. Left out, no gate was near and none opened for weeks; its skills count as the words' do.
+  const course = onTrack(loadCourse("mr", "mr-Deva/standard"), "closed-first");
+  const log: LearnerEvent[] = [];
+  simulate("mr", "mr-Deva/standard", 41, 1.3, (e) => log.push(e), { days: 3, gates: true, track: "closed-first" });
+  const state = replay(log);
+  const today = log.at(-1)?.localDate ?? "2026-01-03";
+
+  it("counts its skills with the rest", () => {
+    const index = gateIndex(course);
+    const asked = skillsAsked(course);
+    const pool = new Map(index.pool.map((g) => [g.sentence.id, g.sentence]));
+    let cases = 0;
+    for (const n of nearestGates(course, state, { today })) {
+      for (const { atom } of pool.get(n.sentence)?.atoms ?? []) {
+        const kind = index.targets.get(atom);
+        const lexeme = targetLexeme(atom);
+        if (kind === "closed" || kind === "own" || lexeme === undefined || readyOf(course, state, atom)) continue;
+        cases++;
+        const lacking = asked(lexeme).map((skill) => cardKey(lexeme, skill, course.orthography)).filter((k) => state.shown[k] === undefined);
+        expect(lacking.length, atom).toBeGreaterThan(0);
+        for (const k of lacking) expect(n.keys, `${n.sentence} ${k}`).toContain(k);
+      }
+    }
+    expect(cases).toBeGreaterThan(0);
   });
 });
 
