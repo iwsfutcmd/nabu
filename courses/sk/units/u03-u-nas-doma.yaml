@@ -483,7 +483,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Ahoj, Lucka! To je tvoj byt?
-          tokens: [{surface: Ahoj, lexeme: ahoj}, {surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tvoj, lexemes: [{lexeme: tvoj, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}, {surface: byt, lexemes: [{lexeme: byt, base: true}, {lexeme: nom.sg}]}]
+          tokens: [{surface: Ahoj, lexeme: ahoj}, {surface: Lucka, lexemes: [{lexeme: lucka, base: true, n: 1, head: 2, rel: vocative}, {lexeme: nom.sg}]}, {surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true, n: 2}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tvoj, lexemes: [{lexeme: tvoj, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}, {surface: byt, lexemes: [{lexeme: byt, base: true}, {lexeme: nom.sg}]}]
       translations:
         en: Hi, Lucka! Is this your flat?
   - line:

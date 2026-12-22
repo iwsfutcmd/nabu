@@ -102,6 +102,15 @@ labels:
 - {feats: {Gender: Fem}, gloss: {en: 'feminine: di, a … -e'}, notes: {en: 'Di Mamme, a guate Suppe.'}}
 - {feats: {Gender: Neut}, gloss: {en: 'neuter: ''s, a … -s'}, notes: {en: '''s Haus, a schians Madl. Girls (Madl) and children (Kind) are neuter, as in German.'}}
 - {feats: {Number: Plur}, gloss: {en: 'plural'}, notes: {en: 'Kinder, Buabm, Heiser, Epfl: more than one. The article is di for every gender.'}}
+# The role each slot of a frame plays (ADR 0190), the first rule that fits; a slot's own `role` overrides it.
+# Of two nominatives beside sein or hoaßn, the one before it is described (Hannes isch mei Bruader). REVIEW.
+roles:
+- {rel: nsubj, with: [xcomp], role: theme, prefer: [{before: true}]}
+- {rel: xcomp, role: attribute}
+- {rel: nsubj, with: [obj], role: agent}
+- {rel: obj, role: patient}
+- {rel: iobj, role: recipient}
+- {rel: nsubj, role: agent}
 # Merging across words (ADR 0158 carried to phrases; docs/rules/bar-phrases.md). Drafted 2026-12-17, every ruling REVIEW.
 phrase:
   PRON:
@@ -127,9 +136,11 @@ phrase:
       pos: [VERB, AUX]
       as: {Case: Nom}
       marks: {Person: Person, Number: Number}
+      or:
+      - {rel: vocative, pos: [VERB, AUX], as: {Case: Nom}}
     realises: {Person: '3'}
     default: {Definite: Ind}
-    notes: {en: 'A name, as a noun: Hannes isch va Meran.'}
+    notes: {en: 'A name, as a noun: Hannes isch va Meran. One addressed is in the nominative and marks nothing on the verb (Servus Lena! Wia wor dei Wochnend?), stated on its token (`vocative`, UD''s). REVIEW.'}
   DET:
     'on':
       rel: det

@@ -11339,6 +11339,158 @@
    "note": "s.u02.11: a subject two verbs could take: unsettled."
   },
   {
+   "id": "find-heads/sk/s.u02.9",
+   "op": "find-heads",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:marta",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:byť",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:3sg"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:poľka",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "found": [
+      {
+       "n": 1,
+       "head": 2,
+       "rel": "nsubj"
+      },
+      {
+       "n": 3,
+       "head": 2,
+       "rel": "xcomp"
+      }
+     ],
+     "unsettled": []
+    }
+   },
+   "note": "s.u02.9: two nominatives beside byť: the one before it is described."
+  },
+  {
+   "id": "find-heads/sk/s.u18.3",
+   "op": "find-heads",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:liam",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:byť",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:3sg"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:než"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:samko",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "found": [],
+     "unsettled": [
+      {
+       "n": 1,
+       "heads": [
+        {
+         "head": 2,
+         "rel": "nsubj"
+        }
+       ]
+      },
+      {
+       "n": 4,
+       "heads": [
+        {
+         "head": 2,
+         "rel": "nsubj"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "note": "s.u18.3: one compared, after než: unsettled."
+  },
+  {
    "id": "phrase-variants/sk/ja",
    "op": "phrase-variants",
    "args": {

@@ -2723,6 +2723,30 @@ def _merging_lexemes(ctx: Ctx) -> set[str]:
     return {str(e.id) for e in ctx.lang.lexicon.lexemes if e.on is not None}
 
 
+def _frame_roles(ctx: Ctx) -> None:
+    """Overrides that override nothing (`frame.role-redundant`, ADR 0190): core works out the role
+    each slot of a frame plays (core-cli `frame-roles`) from the language's `roles`."""
+    lang = ctx.lang
+    stated = [
+        e
+        for e in lang.lexicon.lexemes
+        if any(slot.role is not None for slot in (e.frame or {}).values())
+    ]
+    if not stated:
+        return
+    source = lexical_forms.language_args(lang)
+    asks = [{"op": "frame-roles", **source, "lexeme": str(e.id)} for e in stated]
+    for entry, slots in zip(stated, ctx.cli.batch(asks), strict=True):
+        for slot in slots:
+            if slot.get("redundant"):
+                ctx.diags.report(
+                    "frame.role-redundant",
+                    f"{entry.id}'s {slot['rel']} is stated {slot['role']}, the role {lang.code}'s "
+                    "`roles` give it: take it out",
+                    lang.loc(str(entry.id), "frame", str(slot["rel"]), "role"),
+                )
+
+
 def _composites(ctx: Ctx) -> None:
     """What core found of the lexicon's composites (ADR 0170: a lexeme made of lexemes stores no
     field its parts give): a stored field equal to what they give (`lexeme.derivable`), one that
@@ -2838,6 +2862,7 @@ def _lexicon(ctx: Ctx, course: CourseSource, doc: Doc) -> None:
                     lang.loc(ident, "classifiers"),
                 )
     _composites(ctx)
+    _frame_roles(ctx)
     ids = [str(entry.id) for entry in lang.lexicon.lexemes]
     if ids != sorted(ids):
         first = next(i for i, (a, b) in enumerate(zip(ids, sorted(ids), strict=True)) if a != b)

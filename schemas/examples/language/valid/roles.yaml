@@ -1,0 +1,11 @@
+# The role each slot of a frame plays (ADR 0190), the first rule that fits; `prefer` says which of two nouns is described.
+id: grc
+license: CC-BY-SA-4.0
+provenance: {author: 'human:fixture', status: draft}
+dimensions:
+  NOUN: [Case, Number]
+roles:
+- {rel: nsubj, has: {Voice: Pass}, role: patient}
+- {rel: nsubj, with: [xcomp], role: theme, prefer: [{with: det}, {pos: [PROPN]}, {before: true}]}
+- {rel: nsubj, pos: [VERB], as: {Case: Dat}, role: experiencer}
+- {rel: nsubj, role: agent}

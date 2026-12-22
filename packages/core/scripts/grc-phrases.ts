@@ -323,9 +323,11 @@ relation of its part of speech's \`on\` only where the two, merged, are what the
 the word decides: its person and number. So a pronoun subject is found; an article, an adjective or a preposition is not
 (agreement proves no head), and a sentence that needs one states it. A noun's case and number come in one lexeme
 (nom.sg); a value no host marks onto a noun is its own, so a noun subject is found like a pronoun (#249). Of two
-nominatives beside one verb (ὁ Ἀσκληπιὸς θεός ἐστιν, a subject and its predicate) neither is proven, and both stay
-unsettled, unless the verb marks more of one (a pronoun's person beside a noun's number) or one's case is its alone (a
-neuter's dir.sg is Acc,Nom,Voc). A subject two verbs would take (ἐγὼ δέ, ὥσπερ οὖν οὐκ οἶδα, οὐδὲ
+nominatives beside one verb neither is proven, and both stay unsettled, unless the verb marks more of one (a pronoun's
+person beside a noun's number) or one's case is its alone (a neuter's dir.sg is Acc,Nom,Voc). Beside εἰμί the noun with
+the article is described, the subject, and the other said of it (ὁ Ἀσκληπιὸς θεός ἐστιν), else a name beside a common
+noun (Ξανθίππη μήτηρ ἐστίν), by the role each slot of εἰμί's frame plays (language.yaml \`roles\`, ADR 0190); where that is
+wrong (Ξανθίππη ἡ Σωκράτους γυνή ἐστιν, a name and an article) the source states both. A subject two verbs would take (ἐγὼ δέ, ὥσπερ οὖν οὐκ οἶδα, οὐδὲ
 οἴομαι) is stated on its token in the source (\`n\`, \`head\`, \`rel\`), to the main clause's verb. Each row is a course
 sentence's tokens.
 
@@ -352,7 +354,22 @@ const FOUND = [
   [
     "s.08.28",
     "ho,masc,nom.sg *asklepios,nom.sg *theos,nom.sg *eimi,pres,3sg",
-    "two nominatives beside one verb: unsettled",
+    "two nominatives beside εἰμί: the one with the article is described",
+  ],
+  [
+    "s.02.11",
+    "*xanthippe,nom.sg *meter,nom.sg *eimi,pres,3sg",
+    "two nominatives with no article: the name is described",
+  ],
+  [
+    "s.01.44",
+    "*hemera,nom.sg *eimi,pres,3sg e *nyx,nom.sg",
+    "two joined by a conjunction: unsettled",
+  ],
+  [
+    "s.10.285",
+    "ho,neut,dir.pl *oikidion,dir.pl entautha *eimi,pres,3sg",
+    "a neuter plural fits both slots of εἰμί and agrees in neither: no predicate",
   ],
   [
     "s.10.43",

@@ -25,6 +25,11 @@ semanticClasses:
   colour: {gloss: {en: colours}}
   name: {gloss: {en: names}}
   organisation: {gloss: {en: organisations}}
+# The role each slot of a frame plays (ADR 0190), the first rule that fits; a slot's own `role` overrides it. REVIEW.
+roles:
+- {rel: nsubj, with: [obj], role: agent}
+- {rel: obj, role: patient}
+- {rel: nsubj, role: agent}
 # Closed classes (ADR 0162; docs/rules/yue-closed.md): the pronouns, demonstratives, particles, coverbs, numerals and
 # conjunctions by their tags, and beside them what Matthews & Yip (2011) treat as closed sets: the classifiers (6.1.4),
 # the localizers (7.1.1), the modal and existential verbs (11.2.6, 12.1), the motion verbs a serial verb takes (8.3.1),

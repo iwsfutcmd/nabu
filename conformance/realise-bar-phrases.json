@@ -10030,22 +10030,208 @@
    "expected": {
     "ok": true,
     "value": {
+     "found": [
+      {
+       "n": 1,
+       "head": 2,
+       "rel": "nsubj"
+      },
+      {
+       "n": 4,
+       "head": 2,
+       "rel": "xcomp"
+      }
+     ],
+     "unsettled": []
+    }
+   },
+   "note": "s.u03.4: two nouns beside sein: the one before it is described."
+  },
+  {
+   "id": "find-heads/bar/s.cv07.3",
+   "op": "find-heads",
+   "args": {
+    "lang": "bar",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:mei",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:fs"
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:freindin",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sg"
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:hoaßn",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:3sg"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:giulia",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sg"
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "found": [
+      {
+       "n": 2,
+       "head": 3,
+       "rel": "nsubj"
+      },
+      {
+       "n": 4,
+       "head": 3,
+       "rel": "xcomp"
+      }
+     ],
+     "unsettled": []
+    }
+   },
+   "note": "s.cv07.3: who is called, and the name."
+  },
+  {
+   "id": "find-heads/bar/s.cv01.13",
+   "op": "find-heads",
+   "args": {
+    "lang": "bar",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:der",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:ms"
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:herr",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sg"
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:gruber",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sg"
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:sein",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:3sg"
+       }
+      ]
+     },
+     {
+      "n": 5,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:do"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": {
      "found": [],
      "unsettled": [
       {
-       "n": 1,
+       "n": 2,
        "heads": [
         {
-         "head": 2,
+         "head": 4,
          "rel": "nsubj"
         }
        ]
       },
       {
-       "n": 4,
+       "n": 3,
        "heads": [
         {
-         "head": 2,
+         "head": 4,
          "rel": "nsubj"
         }
        ]
@@ -10053,7 +10239,7 @@
      ]
     }
    },
-   "note": "s.u03.4: two nouns beside sein: unsettled."
+   "note": "s.cv01.13: a title and a name on one side of sein: unsettled."
   },
   {
    "id": "phrase-variants/bar/du-after",
