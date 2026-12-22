@@ -108,8 +108,16 @@ in the past with its object in the direct case (\`obj\`), whatever its subject (
 subject takes -ने, or none: मी, आम्ही); in the present and future it agrees with its subject as any verb does. Where the
 object takes -ला (an animate or definite one, in the oblique) or is left unsaid, the past verb agrees with neither: it is
 neutral, the neuter third person singular (त्याने मुलाला पाहिले, मी खाल्ले: Dhongade & Wali 2009, pp. 179-182), so a
--ला object (\`obj\` in the oblique) merges only onto a neutral verb. An
-adjective in -ā, a possessive or a determiner before its noun takes its gender, number and case (\`agrees\`: मोठा घोडा,
+-ला object (\`obj\` in the oblique) merges only onto a neutral verb.
+
+Of the doers, तू alone is marked on such a past verb as well: after the agreement with the object, or the neutral ending,
+stands -स (\`2sg.subj\`, UD's [subj] layer: तू आंबा खाल्लास, तू पोळी खाल्लीस, तू मुलाला पाहिलेस: Dhongade & Wali
+2009, pp. 182-185, whose n. 2 finds it in every aspect and context; Masica 1991, p. 261; Pandharipande 2007, p. 775;
+#458). It is obligatory here: Navalkar (1894, § 222) gives no -स in the paradigm of तूं's older form त्वां, and one
+example of Pandharipande's (p. 781) leaves it out, neither stated as a choice of today's standard. In a negative नाही
+carries it (केले नाहीस: Dhongade & Wali, p. 228). तुम्ही stands as it did: its -त there is not modelled yet.
+
+An adjective in -ā, a possessive or a determiner before its noun takes its gender, number and case (\`agrees\`: मोठा घोडा,
 मोठ्या घरात, माझी बहीण). A noun or a name heads a third person's phrase. Dhongade & Wali (2009), pp. 91-93; Pandharipande
 (2007). Every form is REVIEW.
 
@@ -149,6 +157,21 @@ const TABLES = [
     ],
   ],
   [
+    "you",
+    "khāllās, you ate: तू takes -स after the ending that agrees with the object",
+    [
+      ["mango", "*tu,dir>3:nsubj *amba,dir.sg>3:obj *kha,pst,m,3sg,2sg.subj", "you ate a mango"],
+      ["chapati", "*tu,dir>3:nsubj *poli,dir.sg>3:obj *kha,pst,m,3sg,2sg.subj", "you ate a chapati"],
+      ["banana", "*tu,dir>3:nsubj *kele,dir.sg>3:obj *kha,pst,m,3sg,2sg.subj", "you ate a banana"],
+      ["mangoes", "*tu,dir>3:nsubj *amba,dir.pl>3:obj *kha,pst,m,3sg,2sg.subj", "you ate mangoes"],
+      ["chapatis", "*tu,dir>3:nsubj *poli,dir.pl>3:obj *kha,pst,m,3sg,2sg.subj", "you ate chapatis"],
+      ["bananas", "*tu,dir>3:nsubj *kele,dir.pl>3:obj *kha,pst,m,3sg,2sg.subj", "you ate bananas"],
+      ["neutral", "*tu,dir>3:nsubj *mulga,obl.sg,la>3:obj *pah,pst,n,3sg,2sg.subj", "you saw the boy (his -ला: neutral, then -स)"],
+      ["unsaid", "*tu,dir>2:nsubj *kha,pst,n,3sg,2sg.subj", "you ate (its object unsaid)"],
+      ["negative", "*tu,dir>3:nsubj *kha,pst,n,3sg *nahi,prs,2sg", "you did not eat (नाही says तू, the verb does not)"],
+    ],
+  ],
+  [
     "trans-present",
     "khāto, eats: in the present a verb with an object agrees with its subject",
     [
@@ -184,6 +207,12 @@ const refused = [
   ["two-subjects", "*mi,dir>3:nsubj *tu,dir>3:nsubj *ja,prs,m,1sg", "Two subjects marking two persons on one verb."],
   ["adjective-gender", "*motha,m,dir.sg>2:amod *ghar,dir.sg", "An adjective in another gender than its noun's (मोठा घर)."],
   ["object-la-agrees", "*mi,dir>3:nsubj *mulga,obl.sg,la>3:obj *pah,pst,m,3sg", "A past verb agreeing with an object that takes -ला (मी मुलाला पाहिला): the verb is neutral."],
+  ["you-unmarked", "*tu,dir>3:nsubj *amba,dir.sg>3:obj *kha,pst,m,3sg", "तू with a past verb that lacks its -स (तू आंबा खाल्ला)."],
+  ["you-unmarked-neutral", "*tu,dir>3:nsubj *mulga,obl.sg,la>3:obj *pah,pst,n,3sg", "The same where the verb is neutral (तू मुलाला पाहिले)."],
+  ["i-marked", "*mi,dir>3:nsubj *amba,dir.sg>3:obj *kha,pst,m,3sg,2sg.subj", "-स with another subject (मी आंबा खाल्लास)."],
+  ["he-marked", "*to@Gender=Masc&Number=Sing,obl,ne>3:nsubj *amba,dir.sg>3:obj *kha,pst,m,3sg,2sg.subj", "-स with a doer in -ने (त्याने आंबा खाल्लास)."],
+  ["rahul-marked", "*rahul,obl.sg,ne>3:nsubj *amba,dir.sg>3:obj *kha,pst,m,3sg,2sg.subj", "The same with a name (राहुलने आंबा खाल्लास)."],
+  ["he-direct", "*to@Gender=Masc&Number=Sing,dir>3:nsubj *amba,dir.sg>3:obj *kha,pst,m,3sg", "A third person doer without -ने (तो आंबा खाल्ला)."],
 ] as const;
 for (const [key, spec, why] of refused) out += `| ${phrase(`refused/${key}`, spec).text} | ${why} |\n`;
 
@@ -202,6 +231,8 @@ only by its part of speech. Each row is a phrase as a course sentence writes it.
 const FOUND = [
   ["subject", "*mi,dir *ja,prs,m,1sg", "a pronoun's person on its verb"],
   ["noun", "*mulgi,dir.sg *ye,pst,f,3sg", "a noun subject: its case and number are its own, which its part of speech requires (#249)"],
+  ["you-object", "*tu,dir *amba,dir.sg *kha,pst,m,3sg,2sg.subj", "तू by its -स, the object by the verb's agreement"],
+  ["you-negative", "*tu,dir *kha,pst,n,3sg *nahi,prs,2sg", "तू by नाही's ending, never the past verb's"],
   ["two-verbs", "*mi,dir *caha,dir.sg *pi,prs,f,1sg ani *ja,prs,f,1sg", "a subject before two verbs: unsettled"],
 ] as const;
 for (const [id, spec, why] of FOUND) {
@@ -227,9 +258,9 @@ out += `
 ## Left out
 
 What the prompt does not decide, the learner may choose (ADR 0085): a subject pronoun may be left out where the verb's
-ending says its person and number: Marathi leaves a pronoun subject out freely, its verb's agreement keeping who is
-meant (Dhongade & Wali 2009, pp. 202, 272): a personal pronoun, or the distal तो, ती, ते, Marathi's third person pronoun
-(p. 49; \`drop: {where:
+ending says its person and number (तू before a past verb with its -स too: आंबा खाल्लास): Marathi leaves a pronoun
+subject out freely, its verb's agreement keeping who is meant (Dhongade & Wali 2009, pp. 202, 272): a personal pronoun,
+or the distal तो, ती, ते, Marathi's third person pronoun (p. 49; \`drop: {where:
 [{PronType: Prs}, {PronType: Dem, Deixis: Remt}]}\`: जातो for मी जातो, गेला for तो गेला). The proximal हा, ही, हे says this
 one, which a prompt with *this* decides; a noun subject, and a subject with -ने, whose verb says only its object, never
 are. \`nabu variants ../courses/mr --write\` adds them to the accept sets. Every row is REVIEW.
@@ -242,6 +273,9 @@ const VARIANTS = [
   ["drop-tumhi", "*tumhi,dir>2:nsubj *ja,pst,2pl", "the ending says you"],
   ["drop-to", "*to@Gender=Masc&Number=Sing,dir>2:nsubj *ja,pst,m,3sg", "the ending says he"],
   ["drop-transitive", "*mi,dir>3:nsubj *amba,dir.sg *kha,prs,m,1sg", "the ending says I, an object beside it"],
+  ["drop-tu-object", "*tu,dir>3:nsubj *amba,dir.sg>3:obj *kha,pst,m,3sg,2sg.subj", "-स says you"],
+  ["drop-tu-neutral", "*tu,dir>3:nsubj *mulga,obl.sg,la>3:obj *pah,pst,n,3sg,2sg.subj", "-स says you, the verb neutral"],
+  ["keep-i-object", "*mi,dir>3:nsubj *amba,dir.sg>3:obj *kha,pst,m,3sg", "the verb says the mango, not I"],
   ["keep-ha", "*ha@Gender=Masc&Number=Sing,dir>3:nsubj *rahul,dir.sg *as,prs,3sg", "this one: the proximal stays"],
   ["keep-ergative", "*to@Gender=Masc&Number=Sing,obl,ne>3:nsubj *pustak,dir.sg>3:obj *vac,pst,n,3sg", "the verb says the book, not who read it"],
   ["keep-noun", "*mulgi,dir.sg>2:nsubj *ye,pst,f,3sg", "a noun stays"],

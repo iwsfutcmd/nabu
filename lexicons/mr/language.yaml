@@ -29,7 +29,7 @@ dimensions:
   DET: [Case, Gender, Number]
   PRON: [Case, Gender, Number]
   ADP: [Case, Gender, Number]
-  VERB: [VerbForm, Tense, Aspect, Mood, Person, Number, Gender]
+  VERB: [VerbForm, Tense, Aspect, Mood, Person, Number, Gender, 'Person[subj]', 'Number[subj]']
   AUX: [VerbForm, Tense, Aspect, Mood, Person, Number, Gender]
 lexical:
   NOUN: [Gender]
@@ -84,8 +84,10 @@ features:
   NumType: [Card, Ord]
   Number: [Sing, Plur]
   Number[psor]: [Sing, Plur]
+  Number[subj]: [Sing]  # the doer's number on a past verb that agrees with its object (2sg.subj)
   Person: ['1', '2', '3']
   Person[psor]: ['1', '2', '3']
+  Person[subj]: ['2']  # the doer's person there: only तू has an ending of its own (#458)
   Polarity: [Neg]
   Poss: ['Yes']
   PronType: [Prs, Dem, Int, Ind, Tot, Neg]
@@ -117,7 +119,10 @@ principalParts:
 # takes -ला or is left unsaid: the neutral form, the neuter singular (त्याने मुलाला पाहिले, मी खाल्ले; D&W pp. 179-182),
 # so an object in the oblique merges only onto a neutral past. A subject pronoun is left out where its verb says its
 # person (D&W pp. 202, 272): a personal one, or the distal तो, ती, ते, the third person pronoun (p. 49); never the
-# proximal हा (this one). An adjective, a possessive or a demonstrative before its noun takes its gender, number and
+# proximal हा (this one). तू is marked on such a past verb too, by -स after the object's agreement (तू आंबा खाल्लास, तू
+# पोळी खाल्लीस; neutral too: तू मुलाला पाहिलेस): D&W pp. 182-185 with n. 2 (in every aspect and context), Masica 1991 p.
+# 261, Pandharipande 2007 p. 775 (#458). So तू merges only onto a verb with it and may be left out before one, no other
+# subject onto such a verb, and मी, आम्ही, आपण, तुम्ही stand as they are; any other pronoun takes -ने. An adjective, a possessive or a demonstrative before its noun takes its gender, number and
 # case (मोठा घोडा, मोठ्या घरात, माझी बहीण). REVIEW, every one.
 phrase:
   PRON:
@@ -144,7 +149,25 @@ phrase:
         drop: {where: [{PronType: Prs}, {PronType: Dem, Deixis: Remt}]}
       - rel: nsubj
         pos: [VERB]
+        has: {Tense: Past, Subcat: Tran, 'Person[subj]': '2', 'Number[subj]': Sing}
+        as: {Case: Nom, Person: '2', Number: Sing}
+        marks: {Person: 'Person[subj]', Number: 'Number[subj]'}
+        drop: true
+      - rel: nsubj
+        pos: [VERB]
         has: {Tense: Past, Subcat: Tran}
+        lacks: ['Person[subj]']
+        as: {Case: Obl}
+      - rel: nsubj
+        pos: [VERB]
+        has: {Tense: Past, Subcat: Tran}
+        lacks: ['Person[subj]']
+        as: {Case: Nom, Person: '1'}
+      - rel: nsubj
+        pos: [VERB]
+        has: {Tense: Past, Subcat: Tran}
+        lacks: ['Person[subj]']
+        as: {Case: Nom, Person: '2', Number: Plur}
       - rel: obj
         pos: [VERB]
         has: {Tense: Past, Subcat: Tran}
@@ -154,7 +177,7 @@ phrase:
         pos: [VERB]
         has: {Tense: Past, Subcat: Tran, Gender: Neut, Number: Sing, Person: '3'}
         as: {Case: Obl}
-    notes: {en: 'A subject pronoun in the direct case stands before its verb and marks its person and number there (मी जातो, तू जातोस, आम्ही जातो, ते जातात); it may be left out, since the ending says the person (a personal pronoun, or the distal तो, ती, ते; never हा, this one). Its gender is not marked: मी and तू have none of their own (the speaker''s and the listener''s gender is the sentence''s `persons` tag), and a demonstrative''s is chosen on its token (ती गेली), so the verb keeps the gender it is written with. In the past of a verb with an object, the verb takes its object''s values instead (मी आंबा खाल्ला); an object pronoun with -ला (मला) leaves it neutral (सीमाने मला पाहिले).'}
+    notes: {en: 'A subject pronoun in the direct case stands before its verb and marks its person and number there (मी जातो, तू जातोस, आम्ही जातो, ते जातात); it may be left out, since the ending says the person (a personal pronoun, or the distal तो, ती, ते; never हा, this one). Its gender is not marked: मी and तू have none of their own (the speaker''s and the listener''s gender is the sentence''s `persons` tag), and a demonstrative''s is chosen on its token (ती गेली), so the verb keeps the gender it is written with. In the past of a verb with an object, the verb takes its object''s values instead (मी आंबा खाल्ला); an object pronoun with -ला (मला) leaves it neutral (सीमाने मला पाहिले). तू alone of the doers is marked there too, by -स after the agreement with the object (तू आंबा खाल्लास), and may then be left out (आंबा खाल्लास).'}
   NOUN:
     'on':
       rel: nsubj
@@ -177,6 +200,7 @@ phrase:
       - rel: nsubj
         pos: [VERB]
         has: {Tense: Past, Subcat: Tran}
+        lacks: ['Person[subj]']
       - rel: obj
         pos: [VERB]
         has: {Tense: Past, Subcat: Tran}
@@ -210,6 +234,7 @@ phrase:
       - rel: nsubj
         pos: [VERB]
         has: {Tense: Past, Subcat: Tran}
+        lacks: ['Person[subj]']
       - rel: obj
         pos: [VERB]
         has: {Tense: Past, Subcat: Tran}
@@ -285,6 +310,7 @@ labels:
 - {feats: {VerbForm: Sup}, gloss: {en: 'supine (-आयला): to …, in order to'}, notes: {en: 'After a verb of going or beginning, or आवडते: खायला, जायला, शिकायला. मला वाचायला आवडते: I like to read.'}}
 - {feats: {Number: Sing, Person: '1', VerbForm: Fin}, gloss: {en: 'I (मी)'}, notes: {en: '-ओ for a man and -ए for a woman in the present and the past (मी बोलतो, मी बोलते), -एन in the future (मी बोलेन).'}}
 - {feats: {Number: Sing, Person: '2', VerbForm: Fin}, gloss: {en: 'you (तू)'}, notes: {en: '-ओस, -एस in the present (तू बोलतोस, बोलतेस), -आस, -ईस in the past (बोललास, बोललीस), -शील in the future.'}}
+- {feats: {'Number[subj]': Sing, 'Person[subj]': '2'}, gloss: {en: 'you (तू), the doer: -स in the past of a verb with an object'}, notes: {en: 'The verb agrees with the object and then takes -स for तू: तू आंबा खाल्लास, तू पोळी खाल्लीस, तू काय केलेस?'}}
 - {feats: {Number: Sing, Person: '3', VerbForm: Fin}, gloss: {en: 'he, she, it'}, notes: {en: '-ओ, -ए in the present (तो बोलतो, ती बोलते), -आ, -ई, -ए in the past (बोलला, बोलली, बोलले), -एल in the future.'}}
 - {feats: {Number: Plur, Person: '1', VerbForm: Fin}, gloss: {en: 'we (आम्ही, आपण)'}, notes: {en: '-ओ (आम्ही बोलतो, बोललो), -ऊ in the future (बोलू).'}}
 - {feats: {Number: Plur, Person: '2', VerbForm: Fin}, gloss: {en: 'you all, or you politely (तुम्ही)'}, notes: {en: '-आ in the present (बोलता), -आत in the past (बोललात), -आल in the future (बोलाल).'}}
@@ -316,6 +342,12 @@ labels:
 - {feats: {Gender: Masc, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}, gloss: {en: 'past: he (तो)'}}
 - {feats: {Gender: Fem, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}, gloss: {en: 'past: she (ती)'}}
 - {feats: {Gender: Neut, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}, gloss: {en: 'past: it (ते)'}}
+- {feats: {Gender: Masc, Number: Sing, 'Number[subj]': Sing, Person: '3', 'Person[subj]': '2', Tense: Past, VerbForm: Fin}, gloss: {en: 'past: you did it, one masculine thing (तू आंबा खाल्लास)'}}
+- {feats: {Gender: Fem, Number: Sing, 'Number[subj]': Sing, Person: '3', 'Person[subj]': '2', Tense: Past, VerbForm: Fin}, gloss: {en: 'past: you did it, one feminine thing (तू पोळी खाल्लीस)'}}
+- {feats: {Gender: Neut, Number: Sing, 'Number[subj]': Sing, Person: '3', 'Person[subj]': '2', Tense: Past, VerbForm: Fin}, gloss: {en: 'past: you did it, one neuter thing, or none said to agree with (तू केळे खाल्लेस)'}}
+- {feats: {Gender: Masc, Number: Plur, 'Number[subj]': Sing, Person: '3', 'Person[subj]': '2', Tense: Past, VerbForm: Fin}, gloss: {en: 'past: you did it, masculine things (तू आंबे खाल्लेस)'}}
+- {feats: {Gender: Fem, Number: Plur, 'Number[subj]': Sing, Person: '3', 'Person[subj]': '2', Tense: Past, VerbForm: Fin}, gloss: {en: 'past: you did it, feminine things (तू पोळ्या खाल्ल्यास)'}}
+- {feats: {Gender: Neut, Number: Plur, 'Number[subj]': Sing, Person: '3', 'Person[subj]': '2', Tense: Past, VerbForm: Fin}, gloss: {en: 'past: you did it, neuter things (तू केळी खाल्लीस)'}}
 - {feats: {Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}, gloss: {en: 'past: he, she, it'}}
 - {feats: {Number: Plur, Person: '1', Tense: Past, VerbForm: Fin}, gloss: {en: 'past: we (आम्ही, आपण)'}}
 - {feats: {Number: Plur, Person: '2', Tense: Past, VerbForm: Fin}, gloss: {en: 'past: you all, or you politely (तुम्ही)'}}
