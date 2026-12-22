@@ -205,8 +205,8 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
 - Ratings come from the answer, never the learner (except tier-0 speaking): pace per unit of length decides Hard and Easy
   (`PACE_*`, ADR 0096); tune on real logs, never the simulator's latency model. Never delete events: starting over is a
   `progress_reset` event (ADR 0049).
-- A lesson's review (ADR 0097): earlier sentences picked by need (`reviewSentences`), at most a quarter of its cards,
-  `review: true`. Never pick review in course order.
+- A lesson's review (ADR 0097): earlier sentences picked by need (`reviewSentences`), at most a quarter of its cards
+  (the nearest gates' `GATE.pullSlots` cards aside, #563), `review: true`. Never pick review in course order.
 - The planner is pure: (request, state, bundle, now, seed) → plan. Re-tune CALIBRATION_WEIGHT only against
   test/simulation*.test.ts with NABU_FULL_SIMULATION=1 (every course within ±5pp of 85%, no lesson dropping a new part);
   golden files: UPDATE_GOLDEN=1. Every new part of a lesson is presented in it (hard constraint, ADR 0050).

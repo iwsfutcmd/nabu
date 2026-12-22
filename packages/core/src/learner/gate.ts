@@ -289,7 +289,7 @@ export interface NearGate {
 /**
  * The gates nearest to opening (issue #160), for the planner to aim at: of the gate tests that wait only on
  * words being known (ADR 0100), on a node the learner has done, whose target is ready (a rule's atom) or waits
- * on its lexeme being known (a lexeme's own), whose other targets stand as the test lets them, and that are not
+ * on its lexeme being known (a lexeme's own) or shown to be produced (a bound lexeme's, #563), whose other targets stand as the test lets them, and that are not
  * waiting after a miss, each target's test lacking the fewest skills (one sentence opening is enough for its
  * target: none for a target one already can), then the `GATE.pull` targets lacking fewest, in course order on a
  * tie. Nothing is loosened: a gate still opens only as `openGates` says; this only says which words to show their
@@ -322,17 +322,23 @@ export const nearestGates = (course: CourseView, state: LearnerState, options: G
       if (sentence.parts.some((p) => suspended.has(p)) || waiting(course, state, test.target, options.today, band)) continue;
       const kind = index.targets.get(test.target);
       const lexeme = targetLexeme(test.target);
-      if (!lexical(kind) && !readyOf(course, state, test.target, facetsOff)) continue;
+      // A target or another atom not ready yet waits on skills where it is a lexeme's own, or a bound lexeme's that still
+      // lacks some: showing it can be produced supplies it, so its skills count with the rest. One whose lexeme lacks
+      // none waits on its second word, and a rule's atom on its hosts: no skill to aim at.
+      const waits = (t: string): boolean => {
+        const own = targetLexeme(t);
+        return own !== undefined && (lexical(index.targets.get(t)) || lacking(own).length > 0);
+      };
+      if (!lexical(kind) && !readyOf(course, state, test.target, facetsOff) && !waits(test.target)) continue;
       const atCycle = new Set(test.ready ?? []);
       const others = new Set((sentence.atoms ?? []).map((a) => a.atom).filter((a) => a !== test.target));
-      // Another target may stand at ready (a cycle): one that is a lexeme's own waits only on its lexeme being known,
-      // so its skills count with the rest; any other must be ready already.
-      const waitsOnSkills = (o: string): boolean => atCycle.has(o) && lexical(index.targets.get(o)) && targetLexeme(o) !== undefined;
+      // Another target may stand at ready (a cycle).
+      const waitsOnSkills = (o: string): boolean => atCycle.has(o) && waits(o);
       if ([...others].some((o) => !(learnedOf(state, o) || (atCycle.has(o) && readyOf(course, state, o, facetsOff)) || waitsOnSkills(o)))) continue;
       const gated = new Set([...others, test.target].flatMap((t) => targetLexeme(t) ?? []));
       const keys = new Set(sentence.parts.filter((p) => !gated.has(p)).flatMap(lacking));
-      if (lexical(kind) && lexeme !== undefined) for (const k of lacking(lexeme)) keys.add(k);
-      for (const o of others) if (!learnedOf(state, o) && waitsOnSkills(o)) for (const k of lacking(targetLexeme(o) as string)) keys.add(k);
+      if (lexeme !== undefined && (lexical(kind) || !readyOf(course, state, test.target, facetsOff))) for (const k of lacking(lexeme)) keys.add(k);
+      for (const o of others) if (!learnedOf(state, o) && (lexical(index.targets.get(o)) || !readyOf(course, state, o, facetsOff)) && waitsOnSkills(o)) for (const k of lacking(targetLexeme(o) as string)) keys.add(k);
       if (keys.size === 0) {
         openable.add(test.target);
         nearest.delete(test.target);
