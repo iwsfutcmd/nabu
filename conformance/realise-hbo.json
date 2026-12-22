@@ -16466,6 +16466,863 @@
         }
       },
       "note": "עִמָּךְ ʿimmāḵ in pause (JM § 103d, i; REVIEW). Issue #388."
+    },
+    {
+      "id": "realise/hbo/pause/alef-verb-amar-2ms",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:impf-2"
+          },
+          {
+            "lexeme": "lexeme:amar",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:yiqtol"
+          },
+          {
+            "lexeme": "lexeme:ms.verb"
+          }
+        ],
+        "context": [
+          "pause"
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "תֹ+אמֵ֫ר",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-pause",
+              "branch": "alef-verb"
+            }
+          ]
+        }
+      },
+      "note": "תֹּאמֵר (1 Kgs 5:20, in pause; Pr 1:21, 3fs): the yiqtol's t- forms of אָמַר keep the pausal ē, beside יֹאמַר (JM § 73d). REVIEW."
+    },
+    {
+      "id": "realise/hbo/suffix/perf-3ms-3fs",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:laqach",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:qatal"
+          },
+          {
+            "lexeme": "lexeme:perf-3ms"
+          },
+          {
+            "lexeme": "lexeme:sfx-3fs"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "לְקָחָ֫+הּ",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress",
+              "branch": "stress"
+            },
+            {
+              "rule": "rule:hbo-pretonic",
+              "branch": "lengthening"
+            }
+          ]
+        }
+      },
+      "note": "לְקָחָהּ (Dt 20:7, 24:3): the suffix takes the perfect's reduced stem (JM § 61d, 62). REVIEW."
+    },
+    {
+      "id": "realise/hbo/suffix/perf-3ms-3mp",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:natan",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:qatal"
+          },
+          {
+            "lexeme": "lexeme:perf-3ms"
+          },
+          {
+            "lexeme": "lexeme:sfx-3mp"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "נְתָנָ֫+ם",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress",
+              "branch": "stress"
+            },
+            {
+              "rule": "rule:hbo-pretonic",
+              "branch": "lengthening"
+            }
+          ]
+        }
+      },
+      "note": "נְתָנָם (1 Sm 14:10; JM § 61d). REVIEW."
+    },
+    {
+      "id": "realise/hbo/suffix/perf-3ms-1cp",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:shalach",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:qatal"
+          },
+          {
+            "lexeme": "lexeme:perf-3ms"
+          },
+          {
+            "lexeme": "lexeme:sfx-1cp"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "שְׁלָחָ֫+נוּ",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-pretonic",
+              "branch": "lengthening"
+            }
+          ]
+        }
+      },
+      "note": "שְׁלָחָנוּ (Codex; JM § 61d). REVIEW."
+    },
+    {
+      "id": "realise/hbo/suffix/perf-3ms-3ms",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:shalach",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:qatal"
+          },
+          {
+            "lexeme": "lexeme:perf-3ms"
+          },
+          {
+            "lexeme": "lexeme:sfx-3ms"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "שְׁלָח+וֹ֫",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress",
+              "branch": "stress"
+            },
+            {
+              "rule": "rule:hbo-pretonic",
+              "branch": "lengthening"
+            }
+          ]
+        }
+      },
+      "note": "שְׁלָחוֹ (2 Kgs 19:4): the open vowel before -ô is lengthened (JM § 62). REVIEW."
+    },
+    {
+      "id": "realise/hbo/suffix/perf-3ms-2ms",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:natan",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:qatal"
+          },
+          {
+            "lexeme": "lexeme:perf-3ms"
+          },
+          {
+            "lexeme": "lexeme:sfx-2ms"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "נְתָנְ+ךָ֫",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-pretonic",
+              "branch": "lengthening"
+            },
+            {
+              "rule": "rule:hbo-stress",
+              "branch": "stress"
+            }
+          ]
+        }
+      },
+      "note": "נְתָנְךָ (1 Sm 24:11): lengthened before -ḵā, whose kaf has no dagesh (JM § 61d, 62). REVIEW."
+    },
+    {
+      "id": "realise/hbo/suffix/perf-3cp",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:azav",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:qatal"
+          },
+          {
+            "lexeme": "lexeme:perf-3cp"
+          },
+          {
+            "lexeme": "lexeme:sfx-1cs"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "עֲזָב+וּ֫+נִי",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress",
+              "branch": "stress"
+            },
+            {
+              "rule": "rule:hbo-pretonic",
+              "branch": "lengthening"
+            }
+          ]
+        }
+      },
+      "note": "עֲזָבוּנִי (1 Kgs 11:33): lengthened before -û (JM § 62). REVIEW."
+    },
+    {
+      "id": "realise/hbo/suffix/perf-3cp-3ms",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:shamar",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:qatal"
+          },
+          {
+            "lexeme": "lexeme:perf-3cp"
+          },
+          {
+            "lexeme": "lexeme:sfx-3ms"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "שְׁמָר+וּ֫+הוּ",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress",
+              "branch": "stress"
+            },
+            {
+              "rule": "rule:hbo-pretonic",
+              "branch": "lengthening"
+            }
+          ]
+        }
+      },
+      "note": "שְׁמָרוּהוּ (JM § 62). REVIEW."
+    },
+    {
+      "id": "realise/hbo/suffix/impf-3fs-full",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:wayyiqtol"
+          },
+          {
+            "lexeme": "lexeme:impf-3"
+          },
+          {
+            "lexeme": "lexeme:ahav",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:ms.verb"
+          },
+          {
+            "lexeme": "lexeme:sfx-3fs"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "וַ+יֶּ+אֱהָבֶ֫+הָ",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-wayyiqtol",
+              "branch": "double"
+            },
+            {
+              "rule": "rule:hbo-stress",
+              "branch": "stress"
+            }
+          ]
+        }
+      },
+      "note": "וַיֶּאֱהָבֶהָ (Gn 24:67): the imperfect's -ehā after a full vowel (JM § 61f). REVIEW."
+    },
+    {
+      "id": "realise/hbo/suffix/impf-3fs-reduced",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:wayyiqtol"
+          },
+          {
+            "lexeme": "lexeme:impf-3"
+          },
+          {
+            "lexeme": "lexeme:natan",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:ms.verb"
+          },
+          {
+            "lexeme": "lexeme:sfx-3fs"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "וַ+יִּ+תְּנָ֫+הּ",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-wayyiqtol",
+              "branch": "double"
+            },
+            {
+              "rule": "rule:hbo-stress",
+              "branch": "stress"
+            }
+          ]
+        }
+      },
+      "note": "וַיִּתְּנָהּ (1 Kgs 9:16): -āh after a reduced vowel (JM § 61f). REVIEW."
+    },
+    {
+      "id": "realise/hbo/suffix/impf-3fs-iii-he",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:wayyiqtol"
+          },
+          {
+            "lexeme": "lexeme:impf-3"
+          },
+          {
+            "lexeme": "lexeme:asah",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:ms.verb"
+          },
+          {
+            "lexeme": "lexeme:sfx-3fs"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "וַ+יַּ+עֲשֶׂ֫+הָ",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-wayyiqtol",
+              "branch": "double"
+            },
+            {
+              "rule": "rule:hbo-stress",
+              "branch": "stress"
+            }
+          ]
+        }
+      },
+      "note": "וַיַּעֲשֶׂהָ: a III-he verb's -ehā, its he gone (JM § 79k). REVIEW."
+    },
+    {
+      "id": "realise/hbo/suffix/impf-3mp",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:wayyiqtol"
+          },
+          {
+            "lexeme": "lexeme:impf-3"
+          },
+          {
+            "lexeme": "lexeme:natan",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:ms.verb"
+          },
+          {
+            "lexeme": "lexeme:sfx-3mp"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "וַ+יִּ+תְּנֵ֫+ם",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-wayyiqtol",
+              "branch": "double"
+            },
+            {
+              "rule": "rule:hbo-stress",
+              "branch": "stress"
+            }
+          ]
+        }
+      },
+      "note": "וַיִּתְּנֵם (1 Chr 12:19; JM § 61d). REVIEW."
+    },
+    {
+      "id": "realise/hbo/suffix/impf-i-nun",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:wayyiqtol"
+          },
+          {
+            "lexeme": "lexeme:impf-3"
+          },
+          {
+            "lexeme": "lexeme:laqach",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:ms.verb"
+          },
+          {
+            "lexeme": "lexeme:sfx-3ms"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "וַ+יִּ+קָּחֵ֫+הוּ",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-wayyiqtol",
+              "branch": "double"
+            },
+            {
+              "rule": "rule:hbo-stress",
+              "branch": "stress"
+            }
+          ]
+        }
+      },
+      "note": "וַיִּקָּחֵהוּ (1 Kgs 17:19; JM § 62b, 72). REVIEW."
+    },
+    {
+      "id": "realise/hbo/suffix/impf-i-yod-hiphil",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:impf-2"
+          },
+          {
+            "lexeme": "lexeme:hoshia",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:yiqtol"
+          },
+          {
+            "lexeme": "lexeme:ms.verb"
+          },
+          {
+            "lexeme": "lexeme:sfx-1cp"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "ת+וֹשִׁיעֵ֫+נוּ",
+          "status": "given",
+          "steps": []
+        }
+      },
+      "note": "תּוֹשִׁיעֵנוּ (Codex; JM § 75). REVIEW."
+    },
+    {
+      "id": "realise/hbo/suffix/impf-yod-undoubled",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:wayyiqtol"
+          },
+          {
+            "lexeme": "lexeme:impf-3"
+          },
+          {
+            "lexeme": "lexeme:hemit",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:ms.verb"
+          },
+          {
+            "lexeme": "lexeme:sfx-3ms"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "וַ+יְ+מִיתֵ֫+הוּ",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-wayyiqtol",
+              "branch": "double"
+            },
+            {
+              "rule": "rule:hbo-stress",
+              "branch": "stress"
+            },
+            {
+              "rule": "rule:hbo-reduction",
+              "branch": "prefix"
+            }
+          ]
+        }
+      },
+      "note": "וַיְמִיתֵהוּ (1 Chr 2:3): the prefix reduced, its yod no longer doubled (JM § 18m). REVIEW."
+    },
+    {
+      "id": "realise/hbo/suffix/impf-mp-a",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:impf-2"
+          },
+          {
+            "lexeme": "lexeme:shama",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:yiqtol"
+          },
+          {
+            "lexeme": "lexeme:mp.verb"
+          },
+          {
+            "lexeme": "lexeme:sfx-3fs"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "תִ+שְׁמָע+וּ֫+הָ",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress",
+              "branch": "stress"
+            }
+          ]
+        }
+      },
+      "note": "תִשְׁמָעוּהָ (Jer 13:17): an a-verb keeps ā before -û (JM § 62b). REVIEW."
+    },
+    {
+      "id": "realise/hbo/suffix/impf-mp-iii-he",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:impf-3"
+          },
+          {
+            "lexeme": "lexeme:asah",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:yiqtol"
+          },
+          {
+            "lexeme": "lexeme:mp.verb"
+          },
+          {
+            "lexeme": "lexeme:sfx-3fs"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "יַ+עֲשׂ+וּ֫+הָ",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress",
+              "branch": "stress"
+            }
+          ]
+        }
+      },
+      "note": "יַעֲשׂוּהָ (Mic 2:1): a I-guttural III-he verb (JM § 68, 79). REVIEW."
+    },
+    {
+      "id": "realise/hbo/suffix/impv-mp-a",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:shama",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:impv"
+          },
+          {
+            "lexeme": "lexeme:mp.verb"
+          },
+          {
+            "lexeme": "lexeme:sfx-1cs"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "שְׁמָע+וּ֫+נִי",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress",
+              "branch": "stress"
+            }
+          ]
+        }
+      },
+      "note": "שְׁמָעוּנִי (Gn 23:8; JM § 64a). REVIEW."
+    },
+    {
+      "id": "realise/hbo/suffix/impv-mp-o",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:azav",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:impv"
+          },
+          {
+            "lexeme": "lexeme:mp.verb"
+          },
+          {
+            "lexeme": "lexeme:sfx-3fs"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "עִזְב+וּ֫+הָ",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress",
+              "branch": "stress"
+            }
+          ]
+        }
+      },
+      "note": "עִזְבוּהָ (Jer 51:9): an o-verb's plural keeps its stem. REVIEW."
+    },
+    {
+      "id": "realise/hbo/suffix/impv-mp-alef",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:akhal",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:impv"
+          },
+          {
+            "lexeme": "lexeme:mp.verb"
+          },
+          {
+            "lexeme": "lexeme:sfx-3fs"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "אִכְל+וּ֫+הָ",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress",
+              "branch": "stress"
+            }
+          ]
+        }
+      },
+      "note": "אִכְלוּהָ (Lv 10:12). REVIEW."
+    },
+    {
+      "id": "realise/hbo/suffix/inf-pause",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:le"
+          },
+          {
+            "lexeme": "lexeme:harag",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:inf"
+          },
+          {
+            "lexeme": "lexeme:sfx-2ms"
+          }
+        ],
+        "context": [
+          "pause"
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "לְ+הָרְגֶ֫+ךָ",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-pause",
+              "branch": "ekha"
+            }
+          ]
+        }
+      },
+      "note": "לְהָרְגֶךָ (Gn 27:42): no dagesh lene before the pause's -éḵā. REVIEW."
     }
   ]
 }
