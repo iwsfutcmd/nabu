@@ -90,9 +90,9 @@ sentences:
   forms:
     chg-Arab/standard:
       text: ایکی پچاق و اوچ المه.
-      tokens: [{surface: ایکی, lexeme: ikki, readings: {schluessel: ikki}}, {surface: پچاق, lexemes: [{lexeme: pichaq, base: true}, {lexeme: nom}], readings: {schluessel: pičaq}}, {surface: و, lexeme: wa,
-          readings: {schluessel: wä}}, {surface: اوچ, lexeme: uch, readings: {schluessel: üč}}, {surface: المه, lexemes: [{lexeme: alma, base: true}, {lexeme: nom}], readings: {schluessel: alma}}]
-      reverse: ایکی پچاق و اوچ المه
+      tokens: [{surface: ایکی, lexeme: ikki, n: 1, head: 2, rel: nummod, readings: {schluessel: ikki}}, {surface: پچاق, lexemes: [{lexeme: pichaq, base: true, n: 2}, {lexeme: nom}], readings: {schluessel: pičaq}}, {surface: و, lexeme: wa,
+          readings: {schluessel: wä}}, {surface: اوچ, lexeme: uch, n: 4, head: 5, rel: nummod, readings: {schluessel: üč}}, {surface: المه, lexemes: [{lexeme: alma, base: true, n: 5}, {lexeme: nom}], readings: {schluessel: alma}}]
+      reverse: "ایکی پچاق و اوچ المه\nایکی پچاق و اوچ المه\u200cلار\nایکی پچاقلار و اوچ المه\nایکی پچاقلار و اوچ المه\u200cلار"
   translations:
     en: Two knives and three apples.
   provenance:
@@ -103,9 +103,9 @@ sentences:
   forms:
     chg-Arab/standard:
       text: منده تورت المه بار.
-      tokens: [{surface: منده, lexemes: [{lexeme: man, surface: من, base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: mändä}}, {surface: تورت, lexeme: tort, readings: {schluessel: tört}},
-        {surface: المه, lexemes: [{lexeme: alma, base: true}, {lexeme: nom}], readings: {schluessel: alma}}, {surface: بار, lexeme: bar, readings: {schluessel: bar}}]
-      reverse: منده تورت المه بار
+      tokens: [{surface: منده, lexemes: [{lexeme: man, surface: من, base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: mändä}}, {surface: تورت, lexeme: tort, n: 3, head: 4, rel: nummod, readings: {schluessel: tört}},
+        {surface: المه, lexemes: [{lexeme: alma, base: true, n: 4}, {lexeme: nom}], readings: {schluessel: alma}}, {surface: بار, lexeme: bar, readings: {schluessel: bar}}]
+      reverse: "منده تورت المه بار\nمنده تورت المه\u200cلار بار"
   translations:
     en: |-
       I have four apples.
@@ -118,9 +118,9 @@ sentences:
   forms:
     chg-Arab/standard:
       text: اینی بش المه ییدی.
-      tokens: [{surface: اینی, lexemes: [{lexeme: ini, base: true}, {lexeme: nom}], readings: {schluessel: ini}}, {surface: بش, lexeme: bash, readings: {schluessel: bäš}}, {surface: المه, lexemes: [{lexeme: alma,
-              base: true}, {lexeme: nom}], readings: {schluessel: alma}}, {surface: ییدی, lexemes: [{lexeme: ye, surface: یی, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: yedi}}]
-      reverse: اینی بش المه ییدی
+      tokens: [{surface: اینی, lexemes: [{lexeme: ini, base: true}, {lexeme: nom}], readings: {schluessel: ini}}, {surface: بش, lexeme: bash, n: 2, head: 3, rel: nummod, readings: {schluessel: bäš}}, {surface: المه, lexemes: [{lexeme: alma,
+              base: true, n: 3}, {lexeme: nom}], readings: {schluessel: alma}}, {surface: ییدی, lexemes: [{lexeme: ye, surface: یی, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: yedi}}]
+      reverse: "اینی بش المه ییدی\nاینی بش المه\u200cلار ییدی"
   translations:
     en: The younger brother ate five apples.
   provenance:
@@ -155,8 +155,8 @@ sentences:
   forms:
     chg-Arab/standard:
       text: اون المه.
-      tokens: [{surface: اون, lexeme: 'on', readings: {schluessel: 'on'}}, {surface: المه, lexemes: [{lexeme: alma, base: true}, {lexeme: nom}], readings: {schluessel: alma}}]
-      reverse: اون المه
+      tokens: [{surface: اون, lexeme: 'on', n: 1, head: 2, rel: nummod, readings: {schluessel: 'on'}}, {surface: المه, lexemes: [{lexeme: alma, base: true, n: 2}, {lexeme: nom}], readings: {schluessel: alma}}]
+      reverse: "اون المه\nاون المه\u200cلار"
   translations:
     en: Ten apples.
   provenance:
@@ -167,8 +167,10 @@ sentences:
   forms:
     chg-Arab/standard:
       text: ییکرمه پچاق.
-      tokens: [{surface: ییکرمه, lexeme: yigirma, readings: {schluessel: yigirmä}}, {surface: پچاق, lexemes: [{lexeme: pichaq, base: true}, {lexeme: nom}], readings: {schluessel: pičaq}}]
-      reverse: ییکرمه پچاق
+      tokens: [{surface: ییکرمه, lexeme: yigirma, n: 1, head: 2, rel: nummod, readings: {schluessel: yigirmä}}, {surface: پچاق, lexemes: [{lexeme: pichaq, base: true, n: 2}, {lexeme: nom}], readings: {schluessel: pičaq}}]
+      reverse: |-
+        ییکرمه پچاق
+        ییکرمه پچاقلار
   translations:
     en: Twenty knives.
   provenance:
@@ -191,9 +193,9 @@ sentences:
   forms:
     chg-Arab/standard:
       text: الیک المه بار.
-      tokens: [{surface: الیک, lexeme: allik, readings: {schluessel: ällik}}, {surface: المه, lexemes: [{lexeme: alma, base: true}, {lexeme: nom}], readings: {schluessel: alma}}, {surface: بار, lexeme: bar,
+      tokens: [{surface: الیک, lexeme: allik, n: 1, head: 2, rel: nummod, readings: {schluessel: ällik}}, {surface: المه, lexemes: [{lexeme: alma, base: true, n: 2}, {lexeme: nom}], readings: {schluessel: alma}}, {surface: بار, lexeme: bar,
           readings: {schluessel: bar}}]
-      reverse: الیک المه بار
+      reverse: "الیک المه بار\nالیک المه\u200cلار بار"
   translations:
     en: There are fifty apples.
   provenance:
@@ -230,8 +232,8 @@ sentences:
   forms:
     chg-Arab/standard:
       text: مینک المه.
-      tokens: [{surface: مینک, lexeme: ming, readings: {schluessel: miŋ}}, {surface: المه, lexemes: [{lexeme: alma, base: true}, {lexeme: nom}], readings: {schluessel: alma}}]
-      reverse: مینک المه
+      tokens: [{surface: مینک, lexeme: ming, n: 1, head: 2, rel: nummod, readings: {schluessel: miŋ}}, {surface: المه, lexemes: [{lexeme: alma, base: true, n: 2}, {lexeme: nom}], readings: {schluessel: alma}}]
+      reverse: "مینک المه\nمینک المه\u200cلار"
   translations:
     en: |-
       A thousand apples.
@@ -657,9 +659,11 @@ sentences:
   forms:
     chg-Arab/standard:
       text: منده الیک پچاق بار.
-      tokens: [{surface: منده, lexemes: [{lexeme: man, surface: من, base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: mändä}}, {surface: الیک, lexeme: allik, readings: {schluessel: ällik}},
-        {surface: پچاق, lexemes: [{lexeme: pichaq, base: true}, {lexeme: nom}], readings: {schluessel: pičaq}}, {surface: بار, lexeme: bar, readings: {schluessel: bar}}]
-      reverse: منده الیک پچاق بار
+      tokens: [{surface: منده, lexemes: [{lexeme: man, surface: من, base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: mändä}}, {surface: الیک, lexeme: allik, n: 3, head: 4, rel: nummod, readings: {schluessel: ällik}},
+        {surface: پچاق, lexemes: [{lexeme: pichaq, base: true, n: 4}, {lexeme: nom}], readings: {schluessel: pičaq}}, {surface: بار, lexeme: bar, readings: {schluessel: bar}}]
+      reverse: |-
+        منده الیک پچاق بار
+        منده الیک پچاقلار بار
   translations:
     en: I have fifty knives.
   provenance:
@@ -671,9 +675,9 @@ sentences:
   forms:
     chg-Arab/standard:
       text: الته المه بار.
-      tokens: [{surface: الته, lexeme: alta, readings: {schluessel: altä}}, {surface: المه, lexemes: [{lexeme: alma, base: true}, {lexeme: nom}], readings: {schluessel: alma}}, {surface: بار, lexeme: bar,
+      tokens: [{surface: الته, lexeme: alta, n: 1, head: 2, rel: nummod, readings: {schluessel: altä}}, {surface: المه, lexemes: [{lexeme: alma, base: true, n: 2}, {lexeme: nom}], readings: {schluessel: alma}}, {surface: بار, lexeme: bar,
           readings: {schluessel: bar}}]
-      reverse: الته المه بار
+      reverse: "الته المه بار\nالته المه\u200cلار بار"
   translations:
     en: There are six apples.
   provenance:
@@ -685,10 +689,10 @@ sentences:
   forms:
     chg-Arab/standard:
       text: اینی الته المه ییدی.
-      tokens: [{surface: اینی, lexemes: [{lexeme: ini, base: true}, {lexeme: nom}], readings: {schluessel: ini}}, {surface: الته, lexeme: alta, readings: {schluessel: altä}}, {surface: المه, lexemes: [
-            {lexeme: alma, base: true}, {lexeme: nom}], readings: {schluessel: alma}}, {surface: ییدی, lexemes: [{lexeme: ye, surface: یی, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {
+      tokens: [{surface: اینی, lexemes: [{lexeme: ini, base: true}, {lexeme: nom}], readings: {schluessel: ini}}, {surface: الته, lexeme: alta, n: 2, head: 3, rel: nummod, readings: {schluessel: altä}}, {surface: المه, lexemes: [
+            {lexeme: alma, base: true, n: 3}, {lexeme: nom}], readings: {schluessel: alma}}, {surface: ییدی, lexemes: [{lexeme: ye, surface: یی, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {
             schluessel: yedi}}]
-      reverse: اینی الته المه ییدی
+      reverse: "اینی الته المه ییدی\nاینی الته المه\u200cلار ییدی"
   translations:
     en: The younger brother ate six apples.
   provenance:
@@ -700,9 +704,11 @@ sentences:
   forms:
     chg-Arab/standard:
       text: منده ایکی اینی بار.
-      tokens: [{surface: منده, lexemes: [{lexeme: man, surface: من, base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: mändä}}, {surface: ایکی, lexeme: ikki, readings: {schluessel: ikki}},
-        {surface: اینی, lexemes: [{lexeme: ini, base: true}, {lexeme: nom}], readings: {schluessel: ini}}, {surface: بار, lexeme: bar, readings: {schluessel: bar}}]
-      reverse: منده ایکی اینی بار
+      tokens: [{surface: منده, lexemes: [{lexeme: man, surface: من, base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: mändä}}, {surface: ایکی, lexeme: ikki, n: 3, head: 4, rel: nummod, readings: {schluessel: ikki}},
+        {surface: اینی, lexemes: [{lexeme: ini, base: true, n: 4}, {lexeme: nom}], readings: {schluessel: ini}}, {surface: بار, lexeme: bar, readings: {schluessel: bar}}]
+      reverse: |-
+        منده ایکی اینی بار
+        منده ایکی اینیلار بار
   translations:
     en: I have two younger brothers.
   provenance:
@@ -728,9 +734,11 @@ sentences:
   forms:
     chg-Arab/standard:
       text: منده بش پچاق بار.
-      tokens: [{surface: منده, lexemes: [{lexeme: man, surface: من, base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: mändä}}, {surface: بش, lexeme: bash, readings: {schluessel: bäš}}, {
-          surface: پچاق, lexemes: [{lexeme: pichaq, base: true}, {lexeme: nom}], readings: {schluessel: pičaq}}, {surface: بار, lexeme: bar, readings: {schluessel: bar}}]
-      reverse: منده بش پچاق بار
+      tokens: [{surface: منده, lexemes: [{lexeme: man, surface: من, base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: mändä}}, {surface: بش, lexeme: bash, n: 3, head: 4, rel: nummod, readings: {schluessel: bäš}}, {
+          surface: پچاق, lexemes: [{lexeme: pichaq, base: true, n: 4}, {lexeme: nom}], readings: {schluessel: pičaq}}, {surface: بار, lexeme: bar, readings: {schluessel: bar}}]
+      reverse: |-
+        منده بش پچاق بار
+        منده بش پچاقلار بار
   translations:
     en: I have five knives.
   provenance:
@@ -872,10 +880,10 @@ sentences:
   forms:
     chg-Arab/standard:
       text: اینی ایکی المه ییدی.
-      tokens: [{surface: اینی, lexemes: [{lexeme: ini, base: true}, {lexeme: nom}], readings: {schluessel: ini}}, {surface: ایکی, lexeme: ikki, readings: {schluessel: ikki}}, {surface: المه, lexemes: [
-            {lexeme: alma, base: true}, {lexeme: nom}], readings: {schluessel: alma}}, {surface: ییدی, lexemes: [{lexeme: ye, surface: یی, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {
+      tokens: [{surface: اینی, lexemes: [{lexeme: ini, base: true}, {lexeme: nom}], readings: {schluessel: ini}}, {surface: ایکی, lexeme: ikki, n: 2, head: 3, rel: nummod, readings: {schluessel: ikki}}, {surface: المه, lexemes: [
+            {lexeme: alma, base: true, n: 3}, {lexeme: nom}], readings: {schluessel: alma}}, {surface: ییدی, lexemes: [{lexeme: ye, surface: یی, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {
             schluessel: yedi}}]
-      reverse: اینی ایکی المه ییدی
+      reverse: "اینی ایکی المه ییدی\nاینی ایکی المه\u200cلار ییدی"
   translations:
     en: The younger brother ate two apples.
   provenance:
@@ -943,10 +951,10 @@ sentences:
   forms:
     chg-Arab/standard:
       text: اینی اون المه ییدی.
-      tokens: [{surface: اینی, lexemes: [{lexeme: ini, base: true}, {lexeme: nom}], readings: {schluessel: ini}}, {surface: اون, lexeme: 'on', readings: {schluessel: 'on'}}, {surface: المه, lexemes: [{
-              lexeme: alma, base: true}, {lexeme: nom}], readings: {schluessel: alma}}, {surface: ییدی, lexemes: [{lexeme: ye, surface: یی, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {
+      tokens: [{surface: اینی, lexemes: [{lexeme: ini, base: true}, {lexeme: nom}], readings: {schluessel: ini}}, {surface: اون, lexeme: 'on', n: 2, head: 3, rel: nummod, readings: {schluessel: 'on'}}, {surface: المه, lexemes: [{
+              lexeme: alma, base: true, n: 3}, {lexeme: nom}], readings: {schluessel: alma}}, {surface: ییدی, lexemes: [{lexeme: ye, surface: یی, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {
             schluessel: yedi}}]
-      reverse: اینی اون المه ییدی
+      reverse: "اینی اون المه ییدی\nاینی اون المه\u200cلار ییدی"
   translations:
     en: The younger brother ate ten apples.
   provenance:
@@ -958,9 +966,11 @@ sentences:
   forms:
     chg-Arab/standard:
       text: منده اوتوز پچاق بار.
-      tokens: [{surface: منده, lexemes: [{lexeme: man, surface: من, base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: mändä}}, {surface: اوتوز, lexeme: ottuz, readings: {schluessel: ottuz}},
-        {surface: پچاق, lexemes: [{lexeme: pichaq, base: true}, {lexeme: nom}], readings: {schluessel: pičaq}}, {surface: بار, lexeme: bar, readings: {schluessel: bar}}]
-      reverse: منده اوتوز پچاق بار
+      tokens: [{surface: منده, lexemes: [{lexeme: man, surface: من, base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: mändä}}, {surface: اوتوز, lexeme: ottuz, n: 3, head: 4, rel: nummod, readings: {schluessel: ottuz}},
+        {surface: پچاق, lexemes: [{lexeme: pichaq, base: true, n: 4}, {lexeme: nom}], readings: {schluessel: pičaq}}, {surface: بار, lexeme: bar, readings: {schluessel: bar}}]
+      reverse: |-
+        منده اوتوز پچاق بار
+        منده اوتوز پچاقلار بار
   translations:
     en: I have thirty knives.
   provenance:
@@ -1000,9 +1010,9 @@ sentences:
   forms:
     chg-Arab/standard:
       text: منده قیرق المه بار.
-      tokens: [{surface: منده, lexemes: [{lexeme: man, surface: من, base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: mändä}}, {surface: قیرق, lexeme: qirq, readings: {schluessel: qirq}},
-        {surface: المه, lexemes: [{lexeme: alma, base: true}, {lexeme: nom}], readings: {schluessel: alma}}, {surface: بار, lexeme: bar, readings: {schluessel: bar}}]
-      reverse: منده قیرق المه بار
+      tokens: [{surface: منده, lexemes: [{lexeme: man, surface: من, base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: mändä}}, {surface: قیرق, lexeme: qirq, n: 3, head: 4, rel: nummod, readings: {schluessel: qirq}},
+        {surface: المه, lexemes: [{lexeme: alma, base: true, n: 4}, {lexeme: nom}], readings: {schluessel: alma}}, {surface: بار, lexeme: bar, readings: {schluessel: bar}}]
+      reverse: "منده قیرق المه بار\nمنده قیرق المه\u200cلار بار"
   translations:
     en: I have forty apples.
   provenance:
@@ -1014,9 +1024,11 @@ sentences:
   forms:
     chg-Arab/standard:
       text: اینیده سکز پچاق بار.
-      tokens: [{surface: اینیده, lexemes: [{lexeme: ini, surface: اینی, base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: inidä}}, {surface: سکز, lexeme: sakkiz, readings: {schluessel: säkkiz}},
-        {surface: پچاق, lexemes: [{lexeme: pichaq, base: true}, {lexeme: nom}], readings: {schluessel: pičaq}}, {surface: بار, lexeme: bar, readings: {schluessel: bar}}]
-      reverse: اینیده سکز پچاق بار
+      tokens: [{surface: اینیده, lexemes: [{lexeme: ini, surface: اینی, base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: inidä}}, {surface: سکز, lexeme: sakkiz, n: 3, head: 4, rel: nummod, readings: {schluessel: säkkiz}},
+        {surface: پچاق, lexemes: [{lexeme: pichaq, base: true, n: 4}, {lexeme: nom}], readings: {schluessel: pičaq}}, {surface: بار, lexeme: bar, readings: {schluessel: bar}}]
+      reverse: |-
+        اینیده سکز پچاق بار
+        اینیده سکز پچاقلار بار
   translations:
     en: The younger brother has eight knives.
   provenance:
@@ -1043,9 +1055,9 @@ sentences:
   forms:
     chg-Arab/standard:
       text: منده توقوز المه بار.
-      tokens: [{surface: منده, lexemes: [{lexeme: man, surface: من, base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: mändä}}, {surface: توقوز, lexeme: toqquz, readings: {schluessel: toqquz}},
-        {surface: المه, lexemes: [{lexeme: alma, base: true}, {lexeme: nom}], readings: {schluessel: alma}}, {surface: بار, lexeme: bar, readings: {schluessel: bar}}]
-      reverse: منده توقوز المه بار
+      tokens: [{surface: منده, lexemes: [{lexeme: man, surface: من, base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: mändä}}, {surface: توقوز, lexeme: toqquz, n: 3, head: 4, rel: nummod, readings: {schluessel: toqquz}},
+        {surface: المه, lexemes: [{lexeme: alma, base: true, n: 4}, {lexeme: nom}], readings: {schluessel: alma}}, {surface: بار, lexeme: bar, readings: {schluessel: bar}}]
+      reverse: "منده توقوز المه بار\nمنده توقوز المه\u200cلار بار"
   translations:
     en: I have nine apples.
   provenance:
@@ -1057,9 +1069,11 @@ sentences:
   forms:
     chg-Arab/standard:
       text: توقسان پچاق بار.
-      tokens: [{surface: توقسان, lexeme: toqsan, readings: {schluessel: toqsan}}, {surface: پچاق, lexemes: [{lexeme: pichaq, base: true}, {lexeme: nom}], readings: {schluessel: pičaq}}, {surface: بار, lexeme: bar,
+      tokens: [{surface: توقسان, lexeme: toqsan, n: 1, head: 2, rel: nummod, readings: {schluessel: toqsan}}, {surface: پچاق, lexemes: [{lexeme: pichaq, base: true, n: 2}, {lexeme: nom}], readings: {schluessel: pičaq}}, {surface: بار, lexeme: bar,
           readings: {schluessel: bar}}]
-      reverse: توقسان پچاق بار
+      reverse: |-
+        توقسان پچاق بار
+        توقسان پچاقلار بار
   translations:
     en: There are ninety knives.
   provenance:
@@ -1071,9 +1085,11 @@ sentences:
   forms:
     chg-Arab/standard:
       text: اینیده تورت پچاق بار.
-      tokens: [{surface: اینیده, lexemes: [{lexeme: ini, surface: اینی, base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: inidä}}, {surface: تورت, lexeme: tort, readings: {schluessel: tört}},
-        {surface: پچاق, lexemes: [{lexeme: pichaq, base: true}, {lexeme: nom}], readings: {schluessel: pičaq}}, {surface: بار, lexeme: bar, readings: {schluessel: bar}}]
-      reverse: اینیده تورت پچاق بار
+      tokens: [{surface: اینیده, lexemes: [{lexeme: ini, surface: اینی, base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: inidä}}, {surface: تورت, lexeme: tort, n: 3, head: 4, rel: nummod, readings: {schluessel: tört}},
+        {surface: پچاق, lexemes: [{lexeme: pichaq, base: true, n: 4}, {lexeme: nom}], readings: {schluessel: pičaq}}, {surface: بار, lexeme: bar, readings: {schluessel: bar}}]
+      reverse: |-
+        اینیده تورت پچاق بار
+        اینیده تورت پچاقلار بار
   translations:
     en: The younger brother has four knives.
   provenance:
@@ -1113,9 +1129,11 @@ sentences:
   forms:
     chg-Arab/standard:
       text: منده یتمش پچاق بار.
-      tokens: [{surface: منده, lexemes: [{lexeme: man, surface: من, base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: mändä}}, {surface: یتمش, lexeme: yatmish, readings: {schluessel: yätmiš}},
-        {surface: پچاق, lexemes: [{lexeme: pichaq, base: true}, {lexeme: nom}], readings: {schluessel: pičaq}}, {surface: بار, lexeme: bar, readings: {schluessel: bar}}]
-      reverse: منده یتمش پچاق بار
+      tokens: [{surface: منده, lexemes: [{lexeme: man, surface: من, base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: mändä}}, {surface: یتمش, lexeme: yatmish, n: 3, head: 4, rel: nummod, readings: {schluessel: yätmiš}},
+        {surface: پچاق, lexemes: [{lexeme: pichaq, base: true, n: 4}, {lexeme: nom}], readings: {schluessel: pičaq}}, {surface: بار, lexeme: bar, readings: {schluessel: bar}}]
+      reverse: |-
+        منده یتمش پچاق بار
+        منده یتمش پچاقلار بار
   translations:
     en: I have seventy knives.
   provenance:
@@ -1127,9 +1145,9 @@ sentences:
   forms:
     chg-Arab/standard:
       text: اینیده یتی المه بار.
-      tokens: [{surface: اینیده, lexemes: [{lexeme: ini, surface: اینی, base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: inidä}}, {surface: یتی, lexeme: yatti, readings: {schluessel: yätti}},
-        {surface: المه, lexemes: [{lexeme: alma, base: true}, {lexeme: nom}], readings: {schluessel: alma}}, {surface: بار, lexeme: bar, readings: {schluessel: bar}}]
-      reverse: اینیده یتی المه بار
+      tokens: [{surface: اینیده, lexemes: [{lexeme: ini, surface: اینی, base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: inidä}}, {surface: یتی, lexeme: yatti, n: 3, head: 4, rel: nummod, readings: {schluessel: yätti}},
+        {surface: المه, lexemes: [{lexeme: alma, base: true, n: 4}, {lexeme: nom}], readings: {schluessel: alma}}, {surface: بار, lexeme: bar, readings: {schluessel: bar}}]
+      reverse: "اینیده یتی المه بار\nاینیده یتی المه\u200cلار بار"
   translations:
     en: The younger brother has seven apples.
   provenance:
@@ -1141,9 +1159,11 @@ sentences:
   forms:
     chg-Arab/standard:
       text: منده اوچ پچاق بار.
-      tokens: [{surface: منده, lexemes: [{lexeme: man, surface: من, base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: mändä}}, {surface: اوچ, lexeme: uch, readings: {schluessel: üč}}, {surface: پچاق,
-          lexemes: [{lexeme: pichaq, base: true}, {lexeme: nom}], readings: {schluessel: pičaq}}, {surface: بار, lexeme: bar, readings: {schluessel: bar}}]
-      reverse: منده اوچ پچاق بار
+      tokens: [{surface: منده, lexemes: [{lexeme: man, surface: من, base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: mändä}}, {surface: اوچ, lexeme: uch, n: 3, head: 4, rel: nummod, readings: {schluessel: üč}}, {surface: پچاق,
+          lexemes: [{lexeme: pichaq, base: true, n: 4}, {lexeme: nom}], readings: {schluessel: pičaq}}, {surface: بار, lexeme: bar, readings: {schluessel: bar}}]
+      reverse: |-
+        منده اوچ پچاق بار
+        منده اوچ پچاقلار بار
   translations:
     en: I have three knives.
   provenance:

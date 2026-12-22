@@ -7900,6 +7900,391 @@
     ]
    },
    "note": "*biz,nom>2:nsubj *kat,past,pp1p: biz or bizlär."
+  },
+  {
+   "id": "phrase-variants/chg/numeral",
+   "op": "phrase-variants",
+   "args": {
+    "lang": "chg",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:toqquz"
+       }
+      ],
+      "head": 2,
+      "rel": "nummod"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:at",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 3,
+      "rel": "nsubj"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:yoq"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "dropped": [],
+      "left": [],
+      "alike": [],
+      "opened": [
+       {
+        "n": 2,
+        "features": [
+         "Number"
+        ]
+       }
+      ],
+      "words": [
+       {
+        "n": 1,
+        "realisation": {
+         "form": "toqquz"
+        }
+       },
+       {
+        "n": 2,
+        "realisation": {
+         "form": "a̴ṭ+lAr"
+        }
+       },
+       {
+        "n": 3,
+        "realisation": {
+         "form": "yoq"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "note": "toqquz>2:nummod *at,nom>3:nsubj yoq: a numeral's noun, singular or, its number stressed, plural (#505)."
+  },
+  {
+   "id": "phrase-variants/chg/numeral-verb",
+   "op": "phrase-variants",
+   "args": {
+    "lang": "chg",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:uch"
+       }
+      ],
+      "head": 2,
+      "rel": "nummod"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kishi",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 3,
+      "rel": "nsubj"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kal",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:past"
+       },
+       {
+        "lexeme": "lexeme:p3"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "dropped": [],
+      "left": [],
+      "alike": [],
+      "opened": [
+       {
+        "n": 2,
+        "features": [
+         "Number"
+        ]
+       }
+      ],
+      "words": [
+       {
+        "n": 1,
+        "realisation": {
+         "form": "üč"
+        }
+       },
+       {
+        "n": 2,
+        "realisation": {
+         "form": "kiši+lAr"
+        }
+       },
+       {
+        "n": 3,
+        "realisation": {
+         "form": "käl+Di+lAr"
+        }
+       }
+      ]
+     },
+     {
+      "dropped": [],
+      "left": [
+       {
+        "n": 2,
+        "features": [
+         "Number"
+        ]
+       }
+      ],
+      "alike": [],
+      "opened": [
+       {
+        "n": 2,
+        "features": [
+         "Number"
+        ]
+       }
+      ],
+      "words": [
+       {
+        "n": 1,
+        "realisation": {
+         "form": "üč"
+        }
+       },
+       {
+        "n": 2,
+        "realisation": {
+         "form": "kiši+lAr"
+        }
+       },
+       {
+        "n": 3,
+        "realisation": {
+         "form": "käl+Di"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "note": "uch>2:nummod *kishi,nom>3:nsubj *kal,past,p3: the verb of the plural noun with -lAr or without."
+  },
+  {
+   "id": "phrase-variants/chg/numeral-case",
+   "op": "phrase-variants",
+   "args": {
+    "lang": "chg",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ikki"
+       }
+      ],
+      "head": 2,
+      "rel": "nummod"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kitab",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:acc"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "dropped": [],
+      "left": [],
+      "alike": [],
+      "opened": [
+       {
+        "n": 2,
+        "features": [
+         "Number"
+        ]
+       }
+      ],
+      "words": [
+       {
+        "n": 1,
+        "realisation": {
+         "form": "ikki"
+        }
+       },
+       {
+        "n": 2,
+        "realisation": {
+         "form": "kitāb+lAr+ni"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "note": "ikki>2:nummod *kitab,acc: the plural before the case."
+  },
+  {
+   "id": "phrase-variants/chg/numeral-one",
+   "op": "phrase-variants",
+   "args": {
+    "lang": "chg",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:bir"
+       }
+      ],
+      "head": 2,
+      "rel": "nummod"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:at",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": []
+   },
+   "note": "bir>2:nummod *at,nom: bir is singular: no plural."
+  },
+  {
+   "id": "phrase-variants/chg/numeral-clf",
+   "op": "phrase-variants",
+   "args": {
+    "lang": "chg",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:yatti"
+       }
+      ],
+      "head": 2,
+      "rel": "nummod"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:para",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": []
+   },
+   "note": "yatti>2:nummod *para,nom: a counting word: no plural."
+  },
+  {
+   "id": "phrase-variants/chg/numeral-age",
+   "op": "phrase-variants",
+   "args": {
+    "lang": "chg",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ikki"
+       }
+      ],
+      "head": 2,
+      "rel": "nummod"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:yash",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:loc"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": []
+   },
+   "note": "ikki>2:nummod *yash,loc: years of age: no plural."
   }
  ]
 }

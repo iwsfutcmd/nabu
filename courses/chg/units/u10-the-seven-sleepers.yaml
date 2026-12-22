@@ -260,10 +260,11 @@ sentences:
   forms:
     chg-Arab/standard:
       text: اوچ ییل اویومیشلار.
-      tokens: [{surface: اوچ, lexeme: uch, readings: {schluessel: üč}}, {surface: ییل, lexemes: [{lexeme: yil, base: true}, {lexeme: nom}], readings: {schluessel: yil}}, {surface: اویومیشلار, lexemes: [{lexeme: oyu, surface: اویو, base: true}, {lexeme: mis, surface: میش}, {lexeme: p3}, {lexeme: p3pl, surface: لار}], readings: {schluessel: oyumišlar}}]
+      tokens: [{surface: اوچ, lexeme: uch, n: 1, head: 2, rel: nummod, readings: {schluessel: üč}}, {surface: ییل, lexemes: [{lexeme: yil, base: true, n: 2}, {lexeme: nom}], readings: {schluessel: yil}}, {surface: اویومیشلار, lexemes: [{lexeme: oyu, surface: اویو, base: true}, {lexeme: mis, surface: میش}, {lexeme: p3}, {lexeme: p3pl, surface: لار}], readings: {schluessel: oyumišlar}}]
       reverse: |-
         اوچ (ییل|یل) (اویومیشلار|اویقمیشلار)
         اوچ (ییل|یل) (اویومیش|اویقمیش)
+        اوچ ییللار (اویومیشلار|اویقمیشلار)
   translations:
     en: They slept for three years, (they say|it is said).
 - id: s.10.27
@@ -580,7 +581,7 @@ stories:
       forms:
         chg-Arab/standard:
           text: … اوچ یوز توقوز یل اویومیشلار.
-          tokens: [{surface: اوچ, lexeme: uch, readings: {schluessel: üč}}, {surface: یوز, lexeme: yuz, readings: {schluessel: yüz}}, {surface: توقوز, lexeme: toqquz, readings: {schluessel: toqquz}}, {surface: یل, lexemes: [{lexeme: yil, base: true}, {lexeme: nom}], readings: {schluessel: yil}}, {surface: اویومیشلار, lexemes: [{lexeme: oyu, surface: اویو, base: true}, {lexeme: mis, surface: میش}, {lexeme: p3}, {lexeme: p3pl, surface: لار}], readings: {schluessel: oyumišlar}}]
+          tokens: [{surface: اوچ, lexeme: uch, readings: {schluessel: üč}}, {surface: یوز, lexeme: yuz, readings: {schluessel: yüz}}, {surface: توقوز, lexeme: toqquz, n: 3, head: 4, rel: nummod, readings: {schluessel: toqquz}}, {surface: یل, lexemes: [{lexeme: yil, base: true, n: 4}, {lexeme: nom}], readings: {schluessel: yil}}, {surface: اویومیشلار, lexemes: [{lexeme: oyu, surface: اویو, base: true}, {lexeme: mis, surface: میش}, {lexeme: p3}, {lexeme: p3pl, surface: لار}], readings: {schluessel: oyumišlar}}]
       translations:
         en: … they slept for three hundred and nine years.
   - line:

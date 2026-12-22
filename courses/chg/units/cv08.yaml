@@ -141,12 +141,13 @@ sentences:
   forms:
     chg-Arab/standard:
       text: تورت کشی بیر قیرغاول ییدیلار.
-      tokens: [{surface: تورت, lexeme: tort, readings: {schluessel: tört}}, {surface: کشی, lexemes: [{lexeme: kishi, base: true}, {lexeme: nom}], readings: {schluessel: kiši}}, {surface: بیر, lexeme: bir,
+      tokens: [{surface: تورت, lexeme: tort, n: 1, head: 2, rel: nummod, readings: {schluessel: tört}}, {surface: کشی, lexemes: [{lexeme: kishi, base: true, n: 2}, {lexeme: nom}], readings: {schluessel: kiši}}, {surface: بیر, lexeme: bir,
           readings: {schluessel: bir}}, {surface: قیرغاول, lexemes: [{lexeme: qirghawul, base: true}, {lexeme: nom}], readings: {schluessel: qirǧawul}}, {surface: ییدیلار, lexemes: [{lexeme: ye, surface: یی,
               base: true}, {lexeme: past, surface: دی}, {lexeme: p3}, {lexeme: p3pl, surface: لار}], readings: {schluessel: yedilär}}]
       reverse: |-
         تورت کشی بیر قیرغاول ییدیلار
         تورت کشی بیر قیرغاول ییدی
+        تورت کشیلار بیر قیرغاول ییدیلار
   translations:
     en: |-
       Four men ate one pheasant.
@@ -373,10 +374,12 @@ sentences:
   forms:
     chg-Arab/standard:
       text: الیک کشی شهرغه کلدی.
-      tokens: [{surface: الیک, lexeme: allik, readings: {schluessel: ällik}}, {surface: کشی, lexemes: [{lexeme: kishi, base: true}, {lexeme: nom}], readings: {schluessel: kiši}}, {surface: شهرغه, lexemes: [
+      tokens: [{surface: الیک, lexeme: allik, n: 1, head: 2, rel: nummod, readings: {schluessel: ällik}}, {surface: کشی, lexemes: [{lexeme: kishi, base: true, n: 2}, {lexeme: nom}], readings: {schluessel: kiši}}, {surface: شهرغه, lexemes: [
             {lexeme: shahar, surface: شهر, base: true}, {lexeme: dat, surface: غه}], readings: {schluessel: šahargä}}, {surface: کلدی, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: past, surface: دی},
             {lexeme: p3}], readings: {schluessel: käldi}}]
-      reverse: الیک کشی شهرغه کلدی
+      reverse: |-
+        الیک کشی شهرغه کلدی
+        الیک کشیلار شهرغه کلدی
   translations:
     en: Fifty (people|men) came to the (city|town).
   provenance:
@@ -402,9 +405,11 @@ sentences:
   forms:
     chg-Arab/standard:
       text: بش کشی کلدی.
-      tokens: [{surface: بش, lexeme: bash, readings: {schluessel: bäš}}, {surface: کشی, lexemes: [{lexeme: kishi, base: true}, {lexeme: nom}], readings: {schluessel: kiši}}, {surface: کلدی, lexemes: [{
+      tokens: [{surface: بش, lexeme: bash, n: 1, head: 2, rel: nummod, readings: {schluessel: bäš}}, {surface: کشی, lexemes: [{lexeme: kishi, base: true, n: 2}, {lexeme: nom}], readings: {schluessel: kiši}}, {surface: کلدی, lexemes: [{
               lexeme: kal, surface: کل, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: käldi}}]
-      reverse: بش کشی کلدی
+      reverse: |-
+        بش کشی کلدی
+        بش کشیلار کلدی
   translations:
     en: Five (people|men) came.
   provenance:
@@ -502,9 +507,11 @@ sentences:
   forms:
     chg-Arab/standard:
       text: ایکی کشی کلدی.
-      tokens: [{surface: ایکی, lexeme: ikki, readings: {schluessel: ikki}}, {surface: کشی, lexemes: [{lexeme: kishi, base: true}, {lexeme: nom}], readings: {schluessel: kiši}}, {surface: کلدی, lexemes: [
+      tokens: [{surface: ایکی, lexeme: ikki, n: 1, head: 2, rel: nummod, readings: {schluessel: ikki}}, {surface: کشی, lexemes: [{lexeme: kishi, base: true, n: 2}, {lexeme: nom}], readings: {schluessel: kiši}}, {surface: کلدی, lexemes: [
             {lexeme: kal, surface: کل, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: käldi}}]
-      reverse: ایکی کشی کلدی
+      reverse: |-
+        ایکی کشی کلدی
+        ایکی کشیلار کلدی
   translations:
     en: Two (people|men) came.
   provenance:
@@ -530,9 +537,11 @@ sentences:
   forms:
     chg-Arab/standard:
       text: مینک کشی کلدی.
-      tokens: [{surface: مینک, lexeme: ming, readings: {schluessel: miŋ}}, {surface: کشی, lexemes: [{lexeme: kishi, base: true}, {lexeme: nom}], readings: {schluessel: kiši}}, {surface: کلدی, lexemes: [
+      tokens: [{surface: مینک, lexeme: ming, n: 1, head: 2, rel: nummod, readings: {schluessel: miŋ}}, {surface: کشی, lexemes: [{lexeme: kishi, base: true, n: 2}, {lexeme: nom}], readings: {schluessel: kiši}}, {surface: کلدی, lexemes: [
             {lexeme: kal, surface: کل, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: käldi}}]
-      reverse: مینک کشی کلدی
+      reverse: |-
+        مینک کشی کلدی
+        مینک کشیلار کلدی
   translations:
     en: A thousand (people|men) came.
   provenance:
@@ -573,10 +582,12 @@ sentences:
   forms:
     chg-Arab/standard:
       text: اون کشی شهرغه کلدی.
-      tokens: [{surface: اون, lexeme: 'on', readings: {schluessel: 'on'}}, {surface: کشی, lexemes: [{lexeme: kishi, base: true}, {lexeme: nom}], readings: {schluessel: kiši}}, {surface: شهرغه, lexemes: [
+      tokens: [{surface: اون, lexeme: 'on', n: 1, head: 2, rel: nummod, readings: {schluessel: 'on'}}, {surface: کشی, lexemes: [{lexeme: kishi, base: true, n: 2}, {lexeme: nom}], readings: {schluessel: kiši}}, {surface: شهرغه, lexemes: [
             {lexeme: shahar, surface: شهر, base: true}, {lexeme: dat, surface: غه}], readings: {schluessel: šahargä}}, {surface: کلدی, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: past, surface: دی},
             {lexeme: p3}], readings: {schluessel: käldi}}]
-      reverse: اون کشی شهرغه کلدی
+      reverse: |-
+        اون کشی شهرغه کلدی
+        اون کشیلار شهرغه کلدی
   translations:
     en: Ten (people|men) came to the (city|town).
   provenance:
@@ -588,9 +599,11 @@ sentences:
   forms:
     chg-Arab/standard:
       text: اوتوز کشی کلدی.
-      tokens: [{surface: اوتوز, lexeme: ottuz, readings: {schluessel: ottuz}}, {surface: کشی, lexemes: [{lexeme: kishi, base: true}, {lexeme: nom}], readings: {schluessel: kiši}}, {surface: کلدی, lexemes: [
+      tokens: [{surface: اوتوز, lexeme: ottuz, n: 1, head: 2, rel: nummod, readings: {schluessel: ottuz}}, {surface: کشی, lexemes: [{lexeme: kishi, base: true, n: 2}, {lexeme: nom}], readings: {schluessel: kiši}}, {surface: کلدی, lexemes: [
             {lexeme: kal, surface: کل, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: käldi}}]
-      reverse: اوتوز کشی کلدی
+      reverse: |-
+        اوتوز کشی کلدی
+        اوتوز کشیلار کلدی
   translations:
     en: Thirty (people|men) came.
   provenance:
@@ -630,10 +643,12 @@ sentences:
   forms:
     chg-Arab/standard:
       text: قیرق کشی شهرغه کلدی.
-      tokens: [{surface: قیرق, lexeme: qirq, readings: {schluessel: qirq}}, {surface: کشی, lexemes: [{lexeme: kishi, base: true}, {lexeme: nom}], readings: {schluessel: kiši}}, {surface: شهرغه, lexemes: [
+      tokens: [{surface: قیرق, lexeme: qirq, n: 1, head: 2, rel: nummod, readings: {schluessel: qirq}}, {surface: کشی, lexemes: [{lexeme: kishi, base: true, n: 2}, {lexeme: nom}], readings: {schluessel: kiši}}, {surface: شهرغه, lexemes: [
             {lexeme: shahar, surface: شهر, base: true}, {lexeme: dat, surface: غه}], readings: {schluessel: šahargä}}, {surface: کلدی, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: past, surface: دی},
             {lexeme: p3}], readings: {schluessel: käldi}}]
-      reverse: قیرق کشی شهرغه کلدی
+      reverse: |-
+        قیرق کشی شهرغه کلدی
+        قیرق کشیلار شهرغه کلدی
   translations:
     en: Forty (people|men) came to the (city|town).
   provenance:
@@ -645,9 +660,11 @@ sentences:
   forms:
     chg-Arab/standard:
       text: سکز کشی کلدی.
-      tokens: [{surface: سکز, lexeme: sakkiz, readings: {schluessel: säkkiz}}, {surface: کشی, lexemes: [{lexeme: kishi, base: true}, {lexeme: nom}], readings: {schluessel: kiši}}, {surface: کلدی, lexemes: [
+      tokens: [{surface: سکز, lexeme: sakkiz, n: 1, head: 2, rel: nummod, readings: {schluessel: säkkiz}}, {surface: کشی, lexemes: [{lexeme: kishi, base: true, n: 2}, {lexeme: nom}], readings: {schluessel: kiši}}, {surface: کلدی, lexemes: [
             {lexeme: kal, surface: کل, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: käldi}}]
-      reverse: سکز کشی کلدی
+      reverse: |-
+        سکز کشی کلدی
+        سکز کشیلار کلدی
   translations:
     en: Eight (people|men) came.
   provenance:
@@ -659,9 +676,11 @@ sentences:
   forms:
     chg-Arab/standard:
       text: سکسان کشی کلدی.
-      tokens: [{surface: سکسان, lexeme: saksan, readings: {schluessel: säksän}}, {surface: کشی, lexemes: [{lexeme: kishi, base: true}, {lexeme: nom}], readings: {schluessel: kiši}}, {surface: کلدی, lexemes: [
+      tokens: [{surface: سکسان, lexeme: saksan, n: 1, head: 2, rel: nummod, readings: {schluessel: säksän}}, {surface: کشی, lexemes: [{lexeme: kishi, base: true, n: 2}, {lexeme: nom}], readings: {schluessel: kiši}}, {surface: کلدی, lexemes: [
             {lexeme: kal, surface: کل, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: käldi}}]
-      reverse: سکسان کشی کلدی
+      reverse: |-
+        سکسان کشی کلدی
+        سکسان کشیلار کلدی
   translations:
     en: Eighty (people|men) came.
   provenance:
@@ -701,9 +720,11 @@ sentences:
   forms:
     chg-Arab/standard:
       text: توقوز کشی کلدی.
-      tokens: [{surface: توقوز, lexeme: toqquz, readings: {schluessel: toqquz}}, {surface: کشی, lexemes: [{lexeme: kishi, base: true}, {lexeme: nom}], readings: {schluessel: kiši}}, {surface: کلدی, lexemes: [
+      tokens: [{surface: توقوز, lexeme: toqquz, n: 1, head: 2, rel: nummod, readings: {schluessel: toqquz}}, {surface: کشی, lexemes: [{lexeme: kishi, base: true, n: 2}, {lexeme: nom}], readings: {schluessel: kiši}}, {surface: کلدی, lexemes: [
             {lexeme: kal, surface: کل, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: käldi}}]
-      reverse: توقوز کشی کلدی
+      reverse: |-
+        توقوز کشی کلدی
+        توقوز کشیلار کلدی
   translations:
     en: Nine (people|men) came.
   provenance:
@@ -715,9 +736,11 @@ sentences:
   forms:
     chg-Arab/standard:
       text: توقسان کشی کلدی.
-      tokens: [{surface: توقسان, lexeme: toqsan, readings: {schluessel: toqsan}}, {surface: کشی, lexemes: [{lexeme: kishi, base: true}, {lexeme: nom}], readings: {schluessel: kiši}}, {surface: کلدی, lexemes: [
+      tokens: [{surface: توقسان, lexeme: toqsan, n: 1, head: 2, rel: nummod, readings: {schluessel: toqsan}}, {surface: کشی, lexemes: [{lexeme: kishi, base: true, n: 2}, {lexeme: nom}], readings: {schluessel: kiši}}, {surface: کلدی, lexemes: [
             {lexeme: kal, surface: کل, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: käldi}}]
-      reverse: توقسان کشی کلدی
+      reverse: |-
+        توقسان کشی کلدی
+        توقسان کشیلار کلدی
   translations:
     en: Ninety (people|men) came.
   provenance:
@@ -729,9 +752,11 @@ sentences:
   forms:
     chg-Arab/standard:
       text: تورت کشی کلدی.
-      tokens: [{surface: تورت, lexeme: tort, readings: {schluessel: tört}}, {surface: کشی, lexemes: [{lexeme: kishi, base: true}, {lexeme: nom}], readings: {schluessel: kiši}}, {surface: کلدی, lexemes: [
+      tokens: [{surface: تورت, lexeme: tort, n: 1, head: 2, rel: nummod, readings: {schluessel: tört}}, {surface: کشی, lexemes: [{lexeme: kishi, base: true, n: 2}, {lexeme: nom}], readings: {schluessel: kiši}}, {surface: کلدی, lexemes: [
             {lexeme: kal, surface: کل, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: käldi}}]
-      reverse: تورت کشی کلدی
+      reverse: |-
+        تورت کشی کلدی
+        تورت کشیلار کلدی
   translations:
     en: Four (people|men) came.
   provenance:
@@ -771,9 +796,11 @@ sentences:
   forms:
     chg-Arab/standard:
       text: یتمش کشی کلدی.
-      tokens: [{surface: یتمش, lexeme: yatmish, readings: {schluessel: yätmiš}}, {surface: کشی, lexemes: [{lexeme: kishi, base: true}, {lexeme: nom}], readings: {schluessel: kiši}}, {surface: کلدی, lexemes: [
+      tokens: [{surface: یتمش, lexeme: yatmish, n: 1, head: 2, rel: nummod, readings: {schluessel: yätmiš}}, {surface: کشی, lexemes: [{lexeme: kishi, base: true, n: 2}, {lexeme: nom}], readings: {schluessel: kiši}}, {surface: کلدی, lexemes: [
             {lexeme: kal, surface: کل, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: käldi}}]
-      reverse: یتمش کشی کلدی
+      reverse: |-
+        یتمش کشی کلدی
+        یتمش کشیلار کلدی
   translations:
     en: Seventy (people|men) came.
   provenance:
@@ -785,9 +812,11 @@ sentences:
   forms:
     chg-Arab/standard:
       text: یتی کشی کلدی.
-      tokens: [{surface: یتی, lexeme: yatti, readings: {schluessel: yätti}}, {surface: کشی, lexemes: [{lexeme: kishi, base: true}, {lexeme: nom}], readings: {schluessel: kiši}}, {surface: کلدی, lexemes: [
+      tokens: [{surface: یتی, lexeme: yatti, n: 1, head: 2, rel: nummod, readings: {schluessel: yätti}}, {surface: کشی, lexemes: [{lexeme: kishi, base: true, n: 2}, {lexeme: nom}], readings: {schluessel: kiši}}, {surface: کلدی, lexemes: [
             {lexeme: kal, surface: کل, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: käldi}}]
-      reverse: یتی کشی کلدی
+      reverse: |-
+        یتی کشی کلدی
+        یتی کشیلار کلدی
   translations:
     en: Seven (people|men) came.
   provenance:
@@ -799,10 +828,12 @@ sentences:
   forms:
     chg-Arab/standard:
       text: ییکرمه کشی شهرغه کلدی.
-      tokens: [{surface: ییکرمه, lexeme: yigirma, readings: {schluessel: yigirmä}}, {surface: کشی, lexemes: [{lexeme: kishi, base: true}, {lexeme: nom}], readings: {schluessel: kiši}}, {surface: شهرغه,
+      tokens: [{surface: ییکرمه, lexeme: yigirma, n: 1, head: 2, rel: nummod, readings: {schluessel: yigirmä}}, {surface: کشی, lexemes: [{lexeme: kishi, base: true, n: 2}, {lexeme: nom}], readings: {schluessel: kiši}}, {surface: شهرغه,
           lexemes: [{lexeme: shahar, surface: شهر, base: true}, {lexeme: dat, surface: غه}], readings: {schluessel: šahargä}}, {surface: کلدی, lexemes: [{lexeme: kal, surface: کل, base: true}, {lexeme: past,
               surface: دی}, {lexeme: p3}], readings: {schluessel: käldi}}]
-      reverse: ییکرمه کشی شهرغه کلدی
+      reverse: |-
+        ییکرمه کشی شهرغه کلدی
+        ییکرمه کشیلار شهرغه کلدی
   translations:
     en: Twenty (people|men) came to the (city|town).
   provenance:
@@ -814,9 +845,11 @@ sentences:
   forms:
     chg-Arab/standard:
       text: یوز کشی کلدی.
-      tokens: [{surface: یوز, lexeme: yuz, readings: {schluessel: yüz}}, {surface: کشی, lexemes: [{lexeme: kishi, base: true}, {lexeme: nom}], readings: {schluessel: kiši}}, {surface: کلدی, lexemes: [{
+      tokens: [{surface: یوز, lexeme: yuz, n: 1, head: 2, rel: nummod, readings: {schluessel: yüz}}, {surface: کشی, lexemes: [{lexeme: kishi, base: true, n: 2}, {lexeme: nom}], readings: {schluessel: kiši}}, {surface: کلدی, lexemes: [{
               lexeme: kal, surface: کل, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: käldi}}]
-      reverse: یوز کشی کلدی
+      reverse: |-
+        یوز کشی کلدی
+        یوز کشیلار کلدی
   translations:
     en: A hundred (people|men) came.
   provenance:
@@ -828,9 +861,11 @@ sentences:
   forms:
     chg-Arab/standard:
       text: اوچ کشی کلدی.
-      tokens: [{surface: اوچ, lexeme: uch, readings: {schluessel: üč}}, {surface: کشی, lexemes: [{lexeme: kishi, base: true}, {lexeme: nom}], readings: {schluessel: kiši}}, {surface: کلدی, lexemes: [{lexeme: kal,
+      tokens: [{surface: اوچ, lexeme: uch, n: 1, head: 2, rel: nummod, readings: {schluessel: üč}}, {surface: کشی, lexemes: [{lexeme: kishi, base: true, n: 2}, {lexeme: nom}], readings: {schluessel: kiši}}, {surface: کلدی, lexemes: [{lexeme: kal,
               surface: کل, base: true}, {lexeme: past, surface: دی}, {lexeme: p3}], readings: {schluessel: käldi}}]
-      reverse: اوچ کشی کلدی
+      reverse: |-
+        اوچ کشی کلدی
+        اوچ کشیلار کلدی
   translations:
     en: Three (people|men) came.
   provenance:
@@ -1000,9 +1035,11 @@ sentences:
   forms:
     chg-Arab/standard:
       text: قوشته ایکی کوز بار.
-      tokens: [{surface: قوشته, lexemes: [{lexeme: qush, surface: قوش, base: true}, {lexeme: loc, surface: ته}], readings: {schluessel: qušta}}, {surface: ایکی, lexeme: ikki, readings: {schluessel: ikki}},
-        {surface: کوز, lexemes: [{lexeme: koz, base: true}, {lexeme: nom}], readings: {schluessel: köz}}, {surface: بار, lexeme: bar, readings: {schluessel: bar}}]
-      reverse: قوشته ایکی کوز بار
+      tokens: [{surface: قوشته, lexemes: [{lexeme: qush, surface: قوش, base: true}, {lexeme: loc, surface: ته}], readings: {schluessel: qušta}}, {surface: ایکی, lexeme: ikki, n: 3, head: 4, rel: nummod, readings: {schluessel: ikki}},
+        {surface: کوز, lexemes: [{lexeme: koz, base: true, n: 4}, {lexeme: nom}], readings: {schluessel: köz}}, {surface: بار, lexeme: bar, readings: {schluessel: bar}}]
+      reverse: |-
+        قوشته ایکی کوز بار
+        قوشته ایکی کوزلار بار
   translations:
     en: A bird has two eyes.
   provenance:

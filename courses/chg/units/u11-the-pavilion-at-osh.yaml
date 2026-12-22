@@ -48,7 +48,7 @@ sentences:
   forms:
     chg-Arab/standard:
       text: تورت یغاچ.
-      tokens: [{surface: تورت, lexeme: tort, readings: {schluessel: tört}}, {surface: یغاچ, lexemes: [{lexeme: yaghach, base: true}, {lexeme: nom}], readings: {schluessel: yaǧač}}]
+      tokens: [{surface: تورت, lexeme: tort, n: 1, head: 2, rel: nummod, readings: {schluessel: tört}}, {surface: یغاچ, lexemes: [{lexeme: yaghach, base: true, n: 2}, {lexeme: nom}], readings: {schluessel: yaǧač}}]
       reverse: تورت (یغاچ|یاغاچ)
   translations:
     en: Four leagues.
@@ -57,7 +57,7 @@ sentences:
   forms:
     chg-Arab/standard:
       text: "اندجاندین تورت یغاچ یول\u200cدور."
-      tokens: [{surface: اندجاندین, lexemes: [{lexeme: andijan, surface: اندجان, base: true}, {lexeme: abl, surface: دین}], readings: {schluessel: Andijāndin}}, {surface: تورت, lexeme: tort, readings: {schluessel: tört}}, {surface: یغاچ, lexemes: [{lexeme: yaghach, base: true}, {lexeme: nom}], readings: {schluessel: yaǧač}}, {surface: "یول\u200cدور", lexemes: [{lexeme: yol, surface: "یول\u200c", base: true}, {lexeme: nom}, {lexeme: dur, surface: دور}], readings: {schluessel: yol·dur}}]
+      tokens: [{surface: اندجاندین, lexemes: [{lexeme: andijan, surface: اندجان, base: true}, {lexeme: abl, surface: دین}], readings: {schluessel: Andijāndin}}, {surface: تورت, lexeme: tort, n: 3, head: 4, rel: nummod, readings: {schluessel: tört}}, {surface: یغاچ, lexemes: [{lexeme: yaghach, base: true, n: 4}, {lexeme: nom}], readings: {schluessel: yaǧač}}, {surface: "یول\u200cدور", lexemes: [{lexeme: yol, surface: "یول\u200c", base: true}, {lexeme: nom}, {lexeme: dur, surface: دور}], readings: {schluessel: yol·dur}}]
       reverse: "(اندجاندین|اندجاندن) تورت (یغاچ|یاغاچ) یول\u200cدور\n(اندجاندین|اندجاندن) تورت (یغاچ|یاغاچ) یول"
   translations:
     en: It is four leagues (by road|'s journey) from Andijan.
@@ -688,7 +688,7 @@ stories:
       forms:
         chg-Arab/standard:
           text: "اندجان\u200cدین تورت یغاچ یول\u200cدور."
-          tokens: [{surface: "اندجان\u200cدین", lexemes: [{lexeme: andijan, surface: "اندجان\u200c", base: true}, {lexeme: abl, surface: دین}], readings: {schluessel: Andijān·din}}, {surface: تورت, lexeme: tort, readings: {schluessel: tört}}, {surface: یغاچ, lexemes: [{lexeme: yaghach, base: true}, {lexeme: nom}], readings: {schluessel: yaǧač}}, {surface: "یول\u200cدور", lexemes: [{lexeme: yol, surface: "یول\u200c", base: true}, {lexeme: nom}, {lexeme: dur, surface: دور}], readings: {schluessel: yol·dur}}]
+          tokens: [{surface: "اندجان\u200cدین", lexemes: [{lexeme: andijan, surface: "اندجان\u200c", base: true}, {lexeme: abl, surface: دین}], readings: {schluessel: Andijān·din}}, {surface: تورت, lexeme: tort, n: 3, head: 4, rel: nummod, readings: {schluessel: tört}}, {surface: یغاچ, lexemes: [{lexeme: yaghach, base: true, n: 4}, {lexeme: nom}], readings: {schluessel: yaǧač}}, {surface: "یول\u200cدور", lexemes: [{lexeme: yol, surface: "یول\u200c", base: true}, {lexeme: nom}, {lexeme: dur, surface: دور}], readings: {schluessel: yol·dur}}]
       translations:
         en: It is four leagues' journey from Andijan.
   - line:
