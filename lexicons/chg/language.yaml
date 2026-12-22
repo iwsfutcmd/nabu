@@ -133,6 +133,20 @@ phrase:
         - {leave: [Number], where: {Person: '3', Number: Plur}}
     realises: {Person: '3'}
     notes: {en: 'A name, as a noun: Bābur bardi.'}
+  # REVIEW (issue #505, ADR 0189): after a cardinal the noun "is usually in the singular"; its plural emphasises plurality
+  # (Eckmann 1966 §94), which no prompt says, so the accept sets take both. bir is singular itself and opens nothing. Nor
+  # does a number before a counting word (pāra), or before a measure: yaš (years of age), yaǧač (a league).
+  NUM:
+    'on':
+      rel: nummod
+      at: before
+      pos: [NOUN]
+      lacks: [NounType, 'lexeme:yash', 'lexeme:yaghach']
+      opens: {Number: Plur}
+      or:
+      - rel: nummod
+        pos: [NOUN]
+    notes: {en: 'A numeral stands before its noun, which stays singular (toqquz at) or, where its number is stressed, takes the plural (toqquz atlar; Eckmann 1966 §94); its verb or predicate may then take -lAr too, or leave it out as after any plural. bir (one, a) never has a plural after it. REVIEW.'}
   # REVIEW (issue #118): which conjunctions join clauses. ammā, lekin, wali (but) do, and balke (rather; Eckmann 1966
   # §§137a, 166: it opens an adversative clause; issue #207). wa and taqi join words and
   # clauses both (Eckmann 1966 §137, §164: va, taqi "and" introduce copulative clauses; the course's män inimän wä ul

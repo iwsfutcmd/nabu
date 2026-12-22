@@ -7543,6 +7543,7 @@ class OrItem(BaseModel):
     rel: UdRelation | None = None
     controller: UdRelation | None = None
     required: Literal[True] | None = None
+    opens: UdFeatures | None = None
     agrees: Annotated[list[Agree] | None, Field(min_length=1)] = None
     semantic: Slug | None = None
     notSemantic: Slug | None = None
@@ -7623,6 +7624,12 @@ class MergeOn(BaseModel):
         UdRelation | None,
         Field(
             description="In a phrase, with `rel`: the relation of its head's dependent whose phrase its `has`, `lacks`, `needs` and `agrees` are read off, in place of its head's (ADR 0187, Proposed: UD's controlled subject, an `xcomp` said of its head's `nsubj`; sk's predicate noun takes its subject's number, never the verb's, so a polite vy, Polite=Form, takes a singular: vy ste brat). Where the head has no such dependent (a subject left out), they are read off its head, which marks the dependent's values."
+        ),
+    ] = None
+    opens: Annotated[
+        UdFeatures | None,
+        Field(
+            description="In a phrase, values its host word may also have because of this word, where neither has a value of the feature (ADR 0189, Proposed: a chg numeral leaves its noun singular, or takes it in the plural for emphasis, Eckmann 1966 §94: toqquz at, toqquz atlar; bir, singular itself, opens none). Read by core `phraseVariants` alone, so the accept sets take both: the host is made with the values by the one merge, and what agrees with it follows."
         ),
     ] = None
     required: Annotated[

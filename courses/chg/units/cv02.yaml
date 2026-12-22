@@ -36,7 +36,7 @@ sentences:
   forms:
     chg-Arab/standard:
       text: یتی پاره قصبه بار.
-      tokens: [{surface: یتی, lexeme: yatti, readings: {schluessel: yätti}}, {surface: پاره, lexemes: [{lexeme: para, base: true}, {lexeme: nom}], readings: {schluessel: pāra}}, {surface: قصبه, lexemes: [
+      tokens: [{surface: یتی, lexeme: yatti, n: 1, head: 2, rel: nummod, readings: {schluessel: yätti}}, {surface: پاره, lexemes: [{lexeme: para, base: true, n: 2}, {lexeme: nom}], readings: {schluessel: pāra}}, {surface: قصبه, lexemes: [
             {lexeme: qasaba, base: true}, {lexeme: nom}], readings: {schluessel: qaṣaba}}, {surface: بار, lexeme: bar, readings: {schluessel: bar}}]
       reverse: یتی پاره قصبه بار
   translations:
@@ -62,9 +62,9 @@ sentences:
   forms:
     chg-Arab/standard:
       text: اندجانده اوچ دروازه بار.
-      tokens: [{surface: اندجانده, lexemes: [{lexeme: andijan, surface: اندجان, base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: Andijānda}}, {surface: اوچ, lexeme: uch, readings: {schluessel: üč}},
-        {surface: دروازه, lexemes: [{lexeme: darwaza, base: true}, {lexeme: nom}], readings: {schluessel: darwāza}}, {surface: بار, lexeme: bar, readings: {schluessel: bar}}]
-      reverse: اندجانده اوچ دروازه بار
+      tokens: [{surface: اندجانده, lexemes: [{lexeme: andijan, surface: اندجان, base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: Andijānda}}, {surface: اوچ, lexeme: uch, n: 3, head: 4, rel: nummod, readings: {schluessel: üč}},
+        {surface: دروازه, lexemes: [{lexeme: darwaza, base: true, n: 4}, {lexeme: nom}], readings: {schluessel: darwāza}}, {surface: بار, lexeme: bar, readings: {schluessel: bar}}]
+      reverse: "اندجانده اوچ دروازه بار\nاندجانده اوچ دروازه\u200cلار بار"
   translations:
     en: |-
       There are three gates in Andijan.
@@ -242,11 +242,11 @@ sentences:
   forms:
     chg-Arab/standard:
       text: ایکی قصبه جنوبده، بیر قصبه شمالده.
-      tokens: [{surface: ایکی, lexeme: ikki, readings: {schluessel: ikki}}, {surface: قصبه, lexemes: [{lexeme: qasaba, base: true}, {lexeme: nom}], readings: {schluessel: qaṣaba}}, {surface: جنوبده, lexemes: [
+      tokens: [{surface: ایکی, lexeme: ikki, n: 1, head: 2, rel: nummod, readings: {schluessel: ikki}}, {surface: قصبه, lexemes: [{lexeme: qasaba, base: true, n: 2}, {lexeme: nom}], readings: {schluessel: qaṣaba}}, {surface: جنوبده, lexemes: [
             {lexeme: janub, surface: جنوب, base: true}, {lexeme: loc, surface: ده}], readings: {schluessel: janūbda}}, {surface: بیر, lexeme: bir, readings: {schluessel: bir}}, {surface: قصبه, lexemes: [
             {lexeme: qasaba, base: true}, {lexeme: nom}], readings: {schluessel: qaṣaba}}, {surface: شمالده, lexemes: [{lexeme: shimal, surface: شمال, base: true}, {lexeme: loc, surface: ده}], readings: {
             schluessel: šimālda}}]
-      reverse: ایکی قصبه جنوبده بیر قصبه شمالده
+      reverse: "ایکی قصبه جنوبده بیر قصبه شمالده\nایکی قصبه\u200cلار جنوبده بیر قصبه شمالده"
   translations:
     en: Two towns are in the south, one town is in the north.
   provenance:

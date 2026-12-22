@@ -109,6 +109,12 @@ interface Host {
   readonly framed?: true;
 }
 
+/** Values a word has because its dependent `from` opens them (`opens`, ADR 0189). */
+export interface Opened {
+  readonly from: number;
+  readonly feats: Readonly<Record<string, string>>;
+}
+
 /** A slot of a head's frame (ADR 0186): what the head takes by one relation. */
 export type FrameSlot = NonNullable<Lexeme["frame"]>[string];
 
@@ -127,8 +133,9 @@ const fitsSlot = (slot: FrameSlot, dependent: Lexeme, side: "before" | "after"):
  * again with its host's (my sme bratia), as a head's are for what it marks; a value its base has of itself (a noun's
  * gender) or its token chooses is not remade, and the merge refuses it (`twice`). Without it, a word that agrees
  * otherwise is an error, so the compiler still catches an authored agreement slip.
+ * `opened` gives, by word, values a dependent opens on it (`opens`, ADR 0189: `phraseVariants`), had as governed ones are.
  */
-export const realisePhrase = (lang: CompiledLanguage, words: readonly PhraseWord[], options: Pick<RealiseOptions, "blocking" | "pinned" | "spellings"> = {}, leave: ReadonlyMap<number, ReadonlySet<string>> = new Map(), remake = false): Result<readonly PhraseRealisedWord[], PhraseError> => {
+export const realisePhrase = (lang: CompiledLanguage, words: readonly PhraseWord[], options: Pick<RealiseOptions, "blocking" | "pinned" | "spellings"> = {}, leave: ReadonlyMap<number, ReadonlySet<string>> = new Map(), remake = false, opened: ReadonlyMap<number, Opened> = new Map()): Result<readonly PhraseRealisedWord[], PhraseError> => {
   const byN = new Map(words.map((w) => [w.n, w]));
   const roles = lang.declared.phrase ?? {};
   const blocking = options.blocking !== false;
@@ -270,7 +277,7 @@ export const realisePhrase = (lang: CompiledLanguage, words: readonly PhraseWord
           if (!w.ok) return w;
           if (w.value.value !== undefined) others[f] = w.value.value;
         }
-        const verdict = hostVerdict(headBase.value, base.value, host.conditions, others, others, new Set(), blocking);
+        const verdict = hostVerdict(headBase.value, base.value, host.conditions, others, others, new Set(), blocking, new Set(head.lexemes.map((l) => lexemeId(l.lexeme))));
         judged.push({ host, kind: verdict.kind, ...(verdict.kind === "refuses" && { error: verdict.error }), ...(verdict.kind === "waits" && { waits: verdict.features }) });
       }
       // Of the hosts that take it, the first whose government (`as`) the word's own values agree with: mr's object with
@@ -337,6 +344,8 @@ export const realisePhrase = (lang: CompiledLanguage, words: readonly PhraseWord
       }
       for (const [f, v] of Object.entries(c.as ?? {})) agrees.push({ feature: f, value: v, by: "as", from: word.head });
     }
+    const given0 = opened.get(n);
+    for (const [f, v] of Object.entries(given0?.feats ?? {})) agrees.push({ feature: f, value: v, by: "as", from: given0?.from ?? n });
     // What its dependents have it mark (`marks`: head-marking agreement), each value under this word's feature.
     const marked: Derived[] = [];
     // What its dependents have its base mark (`marksOnly`), each with the only values marked.
@@ -1186,6 +1195,8 @@ export interface PhraseVariant {
   readonly left: readonly { readonly n: number; readonly features: readonly string[] }[];
   /** By word, the lexeme put in place of its base. */
   readonly alike: readonly { readonly n: number; readonly lexeme: string }[];
+  /** By word, the features a dependent opens on it (`opens`, ADR 0189), where any are taken. */
+  readonly opened?: readonly { readonly n: number; readonly features: readonly string[] }[];
 }
 
 interface VariantChoice {
@@ -1216,8 +1227,48 @@ const isRelation = (b: DropBefore): b is { readonly rel: string } => typeof (b a
  * their relations.
  */
 export const phraseVariants = (lang: CompiledLanguage, words: readonly PhraseWord[], given: Pick<RealiseOptions, "blocking" | "pinned" | "spellings"> & { readonly open?: boolean } = {}): Result<readonly PhraseVariant[], PhraseError> => {
-  const { open, ...options } = given;
+  const plain = variantsWith(lang, words, given, new Map());
+  if (!plain.ok) return plain;
+  const { open: _, ...options } = given;
   const made = realisePhrase(lang, words, options);
+  if (!made.ok) return made;
+  const openings = openingsOf(lang, words, made.value);
+  // Each set of the words opened, fewest first, and what each such phrase may itself leave out or unmarked.
+  const sets = subsetsOf(openings).filter((s) => s.length > 0).sort((a, b) => a.length - b.length);
+  const out = [...plain.value];
+  for (const set of sets) {
+    const r = variantsWith(lang, words, given, new Map(set));
+    // A word no lexeme gives the value (a base with no plural) is not opened.
+    if (r.ok) out.push(...r.value.map((v) => ({ ...v, opened: set.map(([n, o]) => ({ n, features: Object.keys(o.feats).sort() })) })));
+  }
+  return ok(out);
+};
+
+/**
+ * The values a phrase's words open on their hosts (`opens`, ADR 0189: a chg numeral, its noun's plural), by host. Not one
+ * the word itself has a value of (bir, one, is singular), nor one the host has already.
+ */
+const openingsOf = (lang: CompiledLanguage, words: readonly PhraseWord[], made: readonly PhraseRealisedWord[]): readonly (readonly [number, Opened])[] => {
+  const out = new Map<number, Opened>();
+  for (const r of made) {
+    const word = words.find((w) => w.n === r.n);
+    const base = word === undefined ? undefined : baseOf(word);
+    const entry = base === undefined ? undefined : lang.lexemes.get(lexemeId(base.lexeme));
+    const on = entry?.pos === undefined ? undefined : lang.declared.phrase?.[entry.pos]?.on;
+    if (word?.head === undefined || entry === undefined || on === undefined || r.host === undefined) continue;
+    const opens = (r.host === 0 ? on : on.or?.[r.host - 1])?.opens ?? {};
+    const own = { ...(lang.own.get(entry.id) ?? entry.feats ?? {}), ...(r.realisation.feats ?? {}) };
+    const theirs = made.find((w) => w.n === word.head)?.realisation.feats ?? {};
+    const feats = Object.fromEntries(Object.entries(opens).filter(([f]) => own[f] === undefined && theirs[f] === undefined));
+    if (Object.keys(feats).length > 0 && !out.has(word.head)) out.set(word.head, { from: r.n, feats });
+  }
+  return [...out];
+};
+
+/** `phraseVariants` of the phrase with the values `opened` on its words; that phrase itself first, where any are. */
+const variantsWith = (lang: CompiledLanguage, words: readonly PhraseWord[], given: Pick<RealiseOptions, "blocking" | "pinned" | "spellings"> & { readonly open?: boolean }, opened: ReadonlyMap<number, Opened>): Result<readonly PhraseVariant[], PhraseError> => {
+  const { open, ...options } = given;
+  const made = realisePhrase(lang, words, options, new Map(), false, opened);
   if (!made.ok) return made;
   const roles = lang.declared.phrase ?? {};
   const sameGloss = (a: Lexeme, b: Lexeme): boolean => {
@@ -1287,7 +1338,7 @@ export const phraseVariants = (lang: CompiledLanguage, words: readonly PhraseWor
   let combos: VariantChoice[][] = [[]];
   for (const axis of axes) combos = combos.flatMap((combo) => axis.choices.map((c) => [...combo, c]));
   combos.sort((a, b) => a.reduce((t, c) => t + changes(c), 0) - b.reduce((t, c) => t + changes(c), 0));
-  const out: PhraseVariant[] = [];
+  const out: PhraseVariant[] = opened.size === 0 ? [] : [{ words: made.value, dropped: [], left: [], alike: [] }];
   for (const combo of combos) {
     if (combo.every((c) => changes(c) === 0)) continue;
     const leave = new Map<number, Set<string>>();
@@ -1313,7 +1364,7 @@ export const phraseVariants = (lang: CompiledLanguage, words: readonly PhraseWor
         });
       }
     });
-    const r = realisePhrase(lang, put, options, leave);
+    const r = realisePhrase(lang, put, options, leave, false, opened);
     if (!r.ok) continue;
     // A word is left out only where its host still marks one of its values.
     const dropped = axes.filter((_, i) => combo[i]?.drop === true);

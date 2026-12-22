@@ -80,9 +80,9 @@ sentences:
     chg-Arab/standard:
       text: بو ولایتته ایکی قصبه بار.
       tokens: [{surface: بو, lexeme: bu, readings: {schluessel: bu}}, {surface: ولایتته, lexemes: [{lexeme: wilayat, surface: ولایت, base: true}, {lexeme: loc, surface: ته}], readings: {schluessel: wilāyattä}},
-        {surface: ایکی, lexeme: ikki, readings: {schluessel: ikki}}, {surface: قصبه, lexemes: [{lexeme: qasaba, base: true}, {lexeme: nom}], readings: {schluessel: qaṣaba}}, {surface: بار, lexeme: bar,
+        {surface: ایکی, lexeme: ikki, n: 4, head: 5, rel: nummod, readings: {schluessel: ikki}}, {surface: قصبه, lexemes: [{lexeme: qasaba, base: true, n: 5}, {lexeme: nom}], readings: {schluessel: qaṣaba}}, {surface: بار, lexeme: bar,
           readings: {schluessel: bar}}]
-      reverse: بو ولایتته ایکی قصبه بار
+      reverse: "بو ولایتته ایکی قصبه بار\nبو ولایتته ایکی قصبه\u200cلار بار"
   translations:
     en: |-
       There are two towns in this country.

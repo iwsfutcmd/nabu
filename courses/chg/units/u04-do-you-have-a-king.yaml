@@ -980,8 +980,10 @@ sentences:
   forms:
     chg-Arab/standard:
       text: تورت قیز.
-      tokens: [{surface: تورت, lexeme: tort, readings: {schluessel: tört}}, {surface: قیز, lexemes: [{lexeme: qiz, base: true}, {lexeme: nom}], readings: {schluessel: qiz}}]
-      reverse: تورت قیز
+      tokens: [{surface: تورت, lexeme: tort, n: 1, head: 2, rel: nummod, readings: {schluessel: tört}}, {surface: قیز, lexemes: [{lexeme: qiz, base: true, n: 2}, {lexeme: nom}], readings: {schluessel: qiz}}]
+      reverse: |-
+        تورت قیز
+        تورت قیزلار
   translations:
     en: Four girls.
   provenance:
@@ -993,9 +995,11 @@ sentences:
   forms:
     chg-Arab/standard:
       text: اوچ قیز بار.
-      tokens: [{surface: اوچ, lexeme: uch, readings: {schluessel: üč}}, {surface: قیز, lexemes: [{lexeme: qiz, base: true}, {lexeme: nom}], readings: {schluessel: qiz}}, {surface: بار, lexeme: bar, readings: {
+      tokens: [{surface: اوچ, lexeme: uch, n: 1, head: 2, rel: nummod, readings: {schluessel: üč}}, {surface: قیز, lexemes: [{lexeme: qiz, base: true, n: 2}, {lexeme: nom}], readings: {schluessel: qiz}}, {surface: بار, lexeme: bar, readings: {
             schluessel: bar}}]
-      reverse: اوچ قیز بار
+      reverse: |-
+        اوچ قیز بار
+        اوچ قیزلار بار
   translations:
     en: There are three girls.
   provenance:

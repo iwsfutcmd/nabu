@@ -151,7 +151,8 @@ What the prompt does not decide, the learner may choose (ADR 0085): the subject 
 pronoun may be left out where its verb or copula still marks one of its values (chg is pro-drop: S 4.3.3); a third
 person's -lAr may be left out on the verb or the copula (S 5.2.1, 6.3.1); a copula's person may be left out beside its
 subject pronoun (S 4.3.3: män bay), never with the pronoun gone; and a pronoun of the same values and meaning may stand
-for it (biz, bizlär). A predicate with no copula marks nothing: its subject stays. Every row is REVIEW.
+for it (biz, bizlär). A numeral's noun may take the plural, its number stressed (Eckmann 1966 §94; `opens`, ADR 0189),
+but not after bir, nor a counting word or a measure. A predicate with no copula marks nothing: its subject stays. Every row is REVIEW.
 
 | phrase | the variants |
 |---|---|
@@ -162,3 +163,9 @@ for it (biz, bizlär). A predicate with no copula marks nothing: its subject sta
 | <bdi lang="chg" dir="rtl">اولار یخشی‌دورلار</bdi> ular yaḫši·durlar: a third person's copula | <bdi lang="chg" dir="rtl">اولار یخشی‌دور</bdi> ular yaḫši·dur<br><bdi lang="chg" dir="rtl">اولار یخشی</bdi> ular yaḫši<br><bdi lang="chg" dir="rtl">یخشی‌دورلار</bdi> yaḫši·durlar<br><bdi lang="chg" dir="rtl">یخشی‌دور</bdi> yaḫši·dur |
 | <bdi lang="chg" dir="rtl">من اینی</bdi> män ini: no copula: nothing marked, nothing left out | none |
 | <bdi lang="chg" dir="rtl">بیز کتتوق</bdi> biz kättuq: biz or bizlär | <bdi lang="chg" dir="rtl">بیزلار کتتوق</bdi> bizlär kättuq<br><bdi lang="chg" dir="rtl">کتتوق</bdi> kättuq |
+| <bdi lang="chg" dir="rtl">توقوز آط یوق</bdi> toqquz aṭ yoq: a numeral's noun, singular or, its number stressed, plural (#505) | <bdi lang="chg" dir="rtl">توقوز آطلار یوق</bdi> toqquz aṭlar yoq |
+| <bdi lang="chg" dir="rtl">اوچ کشی کلدی</bdi> üč kiši käldi: the verb of the plural noun with -lAr or without | <bdi lang="chg" dir="rtl">اوچ کشیلار کلدیلار</bdi> üč kišilär käldilär<br><bdi lang="chg" dir="rtl">اوچ کشیلار کلدی</bdi> üč kišilär käldi |
+| <bdi lang="chg" dir="rtl">ایکی کتابنی</bdi> ikki kitābni: the plural before the case | <bdi lang="chg" dir="rtl">ایکی کتابلارنی</bdi> ikki kitāblarni |
+| <bdi lang="chg" dir="rtl">بیر آط</bdi> bir aṭ: bir is singular: no plural | none |
+| <bdi lang="chg" dir="rtl">یتی پاره</bdi> yätti pāra: a counting word: no plural | none |
+| <bdi lang="chg" dir="rtl">ایکی یاشته</bdi> ikki yašta: years of age: no plural | none |
