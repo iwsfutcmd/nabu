@@ -70,3 +70,5 @@ Not built: other attributes (a noun's gender, a verb's aspect), and any other wa
   left for later.
 - Bundle format 20; every bundle was rebuilt.
 - The word list could show the same. It does not yet.
+
+What is left is [#597](https://github.com/iwsfutcmd/nabu/issues/597).

@@ -325,3 +325,5 @@ comes first (question 8).
 - The bundle grows by each cell's atoms; preparation time is measured (test:perf) before format 14 lands.
 - Every number here (two hosts, the priors, the planner's weights) is a guess until the simulation and real logs
   say otherwise.
+
+What is left of §8 is [#600](https://github.com/iwsfutcmd/nabu/issues/600).

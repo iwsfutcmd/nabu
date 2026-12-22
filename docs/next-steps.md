@@ -142,7 +142,7 @@ closed-first tracks are #41 and #57, 2.3's jv gate simulation is #32, and 4.3 is
 - 2.11 `segmentSpelling` parting a vowel sign from its consonant (mr, jv gloss pieces).
 - 2.12 Alphabet tracks for fa, hbo, apc-Arab and uz-Cyrl.
 - 2.13 Roleplay scenarios for jv and mnc.
-- 2.14 ADR 0167 in es, uz and hbo, with `form.neighbour` (needs the owner: accept the ADR and its three rulings).
+- 2.14 ADR 0167 in es, uz and hbo, with `form.neighbour` (accepted 2026-12-22; #595).
 - 2.15 hbo's and grc's Piper voices pinned; word timings and the clips still missing (es, sk and bar have no
   timings; uz's closed-first track has no clips).
 
@@ -176,8 +176,8 @@ These cannot be done in code.
 | What | Who | Why it matters |
 |---|---|---|
 | The five decisions in [#34](https://github.com/iwsfutcmd/nabu/issues/34): class-conditioned atoms, ADR 0173, 0171's amendment, how the gate pool finishes, composed sentences in releases | the owner | The parity work builds on them across thirteen courses |
-| The other workplan calls: ADR 0167 and its three rulings (2.14), where lexicon notes are shown (4.7), ADR 0150's two choices (4.11) | the owner | Each blocks one item |
-| The Proposed ADRs: 0167, 0169 (and its question 3), 0172, 0173, 0176, 0177, and 0171's amendment | the owner | 0172 and 0173 are built and shipping in chg and jv |
+| The other workplan calls: where lexicon notes are shown (4.7), ADR 0150's two choices (4.11) | the owner | Each blocks one item |
+| The ADRs still Proposed: 0183 (#601), 0187 (#598) and the older amendments listed in [#552](https://github.com/iwsfutcmd/nabu/issues/552) | the owner | All are built and running |
 | The owner-gated items in the workplan: subject drop by rule beyond chg, jv's composed sentences (the krama inggil words), jv's [ɔ], Tradisional aksara, a redesign of the gloss dialog, device tone scoring | the owner | Each waits on a ruling |
 | The REVIEW markers: 3,014 in the YAML (lexicons 2,499: sk 491, grc 461, chg 345, mr 297), most of them allomorph conditions, plus every profile's sound statement | the owner, or a linguist per language | Linguistic policy is the owner's to set |
 | Native review of the courses, starting with `courses/REVIEW.md`; marks go through the sentence list (ADR 0051) and sign-off (ADR 0072) | native speakers and scholars | Nothing is reviewed, so a release build keeps nothing |

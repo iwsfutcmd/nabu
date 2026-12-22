@@ -11,7 +11,7 @@
 ## Context
 
 After a cardinal a Chaghatay noun "is usually in the singular"; its plural stresses that they are many (Eckmann 1966
-§94), and a subject with a numeral takes a singular or a plural predicate. *There are not nine horses* says nothing of
+§54, p. 106), and a subject with a numeral takes a singular or a plural predicate. *There are not nine horses* says nothing of
 the stress, so ADR 0085 has the accept set take *toqquz at yoq* and *toqquz atlar yoq*. The variants by rule could only
 take away: leave a word out (`drop`) or a value unmarked (`unmarked`).
 
@@ -34,7 +34,10 @@ or on yaǧač (a league).
 
 - 141 numeral tokens of chg state their noun; 119 variants joined 117 reverse sets by `nabu variants --write`.
 - A new numeral line that states its noun must take the plural (`grading.variant-missing`).
-- Whether a duration's plural (*qirq künlär*) should be accepted is the reviewer's to say; it is one `lacks` away.
+- Whether a duration's plural (*qirq künlär*) should be accepted: it stays accepted. The owner (2026-12-22: "check the
+  refs") left it to the references. Eckmann's rule (§54, p. 106) makes no exception for time, though his own examples of
+  durations after a numeral are all singular; Schluessel 2018 has a plural of "year" in a reading, after "several", not
+  after a numeral. Neither book was found to show the very form, so it is REVIEW; it is one `lacks` away.
 - Vectors: conformance/realise-chg-phrases.json, `phrase-variants/chg/numeral*`.
 
 ## Amendment (#474): other values in place of the plural (`unmarked`'s `as`)

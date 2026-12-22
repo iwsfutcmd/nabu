@@ -103,5 +103,8 @@ spellings are Claude's knowledge of the standard language, checked against the g
    romanization (mulga). Its i/ī and u/ū follow the spelling (pāṇī, gurū), length
    specified though it is not contrastive (question 1; the owner, 2026-12-13: "with length specified").
 3. -ला on a person who is the object (मी राहुलला पाहिले) and the compound tenses (करत होतो, केले आहे) are not taught
-   yet: which first?
+   yet: which first? Answered from the references, as the owner asked (2026-12-22: "check the refs"): -ला first. It is
+   what an animate object takes in every tense and mood, an inanimate one taking nothing (Dhongade & Wali 2009 §5.3, p.
+   191, and note 7, p. 193, on where it is required; Deshpande & Salpekar 1991 p. 46), so every verb taught needs it.
+   Neither book ranks the two for a learner; the order is Claude's reading. Then the compound tenses. [#603](https://github.com/iwsfutcmd/nabu/issues/603).
 4. A voice: answered (the owner, 2026-12-03): OmniVoice's designed voices, above.

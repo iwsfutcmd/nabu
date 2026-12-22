@@ -60,3 +60,18 @@ never wrote with the ezafe from taking it.
 - The first data job is chg's nouns and adjectives (some hundreds of entries), mostly defaulted.
 - Open: what a derivative's stratum is where its base and its affix differ (a Turkic suffix on a Persian noun). By §2
   it is the base's unless the derivative stores its own, which needs a source to say so.
+
+## Amendment (the owner, 2026-12-22): marked or unmarked, no origins
+
+"Don't worry about giving every N/Adj an origin. Let's go with a marked/unmarked approach, and rather than giving them
+an origin, just have a mark for, e.g. ezafe-able (if it is indeed a class and not just a set of closed expressions)."
+
+This replaces §1 to §3 and §5 where they store a stratum (Turkic, Persian, Arabic) and make it a scope. A word that
+takes a rule of borrowed grammar is marked for that rule; every other word is unmarked, and the merge refuses it there.
+Nothing says where a word came from. §4 stands (no cell, no card), and so does the end of `lexicalSwaps.attested`. The
+Consequences' data job and open question about a derivative's stratum fall away.
+
+Is the ezafe's host a class? The references say so, with a limit. It is rarely added to a Turkic word, while a Turkic
+word as its second member is common (Eckmann 1966 §51, p. 103). It is widely used in poetry, but in prose mostly in
+fixed phrases taken from Persian, or to give a certain sacredness (Schluessel 2018 §10.4). So the mark goes on words
+with evidence, the course's own hosts first (REVIEW). Work: [#599](https://github.com/iwsfutcmd/nabu/issues/599).

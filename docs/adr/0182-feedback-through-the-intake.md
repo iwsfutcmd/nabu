@@ -45,8 +45,9 @@ its own.**
 ## Consequences
 
 - **The rules must be published again** when this lands: `deploy/firebase/nabu-reports.rules` now takes
-  `feedback`. Until then, Firestore refuses feedback for good (a 403, which the queue drops), and reports go
-  on as before.
+  `feedback`. They had not been on 2026-12-22: the live ruleset is of 2026-12-20 07:20 UTC and takes no
+  `feedback` ([#596](https://github.com/iwsfutcmd/nabu/issues/596)). Until then, Firestore refuses feedback for
+  good (a 403, which the queue drops), and reports go on as before.
 - **Spam** is the same exposure as reports, with longer free text. The same levers apply: the schema check,
   the size bound, App Check and rate limits in the rules, and closing the intake.
 - **Not yet:** replying to the learner. Feedback carries no way back by design (no account, no id); an

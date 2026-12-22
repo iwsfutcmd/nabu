@@ -244,3 +244,11 @@ differ, and ADR 0159's comparison (`lexemeSwaps`) can name each with its form.
   and hollow plural cells.
 - The grader gains a label for a right lexeme in the wrong class (es *comaba*, *vivemos*; ADR 0153's `regularised`
   was meant for its kin), since class is now where a verb's shape lives.
+
+## The owner's condition (2026-12-22)
+
+"Make sure that if endings change strictly due to phonology or phonotactics, they still belong to the same lexeme."
+This is §2's first move made a condition of the acceptance: no combo is made of a change that sound or position
+explains. A conversion says of each combo it makes why sound does not explain it (§5's minimal pair). The conversions
+are [#595](https://github.com/iwsfutcmd/nabu/issues/595). Two questions of §8's apc entry are still unanswered: the weak verbs' split, and the n of -en and -in
+before a possessive.
