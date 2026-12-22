@@ -42,7 +42,21 @@ if [ -n "$top" ] && [ "$top" != "$PR" ]; then
   echo "The top of this stack (#$top) does not contain $HEAD yet: this run tests it."
 fi
 
-files=$(git diff --name-only "${BASE:?}...${HEAD:?}") || everything
+# What this run answers for. The pull requests beneath one in a stack may have been tested by nothing yet
+# (covered by this one), so it counts their changes too, back to main: a top of prose alone would else pass
+# them all untested. Where the commit it builds on has passed CI, only what comes after it.
+from=${BASE:?}
+if [ "${BASE_REF:?}" != "${DEFAULT_BRANCH:?}" ]; then
+  from=$(git merge-base "$BASE" "${HEAD:?}") || everything
+  if [ "$(verdict "$from")" = passed ]; then
+    echo "$from, beneath this pull request, has passed CI: only the changes since count."
+  else
+    echo "$from, beneath this pull request, has not passed CI: every change since $DEFAULT_BRANCH counts."
+    from=origin/$DEFAULT_BRANCH
+  fi
+fi
+
+files=$(git diff --name-only "$from...${HEAD:?}") || everything
 [ -n "$files" ] || everything
 printf '%s\n' "$files"
 
