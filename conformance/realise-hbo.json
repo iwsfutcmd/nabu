@@ -17858,6 +17858,139 @@
         }
       },
       "note": "שְׂדֵה: the construct of a noun in -eh is -ēh (JM § 96Bf). REVIEW."
+    },
+    {
+      "id": "realise/hbo/hataf/ruach-2ms",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:ruach",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sg"
+          },
+          {
+            "lexeme": "lexeme:sfx-2ms"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "רוּחֲ+ךָ֫",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-hataf",
+              "branch": "guttural"
+            },
+            {
+              "rule": "rule:hbo-stress",
+              "branch": "stress"
+            }
+          ]
+        }
+      },
+      "note": "רוּחֲךָ (Ps 104:30): a noun's last guttural has hataf patah before -ḵā after any vowel, not only a tsere (rule:hbo-hataf: JM §§ 21f, 22; REVIEW)."
+    },
+    {
+      "id": "realise/hbo/hataf/koach-2mp",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:koach",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sg"
+          },
+          {
+            "lexeme": "lexeme:sfx-2mp"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "כֹחֲ+כֶ֫ם",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-hataf",
+              "branch": "guttural"
+            },
+            {
+              "rule": "rule:hbo-stress",
+              "branch": "stress"
+            }
+          ]
+        }
+      },
+      "note": "כֹּחֲכֶם (Lv 26:20): the same before -ḵem. REVIEW."
+    },
+    {
+      "id": "realise/hbo/fem-et/adamdam",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:adamdam",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:fs"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "אֲדַמְדֶּ֫םֶ+ת",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-segolate",
+              "branch": "feminine"
+            }
+          ]
+        }
+      },
+      "note": "אֲדַמְדֶּמֶת (Lv 13:24): the segolate feminine of an adjective in -ām, as אַחֶרֶת of one in -ēr (JM § 89g). REVIEW."
+    },
+    {
+      "id": "realise/hbo/fem-et/adamdam-fp",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:adamdam",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:fp"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "אֲדַמְדַּמּוֹת",
+          "status": "listed",
+          "steps": []
+        }
+      },
+      "note": "אֲדַמְדַּמֹּת (Lv 14:37): its stored plural, the last letter doubled. REVIEW."
     }
   ]
 }

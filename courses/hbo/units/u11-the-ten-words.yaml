@@ -10,7 +10,7 @@ title:
 cefr: A2
 nodes:
 - {id: hbo.u11.out-of-egypt, kind: lesson, introduces: ['lexeme:mitsrayim', 'lexeme:yatsa', 'lexeme:hotsi']}
-- {id: hbo.u11.other-gods, kind: lesson, introduces: ['lexeme:aher']}
+- {id: hbo.u11.other-gods, kind: lesson, introduces: ['lexeme:aher', 'lexeme:adamdam']}
 - {id: hbo.u11.honour, kind: lesson, introduces: ['lexeme:em', 'lexeme:kibbed', 'lexeme:infabs', 'lexeme:lemaan', 'lexeme:heerikh', 'lexeme:par']}
 - {id: hbo.u11.you-shall-not, kind: lesson, introduces: ['lexeme:ratsach', 'lexeme:naaf', 'lexeme:ganav']}
 - {id: hbo.u11.false-witness, kind: lesson, introduces: ['lexeme:anah', 'lexeme:rea', 'lexeme:ed', 'lexeme:sheqer', 'lexeme:weqatal', 'lexeme:kemo']}
@@ -948,6 +948,52 @@ sentences:
     en: She is my mother.
   provenance:
     author: llm:claude@hbo-gates-v3
+    status: draft
+- id: s.11.71
+  node: hbo.u11.other-gods
+  forms:
+    hbo-Hebr/tiberian:
+      text: הַסְּנֶה אֲדַמְדָּם׃
+      tokens: [{surface: הַסְּנֶה, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: seneh, surface: סְּנֶה, base: true}, {lexeme: sg}], readings: {tiberian: hassəneh}}, {surface: אֲדַמְדָּם, lexemes: [{lexeme: adamdam,
+              base: true}, {lexeme: ms}], readings: {tiberian: ʾăḏamdām}}]
+      reverse: |-
+        הסנה אדמדם
+        אדמדם הסנה
+  translations:
+    en: The bush is reddish.
+  provenance:
+    author: llm:claude@hbo-second-words-v7
+    status: draft
+- id: s.11.72
+  node: hbo.u11.other-gods
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֵּה שֶׂה אֲדַמְדָּם׃
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: שֶׂה, lexemes: [{lexeme: seh, base: true}, {lexeme: sg}], readings: {tiberian: śeh}}, {surface: אֲדַמְדָּם, lexemes: [
+            {lexeme: adamdam, base: true}, {lexeme: ms}], readings: {tiberian: ʾăḏamdām}}]
+      reverse: הנה שה אדמדם
+  translations:
+    en: Here is a reddish lamb.
+  provenance:
+    author: llm:claude@hbo-second-words-v7
+    status: draft
+- id: s.11.73
+  node: hbo.u11.false-witness
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: רוּחֲךָ טוֹבָה׃
+      tokens: [{surface: רוּחֲךָ, lexemes: [{lexeme: ruach, surface: רוּחֲ, base: true}, {lexeme: sg}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: rûḥăḵā}}, {surface: טוֹבָה, lexemes: [{lexeme: tov,
+              base: true}, {lexeme: fs}], readings: {tiberian: ṭôḇâ}}]
+      reverse: |-
+        רוחך טובה
+        טובה רוחך
+  translations:
+    en: Your spirit is good.
+  provenance:
+    author: llm:claude@hbo-second-words-v7
     status: draft
 stories:
 - id: hbo.story.the-ten-words

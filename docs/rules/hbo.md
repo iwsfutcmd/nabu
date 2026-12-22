@@ -438,7 +438,10 @@ it takes the stress marks off what it matched, so the stress rule places the str
   hireq (יְבִמְתֵּךְ). The dual's -áyim is an allomorph after these classes and after **diphthong**.
 - **diphthong** before an ending (`rule:hbo-diphthong`): -ay- is ê, -āwe- is ô (בֵּיתוֹ, עֵינָיו; § 96Af).
 - **short-tsere** (בֵּן, שֵׁם; § 96Ab): the tsere reduces before an ending (בְּנִי, שְׁמֶךָ), and is hireq in a closed
-  syllable (בִּנְךָ). A guttural's silent shewa after a tsere is hataf patah (`rule:hbo-hataf`: רֵעֲךָ).
+  syllable (בִּנְךָ).
+- A noun's last guttural has hataf patah, never a bare shewa, before -ḵā and -ḵem, whatever vowel is before it
+  (`rule:hbo-hataf`: רֵעֲךָ, רוּחֲךָ, כֹּחֲךָ, זַרְעֲךָ; JM §§ 21f, 22a-b). It named a tsere alone until 2026-12-22 (#242); the
+  Codex has 134 such words (56 forms) with the hataf and none with a bare shewa. REVIEW.
 - לֵבָב and רֵעַ now reduce by the existing rules; בֵּיתֶךָ before ך (Dt 6:7, pashta), הַבַּיְתָה and מִשְׁעַנְתֶּךָ
   (Ps 23:4) stay stored.
 
@@ -678,6 +681,10 @@ Every one REVIEW; vectors `realise/hbo/article/unwritten`, `construct-i/2ms`, `m
     radical cannot say which, וַיִּרֶב). 34 tokens.
   - שְׁנֵיהֶם: the numeral two takes the dual's suffixes as a noun does (`rule:hbo-plural-suffix|dual` onto NUM, its
     stressed patah the set `PATS`; class plural-only).
+  - אֲדַמְדָּם (Lv 13-14): `fem-et` too. `rule:hbo-segolate|feminine` turns a tsere or a qamets into the segol (אַחֶ֫רֶת,
+    אֲדַמְדֶּ֫מֶת), as JM § 89g gives the one ending to nouns with a short i and with a short a; a holem stays
+    before -eṯ (§ 89i: שְׁחַרְחֹרֶת), outside this rule. Its fp אֲדַמְדַּמֹּת is stored, and `cells` leaves out the mp,
+    which the Codex lacks (#242). REVIEW.
   - אַחֵר: classes `fem-et` (fs is -eṯ, `rule:hbo-segolate|feminine` makes the segolate: הָאַחֶ֫רֶת) and
     `virtual-doubling` (its patah reduces as a qamets two syllables before the stress: אֲחֵרִים). עִבְרִי: class
     `gentilic`, fs -iyyâ (עִבְרִיָּה); a gentilic's plural (-îm or -iyyîm) is not stated.

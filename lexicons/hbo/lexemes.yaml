@@ -16,6 +16,14 @@ lexemes:
   pos: NOUN
   gloss: {en: 'ground, soil; land'}
   form: אֲדָמָה
+- id: lexeme:adamdam
+  pos: ADJ
+  gloss: {en: reddish}
+  form: אֲדַמְדָּם
+  classes: [fem-et]  # אֲדַמְדֶּמֶת (Lv 13:24, 43; JM § 89g). REVIEW
+  cells: [{Gender: Masc, Number: Sing}, {Gender: Fem, Number: Sing}, {Gender: Fem, Number: Plur}]  # REVIEW: the cells the Codex has (Lv 13-14); a masculine plural is not attested
+  forms:
+  - {feats: {Gender: Fem, Number: Plur}, form: אֲדַמְדַּמּוֹת, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # Lv 14:37 (אֲדַמְדַּמֹּת), its last letter doubled. REVIEW
 - id: lexeme:adon
   pos: NOUN
   gloss: {en: 'lord, master; (אֲדֹנִי) sir'}
@@ -1014,6 +1022,11 @@ lexemes:
 - id: lexeme:killah
   gloss: {en: 'to finish, complete (piel)'}
   lexemes: [lexeme:√כלה, lexeme:פיעל]
+- id: lexeme:koach
+  pos: NOUN
+  gloss: {en: 'strength, power'}
+  form: כֹח
+  classes: [construct-same]
 - id: lexeme:koh
   pos: ADV
   feats: {PronType: Dem}
@@ -1730,7 +1743,7 @@ lexemes:
   - {form: "נ\u05B4\u05A4י", after: {pos: VERB, endsIn: "ו\u05BC"}, spelled: {hbo-Hebr/tiberian: [ני]}}  # after the ending -û (יְנַחֲמוּנִי, Ps 23:4: JM § 61).
   - {form: "נ\u05B4\u05A4י", after: {endsIn: ".{HIR}י"}, spelled: {hbo-Hebr/tiberian: [ני]}}
   - {form: "נ\u05B4\u05A4י", after: {pos: VERB, endsIn: ".{HIR}+י"}, spelled: {hbo-Hebr/tiberian: [ני]}}  # after the ending -î (הַגְמִיאִינִי: JM § 61)
-  - {form: "י", spelled: {hbo-Hebr/tiberian: [י]}}
+  - {form: "ـ\u05B4י", spelled: {hbo-Hebr/tiberian: [י]}}  # elsewhere the same -î: the one a stem that is itself chosen before a suffix is read beside (הִנְנִי, בִּתִּי). No word of the course ends on it
   - {form: "ـ\u05B8י\u05B7\u05A4", after: {pos: NOUN, feats: {Number: 'Dual,Plur'}}, free: true}  # REVIEW: the pausal -āya (פָּנָיַ, Ex 20:3; Dt 5:7), where no condition says pause
   - {form: "ـ\u05B8י\u05B7\u05A4", after: {class: plural-only}, free: true}
 - id: lexeme:sfx-2fs
