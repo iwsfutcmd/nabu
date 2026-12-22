@@ -704,6 +704,39 @@ sentences:
   provenance:
     author: llm:claude@hbo-gates-v3
     status: draft
+- id: s.17.57
+  node: hbo.u17.go-to-nineveh
+  forms:
+    hbo-Hebr/tiberian:
+      text: וַיָּבֹא אֶל־הֶעָרִים׃
+      tokens: [{surface: וַיָּבֹא, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: bo, base: true}, {lexeme: ms.verb}], readings: {tiberian: wayyāḇōʾ}}, {surface: אֶל, lexeme: el, readings: {
+            tiberian: ʾel-}}, {surface: הֶעָרִים, lexemes: [{lexeme: ha, surface: הֶ}, {lexeme: ir, surface: עָרִים, base: true}, {lexeme: pl}], readings: {tiberian: heʿārîm}}]
+      reverse: |-
+        ויבא (אל הערים|לערים|הערים)
+        (והוא |הוא |)בא (אל הערים|לערים|הערים)
+  translations:
+    en: And he came to the cities.
+  provenance:
+    author: llm:claude@hbo-second-words-v8
+    status: draft
+- id: s.17.58
+  node: hbo.u17.go-to-nineveh
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    hbo-Hebr/tiberian:
+      text: הָלַכְתְּ אֶל־הָעִיר׃
+      tokens: [{surface: הָלַכְתְּ, lexemes: [{lexeme: halakh, surface: הָלַכְ, base: true}, {lexeme: qatal}, {lexeme: perf-2fs, surface: תְּ}], readings: {tiberian: hālaḵt}}, {surface: אֶל, lexeme: el,
+          readings: {tiberian: ʾel-}}, {surface: הָעִיר, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ir, surface: עִיר, base: true}, {lexeme: sg}], readings: {tiberian: hāʿîr}}]
+      reverse: |-
+        (את |)הלכת (אל העיר|לעיר|העירה|העיר)
+        (אל העיר|לעיר|העירה) הלכת
+  translations:
+    en: You went to the city.
+  provenance:
+    author: llm:claude@hbo-second-words-v8
+    status: draft
 stories:
 - id: hbo.story.jonah-runs-away
   node: hbo.u17.story

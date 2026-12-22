@@ -17991,6 +17991,293 @@
         }
       },
       "note": "אֲדַמְדַּמֹּת (Lv 14:37): its stored plural, the last letter doubled. REVIEW."
+    },
+    {
+      "id": "realise/hbo/article/he-ayin",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:ha"
+          },
+          {
+            "lexeme": "lexeme:ir",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:pl"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "הֶ+עָרִ֫ים",
+          "status": "listed",
+          "steps": [
+            {
+              "rule": "rule:hbo-article",
+              "branch": "he"
+            },
+            {
+              "rule": "rule:hbo-stress",
+              "branch": "stress"
+            }
+          ]
+        }
+      },
+      "note": "הֶעָרִים (Gn 19:25): the article before an unstressed עָ is הֶ, as before הָ (rule:hbo-article|he: JM § 35d; REVIEW)."
+    },
+    {
+      "id": "realise/hbo/article/he-ayin-preposition",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:be"
+          },
+          {
+            "lexeme": "lexeme:ha"
+          },
+          {
+            "lexeme": "lexeme:ir",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:pl"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "בֶ++עָרִ֫ים",
+          "status": "listed",
+          "steps": [
+            {
+              "rule": "rule:hbo-article",
+              "branch": "he"
+            },
+            {
+              "rule": "rule:hbo-preposition",
+              "branch": "article"
+            },
+            {
+              "rule": "rule:hbo-stress",
+              "branch": "stress"
+            }
+          ]
+        }
+      },
+      "note": "בֶּעָרִים (2 Chr 17:19): the preposition takes the same vowel. REVIEW."
+    },
+    {
+      "id": "realise/hbo/article/stressed-ayin",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:ha"
+          },
+          {
+            "lexeme": "lexeme:am",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sg"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "הָ+עָ֫ם",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-article",
+              "branch": "qamets"
+            },
+            {
+              "rule": "rule:hbo-article",
+              "branch": "stressed"
+            },
+            {
+              "rule": "rule:hbo-stress",
+              "branch": "stress"
+            }
+          ]
+        }
+      },
+      "note": "הָעָם (Ex 1:20): before a stressed עָ, as before הָ, the article is הָ (rule:hbo-article|stressed: JM § 35d; REVIEW)."
+    },
+    {
+      "id": "realise/hbo/article/pausal-ayin",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:ha"
+          },
+          {
+            "lexeme": "lexeme:ayin.eye",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sg"
+          }
+        ],
+        "context": [
+          "pause"
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "הָ+עָ֫יִן",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-article",
+              "branch": "alef"
+            },
+            {
+              "rule": "rule:hbo-pause",
+              "branch": "lengthening"
+            }
+          ]
+        }
+      },
+      "note": "הָעָיִן in pause: the qamets is the pause's, on a stressed syllable, so the article stays הָ (JM § 35d). REVIEW."
+    },
+    {
+      "id": "realise/hbo/assimilation/mut-1cs",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:mut",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:qatal"
+          },
+          {
+            "lexeme": "lexeme:perf-1cs"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "מַ֫+תִּי",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-dagesh-lene",
+              "branch": "closed"
+            },
+            {
+              "rule": "rule:hbo-assimilation",
+              "branch": "nun"
+            },
+            {
+              "rule": "rule:hbo-stress",
+              "branch": "stress"
+            }
+          ]
+        }
+      },
+      "note": "מַתִּי (Gn 19:19): a verb's last ת and the ending's are written once (rule:hbo-assimilation). REVIEW."
+    },
+    {
+      "id": "realise/hbo/assimilation/natan-1cp",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:natan",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:qatal"
+          },
+          {
+            "lexeme": "lexeme:perf-1cp"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "נָתַ֫+נּוּ",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-assimilation",
+              "branch": "nun"
+            },
+            {
+              "rule": "rule:hbo-stress",
+              "branch": "stress"
+            }
+          ]
+        }
+      },
+      "note": "נָתַנּוּ (1 Chr 29:14): a last nun and -nû's are written once. REVIEW."
+    },
+    {
+      "id": "realise/hbo/apocope/shatah",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:wayyiqtol"
+          },
+          {
+            "lexeme": "lexeme:impf-3"
+          },
+          {
+            "lexeme": "lexeme:shatah",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:ms.verb"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "וַ+יֵּ֫+שְׁתּ",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-wayyiqtol",
+              "branch": "double"
+            },
+            {
+              "rule": "rule:hbo-stress",
+              "branch": "stress"
+            }
+          ]
+        }
+      },
+      "note": "וַיֵּשְׁתְּ (Gn 9:21): its prefix with ē, its last two radicals a cluster (JM § 79i). REVIEW."
     }
   ]
 }

@@ -154,6 +154,9 @@ EXPECTED_WARNINGS = {
         ("gate.missing", "lexeme:sfx-3ms|after.endsIn={L}{FULL}י (main)"),
         ("gate.missing", "lexeme:sfx-3ms|form=ה֤וּ (closed-first)"),
         ("gate.missing", "rule:hbo-construct|hataf (closed-first)"),
+        # הָהָר and הָעָם are both in the lessons; the course has no third monosyllable in hā or ʿā (#242).
+        ("gate.missing", "rule:hbo-article|stressed (closed-first)"),
+        ("gate.missing", "rule:hbo-article|stressed (main)"),
         ("gate.missing", "rule:hbo-interrogative|guttural (closed-first)"),
         ("gate.missing", "rule:hbo-interrogative|guttural (main)"),
         ("gate.missing", "rule:hbo-maqaf|holem (closed-first)"),
