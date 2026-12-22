@@ -4,9 +4,9 @@
   every course on 2026-12-15 (issue #34; Rulings of 2026-12-15, at the end)
 - Amended by [0183](0183-binding-guard-first-person.md) (Proposed, 2026-12-20, issue #307): the binding guard of #104
   is the first person's, by person alone; a second person is never refused
-- Amended by [0184](0184-lexical-swap-sample-rule.md) (Proposed, 2026-12-20, issue #135): a release keeps lexical
+- Amended by [0184](0184-lexical-swap-sample-rule.md) (2026-12-20, issue #135): a release keeps lexical
   swaps with at least 20 read as still composed, stale entries dropped, rejections kept and blocking
-- Amended by [0186](0186-valency-frames.md) (Proposed, 2026-12-20, issue #161): a lexeme's valency frame blocks a swap
+- Amended by [0186](0186-valency-frames.md) (2026-12-20, issue #161): a lexeme's valency frame blocks a swap
   that breaks its grammar and marks one that breaks only its sense (`absurd`, shipped with a note)
 - Amendment of 2026-12-22 (Proposed, issue #560): lines with a preposition compose in es and apc; what the composer
   passes over is reported (at the end)
@@ -81,7 +81,7 @@ corrected three authored sentences: kätämusän and külämusiz (cf04) are kät
   listed part of speech (the amendment below), a card that asks a word breaking an `on` condition, review of composed
   sentences in the review workspace.
 
-## Amendment: another lexeme in a noun's place (2026-12-14, Proposed)
+## Amendment: another lexeme in a noun's place (2026-12-14; accepted 2026-12-15)
 
 The owner asked to keep going after accepting the ADR (2026-12-14); the next swap is lexical, not grammatical. A course
 may list parts of speech whose words the composer also gives another lexeme (`lexicalSwaps: {pos, each}` in

@@ -1,6 +1,7 @@
 # 0188. A dependent its head must have (`required`)
 
-- Status: Proposed
+- Status: Accepted (the owner, 2026-12-22,
+  [#552](https://github.com/iwsfutcmd/nabu/issues/552#issuecomment-7967359776): "Accept … 0188 …")
 - Date: 2026-12-21
 - Amends: [0187](0187-predicate-agrees-with-controller.md) (a role reads its conditions off its head's `controller`)
 - Issue: #475 (sk *ja som bola*, never *ja bola*)

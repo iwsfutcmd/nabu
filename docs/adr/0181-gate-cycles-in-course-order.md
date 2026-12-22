@@ -1,6 +1,7 @@
 # 0181. A gate's cycles are read in course order
 
-- Status: Proposed
+- Status: Accepted (the owner, 2026-12-22,
+  [#552](https://github.com/iwsfutcmd/nabu/issues/552#issuecomment-7967359776): "Accept … 0181 …")
 - Date: 2026-12-20
 - Amends: [0173](0173-the-gate.md) §6 (which other targets of a gate sentence may stand at ready)
 - Issues: #414 (the ruling), #389 (hbo main's first gate), #160 (the first gate within 14 days on every track)

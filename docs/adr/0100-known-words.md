@@ -6,7 +6,7 @@
 - Amended by ADRs 0145–0151 (accepted 2026-11-20): [0146](0146-what-is-learned.md) (what is known: every
   part no rule gives, per part and skill): built per lexeme and skill (2026-11-21; lexemes the only parts since ADR
   0159, a spelling or reading leftover asked by a script skill, ADR 0153); a rule's branches are no part yet (ADR
-  0172, Proposed)
+  0172)
 
 ## Context
 

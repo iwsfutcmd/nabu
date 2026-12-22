@@ -1,6 +1,7 @@
 # 0177. The glossary shows a lexeme's attributes and its concept-mates
 
-- Status: Proposed
+- Status: Accepted (the owner, 2026-12-22,
+  [#552](https://github.com/iwsfutcmd/nabu/issues/552#issuecomment-7967359776): "Accept … 0177 …")
 - Date: 2026-12-14; rephrased 2026-12-15
 - Builds on: [ADR 0145](0145-lexical-model.md) (a concept links lexemes that differ only in where they are said; a
   scope is a range of varieties and registers), [ADR 0175](0175-speech-levels.md) (a language's `scopes`: where a
@@ -69,3 +70,5 @@ Not built: other attributes (a noun's gender, a verb's aspect), and any other wa
   left for later.
 - Bundle format 20; every bundle was rebuilt.
 - The word list could show the same. It does not yet.
+
+What is left is [#597](https://github.com/iwsfutcmd/nabu/issues/597).
