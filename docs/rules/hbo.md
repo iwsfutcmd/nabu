@@ -57,7 +57,9 @@
   a word ending in a vowel, JM § 19c), `dagesh-conjunctive` (a first letter doubled after such a word, JM § 18i),
   `waw-before-stress` (וָ, JM § 104c-d), `plene` and `defective` (holem, shureq or qibbuts, hiriq with or without its
   vowel letter: JM § 7; the tiberian scheme already treats full and defective spellings as free), `plene-ta` (the 2ms
-  -tâ, JM § 42f). The first three are the text's, not the word's: the token check cannot see the word before.
+  -tâ, JM § 42f). The first three are the text's, not the word's: the token check cannot see the word before. The word
+  before chooses the first two (`beside` in the profile, which the composer and the gate builder read); וָ hangs on the
+  word's own stress, so it is not marked (#461, REVIEW).
 
 ## The rules (lexicons/hbo/language.yaml)
 
@@ -272,7 +274,9 @@ unaccounted).
   without its dagesh, the spelling's to add.
 - The pause rules and their two classes (below). The unlisted article is listed now (2026-12-06).
 - The jussive and cohortative cells: name the person, or accept them as pinned.
-- The free spellings: `spirant`, `dagesh-conjunctive` and `waw-before-stress` accept a pointing the context decides.
+- The free spellings: `spirant`, `dagesh-conjunctive` and `waw-before-stress` accept a pointing the context decides;
+  only the first two are `beside`, chosen by the word before (#461). The Codex writes וָיוֹם five times, each the second of
+  a pair (לַיְלָה וָיוֹם), and וְיוֹם ten: a composed וָיוֹם standing alone (s.01.3) is the course's writing, copied.
 - The 77 spelling-only copies prune kept; the regularised הָלַךְ forms; paradigm cells no token writes are the rules'
   word (a weak verb's rare cell may be wrongly pointed; its letters, which grading keys, are mostly right).
 - Not done: noun plural and construct rules (all pinned), the weak verbs' rarer stems (pinned), the
@@ -398,6 +402,7 @@ two shewas at a word's start are hireq and a silent shewa, a hataf before a shew
 - **doubling** (עַם, אֵם, כַּד, הַר): a geminate root's last letter doubles before an ending, a tsere before it hireq,
   and a guttural or resh, never doubled, lengthens the vowel before it (עַמִּי, אִמּוֹ, כַּדָּהּ, הָרִים: §§ 20, 98d). The
   article before an unstressed הָ is הֶ (הֶהָרִים), before a stressed one הָ (הָהָר, הָהָרָה).
+  בַּת is of it too, with a stored stem בִּת before every suffix (בִּתִּי, בִּתְּךָ, בִּתּוֹ: § 98, no. 5; #242, REVIEW).
 - **qamets-kept** (was `geminate`; רָעָה): a qamets reduction leaves, of a geminate root (רָעָתָם: §§ 96, 98). יוֹם and
   בֵּן left the class on 2026-12-19 (issue #241): their plurals' qamets is pretonic before the light suffixes
   (יָמֶיךָ, בָּנֶיךָ) and reduces in the construct and before the heavy ones (יְמֵי, בְּנֵיהֶם).

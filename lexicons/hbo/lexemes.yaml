@@ -257,9 +257,9 @@ lexemes:
   pos: NOUN
   gloss: {en: daughter}
   form: בַת
-  classes: [construct-same]  # REVIEW (closed-first track): its construct is its absolute (JM § 92)
+  classes: [construct-same, doubling]  # REVIEW (closed-first track): its construct is its absolute (JM § 92); its tav doubled before a suffix: בִּתִּי, בִּתְּךָ, בִּתּוֹ (JM § 98, no. 5)
   forms:
-  - {feats: {Number: Sing}, form: בִתִּ, before: {startsIn: "י"}, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # JM § 98, no. 5 (p. 293): בַּת for *bint, with a suffix בִּתִּ- (REVIEW)
+  - {feats: {Number: Sing}, form: בִת, before: {startsIn: ".*"}, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # JM § 98, no. 5 (p. 293): בַּת for *bint, before a suffix בִּתּ- (REVIEW)
 - id: lexeme:bayit
   pos: NOUN
   feats: {Gender: Masc}
@@ -357,6 +357,10 @@ lexemes:
   classes: [plural-im]
   gloss: {en: donkey}
   form: חֲמוֹר
+- id: lexeme:chavvah
+  pos: PROPN
+  gloss: {en: Eve}
+  form: חַוָּה
 - id: lexeme:coh
   realises: {Aspect: Imp, Mood: Opt, VerbForm: Fin}
   'on': {at: after, needs: [Person], has: {Person: '1'}}

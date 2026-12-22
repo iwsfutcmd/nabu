@@ -11226,6 +11226,120 @@
       "note": "אִמּוֹ ʾimmô (Gn 24:67): before the doubled letter a tsere is hireq (class doubling: JM § 98d; REVIEW)."
     },
     {
+      "id": "realise/hbo/doubling/daughter-holem",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:bat",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sg"
+          },
+          {
+            "lexeme": "lexeme:sfx-3ms"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "בִתּ+וֹ֫",
+          "status": "listed",
+          "steps": [
+            {
+              "rule": "rule:hbo-geminate",
+              "branch": "noun"
+            },
+            {
+              "rule": "rule:hbo-stress",
+              "branch": "stress"
+            }
+          ]
+        }
+      },
+      "note": "בִּתּוֹ (Ex 21:7): daughter before any suffix is its stored stem with hireq (`before`), its tav doubled (class doubling: JM § 98, no. 5; REVIEW)."
+    },
+    {
+      "id": "realise/hbo/doubling/daughter-shewa",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:bat",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sg"
+          },
+          {
+            "lexeme": "lexeme:sfx-2ms"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "בִתְּ+ךָ֫",
+          "status": "listed",
+          "steps": [
+            {
+              "rule": "rule:hbo-geminate",
+              "branch": "noun"
+            },
+            {
+              "rule": "rule:hbo-stress",
+              "branch": "stress"
+            }
+          ]
+        }
+      },
+      "note": "בִּתְּךָ (Gn 29:18): daughter before any suffix is its stored stem with hireq (`before`), its tav doubled (class doubling: JM § 98, no. 5; REVIEW)."
+    },
+    {
+      "id": "realise/hbo/doubling/daughter-hireq",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:bat",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sg"
+          },
+          {
+            "lexeme": "lexeme:sfx-1cs"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "בִתִּ֫+י",
+          "status": "listed",
+          "steps": [
+            {
+              "rule": "rule:hbo-geminate",
+              "branch": "noun"
+            },
+            {
+              "rule": "rule:hbo-stress",
+              "branch": "stress"
+            }
+          ]
+        }
+      },
+      "note": "בִּתִּי (Ru 2:8): daughter before any suffix is its stored stem with hireq (`before`), its tav doubled (class doubling: JM § 98, no. 5; REVIEW)."
+    },
+    {
       "id": "realise/hbo/doubling/compensatory",
       "op": "realise-token",
       "args": {
