@@ -1,0 +1,96 @@
+/**
+ * Theta roles (ADR 0190): the part each argument plays, worked out from its head's frame by the language's `roles` and
+ * overridden by a slot's own; and which of two nouns beside a copula is its subject. The languages' own data is pinned
+ * by the `find-heads` and `frame-roles` vectors of conformance/realise-*-phrases.json.
+ */
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import type { LanguageDeclaration, Lexeme, Lexicon } from "@nabu/schema";
+import { describe, expect, it } from "vitest";
+import { parse } from "yaml";
+import { compileLanguage, findHeads, frameRoles, type CompiledLanguage, type PhraseWord } from "../src/lexicon/index.ts";
+
+const ROOT = resolve(import.meta.dirname, "../../..");
+const language = (id: string, change: (d: LanguageDeclaration) => LanguageDeclaration = (d) => d): CompiledLanguage => {
+  const read = (file: string): unknown => parse(readFileSync(`${ROOT}/lexicons/${id}/${file}`, "utf8"));
+  const made = compileLanguage(change(read("language.yaml") as LanguageDeclaration), read("lexemes.yaml") as Lexicon);
+  if (!made.ok) throw new Error(made.error.join("; "));
+  return made.value;
+};
+
+/** Words as `*base,lexeme,…`, each with its head and relation as `>head:rel` where stated. */
+const words = (spec: string): PhraseWord[] =>
+  spec.split(" ").map((w, k) => {
+    const [ids = "", dep] = w.split(">");
+    const [head, rel] = dep?.split(":") ?? [];
+    const lexemes = ids.split(",").map((id) => ({ lexeme: `lexeme:${id.replace("*", "")}`, ...(id.startsWith("*") && { base: true as const }) }));
+    return { n: k + 1, lexemes, ...(head !== undefined && rel !== undefined && { head: Number(head), rel }) };
+  });
+const heads = (lang: CompiledLanguage, spec: string): readonly string[] => {
+  const r = findHeads(lang, words(spec), { spellings: false });
+  if (!r.ok) throw new Error(JSON.stringify(r.error));
+  return [...r.value.found.map((f) => `${String(f.n)} ${f.rel}`), ...r.value.unsettled.map((u) => `${String(u.n)}?`)];
+};
+
+describe("a slot's role (ADR 0190)", () => {
+  const roles: LanguageDeclaration["roles"] = [
+    { rel: "nsubj", has: { Voice: "Pass" }, role: "patient" },
+    { rel: "nsubj", as: { Case: "Dat" }, role: "experiencer" },
+    { rel: "nsubj", with: ["obj"], role: "agent" },
+    { rel: "nsubj", pos: ["AUX"], role: "theme" },
+    { rel: "obj", role: "patient" },
+  ];
+  const head = (frame: Lexeme["frame"], pos: Lexeme["pos"] = "VERB"): Lexeme => ({ id: "lexeme:x", pos, frame }) as Lexeme;
+
+  it("is the first rule's that fits, and none where no rule does", () => {
+    expect(frameRoles({ roles }, head({ nsubj: {}, obj: {} }))).toEqual([
+      { rel: "nsubj", role: "agent" },
+      { rel: "obj", role: "patient" },
+    ]);
+    expect(frameRoles({ roles }, head({ nsubj: { as: { Case: "Dat" } }, obj: {} }))[0]).toEqual({ rel: "nsubj", role: "experiencer" });
+    expect(frameRoles({ roles }, head({ nsubj: {} }, "AUX"))).toEqual([{ rel: "nsubj", role: "theme" }]);
+    expect(frameRoles({ roles }, head({ nsubj: {} }))).toEqual([{ rel: "nsubj" }]);
+    expect(frameRoles({}, head({ nsubj: {} }))).toEqual([{ rel: "nsubj" }]);
+  });
+
+  it("reads the head's voice only off a word as written", () => {
+    expect(frameRoles({ roles }, head({ nsubj: {}, obj: {} }), { Voice: "Pass" })[0]?.role).toBe("patient");
+    expect(frameRoles({ roles }, head({ nsubj: {}, obj: {} }), { Voice: "Act" })[0]?.role).toBe("agent");
+  });
+
+  it("is the slot's own where it states one, redundant where the rules give the same", () => {
+    expect(frameRoles({ roles }, head({ nsubj: { role: "experiencer" }, obj: { role: "patient" } }))).toEqual([
+      { rel: "nsubj", role: "experiencer", derived: "agent" },
+      { rel: "obj", role: "patient", derived: "patient", redundant: true },
+    ]);
+  });
+});
+
+describe("which of two nouns is the subject (ADR 0190, #472)", () => {
+  const sk = language("sk");
+
+  it("is the one the language's role prefers, the other said of it", () => {
+    expect(heads(sk, "*marta,nom.sg *byť,pres,3sg *poľka,nom.sg")).toEqual(["1 nsubj", "3 xcomp"]);
+  });
+
+  it("is unsettled where both stand on one side, or a conjunction stands between", () => {
+    expect(heads(sk, "*byť,pres,3sg *marta,nom.sg *poľka,nom.sg")).toEqual(["2?", "3?"]);
+    expect(heads(sk, "*marta,nom.sg *byť,pres,3sg a *poľka,nom.sg")).toEqual(["1?", "4?"]);
+  });
+
+  it("is no word that has its own word of comparison", () => {
+    expect(heads(sk, "*lucka,nom.sg *byť,pres,3sg ako>4:case *samko,nom.sg")).toEqual(["1?", "4?"]);
+  });
+
+  it("is unsettled where the language states no roles, or its verb no frame", () => {
+    const { roles: _, ...rest } = sk.declared;
+    expect(heads(language("sk", () => rest as LanguageDeclaration), "*marta,nom.sg *byť,pres,3sg *poľka,nom.sg")).toEqual(["1?", "3?"]);
+    expect(heads(sk, "*lucka,nom.sg *piť,pres,3sg *samko,nom.sg")).toEqual(["1?", "3?"]);
+  });
+
+  it("reads grc's article, and leaves two names alone", () => {
+    const grc = language("grc");
+    expect(heads(grc, "*theos,nom.sg *eimi,pres,3sg *ho,masc,nom.sg *asklepios,nom.sg")).toEqual(["1 xcomp", "4 nsubj"]);
+    expect(heads(grc, "*sokrates,nom.sg *eimi,pres,3sg *kriton,nom.sg")).toEqual(["1?", "3?"]);
+  });
+});

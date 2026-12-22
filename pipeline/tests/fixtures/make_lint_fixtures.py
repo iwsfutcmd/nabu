@@ -798,6 +798,12 @@ CHI: dict[str, Any] = {
 }
 
 
+def _redundant_role(c: Course) -> None:
+    """A slot stating the role the language's rules give it (ADR 0190)."""
+    language(c)["roles"] = [{"rel": "nsubj", "role": "agent"}]
+    entry(c, "lexeme:talaba")["frame"] = {"nsubj": {"role": "agent"}}
+
+
 def _composite(**fields: Any) -> Callable[[Course], None]:
     """A composite (ADR 0170: talaba + -chi, a tuple of lexemes merged) with `fields` beside its
     lexemes (None: left out)."""
@@ -1635,6 +1641,10 @@ FIXTURES: dict[str, tuple[str, Callable[[], Course]]] = {
     "lexeme.override": (
         "A composite stores a part of speech other than its head makes.",
         m(_composite(pos="ADJ")),
+    ),
+    "frame.role-redundant": (
+        "A frame's subject stated an agent, which the language's roles make it.",
+        m(_redundant_role),
     ),
     "lexeme.head-takes": (
         "A composite of a pronoun, which its head does not take.",

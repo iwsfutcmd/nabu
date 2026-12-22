@@ -224,8 +224,10 @@ subject is found; an article, an adjective or a preposition is not (agreement pr
 masculine noun), and a sentence that needs one states it. A subject two verbs would take (Mir essn Brot und trinkn
 Milch) is stated on its token in the source (`n`, `head`, `rel`), to the first verb. A noun's `sg` brings its number,
 which no host marks onto a noun: it is the noun's own, and a noun subject is found (#249). Of two nominatives beside one
-verb, the one the verb marks more of is its subject (Sie isch Giulia: the pronoun's person beside the name's number); two
-alike (Hannes isch Bruader) stay unsettled. Each row is a course sentence's tokens.
+verb, the one the verb marks more of is its subject (Sie isch Giulia: the pronoun's person beside the name's number). Of two
+alike beside sein or hoaßn the one before it is described, the subject, and the one after it said of it (`xcomp`: Hannes
+isch mei Bruader), by the role each slot of the verb's frame plays (language.yaml `roles`, ADR 0190); two on one side
+(der Herr Gruber isch do) stay unsettled. Each row is a course sentence's tokens.
 
 | sentence | the words | found | unsettled |
 |---|---|---|---|
@@ -233,7 +235,9 @@ alike (Hannes isch Bruader) stay unsettled. Each row is a course sentence's toke
 | s.u02.4: a subject after its verb, in a question | <bdi lang="bar-Latn-IT">bisch du va Brixn</bdi> | 2 → 1 nsubj |  |
 | s.u04.4: a subject before two verbs: unsettled | <bdi lang="bar-Latn-IT">mir essn Brot und trinkn Milch</bdi> | none | 1: 2 nsubj or 5 nsubj |
 | s.u01.34: a pronoun and a name beside sein: the pronoun's person proves it | <bdi lang="bar-Latn-IT">sie isch Giulia</bdi> | 1 → 2 nsubj |  |
-| s.u03.4: two nouns beside sein: unsettled | <bdi lang="bar-Latn-IT">Hannes isch mei Bruader</bdi> | none | 1: 2 nsubj; 4: 2 nsubj |
+| s.u03.4: two nouns beside sein: the one before it is described | <bdi lang="bar-Latn-IT">Hannes isch mei Bruader</bdi> | 1 → 2 nsubj, 4 → 2 xcomp |  |
+| s.cv07.3: who is called, and the name | <bdi lang="bar-Latn-IT">mei Freindin hoaßt Giulia</bdi> | 2 → 3 nsubj, 4 → 3 xcomp |  |
+| s.cv01.13: a title and a name on one side of sein: unsettled | <bdi lang="bar-Latn-IT">der Herr Gruber isch do</bdi> | none | 2: 4 nsubj; 3: 4 nsubj |
 
 ## Left out
 

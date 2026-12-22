@@ -29,6 +29,8 @@
         "at": { "description": "Where it stands, before or after its head; absent, either.", "enum": ["before", "after"] },
         "has": { "description": "Values of its own the word in it must have (grammatical: animacy where the language marks it).", "$ref": "common.schema.json#/$defs/UdFeatures" },
         "lacks": { "description": "Features the word in it must have no value of its own for.", "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "pattern": "^[A-Z][A-Za-z0-9]*(\\[[a-z0-9]+\\])?$" } },
+        "as": { "description": "Values the word in it has as written (government: a predicate noun's nominative, ADR 0190). A word without them does not stand in it. Said of the word, where `has` is said of its lexeme.", "$ref": "common.schema.json#/$defs/UdFeatures" },
+        "role": { "description": "The role the word in it plays, where it is not the one the language's `roles` give it (ADR 0190); an override, REVIEW. One equal to what they give is the lint `frame.role-redundant`.", "$ref": "common.schema.json#/$defs/ThetaRole" },
         "required": { "description": "The clause is ungrammatical without it (*The man sent.).", "const": true },
         "expects": { "description": "The semantic classes that make sense in it (its language's `semanticClasses`): a word with classes, none of them these, is absurd there, never refused.", "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "common.schema.json#/$defs/Slug" } }
       }

@@ -131,6 +131,13 @@ _LINTS = [
         "the parts are wrong.",
     ),
     Lint(
+        "frame.role-redundant",
+        "warning",
+        1,
+        "A frame's slot states the role its language's `roles` give it anyway (ADR 0190): store "
+        "only an override.",
+    ),
+    Lint(
         "lexeme.head-takes",
         "error",
         1,

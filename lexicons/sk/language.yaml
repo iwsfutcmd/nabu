@@ -250,6 +250,15 @@ notation:
     CL2: "[nrlmvdp]"
     CS: "[szkhc]"
     NLR: "[bcčdďfghjkľmnňpqsštťvwxzž]"
+# The role each slot of a frame plays (ADR 0190), the first rule that fits; a slot's own `role` overrides it.
+# Of two nominatives beside byť, the one before it is described (Marta je Poľka). REVIEW.
+roles:
+- {rel: nsubj, with: [xcomp], role: theme, prefer: [{before: true}]}
+- {rel: xcomp, role: attribute}
+- {rel: nsubj, with: [obj], role: agent}
+- {rel: obj, role: patient}
+- {rel: iobj, role: recipient}
+- {rel: nsubj, role: agent}
 # Merging across words (ADR 0158 carried to phrases; docs/rules/sk-phrases.md): what a word of each part of speech
 # does in its phrase. Every ruling REVIEW (drafted 2026-12-18, #85), from Mistrík (1988).
 phrase:
@@ -367,6 +376,12 @@ phrase:
         has: {Tense: Past}
         lacks: [Person]
     notes: {en: 'The past auxiliary som, si, sme, ste (byť''s present) with the -l form it makes a past of (ja som robil, robil som; Mistrík p. 133, the enclitics; Naughton p. 90), or a conditional (robil by som): UD''s `aux`, stated on its token, since it marks nothing the merge could find it by. It agrees with the subject in person and number but no ending of the -l form says the person, so nothing is marked: it reads its subject (`controller`), and a first or second person must have it (`required`, ADR 0188); the third person has none (on robil). The copula (som doma, som brat) is no `aux`. REVIEW.'}
+  ADV:
+    'on':
+      rel: case
+      at: before
+      pos: [NOUN, PROPN]
+    notes: {en: 'Ako, like or than, stands before the noun compared, which keeps the case of what it is compared with (Lucka je ako Dominik; staršia ako dedko): so the noun is no subject or predicate. Stated on the tokens: it marks nothing, so the merge finds none; ako, how, stands before no noun of its own. REVIEW.'}
   PART:
     'on':
       rel: advmod

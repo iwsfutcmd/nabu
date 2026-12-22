@@ -374,6 +374,25 @@ export type Slug2 = string;
  */
 export type UdFeatures5 = Readonly<Record<string, string>>;
 /**
+ * The part an argument plays in what its head says (ADR 0190): UD has no roles, so these are named as VerbNet names them, a small set. agent: who does it; patient: what it is done to or changes; theme: what moves, is somewhere, or is described; attribute: what is said of the theme (a predicate noun); experiencer: who feels, perceives or knows; stimulus: what is felt or perceived; recipient: who is given or told; beneficiary: for whom; instrument: with what; location: where; source: from where; goal: to where.
+ *
+ * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
+ * via the `definition` "ThetaRole".
+ */
+export type ThetaRole =
+  | "agent"
+  | "patient"
+  | "theme"
+  | "attribute"
+  | "experiencer"
+  | "stimulus"
+  | "recipient"
+  | "beneficiary"
+  | "instrument"
+  | "location"
+  | "source"
+  | "goal";
+/**
  * A skill asked of a part (ADR 0146). The six facets, and for a feature's use: `choose` (the value picked where the situation calls for it) and `read-off` (the value read off the form).
  *
  * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
@@ -550,6 +569,34 @@ export type Slug8 = string;
  */
 export type UdFeatures12 = Readonly<Record<string, string>>;
 /**
+ * A word's lexical features as Universal Dependencies spells them, feature name to value (ADR 0132): NounType Clf for a classifier, PronType Dem, PartType Mod. Inflection is not here: it is the token's form signature. A word question offers only words with the answer's features, exactly.
+ */
+export type UdFeatures13 = Readonly<Record<string, string>>;
+/**
+ * The role the word in it plays, where it is not the one the language's `roles` give it (ADR 0190); an override, REVIEW. One equal to what they give is the lint `frame.role-redundant`.
+ */
+export type ThetaRole1 =
+  | "agent"
+  | "patient"
+  | "theme"
+  | "attribute"
+  | "experiencer"
+  | "stimulus"
+  | "recipient"
+  | "beneficiary"
+  | "instrument"
+  | "location"
+  | "source"
+  | "goal";
+/**
+ * A word's lexical features as Universal Dependencies spells them, feature name to value (ADR 0132): NounType Clf for a classifier, PronType Dem, PartType Mod. Inflection is not here: it is the token's form signature. A word question offers only words with the answer's features, exactly.
+ */
+export type UdFeatures14 = Readonly<Record<string, string>>;
+/**
+ * A word's lexical features as Universal Dependencies spells them, feature name to value (ADR 0132): NounType Clf for a classifier, PronType Dem, PartType Mod. Inflection is not here: it is the token's form signature. A word question offers only words with the answer's features, exactly.
+ */
+export type UdFeatures15 = Readonly<Record<string, string>>;
+/**
  * A knowledge-component id: its kind (§7.1), a colon, and an authored slug.
  */
 export type KcId1 = string & { readonly __brand: "KcId" };
@@ -560,7 +607,7 @@ export type KcId2 = string & { readonly __brand: "KcId" };
 /**
  * A word's lexical features as Universal Dependencies spells them, feature name to value (ADR 0132): NounType Clf for a classifier, PronType Dem, PartType Mod. Inflection is not here: it is the token's form signature. A word question offers only words with the answer's features, exactly.
  */
-export type UdFeatures13 = Readonly<Record<string, string>>;
+export type UdFeatures16 = Readonly<Record<string, string>>;
 /**
  * The token's context it holds in, as a rewrite's `when` reads it (hbo's pausal stems: the vowel before a vowel ending kept, JM § 32d); more specific than a template without one.
  */
@@ -1109,6 +1156,7 @@ export interface NabuSchemaIndex {
   readonly Unmarked: Unmarked;
   readonly MergeOn: MergeOn;
   readonly UdRelation: UdRelation;
+  readonly ThetaRole: ThetaRole;
   readonly Skill: Skill;
   readonly MissLabel: MissLabel;
   readonly Question: Question;
@@ -1160,6 +1208,8 @@ export interface NabuSchemaIndex {
   readonly Label: Label;
   readonly KeyboardLayout: KeyboardLayout;
   readonly LanguageDeclaration: LanguageDeclaration;
+  readonly RoleRule: RoleRule;
+  readonly RolePreference: RolePreference;
   readonly Notation: Notation;
   readonly Prosody: Prosody;
   readonly LexicalStress: LexicalStress;
@@ -4486,6 +4536,8 @@ export interface FrameSlot {
    * @minItems 1
    */
   readonly lacks?: readonly string[];
+  readonly as?: UdFeatures13;
+  readonly role?: ThetaRole1;
   /**
    * The clause is ungrammatical without it (*The man sent.).
    */
@@ -4600,6 +4652,12 @@ export interface LanguageDeclaration {
       };
     };
   };
+  /**
+   * The role each slot of a frame plays unless the slot states its own (ADR 0190; core `frameRoles`): the first rule that fits gives it. REVIEW.
+   *
+   * @minItems 1
+   */
+  readonly roles?: readonly RoleRule[];
   readonly closed?: ClosedClasses;
   /**
    * For each category, the cells shown after its lemma wherever a word is presented as itself, in order (docs/rules-design.md, stage 4; the owner's answer 1: an apc verb is cited by its he-past, the he-present beside it). The compiler lists each among the category's cells and spells it from the rules; a lexeme the rules give no form for there shows none.
@@ -4676,6 +4734,53 @@ export interface LanguageDeclaration {
   readonly phrase?: {
     readonly [k: string]: PhraseRole;
   };
+}
+/**
+ * One rule of a language's `roles` (ADR 0190): a slot by `rel` that meets every condition plays `role`.
+ *
+ * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
+ * via the `definition` "RoleRule".
+ */
+export interface RoleRule {
+  /**
+   * A Universal Dependencies relation, with its subtype where it has one: det, case, nsubj, obl, nmod:poss.
+   */
+  readonly rel: string;
+  /**
+   * The head's parts of speech; absent, any.
+   *
+   * @minItems 1
+   */
+  readonly pos?: readonly PartOfSpeech[];
+  /**
+   * Other relations the head's frame has slots for (nsubj with obj: a transitive's subject).
+   *
+   * @minItems 1
+   */
+  readonly with?: readonly UdRelation[];
+  readonly as?: UdFeatures14;
+  readonly has?: UdFeatures15;
+  readonly role: ThetaRole;
+  /**
+   * Of several words that could each stand in the slot, which does (the owner on #472: roles dictate what is the subject): each test in turn, the first that exactly one of them meets. The one left over takes the head's other slot it fits; where none decides, or it fits none, both stay unsettled and the sentence states them.
+   *
+   * @minItems 1
+   */
+  readonly prefer?: readonly RolePreference[];
+}
+/**
+ * One test of a role rule's `prefer`: `before`, the one standing before the head where the other stands after it (Marta je Poľka); `pos`, one of these parts of speech (a name over a common noun); `with`, one with a word before it merging onto it by this relation (det: the noun with the article, grc).
+ *
+ * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
+ * via the `definition` "RolePreference".
+ */
+export interface RolePreference {
+  readonly before?: true;
+  /**
+   * @minItems 1
+   */
+  readonly pos?: readonly PartOfSpeech[];
+  readonly with?: UdRelation;
 }
 /**
  * Which lexemes are closed-class (ADR 0162): those of these parts of speech, every bound lexeme (`realises`), and those named in `also` (copulas, have, modals, light verbs, pronominal adverbs: the owner's choice per language), less those in `except`. A closed-first track teaches them before its vocabulary phase.
@@ -4934,7 +5039,7 @@ export interface Stem {
   readonly vowels?: {
     readonly [k: string]: string;
   };
-  readonly feats?: UdFeatures13;
+  readonly feats?: UdFeatures16;
   /**
    * Features the word must have no value for (hbo's imperfect before an object suffix: no tense, so never the weqatal, whose aspect it shares).
    *

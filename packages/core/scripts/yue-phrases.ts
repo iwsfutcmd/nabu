@@ -11,7 +11,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import type { LanguageDeclaration, Lexicon, OrthographyProfile } from "@nabu/schema";
 import { parse } from "yaml";
-import { compileLanguage, compileSpeller, findHeads, putsAt, realisePhrase, spell, type PhraseRealisedWord, type PhraseWord } from "../src/lexicon/index.ts";
+import { compileLanguage, compileSpeller, findHeads, frameRoles, putsAt, realisePhrase, spell, type PhraseRealisedWord, type PhraseWord } from "../src/lexicon/index.ts";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
 const declared = parse(readFileSync(`${ROOT}/lexicons/yue/language.yaml`, "utf8")) as LanguageDeclaration;
@@ -134,6 +134,12 @@ const FOUND = [
   ["frame-obj", "我 想 飲 咖啡", "咖啡 the object of 飲 by its frame (ADR 0186)"],
   ["frame-rain", "聽日 會 落 雨", "雨 the object of 落 by its frame (ADR 0186)"],
 ] as const;
+// The role each slot of a frame plays (ADR 0190): 食's by the language's rules, 落's object by its own statement.
+for (const id of ["食", "落"]) {
+  const entry = lang.value.lexemes.get(`lexeme:${id}`);
+  if (entry === undefined) throw new Error(`no lexeme ${id}`);
+  vectors.push({ id: `frame-roles/yue/${id}`, op: "frame-roles", args: { lang: "yue", lexeme: entry.id }, expected: frameRoles(lang.value.declared, entry), note: id === "落" ? "an override: rain is not acted on, it falls." : "a transitive verb: who does it, and what it is done to." });
+}
 for (const [id, spec, why] of FOUND) {
   const words = parsePhrase(spec);
   const r = findHeads(lang.value, words, { spellings: false });

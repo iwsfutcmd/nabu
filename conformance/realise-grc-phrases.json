@@ -5597,22 +5597,166 @@
    "expected": {
     "ok": true,
     "value": {
+     "found": [
+      {
+       "n": 2,
+       "head": 4,
+       "rel": "nsubj"
+      },
+      {
+       "n": 3,
+       "head": 4,
+       "rel": "xcomp"
+      }
+     ],
+     "unsettled": []
+    }
+   },
+   "note": "s.08.28: two nominatives beside εἰμί: the one with the article is described."
+  },
+  {
+   "id": "find-heads/grc/s.02.11",
+   "op": "find-heads",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:xanthippe",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:meter",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:eimi",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:3sg"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "found": [
+      {
+       "n": 1,
+       "head": 3,
+       "rel": "nsubj"
+      },
+      {
+       "n": 2,
+       "head": 3,
+       "rel": "xcomp"
+      }
+     ],
+     "unsettled": []
+    }
+   },
+   "note": "s.02.11: two nominatives with no article: the name is described."
+  },
+  {
+   "id": "find-heads/grc/s.01.44",
+   "op": "find-heads",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:hemera",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:eimi",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:3sg"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:e"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:nyx",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": {
      "found": [],
      "unsettled": [
       {
-       "n": 2,
+       "n": 1,
        "heads": [
         {
-         "head": 4,
+         "head": 2,
          "rel": "nsubj"
         }
        ]
       },
       {
-       "n": 3,
+       "n": 4,
        "heads": [
         {
-         "head": 4,
+         "head": 2,
          "rel": "nsubj"
         }
        ]
@@ -5620,7 +5764,74 @@
      ]
     }
    },
-   "note": "s.08.28: two nominatives beside one verb: unsettled."
+   "note": "s.01.44: two joined by a conjunction: unsettled."
+  },
+  {
+   "id": "find-heads/grc/s.10.285",
+   "op": "find-heads",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ho"
+       },
+       {
+        "lexeme": "lexeme:neut"
+       },
+       {
+        "lexeme": "lexeme:dir.pl"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:oikidion",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dir.pl"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:entautha"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:eimi",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:3sg"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "found": [],
+     "unsettled": []
+    }
+   },
+   "note": "s.10.285: a neuter plural fits both slots of εἰμί and agrees in neither: no predicate."
   },
   {
    "id": "find-heads/grc/s.10.43",
