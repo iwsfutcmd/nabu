@@ -146,6 +146,7 @@ def test_a_covered_pull_request_runs_nothing_and_the_top_runs(repo: Repo) -> Non
         "pipeline": "true",
         "core": "true",
         "covered_by": "",
+        "stacked": "true",
     }
 
 
