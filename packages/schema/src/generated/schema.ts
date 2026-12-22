@@ -338,7 +338,7 @@ export type DropBefore =
  */
 export type UdRelation = string;
 /**
- * In a phrase, values its host may leave unmarked (head-marking that is optional): each entry names features of `marks` (the word's own) the host need not take where the word has the values of `where`, its lexemes for them left out; with `beside`, only while the word itself stands (chg: a third person's -lAr left out, S 5.2.1, 6.3.1; a copula's person left out beside its subject pronoun, S 4.3.3: män bay). Read by core `phraseVariants`, the accept sets' variants.
+ * In a phrase, values its host may leave unmarked (head-marking that is optional): each entry names features of `marks` (the word's own) the host need not take where the word has the values of `where`, its lexemes for them left out; with `beside`, only while the word itself stands (chg: a third person's -lAr left out, S 5.2.1, 6.3.1; a copula's person left out beside its subject pronoun, S 4.3.3: män bay). With `as`, those features take these values instead (deflected agreement, #474: apc's plural that names no person takes a feminine singular verb as well as a plural one). On a host with `agrees` too (apc's adjective), where the features are the word's own, not taken from its host, and `where` and the semantic class are read off its host's word, whose values they are. `semantic`, `notSemantic`: only of a word whose base is, or is not, of this semantic class. Read by core `phraseVariants`, the accept sets' variants; a word written with the values of `as` is right as it is.
  *
  * @minItems 1
  *
@@ -350,7 +350,10 @@ export type Unmarked = readonly {
    * @minItems 1
    */
   readonly leave: readonly string[];
+  readonly as?: UdFeatures1;
   readonly where?: UdFeatures1;
+  readonly semantic?: Slug;
+  readonly notSemantic?: Slug;
   readonly beside?: true;
 }[];
 /**

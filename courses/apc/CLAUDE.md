@@ -73,8 +73,11 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lex
   stated. Heads are stated only where findHeads leaves a word unsettled (`nabu heads ../courses/apc` must say 0): a
   subject beside a second noun that could be one (a time or place noun, `obl`: el ta2s 7elo el yom; bel shiti el ta2s
   bared), an ordinal's noun (`nmod`: hayde awwal marra), a subject of the first of two predicates. A relation inside one
-  token (el's `det`, b's `case`) is no stated head (heads.py). Non-human plurals' feminine singular agreement
-  (deflected agreement) is not modelled yet (#474).
+  token (el's `det`, b's `case`) is no stated head (heads.py).
+- Deflected agreement (#474, REVIEW; Kline 2022 pp. 11-12, Al-Masri 2015 pp. 105, 140): a plural that names no person has
+  its verb, predicate and adjective in the plural or the feminine singular (el dafeter mrattabin, mrattabe): the phrase's
+  `unmarked` with `as`. The course may write either; `nabu variants` adds the other. A noun of people says
+  `semantic: [person]` in the lexicon and takes the plural alone: give it to every new one.
 
 ## Composed sentences (#38, ADR 0171)
 - `composed: true`, `lexicalSwaps: {pos: [NOUN], each: 1}`. Subject swaps are pronouns only (closed class); a noun or

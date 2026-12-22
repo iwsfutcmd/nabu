@@ -83,6 +83,7 @@ const SUBJECTS = [
   ["*ebn,sg", "the son"],
   ["*bent,sg", "the daughter"],
   ["*wlad,pl.noun", "the children"],
+  ["*siyyara,pl.sound", "the cars"],
   ["rami", "Rami"],
 ] as const;
 const HEADS = [
@@ -110,8 +111,14 @@ suffixes bring \`Person[obj]\` and the rest likewise.
 Definiteness (#261, Kline 2022, pp. 11-12; REVIEW): the article (el, hal) is a lexeme that brings \`Definite=Def\`; a noun
 or an adjective without it is indefinite (its role's \`default\`). An attributive adjective shares its noun's definiteness
 (\`agrees\`): el bet el kbir, bet kbir. So an adjective without the article after a definite noun is no attribute but its
-predicate (el bet kbir, the house is big), and \`findHeads\` finds the noun its subject. Not stated yet: a plural that names
-no person may take a feminine singular verb or adjective (deflected agreement, #474); the phrase states only the plural.
+predicate (el bet kbir, the house is big), and \`findHeads\` finds the noun its subject.
+
+Deflected agreement (#474; REVIEW): a plural that names no person takes the plural or the feminine singular alike, on its
+verb, its predicate and its adjective (el siyyarat ghalyin, el siyyarat ghalye). Al-Masri (2015), pp. 105 and 140, has a
+non-human plural's verb feminine singular; Kline (2022), pp. 11-12, has the plural as the usual adjective for things as for
+people, and the feminine singular as possible. So the course may write either (\`unmarked\`'s \`as\`), and the accept sets
+take both. A noun names a person where its entry says \`semantic: [person]\` (ADR 0186): its plural takes the plural alone.
+Not stated: the feminine plural in -at (Kline p. 12, for a few nouns; Al-Masri p. 24), which the course does not teach.
 
 To try one, open the phrase explorer in debug mode (the course's Data pages link it), or write the phrase in this page's
 shorthand into its address: \`#/apc/apc-Arab/standard/phrases/w=ana>2:nsubj *ra7,perf-3ms\` (words apart by spaces, each
@@ -132,6 +139,9 @@ const NOUNS = [
   ["wlad", "children, well: the plural", "*wlad,pl.noun *mni7,pl>1:amod"],
   ["poss", "Rami's house: the construct", "*bet,sg rami>1:nmod:poss"],
   ["definite", "the big house: the article on both", "el,*bet,sg el,*kbir,ms>1:amod"],
+  ["things", "cars, good: the plural", "*siyyara,pl.sound *mni7,pl>1:amod"],
+  ["things-feminine", "cars, good: the feminine singular, as a plural that names no person may take", "*siyyara,pl.sound *mni7,fs>1:amod"],
+  ["things-definite", "the good cars, in the feminine singular", "el,*siyyara,pl.sound el,*mni7,fs>1:amod"],
 ] as const;
 for (const [key, gloss, spec] of NOUNS) {
   const r = phrase(`noun/${key}`, spec);
@@ -142,6 +152,8 @@ const refused = [
   ["agreement", "*siyyara,sg *kbir,ms>1:amod", "An adjective that does not agree: a car is feminine, kbir masculine."],
   ["adjective-before", "*kbir,ms>2:amod *bet,sg", "An adjective before its noun: it follows it (`at: after`)."],
   ["two-subjects", "ana>3:nsubj enta>3:nsubj *ra7,perf-3ms", "Two subjects marking two persons on one verb: the person is marked twice."],
+  ["people-feminine", "*wlad,pl.noun *mni7,fs>1:amod", "A feminine singular beside a plural that names people: children are people."],
+  ["things-masculine", "*siyyara,pl.sound *mni7,ms>1:amod", "A masculine singular beside a plural: neither the plural nor the feminine singular."],
   ["bare-definite", "*bet,sg el,*kbir,ms>1:amod", "An attribute with the article after a noun without it: a house is indefinite."],
 ] as const;
 for (const [key, spec, why] of refused) out += `| ${phrase(`refused/${key}`, spec).text} | ${why} |\n`;
@@ -166,6 +178,8 @@ const FOUND = [
   ["bet-kbir", "*bet,sg *kbir,ms", "a noun and an adjective that could head each other: neither is found"],
   ["ebn-ra7", "*ebn,sg *ra7,perf-3ms", "a noun beside a verb that may leave its subject out: not proven"],
   ["el-bet-kbir", "el,*bet,sg *kbir,ms", "a bare adjective after a definite noun: its predicate, the noun its subject"],
+  ["el-siyyarat-mni7a", "el,*siyyara,pl.sound *mni7,fs", "a feminine singular predicate beside a plural that names no person: the plural its subject"],
+  ["el-wlad-mni7a", "el,*wlad,pl.noun *mni7,fs", "the same beside a plural that names people: not its subject"],
   ["el-bet-el-kbir", "el,*bet,sg el,*kbir,ms", "the article on both: an attribute, or a definite predicate (the house is the big one): neither is found"],
 ] as const;
 for (const [id, spec, why] of FOUND) {
@@ -193,7 +207,8 @@ out += `
 What the prompt does not decide, the learner may choose (ADR 0085): the phrase says what a sentence may leave out (core
 \`phraseVariants\`, language.yaml \`drop\`), and the one merge makes each variant. A subject pronoun may be left out before a
 verb that says its person; never beside a participle or an adjective, which say none (ana ray7a, ana fer7ane); a noun
-subject never is. A composed sentence (\`open\`, ADR 0171), which no persons tag decides, takes either gender after ana. \`nabu variants ../courses/apc --write\` adds them to the accept sets. Every row is REVIEW.
+subject never is. A plural that names no person has its verb, predicate or adjective in the plural or the feminine singular
+(#474). A composed sentence (\`open\`, ADR 0171), which no persons tag decides, takes either gender after ana. \`nabu variants ../courses/apc --write\` adds them to the accept sets. Every row is REVIEW.
 
 | phrase | the variants |
 |---|---|
@@ -204,6 +219,18 @@ const VARIANTS = [
   ["participle", "ana>2:nsubj *ra7,ptcp,fs", "a participle says no person: the pronoun stays"],
   ["predicate", "hiyye>2:nsubj *lebnene,fs", "a predicate says no person: the pronoun stays"],
   ["noun", "*bent,sg>2:nsubj *ra7,perf-3fs", "a noun subject stays"],
+  // Deflected agreement (#474): both ways, whichever the phrase was written in.
+  ["things-past", "*siyyara,pl.sound>2:nsubj *ra7,perf-3pl", "a plural that names no person: its verb plural or feminine singular"],
+  ["things-past-feminine", "*siyyara,pl.sound>2:nsubj *ra7,perf-3fs", "the same, written in the feminine singular"],
+  ["things-present", "*siyyara,pl.sound>2:nsubj ind,impf-3,*ra7,pl.verb", "the present"],
+  ["things-participle", "*siyyara,pl.sound>2:nsubj *ra7,ptcp,pl", "a participle"],
+  ["things-predicate", "el,*siyyara,pl.sound>2:nsubj *mni7,pl", "a predicate"],
+  ["things-adjective", "*siyyara,pl.sound *mni7,pl>1:amod", "an adjective"],
+  ["things-adjective-feminine", "el,*siyyara,pl.sound el,*mni7,fs>1:amod", "an adjective with the article, written in the feminine singular"],
+  ["things-both", "el,*siyyara,pl.sound>3:nsubj el,*mni7,pl>1:amod *ra7,perf-3pl", "an adjective and a verb, each either way"],
+  ["people", "*wlad,pl.noun>2:nsubj *ra7,perf-3pl", "a plural that names people: the plural alone"],
+  ["people-adjective", "*wlad,pl.noun *mni7,pl>1:amod", "its adjective too"],
+  ["thing", "*siyyara,sg>2:nsubj *ra7,perf-3fs", "one thing: its own gender"],
   // A composed sentence (ADR 0171) has no persons tag: ana leaves the speaker's gender open, so its predicate takes both.
   ["open-predicate", "ana>2:nsubj *fer7an,fs", "composed (open): ana says no gender, so the predicate takes either", true],
   ["open-past", "ana>2:nsubj *ra7,perf-1sg", "composed (open): the past's I says no gender, so nothing more", true],

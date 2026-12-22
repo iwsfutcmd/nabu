@@ -780,29 +780,6 @@ type MarksOnly = Annotated[
 type LeaveItem = Annotated[str, Field(pattern="^[A-Z][A-Za-z0-9]*(\\[[a-z0-9]+\\])?$")]
 
 
-class UnmarkedItem(BaseModel):
-    model_config = ConfigDict(
-        extra="forbid",
-        frozen=True,
-    )
-    leave: Annotated[list[LeaveItem], Field(min_length=1)]
-    where: UdFeatures | None = None
-    beside: Literal[True] | None = None
-
-
-type Unmarked = Annotated[
-    list[UnmarkedItem],
-    Field(
-        description="In a phrase, values its host may leave unmarked (head-marking that is optional): each entry names features of `marks` (the word's own) the host need not take where the word has the values of `where`, its lexemes for them left out; with `beside`, only while the word itself stands (chg: a third person's -lAr left out, S 5.2.1, 6.3.1; a copula's person left out beside its subject pronoun, S 4.3.3: män bay). Read by core `phraseVariants`, the accept sets' variants.",
-        min_length=1,
-        title="Unmarked",
-    ),
-]
-"""
-In a phrase, values its host may leave unmarked (head-marking that is optional): each entry names features of `marks` (the word's own) the host need not take where the word has the values of `where`, its lexemes for them left out; with `beside`, only while the word itself stands (chg: a third person's -lAr left out, S 5.2.1, 6.3.1; a copula's person left out beside its subject pronoun, S 4.3.3: män bay). Read by core `phraseVariants`, the accept sets' variants.
-"""
-
-
 type OutsideItem = Annotated[
     str, Field(pattern="^(lexeme:\\S+|[A-Z][A-Za-z0-9]*(\\[[a-z0-9]+\\])?)$")
 ]
@@ -5287,6 +5264,32 @@ type DropBefore = Annotated[
         title="DropBefore",
     ),
 ]
+
+
+class UnmarkedItem(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    leave: Annotated[list[LeaveItem], Field(min_length=1)]
+    as_: Annotated[UdFeatures | None, Field(alias="as")] = None
+    where: UdFeatures | None = None
+    semantic: Slug | None = None
+    notSemantic: Slug | None = None
+    beside: Literal[True] | None = None
+
+
+type Unmarked = Annotated[
+    list[UnmarkedItem],
+    Field(
+        description="In a phrase, values its host may leave unmarked (head-marking that is optional): each entry names features of `marks` (the word's own) the host need not take where the word has the values of `where`, its lexemes for them left out; with `beside`, only while the word itself stands (chg: a third person's -lAr left out, S 5.2.1, 6.3.1; a copula's person left out beside its subject pronoun, S 4.3.3: män bay). With `as`, those features take these values instead (deflected agreement, #474: apc's plural that names no person takes a feminine singular verb as well as a plural one). On a host with `agrees` too (apc's adjective), where the features are the word's own, not taken from its host, and `where` and the semantic class are read off its host's word, whose values they are. `semantic`, `notSemantic`: only of a word whose base is, or is not, of this semantic class. Read by core `phraseVariants`, the accept sets' variants; a word written with the values of `as` is right as it is.",
+        min_length=1,
+        title="Unmarked",
+    ),
+]
+"""
+In a phrase, values its host may leave unmarked (head-marking that is optional): each entry names features of `marks` (the word's own) the host need not take where the word has the values of `where`, its lexemes for them left out; with `beside`, only while the word itself stands (chg: a third person's -lAr left out, S 5.2.1, 6.3.1; a copula's person left out beside its subject pronoun, S 4.3.3: män bay). With `as`, those features take these values instead (deflected agreement, #474: apc's plural that names no person takes a feminine singular verb as well as a plural one). On a host with `agrees` too (apc's adjective), where the features are the word's own, not taken from its host, and `where` and the semantic class are read off its host's word, whose values they are. `semantic`, `notSemantic`: only of a word whose base is, or is not, of this semantic class. Read by core `phraseVariants`, the accept sets' variants; a word written with the values of `as` is right as it is.
+"""
 
 
 class ComposedReview(BaseModel):
