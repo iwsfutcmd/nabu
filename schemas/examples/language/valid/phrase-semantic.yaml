@@ -1,5 +1,6 @@
 # A phrase role read by the semantic class of the word that merges (ADR 0186) (the owner on #453): a noun said of the subject takes its
-# number, unless it is a group noun, which keeps its own.
+# number, unless it is a group noun, which keeps its own. A plural that is no group noun may have its verb take other
+# values than its own (`unmarked`'s `as`, #474).
 id: sk
 license: CC-BY-SA-4.0
 provenance: {author: 'human:fixture', status: draft}
@@ -13,6 +14,8 @@ phrase:
       rel: nsubj
       pos: [VERB, AUX]
       marks: {Person: Person, Number: Number}
+      unmarked:
+      - {leave: [Number], as: {Number: Sing}, where: {Number: Plur}, notSemantic: group}
       or:
       - {rel: xcomp, pos: [AUX], notSemantic: group, agrees: [Number]}
       - {rel: xcomp, pos: [AUX], semantic: group}

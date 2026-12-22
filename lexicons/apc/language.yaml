@@ -72,6 +72,11 @@ defaults:
 - {id: gender-ta, when: {ends: ة}, gives: {Gender: Fem}}
 - {id: gender-none, when: {pos: NOUN}, gives: {Gender: Masc}}
 - {id: gender-none-name, when: {pos: PROPN}, gives: {Gender: Masc}}
+# Semantic classes (ADR 0186): `person`, every noun that names people, whose plural takes a plural verb and adjective
+# alone; any other plural may take the feminine singular too (`phrase`'s `notSemantic`, #474). A noun with no class names
+# no person. REVIEW, the class and every entry: 3ayle, a family, is left out, a group and no person.
+semanticClasses:
+  person: {gloss: {en: 'people: by name of kin, work or age (wlad, jiren, m3allem)'}}
 # Merging across words (ADR 0158 carried to phrases; docs/rules/apc-phrases.md). Drafted 2026-12-18 (#37), every
 # ruling REVIEW: a subject marks its verb's person, gender and number and its predicate's gender and number; a subject
 # pronoun may be left out, since the verb says its person (Kline p. 26, 60); an adjective agrees with its noun; an
@@ -100,10 +105,14 @@ phrase:
       rel: nsubj
       pos: [VERB, AUX]
       marks: {Person: Person, Gender: Gender, Number: Number}
+      unmarked:
+      - {leave: [Gender, Number], as: {Gender: Fem, Number: Sing}, where: {Number: Plur}, notSemantic: person}  # deflected agreement (#474)
       or:
       - rel: nsubj
         pos: [ADJ]
         marks: {Gender: Gender, Number: Number}
+        unmarked:
+        - {leave: [Gender, Number], as: {Gender: Fem, Number: Sing}, where: {Number: Plur}, notSemantic: person}  # deflected agreement (#474)
       - rel: nsubj
         pos: [NOUN, PROPN, PRON, ADV, ADP, NUM, DET]
       - rel: nmod:poss
@@ -112,7 +121,7 @@ phrase:
       - rel: obl
     realises: {Person: '3'}
     default: {Definite: Ind}
-    notes: {en: 'A noun heads a third person''s phrase: as a subject it marks the third person, its gender and its number on its verb (el walad ra7, el bent ra7et, el wlad ra7o) and its gender and number on its predicate (el bet kbir, el siyyara kbire). An owner noun follows the noun it owns, which takes no article (bet Rami, emm Sami). REVIEW.'}
+    notes: {en: 'A noun heads a third person''s phrase: as a subject it marks the third person, its gender and its number on its verb (el walad ra7, el bent ra7et, el wlad ra7o) and its gender and number on its predicate (el bet kbir, el siyyara kbire). A plural that names no person (not of the class `person`) may be marked feminine singular instead (el siyyarat ghalyin, el siyyarat ghalye): Al-Masri 2015, pp. 105, 140, makes it the rule for verbs; Kline 2022, pp. 11-12, takes the plural as the usual adjective and the feminine singular as possible, so both are right. An owner noun follows the noun it owns, which takes no article (bet Rami, emm Sami). REVIEW.'}
   PROPN:
     'on':
       rel: nsubj
@@ -137,12 +146,14 @@ phrase:
       pos: [NOUN]
       has: {Number: Plur}
       agrees: [Number, Definite]
+      unmarked:
+      - {leave: [Gender, Number], as: {Gender: Fem, Number: Sing}, where: {Number: Plur}, notSemantic: person}  # deflected agreement (#474)
       or:
       - rel: amod
         pos: [NOUN]
         agrees: [Gender, Number, Definite]
     default: {Definite: Ind}
-    notes: {en: 'An adjective follows its noun and shares its gender, number and definiteness: bet kbir, siyyara kbire, el bet el kbir; after a plural its number alone, since the plural -in says no gender: wlad zghar, banet zghar. The article brings Definite=Def (el, hal); a noun or an adjective without it is indefinite (`default`). So an adjective without the article after a definite noun is no attribute but its predicate (el bet kbir: the house is big; Kline 2022, pp. 11-12), and the noun its subject. After a name it is a predicate (Maya ji3ane), so only a noun hosts it. REVIEW.'}
+    notes: {en: 'An adjective follows its noun and shares its gender, number and definiteness: bet kbir, siyyara kbire, el bet el kbir; after a plural its number alone, since the plural -in says no gender: wlad zghar, banet zghar. After a plural that names no person the feminine singular is as good (siyyarat ghalyin, siyyarat ghalye; Kline 2022, pp. 11-12). The article brings Definite=Def (el, hal); a noun or an adjective without it is indefinite (`default`). So an adjective without the article after a definite noun is no attribute but its predicate (el bet kbir: the house is big; Kline 2022, pp. 11-12), and the noun its subject. After a name it is a predicate (Maya ji3ane), so only a noun hosts it. REVIEW.'}
 labels:
 - {feats: {Gender: Fem, Number: Sing}, gloss: {en: 'feminine: a feminine noun (ahwe, madrase, teta), or the -e / -a ending on an adjective with one (kbir becomes kbire)'}, notes: {en: 'kbir becomes kbire, zghir becomes zghire. Arabic script: ة (كبيرة). Most nouns in -e / -a (ة) are feminine (ahwe, قهوة), not all (zalame, a man); some feminines have no ending (emm, mother; shams, the sun).'}, was: 'form:fem'}
 - {feats: {Gender: Fem}, pos: PROPN, gloss: {en: 'feminine: a feminine noun (ahwe, madrase, teta), or the -e / -a ending on an adjective with one (kbir becomes kbire)'}, notes: {en: 'kbir becomes kbire, zghir becomes zghire. Arabic script: ة (كبيرة). Most nouns in -e / -a (ة) are feminine (ahwe, قهوة), not all (zalame, a man); some feminines have no ending (emm, mother; shams, the sun).'}, was: 'form:fem'}
