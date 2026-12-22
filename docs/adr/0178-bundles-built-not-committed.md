@@ -84,7 +84,8 @@ Measured on CI on 2026-12-21:
 The decision stands: the conflicts it removed would be worse with 15-pull-request stacks from parallel sessions. The
 cost is cut four ways:
 1. **Only a stack's top builds** (#535). A pull request below the top whose head the top's head contains runs no
-   job but `changes` and `CI passed` (.github/scripts/ci-changes.sh). Main's push runs everything.
+   job but `changes` and one that says so (.github/scripts/ci-changes.sh); its `CI passed` comes from the
+   top's run (ci-cover.sh). Main's push runs everything.
 2. **The UI catalogs are no longer inputs** (#536). core-cli took two functions from `@nabu/i18n`'s index, which put
    every UI catalog in its import graph, so a UI string edit rebuilt every course. It imports `@nabu/i18n/locale` and
    `/script` now (test_stamp holds it).

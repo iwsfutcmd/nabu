@@ -71,6 +71,8 @@ jobs:
         env:
           EVENT: ${{ github.event_name }}
           BASE: ${{ github.event.pull_request.base.sha }}
+          BASE_REF: ${{ github.base_ref }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
           HEAD: ${{ github.event.pull_request.head.sha }}
           PR: ${{ github.event.pull_request.number }}
           REPO: ${{ github.repository }}
@@ -527,8 +529,10 @@ jobs:
   # says so and passes, on a commit that is no longer the pull request's head. Only a newer run of this
   # workflow for the same branch counts, so a run cancelled by hand with no newer one, or a job cancelled by
   # its timeout in a run that went on, still fails: the newest run's own check is the one that gates a merge.
+  # A pull request its stack's top covers was not tested by this run, so this job does not report "CI passed"
+  # for it, which main's ruleset requires: the check is posted there once the top's run passes (ci-cover.sh).
   ci-passed:
-    name: CI passed
+    name: "${{ needs.changes.outputs.covered_by && format('Covered by #{0}: its CI decides', needs.changes.outputs.covered_by) || 'CI passed' }}"
     if: always()
     needs: [changes, checks, bundles, unit, core, pipeline, deploy, visual, e2e]
     # The 1-vCPU runner (gh and jq are all it needs): the whole stack waits on this check.
@@ -536,6 +540,9 @@ jobs:
     permissions:
       contents: read
       actions: read
+      # The stacks API, and "CI passed" on the pull requests this one covers.
+      pull-requests: read
+      checks: write
     steps:
       - name: Cancelled because a newer run of this pull request started? (#407)
         id: superseded
@@ -565,9 +572,8 @@ jobs:
           NEEDS: ${{ toJSON(needs) }}
         run: |
           test "$FAILED" = false
-          covered_by=$(jq -r '.changes.outputs.covered_by // ""' <<<"$NEEDS")
-          if [ -n "$covered_by" ]; then
-            echo "::notice title=Covered by #$covered_by::The top of this pull request's stack contains its head; that pull request's CI tests it, and main's push runs everything."
+          if [ -n "$(jq -r '.changes.outputs.covered_by // ""' <<<"$NEEDS")" ]; then
+            echo "Covered by the top of its stack: nothing to test here."
             exit 0
           fi
           if [ "$(jq -r .changes.outputs.code <<<"$NEEDS")" = false ]; then
@@ -586,3 +592,26 @@ jobs:
             echo "::error::$job was skipped"
             exit 1
           done
+      # Every branch's commits but no file contents, as in `changes`. Only a pull request in a stack needs it:
+      # one covered, or one whose base is another's branch.
+      - name: Checkout (history, no file contents)
+        id: stacked
+        if: github.event_name == 'pull_request' && steps.superseded.outputs.superseded != 'true' && (needs.changes.outputs.covered_by || github.base_ref != github.event.repository.default_branch)
+        uses: actions/checkout@v5
+        with: *history
+      - name: CI passed, for the pull requests the top of the stack tested
+        if: steps.stacked.outcome == 'success'
+        env:
+          PR: ${{ github.event.pull_request.number }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          COVERED_BY: ${{ needs.changes.outputs.covered_by }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -n "$COVERED_BY" ]; then
+            .github/scripts/ci-cover.sh self "$COVERED_BY"
+          else
+            .github/scripts/ci-cover.sh below
+          fi
