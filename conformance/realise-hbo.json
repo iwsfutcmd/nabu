@@ -17323,6 +17323,427 @@
         }
       },
       "note": "לְהָרְגֶךָ (Gn 27:42): no dagesh lene before the pause's -éḵā. REVIEW."
+    },
+    {
+      "id": "realise/hbo/iii-he-noun/1cs",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:sadeh",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sg"
+          },
+          {
+            "lexeme": "lexeme:sfx-1cs"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "שָׂדִ֫+י",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-iii-he-noun",
+              "branch": "suffix"
+            },
+            {
+              "rule": "rule:hbo-stress",
+              "branch": "stress"
+            }
+          ]
+        }
+      },
+      "note": "שָׂדִי: a noun in -eh loses it before a suffix that begins with a vowel (JM § 96Bf, paradigm 20). REVIEW."
+    },
+    {
+      "id": "realise/hbo/iii-he-noun/2ms",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:sadeh",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sg"
+          },
+          {
+            "lexeme": "lexeme:sfx-2ms"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "שָׂדְ+ךָ֫",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-iii-he-noun",
+              "branch": "suffix"
+            },
+            {
+              "rule": "rule:hbo-stress",
+              "branch": "stress"
+            }
+          ]
+        }
+      },
+      "note": "שָׂדְךָ: the same before -ḵā (JM paradigm 20). REVIEW."
+    },
+    {
+      "id": "realise/hbo/iii-he-noun/2ms-pause",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:sadeh",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sg"
+          },
+          {
+            "lexeme": "lexeme:sfx-2ms"
+          }
+        ],
+        "context": [
+          "pause"
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "שָׂדֶ֫+ךָ",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-iii-he-noun",
+              "branch": "suffix"
+            },
+            {
+              "rule": "rule:hbo-pause",
+              "branch": "ekha"
+            }
+          ]
+        }
+      },
+      "note": "שָׂדֶךָ: in pause (JM § 32, paradigm 20). REVIEW."
+    },
+    {
+      "id": "realise/hbo/iii-he-noun/2fs",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:sadeh",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sg"
+          },
+          {
+            "lexeme": "lexeme:sfx-2fs"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "שָׂדֵ֫+ך",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-iii-he-noun",
+              "branch": "suffix"
+            },
+            {
+              "rule": "rule:hbo-stress",
+              "branch": "stress"
+            }
+          ]
+        }
+      },
+      "note": "שָׂדֵך: the same before -ēḵ (JM paradigm 20). REVIEW."
+    },
+    {
+      "id": "realise/hbo/iii-he-noun/3ms",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:sadeh",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sg"
+          },
+          {
+            "lexeme": "lexeme:sfx-3ms"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "שָׂדֵ֫+הוּ",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-iii-he-noun",
+              "branch": "suffix"
+            },
+            {
+              "rule": "rule:hbo-stress",
+              "branch": "stress"
+            }
+          ]
+        }
+      },
+      "note": "שָׂדֵהוּ (Dt 5:21): -ēhû, not -ô (JM § 96Bf). REVIEW."
+    },
+    {
+      "id": "realise/hbo/iii-he-noun/3fs",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:sadeh",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sg"
+          },
+          {
+            "lexeme": "lexeme:sfx-3fs"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "שָׂדָ֫+הּ",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-iii-he-noun",
+              "branch": "suffix"
+            },
+            {
+              "rule": "rule:hbo-stress",
+              "branch": "stress"
+            }
+          ]
+        }
+      },
+      "note": "שָׂדָהּ: -āh (JM paradigm 20). REVIEW."
+    },
+    {
+      "id": "realise/hbo/iii-he-noun/1cp",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:miqneh",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sg"
+          },
+          {
+            "lexeme": "lexeme:sfx-1cp"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "מִקְנֵ֫+נוּ",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-iii-he-noun",
+              "branch": "suffix"
+            }
+          ]
+        }
+      },
+      "note": "מִקְנֵנוּ (Ex 10:26; JM § 96Bf). REVIEW."
+    },
+    {
+      "id": "realise/hbo/iii-he-noun/2mp",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:miqneh",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sg"
+          },
+          {
+            "lexeme": "lexeme:sfx-2mp"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "מִקְנֵ+כֶ֫ם",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-iii-he-noun",
+              "branch": "suffix"
+            },
+            {
+              "rule": "rule:hbo-stress",
+              "branch": "stress"
+            }
+          ]
+        }
+      },
+      "note": "מִקְנֵכֶם (Gn 47:16; JM § 96Bf). REVIEW."
+    },
+    {
+      "id": "realise/hbo/iii-he-noun/miqneh-3ms",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:miqneh",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sg"
+          },
+          {
+            "lexeme": "lexeme:sfx-3ms"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "מִקְנֵ֫+הוּ",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-iii-he-noun",
+              "branch": "suffix"
+            },
+            {
+              "rule": "rule:hbo-stress",
+              "branch": "stress"
+            }
+          ]
+        }
+      },
+      "note": "מִקְנֵהוּ (Ex 9:20; JM § 96Bf). REVIEW."
+    },
+    {
+      "id": "realise/hbo/iii-he-noun/miqneh-3mp",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:miqneh",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sg"
+          },
+          {
+            "lexeme": "lexeme:sfx-3mp"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "מִקְנֵי+הֶ֫ם",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-iii-he-noun",
+              "branch": "apparent-plural"
+            },
+            {
+              "rule": "rule:hbo-stress",
+              "branch": "stress"
+            }
+          ]
+        }
+      },
+      "note": "מִקְנֵיהֶם (1 Sm 23:5): before -hem the -ê written as the plural's (JM § 96Ce). REVIEW."
+    },
+    {
+      "id": "realise/hbo/iii-he-noun/construct",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:sadeh",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sg"
+          },
+          {
+            "lexeme": "lexeme:cons"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "שְׂדֵ֫ה",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-construct",
+              "branch": "eh"
+            },
+            {
+              "rule": "rule:hbo-stress",
+              "branch": "stress"
+            },
+            {
+              "rule": "rule:hbo-construct",
+              "branch": "pretonic"
+            }
+          ]
+        }
+      },
+      "note": "שְׂדֵה: the construct of a noun in -eh is -ēh (JM § 96Bf). REVIEW."
     }
   ]
 }
