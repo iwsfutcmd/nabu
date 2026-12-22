@@ -633,6 +633,67 @@
    "note": "*wlad,pl.noun>2:nsubj *ra7,perf-3ms."
   },
   {
+   "id": "realise/apc/phrase/past/siyyara",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "apc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:siyyara",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl.sound"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ra7",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:perf-3ms"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "سِيَّارَ+ات"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:perf-3pl"
+      ],
+      "removed": [
+       "lexeme:perf-3ms"
+      ],
+      "realisation": {
+       "form": "رَاحُ+وا۟"
+      }
+     }
+    ]
+   },
+   "note": "*siyyara,pl.sound>2:nsubj *ra7,perf-3ms."
+  },
+  {
    "id": "realise/apc/phrase/past/rami",
    "op": "realise-phrase",
    "args": {
@@ -1391,6 +1452,73 @@
    "note": "*wlad,pl.noun>2:nsubj ind,impf-3,*ra7,ms.verb."
   },
   {
+   "id": "realise/apc/phrase/present/siyyara",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "apc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:siyyara",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl.sound"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ind"
+       },
+       {
+        "lexeme": "lexeme:impf-3"
+       },
+       {
+        "lexeme": "lexeme:ra7",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:ms.verb"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "سِيَّارَ+ات"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:pl.verb"
+      ],
+      "removed": [
+       "lexeme:ms.verb"
+      ],
+      "realisation": {
+       "form": "بْ+يْ+رُوحُ+وا۟"
+      }
+     }
+    ]
+   },
+   "note": "*siyyara,pl.sound>2:nsubj ind,impf-3,*ra7,ms.verb."
+  },
+  {
    "id": "realise/apc/phrase/present/rami",
    "op": "realise-phrase",
    "args": {
@@ -2110,6 +2238,70 @@
    "note": "*wlad,pl.noun>2:nsubj *ra7,ptcp,ms."
   },
   {
+   "id": "realise/apc/phrase/participle/siyyara",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "apc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:siyyara",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl.sound"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ra7",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:ptcp"
+       },
+       {
+        "lexeme": "lexeme:ms"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "سِيَّارَ+ات"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:pl"
+      ],
+      "removed": [
+       "lexeme:ms"
+      ],
+      "realisation": {
+       "form": "رَايْحِ+ين"
+      }
+     }
+    ]
+   },
+   "note": "*siyyara,pl.sound>2:nsubj *ra7,ptcp,ms."
+  },
+  {
    "id": "realise/apc/phrase/participle/rami",
    "op": "realise-phrase",
    "args": {
@@ -2793,6 +2985,67 @@
    "note": "*wlad,pl.noun>2:nsubj *mni7,ms."
   },
   {
+   "id": "realise/apc/phrase/predicate/siyyara",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "apc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:siyyara",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl.sound"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:mni7",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:ms"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "سِيَّارَ+ات"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:pl"
+      ],
+      "removed": [
+       "lexeme:ms"
+      ],
+      "realisation": {
+       "form": "مْنِيحِ+ين"
+      }
+     }
+    ]
+   },
+   "note": "*siyyara,pl.sound>2:nsubj *mni7,ms."
+  },
+  {
    "id": "realise/apc/phrase/predicate/rami",
    "op": "realise-phrase",
    "args": {
@@ -3190,6 +3443,183 @@
    "note": "el,*bet,sg el,*kbir,ms>1:amod."
   },
   {
+   "id": "realise/apc/phrase/noun/things",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "apc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:siyyara",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl.sound"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:mni7",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "سِيَّارَ+ات"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "مْنِيحِ+ين"
+      }
+     }
+    ]
+   },
+   "note": "*siyyara,pl.sound *mni7,pl>1:amod."
+  },
+  {
+   "id": "realise/apc/phrase/noun/things-feminine",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "apc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:siyyara",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl.sound"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:mni7",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:fs"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "سِيَّارَ+ات"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "مْنِيحَ+ة"
+      }
+     }
+    ]
+   },
+   "note": "*siyyara,pl.sound *mni7,fs>1:amod."
+  },
+  {
+   "id": "realise/apc/phrase/noun/things-definite",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "apc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:el"
+       },
+       {
+        "lexeme": "lexeme:siyyara",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl.sound"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:el"
+       },
+       {
+        "lexeme": "lexeme:mni7",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:fs"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "ا۟ل۟+سِّيَّارَ+ات"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "ا۟ل+مْنِيحَ+ة"
+      }
+     }
+    ]
+   },
+   "note": "el,*siyyara,pl.sound el,*mni7,fs>1:amod."
+  },
+  {
    "id": "realise/apc/phrase/refused/agreement",
    "op": "realise-phrase",
    "args": {
@@ -3344,6 +3774,108 @@
     }
    },
    "note": "ana>3:nsubj enta>3:nsubj *ra7,perf-3ms: word."
+  },
+  {
+   "id": "realise/apc/phrase/refused/people-feminine",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "apc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:wlad",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl.noun"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:mni7",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:fs"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": false,
+    "error": {
+     "kind": "word",
+     "n": 2,
+     "error": {
+      "kind": "twice",
+      "feature": "Number",
+      "lexemes": [
+       "lexeme:fs",
+       "lexeme:wlad"
+      ]
+     }
+    }
+   },
+   "note": "*wlad,pl.noun *mni7,fs>1:amod: word."
+  },
+  {
+   "id": "realise/apc/phrase/refused/things-masculine",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "apc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:siyyara",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl.sound"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:mni7",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:ms"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ]
+   },
+   "expected": {
+    "ok": false,
+    "error": {
+     "kind": "word",
+     "n": 2,
+     "error": {
+      "kind": "twice",
+      "feature": "Number",
+      "lexemes": [
+       "lexeme:ms",
+       "lexeme:siyyara"
+      ]
+     }
+    }
+   },
+   "note": "*siyyara,pl.sound *mni7,ms>1:amod: word."
   },
   {
    "id": "realise/apc/phrase/refused/bare-definite",
@@ -3653,6 +4185,102 @@
    "note": "el-bet-kbir: a bare adjective after a definite noun: its predicate, the noun its subject."
   },
   {
+   "id": "find-heads/apc/el-siyyarat-mni7a",
+   "op": "find-heads",
+   "args": {
+    "lang": "apc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:el"
+       },
+       {
+        "lexeme": "lexeme:siyyara",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl.sound"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:mni7",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:fs"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "found": [
+      {
+       "n": 1,
+       "head": 2,
+       "rel": "nsubj"
+      }
+     ],
+     "unsettled": []
+    }
+   },
+   "note": "el-siyyarat-mni7a: a feminine singular predicate beside a plural that names no person: the plural its subject."
+  },
+  {
+   "id": "find-heads/apc/el-wlad-mni7a",
+   "op": "find-heads",
+   "args": {
+    "lang": "apc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:el"
+       },
+       {
+        "lexeme": "lexeme:wlad",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl.noun"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:mni7",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:fs"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "found": [],
+     "unsettled": []
+    }
+   },
+   "note": "el-wlad-mni7a: the same beside a plural that names people: not its subject."
+  },
+  {
    "id": "find-heads/apc/el-bet-el-kbir",
    "op": "find-heads",
    "args": {
@@ -3926,6 +4554,818 @@
     "value": []
    },
    "note": "*bent,sg>2:nsubj *ra7,perf-3fs: a noun subject stays."
+  },
+  {
+   "id": "phrase-variants/apc/things-past",
+   "op": "phrase-variants",
+   "args": {
+    "lang": "apc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:siyyara",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl.sound"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ra7",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:perf-3pl"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "dropped": [],
+      "left": [
+       {
+        "n": 1,
+        "features": [
+         "Gender",
+         "Number"
+        ],
+        "as": {
+         "Gender": "Fem",
+         "Number": "Sing"
+        }
+       }
+      ],
+      "alike": [],
+      "words": [
+       {
+        "n": 1,
+        "realisation": {
+         "form": "سِيَّارَ+ات"
+        }
+       },
+       {
+        "n": 2,
+        "realisation": {
+         "form": "رَاحِ+ت"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "note": "*siyyara,pl.sound>2:nsubj *ra7,perf-3pl: a plural that names no person: its verb plural or feminine singular."
+  },
+  {
+   "id": "phrase-variants/apc/things-past-feminine",
+   "op": "phrase-variants",
+   "args": {
+    "lang": "apc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:siyyara",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl.sound"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ra7",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:perf-3fs"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "dropped": [],
+      "left": [],
+      "alike": [],
+      "words": [
+       {
+        "n": 1,
+        "realisation": {
+         "form": "سِيَّارَ+ات"
+        }
+       },
+       {
+        "n": 2,
+        "realisation": {
+         "form": "رَاحُ+وا۟"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "note": "*siyyara,pl.sound>2:nsubj *ra7,perf-3fs: the same, written in the feminine singular."
+  },
+  {
+   "id": "phrase-variants/apc/things-present",
+   "op": "phrase-variants",
+   "args": {
+    "lang": "apc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:siyyara",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl.sound"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ind"
+       },
+       {
+        "lexeme": "lexeme:impf-3"
+       },
+       {
+        "lexeme": "lexeme:ra7",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl.verb"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "dropped": [],
+      "left": [
+       {
+        "n": 1,
+        "features": [
+         "Gender",
+         "Number"
+        ],
+        "as": {
+         "Gender": "Fem",
+         "Number": "Sing"
+        }
+       }
+      ],
+      "alike": [],
+      "words": [
+       {
+        "n": 1,
+        "realisation": {
+         "form": "سِيَّارَ+ات"
+        }
+       },
+       {
+        "n": 2,
+        "realisation": {
+         "form": "بْ+تْ+رُوح"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "note": "*siyyara,pl.sound>2:nsubj ind,impf-3,*ra7,pl.verb: the present."
+  },
+  {
+   "id": "phrase-variants/apc/things-participle",
+   "op": "phrase-variants",
+   "args": {
+    "lang": "apc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:siyyara",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl.sound"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ra7",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:ptcp"
+       },
+       {
+        "lexeme": "lexeme:pl"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "dropped": [],
+      "left": [
+       {
+        "n": 1,
+        "features": [
+         "Gender",
+         "Number"
+        ],
+        "as": {
+         "Gender": "Fem",
+         "Number": "Sing"
+        }
+       }
+      ],
+      "alike": [],
+      "words": [
+       {
+        "n": 1,
+        "realisation": {
+         "form": "سِيَّارَ+ات"
+        }
+       },
+       {
+        "n": 2,
+        "realisation": {
+         "form": "رَايْحَ+ة"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "note": "*siyyara,pl.sound>2:nsubj *ra7,ptcp,pl: a participle."
+  },
+  {
+   "id": "phrase-variants/apc/things-predicate",
+   "op": "phrase-variants",
+   "args": {
+    "lang": "apc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:el"
+       },
+       {
+        "lexeme": "lexeme:siyyara",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl.sound"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:mni7",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "dropped": [],
+      "left": [
+       {
+        "n": 1,
+        "features": [
+         "Gender",
+         "Number"
+        ],
+        "as": {
+         "Gender": "Fem",
+         "Number": "Sing"
+        }
+       }
+      ],
+      "alike": [],
+      "words": [
+       {
+        "n": 1,
+        "realisation": {
+         "form": "ا۟ل۟+سِّيَّارَ+ات"
+        }
+       },
+       {
+        "n": 2,
+        "realisation": {
+         "form": "مْنِيحَ+ة"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "note": "el,*siyyara,pl.sound>2:nsubj *mni7,pl: a predicate."
+  },
+  {
+   "id": "phrase-variants/apc/things-adjective",
+   "op": "phrase-variants",
+   "args": {
+    "lang": "apc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:siyyara",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl.sound"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:mni7",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "dropped": [],
+      "left": [
+       {
+        "n": 2,
+        "features": [
+         "Gender",
+         "Number"
+        ],
+        "as": {
+         "Gender": "Fem",
+         "Number": "Sing"
+        }
+       }
+      ],
+      "alike": [],
+      "words": [
+       {
+        "n": 1,
+        "realisation": {
+         "form": "سِيَّارَ+ات"
+        }
+       },
+       {
+        "n": 2,
+        "realisation": {
+         "form": "مْنِيحَ+ة"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "note": "*siyyara,pl.sound *mni7,pl>1:amod: an adjective."
+  },
+  {
+   "id": "phrase-variants/apc/things-adjective-feminine",
+   "op": "phrase-variants",
+   "args": {
+    "lang": "apc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:el"
+       },
+       {
+        "lexeme": "lexeme:siyyara",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl.sound"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:el"
+       },
+       {
+        "lexeme": "lexeme:mni7",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:fs"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "dropped": [],
+      "left": [],
+      "alike": [],
+      "words": [
+       {
+        "n": 1,
+        "realisation": {
+         "form": "ا۟ل۟+سِّيَّارَ+ات"
+        }
+       },
+       {
+        "n": 2,
+        "realisation": {
+         "form": "ا۟ل+مْنِيحِ+ين"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "note": "el,*siyyara,pl.sound el,*mni7,fs>1:amod: an adjective with the article, written in the feminine singular."
+  },
+  {
+   "id": "phrase-variants/apc/things-both",
+   "op": "phrase-variants",
+   "args": {
+    "lang": "apc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:el"
+       },
+       {
+        "lexeme": "lexeme:siyyara",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl.sound"
+       }
+      ],
+      "head": 3,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:el"
+       },
+       {
+        "lexeme": "lexeme:mni7",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ra7",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:perf-3pl"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "dropped": [],
+      "left": [
+       {
+        "n": 2,
+        "features": [
+         "Gender",
+         "Number"
+        ],
+        "as": {
+         "Gender": "Fem",
+         "Number": "Sing"
+        }
+       }
+      ],
+      "alike": [],
+      "words": [
+       {
+        "n": 1,
+        "realisation": {
+         "form": "ا۟ل۟+سِّيَّارَ+ات"
+        }
+       },
+       {
+        "n": 2,
+        "realisation": {
+         "form": "ا۟ل+مْنِيحَ+ة"
+        }
+       },
+       {
+        "n": 3,
+        "realisation": {
+         "form": "رَاحُ+وا۟"
+        }
+       }
+      ]
+     },
+     {
+      "dropped": [],
+      "left": [
+       {
+        "n": 1,
+        "features": [
+         "Gender",
+         "Number"
+        ],
+        "as": {
+         "Gender": "Fem",
+         "Number": "Sing"
+        }
+       }
+      ],
+      "alike": [],
+      "words": [
+       {
+        "n": 1,
+        "realisation": {
+         "form": "ا۟ل۟+سِّيَّارَ+ات"
+        }
+       },
+       {
+        "n": 2,
+        "realisation": {
+         "form": "ا۟ل+مْنِيحِ+ين"
+        }
+       },
+       {
+        "n": 3,
+        "realisation": {
+         "form": "رَاحِ+ت"
+        }
+       }
+      ]
+     },
+     {
+      "dropped": [],
+      "left": [
+       {
+        "n": 1,
+        "features": [
+         "Gender",
+         "Number"
+        ],
+        "as": {
+         "Gender": "Fem",
+         "Number": "Sing"
+        }
+       },
+       {
+        "n": 2,
+        "features": [
+         "Gender",
+         "Number"
+        ],
+        "as": {
+         "Gender": "Fem",
+         "Number": "Sing"
+        }
+       }
+      ],
+      "alike": [],
+      "words": [
+       {
+        "n": 1,
+        "realisation": {
+         "form": "ا۟ل۟+سِّيَّارَ+ات"
+        }
+       },
+       {
+        "n": 2,
+        "realisation": {
+         "form": "ا۟ل+مْنِيحَ+ة"
+        }
+       },
+       {
+        "n": 3,
+        "realisation": {
+         "form": "رَاحِ+ت"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "note": "el,*siyyara,pl.sound>3:nsubj el,*mni7,pl>1:amod *ra7,perf-3pl: an adjective and a verb, each either way."
+  },
+  {
+   "id": "phrase-variants/apc/people",
+   "op": "phrase-variants",
+   "args": {
+    "lang": "apc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:wlad",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl.noun"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ra7",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:perf-3pl"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": []
+   },
+   "note": "*wlad,pl.noun>2:nsubj *ra7,perf-3pl: a plural that names people: the plural alone."
+  },
+  {
+   "id": "phrase-variants/apc/people-adjective",
+   "op": "phrase-variants",
+   "args": {
+    "lang": "apc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:wlad",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl.noun"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:mni7",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl"
+       }
+      ],
+      "head": 1,
+      "rel": "amod"
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": []
+   },
+   "note": "*wlad,pl.noun *mni7,pl>1:amod: its adjective too."
+  },
+  {
+   "id": "phrase-variants/apc/thing",
+   "op": "phrase-variants",
+   "args": {
+    "lang": "apc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:siyyara",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sg"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ra7",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:perf-3fs"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": []
+   },
+   "note": "*siyyara,sg>2:nsubj *ra7,perf-3fs: one thing: its own gender."
   },
   {
    "id": "phrase-variants/apc/open-predicate",
