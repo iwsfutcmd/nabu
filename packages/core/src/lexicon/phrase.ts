@@ -1530,7 +1530,10 @@ const variantsWith = (lang: CompiledLanguage, words: readonly PhraseWord[], give
     out.push({
       words: standing,
       dropped: dropped.map((a) => a.n),
-      left: axes.flatMap((a, i) => (combo[i]?.leave === undefined ? [] : [{ n: a.n, features: combo[i]?.leave ?? [], ...(combo[i]?.as !== undefined && { as: combo[i]?.as as UdFeatures }) }])),
+      left: axes.flatMap((a, i) => {
+        const c = combo[i];
+        return c?.leave === undefined ? [] : [{ n: a.n, features: c.leave, ...(c.as !== undefined && { as: c.as }) }];
+      }),
       alike: axes.flatMap((a, i) => (combo[i]?.alike === undefined ? [] : [{ n: a.n, lexeme: combo[i]?.alike ?? "" }])),
     });
   }
