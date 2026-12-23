@@ -47,13 +47,14 @@ describe("precheck: the checks a diff can break (#405)", () => {
     expect(checks).toContainEqual({ kind: "courses", courses: ["apc", "es", "yue-Hant-HK"] });
     expect(checks).toContainEqual({ kind: "goldens" });
     // A pipeline module the build never imports reaches only its own test.
-    expect(kinds(["pipeline/src/nabu/refs.py"])).toEqual([]);
+    expect(kinds(["pipeline/src/nabu/refs.py"])).toEqual(["ruff"]);
   });
 
   it("a pipeline module runs its own test file; a changed test runs itself", () => {
     expect(checksFor(["pipeline/src/nabu/compiler/stamp.py"], COURSES, TESTS)).toContainEqual({ kind: "pytest", files: ["tests/test_stamp.py"] });
     expect(checksFor(["pipeline/tests/test_lints.py", "packages/core/test/due.test.ts"], COURSES, TESTS)).toEqual([
       { kind: "eslint", files: ["packages/core/test/due.test.ts"] },
+      { kind: "ruff", files: ["tests/test_lints.py"] },
       { kind: "pytest", files: ["tests/test_lints.py"] },
       { kind: "vitest", files: ["packages/core/test/due.test.ts"] },
     ]);
@@ -73,10 +74,16 @@ describe("precheck: the checks a diff can break (#405)", () => {
     expect(checksFor([...others, ...linted], COURSES, TESTS)).toEqual([{ kind: "eslint", files: linted }]);
   });
 
+  it("runs ruff on the pipeline's changed Python files, and on nothing else (#614)", () => {
+    const linted = ["pipeline/kaggle/audio_gpu.py", "pipeline/tests/conftest.py"];
+    const others = ["pipeline/pyproject.toml", "docs/prototypes/lzh-qieyun/probe.py"];
+    expect(checksFor([...others, ...linted], COURSES, TESTS)).toEqual([{ kind: "ruff", files: ["kaggle/audio_gpu.py", "tests/conftest.py"] }]);
+  });
+
   it("whatever make_lint_fixtures.py reads or writes checks the lint fixtures (#566)", () => {
     for (const file of ["lexicons/chg/language.yaml", "lexicons/apc/lexemes.yaml", "pipeline/src/nabu/yamlio.py"]) expect(kinds([file]), file).toContain("lint-fixtures");
-    for (const file of ["clean.yaml", "make_lint_fixtures.py", "lints/grading.variant-missing.yaml"])
-      expect(kinds([`pipeline/tests/fixtures/${file}`]), file).toEqual(["lint-fixtures"]);
+    for (const file of ["clean.yaml", "lints/grading.variant-missing.yaml"]) expect(kinds([`pipeline/tests/fixtures/${file}`]), file).toEqual(["lint-fixtures"]);
+    expect(kinds(["pipeline/tests/fixtures/make_lint_fixtures.py"])).toEqual(["lint-fixtures", "ruff"]);
     for (const file of ["courses/es/units/u01.yaml", "pipeline/tests/test_lints.py", "lexicons/gloss-labels.yaml"]) expect(kinds([file]), file).not.toContain("lint-fixtures");
   });
 
