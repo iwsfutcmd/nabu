@@ -3,6 +3,8 @@
 - Status: Accepted (the owner, 2026-12-22,
   [#552](https://github.com/iwsfutcmd/nabu/issues/552#issuecomment-7967359776): "Accept … 0172 …"). It is a first
   draft, the start of a longer project.
+- Amended 2026-12-22 (below, Proposed: the owner approved both points; how they are built is for review): a letter's
+  shapes are one letter, and one word's own quirk asks for no second word (#242).
 - Built (§8): step 1 (`nabu atoms`), steps 2 and 3 for chg (`rule:chg-linking-vowel`; every atom on two words of
   each track) and step 4 (atoms traced in core, `Realisation.allomorphs` and `Spelled.atoms`; each sentence's
   `atoms` in the bundles of the courses with gate sentences, chg and jv, format 15); of §2, the fold's `supplied`,
@@ -313,6 +315,36 @@ comes first (question 8).
   that lists all of a composite's parts but one realises that part merged with them (`realiseToken`,
   conformance/realise.json `realise/token/composite-part-listed*`). The teens' forms, readings and clips are
   unchanged. Where the -ta- goes (stem or ending: 7da3sh and tna3sh have none) is REVIEW.
+
+## Amendment of 2026-12-22 (Proposed; issue #242)
+
+The owner's two answers to the questions on #242, as relayed by the session that asked them (no comment of the owner's
+own says so yet): yes, state in the data that a final letter is a shape of its ordinary one, for all five (ך ם ן ף ץ of
+כ מ נ פ צ); and yes, state that the reading of יהוה is that word's own quirk. The mechanism below is the proposal.
+
+- **A letter in two shapes is one letter.** A profile's `shapes` gives each letter that is another shape of one its
+  ordinary letter (`{ך: כ, …}`). A reading atom is named by the ordinary letter, so ך said k and כ said k are one atom,
+  `reading:tiberian|כ=k`, and a word that shows either is its host. Nothing said it before: a profile's `spell` maps ך
+  to כ and back, but says there where each is written, and a `map` may as well trade two letters.
+- **Only the reading side.** `spell`'s atoms keep the shape they take (`…:ך`): each names a rule's place, and where a
+  final form is written is what those atoms are. No two of them differ by shape alone.
+- **One word's own quirk.** A lexeme's `quirks` lists the atoms that are its own though a rule or a scheme states them:
+  יהוה's `rule:hbo-qere|adonay` and its two readings; and נתן's `rule:hbo-assimilation|nun` (its nun goes into the ת of
+  its endings, נָתַתִּי), which the owner ruled an irregular verb's on 2026-12-23. It extends what already holds of a rule whose every host is
+  closed-class or one lexeme (ADR 0173 §5) to a reading and to a word the owner names. `nabu atoms` calls such an atom
+  `quirk`, which is not short, and no gate asks it of a second word. It holds only while no other word takes the atom:
+  else the atom counts as any other, and the report notes it. A word gets one by the owner's call, never to make a
+  count drop.
+- **Nothing a learner has changes.** Neither key is in a bundle, and hbo's bundle came out the same byte for byte. The
+  ids that are gone (`reading:tiberian|ך=k`, `=kk`, `=ḵ`) were never a gate's target, so no stored event names one and
+  none needs an alias. An orthography whose reading atoms are gated would need one before it states `shapes`.
+- **A pattern and an exception under one branch are two atoms.** For a day (#613) נתן's nun shared its branch with what
+  every verb does, a last letter written once with the same letter of its ending (מַתִּי, כָּרַתָּ, נָתַנּוּ), so מַתִּי would have
+  stood for נָתַתִּי. That is now `rule:hbo-ending-once|once`; the branch `nun` is נתן's alone, as it was before #613. No
+  gate asked the shared branch and no memory per branch is kept yet (§8, step 5), so no stored event names either.
+- **Greek's ς** is a shape of σ too, but states nothing yet: Attic's scheme has no relation (`of`), so no atom would
+  read it.
+- Built the same day for hbo: atoms short 4 → 0 (main) and 1 → 0 (closed-first). No other course states either key.
 
 ## Consequences
 

@@ -238,6 +238,7 @@ const CODE_KEYS: ReadonlySet<string> = new Set([
   "feats",
   "chooses",
   "classes",
+  "quirks",
   "concept",
   "base",
   "pattern",

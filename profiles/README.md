@@ -28,6 +28,12 @@ Also here:
 
 A profile with id `<lang>/<slug>` lives in `<lang>.<slug>.yaml`.
 
+## Letters in two shapes (ADR 0172, amended 2026-12-22)
+
+`shapes: {ך: כ, …}` says that a letter is another shape of an ordinary one (Hebrew's five final forms). The pipeline
+names a reading atom by the ordinary letter, so what a scheme says of either is learned once (`nabu atoms`). It does
+not say where each is written (`spell` does) and changes no grading, card or shown text; bundles leave it out.
+
 ## The sound statement (ADR 0148)
 
 What an orthography writes of the sound, and what it loses, stated as data and read by `@nabu/core`

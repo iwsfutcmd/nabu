@@ -3198,6 +3198,9 @@ class FrameSlot(BaseModel):
 type Require = Annotated[str, Field(pattern="^[A-Z][A-Za-z0-9]*(\\[[a-z0-9]+\\])?$")]
 
 
+type Quirk = Annotated[str, Field(pattern="^(lexeme|rule|spell|reading):[^|]+\\|.+$")]
+
+
 type SpelledItem = Annotated[str, Field(min_length=1)]
 
 
@@ -3480,6 +3483,9 @@ type ExemplarsExtraItem = Annotated[str, Field(min_length=1)]
 
 
 type Letter1 = Annotated[str, Field(min_length=1)]
+
+
+type ShapesAdditionalProperty = Annotated[str, Field(min_length=1)]
 
 
 class NeverItem(BaseModel):
@@ -8155,6 +8161,13 @@ class Lexeme(BaseModel):
             min_length=1,
         ),
     ] = None
+    quirks: Annotated[
+        list[Quirk] | None,
+        Field(
+            description="What is this word's own though a rule or a scheme states it (ADR 0172, the ruling of 2026-12-22): atoms as `nabu atoms` names them (rule:hbo-qere|adonay, reading:tiberian|יהוה=ʾăḏōnāy: the divine name's reading). No second word is asked for them, by the report or a gate. Holds only while no other word of the course takes the atom: a rule that reaches further is no quirk, and the report says so. The owner's call, word by word.",
+            min_length=1,
+        ),
+    ] = None
     source: Annotated[
         str | None,
         Field(
@@ -9478,6 +9491,13 @@ class OrthographyProfile(BaseModel):
     stress: Stress | None = None
     spell: Spell | None = None
     writing: Writing | None = None
+    shapes: Annotated[
+        dict[Annotated[str, StringConstraints(min_length=1)], ShapesAdditionalProperty] | None,
+        Field(
+            description="Letters that are another shape of a letter, each with its ordinary one: Hebrew's five final forms (ך: כ). Where an atom is named by the letter written, both shapes are the ordinary letter's, so what a scheme says of either is one thing to learn (ADR 0172, the ruling of 2026-12-22). It says that they are one letter; where each is written is `spell`'s to say, and what a learner is shown or graded on does not change. Read only by the pipeline: a bundle carries none of it.",
+            min_length=1,
+        ),
+    ] = None
 
 
 class BundleStory(BaseModel):

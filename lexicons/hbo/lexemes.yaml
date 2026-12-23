@@ -1366,6 +1366,7 @@ lexemes:
   gloss: {en: to give; to put}
   lexemes: [lexeme:√נתנ, lexeme:קל, lexeme:קל.perf-a.impf-ee]
   classes: [nun-assimilating]
+  quirks: ['rule:hbo-assimilation|nun']  # irregular: no other verb's nun goes into the ת (the owner, 2026-12-23, #242)
 - id: lexeme:navi
   pos: NOUN
   classes: [plural-im]
@@ -2180,6 +2181,11 @@ lexemes:
   notes: {en: 'The four letters YHWH are not read as written: the Masoretes read the word אֲדֹנָי ʾăḏōnāy, ''my Lord'', and gave the letters its vowels. The course''s reading and audio say ʾăḏōnāy, as the Tiberian readers did.'}
   form: יְהוָה
   classes: [qere-adonay]
+  # Its reading is its own, no rule another word shows (the owner, 2026-12-22, #242).
+  quirks:
+  - 'rule:hbo-qere|adonay'
+  - 'reading:tiberian|יהוה=ʾăḏōnāy'
+  - 'reading:tiberian|יהוה=ʾḏōnāy'
   forms:
   - {form: יְהֹוָה, status: listed, free: true, statement: {author: 'llm:claude@provisional', status: draft}}  # REVIEW: the Codex also points it with the qere's holem (Gen 3:14)
 - id: lexeme:yiqtol
