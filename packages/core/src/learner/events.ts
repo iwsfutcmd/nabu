@@ -6,12 +6,12 @@
  */
 import type { AnswerSubmitted, ExerciseRef, LearnerEvent, OrthographyId, PartId, Prediction, ProgressReset } from "@nabu/schema";
 import { lessonNodes } from "../lesson/nodes.ts";
-import { lexemesById, type CourseView } from "../lesson/course.ts";
+import { lexemesById, spellingsIn, type CourseView } from "../lesson/course.ts";
 import { displayedBefore, displayedIn, displayedWith } from "../lesson/displayed.ts";
 import type { Exercise, Outcome } from "../lesson/exercise.ts";
 import type { LessonEvent } from "../lesson/player.ts";
 import { TEMPLATES } from "../lesson/templates.ts";
-import { creditOf, gateAlsoOf, gateMissOf, gateWrites, practised, readingOf } from "./credit.ts";
+import { creditOf, gateAlsoOf, gateMissOf, gateWrites, practised, readingOf, TYPED_SENTENCE } from "./credit.ts";
 
 export { practised };
 
@@ -115,6 +115,10 @@ const gateOutcome = (ex: Exercise, graded: Outcome, course: CourseView): { reado
   return Object.keys(extra).length > 0 ? { gate: { tested: false, others: [], ...extra } } : {};
 };
 
+/** Whose form each spelling of a typed card's orthography is, for the credit of an accepted line that leaves an ending out (#592). */
+const spelledIn = (course: CourseView, ex: Exercise) =>
+  TYPED_SENTENCE.has(ex.template) && "orthography" in ex && course.profiles.has(ex.orthography) ? spellingsIn(course, ex.orthography).lexemes : undefined;
+
 /**
  * The learner event for a player event, or undefined for none. `latencyMs` and
  * `prediction` belong to answers, `placed` to a finished placement test;
@@ -169,7 +173,7 @@ export const learnerEventOf = (
           notes: [...e.graded.notes],
           labels: [...(e.graded.labels ?? [])],
           ...(e.graded.correspondences !== undefined && e.graded.correspondences.length > 0 ? { correspondences: [...e.graded.correspondences] } : {}),
-          parts: creditOf(e.ex, e.graded, course.profiles, lexemesById(course)).filter((c) => practised(course, c.skill)),
+          parts: creditOf(e.ex, e.graded, course.profiles, lexemesById(course), spelledIn(course, e.ex)).filter((c) => practised(course, c.skill)),
           ...gateOutcome(e.ex, e.graded, course),
         },
         ...(extra.prediction === undefined ? {} : { prediction: extra.prediction }),
