@@ -312,6 +312,11 @@ lexemes:
   pos: NOUN
   gloss: {en: blessing}
   form: בְרָכָה
+- id: lexeme:berit
+  pos: NOUN
+  gloss: {en: covenant}
+  form: בְרִית
+  classes: [construct-same]
 - id: lexeme:beyn
   pos: ADP
   gloss: {en: 'between (בֵּין X וּבֵין Y: between X and Y)'}
@@ -934,6 +939,8 @@ lexemes:
   feats: {Gender: Fem}
   gloss: {en: 'city, town'}
   form: עִיר
+  forms:
+  - {feats: {Number: Plur}, form: עָרִים, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # עָרִים (JM § 99). REVIEW
 - id: lexeme:ish
   pos: NOUN
   gloss: {en: man; husband; each one}
@@ -978,6 +985,9 @@ lexemes:
   classes: [doubling]
   gloss: {en: palm (of the hand)}
   form: כַף
+- id: lexeme:karat
+  gloss: {en: 'to cut; (a covenant) to make'}
+  lexemes: [lexeme:√כרת, lexeme:קל, lexeme:קל.perf-a.impf-o]
 - id: lexeme:ke
   pos: ADP
   'on': {at: before}
@@ -1922,6 +1932,7 @@ lexemes:
 - id: lexeme:shatah
   gloss: {en: to drink}
   lexemes: [lexeme:√שׁתה, lexeme:קל]
+  classes: [apocope-ee]  # וַיֵּשְׁתְּ (Gn 9:21; JM § 79i, p. 191)
 - id: lexeme:she
   pos: SCONJ
   'on': {at: before}
@@ -2410,6 +2421,9 @@ lexemes:
 - id: lexeme:√כמר
   gloss: {en: 'growing warm'}
   form: {radicals: [כ, מ, ר], source: course}
+- id: lexeme:√כרת
+  gloss: {en: 'cutting'}
+  form: {radicals: [כ, ר, ת], source: course}
 - id: lexeme:√לונ
   gloss: {en: 'lodging'}
   form: {radicals: [ל, ו, נ], source: course}

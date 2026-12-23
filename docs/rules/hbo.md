@@ -401,7 +401,13 @@ two shewas at a word's start are hireq and a silent shewa, a hataf before a shew
   too (מִתּוֹךְ).
 - **doubling** (עַם, אֵם, כַּד, הַר): a geminate root's last letter doubles before an ending, a tsere before it hireq,
   and a guttural or resh, never doubled, lengthens the vowel before it (עַמִּי, אִמּוֹ, כַּדָּהּ, הָרִים: §§ 20, 98d). The
-  article before an unstressed הָ is הֶ (הֶהָרִים), before a stressed one הָ (הָהָר, הָהָרָה).
+  article before an unstressed הָ or עָ is הֶ (הֶהָרִים, הֶעָרִים, הֶעָפָר), before a stressed one הָ (הָהָר, הָהָרָה, הָעָם): § 35d.
+  Until 2026-12-22 the rule named ה alone and wrote הָעָרִים (#242). The stress is read off the shape: a full, undoubled
+  vowel after the next consonant makes the long ā unstressed; a segolate's qamets is the pause's, and comes later
+  (הָעָיִן, הָעָרֶב); a closed syllable's is short o (הָעָזְנִיָּה, הַחָכְמָה). Checked on the Codex's nouns with the article before חָ,
+  הָ, עָ: 84 of 88 stems (1,667 of 1,684 words) come out right given bare; of the rest הָהָרָה is right with its
+  directional lexeme, הֶחָדְרָה (the same ending on a segolate) is untested so, its noun not being in the lexicon,
+  הֶהָלְכוּא (the article on a finite verb) comes out wrong, and לַבֶּהָרֶת has no article before הָ (a fault of the count). REVIEW.
   בַּת is of it too, with a stored stem בִּת before every suffix (בִּתִּי, בִּתְּךָ, בִּתּוֹ: § 98, no. 5; #242, REVIEW).
 - **qamets-kept** (was `geminate`; רָעָה): a qamets reduction leaves, of a geminate root (רָעָתָם: §§ 96, 98). יוֹם and
   בֵּן left the class on 2026-12-19 (issue #241): their plurals' qamets is pretonic before the light suffixes
@@ -564,8 +570,10 @@ those by a free variant). What took the last 32:
 - **The energic nun** stands only after a segol, never on a radical nun. hirah's אַרְאֶךָּ is a listed stem (JM § 61f).
 - **Infinitives:** the I-yod infinitive's stem before a suffix (בְּשִׁבְתְּךָ), its tav taking dagesh lene after a
   closed syllable (a `rule:hbo-dagesh-lene` branch for infinitives); the niphal infinitive (לְהִשָּׁבֵר, JM § 51b).
-- **Nun assimilation** at a stem's end (נָתַתָּה) holds only for a verb that states the class `nun-assimilating`
-  (נָתַן); שִׁנַּנְתָּם keeps its nun. JM § 72. REVIEW.
+- **A verb's last letter into the ending** (`rule:hbo-assimilation|nun`): a last ת and the ending's are written once
+  (כָּרַתִּי, מַתִּי, שִׁחַתָּ: the Codex never writes both), and so are a last nun and -nû's (נָתַנּוּ). נתן's nun goes into the ת
+  too, alone among the verbs (שִׁנַּנְתָּם keeps its nun; Blau 2010, pp. 242-243; JM § 72): that verb's exception, which its
+  class `nun-assimilating` states, while the doubled letter is every verb's (#242). REVIEW.
 - **Minor pause:** a token context `pause-minor`. The hithpael's tsere is patah there (וַיִּתְיַצַּב) and qamets in
   major pause (JM § 53c, p. 146). The three tokens of u14 are labelled.
 - **The hiphil imperfect of a I-guttural verb** takes hataf patah (יַאֲרִיךְ, JM § 68); the paragogic nun is a lexeme

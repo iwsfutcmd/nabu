@@ -93,9 +93,13 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lex
   nabu/notes/hbo/second-words-v7/): רוּחֲךָ beside רֵעֲךָ, its gates כֹּחֲךָ (כֹּחַ taught bare); אֲדַמְדָּם beside אַחֵר for the feminine
   -eṯ, `paired`: main's lessons write אַחֶרֶת and its gates ask אֲדַמְדֶּמֶת, closed-first's the other way round. Search for a
   second word over the whole scope a rule could have, not only its present condition. The suffix -î's elsewhere
-  allomorph is -î as well, no atom of its own (הִנְנִי takes -nî). One word alone in the Codex: נתן's nun, הָהָר,
-  בכה's ךְּ (with the owner on #242), and יהוה's qere, which the owner ruled that word's own quirk (2026-12-22): `nabu
-  atoms` still counts it short, as no source can say that of an open-class word's rule or reading.
+  allomorph is -î as well, no atom of its own (הִנְנִי takes -nî). Still on one word: יהוה's qere, which the owner
+  ruled that word's own quirk (2026-12-22), and the reading ך = k (וַיֵּבְךְּ), one fact with כ = k in another letter shape:
+  no source can say either, so `nabu atoms` counts them short.
+  Second words v8 (#242, `llm:claude@hbo-second-words-v8`, gates `llm:claude@hbo-gates-v10`; specs in the library at
+  nabu/notes/hbo/second-words-v8/): the article before עָ (הֶעָרִים; הָעָם was there), a verb's last ת into its ending (מַתִּי,
+  gates כָּרַתִּי, כָּרַתָּ with new כָּרַת and בְּרִית), וַיֵּשְׁתְּ (cv04 had the unattested וַיִּשֶׁת). On main רָאִיתִי, בָּאתִי and אָמַרְתְּ are
+  gates' new hosts: no lesson line may write them.
 
 ## Closed-first track
 - hbo's closed-first track: units/cf01-cf11 and cv01-cv08, drafted sentences (the owner, 2026-12-01); readings the

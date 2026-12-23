@@ -177,10 +177,10 @@ rules:
 # Every rewrite and its branches named for a learner (ADR 0173 §3a; issue #63). Drafted 2026-12-18, every one REVIEW.
 - id: 'rule:hbo-article'
   name: {en: "the article ha-"}
-  branches: {double: {en: "before most letters"}, alef: {en: "before alef, ayin and resh"}, qamets: {en: "on the nouns whose first vowel changes after it"}, he: {en: "before an unstressed ḥā or hā"}, stressed: {en: "before a stressed hā"}}
+  branches: {double: {en: "before most letters"}, alef: {en: "before alef, ayin and resh"}, qamets: {en: "on the nouns whose first vowel changes after it"}, he: {en: "before ḥā, and an unstressed hā or ʿā"}, stressed: {en: "before a stressed hā or ʿā"}}
 - id: 'rule:hbo-assimilation'
-  name: {en: "a verb whose first letter is nun"}
-  branches: {nun: {en: "after a prefix"}}
+  name: {en: "a verb's last letter before -tî, -tā and -nû"}
+  branches: {nun: {en: "going into the ending"}}
 - id: 'rule:hbo-conjunction'
   name: {en: "the conjunction wə- (and)"}
   branches: {he: {en: "before hĕ or a he with shewa"}, yod: {en: "before yə"}, shureq: {en: "before b, m, p or a shewa"}, hataf: {en: "before a guttural with a short vowel"}, reduced: {en: "before a syllable a reduction closed"}}
@@ -737,20 +737,23 @@ phonology:
 - {id: 'rule:hbo-wayyiqtol', branch: double, when: {feats: {Tense: Past}}, find: "ו\u05B7+{TN}{ANYV}", to: "ו\u05B7+{TN}\u05BC"}
 - {id: 'rule:hbo-wayyiqtol', branch: double, when: {feats: {Tense: Past}}, find: "ו\u05B7+{Y}{FULL}", to: "ו\u05B7+{Y}\u05BC"}
 - {id: 'rule:hbo-wayyiqtol', branch: alef, when: {feats: {Tense: Past}}, find: "ו\u05B7+", before: "א*", to: "ו\u05B8+"}
-# The article (JM § 35, p. 102): the next letter doubled; before א ע ר, which do not double, הָ.
+# The article (JM § 35, p. 102): the next letter doubled.
 - {id: 'rule:hbo-article', branch: double, find: "ה\u05B7+{NG}*", after: ["#", "#{L}*+", "#{L}*+{L}*+"], to: "ה\u05B7+{NG}\u05BC"}
-- {id: 'rule:hbo-article', branch: alef, find: "ה\u05B7+", before: "{AER}*", to: "ה\u05B8+"}
-# The interrogative הֲ before a guttural: הַ (JM § 102l-o)
-- {id: 'rule:hbo-interrogative', branch: guttural, find: "ה\u05B2+", after: ["#", "#{L}*+"], before: "{G}*", to: "ה\u05B7+"}
 # The relative שֶׁ: the next letter doubled (JM § 38)
 - {id: 'rule:hbo-relative', branch: double, find: "ש\u05B6\u05C1+{NG}*", after: ["#", "#{L}*+"], to: "ש\u05B6\u05C1+{NG}\u05BC"}
 # A noun whose first vowel lengthens after the article (JM § 35f; stated per noun: qamets-after-article)
 - {id: 'rule:hbo-article', branch: qamets, when: {class: qamets-after-article}, find: "ה{ANYV}+{L}{SEG}", to: "ה{ANYV}+{L}\u05B8"}
 - {id: 'rule:hbo-article', branch: qamets, when: {class: qamets-after-article}, find: "ה{ANYV}+{L}{PAT}", to: "ה{ANYV}+{L}\u05B8"}
-# Before ח with qamets and ה with an unstressed qamets, הֶ (הֶחָי, הֶהָרִים); before the stressed הָ of a
-# monosyllable, הָ (הָהָר: JM § 35, p. 102). Stress is read off the shape: REVIEW.
-- {id: 'rule:hbo-article', branch: he, find: "ה\u05B7+", after: ["#", "#{L}*+"], before: ["ח{QAM}", "ה{QAM}{L}{ANYV}{L}", "ה{QAM}{L}{ANYV}+{L}{L}"], to: "ה\u05B6+"}
-- {id: 'rule:hbo-article', branch: stressed, find: "ה\u05B7+", after: ["#", "#{L}*+"], before: "ה{QAM}", to: "ה\u05B8+"}
+# Before הָ, חָ and עָ (JM § 35d, p. 103): where the syllable is unstressed, הֶ (הֶהָרִים, הֶעָרִים, הֶעָפָר), and before
+# חָ even stressed (הֶחָי); before a stressed הָ or עָ, a monosyllable, הָ (הָהָר, הָעָם). An unstressed long ā is read off
+# the shape: a full vowel, undoubled, follows its consonant; a segolate has its qamets only in pause (הָעָיִן, הָעָרֶב),
+# whose rules come later, and a qamets in a closed syllable is short o (הָעָזְנִיָּה, הַחָכְמָה). REVIEW.
+- {id: 'rule:hbo-article', branch: he, find: "ה\u05B7+", after: ["#", "#{L}*+", "#{L}*+{L}*+"], before: ["[החע]{QAM}{L}{FULLND}", "[החע]{QAM}{L}*ו\u05B9", "[החע]{QAM}{L}*ו\u05BC", "[החע]{QAM}{L}*+ו\u05B9", "[החע]{QAM}{L}*+ו\u05BC", "ח{QAM}{L}#"], to: "ה\u05B6+"}
+- {id: 'rule:hbo-article', branch: stressed, find: "ה\u05B7+", after: ["#", "#{L}*+", "#{L}*+{L}*+"], before: ["[הע]{QAM}{L}#", "[הע]{QAM}{L}*+"], to: "ה\u05B8+"}
+# Before א, ר and any other ע, which do not double, הָ (הָאִישׁ, הָעִיר).
+- {id: 'rule:hbo-article', branch: alef, find: "ה\u05B7+", before: "{AER}*", to: "ה\u05B8+"}
+# The interrogative הֲ before a guttural: הַ (JM § 102l-o)
+- {id: 'rule:hbo-interrogative', branch: guttural, find: "ה\u05B2+", after: ["#", "#{L}*+"], before: "{G}*", to: "ה\u05B7+"}
 # The directional -â: its qamets on the word's last consonant, unstressed (הָעִירָה, שְׁכֶ֫מָה, תַּרְשִׁ֫ישָׁה: JM § 93c;
 # REVIEW). A final שׁ or שׂ keeps its dot.
 # After -ayim the helping hiriq goes: מִצְרַ֫יְמָה, הַשָּׁמַ֫יְמָה (JM § 93c). REVIEW
@@ -813,8 +816,12 @@ phonology:
 - {id: 'rule:hbo-energic', branch: kaf, when: {with: ['lexeme:energic']}, find: "{N}{SHV}+ך\u05B8", to: "+ך\u05B8\u05BC"}
 - {id: 'rule:hbo-energic', branch: nun, when: {with: ['lexeme:energic']}, find: "{N}{SHV}+נ\u05B4", to: "+נ\u05B4\u05BC"}
 - {id: 'rule:hbo-energic', branch: he, when: {with: ['lexeme:energic']}, find: "{N}{SHV}+ה", to: "+נ\u05BC"}
-# A third radical nun goes into the ending's ת in נָתַן alone (class nun-assimilating: נָתַתָּ, JM § 72); others keep it
-# (שִׁנַּנְתָּם, זָקַנְתִּי)
+# A verb's last letter goes into the perfect's ending: a ת into its ת (כָּרַתִּי, מַתִּי, שִׁחַתָּ), a nun into -nû's (נָתַנּוּ),
+# each written once with a dagesh. נתן's nun goes into the ת as well, which no other verb's does (שִׁנַּנְתָּם, זָקַנְתִּי; Blau
+# 2010, pp. 242-243): that verb's own exception, stated by its class nun-assimilating (JM § 72). One branch, named for
+# נתן's before the others were stated. REVIEW.
+- {id: 'rule:hbo-assimilation', branch: nun, when: {pos: VERB}, find: "ת\u05B0+{T}*", after: "{L}{FULL}", to: "+{T}\u05BC"}
+- {id: 'rule:hbo-assimilation', branch: nun, when: {pos: VERB, with: ['lexeme:perf-1cp']}, find: "{N}\u05B0+נ", to: "+נ\u05BC"}
 - {id: 'rule:hbo-assimilation', branch: nun, when: {pos: VERB, class: nun-assimilating}, find: "{N}\u05B0+{T}*", to: "+{T}\u05BC"}
 # Last: the word's stress, on its last syllable or where its forms mark it (the notation's `stress`; JM § 15; REVIEW).
 # A rule that reads stress (vowel reduction) comes after it.

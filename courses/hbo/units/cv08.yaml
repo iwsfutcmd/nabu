@@ -54,6 +54,12 @@ nodes:
   - lexeme:aher
   - lexeme:adamdam
   - lexeme:koach
+- id: hbo.cv08.covenant
+  kind: lesson
+  introduces:
+  - lexeme:berit
+  - lexeme:karat
+  - lexeme:mut
 - id: hbo.cv08.story
   kind: story
 sentences:
@@ -2324,6 +2330,197 @@ sentences:
     en: Your strength is like the king's strength.
   provenance:
     author: llm:claude@hbo-gates-v9
+    status: draft
+- id: s.cv08.158
+  node: hbo.cv08.covenant
+  forms:
+    hbo-Hebr/tiberian:
+      text: יְהוָה כָּרַת בְּרִית׃
+      tokens: [{surface: יְהוָה, lexeme: yhwh, readings: {tiberian: ʾăḏōnāy}}, {surface: כָּרַת, lexemes: [{lexeme: karat, base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: kāraṯ}},
+        {surface: בְּרִית, lexemes: [{lexeme: berit, base: true}, {lexeme: sg}], readings: {tiberian: bərîṯ}}]
+      reverse: |-
+        יהוה כרת ברית
+        כרת (יהוה ברית|ברית יהוה)
+        ברית כרת יהוה
+  translations:
+    en: The LORD made a covenant.
+  provenance:
+    author: llm:claude@hbo-second-words-v8
+    status: draft
+- id: s.cv08.159
+  node: hbo.cv08.covenant
+  forms:
+    hbo-Hebr/tiberian:
+      text: זֹאת בְּרִית יְהוָה׃
+      tokens: [{surface: זֹאת, lexeme: zot, readings: {tiberian: zōʾṯ}}, {surface: בְּרִית, lexemes: [{lexeme: berit, base: true}, {lexeme: sg}, {lexeme: cons}], readings: {tiberian: bərîṯ}}, {surface: יְהוָה,
+          lexeme: yhwh, readings: {tiberian: ʾăḏōnāy}}]
+      reverse: |-
+        זאת ברית יהוה
+        ברית יהוה זאת
+  translations:
+    en: This is the LORD's covenant.
+  provenance:
+    author: llm:claude@hbo-second-words-v8
+    status: draft
+- id: s.cv08.160
+  node: hbo.cv08.covenant
+  forms:
+    hbo-Hebr/tiberian:
+      text: וַיָּמָת הַמֶּלֶךְ׃
+      tokens: [{surface: וַיָּמָת, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: mut, base: true}, {lexeme: ms.verb}], readings: {tiberian: wayyā́moṯ}}, {surface: הַמֶּלֶךְ, lexemes: [{lexeme: ha,
+              surface: הַ}, {lexeme: melekh, surface: מֶּלֶךְ, base: true}, {lexeme: sg}], readings: {tiberian: hamméleḵ}}]
+      reverse: |-
+        וימת המלך
+        (והמלך|המלך) מת
+        מת המלך
+  translations:
+    en: And the king died.
+  provenance:
+    author: llm:claude@hbo-second-words-v8
+    status: draft
+- id: s.cv08.161
+  node: hbo.cv08.covenant
+  forms:
+    hbo-Hebr/tiberian:
+      text: לֹא מַתִּי בַּשָּׂדֶה׃
+      tokens: [{surface: לֹא, lexeme: lo, readings: {tiberian: lōʾ}}, {surface: מַתִּי, lexemes: [{lexeme: mut, surface: מַ, base: true}, {lexeme: qatal}, {lexeme: perf-1cs, surface: תִּי}], readings: {
+            tiberian: máttî}}, {surface: בַּשָּׂדֶה, lexemes: [{lexeme: be, surface: בַּ}, {lexeme: ha, surface: ''}, {lexeme: sadeh, surface: שָּׂדֶה, base: true}, {lexeme: sg}], readings: {tiberian: baśśāḏeh}}]
+      reverse: |-
+        (אני |אנכי |)לא מתי בשדה
+        בשדה לא מתי
+  translations:
+    en: I did not die in the field.
+  provenance:
+    author: llm:claude@hbo-second-words-v8
+    status: draft
+- id: s.cv08.162
+  node: hbo.cv08.covenant
+  forms:
+    hbo-Hebr/tiberian:
+      text: הֶעָרִים גְּדוֹלוֹת׃
+      tokens: [{surface: הֶעָרִים, lexemes: [{lexeme: ha, surface: הֶ}, {lexeme: ir, surface: עָרִים, base: true}, {lexeme: pl}], readings: {tiberian: heʿārîm}}, {surface: גְּדוֹלוֹת, lexemes: [{lexeme: gadol,
+              surface: גְּדוֹל, base: true}, {lexeme: fp, surface: וֹת}], readings: {tiberian: gəḏôlôṯ}}]
+      reverse: |-
+        הערים (גדולות|גדלות)
+        (גדולות|גדלות) הערים
+  translations:
+    en: The cities are great.
+  provenance:
+    author: llm:claude@hbo-second-words-v8
+    status: draft
+- id: s.cv08.163
+  node: hbo.cv08.covenant
+  forms:
+    hbo-Hebr/tiberian:
+      text: הֶהָרִים גְּדוֹלִים׃
+      tokens: [{surface: הֶהָרִים, lexemes: [{lexeme: ha, surface: הֶ}, {lexeme: har, surface: הָרִים, base: true}, {lexeme: pl}], readings: {tiberian: hehārîm}}, {surface: גְּדוֹלִים, lexemes: [{lexeme: gadol,
+              base: true}, {lexeme: mp}], readings: {tiberian: gəḏôlîm}}]
+      reverse: |-
+        ההרים (גדולים|גדלים)
+        (גדולים|גדלים) ההרים
+  translations:
+    en: The mountains are great.
+  provenance:
+    author: llm:claude@hbo-second-words-v8
+    status: draft
+- id: s.cv08.164
+  node: hbo.cv08.covenant
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: כָּרַתִּי אֶת־בְּרִיתִי׃
+      tokens: [{surface: כָּרַתִּי, lexemes: [{lexeme: karat, surface: כָּרַ, base: true}, {lexeme: qatal}, {lexeme: perf-1cs, surface: תִּי}], readings: {tiberian: kāráttî}}, {surface: אֶת, lexeme: et,
+          readings: {tiberian: ʾeṯ-}}, {surface: בְּרִיתִי, lexemes: [{lexeme: berit, surface: בְּרִיתִ, base: true}, {lexeme: sg}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: bərî́ṯî}}]
+      reverse: |-
+        (אני |אנכי |)כרתי את בריתי
+        את בריתי כרתי
+  translations:
+    en: I made my covenant.
+  provenance:
+    author: llm:claude@hbo-gates-v10
+    status: draft
+- id: s.cv08.165
+  node: hbo.cv08.covenant
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: כָּרַתָּ אֶת־בְּרִית יְהוָה׃
+      tokens: [{surface: כָּרַתָּ, lexemes: [{lexeme: karat, surface: כָּרַ, base: true}, {lexeme: qatal}, {lexeme: perf-2ms, surface: תָּ}], readings: {tiberian: kāráttā}}, {surface: אֶת, lexeme: et, readings: {
+            tiberian: ʾeṯ-}}, {surface: בְּרִית, lexemes: [{lexeme: berit, base: true}, {lexeme: sg}, {lexeme: cons}], readings: {tiberian: bərîṯ}}, {surface: יְהוָה, lexeme: yhwh, readings: {tiberian: ʾăḏōnāy}}]
+      reverse: |-
+        (אתה |)כרת את ברית יהוה
+        את ברית יהוה כרת
+  translations:
+    en: You made the LORD's covenant.
+  provenance:
+    author: llm:claude@hbo-gates-v10
+    status: draft
+- id: s.cv08.166
+  node: hbo.cv08.covenant
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: לֹא כָּרַתִּי בְּרִית׃
+      tokens: [{surface: לֹא, lexeme: lo, readings: {tiberian: lōʾ}}, {surface: כָּרַתִּי, lexemes: [{lexeme: karat, surface: כָּרַ, base: true}, {lexeme: qatal}, {lexeme: perf-1cs, surface: תִּי}], readings: {
+            tiberian: kāráttî}}, {surface: בְּרִית, lexemes: [{lexeme: berit, base: true}, {lexeme: sg}], readings: {tiberian: bərîṯ}}]
+      reverse: |-
+        (אני |אנכי |)לא כרתי ברית
+        ברית לא כרתי
+  translations:
+    en: I did not make a covenant.
+  provenance:
+    author: llm:claude@hbo-gates-v10
+    status: draft
+- id: s.cv08.167
+  node: hbo.cv08.covenant
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הֶחָכָם טוֹב׃
+      tokens: [{surface: הֶחָכָם, lexemes: [{lexeme: ha, surface: הֶ}, {lexeme: chakham, surface: חָכָם, base: true}, {lexeme: ms}], readings: {tiberian: heḥāḵām}}, {surface: טוֹב, lexemes: [{lexeme: tov,
+              base: true}, {lexeme: ms}], readings: {tiberian: ṭôḇ}}]
+      reverse: |-
+        החכם טוב
+        טוב החכם
+  translations:
+    en: The wise man is good.
+  provenance:
+    author: llm:claude@hbo-gates-v10
+    status: draft
+- id: s.cv08.168
+  node: hbo.cv08.covenant
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הֶחָכָם בַּבַּיִת׃
+      tokens: [{surface: הֶחָכָם, lexemes: [{lexeme: ha, surface: הֶ}, {lexeme: chakham, surface: חָכָם, base: true}, {lexeme: ms}], readings: {tiberian: heḥāḵām}}, {surface: בַּבַּיִת, lexemes: [{lexeme: be,
+              surface: בַּ}, {lexeme: ha, surface: ''}, {lexeme: bayit, surface: בַּיִת, base: true}, {lexeme: sg}], readings: {tiberian: babbáyiṯ}}]
+      reverse: |-
+        החכם בבית
+        בבית החכם
+  translations:
+    en: The wise man is in the house.
+  provenance:
+    author: llm:claude@hbo-gates-v10
+    status: draft
+- id: s.cv08.169
+  node: hbo.cv08.covenant
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הֶחָכָם בַּשָּׂדֶה׃
+      tokens: [{surface: הֶחָכָם, lexemes: [{lexeme: ha, surface: הֶ}, {lexeme: chakham, surface: חָכָם, base: true}, {lexeme: ms}], readings: {tiberian: heḥāḵām}}, {surface: בַּשָּׂדֶה, lexemes: [{lexeme: be,
+              surface: בַּ}, {lexeme: ha, surface: ''}, {lexeme: sadeh, surface: שָּׂדֶה, base: true}, {lexeme: sg}], readings: {tiberian: baśśāḏeh}}]
+      reverse: |-
+        החכם בשדה
+        בשדה החכם
+  translations:
+    en: The wise man is in the field.
+  provenance:
+    author: llm:claude@hbo-gates-v10
     status: draft
 stories:
 - id: hbo.story.cv08
