@@ -144,6 +144,15 @@ const commandsOf = (check: Check): readonly (readonly [string, string, readonly 
       // A changed file the config ignores (generated code, the lint package's own fixtures) is no warning here.
       return [[`eslint: ${String(files.length)} changed file(s)`, "pnpm", ["exec", "eslint", "--no-warn-ignored", ...files], ROOT]];
     }
+    case "ruff": {
+      const files = check.files.filter((f) => existsSync(join(pipeline, f)));
+      if (files.length === 0) return [];
+      // --force-exclude: a changed file the config excludes (generated code) is skipped though it is named.
+      return [
+        [`ruff check: ${String(files.length)} changed file(s)`, "uv", ["run", "--frozen", "ruff", "check", "--force-exclude", ...files], pipeline],
+        [`ruff format: ${String(files.length)} changed file(s)`, "uv", ["run", "--frozen", "ruff", "format", "--check", "--force-exclude", ...files], pipeline],
+      ];
+    }
     case "pytest":
       return [[`pytest ${check.files.join(" ")}`, "uv", ["run", "--frozen", "pytest", "-q", ...check.files], pipeline]];
     case "vitest": {
