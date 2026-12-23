@@ -10,7 +10,7 @@
  */
 import type { BundleLexeme, PartCredit, PartId, SchemeId, TaggedText, Token } from "@nabu/schema";
 import { lexemesById, type CourseView } from "../lesson/course.ts";
-import type { AlignOp, LexemeSwap, MissLabel, Verdict } from "../match/grade.ts";
+import type { AlignOp, LexemeForm, LexemeSwap, MissLabel, Verdict } from "../match/grade.ts";
 import type { CompiledProfile } from "../profile/compile.ts";
 import { isCorrect, type Exercise, type Facet, type Outcome, type SelfRating } from "../lesson/exercise.ts";
 import { asksOf, formsOf, skillOf, TEMPLATES } from "../lesson/templates.ts";
@@ -109,7 +109,19 @@ type WordStatus = "right" | "spelling" | "form" | "scope" | "absent" | "wrong";
  * learner), so a word none of whose units has one is a word that answer does not have: absent where
  * it is an optional part that answer leaves out (`omitted`, the grade's), else wrong.
  */
-const wordStatuses = (canonical: TaggedText, alignment: readonly AlignOp[], profile: CompiledProfile, omitted: readonly string[] = []): readonly { readonly token: Token; readonly index: number; readonly status: WordStatus; readonly swap?: LexemeSwap }[] => {
+const wordStatuses = (canonical: TaggedText, alignment: readonly AlignOp[], profile: CompiledProfile, omitted: readonly string[] = []): readonly WordOutcome[] => lineUp(canonical, alignment, profile, omitted).words;
+
+interface WordOutcome {
+  readonly token: Token;
+  readonly index: number;
+  readonly status: WordStatus;
+  readonly swap?: LexemeSwap;
+  /** The accepted answer has some of its units and not all: a word of several (Han), written in part. */
+  readonly partly?: true;
+}
+
+/** `wordStatuses`, with the units of the accepted answer (as `key` folds them) that are no word's of the canonical one. */
+const lineUp = (canonical: TaggedText, alignment: readonly AlignOp[], profile: CompiledProfile, omitted: readonly string[]): { readonly words: readonly WordOutcome[]; readonly others: readonly string[] } => {
   const key = (unit: string): string => {
     const folded = profile.fold(unit);
     return profile.marks?.strip(folded) ?? folded;
@@ -121,13 +133,14 @@ const wordStatuses = (canonical: TaggedText, alignment: readonly AlignOp[], prof
     const k = key(op.expected);
     byUnit.set(k, [...(byUnit.get(k) ?? []), op]);
   }
-  const out: { token: Token; index: number; status: WordStatus; swap?: LexemeSwap }[] = [];
+  const out: WordOutcome[] = [];
   for (const [index, token] of canonical.tokens.entries()) {
     if (token.kind !== "lexical" && token.kind !== "number") continue;
     const units = profile.units(profile.normalize(token.surface)).map(key);
     const labels = new Set<MissLabel>();
     let found = units.length > 0;
     let matched = true;
+    let some = false;
     let swap: LexemeSwap | undefined;
     // An optional word the accepted answer leaves out: none of its units there, each one it left out.
     if (found && units.every((u) => (byUnit.get(u)?.length ?? 0) === 0 && optional.has(u))) {
@@ -140,6 +153,7 @@ const wordStatuses = (canonical: TaggedText, alignment: readonly AlignOp[], prof
         found = false;
         break;
       }
+      some = true;
       if (op.op !== "match") matched = false;
       for (const l of op.labels ?? []) labels.add(l);
       if ((op.op === "match" || op.op === "substitute") && op.lexemes !== undefined) swap = op.lexemes;
@@ -156,9 +170,31 @@ const wordStatuses = (canonical: TaggedText, alignment: readonly AlignOp[], prof
             : labels.has("scope") && !labels.has("lexical") && swap !== undefined
               ? "scope"
               : "wrong";
-    out.push({ token, index, status, ...(swap !== undefined && { swap }) });
+    out.push({ token, index, status, ...(swap !== undefined && { swap }), ...(some && !found && { partly: true as const }) });
   }
-  return out;
+  return { words: out, others: [...byUnit].flatMap(([unit, ops]) => ops.map(() => unit)) };
+};
+
+/**
+ * Of the lexemes of a word (`token`) that the accepted answer's line does not write as the canonical one does,
+ * those the line does write (#592): all of them where nothing says otherwise (another spelling, apc l for el;
+ * another word). None where the line has no word of its own in its place (`others`: a pronoun dropped). Where it
+ * writes the word's base with some of its lexemes and none it does not have (mr आणले for आणलेस, its -स left
+ * unmarked), the base and those, by the reading that has the most of them.
+ */
+const writtenOf = (token: Token, others: readonly string[], spelled: ReadonlyMap<string, readonly LexemeForm[]> | undefined): readonly PartId[] => {
+  const ids = partIdsOf(token);
+  if (others.length === 0) return [];
+  const base = baseIdOf(token);
+  const has = new Set<PartId>(ids);
+  const readings = others
+    .flatMap((unit) => spelled?.get(unit) ?? [])
+    .filter((f) => f.lexeme === base && f.regularised !== true)
+    .map((f) => new Set<PartId>([f.lexeme, ...(f.merged ?? [])]))
+    .filter((written) => [...written].every((id) => has.has(id)));
+  if (readings.length === 0) return ids;
+  const best = readings.reduce((a, b) => (b.size > a.size ? b : a));
+  return ids.filter((id) => best.has(id));
 };
 
 /**
@@ -185,9 +221,10 @@ const swappedValues = (swap: LexemeSwap, lexemes: ReadonlyMap<string, BundleLexe
  * A word with no leftover has no spelling to miss: the letters typed are a spelling the norm never
  * uses there (ke for que), or a character that reads alike where the course writes no other (yue),
  * which counts against its correspondence alone (the grade's `correspondences`), and no card could
- * ask the word's spelling again.
+ * ask the word's spelling again. `spelled` (`spellingsIn`'s `lexemes`) says whose form each spelling is, for an
+ * accepted answer whose line leaves an ending out (`writtenOf`); without it such a word is credited whole.
  */
-export const creditOf = (ex: Exercise, outcome: Outcome, profiles: ReadonlyMap<string, CompiledProfile>, lexemes?: ReadonlyMap<string, BundleLexeme>): readonly PartCredit[] => {
+export const creditOf = (ex: Exercise, outcome: Outcome, profiles: ReadonlyMap<string, CompiledProfile>, lexemes?: ReadonlyMap<string, BundleLexeme>, spelled?: ReadonlyMap<string, readonly LexemeForm[]>): readonly PartCredit[] => {
   const right = isCorrect(outcome.verdict);
   const credit = (part: PartId, status: PartCredit["status"]): PartCredit => ({ part, skill: skillOf(ex.template, part), status: asksOf(ex.template, part) ? status : "given" });
   const asked = askedParts(ex);
@@ -213,16 +250,19 @@ export const creditOf = (ex: Exercise, outcome: Outcome, profiles: ReadonlyMap<s
       // The lexemes of the words the accepted answer leaves out: never typed, so neither right nor wrong,
       // unless a word it has carries them too. A gate's answer accepted on a line that does not write a word of
       // the sentence (chg's pronoun dropped, the copula left out: 0173's rulings of 2026-12-15) is no evidence of
-      // it either. Elsewhere such a word stays right: a line may spell it otherwise (apc l for el).
+      // it either. Elsewhere such a word is credited for what the line writes of it (`writtenOf`, #592): a line may
+      // only spell it otherwise (apc l for el).
       const absent = new Set<PartId>();
       const typed = new Set<PartId>();
       const unwritten = right && ex.template === "gate-produce";
-      for (const { token, status: was, swap } of wordStatuses(ex.canonical, outcome.alignment, profile, outcome.omitted)) {
+      const { words: lined, others } = lineUp(ex.canonical, outcome.alignment, profile, outcome.omitted ?? []);
+      for (const { token, status: was, swap, partly } of lined) {
         const status = unwritten && was === "wrong" ? "absent" : was;
         // The word's lexemes, those merged into its base too (ADR 0159).
         const ids = partIdsOf(token);
         const base = baseIdOf(token);
-        for (const id of ids) (status === "absent" ? absent : typed).add(id);
+        const written = new Set(status === "absent" ? [] : right && status === "wrong" && partly !== true ? writtenOf(token, others, spelled) : ids);
+        for (const id of ids) (written.has(id) ? typed : absent).add(id);
         if (status === "absent") continue;
         if (status === "right" || status === "spelling") {
           for (const id of ids) mark(id, "right");
