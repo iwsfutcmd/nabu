@@ -494,8 +494,9 @@ const gatedAnswer = (d: Draft, e: AnswerSubmitted, correct: boolean): void => {
   const { item } = e.exercise;
   const gate = e.exercise.gate;
   if (gate === undefined) return;
-  // A gate asked in placement (ADR 0185): a pass counts as any pass, for its target and what else its sentence tests;
-  // nothing else is kept of it. It never showed its answer, so its sentence stays fresh; a miss only places nothing.
+  // A gate a placement logged before 2026-12-23 (ADR 0185; since then placement's gates count as any gate, #602): a pass
+  // counts, for its target and what else its sentence tests; nothing else is kept. Those tests asked sentences without
+  // minding what the pool had left, so their logs keep the rule they were taken under.
   if (gate.placement === true) {
     if (!correct) return;
     const unwritten = new Set(e.outcome.gate?.alsoUnwritten ?? []);
@@ -538,7 +539,7 @@ const skipped = (d: Draft, e: ExerciseSkipped): void => {
   const { template, parts } = e.exercise;
   // A gate skipped reveals nothing (ADR 0173 §2): what it tests waits as after a miss; no memory takes it.
   const gate = e.exercise.gate;
-  // A gate skipped in placement (ADR 0185) places nothing and waits for nothing.
+  // A gate skipped in a placement logged before 2026-12-23 waits for nothing.
   if (gate?.placement === true) return;
   if (gate !== undefined) {
     const sentence = (d.gateSentences[e.exercise.item] ??= {});

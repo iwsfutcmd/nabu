@@ -223,8 +223,8 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
   seeds what the placed nodes introduce (`seeded`, `placedParts`), with ease only what its right answers wrote
   (`evidenced`). It is adaptive (a block per unit, its probes covering what the unit introduces, gallop then bisect,
   skipped units confirmed by evidence or a check, then node steps); `placement: {production: typed}` types production.
-  A unit's gate sentences probe first (ADR 0185: once, no hint, `gate.placement`); a pass there is a gate pass, and
-  nothing else of it is kept (its sentence stays fresh, a miss waits for nothing).
+  A unit's gate sentences probe first (ADR 0185: once, no hint); their answers count as any gate's, so the test takes
+  only sentences new to the learner that the pool can spare (`takeGate`). `gate.placement` marks old logs only.
   The test is data and `runTest` pure. test/placement-simulation.test.ts measures it on simulated learners: every track
   meets #277's bounds (`BOUNDS`, properties, never pinned numbers; `UNMET` excuses with a reason, #404);
   NABU_PLACEMENT_REPORT=<file> writes the numbers.

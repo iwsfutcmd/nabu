@@ -5544,7 +5544,7 @@ export interface ExerciseRef {
      */
     readonly also?: readonly string[];
     /**
-     * Asked in a placement test (ADR 0185, the owner's rulings of 2026-12-20 on #283): a pass counts as any gate pass does; its sentence is not seen or used up, and a miss neither waits nor bumps. Absent on a gate a session offered.
+     * Only on gates a placement test logged before 2026-12-23 (ADR 0185): a pass counts as any gate pass does; its sentence is not seen or used up, and a miss neither waits nor bumps. No longer written: a gate asked in placement counts as any other (#602).
      */
     readonly placement?: true;
   };
