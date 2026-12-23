@@ -101,9 +101,10 @@ consistentReadings: true
 wordParts: true
 # Sentences composed by the rules (ADR 0171): a subject swapped, its verb or predicate made again.
 composed: true
-# Words whose lexeme the composer also puts another in place of (ADR 0171 amendment): nouns, one each.
+# Words whose lexeme the composer also puts another in place of (ADR 0171 amendment): nouns and names, one each. A
+# person's name and a noun standing as one take each other's place (`bare`, #588); no other name is swapped.
 lexicalSwaps:
-  pos: [NOUN]
+  pos: [NOUN, PROPN]
   each: 1
 units:
 - units/u01-que-bola.yaml

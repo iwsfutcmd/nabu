@@ -10,6 +10,8 @@
   that breaks its grammar and marks one that breaks only its sense (`absurd`, shipped with a note)
 - Amendment of 2026-12-22 (Proposed, issue #560): lines with a preposition compose in es and apc; what the composer
   passes over is reported (at the end)
+- Amendment of 2026-12-23 (Proposed, issue #588): a noun that nothing determines is swapped only within its class
+  (at the end)
 - Date: 2026-12-08
 - The owner asked for recombination: cards on sentences no one wrote, made by the rules, "chg first". Their rulings
   (2026-12-03 to 2026-12-08): glosses stand in for a composed sentence's English; an absurd but grammatical sentence
@@ -224,3 +226,35 @@ Reading the new sentences showed five ways a line with a preposition went wrong,
 
 A lexeme written as a word of its own brings what it `realises` (Arabizi *el* its Definite=Def), and an agreeing word has
 a value that a word of its own brings (*el bet el kbir*).
+
+## Amendment: a noun with nothing that determines it (2026-12-23; Proposed)
+
+Spanish writes *Abuela tendrá regalos* with no article, and *Mata tendrá regalos* is no Spanish. The composer put any
+noun of the same gender in either (#588): of the 336 or so es lines with a bare noun put in a bare noun's place, about 250
+were ungrammatical by one reading of them all. The owner (2026-12-23) read family words as a grammatical subclass that
+does without an article, and asked for the logical class if it has other members, names perhaps.
+
+It does. In the course's lines *abuela, abuelo, mami* and *papi* stand bare where a person's name does; *tía* only before
+a name, *primo, asere, señora* only as an address, *hermano, hijo, nieto* never. So the class is not kin: it is the words
+that refer by themselves, as a person's name does. Other nouns stand bare as something else: a substance (*quiero
+café*), a language (*hablo español*), a day (*hoy es lunes*).
+
+- A part of speech in language.yaml's `phrase` may state **`bare`**: `where`, the values that call for a determiner (es
+  Number=Sing); `determined`, what determines a word (a dependent by `rel`, with the values of `has`, and not of the
+  class `notSemantic`: es's determiners but *mucho*, which only says how much, and *al*, *del*, which hold the article);
+  `stands`, the semantic classes (ADR 0186) whose words stand without it; `beside`, the parts of speech a word right
+  beside it may be one name with (*abuela Cachita*, *tía Marisol*, *don Pepe*).
+- Core `putsAt` gives a bare word only a lexeme of a class of `stands` that both are of, whatever that lexeme's part of
+  speech: *Abuela* gives *Mami* and *Marisol*, *Daniel* gives *Yasiel* and *Abuelo*. A word of no class takes none, so
+  an address (*señora*), a predicate noun (*era mecánico*) and a set phrase (*tener hambre, en avión*) are left alone,
+  and so is a place's or a month's name. Beside a name nothing says which words are one name, so nothing is swapped.
+- A determined word is swapped as before (*mi abuela, mi mata*). A determiner that states no head still counts, where
+  only words that agree with the noun stand between.
+- Between a noun and a name the word's lexemes follow the part of speech's `default`: a name is singular with no lexeme.
+- Unlike `expects` (ADR 0186), which only marks what makes little sense, `stands` refuses: it is grammar.
+- es lists `PROPN` in `lexicalSwaps`, so a person's name is swapped too. A language that states no `bare` composes as
+  before: every other course's composed sentences are unchanged. bar has the same trouble (*Trink Kind!*, *Mir essn
+  Familie*) and states nothing yet.
+
+Every class and mark is REVIEW. No Spanish grammar is in the reference library, so no page is cited: the marks rest on
+the course's own lines. Vectors: conformance/realise-es-phrases.json `phrase-puts/…`.

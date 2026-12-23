@@ -54,7 +54,7 @@ PHRASE_OPS = frozenset(
 #: The mechanisms a phrase role's `on` may state (language.yaml `phrase`).
 MECHANISMS = ("agrees", "as", "brings", "drop", "listed", "marks", "marksOnly", "unmarked")
 #: The mechanisms a phrase role states beside `on`.
-ROLE_MECHANISMS = ("binding", "clause", "realises")
+ROLE_MECHANISMS = ("bare", "binding", "clause", "realises")
 
 
 def phrase_vectors(lang: str, root: Path = REPO / "conformance") -> int:

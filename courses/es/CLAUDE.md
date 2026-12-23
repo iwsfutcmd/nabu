@@ -44,6 +44,9 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lex
   Sing. A reflexive nos, me, te or se beside its subject states `expl:pv` onto its verb, so the line is not composed
   (a swap would leave the pronoun behind: ellos me levantan). A conjunction before a subject set against the one before it states `cc` onto that pronoun (y ella
   construyó una familia), which is then never left out. `nabu compose ../courses/es` ends with the lines passed over.
+- Bare nouns (#588, REVIEW): a singular noun with no determiner is swapped only for one of its semantic class (`name`,
+  `mass`, `language`, `weekday`; language.yaml `bare`). A new person's name takes `semantic: [name]`, a new substance
+  `[mass]`; a noun bare only in a set phrase or as an address (hambre, señora, tía) takes none.
 
 ## Gates (#50, 2026-12-19)
 - Both tracks' gate pools (`gate: true`, author llm:claude@es-gates-v1) were built by `nabu gates build` from specs in

@@ -1,0 +1,22 @@
+# Which singular nouns stand with nothing that determines them (ADR 0171, amendment of 2026-12-23): a name and a noun
+# standing as one, a substance.
+id: es
+license: CC-BY-SA-4.0
+provenance: {author: 'human:fixture', status: draft}
+dimensions:
+  NOUN: [Number]
+semanticClasses:
+  name: {gloss: {en: refers by itself}}
+  mass: {gloss: {en: a substance}}
+  amount: {gloss: {en: says how much}}
+phrase:
+  NOUN:
+    'on': {rel: nsubj, pos: [VERB], marks: {Number: Number}}
+    bare:
+      where: {Number: Sing}
+      determined: [{rel: det, notSemantic: amount}, {rel: case, has: {Number: Sing}}]
+      stands: [name, mass]
+      beside: [PROPN]
+  PROPN:
+    'on': {rel: nsubj, pos: [VERB], marks: {Number: Number}}
+    bare: {stands: [name], beside: [NOUN, PROPN]}

@@ -651,6 +651,10 @@ export type Branch1 = string;
  */
 export type Context = string | readonly string[];
 /**
+ * A word's lexical features as Universal Dependencies spells them, feature name to value (ADR 0132): NounType Clf for a classifier, PronType Dem, PartType Mod. Inflection is not here: it is the token's form signature. A word question offers only words with the answer's features, exactly.
+ */
+export type UdFeatures17 = Readonly<Record<string, string>>;
+/**
  * A well-formed BCP 47 language tag in canonical case (language lowercase, Script titlecase, REGION uppercase). Extlangs and grandfathered tags are not accepted; use their canonical replacements.
  */
 export type LangTag2 = string & { readonly __brand: "LangTag" };
@@ -1230,6 +1234,7 @@ export interface NabuSchemaIndex {
   readonly FeatureLabel: FeatureLabel;
   readonly NamedRule: NamedRule;
   readonly PhraseRole: PhraseRole;
+  readonly Bare: Bare;
   readonly LexicalClass: LexicalClass;
   readonly LearnerEvent: LearnerEvent;
   readonly ExerciseRef: ExerciseRef;
@@ -4138,7 +4143,7 @@ export interface Lexeme {
    */
   readonly enclitic?: true;
   /**
-   * The semantic classes it belongs to (ADR 0186: person, animal, food, drink, place, time, weather...), from its language's `semanticClasses`; REVIEW. A head's frame says which classes make sense in each of its slots (`expects`); a composed sentence that puts a noun outside them is marked absurd, never refused.
+   * The semantic classes it belongs to (ADR 0186: person, animal, food, drink, place, time, weather...), from its language's `semanticClasses`; REVIEW. A head's frame says which classes make sense in each of its slots (`expects`); a composed sentence that puts a noun outside them is marked absurd, never refused. A part of speech's `bare` (language.yaml `phrase`) says which classes stand with nothing that determines them.
    *
    * @minItems 1
    */
@@ -5246,12 +5251,44 @@ export interface PhraseRole {
   readonly binding?: {
     readonly reflexive: UdFeatures1;
   };
+  readonly bare?: Bare;
   /**
    * What a reviewer should know, by support language.
    */
   readonly notes?: {
     readonly [k: string]: string;
   };
+}
+/**
+ * Which words of a part of speech may stand with nothing that determines them (ADR 0171, amendment of 2026-12-23; REVIEW). Most Spanish nouns need a determiner in the singular; a few classes do without, each for its own reason: one that refers by itself, as a person's name does (abuela, Daniel), a mass (café). Read by core `putsAt`: a bare word is given only a lexeme of a class of `stands` that it is of too, whatever that lexeme's part of speech (abuela, Marisol), and none where it is of none. A word that is determined is swapped as any other. A part of speech stating no `bare` stands bare freely.
+ *
+ * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
+ * via the `definition` "Bare".
+ */
+export interface Bare {
+  readonly where?: UdFeatures17;
+  /**
+   * What determines it: a word that depends on it by `rel`, with the values of `has` where stated (es al and del, prepositions that hold the article: `case` with a Number of its own), and not of the semantic class `notSemantic` (es mucho says how much, and leaves the noun as bare as it was: mucho café, never mucho sillón). A word before it that states no head counts too where its part of speech merges by `rel` and only words that agree with it stand between. Unstated, nothing does: a name is bare whatever stands beside it.
+   *
+   * @minItems 1
+   */
+  readonly determined?: readonly {
+    readonly rel: UdRelation;
+    readonly has?: UdFeatures1;
+    readonly notSemantic?: Slug;
+  }[];
+  /**
+   * The semantic classes whose words stand bare (language.yaml `semanticClasses`).
+   *
+   * @minItems 1
+   */
+  readonly stands: readonly Slug[];
+  /**
+   * Parts of speech whose words, directly beside it, may be one name with it (abuela Cachita, tía Marisol, don Pepe): a bare word there is given no other, since the words do not say which they are.
+   *
+   * @minItems 1
+   */
+  readonly beside?: readonly PartOfSpeech[];
 }
 /**
  * A generated lookup table an orthography profile refers to by id (profiles/tables/<id>.json): orthographic variant groups, character readings for the IME-homophone typo model, or a character set for script-mismatch detection.

@@ -459,7 +459,7 @@ def candidates(
     item: str,
     n: int,
     base: str,
-    pos: str,
+    pos: Collection[str],
     lexicon: BundleLexicon,
     known: Collection[str],
     hosts: Collection[Collection[str]] = (),
@@ -473,7 +473,7 @@ def candidates(
     out = [
         str(x.id)
         for x in lexicon.lexemes
-        if str(x.pos) == pos
+        if str(x.pos) in pos
         and str(x.id) != base
         and str(x.id) in known
         and not x.closed
@@ -700,6 +700,11 @@ def compose(
         for a in attested & on:
             if base_of is not None:
                 hosts_of[a].add(_id(base_of))
+    bare_pos = {
+        str(getattr(p, "value", p))
+        for p, role in (report.lang.declared.phrase or {}).items()
+        if role.bare is not None
+    }
     # Tried per word: enough that `each` survive what the merge refuses.
     tried = 4 * each
     asks: list[tuple[FormHeads, int, dict[str, Any]]] = []
@@ -729,7 +734,14 @@ def compose(
                 for x in w["lexemes"]
                 if _id(str(x["lexeme"])) in hosts_of
             ]
-            tries = candidates(f.item, n, base, pos, lexicon, known, carried)[:tried]
+            # A word of a part of speech that states which of its words stand bare may take one of
+            # another (es Abuela, Marisol), and only core knows whether it is bare: every candidate
+            # is offered, and core tries the first `tried` that may stand there.
+            tries = candidates(
+                f.item, n, base, swap_pos if pos in bare_pos else {pos}, lexicon, known, carried
+            )
+            if pos not in bare_pos:
+                tries = tries[:tried]
             if tries:
                 ask = {
                     "op": "phrase-puts",
@@ -737,6 +749,7 @@ def compose(
                     "words": words,
                     "n": n,
                     "lexemes": tries,
+                    "tries": tried,
                     "spellings": False,
                 }
                 asks.append((f, n, ask))

@@ -2365,6 +2365,54 @@ class Binding(BaseModel):
     reflexive: UdFeatures
 
 
+class DeterminedItem(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    rel: UdRelation
+    has: UdFeatures | None = None
+    notSemantic: Slug | None = None
+
+
+class Bare(BaseModel):
+    """
+    Which words of a part of speech may stand with nothing that determines them (ADR 0171, amendment of 2026-12-23; REVIEW). Most Spanish nouns need a determiner in the singular; a few classes do without, each for its own reason: one that refers by itself, as a person's name does (abuela, Daniel), a mass (café). Read by core `putsAt`: a bare word is given only a lexeme of a class of `stands` that it is of too, whatever that lexeme's part of speech (abuela, Marisol), and none where it is of none. A word that is determined is swapped as any other. A part of speech stating no `bare` stands bare freely.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    where: Annotated[
+        UdFeatures | None,
+        Field(
+            description="The values a word has that needs a determiner (es Number=Sing: a plural stands bare freely). Unstated, any word."
+        ),
+    ] = None
+    determined: Annotated[
+        list[DeterminedItem] | None,
+        Field(
+            description="What determines it: a word that depends on it by `rel`, with the values of `has` where stated (es al and del, prepositions that hold the article: `case` with a Number of its own), and not of the semantic class `notSemantic` (es mucho says how much, and leaves the noun as bare as it was: mucho café, never mucho sillón). A word before it that states no head counts too where its part of speech merges by `rel` and only words that agree with it stand between. Unstated, nothing does: a name is bare whatever stands beside it.",
+            min_length=1,
+        ),
+    ] = None
+    stands: Annotated[
+        list[Slug],
+        Field(
+            description="The semantic classes whose words stand bare (language.yaml `semanticClasses`).",
+            min_length=1,
+        ),
+    ]
+    beside: Annotated[
+        list[PartOfSpeech] | None,
+        Field(
+            description="Parts of speech whose words, directly beside it, may be one name with it (abuela Cachita, tía Marisol, don Pepe): a bare word there is given no other, since the words do not say which they are.",
+            min_length=1,
+        ),
+    ] = None
+
+
 class LexicalClass(BaseModel):
     """
     One class: a lexical feature a rule reads and no form gives (Spanish e-ie; the -go verbs).
@@ -7967,6 +8015,7 @@ class PhraseRole(BaseModel):
             description="A pronoun of it is free in its clause (`clause`): where its clause's subject is its referent, the reflexive stands, a word with `reflexive`'s values (chg öz, Reflex=Yes). Read by core `swapsAt`: a subject swap that would make a personal pronoun of its clause the subject's referent is not made. Unstated, every personal pronoun of the phrase counts and the reflexive is UD Reflex=Yes."
         ),
     ] = None
+    bare: Bare | None = None
     notes: Annotated[
         dict[str, NotesAdditionalProperty] | None,
         Field(description="What a reviewer should know, by support language.", min_length=1),
@@ -8137,7 +8186,7 @@ class Lexeme(BaseModel):
     semantic: Annotated[
         list[Slug] | None,
         Field(
-            description="The semantic classes it belongs to (ADR 0186: person, animal, food, drink, place, time, weather...), from its language's `semanticClasses`; REVIEW. A head's frame says which classes make sense in each of its slots (`expects`); a composed sentence that puts a noun outside them is marked absurd, never refused.",
+            description="The semantic classes it belongs to (ADR 0186: person, animal, food, drink, place, time, weather...), from its language's `semanticClasses`; REVIEW. A head's frame says which classes make sense in each of its slots (`expects`); a composed sentence that puts a noun outside them is marked absurd, never refused. A part of speech's `bare` (language.yaml `phrase`) says which classes stand with nothing that determines them.",
             min_length=1,
         ),
     ] = None

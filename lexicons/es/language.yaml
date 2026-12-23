@@ -113,6 +113,14 @@ phrase:
         pos: [AUX]
         semantic: group
     realises: {Person: '3'}
+    # REVIEW (#588; the owner, 2026-12-23): a singular noun needs a determiner, but for these classes. What determines
+    # it: a determiner (but mucho, which only says how much: mucho café), or al and del, which hold the article. The rest that stand bare (de niño, en avión, tener
+    # hambre, an address) are set phrases or their own constructions, so no other noun is put there.
+    bare:
+      where: {Number: Sing}
+      determined: [{rel: det, notSemantic: amount}, {rel: case, has: {Number: Sing}}]
+      stands: [name, mass, language, weekday]
+      beside: [PROPN]
     notes: {en: 'A noun heads a third person''s phrase: as a subject its verb takes the third person and its number (el niño juega, los niños juegan). It stands before or after its verb, so its side is not stated. A noun said of the subject after ser or estar takes its number (nosotros somos hermanos), unless it names a group (semantic class `group`: somos familia; the owner on #453, 2026-12-20; REVIEW); a subject swapped remakes it (#318). Stated on its token (`xcomp` of the copula: a departure from UD, which makes the noun the head and ser its `cop`, as the phrase makes ser its subject''s head), and so far only where a pronoun subject says who (a sentence the composer swaps); its gender is its own.'}
   PROPN:
     'on':
@@ -121,6 +129,7 @@ phrase:
       marks: {Person: Person, Number: Number}
     realises: {Person: '3'}
     default: {Number: Sing}
+    bare: {stands: [name], beside: [NOUN, PROPN]}  # REVIEW (#588): a person's name; a place's or a month's is of no class, so never swapped
     notes: {en: 'A name, as a noun: Yunior trabaja.'}
   DET:
     'on':
@@ -241,6 +250,14 @@ labels:
 # marked: in the course it is a partner, a person (ustedes son mis parejas). Each noun marked is REVIEW.
 semanticClasses:
   group: {gloss: {en: 'a group noun: said of several, it keeps its own number (somos familia, never somos familias)'}}
+  # Which nouns stand with no determiner, and as what (`bare`, #588; the owner, 2026-12-23). Read off the course's own lines:
+  # abuela, abuelo, mami and papi stand as a name does; tía only before a name, primo, asere, mi'jo and señora only as an
+  # address, hermano, hijo and nieto never, so none of those is marked. No Spanish grammar is in the reference library.
+  name: {gloss: {en: 'refers by itself, as a person''s name does: no article as a subject, or after a preposition (Abuela tiene calor, visita a Daniel)'}}
+  mass: {gloss: {en: 'a substance, not counted: no article where no one amount is meant (quiero café, arroz con leche)'}}
+  language: {gloss: {en: 'a language: no article after hablar or en (hablo español, en inglés)'}}
+  amount: {gloss: {en: 'says how much, not which: a singular noun after it is still a substance (mucho café, never mucho sillón)'}}
+  weekday: {gloss: {en: 'a day of the week: no article after ser or de (hoy es lunes, de lunes a viernes)'}}
 # Classes: lexical features the allomorphs and rewrites read and no form gives (ADR 0145). Every one is REVIEW. Spanish's verbs
 # are -ar, -er or -ir by their infinitive's ending, which the rules read off the form: that is no class.
 classes:

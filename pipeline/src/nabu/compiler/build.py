@@ -2843,6 +2843,16 @@ def _lexicon(ctx: Ctx, course: CourseSource, doc: Doc) -> None:
             f"declaration of {declared.id}",
             lang.doc.loc("language"),
         )
+    # The classes whose words stand bare (`bare.stands`): each one the language states.
+    for role_pos, role in (declared.phrase or {}).items():
+        for name in role.bare.stands if role.bare is not None else []:
+            if str(name) not in (declared.semanticClasses or {}):
+                diags.report(
+                    "lexicon.undeclared",
+                    f"phrase {getattr(role_pos, 'value', role_pos)}: {name} is no semantic class "
+                    "the language states",
+                    lang.doc.loc("language"),
+                )
     # What a word is made of (ADR 0163, 0170): every lexeme of its tuple a lexeme of this lexicon.
     for entry in lang.lexicon.lexemes:
         ident = str(entry.id)

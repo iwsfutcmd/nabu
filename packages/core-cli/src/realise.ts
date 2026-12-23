@@ -176,12 +176,14 @@ export const REALISE_OPS: Readonly<Record<string, (args: Args) => unknown>> = {
     if (typeof a["n"] !== "number") throw new Error('"n" must be a word\'s n');
     return swapsAt(languageOf(a), phraseWords(a), a["n"], options(a));
   },
-  /** Each of `lexemes` put in word `n`'s base's place where it has the base's part of speech and values of its own and another meaning (a lexical swap: `words` with their relations, as realise-phrase's), with the phrase the merge then makes. */
+  /** Each of `lexemes` put in word `n`'s base's place where it has the base's part of speech and values of its own and another meaning, or a bare word's class (a lexical swap: `words` with their relations, as realise-phrase's; at most the first `tries` that may stand there), with the phrase the merge then makes. */
   "phrase-puts": (a) => {
     if (typeof a["n"] !== "number") throw new Error('"n" must be a word\'s n');
     const lexemes = a["lexemes"];
     if (!Array.isArray(lexemes) || !lexemes.every((l): l is string => typeof l === "string")) throw new Error('"lexemes" must be an array of lexeme ids');
-    return putsAt(languageOf(a), phraseWords(a), a["n"], lexemes, options(a));
+    const tries = a["tries"];
+    if (tries !== undefined && typeof tries !== "number") throw new Error('"tries" must be a number');
+    return putsAt(languageOf(a), phraseWords(a), a["n"], lexemes, options(a), tries);
   },
   /** Every other way the phrase may be said by its hosts' `drop` and `unmarked` (and a lexeme of the same grammar and meaning; with `open: true`, each value of one a word leaves open that its host marks: a composed sentence's), each as the merge makes it (`words` with their relations). */
   "phrase-variants": (a) => {

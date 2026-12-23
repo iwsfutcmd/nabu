@@ -10,7 +10,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import type { LanguageDeclaration, Lexicon, OrthographyProfile } from "@nabu/schema";
 import { parse } from "yaml";
-import { compileLanguage, compileSpeller, findHeads, phraseVariants, realisePhrase, spell, swapsAt, type PhraseRealisedWord, type PhraseWord } from "../src/lexicon/index.ts";
+import { compileLanguage, compileSpeller, findHeads, phraseVariants, putsAt, realisePhrase, spell, swapsAt, type PhraseRealisedWord, type PhraseWord } from "../src/lexicon/index.ts";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
 const declared = parse(readFileSync(`${ROOT}/lexicons/es/language.yaml`, "utf8")) as LanguageDeclaration;
@@ -276,13 +276,55 @@ for (const [id, spec, why] of SWAPS) {
   out += `| ${self}: ${why} | ${text} |\n`;
 }
 
+out += `
+## Another noun in a noun's place
+
+A composed sentence may put another noun in a noun's place (core \`putsAt\`, ADR 0171 amendment). Most singular nouns need a
+determiner, so what stands in the place of a noun without one is held to its class (\`bare\`, #588; the owner, 2026-12-23;
+REVIEW). A noun that refers by itself, as a person's name does (class \`name\`: abuela, abuelo, mami, papi), takes another
+such noun or a person's name, and a name takes either; a substance (\`mass\`) takes another substance; a language or a
+day another. A bare noun of no class (de niño, tener hambre, hermano as an address) takes none, nor does a place's name,
+nor a noun or name right beside a name, which may be one with it (abuela Cachita, tía Marisol, don Pepe). A noun with a
+determiner (but mucho, which says only how much), or after al or del, takes any noun of its gender. A name is singular with no lexeme, so one put in for
+abuela loses its singular, and abuela put in for a name gains it.
+
+| phrase | offered | the puts |
+|---|---|---|
+`;
+const PUTS = [
+  ["abuela-subject", "*abuela,sg *tener,fut,3sg *regalo,pl", 1, ["mata", "mami", "marisol", "hermano", "habana"], "bare, as a name: another such noun or a person's name, never mata or Havana"],
+  ["abuela-object", "*visitar,pres,3sg a>3:case *abuela,sg", 3, ["cerveza", "marisol"], "after a preposition, the same"],
+  ["mi-abuela", "*mi,fem,sg>2:det *abuela,sg *cocinar,pres,3sg", 2, ["mata", "marisol"], "with a determiner: any noun, no name"],
+  ["la-abuela-unstated", "*el,fem,sg *abuela,sg *cocinar,pres,3sg", 2, ["mata", "marisol"], "a determiner that states no head counts"],
+  ["del-abuelo", "de>3:case *el,fem,sg>3:det *casa,sg del>5:case *abuelo,sg", 5, ["carro", "libro", "daniel"], "del holds the article"],
+  ["name", "daniel *hablar,pres,3sg *inglés,sg", 1, ["yasiel", "abuelo", "libro", "miami"], "a name: another, or a noun standing as one"],
+  ["place", "*vivir,pres,3sg en>3:case miami", 3, ["daniel", "hialeah", "abuelo"], "a place's name is of no class: not swapped"],
+  ["title", "*abuelo,sg pepe *tener,pret,3sg *suerte,sg", 1, ["papi", "daniel"], "beside a name: not swapped"],
+  ["titled", "*tío,fem,sg marisol *venir,pres,3sg", 2, ["lili", "abuela"], "a name after a title: not swapped"],
+  ["mass", "tú *tomar,pres,2sg *café,sg con>5:case *leche,sg", 3, ["sillón", "arroz", "papi"], "a substance: another substance"],
+  ["mucho", "*mucho,masc,sg>2:det *café,sg", 2, ["sillón", "arroz"], "mucho says how much, not which: still a substance"],
+  ["mass-plural", "*comprar,pret,3sg *regalo,pl", 2, ["libro"], "a bare plural: any noun"],
+  ["set", "*tener,pres,3sg *hambre,sg", 2, ["agua", "casa"], "of no class: not swapped"],
+  ["language", "*hablar,pres,1sg *español,sg", 2, ["libro", "inglés"], "a language: another"],
+] as const;
+for (const [id, spec, n, offered, why] of PUTS) {
+  const words = parsePhrase(spec);
+  const lexemes = offered.map((o) => `lexeme:${o}`);
+  const r = putsAt(lang.value, words, n, lexemes, { spellings: false });
+  const shown = r.ok ? r.value.map((x) => ({ lexeme: x.lexeme, words: x.words.map((w) => ({ n: w.n, lexemes: w.lexemes, added: w.added, removed: w.removed, realisation: { form: w.realisation.form } })) })) : [];
+  vectors.push({ id: `phrase-puts/es/${id}`, op: "phrase-puts", args: { lang: "es", words, n, lexemes, spellings: false }, expected: r.ok ? { ok: true, value: shown } : { ok: false, error: r.error }, note: `${spec}: ${why}.` });
+  const text = !r.ok ? `✗ ${r.error.kind}` : r.value.length === 0 ? "none" : r.value.map((x) => spelled(x.words)).join("<br>");
+  const made = realisePhrase(lang.value, words);
+  out += `| ${made.ok ? spelled(made.value) : "✗"}, word ${String(n)}: ${why} | ${offered.map((o) => `\`${o}\``).join(", ")} | ${text} |\n`;
+}
+
 writeFileSync(`${ROOT}/docs/rules/es-phrases.md`, out);
 writeFileSync(
   `${ROOT}/conformance/realise-es-phrases.json`,
   `${JSON.stringify(
     {
       $comment:
-        "Cuban Spanish subjects marking their person and number on their verb, determiners and adjectives agreeing with their noun (merging across words: `marks`, `agrees`), a noun or adjective said of the subject taking its number unless it is a group noun (`notSemantic`), heads found by the merge (`find-heads`), and a pronoun subject left out, never one with words of its own (`phrase-variants`, `drop`), and a subject swapped, never for a clitic, remaking what is said of it (`phrase-swaps`); docs/rules/es-phrases.md, written with these by packages/core/scripts/es-phrases.ts. Every form is REVIEW.",
+        "Cuban Spanish subjects marking their person and number on their verb, determiners and adjectives agreeing with their noun (merging across words: `marks`, `agrees`), a noun or adjective said of the subject taking its number unless it is a group noun (`notSemantic`), heads found by the merge (`find-heads`), and a pronoun subject left out, never one with words of its own (`phrase-variants`, `drop`), and a subject swapped, never for a clitic, remaking what is said of it (`phrase-swaps`), and another noun in a noun's place, one that nothing determines only within its class (`phrase-puts`, `bare`); docs/rules/es-phrases.md, written with these by packages/core/scripts/es-phrases.ts. Every form is REVIEW.",
       vectors,
     },
     null,

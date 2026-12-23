@@ -145,7 +145,7 @@
           "const": true
         },
         "semantic": {
-          "description": "The semantic classes it belongs to (ADR 0186: person, animal, food, drink, place, time, weather...), from its language's `semanticClasses`; REVIEW. A head's frame says which classes make sense in each of its slots (`expects`); a composed sentence that puts a noun outside them is marked absurd, never refused.",
+          "description": "The semantic classes it belongs to (ADR 0186: person, animal, food, drink, place, time, weather...), from its language's `semanticClasses`; REVIEW. A head's frame says which classes make sense in each of its slots (`expects`); a composed sentence that puts a noun outside them is marked absurd, never refused. A part of speech's `bare` (language.yaml `phrase`) says which classes stand with nothing that determines them.",
           "type": "array",
           "minItems": 1,
           "uniqueItems": true,

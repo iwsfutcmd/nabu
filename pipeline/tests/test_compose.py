@@ -197,16 +197,39 @@ def test_candidates_are_taught_open_and_in_a_fixed_order(core_cli: CoreCli) -> N
     assert compiled is not None
     nouns = {str(x.id) for x in compiled.lexicon.lexemes if str(x.pos) == "NOUN"}
     known = sorted(nouns)[:40]
-    got = candidates("s.x", 2, known[0], "NOUN", compiled.lexicon, known)
+    got = candidates("s.x", 2, known[0], {"NOUN"}, compiled.lexicon, known)
     assert known[0] not in got and set(got) <= set(known[1:])
-    assert got == candidates("s.x", 2, known[0], "NOUN", compiled.lexicon, list(reversed(known)))
+    assert got == candidates("s.x", 2, known[0], {"NOUN"}, compiled.lexicon, list(reversed(known)))
     # Another sentence or word tries them in another order.
-    assert got != candidates("s.y", 2, known[0], "NOUN", compiled.lexicon, known)
+    assert got != candidates("s.y", 2, known[0], {"NOUN"}, compiled.lexicon, known)
     # A word with a bound lexeme whose hosts must be attested (chg's ezafe) takes only its hosts.
     hosts = {known[3], known[5], "lexeme:not-taught"}
-    assert candidates("s.x", 2, known[0], "NOUN", compiled.lexicon, known, [hosts]) == [
+    assert candidates("s.x", 2, known[0], {"NOUN"}, compiled.lexicon, known, [hosts]) == [
         x for x in got if x in hosts
     ]
+
+
+def test_a_name_and_a_noun_standing_as_one_take_each_other_s_place(core_cli: CoreCli) -> None:
+    """#588: es Abuela, with no article, gives Mami or Marisol, never a noun that needs one; a
+    name gives it back; and a name is only ever swapped within its class."""
+    _diags, compiled = compiled_course(core_cli, "es")
+    assert compiled is not None
+    source = yamlio.load((ROOT / "lexicons/es/lexemes.yaml").read_text(encoding="utf-8"))
+    entries = {x["id"]: x for x in source["lexemes"]}
+
+    def named(ident: object) -> bool:
+        return "name" in (entries[str(ident)].get("semantic") or [])
+
+    swaps = [
+        (str(c.swap.replaced), str(c.swap.lexeme))
+        for u in compiled.units
+        for c in u.composed or []
+        if c.swap.kind == "lexical"
+    ]
+    propn = {i for i, e in entries.items() if e.get("pos") == "PROPN"}
+    crossed = [(a, b) for a, b in swaps if (a in propn) != (b in propn)]
+    assert any(a in propn for a, _ in crossed) and any(b in propn for _, b in crossed)
+    assert all(named(a) and named(b) for a, b in swaps if a in propn or b in propn)
 
 
 def test_an_ezafe_takes_only_a_noun_the_course_writes_with_it(core_cli: CoreCli) -> None:

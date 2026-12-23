@@ -200,3 +200,31 @@ A value a token chose is kept only where the new lexeme `chooses` it too (#478):
 | <bdi lang="es-Latn-CU">yo soy mi familia</bdi>: a group noun keeps its own number | <bdi lang="es-Latn-CU">ellos son mi familia</bdi><br><bdi lang="es-Latn-CU">nosotros somos mi familia</bdi><br><bdi lang="es-Latn-CU">tú eres mi familia</bdi><br><bdi lang="es-Latn-CU">usted es mi familia</bdi><br><bdi lang="es-Latn-CU">ustedes son mi familia</bdi><br><bdi lang="es-Latn-CU">él es mi familia</bdi> |
 | <bdi lang="es-Latn-CU">nosotros somos hermanos</bdi>: a value the token chose of what its lexeme has is not the new one's (#478) | <bdi lang="es-Latn-CU">ellos son hermanos</bdi><br><bdi lang="es-Latn-CU">tú eres hermano</bdi><br><bdi lang="es-Latn-CU">usted es hermano</bdi><br><bdi lang="es-Latn-CU">ustedes son hermanos</bdi><br><bdi lang="es-Latn-CU">yo soy hermano</bdi><br><bdi lang="es-Latn-CU">él es hermano</bdi> |
 | <bdi lang="es-Latn-CU">nosotros comíamos</bdi>: the imperfect: yo, él and usted take sg.verb (comía) | <bdi lang="es-Latn-CU">ellos comían</bdi><br><bdi lang="es-Latn-CU">tú comías</bdi><br><bdi lang="es-Latn-CU">usted comía</bdi><br><bdi lang="es-Latn-CU">ustedes comían</bdi><br><bdi lang="es-Latn-CU">yo comía</bdi><br><bdi lang="es-Latn-CU">él comía</bdi> |
+
+## Another noun in a noun's place
+
+A composed sentence may put another noun in a noun's place (core `putsAt`, ADR 0171 amendment). Most singular nouns need a
+determiner, so what stands in the place of a noun without one is held to its class (`bare`, #588; the owner, 2026-12-23;
+REVIEW). A noun that refers by itself, as a person's name does (class `name`: abuela, abuelo, mami, papi), takes another
+such noun or a person's name, and a name takes either; a substance (`mass`) takes another substance; a language or a
+day another. A bare noun of no class (de niño, tener hambre, hermano as an address) takes none, nor does a place's name,
+nor a noun or name right beside a name, which may be one with it (abuela Cachita, tía Marisol, don Pepe). A noun with a
+determiner (but mucho, which says only how much), or after al or del, takes any noun of its gender. A name is singular with no lexeme, so one put in for
+abuela loses its singular, and abuela put in for a name gains it.
+
+| phrase | offered | the puts |
+|---|---|---|
+| <bdi lang="es-Latn-CU">abuela tendrá regalos</bdi>, word 1: bare, as a name: another such noun or a person's name, never mata or Havana | `mata`, `mami`, `marisol`, `hermano`, `habana` | <bdi lang="es-Latn-CU">mami tendrá regalos</bdi><br><bdi lang="es-Latn-CU">Marisol tendrá regalos</bdi> |
+| <bdi lang="es-Latn-CU">visita a abuela</bdi>, word 3: after a preposition, the same | `cerveza`, `marisol` | <bdi lang="es-Latn-CU">visita a Marisol</bdi> |
+| <bdi lang="es-Latn-CU">mi abuela cocina</bdi>, word 2: with a determiner: any noun, no name | `mata`, `marisol` | <bdi lang="es-Latn-CU">mi mata cocina</bdi> |
+| <bdi lang="es-Latn-CU">la abuela cocina</bdi>, word 2: a determiner that states no head counts | `mata`, `marisol` | <bdi lang="es-Latn-CU">la mata cocina</bdi> |
+| <bdi lang="es-Latn-CU">de la casa del abuelo</bdi>, word 5: del holds the article | `carro`, `libro`, `daniel` | <bdi lang="es-Latn-CU">de la casa del libro</bdi> |
+| <bdi lang="es-Latn-CU">Daniel habla inglés</bdi>, word 1: a name: another, or a noun standing as one | `yasiel`, `abuelo`, `libro`, `miami` | <bdi lang="es-Latn-CU">Yasiel habla inglés</bdi><br><bdi lang="es-Latn-CU">abuelo habla inglés</bdi> |
+| <bdi lang="es-Latn-CU">vive en Miami</bdi>, word 3: a place's name is of no class: not swapped | `daniel`, `hialeah`, `abuelo` | none |
+| <bdi lang="es-Latn-CU">abuelo Pepe tuvo suerte</bdi>, word 1: beside a name: not swapped | `papi`, `daniel` | none |
+| <bdi lang="es-Latn-CU">tía Marisol viene</bdi>, word 2: a name after a title: not swapped | `lili`, `abuela` | none |
+| <bdi lang="es-Latn-CU">tú tomas café con leche</bdi>, word 3: a substance: another substance | `sillón`, `arroz`, `papi` | <bdi lang="es-Latn-CU">tú tomas arroz con leche</bdi> |
+| <bdi lang="es-Latn-CU">mucho café</bdi>, word 2: mucho says how much, not which: still a substance | `sillón`, `arroz` | <bdi lang="es-Latn-CU">mucho arroz</bdi> |
+| <bdi lang="es-Latn-CU">compró regalos</bdi>, word 2: a bare plural: any noun | `libro` | <bdi lang="es-Latn-CU">compró libros</bdi> |
+| <bdi lang="es-Latn-CU">tiene hambre</bdi>, word 2: of no class: not swapped | `agua`, `casa` | none |
+| <bdi lang="es-Latn-CU">hablo español</bdi>, word 2: a language: another | `libro`, `inglés` | <bdi lang="es-Latn-CU">hablo inglés</bdi> |
