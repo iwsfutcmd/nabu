@@ -1124,6 +1124,24 @@ sentences:
   provenance:
     author: llm:claude@hbo-gates-v10
     status: draft
+- id: s.12.82
+  node: hbo.u12.hear-o-israel
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: כָּרַתָּ בְּרִית׃
+      tokens: [{surface: כָּרַתָּ, lexemes: [{lexeme: karat, surface: כָּרַ, base: true}, {lexeme: qatal}, {lexeme: perf-2ms, surface: תָּ}], readings: {tiberian: kāráttā}}, {surface: בְּרִית, lexemes: [
+            {lexeme: berit, base: true}, {lexeme: sg}], readings: {tiberian: bərîṯ}}]
+      reverse: |-
+        (אתה |)כרת ברית
+        ברית כרת
+  translations:
+    en: You made a covenant.
+  provenance:
+    author: llm:claude@hbo-second-words-v9
+    status: draft
 stories:
 - id: hbo.story.hear-o-israel
   node: hbo.u12.story

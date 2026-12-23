@@ -222,6 +222,78 @@ def test_a_cell_leaving_a_chosen_value_open_is_no_cell_of_the_lexeme(core_cli: C
             assert not {"lexeme:on", "lexeme:ona", "lexeme:ono"} & h.askable, case
 
 
+def test_hbo_final_letters_are_their_ordinary_ones_and_the_name_reads_by_itself(
+    core_cli: CoreCli,
+) -> None:
+    """ADR 0172's ruling of 2026-12-22 (#242): a profile's `shapes` make \u05da as k (one word)
+    the same atom as \u05db as k, and an entry's `quirks` keep the divine name's reading, and
+    natan's nun in its -t endings (2026-12-23), that word's own."""
+    from nabu.atoms import SHORT, scheme_relations
+    from nabu.gates import measure
+
+    _diags, compiled = compiled_course(core_cli, "hbo")
+    assert compiled is not None and compiled.tokens is not None
+    r = compiled.atoms or report(
+        "hbo",
+        compiled.tokens,
+        compiled.units,
+        compiled.lexicon,
+        core_cli,
+        *scheme_relations(),
+    )
+    assert r.notes == []
+    finals = dict(
+        zip("\u05da\u05dd\u05df\u05e3\u05e5", "\u05db\u05de\u05e0\u05e4\u05e6", strict=True)
+    )
+    assert r.shapes["tiberian"] == finals
+    readings = r.atoms["reading"]
+    assert not any(a.startswith(f"reading:tiberian|{f}=") for a in readings for f in finals)
+    k = readings["reading:tiberian|\u05db=k"][MAIN]
+    assert {"lexeme:bakhah", "lexeme:berakhah"} <= set(k.written)
+    # A statement of where each shape is written still names the letter it takes.
+    assert any(a.endswith(":\u05da") for a in r.atoms["spell"])
+    assert r.quirks == {
+        "rule:hbo-assimilation|nun": "lexeme:natan",
+        "rule:hbo-qere|adonay": "lexeme:yhwh",
+        "reading:tiberian|\u05d9\u05d4\u05d5\u05d4=\u02be\u0103\u1e0f\u014dn\u0101y": "lexeme:yhwh",
+        "reading:tiberian|\u05d9\u05d4\u05d5\u05d4=\u02be\u1e0f\u014dn\u0101y": "lexeme:yhwh",
+    }
+    # Two letters that are the same written once: every verb's, never natan's own.
+    once = r.hosts_of("rule", "rule:hbo-ending-once|once")
+    assert {"lexeme:mut", "lexeme:karat"} <= once
+    needs = measure(r, compiled.lexicon, None)
+    for atom, name in r.quirks.items():
+        kind = atom.split(":", 1)[0]
+        assert r.status(kind, atom, MAIN) == "quirk"
+        assert r.hosts_of(kind, atom) == {name}
+        for t in needs.tracks:
+            assert not any(x.atom == atom for x in t.rules)
+    for kind, atoms in r.atoms.items():
+        for atom in atoms:
+            for track in r.tracks:
+                assert r.status(kind, atom, track) not in SHORT, (atom, track)
+
+
+def test_a_quirk_another_word_takes_is_short_as_any_atom() -> None:
+    """An entry's `quirks` hold only while the word is the atom's one host: with another, it is a
+    rule on two words, asked and counted as one."""
+    from nabu.atoms import Hosts, Report
+
+    atom = "reading:zz|x=y"
+    h = Hosts()
+    h.written["lexeme:a"].add("s.1")
+
+    def of(quirks: dict[str, str]) -> Report:
+        return Report("zz", [MAIN], {"reading": {atom: {MAIN: h}}}, {}, [], [], quirks=quirks)
+
+    assert of({}).status("reading", atom, MAIN) == "one-word"
+    assert of({atom: "lexeme:a"}).status("reading", atom, MAIN) == "quirk"
+    assert of({atom: "lexeme:b"}).status("reading", atom, MAIN) == "one-word"
+    h.askable.add("lexeme:b")
+    h.askable.add("lexeme:c")
+    assert of({atom: "lexeme:a"}).status("reading", atom, MAIN) == "sentences"
+
+
 def test_an_atom_no_lesson_writes_is_no_gate_target() -> None:
     """#359: an allomorph or rule branch the track's lessons and stories write on no word (grc's
     neuter nom/acc cells) is the rules' debt, never a gate's: the builder places a gate only where
