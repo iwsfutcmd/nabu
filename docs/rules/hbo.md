@@ -441,7 +441,7 @@ it takes the stress marks off what it matched, so the stress rule places the str
   נַעֲלְךָ, רַגְלַיִם, מוֹלַדְתְּךָ; JM § 96A, Lambdin § 92); the plural is CəCāC- (עֲבָדִים, נְעָלֶיךָ). A begadkefat
   after the closed syllable takes dagesh lene (`rule:hbo-dagesh-lene`), a final ך or ף made medial too (מַלְכּוֹ,
   כַּסְפּוֹ: the class `BGD` holds the final forms, #382). **segolate-i** (שֵׁבֶט, יְבֶמֶת) closes with
-  hireq (יְבִמְתֵּךְ). The dual's -áyim is an allomorph after these classes and after **diphthong**.
+  hireq (יְבִמְתֵּךְ). אִשָּׁה has the class for its suffixed stem, that of אֵ֫שֶׁת (אִשְׁתִּי, אִשְׁתְּךָ, אִשְׁתּוֹ; § 99, #584). The dual's -áyim is an allomorph after these classes and after **diphthong**.
 - **diphthong** before an ending (`rule:hbo-diphthong`): -ay- is ê, -āwe- is ô (בֵּיתוֹ, עֵינָיו; § 96Af).
 - **short-tsere** (בֵּן, שֵׁם; § 96Ab): the tsere reduces before an ending (בְּנִי, שְׁמֶךָ), and is hireq in a closed
   syllable (בִּנְךָ).
