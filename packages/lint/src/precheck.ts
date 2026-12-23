@@ -37,6 +37,8 @@ export type Check =
   | { readonly kind: "lint-fixtures" }
   /** ESLint over these changed files, as `pnpm lint` reads them (paths from the repository root; some may be deleted). */
   | { readonly kind: "eslint"; readonly files: readonly string[] }
+  /** `ruff check` and `ruff format --check` over these changed files, as the pipeline's lint does (paths under pipeline/; some may be deleted). */
+  | { readonly kind: "ruff"; readonly files: readonly string[] }
   /** These pytest files (paths under pipeline/). */
   | { readonly kind: "pytest"; readonly files: readonly string[] }
   /** These vitest files, each in its package (paths from the repository root). */
@@ -83,6 +85,7 @@ export const checksFor = (
   let catalogs = false;
   let lintFixtures = false;
   const eslint = new Set<string>();
+  const ruff = new Set<string>();
   const pytest = new Set<string>();
   const vitest = new Set<string>();
 
@@ -117,6 +120,7 @@ export const checksFor = (
     if (file.startsWith("packages/i18n/messages/")) catalogs = true;
     if (LINT_FIXTURE_INPUT.test(file)) lintFixtures = true;
     if (ESLINT_FILE.test(file)) eslint.add(file);
+    if (/^pipeline\/.+\.pyi?$/u.test(file)) ruff.add(file.slice("pipeline/".length));
     if (COMPILER_CODE.test(file) || compiler.has(file)) everyCourse = true;
     // A pipeline module's own test file (nabu/compiler/stamp.py → tests/test_stamp.py), and any changed test.
     const module = /^pipeline\/src\/nabu\/(?:.+\/)?([a-z_0-9]+)\.py$/u.exec(file)?.[1];
@@ -140,6 +144,7 @@ export const checksFor = (
   if (catalogs) checks.push({ kind: "catalogs" });
   if (lintFixtures) checks.push({ kind: "lint-fixtures" });
   if (eslint.size > 0) checks.push({ kind: "eslint", files: [...eslint].sort() });
+  if (ruff.size > 0) checks.push({ kind: "ruff", files: [...ruff].sort() });
   if (pytest.size > 0) checks.push({ kind: "pytest", files: [...pytest].sort() });
   if (vitest.size > 0) checks.push({ kind: "vitest", files: [...vitest].sort() });
   return checks;
