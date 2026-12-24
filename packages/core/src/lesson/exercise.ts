@@ -509,11 +509,6 @@ export interface GateAsk {
    * needs, the sentence new for it. A production gate's lists the words each stands on, as `tested` does.
    */
   readonly also?: readonly GateAlso[] | undefined;
-  /**
-   * Asked in a placement test (ADR 0185, the owner's rulings of 2026-12-20 on #283): a pass counts as any gate pass
-   * does; nothing else is recorded of it (its sentence is not seen or used up, a miss does not wait).
-   */
-  readonly placement?: true | undefined;
 }
 
 /** Another target a gate's sentence tests, which a pass counts for too (#101). */

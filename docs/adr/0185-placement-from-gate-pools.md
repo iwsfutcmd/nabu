@@ -13,6 +13,7 @@
   target. This is the most permissive choice, and it was chosen on purpose. 3. Single try, no hint. 4. No answer
   shown, so nothing is used up. [...] A sentence asked in placement is therefore not seen. It stays in the pool for
   later gates and is not retired (`gate.seen`)."
+- Amended 2026-12-23 (#602, below): placement's gates count as a lesson's in every way
 
 ## Context
 
@@ -53,8 +54,29 @@ unhinted try in a test-out is weak evidence against a target, and placement only
 - Gate sentences are drawn on by placement and gates both; since placement uses nothing up, the pool sizes `nabu gates`
   measures are unchanged.
 
-## The owner's comment on accepting (2026-12-22)
+## Amendment (2026-12-23, #602): placement's gates count as a lesson's
 
-"Yes, placement tests shouldn't really 'count' in memory, other than determining placement." This confirms the reading
-above: a miss in placement is not a gate miss. Read whole, it may also reverse ruling 2 (a gate passed in placement
-counts as a gate pass), which this ADR builds. That is asked in [#602](https://github.com/iwsfutcmd/nabu/issues/602); until it is answered a pass counts, as built.
+The owner, 2026-12-22, withdrawing the comment on accepting quoted above: "Oh yeah, a passed gate counts as a pass. I
+actually recind what I said. A placement should be counted as any other question as if during a lesson"; and on how to
+build it, 2026-12-23: "just do whatever is principled and logical re: gates on placement tests."
+
+- **One rule for a gate's answer.** An ordinary question in placement already folded as a lesson's does. Now a gate does
+  too: a pass counts; a miss waits and bumps what it names (ADR 0173 §3, §4); a skip waits; its sentence is tried, shown
+  and answered, so it is used up. This replaces "The fold" above, the REVIEW reading under it, and ruling 4's "nothing is
+  used up". Still one try, no hint and no answer shown.
+- **The test spends the pool as sessions do** (`takeGate`). It asks only gate sentences new to the learner, on words no
+  other sentence it takes shows with the target. It takes one only while the pool can still give every pass left to earn a
+  sentence, however the test is answered: a sentence taken may serve only the direction it is asked in, and the matching
+  sessions use (ADR 0173 §7) must stay as large. Where it can take none, a lesson sentence probes.
+- **Tests already logged keep the rule they were taken under.** Their gates are marked `gate.placement`, which is no
+  longer written: they asked sentences without minding what the pool had left.
+- **What stays different** is what makes it a test: it may ask a gate before its target is ready, since it looks for where
+  the learner's knowledge stops; a miss does not come back at the end; what it places is done and seeded (ADR 0111, 0180).
+
+**Measured** (three simulated learners a track, placed halfway, 28 days; targets learned by then, before → after): chg
+closed-first 99 → 93, apc closed-first 67 → 52, uz closed-first 49 → 41, es 72 → 61. The first gate a session offers still
+comes by day 4. Fewer targets are learned early, because a miss is now earned back and no pass counts on a word the test
+showed already. In return no target is stranded: folding the old tests by the new rule alone left up to 8 without a
+sentence after three tests; now none is, on every track with gates, whatever is answered (test/placement-gates.test.ts).
+The test asks almost as many gates as before (chg 123 of 150 questions, was 124; es 224 of 240, was 227), and the bounds
+of #277 hold on every track.

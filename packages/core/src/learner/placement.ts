@@ -15,8 +15,10 @@
  * - **Gate sentences first** (ADR 0185, the owner's rulings of 2026-12-20 on #283): where a unit's targets have gate
  *   sentences (ADR 0173), its block probes with them before any lesson sentence: a production gate on the production
  *   slots, an understanding gate on the others, each sentence once, each asking a target and direction no probe has
- *   asked yet, or the most of what is uncovered. Asked once, with no hint (`placement` on the card); a pass counts as a
- *   gate pass, so a test-out can finish learning a target. Lesson sentences take the slots left, as elsewhere.
+ *   asked yet, or the most of what is uncovered. Asked once, with no hint. Its answer counts as any gate's (the owner,
+ *   2026-12-22, #602): a pass can finish learning a target, a miss waits, and the sentence is used up. So the test takes
+ *   gate sentences from the pool as sessions do (`takeGate`): only ones new to the learner, and none a target still to
+ *   pass would be left without. Lesson sentences take the slots left, as elsewhere.
  * - **Inside the first unit not passed**, one production probe per lesson node, in order, until
  *   one is missed: the learner also places out of the nodes before it.
  *
@@ -25,17 +27,19 @@
  * learners most need spelling checked (heritage speakers) asks for it typed
  * (`placement: {production: typed}`).
  */
-import type { BundleSentence } from "@nabu/schema";
+import type { BundleGateTest, BundleSentence } from "@nabu/schema";
 import { placedBy, type AdaptiveTest, type TestBlock } from "../lesson/adaptive.ts";
 import { lessonNodes, sentencesOf, type LessonNode } from "../lesson/nodes.ts";
 import type { CourseView } from "../lesson/course.ts";
-import type { Exercise, TemplateId } from "../lesson/exercise.ts";
+import type { Exercise, GateProduce, GateUnderstand, TemplateId } from "../lesson/exercise.ts";
 import { seededRng } from "../lesson/rng.ts";
 import { SENTENCE_TEMPLATES, type MakeContext } from "../lesson/templates.ts";
 import type { TaggedText, Token } from "@nabu/schema";
 import { baseIdOf, partIdsOf } from "../lesson/lexemes.ts";
 import { askedParts, creditedParts } from "./credit.ts";
 import { gateSentences, makeGate } from "../lesson/gate.ts";
+import { gateReserve, takeGate, untaken } from "./gate.ts";
+import { emptyLearnerState, type LearnerState } from "./state.ts";
 import { pathNodes } from "./path.ts";
 
 /** Probe templates, most preferred first. */
@@ -125,11 +129,23 @@ export const decidedParts = (ex: Exercise): readonly string[] => {
   return askedParts(ex) ?? creditedParts(ex);
 };
 
+type GateDirection = "production" | "understanding";
+
+/** A gate sentence a block may probe with, in one direction: its card, its node and the tests it asks. */
+interface GateProbe {
+  readonly ex: GateProduce | GateUnderstand;
+  readonly n: LessonNode | undefined;
+  readonly sentence: BundleSentence;
+  readonly direction: GateDirection;
+  readonly tests: readonly BundleGateTest[];
+}
+
 export interface PlacementTest {
   readonly test: AdaptiveTest;
 }
 
-export const placementTest = (course: CourseView, seed: number, exclude: ReadonlySet<TemplateId> = new Set()): PlacementTest => {
+/** The test for a learner in `state` (what gate sentences they have seen; nothing else of it is read). */
+export const placementTest = (course: CourseView, seed: number, exclude: ReadonlySet<TemplateId> = new Set(), state: LearnerState = emptyLearnerState()): PlacementTest => {
   const rng = seededRng(seed);
   const produce = course.placement?.production === "typed" ? PRODUCE_TYPED : PRODUCE_TILES;
   const used = new Set<string>();
@@ -164,20 +180,18 @@ export const placementTest = (course: CourseView, seed: number, exclude: Readonl
   const byUnit = new Map<string, LessonNode[]>();
   for (const n of lessonNodes(course)) byUnit.set(n.unit.id, [...(byUnit.get(n.unit.id) ?? []), n]);
   const nodeOf = new Map(lessonNodes(course).map((n) => [n.node.id, n]));
-  // Each unit's gate cards (ADR 0185): every gate sentence of the unit in each direction it can be asked, its first
-  // test the card's target and the rest what a pass also counts for; no hint, marked as placement's.
-  const gateCards = new Map<string, { readonly ex: Exercise; readonly n: LessonNode | undefined; readonly pairs: readonly string[] }[]>();
-  if (!exclude.has("gate-produce") || !exclude.has("gate-understand"))
-    for (const { sentence, unit } of gateSentences(course)) {
-      const [test, ...also] = sentence.tests ?? [];
-      if (test === undefined) continue;
-      for (const direction of ["production", "understanding"] as const) {
-        const card = makeGate(course, sentence, test, direction, undefined, also);
-        if (card === undefined || exclude.has(card.template)) continue;
-        const ex = { ...card, gate: { ...card.gate, placement: true as const } };
-        const pairs = (sentence.tests ?? []).map((t) => `${t.target} ${direction}`);
-        gateCards.set(unit.id, [...(gateCards.get(unit.id) ?? []), { ex, n: nodeOf.get(sentence.node), pairs }]);
-      }
+  // Each unit's gate sentences (ADR 0185) in each direction they can be asked, with the tests still new to the learner.
+  // A card's first test is its target and the rest what a pass also counts for; no hint.
+  const cardOf = (sentence: BundleSentence, direction: GateDirection, [test, ...also]: readonly BundleGateTest[]): GateProbe["ex"] | undefined =>
+    test === undefined ? undefined : makeGate(course, sentence, test, direction, undefined, also);
+  const gateProbes = new Map<string, GateProbe[]>();
+  let reserve = gateReserve(course, state);
+  for (const { sentence, unit } of gateSentences(course))
+    for (const direction of ["production", "understanding"] as const) {
+      const tests = untaken(reserve, sentence, direction);
+      const ex = cardOf(sentence, direction, tests);
+      if (ex === undefined || exclude.has(ex.template)) continue;
+      gateProbes.set(unit.id, [...(gateProbes.get(unit.id) ?? []), { ex, n: nodeOf.get(sentence.node), sentence, direction, tests }]);
     }
   const blocks: TestBlock[] = [];
   for (const [unit, nodes] of byUnit) {
@@ -202,20 +216,29 @@ export const placementTest = (course: CourseView, seed: number, exclude: Readonl
     };
     // Gate cards first, while one asks a target in a direction no probe of the block has, or decides what is uncovered.
     // In the seed's order, so a test taken again asks other gate sentences where the unit has them.
-    const gates = rng.shuffle(gateCards.get(unit) ?? []);
+    const gates = rng.shuffle(gateProbes.get(unit) ?? []);
     const probed = new Set<string>();
-    const gatePick = (production: boolean): { readonly ex: Exercise; readonly n: LessonNode | undefined; readonly gain: number } | undefined => {
-      let best: { readonly ex: Exercise; readonly n: LessonNode | undefined; readonly gain: number; readonly score: number } | undefined;
+    const pairsOf = (g: GateProbe, tests: readonly BundleGateTest[]): readonly string[] => tests.map((t) => `${t.target} ${g.direction}`);
+    const gatePick = (production: boolean): GateProbe | undefined => {
       for (const want of [production, !production]) {
-        for (const g of gates) {
-          if (asked.has(g.ex.item) || used.has(g.ex.id) || (g.ex.template === GATE_PRODUCE) !== want) continue;
+        const scored = gates.flatMap((g) => {
+          if (asked.has(g.ex.item) || used.has(g.ex.id) || (g.direction === "production") !== want) return [];
+          const tests = untaken(reserve, g.sentence, g.direction);
+          if (tests.length === 0) return [];
           // Pairs no probe has asked first; with none, what is left uncovered. On a tie, the first in the seed's order.
-          const fresh = g.pairs.filter((p) => !probed.has(p)).length;
-          const gainOf = gain(decidedParts(g.ex));
-          const score = fresh > 0 ? 1000 * fresh : gainOf;
-          if (score > 0 && (best === undefined || score > best.score)) best = { ex: g.ex, n: g.n, gain: gainOf, score };
+          const unasked = pairsOf(g, tests).filter((p) => !probed.has(p)).length;
+          const score = unasked > 0 ? 1000 * unasked : gain(decidedParts(g.ex));
+          return score > 0 ? [{ g, tests, score }] : [];
+        });
+        // The best the pool can spare.
+        for (const { g, tests } of scored.sort((a, b) => b.score - a.score)) {
+          const next = takeGate(reserve, g.sentence, g.direction);
+          if (next === undefined) continue;
+          const ex = tests.length === g.tests.length ? g.ex : cardOf(g.sentence, g.direction, tests);
+          if (ex === undefined) continue;
+          reserve = next;
+          return { ...g, ex, tests };
         }
-        if (best !== undefined) return best;
       }
       return undefined;
     };
@@ -226,8 +249,7 @@ export const placementTest = (course: CourseView, seed: number, exclude: Readonl
         used.add(gate.ex.id);
         exercises.push(gate.ex);
         for (const p of decidedParts(gate.ex)) uncovered.delete(p);
-        for (const t of gate.ex.template === GATE_PRODUCE || gate.ex.template === "gate-understand" ? [gate.ex.gate.target, ...(gate.ex.gate.also ?? []).map((a) => a.target)] : [])
-          probed.add(`${t} ${gate.ex.template === GATE_PRODUCE ? "production" : "understanding"}`);
+        for (const p of pairsOf(gate, gate.tests)) probed.add(p);
         if (gate.ex.template === GATE_PRODUCE && gate.n !== undefined && !produced.has(gate.n.node.id)) produced.set(gate.n.node.id, gate.ex);
         continue;
       }
