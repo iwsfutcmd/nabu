@@ -355,10 +355,11 @@ describe("a word and its parts in a learner's sessions", () => {
     });
 
   // What plan() plans learners who walk the path, missing every seventh card (test/planned.ts). How
-  // often a card comes rests on three learners: one walk's count turns on its seed (a Spanish lesson
+  // often a card comes rests on six learners: one walk's count turns on its seed (a Spanish lesson
   // now has a spelling card too, ADR 0148, and one learner's walk went from 14 words taken apart to
-  // 1 while the two beside it kept 11 and 20), the three together do not.
-  const WALKS = [7, 8, 9];
+  // 1 while the two beside it kept 11 and 20). Three were too few (#588): es's sixteen walks averaged
+  // 4.9 words built with its new composed sentences and 5.1 before them, and three of them 3.
+  const WALKS = [7, 8, 9, 10, 11, 12];
   for (const [id, orthography] of [
     ["es", "es-Latn/standard"],
     ["hbo", "hbo-Hebr/tiberian"],
