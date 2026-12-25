@@ -1278,6 +1278,75 @@ const putIn = (lang: CompiledLanguage, base: WrittenLexeme, entry: Lexeme, other
 };
 
 /**
+ * What may be put in the place of a word that nothing determines (a part of speech's `bare`, ADR 0171's amendment of
+ * 2026-12-23: es *Abuela tiene calor*, never *mata tiene calor*): undefined where its part of speech states no `bare`,
+ * or the word is no bare one (it lacks the values of `where`, or something determines it), and any lexeme of its part
+ * of speech may. Else a lexeme of a class of `stands` that both are of, each by its own part of speech's `bare`; none
+ * beside a word it may be one name with (`beside`: abuela Cachita).
+ */
+const bareAt = (lang: CompiledLanguage, words: readonly PhraseWord[], word: PhraseWord, entry: Lexeme, options: Pick<RealiseOptions, "blocking" | "pinned" | "spellings">): ((other: Lexeme) => boolean) | undefined => {
+  const roles = lang.declared.phrase ?? {};
+  const bare = entry.pos === undefined ? undefined : roles[entry.pos]?.bare;
+  if (bare === undefined || entry.pos === undefined) return undefined;
+  const pos = entry.pos;
+  const entryOf = (w: PhraseWord | undefined): Lexeme | undefined => {
+    const b = w === undefined ? undefined : baseOf(w);
+    return b === undefined ? undefined : lang.lexemes.get(lexemeId(b.lexeme));
+  };
+  const has = (feats: UdFeatures, wanted: UdFeatures | undefined): boolean => Object.entries(wanted ?? {}).every(([f, v]) => (feats[f] ?? "").split(",").some((x) => v.split(",").includes(x)));
+  const defaults = roles[pos]?.default ?? {};
+  if (!has({ ...defaults, ...writtenFeats(lang, word, options) }, bare.where)) return undefined;
+  const hostsOf = (l: Lexeme | undefined): readonly MergeOn[] => {
+    const on = l?.pos === undefined ? undefined : roles[l.pos]?.on;
+    return on === undefined ? [] : [on, ...((on.or ?? []) as readonly MergeOn[])].filter((c) => c.pos === undefined || (c.pos as readonly string[]).includes(pos));
+  };
+  const place = words.indexOf(word);
+  const determined = (bare.determined ?? []).some(({ rel, has: values, notSemantic }) => {
+    const determines = (d: PhraseWord): boolean => has(writtenFeats(lang, d, options), values) && (notSemantic === undefined || !(entryOf(d)?.semantic ?? []).includes(notSemantic));
+    if (words.some((d) => d.head === word.n && d.rel === rel && determines(d))) return true;
+    // One that states no head (agreement proves none, so `findHeads` leaves it): the nearest before it by `rel`, with
+    // only words between that agree with it (la primera casa).
+    for (let k = place - 1; k >= 0; k -= 1) {
+      const d = words[k] as PhraseWord;
+      if (d.head !== undefined && d.head !== word.n) return false;
+      const hosts = hostsOf(entryOf(d));
+      if (hosts.some((c) => c.rel === rel)) return determines(d);
+      if (!hosts.some((c) => c.agrees !== undefined)) return false;
+    }
+    return false;
+  });
+  if (determined) return undefined;
+  const near = [words[place - 1], words[place + 1]].flatMap((w) => entryOf(w)?.pos ?? []);
+  const mine = bare.stands.filter((c) => (entry.semantic ?? []).includes(c));
+  return (other) => {
+    const theirs = other.pos === undefined ? undefined : roles[other.pos]?.bare;
+    if (theirs === undefined || ![...(bare.beside ?? []), ...(theirs.beside ?? [])].every((p) => !near.includes(p))) return false;
+    return mine.some((c) => theirs.stands.includes(c) && (other.semantic ?? []).includes(c));
+  };
+};
+
+/**
+ * A word's lexemes where its base becomes one of another part of speech: a value the new one has with no lexeme (its
+ * role's `default`: a name is singular) loses the lexeme that brings it, and one the old had so gains the lexeme that
+ * brings it and nothing else (Marisol, abuela + sg). Undefined where no one lexeme, or more than one, does.
+ */
+const defaulted = (lang: CompiledLanguage, lexemes: readonly WrittenLexeme[], from: string, to: string | undefined): readonly WrittenLexeme[] | undefined => {
+  const roles = lang.declared.phrase ?? {};
+  const had = (roles as Readonly<Record<string, { readonly default?: UdFeatures } | undefined>>)[from]?.default ?? {};
+  const has = to === undefined ? {} : ((roles as Readonly<Record<string, { readonly default?: UdFeatures } | undefined>>)[to]?.default ?? {});
+  const only = (l: Lexeme | undefined, f: string, v: string): boolean => JSON.stringify(Object.entries(l?.realises ?? {})) === JSON.stringify([[f, v]]);
+  const out = (lexemes.length === 1 ? lexemes.map((w) => ({ ...w, base: true as const })) : lexemes).filter((w) => w.base === true || !Object.entries(has).some(([f, v]) => had[f] !== v && only(lang.lexemes.get(lexemeId(w.lexeme)), f, v)));
+  for (const [f, v] of Object.entries(had)) {
+    if (has[f] === v || out.some((w) => (lang.lexemes.get(lexemeId(w.lexeme))?.realises ?? {})[f] !== undefined)) continue;
+    const bring = [...lang.lexemes.values()].filter((l) => only(l, f, v) && l.on !== undefined && [l.on, ...(l.on.or ?? [])].some((c) => c.pos === undefined || (to !== undefined && (c.pos as readonly string[]).includes(to))));
+    const [one, ...more] = bring;
+    if (one === undefined || more.length > 0) return undefined;
+    out.push({ lexeme: one.id });
+  }
+  return out;
+};
+
+/**
  * The phrases made by putting each of `lexemes` in word `n`'s place (ADR 0171 amendment: a lexical swap, man kitābni
  * oqudum → man atni oqudum): another lexeme of the base's part of speech with the same values of its own (a noun with
  * none beside a noun with none; never a classifier for a noun, NounType=Clf) and another meaning (a lexeme with the
@@ -1286,9 +1355,10 @@ const putIn = (lang: CompiledLanguage, base: WrittenLexeme, entry: Lexeme, other
  * (`remake`); a lexeme the merge refuses there
  * is left out, and so is a lexeme another word of the phrase writes (the sentence would repeat itself). A phrase's word (ADR 0170: chg šukr qïl-, a light verb; dargāh-i ḥaqq) takes none, and no phrase is put
  * in: its meaning is the phrase's, not its word's. Which lexemes to try is the caller's (what the sentence's place has
- * taught). In the order given. The words are a phrase whole, with their relations.
+ * taught); of those that may stand there at all (its part of speech, or the class a bare word is of: `bareAt`), only the
+ * first `tries` are tried, where stated. In the order given. The words are a phrase whole, with their relations.
  */
-export const putsAt = (lang: CompiledLanguage, words: readonly PhraseWord[], n: number, lexemes: readonly string[], options: Pick<RealiseOptions, "blocking" | "pinned" | "spellings"> = {}): Result<readonly PhraseSwap[], PhraseError> => {
+export const putsAt = (lang: CompiledLanguage, words: readonly PhraseWord[], n: number, lexemes: readonly string[], options: Pick<RealiseOptions, "blocking" | "pinned" | "spellings"> = {}, tries?: number): Result<readonly PhraseSwap[], PhraseError> => {
   const made = realisePhrase(lang, words, options);
   if (!made.ok) return made;
   const word = words.find((w) => w.n === n);
@@ -1298,17 +1368,25 @@ export const putsAt = (lang: CompiledLanguage, words: readonly PhraseWord[], n: 
   // not replaced, and no phrase is put in a word's place.
   const phrase = (id: string): boolean => lang.composites.get(id)?.phrase !== undefined;
   if (word === undefined || base === undefined || entry === undefined || entry.pos === undefined || phrase(entry.id)) return ok([]);
+  const bare = bareAt(lang, words, word, entry, options);
   const ownOf = (l: Lexeme): string => JSON.stringify(Object.entries(lang.own.get(l.id) ?? l.feats ?? {}).sort());
   const glossOf = (l: Lexeme): string => JSON.stringify(Object.entries((l.gloss as Readonly<Record<string, unknown>> | undefined) ?? {}).sort());
   // A lexeme another word of the phrase writes is not put in (issue #104: ini pičaq tilädi → ini ini tilädi, the brother
   // asked for the brother): the sentence would say the same thing of itself twice.
   const elsewhere = new Set(words.filter((w) => w.n !== n).flatMap((w) => w.lexemes.map((l) => lexemeId(l.lexeme))));
   const out: PhraseSwap[] = [];
+  let tried = 0;
   for (const id of [...new Set(lexemes.map(lexemeId))]) {
     const other = lang.lexemes.get(id);
-    if (other === undefined || id === entry.id || elsewhere.has(id) || phrase(id) || other.pos !== entry.pos || ownOf(other) !== ownOf(entry) || glossOf(other) === glossOf(entry)) continue;
+    if (other === undefined || (bare === undefined ? other.pos !== entry.pos : !bare(other))) continue;
+    if (tries !== undefined && tried >= tries) break;
+    tried += 1;
+    if (id === entry.id || elsewhere.has(id) || phrase(id) || ownOf(other) !== ownOf(entry) || glossOf(other) === glossOf(entry)) continue;
     const put = putIn(lang, base, entry, other);
-    const swapped = words.map((w) => (w.n === n ? { ...w, lexemes: w.lexemes.map((l) => (l === base ? put : l)) } : w));
+    const kept = word.lexemes.map((l) => (l === base ? put : l));
+    const lexemesOf = other.pos === entry.pos ? kept : defaulted(lang, kept, entry.pos, other.pos);
+    if (lexemesOf === undefined) continue;
+    const swapped = words.map((w) => (w.n === n ? { ...w, lexemes: lexemesOf } : w));
     // Grammatical valency (ADR 0186): a swap that breaks a frame is not made; one that only makes little sense is marked.
     const found = swapFindings(lang, words, swapped);
     if (found.ungrammatical) continue;

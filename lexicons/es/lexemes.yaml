@@ -151,15 +151,18 @@ lexemes:
   - {feats: {Tense: Past, VerbForm: Part}, stem: abiert, status: listed, statement: {author: 'llm:claude@rules-es', status: draft}}
 - id: lexeme:abuela
   pos: NOUN
+  semantic: [name]  # REVIEW (#588)
   gloss: {en: grandmother; grandma}
   form: abuela
 - id: lexeme:abuelo
   pos: NOUN
+  semantic: [name]  # REVIEW (#588)
   gloss: {en: grandfather; grandpa}
   notes: {en: 'Los abuelos: the grandparents, grandma and grandpa. Abuelito and abuelita are the loving forms.'}
   form: abuelo
 - id: lexeme:aceite
   pos: NOUN
+  semantic: [mass]  # REVIEW (#588)
   feats: {Gender: Masc}
   gloss: {en: oil}
   notes: {en: 'Aceite de oliva: olive oil. Abuela''s mother fried in manteca (lard).'}
@@ -208,6 +211,7 @@ lexemes:
   spelled: {es-Latn/standard: [agromercado, agro]}
 - id: lexeme:agua
   pos: NOUN
+  semantic: [mass]  # REVIEW (#588)
   classes: [stressed-a]
   gloss: {en: water}
   notes: {en: 'Feminine, but el agua: el comes before a stressed a-, as in el hambre. Agua fría: cold water.'}
@@ -236,6 +240,7 @@ lexemes:
   form: aire
 - id: lexeme:ajo
   pos: NOUN
+  semantic: [mass]  # REVIEW (#588)
   gloss: {en: garlic}
   notes: {en: 'Un diente de ajo: a clove of garlic. With j. Cuban cooking runs on it: mojo, sofrito, frijoles.'}
   form: ajo
@@ -387,6 +392,7 @@ lexemes:
   form: arroyo
 - id: lexeme:arroz
   pos: NOUN
+  semantic: [mass]  # REVIEW (#588)
   feats: {Gender: Masc}
   gloss: {en: rice}
   notes: {en: 'Written with z, though Cubans say it with an s sound. Arroz blanco with frijoles negros is the everyday Cuban plate.'}
@@ -473,6 +479,7 @@ lexemes:
   form: azul
 - id: lexeme:azúcar
   pos: NOUN
+  semantic: [mass]  # REVIEW (#588)
   chooses: [Gender]
   gloss: {en: 'sugar; blood sugar (tener azúcar: to have diabetes); ¡Azúcar!: Celia Cruz''s cry'}
   notes: {en: 'Celia told how it began: a waiter in Miami asked her if she took sugar in her coffee, and of course a Cuban does. Stressed on zú and ending in r, so written with an accent: a-zú-car. El azúcar and la azúcar are both correct.'}
@@ -557,6 +564,7 @@ lexemes:
   form: bendición
 - id: lexeme:benny
   pos: PROPN
+  semantic: [name]  # REVIEW (#588)
   feats: {Gender: Masc}
   gloss: {en: Benny (a name)}
   form: Benny
@@ -710,6 +718,7 @@ lexemes:
   form: cabo
 - id: lexeme:cachita
   pos: PROPN
+  semantic: [name]  # REVIEW (#588)
   feats: {Gender: Fem}
   gloss: {en: Cachita (a name)}
   notes: {en: 'Short for Caridad, after the Virgen de la Caridad del Cobre, Cuba''s patron saint.'}
@@ -740,6 +749,7 @@ lexemes:
   form: cafecito
 - id: lexeme:café
   pos: NOUN
+  semantic: [mass]  # REVIEW (#588)
   feats: {Gender: Masc}
   gloss: {en: coffee}
   notes: {en: 'Cuban coffee is espresso brewed with sugar: a cafecito is one shot; a colada is a larger cup, poured out to share in thimble-sized cups.'}
@@ -827,6 +837,7 @@ lexemes:
   form: Capitolio
 - id: lexeme:carne
   pos: NOUN
+  semantic: [mass]  # REVIEW (#588)
   feats: {Gender: Fem}
   gloss: {en: meat; beef}
   notes: {en: 'Carne alone often means beef (carne de res); carne molida is ground beef, carne de puerco is pork. Cubans say puerco where Spain says cerdo.'}
@@ -889,6 +900,7 @@ lexemes:
   form: celebrar
 - id: lexeme:celia
   pos: PROPN
+  semantic: [name]  # REVIEW (#588)
   feats: {Gender: Fem}
   gloss: {en: Celia (a name)}
   form: Celia
@@ -917,6 +929,7 @@ lexemes:
   form: cerca
 - id: lexeme:cerveza
   pos: NOUN
+  semantic: [mass]  # REVIEW (#588)
   gloss: {en: beer}
   notes: {en: 'Written with v and z: cer-VE-za. Una cerveza bien fría: an ice-cold beer (bien: very).'}
   form: cerveza
@@ -1041,6 +1054,7 @@ lexemes:
   form: comer
 - id: lexeme:comino
   pos: NOUN
+  semantic: [mass]  # REVIEW (#588)
   gloss: {en: cumin}
   notes: {en: 'With oregano and bay leaf (laurel), it seasons Cuban beans and picadillo. Me importa un comino: I couldn''t care less.'}
   form: comino
@@ -1090,6 +1104,7 @@ lexemes:
   form: congelar+se
 - id: lexeme:congrí
   pos: NOUN
+  semantic: [mass]  # REVIEW (#588)
   feats: {Gender: Masc}
   gloss: {en: rice and beans cooked together}
   notes: {en: 'Rice cooked in one pot with beans. Strictly, congrí is made with red beans, as in eastern Cuba, and moros y cristianos with black beans, but many families call both congrí. Write the accent: con-GRÍ.'}
@@ -1300,6 +1315,7 @@ lexemes:
   form: cómo
 - id: lexeme:daniel
   pos: PROPN
+  semantic: [name]  # REVIEW (#588)
   feats: {Gender: Masc}
   gloss: {en: Daniel (a name)}
   form: Daniel
@@ -1450,6 +1466,7 @@ lexemes:
   form: difícil
 - id: lexeme:dinero
   pos: NOUN
+  semantic: [mass]  # REVIEW (#588)
   gloss: {en: money}
   notes: {en: 'Singular in Spanish: el dinero está en el banco, never están. Cubans also say la plata, and in slang los baros. Cash is efectivo.'}
   form: dinero
@@ -1506,6 +1523,7 @@ lexemes:
   form: doler
 - id: lexeme:domingo
   pos: NOUN
+  semantic: [weekday]  # REVIEW (#588)
   gloss: {en: Sunday}
   notes: {en: 'On Sundays: los domingos. The Spanish week starts on Monday.'}
   form: domingo
@@ -1734,12 +1752,14 @@ lexemes:
   form: espalda
 - id: lexeme:espanglish
   pos: NOUN
+  semantic: [language]  # REVIEW (#588)
   feats: {Gender: Masc}
   gloss: {en: Spanglish}
   notes: {en: 'The RAE spells it espanglish; Spanglish is just as common. Switching between English and Spanish, even inside one sentence, takes two languages and real skill (linguists call it code-switching). It is how many Cuban families in Miami talk at home.'}
   form: espanglish
 - id: lexeme:español
   pos: NOUN
+  semantic: [language]  # REVIEW (#588)
   feats: {Gender: Masc}
   gloss: {en: Spanish (the language); Spanish (from Spain)}
   notes: {en: 'No capital in Spanish, like cubano and inglés. Many also call the language castellano. With ñ, which is a letter of its own.'}
@@ -1909,6 +1929,7 @@ lexemes:
   form: fruta
 - id: lexeme:fruta-bomba
   pos: NOUN
+  semantic: [mass]  # REVIEW (#588)
   feats: {Gender: Fem}  # its first noun's: its two nouns leave its word of its part of speech unsaid, so nothing derives it
   gloss: {en: papaya (Cuban)}
   notes: {en: 'In Cuba papaya is a vulgar slang word, so the fruit is called fruta bomba. Everywhere else it is papaya.'}
@@ -2222,6 +2243,7 @@ lexemes:
   - {form: ''}  # REVIEW: the lexical form is the infinitive
 - id: lexeme:inglés
   pos: NOUN
+  semantic: [language]  # REVIEW (#588)
   feats: {Gender: Masc}
   gloss: {en: English}
   notes: {en: 'No capital in Spanish, and an accent on the singular only: inglés, but inglesa, ingleses. Many Cuban-American children answer their grandparents in English while understanding every word.'}
@@ -2316,6 +2338,7 @@ lexemes:
   form: jaba
 - id: lexeme:jabón
   pos: NOUN
+  semantic: [mass]  # REVIEW (#588)
   gloss: {en: soap}
   notes: {en: 'With j and b, and an accent on the o; the plural drops it: jabones. Soap is one of the first things in a paquete to Cuba.'}
   form: jabón
@@ -2326,6 +2349,7 @@ lexemes:
   form: jonrón
 - id: lexeme:josé
   pos: PROPN
+  semantic: [name]  # REVIEW (#588)
   feats: {Gender: Masc}
   gloss: {en: José (a name; Pepe for short)}
   notes: {en: 'At home a José is Pepe, like Abuelo Pepe; Martí was Pepe to his family too. Jo-sé, with the accent on the é.'}
@@ -2347,6 +2371,7 @@ lexemes:
   form: juego
 - id: lexeme:jueves
   pos: NOUN
+  semantic: [weekday]  # REVIEW (#588)
   feats: {Gender: Masc}
   gloss: {en: Thursday}
   form: jueves
@@ -2386,12 +2411,14 @@ lexemes:
   form: le
 - id: lexeme:leche
   pos: NOUN
+  semantic: [mass]  # REVIEW (#588)
   feats: {Gender: Fem}
   gloss: {en: milk}
   notes: {en: 'Café con leche, with buttered and toasted Cuban bread to dip in it, is the Cuban breakfast.'}
   form: leche
 - id: lexeme:lechón
   pos: NOUN
+  semantic: [mass]  # REVIEW (#588)
   gloss: {en: roast pig; suckling pig}
   notes: {en: 'The heart of a Cuban Nochebuena: a whole pig marinated in mojo (sour orange and garlic) and roasted for hours. Lechón has an accent; the plural lechones does not.'}
   form: lechón
@@ -2432,6 +2459,7 @@ lexemes:
   form: libro
 - id: lexeme:lili
   pos: PROPN
+  semantic: [name]  # REVIEW (#588)
   feats: {Gender: Fem}
   gloss: {en: Lili (a name)}
   form: Lili
@@ -2529,6 +2557,7 @@ lexemes:
   form: lugar
 - id: lexeme:lunes
   pos: NOUN
+  semantic: [weekday]  # REVIEW (#588)
   feats: {Gender: Masc}
   gloss: {en: Monday}
   notes: {en: 'Days take no capital in Spanish. El lunes: on Monday; los lunes: on Mondays. Lunes to viernes are the same in the plural.'}
@@ -2589,6 +2618,7 @@ lexemes:
   form: mamar
 - id: lexeme:mami
   pos: NOUN
+  semantic: [name]  # REVIEW (#588)
   feats: {Gender: Fem}
   gloss: {en: mom; mommy (what Cubans call their mother at any age)}
   notes: {en: 'Grown Cuban men still say mami; mamá is more usual elsewhere, and madre is formal. Mami is also a pet name for a girl or a girlfriend.'}
@@ -2611,11 +2641,13 @@ lexemes:
   form: mano
 - id: lexeme:manzanilla
   pos: NOUN
+  semantic: [mass]  # REVIEW (#588)
   gloss: {en: chamomile; chamomile tea}
   notes: {en: For the stomach and for sleep. In Spain it is also a dry sherry.}
   form: manzanilla
 - id: lexeme:maní
   pos: NOUN
+  semantic: [mass]  # REVIEW (#588)
   feats: {Gender: Masc}
   gloss: {en: peanut; peanuts}
   notes: {en: 'Cuba''s word (cacahuate in Mexico, cacahuete in Spain), as in El manisero, the peanut vendor''s song: ¡Maní, maní! Plural maníes (manís is heard too). Write the accent: ma-NÍ.'}
@@ -2644,6 +2676,7 @@ lexemes:
   form: mariposa
 - id: lexeme:marisol
   pos: PROPN
+  semantic: [name]  # REVIEW (#588)
   feats: {Gender: Fem}
   gloss: {en: Marisol (a name)}
   notes: {en: 'Short for María de la Soledad; it also reads as mar y sol, sea and sun.'}
@@ -2656,11 +2689,13 @@ lexemes:
   form: Marlins
 - id: lexeme:martes
   pos: NOUN
+  semantic: [weekday]  # REVIEW (#588)
   feats: {Gender: Masc}
   gloss: {en: Tuesday}
   form: martes
 - id: lexeme:martí
   pos: PROPN
+  semantic: [name]  # REVIEW (#588)
   feats: {Gender: Masc}
   gloss: {en: 'José Martí (1853–1895), Cuba''s national hero and poet'}
   notes: {en: 'Born in Havana in 1853, jailed at sixteen for his ideas and deported to Spain, he spent most of his life in exile, from 1880 mostly in New York, writing and organizing the war of independence. He landed in Cuba in April 1895 and was killed at Dos Ríos, in the east, on 19 May. Mar-tí, with the accent on the í. Cubans call him el Apóstol, and the best-known verses of Guantanamera are his.'}
@@ -2801,6 +2836,7 @@ lexemes:
   form: mismo
 - id: lexeme:miércoles
   pos: NOUN
+  semantic: [weekday]  # REVIEW (#588)
   feats: {Gender: Masc}
   gloss: {en: Wednesday}
   notes: {en: With an accent on the é.}
@@ -2818,6 +2854,7 @@ lexemes:
   form: mojito
 - id: lexeme:mojo
   pos: NOUN
+  semantic: [mass]  # REVIEW (#588)
   gloss: {en: Cuban garlic and sour-orange sauce}
   notes: {en: 'Garlic crushed with salt, sour orange juice and hot oil, sometimes with cumin and onion. For yuca, and to marinate pork. Miami supermarkets sell it bottled; abuelas make it.'}
   form: mojo
@@ -2876,6 +2913,7 @@ lexemes:
   form: muchacho
 - id: lexeme:mucho
   pos: DET
+  semantic: [amount]  # REVIEW (#588)
   feats: {PronType: Ind}
   gloss: {en: a lot; much; many}
   notes: {en: 'It agrees with its noun: mucho café, mucha hambre, muchos frijoles. After a verb it is the adverb, which never changes: me gusta mucho.'}
@@ -3127,6 +3165,7 @@ lexemes:
   form: ocho
 - id: lexeme:ofelia
   pos: PROPN
+  semantic: [name]  # REVIEW (#588)
   feats: {Gender: Fem}
   gloss: {en: Ofelia (a name)}
   notes: {en: 'Doña Ofelia, the neighbour in Hialeah, eighty years old. Everyone says usted to her, Abuela too.'}
@@ -3164,6 +3203,7 @@ lexemes:
   form: orgulloso
 - id: lexeme:oro
   pos: NOUN
+  semantic: [mass]  # REVIEW (#588)
   gloss: {en: gold}
   form: oro
 - id: lexeme:otro
@@ -3230,6 +3270,7 @@ lexemes:
   form: papel
 - id: lexeme:papi
   pos: NOUN
+  semantic: [name]  # REVIEW (#588)
   feats: {Gender: Masc}
   gloss: {en: 'dad; daddy (Cuban, at any age)'}
   notes: {en: Papá is more usual elsewhere; padre is formal. Papi is also a pet name for a little boy or a boyfriend.}
@@ -3346,6 +3387,7 @@ lexemes:
   form: peor
 - id: lexeme:pepe
   pos: PROPN
+  semantic: [name]  # REVIEW (#588)
   feats: {Gender: Masc}
   gloss: {en: Pepe (a name)}
   notes: {en: 'The usual nickname for José, as Cachita is for Caridad.'}
@@ -3398,6 +3440,7 @@ lexemes:
   form: peso
 - id: lexeme:picadillo
   pos: NOUN
+  semantic: [mass]  # REVIEW (#588)
   gloss: {en: Cuban ground beef hash}
   notes: {en: 'Ground beef cooked in sofrito with tomato, olives and raisins (picadillo a la habanera), with white rice, black beans and maduros. From picar, to chop.'}
   form: picadillo
@@ -3484,6 +3527,7 @@ lexemes:
   form: poeta
 - id: lexeme:pollo
   pos: NOUN
+  semantic: [mass]  # REVIEW (#588)
   gloss: {en: chicken}
   notes: {en: 'Written with ll, said like y in Cuba and most of the Americas. Arroz con pollo is a Sunday dish.'}
   form: pollo
@@ -3824,6 +3868,7 @@ lexemes:
   - {feats: {Tense: Past, VerbForm: Part}, stem: rot, status: listed, statement: {author: 'llm:claude@rules-es', status: draft}}
 - id: lexeme:ropa
   pos: NOUN
+  semantic: [mass]  # REVIEW (#588)
   gloss: {en: clothes; clothing}
   notes: {en: 'Singular in Spanish: la ropa es nueva, the clothes are new.'}
   form: ropa
@@ -3873,6 +3918,7 @@ lexemes:
   form: sacrificio
 - id: lexeme:sal
   pos: NOUN
+  semantic: [mass]  # REVIEW (#588)
   feats: {Gender: Fem}
   gloss: {en: salt}
   notes: {en: 'La sal: feminine. Sal is also the tú command of salir: ¡sal de la cocina!, get out of the kitchen.'}
@@ -4129,6 +4175,7 @@ lexemes:
   form: social
 - id: lexeme:sofrito
   pos: NOUN
+  semantic: [mass]  # REVIEW (#588)
   gloss: {en: 'sofrito: onion, garlic and pepper fried slowly'}
   notes: {en: 'Onion, garlic and ají fried slowly in oil, often with tomato, cumin and oregano: the start of picadillo, frijoles negros and ropa vieja.'}
   form: sofrito
@@ -4206,6 +4253,7 @@ lexemes:
   form: sufrir
 - id: lexeme:sábado
   pos: NOUN
+  semantic: [weekday]  # REVIEW (#588)
   gloss: {en: Saturday}
   notes: {en: 'With an accent on the first á. On Saturdays: los sábados.'}
   form: sábado
@@ -4216,6 +4264,7 @@ lexemes:
   form: sí
 - id: lexeme:tabaco
   pos: NOUN
+  semantic: [mass]  # REVIEW (#588)
   gloss: {en: tobacco; cigar (Cuban)}
   notes: {en: 'In Cuba un tabaco is a cigar (Spain says un puro) and un cigarro is a cigarette. The man or woman who rolls cigars is un torcedor, una torcedora. With b: tabaco.'}
   form: tabaco
@@ -4333,6 +4382,7 @@ lexemes:
   form: tilde
 - id: lexeme:tilo
   pos: NOUN
+  semantic: [mass]  # REVIEW (#588)
   gloss: {en: linden tea (for the nerves)}
   notes: {en: 'The Cuban remedy for nerves: bad news, a scare or a family fight, and someone runs to make un tilo. ¡Tómate un tilo!: calm down!'}
   form: tilo
@@ -4452,6 +4502,7 @@ lexemes:
   form: turrón
 - id: lexeme:té
   pos: NOUN
+  semantic: [mass]  # REVIEW (#588)
   feats: {Gender: Masc}
   gloss: {en: tea}
   notes: {en: 'With an accent, to tell it from te (you: te llamo). Cubans drink coffee; tea, like tilo and manzanilla, is what Abuela makes when you are sick or nervous.'}
@@ -4647,11 +4698,13 @@ lexemes:
   form: viejo
 - id: lexeme:viernes
   pos: NOUN
+  semantic: [weekday]  # REVIEW (#588)
   feats: {Gender: Masc}
   gloss: {en: Friday}
   form: viernes
 - id: lexeme:vino
   pos: NOUN
+  semantic: [mass]  # REVIEW (#588)
   gloss: {en: wine}
   notes: {en: 'Red wine is vino tinto, not vino rojo. Vino is also he came (venir): Yasiel vino ayer.'}
   form: vino
@@ -4711,12 +4764,14 @@ lexemes:
   form: ya
 - id: lexeme:yarey
   pos: NOUN
+  semantic: [mass]  # REVIEW (#588)
   feats: {Gender: Masc}
   gloss: {en: yarey (a Cuban palm whose leaves are woven into hats)}
   notes: {en: 'A fan palm of the Cuban countryside; its dried leaves are woven into the guajiro''s hat, and into bags and baskets. Ya-rey, with y.'}
   form: yarey
 - id: lexeme:yasiel
   pos: PROPN
+  semantic: [name]  # REVIEW (#588)
   feats: {Gender: Masc}
   gloss: {en: Yasiel (a name)}
   notes: {en: 'Cuban names beginning with Y (Yasiel, Yunior, Yanelis) were popular from the 1970s on.'}
@@ -4737,6 +4792,7 @@ lexemes:
   form: York
 - id: lexeme:yuca
   pos: NOUN
+  semantic: [mass]  # REVIEW (#588)
   gloss: {en: cassava; yuca}
   notes: {en: 'The starchy root, boiled and served con mojo, at every Nochebuena. Not the yucca plant of American gardens.'}
   form: yuca
@@ -4748,6 +4804,7 @@ lexemes:
   form: Yuma
 - id: lexeme:yunior
   pos: PROPN
+  semantic: [name]  # REVIEW (#588)
   feats: {Gender: Masc}
   gloss: {en: Yunior (a name)}
   notes: {en: English Junior spelled the Spanish way; many Cuban boys born from the 1970s on got it as a name.}

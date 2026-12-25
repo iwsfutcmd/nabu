@@ -678,7 +678,31 @@
           "additionalProperties": false,
           "properties": { "reflexive": { "$ref": "common.schema.json#/$defs/UdFeatures" } }
         },
+        "bare": { "$ref": "#/$defs/Bare" },
         "notes": { "description": "What a reviewer should know, by support language.", "type": "object", "minProperties": 1, "additionalProperties": { "type": "string", "minLength": 1 } }
+      }
+    },
+    "Bare": {
+      "title": "Bare",
+      "description": "Which words of a part of speech may stand with nothing that determines them (ADR 0171, amendment of 2026-12-23; REVIEW). Most Spanish nouns need a determiner in the singular; a few classes do without, each for its own reason: one that refers by itself, as a person's name does (abuela, Daniel), a mass (café). Read by core `putsAt`: a bare word is given only a lexeme of a class of `stands` that it is of too, whatever that lexeme's part of speech (abuela, Marisol), and none where it is of none. A word that is determined is swapped as any other. A part of speech stating no `bare` stands bare freely.",
+      "type": "object",
+      "required": ["stands"],
+      "additionalProperties": false,
+      "properties": {
+        "where": { "description": "The values a word has that needs a determiner (es Number=Sing: a plural stands bare freely). Unstated, any word.", "$ref": "common.schema.json#/$defs/UdFeatures" },
+        "determined": {
+          "description": "What determines it: a word that depends on it by `rel`, with the values of `has` where stated (es al and del, prepositions that hold the article: `case` with a Number of its own), and not of the semantic class `notSemantic` (es mucho says how much, and leaves the noun as bare as it was: mucho café, never mucho sillón). A word before it that states no head counts too where its part of speech merges by `rel` and only words that agree with it stand between. Unstated, nothing does: a name is bare whatever stands beside it.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["rel"],
+            "additionalProperties": false,
+            "properties": { "rel": { "$ref": "common.schema.json#/$defs/UdRelation" }, "has": { "$ref": "common.schema.json#/$defs/UdFeatures" }, "notSemantic": { "$ref": "common.schema.json#/$defs/Slug" } }
+          }
+        },
+        "stands": { "description": "The semantic classes whose words stand bare (language.yaml `semanticClasses`).", "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "common.schema.json#/$defs/Slug" } },
+        "beside": { "description": "Parts of speech whose words, directly beside it, may be one name with it (abuela Cachita, tía Marisol, don Pepe): a bare word there is given no other, since the words do not say which they are.", "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "common.schema.json#/$defs/PartOfSpeech" } }
       }
     },
     "LexicalClass": {

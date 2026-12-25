@@ -1,5 +1,5 @@
 {
- "$comment": "Cuban Spanish subjects marking their person and number on their verb, determiners and adjectives agreeing with their noun (merging across words: `marks`, `agrees`), a noun or adjective said of the subject taking its number unless it is a group noun (`notSemantic`), heads found by the merge (`find-heads`), and a pronoun subject left out, never one with words of its own (`phrase-variants`, `drop`), and a subject swapped, never for a clitic, remaking what is said of it (`phrase-swaps`); docs/rules/es-phrases.md, written with these by packages/core/scripts/es-phrases.ts. Every form is REVIEW.",
+ "$comment": "Cuban Spanish subjects marking their person and number on their verb, determiners and adjectives agreeing with their noun (merging across words: `marks`, `agrees`), a noun or adjective said of the subject taking its number unless it is a group noun (`notSemantic`), heads found by the merge (`find-heads`), and a pronoun subject left out, never one with words of its own (`phrase-variants`, `drop`), and a subject swapped, never for a clitic, remaking what is said of it (`phrase-swaps`), and another noun in a noun's place, one that nothing determines only within its class (`phrase-puts`, `bare`); docs/rules/es-phrases.md, written with these by packages/core/scripts/es-phrases.ts. Every form is REVIEW.",
  "vectors": [
   {
    "id": "realise/es/phrase/hablar/yo",
@@ -8357,6 +8357,1547 @@
     ]
    },
    "note": "nosotros>2:nsubj *comer,impf,1pl: the imperfect: yo, él and usted take sg.verb (comía)."
+  },
+  {
+   "id": "phrase-puts/es/abuela-subject",
+   "op": "phrase-puts",
+   "args": {
+    "lang": "es",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:abuela",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sg"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:tener",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:fut"
+       },
+       {
+        "lexeme": "lexeme:3sg"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:regalo",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl"
+       }
+      ]
+     }
+    ],
+    "n": 1,
+    "lexemes": [
+     "lexeme:mata",
+     "lexeme:mami",
+     "lexeme:marisol",
+     "lexeme:hermano",
+     "lexeme:habana"
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "lexeme": "lexeme:mami",
+      "words": [
+       {
+        "n": 1,
+        "lexemes": [
+         {
+          "lexeme": "lexeme:mami",
+          "base": true
+         },
+         {
+          "lexeme": "lexeme:sg"
+         }
+        ],
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "mami"
+        }
+       },
+       {
+        "n": 2,
+        "lexemes": [
+         {
+          "lexeme": "lexeme:tener",
+          "base": true
+         },
+         {
+          "lexeme": "lexeme:fut"
+         },
+         {
+          "lexeme": "lexeme:3sg"
+         }
+        ],
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "tendr+á"
+        }
+       },
+       {
+        "n": 3,
+        "lexemes": [
+         {
+          "lexeme": "lexeme:regalo",
+          "base": true
+         },
+         {
+          "lexeme": "lexeme:pl"
+         }
+        ],
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "regalo+s"
+        }
+       }
+      ]
+     },
+     {
+      "lexeme": "lexeme:marisol",
+      "words": [
+       {
+        "n": 1,
+        "lexemes": [
+         {
+          "lexeme": "lexeme:marisol",
+          "base": true
+         }
+        ],
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "Marisol"
+        }
+       },
+       {
+        "n": 2,
+        "lexemes": [
+         {
+          "lexeme": "lexeme:tener",
+          "base": true
+         },
+         {
+          "lexeme": "lexeme:fut"
+         },
+         {
+          "lexeme": "lexeme:3sg"
+         }
+        ],
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "tendr+á"
+        }
+       },
+       {
+        "n": 3,
+        "lexemes": [
+         {
+          "lexeme": "lexeme:regalo",
+          "base": true
+         },
+         {
+          "lexeme": "lexeme:pl"
+         }
+        ],
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "regalo+s"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "note": "*abuela,sg *tener,fut,3sg *regalo,pl: bare, as a name: another such noun or a person's name, never mata or Havana."
+  },
+  {
+   "id": "phrase-puts/es/abuela-object",
+   "op": "phrase-puts",
+   "args": {
+    "lang": "es",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:visitar",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:3sg"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:a"
+       }
+      ],
+      "head": 3,
+      "rel": "case"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:abuela",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sg"
+       }
+      ]
+     }
+    ],
+    "n": 3,
+    "lexemes": [
+     "lexeme:cerveza",
+     "lexeme:marisol"
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "lexeme": "lexeme:marisol",
+      "words": [
+       {
+        "n": 1,
+        "lexemes": [
+         {
+          "lexeme": "lexeme:visitar",
+          "base": true
+         },
+         {
+          "lexeme": "lexeme:pres"
+         },
+         {
+          "lexeme": "lexeme:3sg"
+         }
+        ],
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "visit+a"
+        }
+       },
+       {
+        "n": 2,
+        "lexemes": [
+         {
+          "lexeme": "lexeme:a"
+         }
+        ],
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "a"
+        }
+       },
+       {
+        "n": 3,
+        "lexemes": [
+         {
+          "lexeme": "lexeme:marisol",
+          "base": true
+         }
+        ],
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "Marisol"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "note": "*visitar,pres,3sg a>3:case *abuela,sg: after a preposition, the same."
+  },
+  {
+   "id": "phrase-puts/es/mi-abuela",
+   "op": "phrase-puts",
+   "args": {
+    "lang": "es",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:mi",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:fem"
+       },
+       {
+        "lexeme": "lexeme:sg"
+       }
+      ],
+      "head": 2,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:abuela",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sg"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:cocinar",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:3sg"
+       }
+      ]
+     }
+    ],
+    "n": 2,
+    "lexemes": [
+     "lexeme:mata",
+     "lexeme:marisol"
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "lexeme": "lexeme:mata",
+      "words": [
+       {
+        "n": 1,
+        "lexemes": [
+         {
+          "lexeme": "lexeme:mi",
+          "base": true
+         },
+         {
+          "lexeme": "lexeme:fem"
+         },
+         {
+          "lexeme": "lexeme:sg"
+         }
+        ],
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "mi"
+        }
+       },
+       {
+        "n": 2,
+        "lexemes": [
+         {
+          "lexeme": "lexeme:mata",
+          "base": true
+         },
+         {
+          "lexeme": "lexeme:sg"
+         }
+        ],
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "mata"
+        }
+       },
+       {
+        "n": 3,
+        "lexemes": [
+         {
+          "lexeme": "lexeme:cocinar",
+          "base": true
+         },
+         {
+          "lexeme": "lexeme:pres"
+         },
+         {
+          "lexeme": "lexeme:3sg"
+         }
+        ],
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "cocin+a"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "note": "*mi,fem,sg>2:det *abuela,sg *cocinar,pres,3sg: with a determiner: any noun, no name."
+  },
+  {
+   "id": "phrase-puts/es/la-abuela-unstated",
+   "op": "phrase-puts",
+   "args": {
+    "lang": "es",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:el",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:fem"
+       },
+       {
+        "lexeme": "lexeme:sg"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:abuela",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sg"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:cocinar",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:3sg"
+       }
+      ]
+     }
+    ],
+    "n": 2,
+    "lexemes": [
+     "lexeme:mata",
+     "lexeme:marisol"
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "lexeme": "lexeme:mata",
+      "words": [
+       {
+        "n": 1,
+        "lexemes": [
+         {
+          "lexeme": "lexeme:el",
+          "base": true
+         },
+         {
+          "lexeme": "lexeme:fem"
+         },
+         {
+          "lexeme": "lexeme:sg"
+         }
+        ],
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "l+a"
+        }
+       },
+       {
+        "n": 2,
+        "lexemes": [
+         {
+          "lexeme": "lexeme:mata",
+          "base": true
+         },
+         {
+          "lexeme": "lexeme:sg"
+         }
+        ],
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "mata"
+        }
+       },
+       {
+        "n": 3,
+        "lexemes": [
+         {
+          "lexeme": "lexeme:cocinar",
+          "base": true
+         },
+         {
+          "lexeme": "lexeme:pres"
+         },
+         {
+          "lexeme": "lexeme:3sg"
+         }
+        ],
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "cocin+a"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "note": "*el,fem,sg *abuela,sg *cocinar,pres,3sg: a determiner that states no head counts."
+  },
+  {
+   "id": "phrase-puts/es/del-abuelo",
+   "op": "phrase-puts",
+   "args": {
+    "lang": "es",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:de"
+       }
+      ],
+      "head": 3,
+      "rel": "case"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:el",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:fem"
+       },
+       {
+        "lexeme": "lexeme:sg"
+       }
+      ],
+      "head": 3,
+      "rel": "det"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:casa",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sg"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:del"
+       }
+      ],
+      "head": 5,
+      "rel": "case"
+     },
+     {
+      "n": 5,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:abuelo",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sg"
+       }
+      ]
+     }
+    ],
+    "n": 5,
+    "lexemes": [
+     "lexeme:carro",
+     "lexeme:libro",
+     "lexeme:daniel"
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "lexeme": "lexeme:libro",
+      "words": [
+       {
+        "n": 1,
+        "lexemes": [
+         {
+          "lexeme": "lexeme:de"
+         }
+        ],
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "de"
+        }
+       },
+       {
+        "n": 2,
+        "lexemes": [
+         {
+          "lexeme": "lexeme:el",
+          "base": true
+         },
+         {
+          "lexeme": "lexeme:fem"
+         },
+         {
+          "lexeme": "lexeme:sg"
+         }
+        ],
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "l+a"
+        }
+       },
+       {
+        "n": 3,
+        "lexemes": [
+         {
+          "lexeme": "lexeme:casa",
+          "base": true
+         },
+         {
+          "lexeme": "lexeme:sg"
+         }
+        ],
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "casa"
+        }
+       },
+       {
+        "n": 4,
+        "lexemes": [
+         {
+          "lexeme": "lexeme:del"
+         }
+        ],
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "del"
+        }
+       },
+       {
+        "n": 5,
+        "lexemes": [
+         {
+          "lexeme": "lexeme:libro",
+          "base": true
+         },
+         {
+          "lexeme": "lexeme:sg"
+         }
+        ],
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "libro"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "note": "de>3:case *el,fem,sg>3:det *casa,sg del>5:case *abuelo,sg: del holds the article."
+  },
+  {
+   "id": "phrase-puts/es/name",
+   "op": "phrase-puts",
+   "args": {
+    "lang": "es",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:daniel"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:hablar",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:3sg"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:inglés",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sg"
+       }
+      ]
+     }
+    ],
+    "n": 1,
+    "lexemes": [
+     "lexeme:yasiel",
+     "lexeme:abuelo",
+     "lexeme:libro",
+     "lexeme:miami"
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "lexeme": "lexeme:yasiel",
+      "words": [
+       {
+        "n": 1,
+        "lexemes": [
+         {
+          "lexeme": "lexeme:yasiel"
+         }
+        ],
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "Yasiel"
+        }
+       },
+       {
+        "n": 2,
+        "lexemes": [
+         {
+          "lexeme": "lexeme:hablar",
+          "base": true
+         },
+         {
+          "lexeme": "lexeme:pres"
+         },
+         {
+          "lexeme": "lexeme:3sg"
+         }
+        ],
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "habl+a"
+        }
+       },
+       {
+        "n": 3,
+        "lexemes": [
+         {
+          "lexeme": "lexeme:inglés",
+          "base": true
+         },
+         {
+          "lexeme": "lexeme:sg"
+         }
+        ],
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "inglés"
+        }
+       }
+      ]
+     },
+     {
+      "lexeme": "lexeme:abuelo",
+      "words": [
+       {
+        "n": 1,
+        "lexemes": [
+         {
+          "lexeme": "lexeme:abuelo",
+          "base": true
+         },
+         {
+          "lexeme": "lexeme:sg"
+         }
+        ],
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "abuelo"
+        }
+       },
+       {
+        "n": 2,
+        "lexemes": [
+         {
+          "lexeme": "lexeme:hablar",
+          "base": true
+         },
+         {
+          "lexeme": "lexeme:pres"
+         },
+         {
+          "lexeme": "lexeme:3sg"
+         }
+        ],
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "habl+a"
+        }
+       },
+       {
+        "n": 3,
+        "lexemes": [
+         {
+          "lexeme": "lexeme:inglés",
+          "base": true
+         },
+         {
+          "lexeme": "lexeme:sg"
+         }
+        ],
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "inglés"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "note": "daniel *hablar,pres,3sg *inglés,sg: a name: another, or a noun standing as one."
+  },
+  {
+   "id": "phrase-puts/es/place",
+   "op": "phrase-puts",
+   "args": {
+    "lang": "es",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:vivir",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:3sg"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:en"
+       }
+      ],
+      "head": 3,
+      "rel": "case"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:miami"
+       }
+      ]
+     }
+    ],
+    "n": 3,
+    "lexemes": [
+     "lexeme:daniel",
+     "lexeme:hialeah",
+     "lexeme:abuelo"
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": []
+   },
+   "note": "*vivir,pres,3sg en>3:case miami: a place's name is of no class: not swapped."
+  },
+  {
+   "id": "phrase-puts/es/title",
+   "op": "phrase-puts",
+   "args": {
+    "lang": "es",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:abuelo",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sg"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:pepe"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:tener",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pret"
+       },
+       {
+        "lexeme": "lexeme:3sg"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:suerte",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sg"
+       }
+      ]
+     }
+    ],
+    "n": 1,
+    "lexemes": [
+     "lexeme:papi",
+     "lexeme:daniel"
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": []
+   },
+   "note": "*abuelo,sg pepe *tener,pret,3sg *suerte,sg: beside a name: not swapped."
+  },
+  {
+   "id": "phrase-puts/es/titled",
+   "op": "phrase-puts",
+   "args": {
+    "lang": "es",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:tío",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:fem"
+       },
+       {
+        "lexeme": "lexeme:sg"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:marisol"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:venir",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:3sg"
+       }
+      ]
+     }
+    ],
+    "n": 2,
+    "lexemes": [
+     "lexeme:lili",
+     "lexeme:abuela"
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": []
+   },
+   "note": "*tío,fem,sg marisol *venir,pres,3sg: a name after a title: not swapped."
+  },
+  {
+   "id": "phrase-puts/es/mass",
+   "op": "phrase-puts",
+   "args": {
+    "lang": "es",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:tú"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:tomar",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:2sg"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:café",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sg"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:con"
+       }
+      ],
+      "head": 5,
+      "rel": "case"
+     },
+     {
+      "n": 5,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:leche",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sg"
+       }
+      ]
+     }
+    ],
+    "n": 3,
+    "lexemes": [
+     "lexeme:sillón",
+     "lexeme:arroz",
+     "lexeme:papi"
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "lexeme": "lexeme:arroz",
+      "words": [
+       {
+        "n": 1,
+        "lexemes": [
+         {
+          "lexeme": "lexeme:tú"
+         }
+        ],
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "tú"
+        }
+       },
+       {
+        "n": 2,
+        "lexemes": [
+         {
+          "lexeme": "lexeme:tomar",
+          "base": true
+         },
+         {
+          "lexeme": "lexeme:pres"
+         },
+         {
+          "lexeme": "lexeme:2sg"
+         }
+        ],
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "tom+as"
+        }
+       },
+       {
+        "n": 3,
+        "lexemes": [
+         {
+          "lexeme": "lexeme:arroz",
+          "base": true
+         },
+         {
+          "lexeme": "lexeme:sg"
+         }
+        ],
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "arroz"
+        }
+       },
+       {
+        "n": 4,
+        "lexemes": [
+         {
+          "lexeme": "lexeme:con"
+         }
+        ],
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "con"
+        }
+       },
+       {
+        "n": 5,
+        "lexemes": [
+         {
+          "lexeme": "lexeme:leche",
+          "base": true
+         },
+         {
+          "lexeme": "lexeme:sg"
+         }
+        ],
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "leche"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "note": "tú *tomar,pres,2sg *café,sg con>5:case *leche,sg: a substance: another substance."
+  },
+  {
+   "id": "phrase-puts/es/mucho",
+   "op": "phrase-puts",
+   "args": {
+    "lang": "es",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:mucho",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:masc"
+       },
+       {
+        "lexeme": "lexeme:sg"
+       }
+      ],
+      "head": 2,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:café",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sg"
+       }
+      ]
+     }
+    ],
+    "n": 2,
+    "lexemes": [
+     "lexeme:sillón",
+     "lexeme:arroz"
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "lexeme": "lexeme:arroz",
+      "words": [
+       {
+        "n": 1,
+        "lexemes": [
+         {
+          "lexeme": "lexeme:mucho",
+          "base": true
+         },
+         {
+          "lexeme": "lexeme:masc"
+         },
+         {
+          "lexeme": "lexeme:sg"
+         }
+        ],
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "mucho"
+        }
+       },
+       {
+        "n": 2,
+        "lexemes": [
+         {
+          "lexeme": "lexeme:arroz",
+          "base": true
+         },
+         {
+          "lexeme": "lexeme:sg"
+         }
+        ],
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "arroz"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "note": "*mucho,masc,sg>2:det *café,sg: mucho says how much, not which: still a substance."
+  },
+  {
+   "id": "phrase-puts/es/mass-plural",
+   "op": "phrase-puts",
+   "args": {
+    "lang": "es",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:comprar",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pret"
+       },
+       {
+        "lexeme": "lexeme:3sg"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:regalo",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pl"
+       }
+      ]
+     }
+    ],
+    "n": 2,
+    "lexemes": [
+     "lexeme:libro"
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "lexeme": "lexeme:libro",
+      "words": [
+       {
+        "n": 1,
+        "lexemes": [
+         {
+          "lexeme": "lexeme:comprar",
+          "base": true
+         },
+         {
+          "lexeme": "lexeme:pret"
+         },
+         {
+          "lexeme": "lexeme:3sg"
+         }
+        ],
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "compr+ó"
+        }
+       },
+       {
+        "n": 2,
+        "lexemes": [
+         {
+          "lexeme": "lexeme:libro",
+          "base": true
+         },
+         {
+          "lexeme": "lexeme:pl"
+         }
+        ],
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "libro+s"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "note": "*comprar,pret,3sg *regalo,pl: a bare plural: any noun."
+  },
+  {
+   "id": "phrase-puts/es/set",
+   "op": "phrase-puts",
+   "args": {
+    "lang": "es",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:tener",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:3sg"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:hambre",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sg"
+       }
+      ]
+     }
+    ],
+    "n": 2,
+    "lexemes": [
+     "lexeme:agua",
+     "lexeme:casa"
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": []
+   },
+   "note": "*tener,pres,3sg *hambre,sg: of no class: not swapped."
+  },
+  {
+   "id": "phrase-puts/es/language",
+   "op": "phrase-puts",
+   "args": {
+    "lang": "es",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:hablar",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:español",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:sg"
+       }
+      ]
+     }
+    ],
+    "n": 2,
+    "lexemes": [
+     "lexeme:libro",
+     "lexeme:inglés"
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "lexeme": "lexeme:inglés",
+      "words": [
+       {
+        "n": 1,
+        "lexemes": [
+         {
+          "lexeme": "lexeme:hablar",
+          "base": true
+         },
+         {
+          "lexeme": "lexeme:pres"
+         },
+         {
+          "lexeme": "lexeme:1sg"
+         }
+        ],
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "habl+o"
+        }
+       },
+       {
+        "n": 2,
+        "lexemes": [
+         {
+          "lexeme": "lexeme:inglés",
+          "base": true
+         },
+         {
+          "lexeme": "lexeme:sg"
+         }
+        ],
+        "added": [],
+        "removed": [],
+        "realisation": {
+         "form": "inglés"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "note": "*hablar,pres,1sg *español,sg: a language: another."
   }
  ]
 }
