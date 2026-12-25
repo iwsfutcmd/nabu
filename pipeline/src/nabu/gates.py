@@ -122,7 +122,12 @@ def measure(r: Report, lexicon: BundleLexicon, facets: list[str] | None) -> Need
     # män and sän; su's fleeting y), gated with a closed lexeme, set aside with an open one.
     # So is one taken only inside derived words (ADR 0170: composites, each learned whole as a
     # lexeme of its own, its form what its parts make): jv's suffix vowel (nukokaké, nunggoni).
-    derived = {str(lx.id) for lx in lexicon.lexemes if lx.madeOf}
+    # A root in a Form (hbo's verbs, apc's) is no derived word: none of its parts is a word, with a
+    # part of speech, so its rules are gated as any verb's (#616, the owner on #30).
+    word = {str(lx.id) for lx in lexicon.lexemes if lx.pos}
+    derived = {
+        str(lx.id) for lx in lexicon.lexemes if lx.madeOf and any(str(m) in word for m in lx.madeOf)
+    }
     # So is a bound lexeme's allomorph whose every host is closed-class (uz's -ni and -ning after
     # men and sen: meni, mening), gated with those lexemes.
     out: list[Track] = []
