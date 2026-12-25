@@ -252,8 +252,9 @@ pronoun subject is found; a demonstrative, an adjective or a preposition is not 
 that needs one states it. A subject two verbs would take (*My ideme na vandrovku; poď, budeme traja*) is stated on its
 token in the source (`n`, `head`, `rel`), to the first verb; so is a particle's word (*ani ja*). Of two nominatives
 on either side of byť a name is described, the subject, else the first, and the other is said of it (*Marta je Poľka*;
-language.yaml `predication`, ADR 0190); two joined or compared stay unsettled. Each row is a
-course sentence's tokens.
+language.yaml `predication`, ADR 0190); two joined or compared stay unsettled. A word two verbs would take is the
+subject of its own clause's (language.yaml `clause`: what ale or a subordinator ends), and the search tells the other
+(`across`, #472). Each row is a course sentence's tokens.
 
 | sentence | the words | found | unsettled |
 |---|---|---|---|
@@ -263,6 +264,8 @@ course sentence's tokens.
 | s.u02.9: two nominatives beside byť: the name is described | <bdi lang="sk">Marta je Poľka</bdi> | 1 → 2 nsubj, 3 → 2 xcomp |  |
 | name-after-byť: the name after the verb (Brat je Rudo): still the one described | <bdi lang="sk">brat je Rudo</bdi> | 1 → 2 xcomp, 3 → 2 nsubj |  |
 | s.u18.3: one compared, after než: unsettled | <bdi lang="sk">Liam je než Samko</bdi> | none | 1: 2 nsubj; 4: 2 nsubj |
+| s.cv04.73: ale between two clauses: each verb its own subject (#472) | <bdi lang="sk">mama pije víno ale otec pije mlieko</bdi> | 1 → 2 nsubj, 5 → 6 nsubj |  |
+| s.cv08.64: lebo ends the first clause: Lucka is je's (#472) | <bdi lang="sk">Lucka je doma lebo prší</bdi> | 1 → 2 nsubj |  |
 
 ## Left out
 

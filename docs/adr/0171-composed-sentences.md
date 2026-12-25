@@ -258,3 +258,28 @@ café*), a language (*hablo español*), a day (*hoy es lunes*).
 
 Every class and mark is REVIEW. No Spanish grammar is in the reference library, so no page is cited: the marks rest on
 the course's own lines. Vectors: conformance/realise-es-phrases.json `phrase-puts/…`.
+
+## Amendment of 2026-12-24 (Proposed): clauses settle heads, and guard what may be left out (issue #472, epic #30)
+
+`clause` (the amendment of 2026-12-17) was read only by a swap's binding. Core `findHeads` did not read it, so in *Lucka
+je doma, lebo prší* the name was left unsettled between *je* and *prší*, and most of the words es and sk left unsettled
+were of this kind, not a matter of valency.
+
+- **A word its own clause has a head for takes that head.** Where heads in several clauses could take a word, those in
+  other clauses are set aside. A word whose every head is in another clause keeps them, unsettled if there are several.
+- **What was set aside is told**, `across` on the found head. A verb it could also serve that has no subject of its own
+  shares it (*yo era pobre, pero soy rico*), so the composer swaps no such word, as it already did where the source
+  states the head. A head the source states no longer hides the second verb: apc's *I want a hot coffee, I'm cold* gave *I want
+  a hot coffee, you're cold*, and 14 such lines of two sentences are gone.
+- **A subject is never left out where an earlier one would be taken for it** (core `phraseVariants`): *él sabe que ella
+  está aquí* is not *él sabe que está aquí*, where he is the one who is here. The test is the merge's: an earlier word
+  under another head by the same relation, of another lexeme, that the verb as written would take. *Yo quiero ir, pero yo
+  no puedo* may lose its second *yo*. This holds in every language, whether or not it states `clause`.
+- es and sk state `clause` on their subordinators and on *pero* and *ale*. The conjunctions that join words as often as
+  clauses (*y, o, a, alebo*) are left out, as chg's *wa* is.
+- es's NOUN has a host for an object (`rel: obj`). It marks nothing, so none is found: it is stated on the token where a
+  verb whose ending says no person would take the noun for its subject (*tenía un patio grande*).
+
+Every relation this adds was read (2026-12-24): 29 in es, two of them objects taken for subjects and now stated; 33 in sk
+and 4 in chg, all right. None found before is lost. Every `clause` is REVIEW. Not reached: a clause that opens with its
+subordinator (*Ak prší, Lucka je doma*) is not told apart from the next, since the merge does not see the comma.

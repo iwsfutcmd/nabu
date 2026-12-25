@@ -11559,6 +11559,221 @@
    "note": "s.u18.3: one compared, after než: unsettled."
   },
   {
+   "id": "find-heads/sk/s.cv04.73",
+   "op": "find-heads",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:mama",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:piť",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:3sg"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:víno",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:acc.sg"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ale"
+       }
+      ]
+     },
+     {
+      "n": 5,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:otec",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ]
+     },
+     {
+      "n": 6,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:piť",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:3sg"
+       }
+      ]
+     },
+     {
+      "n": 7,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:mlieko",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:acc.sg"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "found": [
+      {
+       "n": 1,
+       "head": 2,
+       "rel": "nsubj",
+       "across": [
+        {
+         "head": 6,
+         "rel": "nsubj"
+        }
+       ]
+      },
+      {
+       "n": 5,
+       "head": 6,
+       "rel": "nsubj",
+       "across": [
+        {
+         "head": 2,
+         "rel": "nsubj"
+        }
+       ]
+      }
+     ],
+     "unsettled": []
+    }
+   },
+   "note": "s.cv04.73: ale between two clauses: each verb its own subject (#472)."
+  },
+  {
+   "id": "find-heads/sk/s.cv08.64",
+   "op": "find-heads",
+   "args": {
+    "lang": "sk",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:lucka",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:byť",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:3sg"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:doma"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:lebo"
+       }
+      ]
+     },
+     {
+      "n": 5,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:pršať",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:3sg"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "found": [
+      {
+       "n": 1,
+       "head": 2,
+       "rel": "nsubj",
+       "across": [
+        {
+         "head": 5,
+         "rel": "nsubj"
+        }
+       ]
+      }
+     ],
+     "unsettled": []
+    }
+   },
+   "note": "s.cv08.64: lebo ends the first clause: Lucka is je's (#472)."
+  },
+  {
    "id": "phrase-variants/sk/ja",
    "op": "phrase-variants",
    "args": {

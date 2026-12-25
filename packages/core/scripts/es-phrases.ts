@@ -175,7 +175,10 @@ A course's tokens may state no head: core \`findHeads\` finds them by the same m
 relation of its part of speech's \`on\` only where the two, merged, are what the sentence writes and the head marks a value
 the word decides: its person and number, never one its part of speech brings of itself (a noun's third person). So a
 pronoun subject is found; a determiner or an adjective is not (agreement proves no head), and a sentence that needs one
-states it. Each row is a course sentence's tokens.
+states it. A word two verbs would take is the subject of its own clause's (language.yaml \`clause\`: what pero or a
+subordinator ends), and the search tells the other (\`across\`, #472): a subject two verbs share is never swapped. An
+object marks nothing on its verb, so it is stated where it would pass for a subject (*tenía un patio grande*). Each row is
+a course sentence's tokens.
 
 | sentence | the words | found | unsettled |
 |---|---|---|---|
@@ -185,6 +188,8 @@ const FOUND = [
   ["s.u18.13", "*ir,pres,3sg con>3:case él", "a pronoun with a preposition is no subject (#560)"],
   ["s.u19.29", "yo *ir,cond,sg.verb *trabajar,pres,1sg", "a subject of two verbs, one of which does not say its person: neither (#560)"],
   ["s.cf05.10", "Qué tú *saber,pres,2sg", "a pronoun after its verb, in a Cuban question"],
+  ["s.u10.49", "yo *querer,pres,1sg *ir,inf pero no *poder,pres,1sg", "a subject two verbs could take: its own clause's (#472)"],
+  ["s.cf08.33", "él *saber,pres,3sg que ella *estar,pres,3sg aquí", "que begins a clause with a subject of its own (#472)"],
 ] as const;
 for (const [id, spec, why] of FOUND) {
   const words = parsePhrase(spec.replace("Qué ", "qué "));
@@ -227,6 +232,8 @@ const VARIANTS = [
   ["yo-cond", "yo>2:nsubj *ir,cond,sg.verb", "yo beside a verb that does not say its person: stays (#560)"],
   ["y-ella", "y>2:cc ella>3:nsubj *vivir,pres,3sg", "y ella, set against an earlier subject: stays (#560)"],
   ["yo-mismo", "yo>3:nsubj *mismo,masc,sg>1:det *hacer,pret,1sg", "yo with mismo of its own: stays"],
+  ["s.cf08.33", "él>2:nsubj *saber,pres,3sg que ella>5:nsubj *estar,pres,3sg aquí", "ella stays: él would be taken for the one who is here (#472); él may go"],
+  ["s.u10.49/yo", "yo>2:nsubj *querer,pres,1sg *ir,inf pero yo>6:nsubj *poder,pres,1sg", "the same person twice: either yo may go (#472)"],
 ] as const;
 for (const [id, spec, why] of VARIANTS) {
   const words = parsePhrase(spec);

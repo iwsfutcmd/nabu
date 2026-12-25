@@ -653,7 +653,9 @@ sentences:
       text: Ella descansa porque está mal.
       tokens: [{surface: Ella, lexeme: ella}, {surface: descansa, lexemes: [{lexeme: descansar, surface: descans, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: a}]}, {surface: porque, lexeme: porque},
         {surface: está, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mal, lexeme: mal}]
-      reverse: Ella descansa porque está mal
+      reverse: |-
+        Ella descansa porque está mal
+        descansa porque está mal
   translations:
     en: She('s resting| is resting| rests) because she('s not| is not| isn't) well.
   provenance:

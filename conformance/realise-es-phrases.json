@@ -5169,6 +5169,205 @@
    "note": "s.cf05.10: a pronoun after its verb, in a Cuban question."
   },
   {
+   "id": "find-heads/es/s.u10.49",
+   "op": "find-heads",
+   "args": {
+    "lang": "es",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:yo"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:querer",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ir",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:inf"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:pero"
+       }
+      ]
+     },
+     {
+      "n": 5,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:no"
+       }
+      ]
+     },
+     {
+      "n": 6,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:poder",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "found": [
+      {
+       "n": 1,
+       "head": 2,
+       "rel": "nsubj",
+       "across": [
+        {
+         "head": 6,
+         "rel": "nsubj"
+        }
+       ]
+      }
+     ],
+     "unsettled": []
+    }
+   },
+   "note": "s.u10.49: a subject two verbs could take: its own clause's (#472)."
+  },
+  {
+   "id": "find-heads/es/s.cf08.33",
+   "op": "find-heads",
+   "args": {
+    "lang": "es",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:él"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:saber",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:3sg"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:que"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ella"
+       }
+      ]
+     },
+     {
+      "n": 5,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:estar",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:3sg"
+       }
+      ]
+     },
+     {
+      "n": 6,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:aquí"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "found": [
+      {
+       "n": 1,
+       "head": 2,
+       "rel": "nsubj",
+       "across": [
+        {
+         "head": 5,
+         "rel": "nsubj"
+        }
+       ]
+      },
+      {
+       "n": 4,
+       "head": 5,
+       "rel": "nsubj",
+       "across": [
+        {
+         "head": 2,
+         "rel": "nsubj"
+        }
+       ]
+      }
+     ],
+     "unsettled": []
+    }
+   },
+   "note": "s.cf08.33: que begins a clause with a subject of its own (#472)."
+  },
+  {
    "id": "phrase-variants/es/yo-before",
    "op": "phrase-variants",
    "args": {
@@ -5666,6 +5865,325 @@
     "value": []
    },
    "note": "yo>3:nsubj *mismo,masc,sg>1:det *hacer,pret,1sg: yo with mismo of its own: stays."
+  },
+  {
+   "id": "phrase-variants/es/s.cf08.33",
+   "op": "phrase-variants",
+   "args": {
+    "lang": "es",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:él"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:saber",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:3sg"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:que"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ella"
+       }
+      ],
+      "head": 5,
+      "rel": "nsubj"
+     },
+     {
+      "n": 5,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:estar",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:3sg"
+       }
+      ]
+     },
+     {
+      "n": 6,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:aquí"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "dropped": [
+       1
+      ],
+      "left": [],
+      "alike": [],
+      "words": [
+       {
+        "n": 2,
+        "realisation": {
+         "form": "sab+e"
+        }
+       },
+       {
+        "n": 3,
+        "realisation": {
+         "form": "que"
+        }
+       },
+       {
+        "n": 4,
+        "realisation": {
+         "form": "ella"
+        }
+       },
+       {
+        "n": 5,
+        "realisation": {
+         "form": "est+á"
+        }
+       },
+       {
+        "n": 6,
+        "realisation": {
+         "form": "aquí"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "note": "él>2:nsubj *saber,pres,3sg que ella>5:nsubj *estar,pres,3sg aquí: ella stays: él would be taken for the one who is here (#472); él may go."
+  },
+  {
+   "id": "phrase-variants/es/s.u10.49/yo",
+   "op": "phrase-variants",
+   "args": {
+    "lang": "es",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:yo"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:querer",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ir",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:inf"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:pero"
+       }
+      ]
+     },
+     {
+      "n": 5,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:yo"
+       }
+      ],
+      "head": 6,
+      "rel": "nsubj"
+     },
+     {
+      "n": 6,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:poder",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "dropped": [
+       5
+      ],
+      "left": [],
+      "alike": [],
+      "words": [
+       {
+        "n": 1,
+        "realisation": {
+         "form": "yo"
+        }
+       },
+       {
+        "n": 2,
+        "realisation": {
+         "form": "quier+o"
+        }
+       },
+       {
+        "n": 3,
+        "realisation": {
+         "form": "ir"
+        }
+       },
+       {
+        "n": 4,
+        "realisation": {
+         "form": "pero"
+        }
+       },
+       {
+        "n": 6,
+        "realisation": {
+         "form": "pued+o"
+        }
+       }
+      ]
+     },
+     {
+      "dropped": [
+       1
+      ],
+      "left": [],
+      "alike": [],
+      "words": [
+       {
+        "n": 2,
+        "realisation": {
+         "form": "quier+o"
+        }
+       },
+       {
+        "n": 3,
+        "realisation": {
+         "form": "ir"
+        }
+       },
+       {
+        "n": 4,
+        "realisation": {
+         "form": "pero"
+        }
+       },
+       {
+        "n": 5,
+        "realisation": {
+         "form": "yo"
+        }
+       },
+       {
+        "n": 6,
+        "realisation": {
+         "form": "pued+o"
+        }
+       }
+      ]
+     },
+     {
+      "dropped": [
+       1,
+       5
+      ],
+      "left": [],
+      "alike": [],
+      "words": [
+       {
+        "n": 2,
+        "realisation": {
+         "form": "quier+o"
+        }
+       },
+       {
+        "n": 3,
+        "realisation": {
+         "form": "ir"
+        }
+       },
+       {
+        "n": 4,
+        "realisation": {
+         "form": "pero"
+        }
+       },
+       {
+        "n": 6,
+        "realisation": {
+         "form": "pued+o"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "note": "yo>2:nsubj *querer,pres,1sg *ir,inf pero yo>6:nsubj *poder,pres,1sg: the same person twice: either yo may go (#472)."
   },
   {
    "id": "phrase-swaps/es/yo",

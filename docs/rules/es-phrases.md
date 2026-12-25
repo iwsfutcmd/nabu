@@ -149,7 +149,10 @@ A course's tokens may state no head: core `findHeads` finds them by the same mer
 relation of its part of speech's `on` only where the two, merged, are what the sentence writes and the head marks a value
 the word decides: its person and number, never one its part of speech brings of itself (a noun's third person). So a
 pronoun subject is found; a determiner or an adjective is not (agreement proves no head), and a sentence that needs one
-states it. Each row is a course sentence's tokens.
+states it. A word two verbs would take is the subject of its own clause's (language.yaml `clause`: what pero or a
+subordinator ends), and the search tells the other (`across`, #472): a subject two verbs share is never swapped. An
+object marks nothing on its verb, so it is stated where it would pass for a subject (*tenía un patio grande*). Each row is
+a course sentence's tokens.
 
 | sentence | the words | found | unsettled |
 |---|---|---|---|
@@ -157,6 +160,8 @@ states it. Each row is a course sentence's tokens.
 | s.u18.13: a pronoun with a preposition is no subject (#560) | <bdi lang="es-Latn-CU">va con él</bdi> | none |  |
 | s.u19.29: a subject of two verbs, one of which does not say its person: neither (#560) | <bdi lang="es-Latn-CU">yo iría trabajo</bdi> | none | 1: 2 nsubj or 3 nsubj |
 | s.cf05.10: a pronoun after its verb, in a Cuban question | <bdi lang="es-Latn-CU">qué tú sabes</bdi> | 2 → 3 nsubj |  |
+| s.u10.49: a subject two verbs could take: its own clause's (#472) | <bdi lang="es-Latn-CU">yo quiero ir pero no puedo</bdi> | 1 → 2 nsubj |  |
+| s.cf08.33: que begins a clause with a subject of its own (#472) | <bdi lang="es-Latn-CU">él sabe que ella está aquí</bdi> | 1 → 2 nsubj, 4 → 5 nsubj |  |
 
 ## Left out
 
@@ -177,6 +182,8 @@ adds the variants to the accept sets.
 | <bdi lang="es-Latn-CU">yo iría</bdi>: yo beside a verb that does not say its person: stays (#560) | none |
 | <bdi lang="es-Latn-CU">y ella vive</bdi>: y ella, set against an earlier subject: stays (#560) | none |
 | <bdi lang="es-Latn-CU">yo mismo hice</bdi>: yo with mismo of its own: stays | none |
+| <bdi lang="es-Latn-CU">él sabe que ella está aquí</bdi>: ella stays: él would be taken for the one who is here (#472); él may go | <bdi lang="es-Latn-CU">sabe que ella está aquí</bdi> |
+| <bdi lang="es-Latn-CU">yo quiero ir pero yo puedo</bdi>: the same person twice: either yo may go (#472) | <bdi lang="es-Latn-CU">yo quiero ir pero puedo</bdi><br><bdi lang="es-Latn-CU">quiero ir pero yo puedo</bdi><br><bdi lang="es-Latn-CU">quiero ir pero puedo</bdi> |
 
 ## Swapped
 

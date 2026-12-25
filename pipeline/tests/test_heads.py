@@ -45,3 +45,20 @@ def test_jv_heads_stated_on_tokens_are_read(core_cli: CoreCli) -> None:
     assert all(f.error is None and not f.unsettled for f in forms.values())
     # Yèn aku bisa, aku teka: each aku the subject of its own clause's verb.
     assert forms["s.cf11.12"].found == [Relation(2, 3, "nsubj"), Relation(4, 5, "nsubj")]
+
+
+def test_a_subject_two_clauses_share_is_told(core_cli: CoreCli) -> None:
+    # Found in its own clause (#472), the second verb having no subject of its own: shared, so the
+    # composer swaps none. Two verbs with a subject each share none.
+    _diags, compiled = compiled_course(core_cli, "es")
+    assert compiled is not None and compiled.tokens is not None
+    es = {f.item: f for f in find(compiled.tokens, "es-Latn/standard", core_cli)}
+    # Yo quiero ir, pero no puedo. Él sabe que ella está aquí.
+    assert es["s.u10.49"].shared == {1}
+    assert es["s.cf08.33"].found == [Relation(1, 2, "nsubj"), Relation(4, 5, "nsubj")]
+    assert not es["s.cf08.33"].shared
+    # Stated by the source, found nowhere else by the merge: apc I want a hot coffee, I'm cold.
+    _diags, compiled = compiled_course(core_cli, "apc")
+    assert compiled is not None and compiled.tokens is not None
+    apc = {f.item: f for f in find(compiled.tokens, "apc-Arab/standard", core_cli)}
+    assert apc["s.cv07.15"].shared
