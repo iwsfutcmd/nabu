@@ -1529,6 +1529,35 @@ sentences:
   provenance:
     author: llm:claude@grc-gates-v1
     status: draft
+- id: s.07.117
+  node: grc.u07.counting
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: τὸ τεῖχος.
+      tokens: [{surface: τὸ, lexemes: [{lexeme: ho, base: true}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τὸ}}, {surface: τεῖχος, lexemes: [{lexeme: teichos, base: true}, {lexeme: dir.sg}],
+          readings: {attic: τεῖχος}}]
+      reverse: τὸ τεῖχος
+  translations:
+    en: The (wall|city wall|city walls|walls).
+  provenance:
+    author: llm:claude@grc-gates-v5
+    status: draft
+- id: s.07.118
+  node: grc.u07.counting
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: ἀκούω τῶν στρατιωτῶν λεγόντων.
+      tokens: [{surface: ἀκούω, lexemes: [{lexeme: akouo, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: ᾰ̓κούω}}, {surface: τῶν, lexemes: [{lexeme: ho, base: true}, {lexeme: masc}, {lexeme: gen.pl}],
+          readings: {attic: τῶν}}, {surface: στρατιωτῶν, lexemes: [{lexeme: stratiotes, base: true}, {lexeme: gen.pl}], readings: {attic: στρᾰτῐωτῶν}}, {surface: λεγόντων, lexemes: [{lexeme: lego, surface: λεγ,
+              base: true}, {lexeme: ptcp}, {lexeme: masc}, {lexeme: gen.pl, surface: όντων}], readings: {attic: λεγόντων}}]
+      reverse: ἀκούω τῶν στρατιωτῶν λεγόντων
+  translations:
+    en: I hear the soldiers (talking|speaking).
+  provenance:
+    author: llm:claude@grc-gates-v5
+    status: draft
 stories:
 - id: grc.story.the-sea
   node: grc.u07.story

@@ -756,6 +756,34 @@ sentences:
   provenance:
     author: llm:claude@grc-gates-v1
     status: draft
+- id: s.05.60
+  node: grc.u05.we-will-wait
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: τὴν μητέρα περιμένω.
+      tokens: [{surface: τὴν, lexemes: [{lexeme: ho, base: true}, {lexeme: fem}, {lexeme: acc.sg}], readings: {attic: τὴν}}, {surface: μητέρα, lexemes: [{lexeme: meter, surface: μητέρ, base: true}, {lexeme: acc.sg,
+              surface: α}], readings: {attic: μητέρᾰ}}, {surface: περιμένω, lexemes: [{lexeme: perimeno, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: περῐμένω}}]
+      reverse: τὴν μητέρα περιμένω
+  translations:
+    en: I (am waiting|wait) for (the|my) mother.
+  provenance:
+    author: llm:claude@grc-gates-v5
+    status: draft
+- id: s.05.61
+  node: grc.u05.we-will-wait
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: τὴν μητέρα περιμένομεν.
+      tokens: [{surface: τὴν, lexemes: [{lexeme: ho, base: true}, {lexeme: fem}, {lexeme: acc.sg}], readings: {attic: τὴν}}, {surface: μητέρα, lexemes: [{lexeme: meter, surface: μητέρ, base: true}, {lexeme: acc.sg,
+              surface: α}], readings: {attic: μητέρᾰ}}, {surface: περιμένομεν, lexemes: [{lexeme: perimeno, surface: περιμέν, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: ομεν}], readings: {attic: περῐμένομεν}}]
+      reverse: τὴν μητέρα περιμένομεν
+  translations:
+    en: We (are waiting|wait) for (the|our) mother.
+  provenance:
+    author: llm:claude@grc-gates-v5
+    status: draft
 stories:
 - id: grc.story.wait-for-us
   node: grc.u05.story

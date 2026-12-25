@@ -1326,6 +1326,67 @@ sentences:
   provenance:
     author: llm:claude@grc-gates-v1
     status: draft
+- id: s.cv07.102
+  node: grc.cv07.counting
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: ὁρᾷς τὸ τεῖχος;
+      tokens: [{surface: ὁρᾷς, lexemes: [{lexeme: horao, surface: ὁρ, base: true}, {lexeme: pres}, {lexeme: 2sg, surface: ᾷς}], readings: {attic: ὁρᾷς}}, {surface: τὸ, lexemes: [{lexeme: ho, base: true},
+            {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τὸ}}, {surface: τεῖχος, lexemes: [{lexeme: teichos, base: true}, {lexeme: dir.sg}], readings: {attic: τεῖχος}}]
+      reverse: ὁρᾷς τὸ τεῖχος
+  translations:
+    en: Do you see the (wall|city wall|city walls|walls)?
+  provenance:
+    author: llm:claude@grc-gates-v5
+    status: draft
+- id: s.cv07.103
+  node: grc.cv07.counting
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: ἀκούεις τῶν φίλων λεγόντων;
+      tokens: [{surface: ἀκούεις, lexemes: [{lexeme: akouo, base: true}, {lexeme: pres}, {lexeme: 2sg}], readings: {attic: ᾰ̓κούεις}}, {surface: τῶν, lexemes: [{lexeme: ho, base: true}, {lexeme: masc},
+            {lexeme: gen.pl}], readings: {attic: τῶν}}, {surface: φίλων, lexemes: [{lexeme: philos, base: true}, {lexeme: gen.pl}], readings: {attic: φῐ́λων}}, {surface: λεγόντων, lexemes: [{lexeme: lego,
+              surface: λεγ, base: true}, {lexeme: ptcp}, {lexeme: masc}, {lexeme: gen.pl, surface: όντων}], readings: {attic: λεγόντων}}]
+      reverse: ἀκούεις τῶν φίλων λεγόντων
+  translations:
+    en: Do you hear (the|your) friends (talking|speaking)?
+  provenance:
+    author: llm:claude@grc-gates-v5
+    status: draft
+- id: s.cv07.104
+  node: grc.cv07.counting
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: ἀκούομεν τῶν στρατιωτῶν λεγόντων.
+      tokens: [{surface: ἀκούομεν, lexemes: [{lexeme: akouo, base: true}, {lexeme: pres}, {lexeme: 1pl}], readings: {attic: ᾰ̓κούομεν}}, {surface: τῶν, lexemes: [{lexeme: ho, base: true}, {lexeme: masc},
+            {lexeme: gen.pl}], readings: {attic: τῶν}}, {surface: στρατιωτῶν, lexemes: [{lexeme: stratiotes, base: true}, {lexeme: gen.pl}], readings: {attic: στρᾰτῐωτῶν}}, {surface: λεγόντων, lexemes: [
+            {lexeme: lego, surface: λεγ, base: true}, {lexeme: ptcp}, {lexeme: masc}, {lexeme: gen.pl, surface: όντων}], readings: {attic: λεγόντων}}]
+      reverse: ἀκούομεν τῶν στρατιωτῶν λεγόντων
+  translations:
+    en: We hear the soldiers (talking|speaking).
+  provenance:
+    author: llm:claude@grc-gates-v5
+    status: draft
+- id: s.cv07.105
+  node: grc.cv07.counting
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: ἀκούουσι τῶν στρατιωτῶν λεγόντων.
+      tokens: [{surface: ἀκούουσι, lexemes: [{lexeme: akouo, base: true}, {lexeme: pres}, {lexeme: 3pl}], readings: {attic: ᾰ̓κούουσῐ}}, {surface: τῶν, lexemes: [{lexeme: ho, base: true}, {lexeme: masc},
+            {lexeme: gen.pl}], readings: {attic: τῶν}}, {surface: στρατιωτῶν, lexemes: [{lexeme: stratiotes, base: true}, {lexeme: gen.pl}], readings: {attic: στρᾰτῐωτῶν}}, {surface: λεγόντων, lexemes: [
+            {lexeme: lego, surface: λεγ, base: true}, {lexeme: ptcp}, {lexeme: masc}, {lexeme: gen.pl, surface: όντων}], readings: {attic: λεγόντων}}]
+      reverse: |-
+        ἀκούουσι τῶν στρατιωτῶν λεγόντων
+        ἀκούουσιν τῶν στρατιωτῶν λεγόντων
+  translations:
+    en: They hear the soldiers (talking|speaking).
+  provenance:
+    author: llm:claude@grc-gates-v5
+    status: draft
 stories:
 - id: grc.story.cv07.the-sea
   node: grc.cv07.story

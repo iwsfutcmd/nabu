@@ -841,6 +841,35 @@ sentences:
   provenance:
     author: llm:claude@grc-gates-v1
     status: draft
+- id: s.cv02.68
+  node: grc.cv02.older-and-younger
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: ἡ θυγάτηρ τὴν μητέρα ὁρᾷ.
+      tokens: [{surface: ἡ, lexemes: [{lexeme: ho, base: true}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: ἡ}}, {surface: θυγάτηρ, lexemes: [{lexeme: thygater, base: true}, {lexeme: nom.sg}], readings: {
+            attic: θῠγᾰ́τηρ}}, {surface: τὴν, lexemes: [{lexeme: ho, base: true}, {lexeme: fem}, {lexeme: acc.sg}], readings: {attic: τὴν}}, {surface: μητέρα, lexemes: [{lexeme: meter, surface: μητέρ, base: true},
+            {lexeme: acc.sg, surface: α}], readings: {attic: μητέρᾰ}}, {surface: ὁρᾷ, lexemes: [{lexeme: horao, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ὁρᾷ}}]
+      reverse: ἡ θυγάτηρ τὴν μητέρα ὁρᾷ
+  translations:
+    en: The daughter (sees|can see) (the|her) mother.
+  provenance:
+    author: llm:claude@grc-gates-v5
+    status: draft
+- id: s.cv02.69
+  node: grc.cv02.older-and-younger
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: ὁρῶμεν τὴν μητέρα.
+      tokens: [{surface: ὁρῶμεν, lexemes: [{lexeme: horao, base: true}, {lexeme: pres}, {lexeme: 1pl}], readings: {attic: ὁρῶμεν}}, {surface: τὴν, lexemes: [{lexeme: ho, base: true}, {lexeme: fem}, {lexeme: acc.sg}],
+          readings: {attic: τὴν}}, {surface: μητέρα, lexemes: [{lexeme: meter, surface: μητέρ, base: true}, {lexeme: acc.sg, surface: α}], readings: {attic: μητέρᾰ}}]
+      reverse: ὁρῶμεν τὴν μητέρα
+  translations:
+    en: We (see|can see) (the|our) mother.
+  provenance:
+    author: llm:claude@grc-gates-v5
+    status: draft
 stories:
 - id: grc.story.cv02.two-sons
   node: grc.cv02.story
