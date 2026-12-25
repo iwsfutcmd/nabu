@@ -179,8 +179,8 @@ rules:
   name: {en: "the article ha-"}
   branches: {double: {en: "before most letters"}, alef: {en: "before alef, ayin and resh"}, qamets: {en: "on the nouns whose first vowel changes after it"}, he: {en: "before ḥā, and an unstressed hā or ʿā"}, stressed: {en: "before a stressed hā or ʿā"}}
 - id: 'rule:hbo-assimilation'
-  name: {en: "a verb's last letter before -tî, -tā and -nû"}
-  branches: {nun: {en: "going into the ending"}}
+  name: {en: "the verb nāṯan, to give"}
+  branches: {nun: {en: "its last n going into -tî and -tā"}}
 - id: 'rule:hbo-conjunction'
   name: {en: "the conjunction wə- (and)"}
   branches: {he: {en: "before hĕ or a he with shewa"}, yod: {en: "before yə"}, shureq: {en: "before b, m, p or a shewa"}, hataf: {en: "before a guttural with a short vowel"}, reduced: {en: "before a syllable a reduction closed"}}
@@ -196,6 +196,9 @@ rules:
 - id: 'rule:hbo-directional'
   name: {en: "the ending -â (toward)"}
   branches: {ending: {en: "on a noun"}}
+- id: 'rule:hbo-ending-once'
+  name: {en: "a verb's last letter before -tî, -tā and -nû"}
+  branches: {once: {en: "written once where the ending begins with the same letter"}}
 - id: 'rule:hbo-energic'
   name: {en: "the energic nun before a suffix"}
   branches: {kaf: {en: "before -ḵā"}, nun: {en: "before -nî"}, he: {en: "before -hû"}}
@@ -376,7 +379,7 @@ classes:
 - {id: plural-ot, pos: NOUN, notes: {en: 'REVIEW: a noun whose plural is -ôṯ on its stem, a feminine''s -â giving way to it (מִלְחָמוֹת, אָבוֹת): stated per noun (JM §§ 90, 96-97).'}}
 - {id: qamets-kept, pos: NOUN, notes: {en: 'REVIEW: a noun whose qamets reduction leaves: one of a root whose last two radicals are alike, lengthened where the doubling was (רָעָה < *raʿʿat-; רָעָתָם, Jon 1:2): stated per lexeme. The plurals יָמִים, בָּנִים are not: their qamets reduces in the construct and before the heavy suffixes (יְמֵי, בְּנֵיהֶם: JM § 98, issue #241).'}}
 - {id: pause-retract, pos: PRON, notes: {en: 'REVIEW: a pronoun whose stress is drawn back in pause (אָ֫תָּה, אָנֹ֫כִי, אָ֫נִי: JM § 32c): stated per lexeme.'}}
-- {id: nun-assimilating, pos: VERB, notes: {en: 'REVIEW: a III-nun verb whose last nun goes into the perfect''s ת (נָתַתָּ: JM § 72): נָתַן alone.'}}
+- {id: nun-assimilating, pos: VERB, notes: {en: 'REVIEW: נָתַן alone, an irregular verb (the owner, 2026-12-23): its last nun goes into the perfect''s ת (נָתַתָּ: JM § 72).'}}
 - {id: gentilic, pos: NOUN, notes: {en: 'A gentilic in -î (עִבְרִי, מִצְרִי, פְּלִשְׁתִּי): its feminine -iyyâ, the yod doubled (עִבְרִיָּה); its plural -îm, the -î contracted with it (עִבְרִים, פְּלִשְׁתִּים), -iyyîm free beside it (הָעִבְרִיִּים, Ex 3:18: 1 of 18 in the Codex, פְּלִשְׁתִּיִּים 2 of about 250; JM § 88Mg).'}}
 - {id: fem-et, pos: ADJ, notes: {en: 'An adjective whose feminine singular is -eṯ, not -â (אַחֶ֫רֶת: JM § 89): its last syllable a segolate (rule:hbo-segolate): stated per adjective.'}}
 - {id: virtual-doubling, pos: ADJ, notes: {en: 'An adjective whose guttural was doubled of old (אַחֵר < *ʾaḥḥir): its patah reduces two syllables before the stress (אֲחֵרִים, אֲחֵרוֹת): stated per adjective.'}}
@@ -816,12 +819,12 @@ phonology:
 - {id: 'rule:hbo-energic', branch: kaf, when: {with: ['lexeme:energic']}, find: "{N}{SHV}+ך\u05B8", to: "+ך\u05B8\u05BC"}
 - {id: 'rule:hbo-energic', branch: nun, when: {with: ['lexeme:energic']}, find: "{N}{SHV}+נ\u05B4", to: "+נ\u05B4\u05BC"}
 - {id: 'rule:hbo-energic', branch: he, when: {with: ['lexeme:energic']}, find: "{N}{SHV}+ה", to: "+נ\u05BC"}
-# A verb's last letter goes into the perfect's ending: a ת into its ת (כָּרַתִּי, מַתִּי, שִׁחַתָּ), a nun into -nû's (נָתַנּוּ),
-# each written once with a dagesh. נתן's nun goes into the ת as well, which no other verb's does (שִׁנַּנְתָּם, זָקַנְתִּי; Blau
-# 2010, pp. 242-243): that verb's own exception, stated by its class nun-assimilating (JM § 72). One branch, named for
-# נתן's before the others were stated. REVIEW.
-- {id: 'rule:hbo-assimilation', branch: nun, when: {pos: VERB}, find: "ת\u05B0+{T}*", after: "{L}{FULL}", to: "+{T}\u05BC"}
-- {id: 'rule:hbo-assimilation', branch: nun, when: {pos: VERB, with: ['lexeme:perf-1cp']}, find: "{N}\u05B0+נ", to: "+נ\u05BC"}
+# A verb's last letter and the same letter beginning the perfect's ending are written once, with a dagesh: a ת and the
+# ending's (כָּרַתִּי, מַתִּי, שִׁחַתָּ), a nun and -nû's (נָתַנּוּ, נִשְׁעַנּוּ). REVIEW.
+- {id: 'rule:hbo-ending-once', branch: once, when: {pos: VERB}, find: "ת\u05B0+{T}*", after: "{L}{FULL}", to: "+{T}\u05BC"}
+- {id: 'rule:hbo-ending-once', branch: once, when: {pos: VERB, with: ['lexeme:perf-1cp']}, find: "{N}\u05B0+נ", to: "+נ\u05BC"}
+# נתן's nun goes into the ת as well (נָתַתִּי): an irregular verb, no rule (the owner, 2026-12-23, #242), so the branch is
+# that verb's own (its entry's `quirks`). Every other verb keeps its nun (שִׁנַּנְתָּם, זָקַנְתִּי; Blau 2010, pp. 242-243; JM § 72).
 - {id: 'rule:hbo-assimilation', branch: nun, when: {pos: VERB, class: nun-assimilating}, find: "{N}\u05B0+{T}*", to: "+{T}\u05BC"}
 # Last: the word's stress, on its last syllable or where its forms mark it (the notation's `stress`; JM § 15; REVIEW).
 # A rule that reads stress (vowel reduction) comes after it.

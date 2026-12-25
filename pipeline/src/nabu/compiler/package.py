@@ -144,6 +144,8 @@ def _shipped(profile: OrthographyProfile) -> dict[str, Any]:
     data.pop("spell", None)
     # How the pipeline writes new sentences (`nabu gates build`): no device reads it.
     data.pop("writing", None)
+    # Which letters are one letter in two shapes: only what names atoms reads it (nabu.atoms).
+    data.pop("shapes", None)
     for layer in data.get("annotations", []):
         layer.pop("spell", None)
     return data

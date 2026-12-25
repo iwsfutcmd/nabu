@@ -25,7 +25,8 @@ Targets, per track, from the atoms report (nabu.atoms):
   track writes with it).
 - A rule's atom whose every host is one lexeme, or a derived word (a composite, ADR 0170), is
   those lexemes' own: no new host can be found for it, since each is learned whole. So is a
-  rule, allomorph or bound lexeme whose every host is closed-class (yue's plural 哋).
+  rule, allomorph or bound lexeme whose every host is closed-class (yue's plural 哋); and an
+  atom one word's entry states as its own (`quirks`: hbo's divine name).
 - **A lexeme's atoms** (ADR 0173 §5): each lexeme the track introduces, zeros left out (never
   asked alone, ADR 0159) and bound lexemes (above); and a base's own allomorphs (chg män's
   meṉ-). Its gate needs no new host, only a sentence never seen. The closed-class ones
@@ -41,7 +42,16 @@ from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 from typing import Any, cast
 
-from nabu.atoms import MAIN, Hosts, Report, base_of, step_id, token_base
+from nabu.atoms import (
+    MAIN,
+    Hosts,
+    Report,
+    base_of,
+    letter_of,
+    reading_atom,
+    step_id,
+    token_base,
+)
 from nabu.corecli import CoreCli
 from nabu.forms import TokenCheck, TokenReport
 from nabu.schema.models import BundleLexicon, BundleUnit
@@ -139,6 +149,15 @@ def measure(r: Report, lexicon: BundleLexicon, facets: list[str] | None) -> Need
                 if r.closed_own(kind, atom):
                     if every & r.introduced.get(track, set()):
                         t.closed_own.append(atom)
+                    continue
+                # So is what a word's entry states as its own (`quirks`), a reading's or a
+                # spelling's too: it goes with that word, whatever forms of it are unwritten.
+                if r.quirk(kind, atom):
+                    if kind in ("spell", "reading"):
+                        written = len((by_atom[atom].get(track) or Hosts()).written)
+                        t.in_stems.append(RuleTarget(kind, atom, [], written))
+                    else:
+                        t.own.append(atom)
                     continue
                 if kind == "rule" and (len(every) == 1 or (every and every <= derived)):
                     t.own.append(atom)
@@ -399,11 +418,11 @@ def analyse(
         mine = targets.get(g.track, {})
         counts = Counter[str]()
         for site in cast(list[dict[str, Any]], sites or []):
-            written = str(site["written"])
-            if len(r.open_says.get((str(ask["scheme"]), written), set())) < 2:
+            scheme = str(ask["scheme"])
+            letter = letter_of(str(site["written"]), r.shapes.get(scheme, {}))
+            if len(r.open_says.get((scheme, letter), set())) < 2:
                 continue
-            free = "~free" if site.get("kind") == "free" else ""
-            counts[f"reading:{ask['scheme']}|{written}={site['says']}{free}"] += 1
+            counts[reading_atom(scheme, letter, site)] += 1
         for atom, k in counts.items():
             if atom not in mine:
                 continue

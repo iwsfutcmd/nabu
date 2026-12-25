@@ -93,7 +93,14 @@
     "sound": { "$ref": "#/$defs/SoundSource" },
     "stress": { "$ref": "#/$defs/Stress" },
     "spell": { "$ref": "#/$defs/Spell" },
-    "writing": { "$ref": "#/$defs/Writing" }
+    "writing": { "$ref": "#/$defs/Writing" },
+    "shapes": {
+      "description": "Letters that are another shape of a letter, each with its ordinary one: Hebrew's five final forms (ך: כ). Where an atom is named by the letter written, both shapes are the ordinary letter's, so what a scheme says of either is one thing to learn (ADR 0172, the ruling of 2026-12-22). It says that they are one letter; where each is written is `spell`'s to say, and what a learner is shown or graded on does not change. Read only by the pipeline: a bundle carries none of it.",
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": { "minLength": 1 },
+      "additionalProperties": { "type": "string", "minLength": 1 }
+    }
   },
   "$defs": {
     "Writing": {

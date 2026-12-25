@@ -570,10 +570,16 @@ those by a free variant). What took the last 32:
 - **The energic nun** stands only after a segol, never on a radical nun. hirah's אַרְאֶךָּ is a listed stem (JM § 61f).
 - **Infinitives:** the I-yod infinitive's stem before a suffix (בְּשִׁבְתְּךָ), its tav taking dagesh lene after a
   closed syllable (a `rule:hbo-dagesh-lene` branch for infinitives); the niphal infinitive (לְהִשָּׁבֵר, JM § 51b).
-- **A verb's last letter into the ending** (`rule:hbo-assimilation|nun`): a last ת and the ending's are written once
-  (כָּרַתִּי, מַתִּי, שִׁחַתָּ: the Codex never writes both), and so are a last nun and -nû's (נָתַנּוּ). נתן's nun goes into the ת
-  too, alone among the verbs (שִׁנַּנְתָּם keeps its nun; Blau 2010, pp. 242-243; JM § 72): that verb's exception, which its
-  class `nun-assimilating` states, while the doubled letter is every verb's (#242). REVIEW.
+- **A verb's last letter and the ending's, the same letter, once** (`rule:hbo-ending-once|once`, any verb): a last ת and
+  the ending's (כָּרַתִּי, מַתִּי, שִׁחַתָּ: the Codex never writes both), a last nun and -nû's (נָתַנּוּ, נִשְׁעַנּוּ). REVIEW.
+- **נתן's nun into the ת** (נָתַתִּי, נָתַתָּ; `rule:hbo-assimilation|nun`, its class `nun-assimilating`) is no rule: נתן is an
+  irregular verb (the owner, 2026-12-23, #242), so the branch is its entry's own (`quirks`) and no second word is asked.
+  The other verbs keep the nun (שִׁנַּנְתָּם; 21 of them in the Codex; Blau 2010, pp. 242-243; JM § 72). English
+  Wiktionary's Hebrew conjugation module (Module:he-verb, read 2026-12-23) divides them the same way: ת + ת and נ + נ for
+  every verb, נ + ת by a flag that נתן's entry sets.
+- **יהוה's reading is its own** (the owner, 2026-12-22, #242): its entry's `quirks` names the rewrite
+  `rule:hbo-qere|adonay` and the scheme's two readings, so no second word is asked for them. The five final letters are
+  the ordinary ones in another shape (the profile's `shapes`): what a letter says is one thing in either.
 - **Minor pause:** a token context `pause-minor`. The hithpael's tsere is patah there (וַיִּתְיַצַּב) and qamets in
   major pause (JM § 53c, p. 146). The three tokens of u14 are labelled.
 - **The hiphil imperfect of a I-guttural verb** takes hataf patah (יַאֲרִיךְ, JM § 68); the paragogic nun is a lexeme
