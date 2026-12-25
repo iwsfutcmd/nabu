@@ -709,6 +709,8 @@ export interface FoundHead {
   readonly n: number;
   readonly head: number;
   readonly rel: string;
+  /** Heads of other clauses it could stand under as well, set aside for one in its own (a subject two verbs may share). */
+  readonly across?: readonly { readonly head: number; readonly rel: string }[];
 }
 
 /** Where a word could stand under more than one head, or beside another dependent of the same relation: left without one. */
@@ -892,6 +894,18 @@ export const findHeads = (lang: CompiledLanguage, words: readonly PhraseWord[], 
       }
     }
   }
+  // Clauses (#472): where a word could stand under heads in several clauses, those of its own clause are its heads and the
+  // others are not (sk Lucka je doma, lebo prší: je's, never prší's). One whose every head is in another clause keeps
+  // them. A language that states no `clause` has one clause.
+  // What was set aside is told (`across`): es yo era pobre pero soy rico has one yo for both verbs.
+  const clauses = clausesOf(lang, words);
+  const across = new Map<number, readonly { readonly head: number; readonly rel: string }[]>();
+  for (const [n, heads] of takes) {
+    const within = heads.filter((h) => clauses.get(h.head) === clauses.get(n));
+    if (within.length === 0 || within.length === heads.length) continue;
+    takes.set(n, within);
+    across.set(n, heads.filter((h) => !within.includes(h)).map(({ head, rel }) => ({ head, rel })));
+  }
   const unsettled: UnsettledHead[] = [];
   const single: FoundHead[] = [];
   const evidenceOf = new Map<number, ReadonlySet<string>>();
@@ -1008,7 +1022,11 @@ export const findHeads = (lang: CompiledLanguage, words: readonly PhraseWord[], 
   const checked = realisePhrase(lang, whole, options);
   if (!checked.ok) return checked;
   const byN = (a: { readonly n: number }, b: { readonly n: number }): number => a.n - b.n;
-  return ok({ found: found.sort(byN), unsettled: unsettled.sort(byN) });
+  const told = found.map((f): FoundHead => {
+    const others = across.get(f.n);
+    return others === undefined ? f : { ...f, across: others };
+  });
+  return ok({ found: told.sort(byN), unsettled: unsettled.sort(byN) });
 };
 
 /**
@@ -1587,7 +1605,19 @@ const variantsWith = (lang: CompiledLanguage, words: readonly PhraseWord[], give
     const notBefore = c.drop === undefined || c.drop === true ? undefined : c.drop.notBefore;
     const before = (b: DropBefore): boolean => (isRelation(b) ? after?.rel === b.rel : Object.entries(b).every(([f, v]) => afterValues[f] === v));
     const blocked = after !== undefined && notBefore !== undefined && notBefore.some(before);
-    if (!governs && !leanedOn && !blocked && (c.drop === true || (c.drop !== undefined && fits(c.drop.where) && (c.drop.at === undefined || c.drop.at === side)))) {
+    // Never where an earlier word that stands under another head by the same relation would be taken for its own (#472): es
+    // él sabe que ella está aquí is not él sabe que está aquí, where he is the one who is here. The same word said twice
+    // is no such pair (yo quiero ir, pero yo no puedo).
+    const at = words.findIndex((w) => w.n === r.n);
+    const host = words.find((w) => w.n === word.head);
+    const takenOver =
+      host !== undefined &&
+      words.slice(0, at).some((o) => {
+        if (o.head === undefined || o.head === word.head || o.rel !== word.rel || baseOf(o)?.lexeme === base?.lexeme) return false;
+        const read = realisePhrase(lang, [{ n: o.n, lexemes: o.lexemes, head: host.n, ...(o.rel !== undefined && { rel: o.rel }) }, { n: host.n, lexemes: host.lexemes }], options);
+        return read.ok && read.value.every((x) => x.added.length === 0 && x.removed.length === 0);
+      });
+    if (!governs && !leanedOn && !blocked && !takenOver && (c.drop === true || (c.drop !== undefined && fits(c.drop.where) && (c.drop.at === undefined || c.drop.at === side)))) {
       choices.push({ drop: true });
       for (const u of leaves) if (u.beside !== true) choices.push({ drop: true, leave: u.leave, ...(u.as !== undefined && { as: u.as }) });
     }
