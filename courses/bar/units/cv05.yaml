@@ -70,8 +70,8 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Heint isch Mittwoch, morgn isch Pfinztig.
-      tokens: [{surface: Heint, lexeme: heint}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Mittwoch, lexemes: [{lexeme: mittwoch, base: true}, {lexeme: sg},
-            {lexeme: nom}]}, {surface: morgn, lexeme: morgn}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Pfinztig, lexemes: [{lexeme: pfinztig, base: true},
+      tokens: [{surface: Heint, lexeme: heint}, {surface: isch, lexemes: [{lexeme: sein, base: true, n: 2}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Mittwoch, lexemes: [{lexeme: mittwoch, base: true, n: 3, head: 2, rel: nsubj}, {lexeme: sg},
+            {lexeme: nom}]}, {surface: morgn, lexeme: morgn}, {surface: isch, lexemes: [{lexeme: sein, base: true, n: 5}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Pfinztig, lexemes: [{lexeme: pfinztig, base: true, n: 6, head: 5, rel: nsubj},
             {lexeme: sg}, {lexeme: nom}]}]
       reverse: Heint isch Mittwoch morgn isch Pfinztig
   translations:

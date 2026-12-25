@@ -381,9 +381,12 @@ sentences:
   forms:
     uz-Latn/standard:
       text: Ular qutilarni ochadilar.
-      tokens: [{surface: Ular, lexemes: [{lexeme: ular, base: true}, {lexeme: nom}]}, {surface: qutilarni, lexemes: [{lexeme: quti, surface: quti, base: true}, {lexeme: pl, surface: lar}, {lexeme: acc,
-              surface: ni}]}, {surface: ochadilar, lexemes: [{lexeme: ochmoq, surface: och, base: true}, {lexeme: pres, surface: a}, {lexeme: pres-3sg, surface: di}, {lexeme: p3pl, surface: lar}]}]
-      reverse: Ular qutilarni ochadilar
+      tokens: [{surface: Ular, lexemes: [{lexeme: ular, base: true, n: 1, head: 5, rel: nsubj}, {lexeme: nom}]}, {surface: qutilarni, lexemes: [{lexeme: quti, surface: quti, base: true}, {lexeme: pl, surface: lar}, {lexeme: acc,
+              surface: ni}]}, {surface: ochadilar, lexemes: [{lexeme: ochmoq, surface: och, base: true, n: 5}, {lexeme: pres, surface: a}, {lexeme: pres-3sg, surface: di}, {lexeme: p3pl, surface: lar}]}]
+      reverse: |-
+        Ular qutilarni ochadilar
+        Ular qutilarni ochadi
+        qutilarni ochadilar
     uz-Cyrl/standard:
       text: Улар қутиларни очадилар.
       tokens: [{surface: Улар, lexemes: [{lexeme: ular, base: true}, {lexeme: nom}]}, {surface: қутиларни, lexemes: [{lexeme: quti, surface: қути, base: true}, {lexeme: pl, surface: лар}, {lexeme: acc,

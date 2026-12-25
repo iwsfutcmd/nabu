@@ -748,10 +748,13 @@ sentences:
   forms:
     chg-Arab/standard:
       text: بیز انی کورساک کولامیز.
-      tokens: [{surface: بیز, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}], readings: {schluessel: biz}}, {surface: انی, lexemes: [{lexeme: ul, surface: ا, base: true}, {lexeme: acc, surface: نی}],
-          readings: {schluessel: ani}}, {surface: کورساک, lexemes: [{lexeme: kor, surface: کور, base: true}, {lexeme: cond, surface: سا}, {lexeme: pp1p, surface: ک}], readings: {schluessel: körsäk}}, {
+      tokens: [{surface: بیز, lexemes: [{lexeme: biz, base: true, n: 1, head: 4, rel: nsubj}, {lexeme: nom}], readings: {schluessel: biz}}, {surface: انی, lexemes: [{lexeme: ul, surface: ا, base: true}, {lexeme: acc, surface: نی}],
+          readings: {schluessel: ani}}, {surface: کورساک, lexemes: [{lexeme: kor, surface: کور, base: true, n: 4}, {lexeme: cond, surface: سا}, {lexeme: pp1p, surface: ک}], readings: {schluessel: körsäk}}, {
           surface: کولامیز, lexemes: [{lexeme: kul, surface: کول, base: true}, {lexeme: pres, surface: ا}, {lexeme: p1p, surface: میز}], readings: {schluessel: külämiz}}]
-      reverse: بیز انی کورساک کولامیز
+      reverse: |-
+        بیز انی کورساک کولامیز
+        بیزلار انی کورساک کولامیز
+        انی کورساک کولامیز
   translations:
     en: If we see (him|her), we (will laugh|laugh).
   provenance:

@@ -150,8 +150,8 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: Κρίτων σοφός ἐστιν, Σωκράτης δὲ οὔ.
-      tokens: [{surface: Κρίτων, lexemes: [{lexeme: kriton, base: true}, {lexeme: nom.sg}], readings: {attic: Κρῐ́των}}, {surface: σοφός, lexemes: [{lexeme: sophos, base: true}, {lexeme: masc}, {lexeme: nom.sg}],
-          readings: {attic: σοφός}}, {surface: ἐστιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐν}}, {surface: Σωκράτης, lexemes: [{lexeme: sokrates, base: true},
+      tokens: [{surface: Κρίτων, lexemes: [{lexeme: kriton, base: true, n: 1, head: 3, rel: nsubj}, {lexeme: nom.sg}], readings: {attic: Κρῐ́των}}, {surface: σοφός, lexemes: [{lexeme: sophos, base: true}, {lexeme: masc}, {lexeme: nom.sg}],
+          readings: {attic: σοφός}}, {surface: ἐστιν, lexemes: [{lexeme: eimi, base: true, n: 3}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐν}}, {surface: Σωκράτης, lexemes: [{lexeme: sokrates, base: true},
             {lexeme: nom.sg}], readings: {attic: Σωκρᾰ́της}}, {surface: δὲ, lexeme: de, readings: {attic: δὲ}}, {surface: οὔ, lexeme: ou, readings: {attic: οὔ}}]
       reverse: |-
         Κρίτων σοφός ἐστιν Σωκράτης δὲ οὔ
@@ -170,8 +170,8 @@ sentences:
     grc-Grek/polytonic:
       text: ὁ μὲν ἀδελφὸς σοφός ἐστιν, ἡ δὲ ἀδελφὴ οὔ.
       tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: μὲν, lexeme: men, readings: {attic: μὲν}}, {surface: ἀδελφὸς, lexemes: [
-            {lexeme: adelphos, base: true}, {lexeme: nom.sg}], readings: {attic: ᾰ̓δελφὸς}}, {surface: σοφός, lexemes: [{lexeme: sophos, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: σοφός}},
-        {surface: ἐστιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐν}}, {surface: ἡ, lexemes: [{lexeme: ho, base: true}, {lexeme: fem}, {lexeme: nom.sg}],
+            {lexeme: adelphos, base: true, n: 3, head: 5, rel: nsubj}, {lexeme: nom.sg}], readings: {attic: ᾰ̓δελφὸς}}, {surface: σοφός, lexemes: [{lexeme: sophos, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: σοφός}},
+        {surface: ἐστιν, lexemes: [{lexeme: eimi, base: true, n: 5}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐν}}, {surface: ἡ, lexemes: [{lexeme: ho, base: true}, {lexeme: fem}, {lexeme: nom.sg}],
           readings: {attic: ἡ}}, {surface: δὲ, lexeme: de, readings: {attic: δὲ}}, {surface: ἀδελφὴ, lexemes: [{lexeme: adelphe, base: true}, {lexeme: nom.sg}], readings: {attic: ᾰ̓δελφὴ}}, {surface: οὔ,
           lexeme: ou, readings: {attic: οὔ}}]
       reverse: |-

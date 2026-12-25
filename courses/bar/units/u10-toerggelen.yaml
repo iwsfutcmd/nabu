@@ -816,7 +816,7 @@ stories:
       forms:
         bar-Latn/moser:
           text: Gfollt dir Sidtirol, Giulia?
-          tokens: [{surface: Gfollt, lexemes: [{lexeme: gfolln, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dir, lexemes: [{lexeme: du, base: true}, {lexeme: dat}]}, {surface: Sidtirol, lexemes: [{lexeme: sidtirol, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: Giulia, lexemes: [{lexeme: giulia, base: true}, {lexeme: sg}, {lexeme: nom}]}]
+          tokens: [{surface: Gfollt, lexemes: [{lexeme: gfolln, base: true, n: 1}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dir, lexemes: [{lexeme: du, base: true}, {lexeme: dat}]}, {surface: Sidtirol, lexemes: [{lexeme: sidtirol, base: true, n: 3, head: 1, rel: nsubj}, {lexeme: sg}, {lexeme: nom}]}, {surface: Giulia, lexemes: [{lexeme: giulia, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       translations:
         en: Do you like South Tyrol, Giulia?
   - line:

@@ -256,9 +256,11 @@ sentences:
   forms:
     uz-Latn/standard:
       text: Men ketaman dedim.
-      tokens: [{surface: Men, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: ketaman, lexemes: [{lexeme: ketmoq, surface: ket, base: true}, {lexeme: pres, surface: a}, {lexeme: cop-1sg,
-              surface: man}]}, {surface: dedim, lexemes: [{lexeme: demoq, surface: de, base: true}, {lexeme: past, surface: di}, {lexeme: past-1sg, surface: m}]}]
-      reverse: Men ketaman dedim
+      tokens: [{surface: Men, lexemes: [{lexeme: men, base: true, n: 1, head: 5, rel: nsubj}, {lexeme: nom}]}, {surface: ketaman, lexemes: [{lexeme: ketmoq, surface: ket, base: true}, {lexeme: pres, surface: a}, {lexeme: cop-1sg,
+              surface: man}]}, {surface: dedim, lexemes: [{lexeme: demoq, surface: de, base: true, n: 5}, {lexeme: past, surface: di}, {lexeme: past-1sg, surface: m}]}]
+      reverse: |-
+        Men ketaman dedim
+        ketaman dedim
     uz-Cyrl/standard:
       text: Мен кетаман дедим.
       tokens: [{surface: Мен, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: кетаман, lexemes: [{lexeme: ketmoq, surface: кет, base: true}, {lexeme: pres, surface: а}, {lexeme: cop-1sg,
@@ -460,10 +462,12 @@ sentences:
   forms:
     uz-Latn/standard:
       text: Men ketdim, chunki band edim.
-      tokens: [{surface: Men, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: ketdim, lexemes: [{lexeme: ketmoq, surface: ket, base: true}, {lexeme: past, surface: di}, {lexeme: past-1sg,
+      tokens: [{surface: Men, lexemes: [{lexeme: men, base: true, n: 1, head: 2, rel: nsubj}, {lexeme: nom}]}, {surface: ketdim, lexemes: [{lexeme: ketmoq, surface: ket, base: true, n: 2}, {lexeme: past, surface: di}, {lexeme: past-1sg,
               surface: m}]}, {surface: chunki, lexeme: chunki}, {surface: band, lexeme: band}, {surface: edim, lexemes: [{lexeme: edi, surface: e, base: true}, {lexeme: past, surface: di}, {lexeme: past-1sg,
               surface: m}]}]
-      reverse: Men ketdim chunki band edim
+      reverse: |-
+        Men ketdim chunki band edim
+        ketdim chunki band edim
     uz-Cyrl/standard:
       text: Мен кетдим, чунки банд эдим.
       tokens: [{surface: Мен, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: кетдим, lexemes: [{lexeme: ketmoq, surface: кет, base: true}, {lexeme: past, surface: ди}, {lexeme: past-1sg,
@@ -482,9 +486,11 @@ sentences:
   forms:
     uz-Latn/standard:
       text: U kuldi, chunki xursand edi.
-      tokens: [{surface: U, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: kuldi, lexemes: [{lexeme: kulmoq, surface: kul, base: true}, {lexeme: past, surface: di}, {lexeme: p3}]}, {surface: chunki,
+      tokens: [{surface: U, lexemes: [{lexeme: u, base: true, n: 1, head: 2, rel: nsubj}, {lexeme: nom}]}, {surface: kuldi, lexemes: [{lexeme: kulmoq, surface: kul, base: true, n: 2}, {lexeme: past, surface: di}, {lexeme: p3}]}, {surface: chunki,
           lexeme: chunki}, {surface: xursand, lexeme: xursand}, {surface: edi, lexemes: [{lexeme: edi, surface: e, base: true}, {lexeme: past, surface: di}, {lexeme: p3}]}]
-      reverse: U kuldi chunki xursand edi
+      reverse: |-
+        U kuldi chunki xursand edi
+        kuldi chunki xursand edi
     uz-Cyrl/standard:
       text: У кулди, чунки хурсанд эди.
       tokens: [{surface: У, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: кулди, lexemes: [{lexeme: kulmoq, surface: кул, base: true}, {lexeme: past, surface: ди}, {lexeme: p3}]}, {surface: чунки,
@@ -593,9 +599,11 @@ sentences:
   forms:
     uz-Latn/standard:
       text: U ketdi, chunki band edi.
-      tokens: [{surface: U, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: ketdi, lexemes: [{lexeme: ketmoq, surface: ket, base: true}, {lexeme: past, surface: di}, {lexeme: p3}]}, {surface: chunki,
+      tokens: [{surface: U, lexemes: [{lexeme: u, base: true, n: 1, head: 2, rel: nsubj}, {lexeme: nom}]}, {surface: ketdi, lexemes: [{lexeme: ketmoq, surface: ket, base: true, n: 2}, {lexeme: past, surface: di}, {lexeme: p3}]}, {surface: chunki,
           lexeme: chunki}, {surface: band, lexeme: band}, {surface: edi, lexemes: [{lexeme: edi, surface: e, base: true}, {lexeme: past, surface: di}, {lexeme: p3}]}]
-      reverse: U ketdi, chunki band edi
+      reverse: |-
+        U ketdi, chunki band edi
+        ketdi, chunki band edi
     uz-Cyrl/standard:
       text: У кетди, чунки банд эди.
       tokens: [{surface: У, lexemes: [{lexeme: u, base: true}, {lexeme: nom}]}, {surface: кетди, lexemes: [{lexeme: ketmoq, surface: кет, base: true}, {lexeme: past, surface: ди}, {lexeme: p3}]}, {surface: чунки,

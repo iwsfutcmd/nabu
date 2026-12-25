@@ -221,7 +221,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: יְהוָה אֱלֹהִים מִתְהַלֵּךְ בַּגָּן׃
-      tokens: [{surface: יְהוָה, lexeme: yhwh, readings: {tiberian: ʾăḏōnāy}}, {surface: אֱלֹהִים, lexemes: [{lexeme: elohim, base: true}, {lexeme: sg}], readings: {tiberian: ʾĕlōhîm}}, {surface: מִתְהַלֵּךְ, lexemes: [{lexeme: hithallekh, base: true}, {lexeme: ptc}, {lexeme: ms}], readings: {tiberian: miṯhallēḵ}}, {surface: בַּגָּן, lexemes: [{lexeme: be, surface: בַּ, n: 4, head: 6, rel: case}, {lexeme: ha, surface: ''}, {lexeme: gan, surface: גָּן, base: true, n: 6}, {lexeme: sg}], readings: {tiberian: baggān}}]
+      tokens: [{surface: יְהוָה, lexeme: yhwh, readings: {tiberian: ʾăḏōnāy}, n: 1, head: 3, rel: nsubj}, {surface: אֱלֹהִים, lexemes: [{lexeme: elohim, base: true}, {lexeme: sg}], readings: {tiberian: ʾĕlōhîm}}, {surface: מִתְהַלֵּךְ, lexemes: [{lexeme: hithallekh, base: true, n: 3}, {lexeme: ptc}, {lexeme: ms}], readings: {tiberian: miṯhallēḵ}}, {surface: בַּגָּן, lexemes: [{lexeme: be, surface: בַּ, n: 4, head: 6, rel: case}, {lexeme: ha, surface: ''}, {lexeme: gan, surface: גָּן, base: true, n: 6}, {lexeme: sg}], readings: {tiberian: baggān}}]
       reverse: יהוה (אלהים|אלוהים) מתהלך בגן
   translations:
     en: |-
@@ -232,7 +232,7 @@ sentences:
   forms:
     hbo-Hebr/tiberian:
       text: הָאָדָם מִתְהַלֵּךְ בְּתוֹךְ הַגָּן׃
-      tokens: [{surface: הָאָדָם, lexemes: [{lexeme: ha, surface: הָ, n: 1, head: 2, rel: det}, {lexeme: adam, surface: אָדָם, base: true, n: 2}, {lexeme: sg}], readings: {tiberian: hāʾāḏām}}, {surface: מִתְהַלֵּךְ, lexemes: [{lexeme: hithallekh, base: true}, {lexeme: ptc}, {lexeme: ms}], readings: {tiberian: miṯhallēḵ}}, {surface: בְּתוֹךְ, lexemes: [{lexeme: be, surface: בְּ, n: 4, head: 5, rel: case}, {lexeme: tokh, surface: תוֹךְ, base: true, n: 5}, {lexeme: sg}, {lexeme: cons}], readings: {tiberian: bəṯôḵ}}, {surface: הַגָּן, lexemes: [{lexeme: ha, surface: הַ, n: 6, head: 7, rel: det}, {lexeme: gan, surface: גָּן, base: true, n: 7}, {lexeme: sg}], readings: {tiberian: haggān}}]
+      tokens: [{surface: הָאָדָם, lexemes: [{lexeme: ha, surface: הָ, n: 1, head: 2, rel: det}, {lexeme: adam, surface: אָדָם, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: sg}], readings: {tiberian: hāʾāḏām}}, {surface: מִתְהַלֵּךְ, lexemes: [{lexeme: hithallekh, base: true, n: 3}, {lexeme: ptc}, {lexeme: ms}], readings: {tiberian: miṯhallēḵ}}, {surface: בְּתוֹךְ, lexemes: [{lexeme: be, surface: בְּ, n: 4, head: 5, rel: case}, {lexeme: tokh, surface: תוֹךְ, base: true, n: 5}, {lexeme: sg}, {lexeme: cons}], readings: {tiberian: bəṯôḵ}}, {surface: הַגָּן, lexemes: [{lexeme: ha, surface: הַ, n: 6, head: 7, rel: det}, {lexeme: gan, surface: גָּן, base: true, n: 7}, {lexeme: sg}], readings: {tiberian: haggān}}]
       reverse: |-
         האדם מתהלך בתוך הגן
         מתהלך האדם בתוך הגן
@@ -596,8 +596,8 @@ stories:
           tokens: [{surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}}, {surface: קֹלְךָ, lexemes: [{lexeme: qol, surface: קֹלְ, base: true}, {lexeme: sg}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: qōləḵā}},
             {surface: שָׁמַעְתִּי, lexemes: [{lexeme: shama, base: true}, {lexeme: qatal}, {lexeme: perf-1cs}], readings: {tiberian: šāmáʿtî}}, {surface: בַּגָּן, lexemes: [{lexeme: be, surface: בַּ, n: 5, head: 7,
                   rel: case}, {lexeme: ha, surface: ''}, {lexeme: gan, surface: גָּן, base: true, n: 7}, {lexeme: sg}], readings: {tiberian: baggān}}, {surface: וָאִירָא, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-1cs},
-                {lexeme: yare, base: true}], readings: {tiberian: wāʾîrāʾ}}, {surface: כִּי, lexeme: ki, readings: {tiberian: kî-}}, {surface: עֵירֹם, lexemes: [{lexeme: erom, base: true, n: 9}, {lexeme: ms}], readings: {
-                tiberian: ʿêrōm}}, {surface: אָנֹכִי, lexeme: anokhi, readings: {tiberian: ʾānṓḵî}, context: pause, n: 10, head: 9, rel: nsubj}, {surface: וָאֵחָבֵא, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-1cs},
+                {lexeme: yare, base: true}], readings: {tiberian: wāʾîrāʾ}}, {surface: כִּי, lexeme: ki, readings: {tiberian: kî-}}, {surface: עֵירֹם, lexemes: [{lexeme: erom, base: true, n: 10}, {lexeme: ms}], readings: {
+                tiberian: ʿêrōm}}, {surface: אָנֹכִי, lexeme: anokhi, readings: {tiberian: ʾānṓḵî}, context: pause, n: 11, head: 10, rel: nsubj}, {surface: וָאֵחָבֵא, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-1cs},
                 {lexeme: hava, base: true}], readings: {tiberian: wāʾēḥāḇēʾ}}]
       translations:
         en: “I heard your voice in the garden, and I was afraid, because I was naked; and I hid.”

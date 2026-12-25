@@ -514,10 +514,14 @@ sentences:
   forms:
     chg-Arab/standard:
       text: اولار بیلسالار ایتادورلار.
-      tokens: [{surface: اولار, lexemes: [{lexeme: ular, base: true}, {lexeme: nom}], readings: {schluessel: ular}}, {surface: بیلسالار, lexemes: [{lexeme: bil, surface: بیل, base: true}, {lexeme: cond,
+      tokens: [{surface: اولار, lexemes: [{lexeme: ular, base: true, n: 1, head: 2, rel: nsubj}, {lexeme: nom}], readings: {schluessel: ular}}, {surface: بیلسالار, lexemes: [{lexeme: bil, surface: بیل, base: true, n: 2}, {lexeme: cond,
               surface: سا}, {lexeme: p3}, {lexeme: p3pl, surface: لار}], readings: {schluessel: bilsälär}}, {surface: ایتادورلار, lexemes: [{lexeme: eyt, surface: ایت, base: true}, {lexeme: pres, surface: ا},
             {lexeme: p3.dur, surface: دور}, {lexeme: p3pl, surface: لار}], readings: {schluessel: eytadurlar}}]
-      reverse: اولار بیلسالار ایتادورلار
+      reverse: |-
+        اولار بیلسالار ایتادورلار
+        اولار بیلسه ایتادورلار
+        بیلسالار ایتادورلار
+        بیلسه ایتادورلار
   translations:
     en: If they know, they (will tell|tell|will say).
   provenance:

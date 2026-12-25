@@ -804,7 +804,7 @@ stories:
       forms:
         bar-Latn/moser:
           text: Des isch mei Mamme, und des isch mei Tatte.
-          tokens: [{surface: Des, lexemes: [{lexeme: des, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mei, lexemes: [{lexeme: mei, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Mamme, lexemes: [{lexeme: mamme, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: und, lexeme: und}, {surface: des, lexemes: [{lexeme: des, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mei, lexemes: [{lexeme: mei, base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: Tatte, lexemes: [{lexeme: tatte, base: true}, {lexeme: sg}, {lexeme: nom}]}]
+          tokens: [{surface: Des, lexemes: [{lexeme: des, base: true, n: 1, head: 2, rel: nsubj}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true, n: 2}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mei, lexemes: [{lexeme: mei, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Mamme, lexemes: [{lexeme: mamme, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: und, lexeme: und}, {surface: des, lexemes: [{lexeme: des, base: true, n: 6, head: 7, rel: nsubj}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true, n: 7}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mei, lexemes: [{lexeme: mei, base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: Tatte, lexemes: [{lexeme: tatte, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       translations:
         en: That's my mum, and that's my dad.
   - line:
@@ -825,7 +825,7 @@ stories:
       forms:
         bar-Latn/moser:
           text: Des isch mei Bruader, der Hannes.
-          tokens: [{surface: Des, lexemes: [{lexeme: des, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mei, lexemes: [{lexeme: mei, base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: Bruader, lexemes: [{lexeme: bruader, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: der, lexemes: [{lexeme: der, base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: Hannes, lexemes: [{lexeme: hannes, base: true}, {lexeme: sg}, {lexeme: nom}]}]
+          tokens: [{surface: Des, lexemes: [{lexeme: des, base: true, n: 1, head: 2, rel: nsubj}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true, n: 2}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mei, lexemes: [{lexeme: mei, base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: Bruader, lexemes: [{lexeme: bruader, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: der, lexemes: [{lexeme: der, base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: Hannes, lexemes: [{lexeme: hannes, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       translations:
         en: That's my brother, Hannes.
   - choose:
@@ -865,7 +865,7 @@ stories:
       forms:
         bar-Latn/moser:
           text: Des isch mei Oma. Sie isch sehr liab.
-          tokens: [{surface: Des, lexemes: [{lexeme: des, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mei, lexemes: [{lexeme: mei, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Oma, lexemes: [{lexeme: oma, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: Sie, lexemes: [{lexeme: sie, base: true}, {lexeme: acc}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: sehr, lexeme: sehr}, {surface: liab, lexeme: liab}]
+          tokens: [{surface: Des, lexemes: [{lexeme: des, base: true, n: 1, head: 2, rel: nsubj}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true, n: 2}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mei, lexemes: [{lexeme: mei, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Oma, lexemes: [{lexeme: oma, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: Sie, lexemes: [{lexeme: sie, base: true, n: 5, head: 6, rel: nsubj}, {lexeme: acc}]}, {surface: isch, lexemes: [{lexeme: sein, base: true, n: 6}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: sehr, lexeme: sehr}, {surface: liab, lexeme: liab}]
       translations:
         en: That's my grandma. She's very sweet.
   - line:
