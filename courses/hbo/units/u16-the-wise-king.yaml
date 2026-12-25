@@ -373,23 +373,6 @@ sentences:
   provenance:
     author: llm:claude@hbo-atoms-v1
     status: draft
-- id: s.16.32
-  node: hbo.u16.her-compassion
-  forms:
-    hbo-Hebr/tiberian:
-      text: הָעָם שָׁמַע אֶת־דִּבְרֵי הַמֶּלֶךְ׃
-      tokens: [{surface: הָעָם, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: am, surface: עָם, base: true}, {lexeme: sg}], readings: {tiberian: hāʿām}}, {surface: שָׁמַע, lexemes: [{lexeme: shama, base: true},
-            {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: šāmaʿ}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}}, {surface: דִּבְרֵי, lexemes: [{lexeme: davar, surface: דִּבְרֵ, base: true},
-            {lexeme: pl, surface: י}, {lexeme: cons}], readings: {tiberian: diḇrê}}, {surface: הַמֶּלֶךְ, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: melekh, surface: מֶּלֶךְ, base: true}, {lexeme: sg}],
-          readings: {tiberian: hamméleḵ}}]
-      reverse: |-
-        העם שמע את דברי המלך
-        שמע העם את דברי המלך
-  translations:
-    en: The people heard the (king's words|words of the king).
-  provenance:
-    author: llm:claude@hbo-atoms-v1
-    status: draft
 - id: s.16.33
   node: hbo.u16.her-compassion
   forms:
@@ -1320,6 +1303,50 @@ sentences:
     en: And I spoke to the king.
   provenance:
     author: llm:claude@hbo-gates-v11
+    status: draft
+- id: s.16.95
+  node: hbo.u16.her-compassion
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: אֵין מֶלֶךְ כָּמוֹהוּ׃
+      tokens: [{surface: אֵין, lexeme: eyn, readings: {tiberian: ʾên}}, {surface: מֶלֶךְ, lexemes: [{lexeme: melekh, base: true}, {lexeme: sg}], readings: {tiberian: méleḵ}}, {surface: כָּמוֹהוּ, lexemes: [
+            {lexeme: kemo, surface: כָּמוֹ, base: true}, {lexeme: sfx-3ms, surface: הוּ}], readings: {tiberian: kāmốhû}}]
+      reverse: אין מלך (כמוהו|כמהו)
+  translations:
+    en: There is no king like him.
+  provenance:
+    author: llm:claude@hbo-gates-v12
+    status: draft
+- id: s.16.96
+  node: hbo.u16.her-compassion
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: אֵין מֶלֶךְ כָּמוֹנִי׃
+      tokens: [{surface: אֵין, lexeme: eyn, readings: {tiberian: ʾên}}, {surface: מֶלֶךְ, lexemes: [{lexeme: melekh, base: true}, {lexeme: sg}], readings: {tiberian: méleḵ}}, {surface: כָּמוֹנִי, lexemes: [
+            {lexeme: kemo, surface: כָּמוֹ, base: true}, {lexeme: sfx-1cs, surface: נִי}], readings: {tiberian: kāmônî}}]
+      reverse: אין מלך כמוני
+  translations:
+    en: There is no king like me.
+  provenance:
+    author: llm:claude@hbo-gates-v12
+    status: draft
+- id: s.16.97
+  node: hbo.u16.the-king
+  forms:
+    hbo-Hebr/tiberian:
+      text: הוּא שָׁמַע אֶת־דִּבְרֵי הַמֶּלֶךְ׃
+      tokens: [{surface: הוּא, lexeme: hu, readings: {tiberian: hûʾ}}, {surface: שָׁמַע, lexemes: [{lexeme: shama, base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: šāmaʿ}}, {surface: אֶת,
+          lexeme: et, readings: {tiberian: ʾeṯ-}, context: bound}, {surface: דִּבְרֵי, lexemes: [{lexeme: davar, surface: דִּבְרֵ, base: true}, {lexeme: pl, surface: י}, {lexeme: cons}], readings: {tiberian: diḇrê}},
+        {surface: הַמֶּלֶךְ, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: melekh, surface: מֶּלֶךְ, base: true}, {lexeme: sg}], readings: {tiberian: hamméleḵ}}]
+      reverse: |-
+        הוא שמע את־דברי המלך
+        שמע את דברי המלך
+  translations:
+    en: He heard the (king's words|words of the king).
+  provenance:
+    author: llm:claude@hbo-second-words-v9
     status: draft
 stories:
 - id: hbo.story.the-wise-king

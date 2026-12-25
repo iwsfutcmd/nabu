@@ -268,9 +268,24 @@ def test_hbo_final_letters_are_their_ordinary_ones_and_the_name_reads_by_itself(
         assert r.hosts_of(kind, atom) == {name}
         for t in needs.tracks:
             assert not any(x.atom == atom for x in t.rules)
-    # Two verbs take the pausal -ēr / -ēl on main (amar, akhal): lessons write one, gates ask the
-    # other (ADR 0172).
-    paired = {("rule:hbo-pause|alef-verb", MAIN)}
+    # Where the language or the course has two words for an atom, lessons write one and gates ask
+    # the other (ADR 0172): amar and akhal in pause, kaf and yad, ben and shem, har and am,
+    # le'emor and le'elohim, mar'eh and miqneh, eved and adamah, hanan and kol.
+    paired = {
+        ("rule:hbo-pause|alef-verb", MAIN),
+        ("lexeme:du|else", MAIN),
+        ("lexeme:du|else", "closed-first"),
+        ("rule:hbo-short-tsere|closed", MAIN),
+        ("rule:hbo-article|stressed", MAIN),
+        ("rule:hbo-quiescent-alef|prefix", "closed-first"),
+        ("rule:hbo-iii-he-noun|apparent-plural", MAIN),
+        ("rule:hbo-iii-he-noun|apparent-plural", "closed-first"),
+        ("rule:hbo-construct|hataf", "closed-first"),
+        (
+            "spell:hbo-Hebr/tiberian|find=\u05bb;after=[\u05d0-\u05ea][\u05bc\u05c1\u05c2]*",
+            "closed-first",
+        ),
+    }
     for kind, atoms in r.atoms.items():
         for atom in atoms:
             for track in r.tracks:

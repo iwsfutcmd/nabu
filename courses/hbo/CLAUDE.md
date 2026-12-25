@@ -85,6 +85,10 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lex
   Second words v5 (#242, `llm:claude@hbo-second-words-v5`; specs in the library at nabu/notes/hbo/second-words-v5/):
   חָלָב (הֶחָלָב, the article before ḥā), שָׁפַט (pausal אֶשְׁפְּטֶךָ), צְדָקָה (taught bare; gates `llm:claude@hbo-gates-v6` ask
   צִדְקָתְךָ, צִדְקָתוֹ, צִדְקָתִי), pausal יִתְהַלָּךְ, and nesiga (`context: nesiga`) on תֹּ֫אכַל לֶחֶם and Gn 1:5's קָ֫רָא.
+  Gates v11 (#616) and v12 (#242; `llm:claude@hbo-gates-v11`, `-v12`, lessons `llm:claude@hbo-second-words-v9`): what only verbs take, and the
+  last targets with a second word. Where there are two words lessons write one and gates the other (test_atoms.py
+  `paired`): never put יָדַיִם with a suffix, מִקְנֵיהֶם, אַדְמַת (closed-first), הָעָם (main) or כֻּלָּם back in lessons. Three targets
+  have none (test_courses.py). עָב (closed-first) is there for הָעָב. Forms the Codex lacks are REVIEW.
   Second words v6 (#242, `llm:claude@hbo-second-words-v6`, gates `llm:claude@hbo-gates-v8`; specs and README in the
   library at nabu/notes/hbo/second-words-v6/) host -ehā, -ēm, -ḵem on nouns in -eh, their construct -ēh, the pretonic
   qamets (נְתָנוֹ), -tāh, pausal תֹּאמֵר (`context: pause` by hand) and חַוָּה (its doubled vav). On closed-first the lessons

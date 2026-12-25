@@ -22,8 +22,10 @@ A spec file (UTF-8 text) holds header lines and sentence lines:
     + words                    # another wording the sentence's reverse takes
 
 A word is its lexemes joined by `+`, the base first, each `id` or `id@Feat=Val,Feat=Val` (values
-the token chooses there), and may end in `~context`: the token's `context`, a sense the profile's
-`writing.beside` may read (grc's existential ἔστι: `eimi+pres+3sg~existential`). Punctuation
+the token chooses there), and may end in `~context`: the token's `context`, which core's rules
+(hbo's pause and nesiga: `amar+impf-2+yiqtol+ms.verb~pause`) and the profile's `writing.beside`
+(grc's existential ἔστι: `eimi+pres+3sg~existential`) may read; `~bound` binds the word to the next
+by the profile's binding join (hbo's maqaf: שְׁמָר־לִי). Punctuation
 (`. , ; : ? ! ¿ ¡` and quotes or brackets) stands apart or
 at a word's start or end, as the spec's marks: each orthography writes them by its profile's
 `writing` (none given: the mark itself). With no closing mark the sentence ends with `?` or `!`
@@ -304,6 +306,13 @@ def bound(profile: OrthographyProfile, tail: str) -> bool:
     )
 
 
+def binding(profile: OrthographyProfile) -> str:
+    """The mark that binds a word to the next (the first of `writing.joins` that is `bound`), or
+    nothing where the orthography writes none."""
+    writing = profile.writing
+    return next((j.insert for j in (writing.joins or [] if writing else []) if j.bound), "")
+
+
 def trailing_joins(profile: OrthographyProfile) -> str:
     """The characters `writing` may put at a word's end (taken off a word copied from the
     course, whose next word was another)."""
@@ -362,7 +371,10 @@ def assemble(
             if w.closing and not closing:
                 tail = join or ""
             elif not w.closing and not words[i + 1].opening:
-                tail = joined(profile, s, surfaces[i + 1]) or ""
+                tail = joined(profile, s, surfaces[i + 1]) or (
+                    # A word the spec says is bound (`word~bound`: hbo's שְׁמָר־) binds the next.
+                    binding(profile) if w.context == "bound" else ""
+                )
         if bound(profile, tail):
             # A join that binds the words (hbo's maqaf) stands between them, outside both tokens.
             binds.append(tail)
@@ -927,14 +939,20 @@ class Words:
         problems: list[str] = []
         for orth in self.course.orthographies:
             row: list[tuple[Word, Token]] = []
+            after: Token | None = None
             groups = self.groups(orth, words)
             merged = [self.merged(words, g, orth) for g in groups]
-            for i, w in enumerate(merged):
+            # From the last word back: a form may read the next one's letters (hbo's מֶה before
+            # הָ: `before.nextWord`).
+            for i, w in reversed(list(enumerate(merged))):
                 nxt = merged[i + 1] if i + 1 < len(merged) else None
                 following = (
                     None
                     if nxt is None or w.closing or nxt.opening
                     else next((str(x["lexeme"]) for x in nxt.lexemes if x.get("base")), None)
+                )
+                letters = (
+                    None if following is None or after is None else after.by_orth[orth]["surface"]
                 )
                 k = (
                     *(
@@ -942,25 +960,41 @@ class Words:
                         for x in w.lexemes
                     ),
                     f"next={following}",
+                    f"letters={letters}" if self.reads_letters(w) else "",
                     f"context={w.context}",
                 )
                 if k not in cache:
-                    cache[k] = self.word(w, following)
+                    cache[k] = self.word(w, following, letters)
                 t, p = cache[k]
+                after = t
                 for q in p:
                     if q not in problems:
                         problems.append(q)
                 if t is not None:
-                    row.append((w, t))
+                    row.insert(0, (w, t))
             out[orth] = row
         return out, problems
 
-    def word(self, w: Word, following: str | None = None) -> tuple[Token | None, list[str]]:
+    def reads_letters(self, w: Word) -> bool:
+        """Whether a form of one of the word's lexemes reads the next word's letters."""
+        return any(
+            a.before is not None and a.before.nextWord
+            for x in w.lexemes
+            if (entry := self.lang.get(str(x["lexeme"]))) is not None
+            for a in entry.allomorphs or []
+        )
+
+    def word(
+        self, w: Word, following: str | None = None, letters: str | None = None
+    ) -> tuple[Token | None, list[str]]:
         """The word's token in every orthography and the atoms it takes, or what is wrong.
         `following`: the base lexeme of the word after it, where only a space stands between
-        them, which an allomorph's `before` reads (apc tna3shar before a noun, tna3sh alone)."""
+        them, which an allomorph's `before` reads (apc tna3shar before a noun, tna3sh alone);
+        `letters`: that word as written, which one with `nextWord` reads."""
         lx = self.sided(copy.deepcopy(w.lexemes))
         context: dict[str, Any] = {} if following is None else {"next": following}
+        if letters is not None:
+            context["nextText"] = letters
         if w.context is not None:
             # As the compiler asks (nabu.forms): hbo's pause and nesiga are rules' conditions.
             context["context"] = [w.context]
@@ -1154,6 +1188,9 @@ class Words:
                 if only is not None and orth != only:
                     continue
                 if not t.copied.get(orth) or self.settled(orth):
+                    continue
+                if t.made is not None and self.reads_letters(Word(t.made[0])):
+                    # Core chose the form by the next word's letters (hbo's מֶה before הָ).
                     continue
                 known = self.course.known.get((orth, t.key)) or []
                 after = self.course.following.get((orth, t.key)) or []

@@ -251,6 +251,7 @@ sentences:
     status: draft
 - id: s.cv06.16
   node: hbo.cv06.snake
+  gate: true
   forms:
     hbo-Hebr/tiberian:
       text: אַדְמַת הַמֶּלֶךְ טוֹבָה׃
@@ -600,6 +601,19 @@ sentences:
     en: I saw bulls.
   provenance:
     author: llm:claude@hbo-gates-v3
+    status: draft
+- id: s.cv06.41
+  node: hbo.cv06.snake
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: יְדַעְתִּים׃
+      tokens: [{surface: יְדַעְתִּים, lexemes: [{lexeme: yada, surface: יְדַעְ, base: true}, {lexeme: qatal}, {lexeme: perf-1cs, surface: תִּי}, {lexeme: sfx-3mp, surface: ם}], readings: {tiberian: yəḏaʿtîm}}]
+      reverse: ידעתים
+  translations:
+    en: I knew them.
+  provenance:
+    author: llm:claude@hbo-gates-v12
     status: draft
 stories:
 - id: hbo.story.cv06

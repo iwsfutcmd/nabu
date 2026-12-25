@@ -192,6 +192,10 @@ lexemes:
   gloss: {en: father}
   notes: {en: 'With suffixes אָבִי- ʾāḇî-: אָבִי ''my father'', אָבִיךָ ''your father''.'}
   form: אָב
+- id: lexeme:av.cloud
+  pos: NOUN
+  gloss: {en: cloud}
+  form: עָב
 - id: lexeme:avraham
   pos: PROPN
   gloss: {en: Abraham}
@@ -1051,7 +1055,7 @@ lexemes:
   pos: NOUN
   gloss: {en: 'all, every; the whole (כָּל־, כֹּל)'}
   form: כֹל
-  classes: [construct-same]
+  classes: [construct-same, doubling]
 - id: lexeme:labbah
   pos: NOUN
   gloss: {en: flame}
@@ -1725,6 +1729,7 @@ lexemes:
   - {form: "ـ\u05B8\u05ABנו\u05BC", after: {pos: VERB, endsIn: "{CLOSE}", with: ['lexeme:perf-3ms']}}  # the perfect's -ānû: שְׁלָחָנוּ, נְתָנָנוּ (JM § 61d)
   - {form: "ـ\u05B8\u05ABנו\u05BC", after: {pos: VERB, endsIn: "א", with: ['lexeme:perf-3ms']}}  # the same after a quiescent alef: בְּרָאָנוּ (Mal 2:10; JM § 78)
   - {form: "ـ\u05B5\u05ABנו\u05BC", after: {pos: VERB, endsIn: "א"}}  # and in the imperfect and imperative: תְּבִיאֵנוּ (JM § 78). REVIEW (#616)
+  - {form: "ـ\u05B8\u05ABנו\u05BC", after: {with: ['lexeme:kol']}}  # כֻּלָּנוּ (Is 53:6), as the prepositions' -ānû. REVIEW (#242)
   - {form: "ـ\u05B5\u05ABנו\u05BC", after: {endsIn: "{CLOSE}"}}  # after a bare final consonant: the singular noun's series, its vowel on the carrier (JM P1, pp. 618-619)
   - {form: "ـ\u05B5\u05ABנו\u05BC", after: {pos: NOUN, endsIn: "{L}{QAM}+?ה"}}  # after a feminine's -â, which is -āṯ- before it (rule:hbo-feminine-suffix: רָעָתָם; JM § 94, P5; REVIEW)
   - {form: "ـ\u05B5\u05ABנו\u05BC", after: {pos: NOUN, endsIn: "{L}{SEG}ה"}}  # after a noun in -eh, which goes before it (rule:hbo-iii-he-noun): מִקְנֵנוּ (Ex 10:26); JM § 96Bf, paradigm 20. REVIEW

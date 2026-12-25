@@ -18883,6 +18883,124 @@
         }
       },
       "note": "יִתְחַבָּא in pause (as יִתְנַשָּׂא, Nu 23:24; #616)."
+    },
+    {
+      "id": "realise/hbo/geminate/kol-3mp",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:kol",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sg"
+          },
+          {
+            "lexeme": "lexeme:sfx-3mp"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "כֻלָּ֫+ם",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-geminate",
+              "branch": "qubuts"
+            },
+            {
+              "rule": "rule:hbo-geminate",
+              "branch": "noun"
+            },
+            {
+              "rule": "rule:hbo-stress",
+              "branch": "stress"
+            }
+          ]
+        }
+      },
+      "note": "כֻּלָּם: kol's lamed doubled before a suffix, its holem qubuts (JM § 98e; #242)."
+    },
+    {
+      "id": "realise/hbo/geminate/kol-1cp",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:kol",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sg"
+          },
+          {
+            "lexeme": "lexeme:sfx-1cp"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "כֻלָּ֫+נוּ",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-geminate",
+              "branch": "qubuts"
+            },
+            {
+              "rule": "rule:hbo-geminate",
+              "branch": "noun"
+            }
+          ]
+        }
+      },
+      "note": "כֻּלָּנוּ (Is 53:6): -ānû on kol, not a noun's -ēnû (#242)."
+    },
+    {
+      "id": "realise/hbo/geminate/kol-construct",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:kol",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sg"
+          },
+          {
+            "lexeme": "lexeme:cons"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "כֹ֫ל",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-construct",
+              "branch": "same"
+            },
+            {
+              "rule": "rule:hbo-stress",
+              "branch": "stress"
+            }
+          ]
+        }
+      },
+      "note": "כֹּל: no ending, so nothing doubled."
     }
   ]
 }
