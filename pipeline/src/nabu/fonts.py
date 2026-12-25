@@ -15,6 +15,8 @@ import json
 import os
 import shutil
 import tempfile
+import time
+import urllib.error
 import urllib.request
 from dataclasses import dataclass
 from pathlib import Path
@@ -25,6 +27,10 @@ from nabu.paths import REPO
 MANIFEST = REPO / "packages" / "ui" / "src" / "fonts" / "manifest.json"
 OUT = REPO / "packages" / "ui" / "src" / "fonts" / "built"
 CACHE = Path(os.environ.get("NABU_FONTS_CACHE", REPO / ".cache" / "fonts"))
+
+
+# Seconds before each further try at a download: a busy host (503) may answer later (#629).
+RETRY_WAITS = (2.0, 5.0, 15.0)
 
 
 class FontError(Exception):
@@ -93,14 +99,39 @@ def sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
+def passing(error: OSError) -> bool:
+    """Whether a failed download may succeed if tried again: the host busy or failing (429, 5xx), or
+    no answer; never another HTTP error (a URL that is wrong stays wrong)."""
+    if isinstance(error, urllib.error.HTTPError):
+        return error.code == 429 or error.code >= 500
+    return True
+
+
+def download(url: str) -> bytes:
+    """The body at a URL, tried again after each of RETRY_WAITS while the failure may pass."""
+    for wait in RETRY_WAITS:
+        try:
+            return _read(url)
+        except OSError as error:
+            if not passing(error):
+                raise
+            time.sleep(wait)
+    return _read(url)
+
+
+def _read(url: str) -> bytes:
+    with urllib.request.urlopen(url, timeout=120) as response:
+        body: bytes = response.read()
+    return body
+
+
 def fetch(pinned: Pinned, cache: Path = CACHE) -> Path:
     """The pinned file, from the cache or fetched into it; its sha256 checked either way."""
     cached = cache / f"{pinned.sha256}-{pinned.name}"
     if cached.exists() and sha256(cached) == pinned.sha256:
         return cached
     cache.mkdir(parents=True, exist_ok=True)
-    with urllib.request.urlopen(pinned.url, timeout=120) as response:
-        body: bytes = response.read()
+    body = download(pinned.url)
     got = hashlib.sha256(body).hexdigest()
     if got != pinned.sha256:
         raise FontError(f"{pinned.url}: sha256 {got}, the manifest pins {pinned.sha256}")

@@ -5,7 +5,9 @@ from __future__ import annotations
 
 import hashlib
 import json
+import urllib.error
 from dataclasses import replace
+from email.message import Message
 from pathlib import Path
 
 import pytest
@@ -118,3 +120,54 @@ def test_an_output_outside_the_build_directory_is_refused(tmp_path: Path) -> Non
     manifest.write_text(json.dumps({"fonts": [entry]}))
     with pytest.raises(FontError, match="inside the build directory"):
         fonts.load_manifest(manifest)
+
+
+def _failing(
+    monkeypatch: pytest.MonkeyPatch, failures: list[OSError]
+) -> tuple[list[str], list[float]]:
+    """Downloads that fail so, then give b"font": the URLs asked for and the waits."""
+    asked: list[str] = []
+    waited: list[float] = []
+
+    def read(url: str) -> bytes:
+        asked.append(url)
+        if failures:
+            raise failures.pop(0)
+        return b"font"
+
+    monkeypatch.setattr(fonts, "_read", read)
+    monkeypatch.setattr(fonts.time, "sleep", waited.append)
+    return asked, waited
+
+
+def _http(code: int) -> urllib.error.HTTPError:
+    return urllib.error.HTTPError("https://x.test/f.ttf", code, "no", Message(), None)
+
+
+def test_a_download_is_tried_again_while_the_failure_may_pass(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    asked, waited = _failing(monkeypatch, [_http(503), TimeoutError(), _http(429)])
+    pinned = Pinned("https://x.test/f.ttf", hashlib.sha256(b"font").hexdigest())
+    assert fonts.fetch(pinned, tmp_path).read_bytes() == b"font"
+    assert len(asked) == 4
+    assert waited == list(fonts.RETRY_WAITS)
+
+
+def test_a_download_gives_up_after_the_last_wait(monkeypatch: pytest.MonkeyPatch) -> None:
+    asked, _ = _failing(monkeypatch, [_http(503) for _ in range(9)])
+    with pytest.raises(urllib.error.HTTPError):
+        fonts.download("https://x.test/f.ttf")
+    assert len(asked) == len(fonts.RETRY_WAITS) + 1
+
+
+def test_a_wrong_url_or_a_wrong_sha256_is_never_tried_again(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    asked, waited = _failing(monkeypatch, [_http(404)])
+    with pytest.raises(urllib.error.HTTPError):
+        fonts.download("https://x.test/f.ttf")
+    with pytest.raises(FontError, match="sha256"):
+        fonts.fetch(Pinned("https://x.test/f.ttf", "0" * 64), tmp_path)
+    assert len(asked) == 2, "once each"
+    assert waited == []
