@@ -18278,6 +18278,116 @@
         }
       },
       "note": "וַיֵּשְׁתְּ (Gn 9:21): its prefix with ē, its last two radicals a cluster (JM § 79i). REVIEW."
+    },
+    {
+      "id": "realise/hbo/suffix/ishah-1cs",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:ishah",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sg"
+          },
+          {
+            "lexeme": "lexeme:sfx-1cs"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "אִשְׁתִּ֫+י",
+          "status": "listed",
+          "steps": [
+            {
+              "rule": "rule:hbo-dagesh-lene",
+              "branch": "closed"
+            },
+            {
+              "rule": "rule:hbo-stress",
+              "branch": "stress"
+            }
+          ]
+        }
+      },
+      "note": "אִשְׁתִּי (Gn 20:11): the suffixed stem before every suffix, not -ô alone (#584); its ת with dagesh lene as a segolate's (JM § 96Ab, 99). REVIEW."
+    },
+    {
+      "id": "realise/hbo/suffix/ishah-2ms",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:ishah",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sg"
+          },
+          {
+            "lexeme": "lexeme:sfx-2ms"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "אִשְׁתְּ+ךָ֫",
+          "status": "listed",
+          "steps": [
+            {
+              "rule": "rule:hbo-dagesh-lene",
+              "branch": "closed"
+            },
+            {
+              "rule": "rule:hbo-stress",
+              "branch": "stress"
+            }
+          ]
+        }
+      },
+      "note": "אִשְׁתְּךָ (Gn 12:18): the same before -ḵā (#584; JM § 99). REVIEW."
+    },
+    {
+      "id": "realise/hbo/suffix/devash-1cs",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:devash",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sg"
+          },
+          {
+            "lexeme": "lexeme:sfx-1cs"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "דִבְשִׁ֫+י",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress",
+              "branch": "stress"
+            }
+          ]
+        }
+      },
+      "note": "דִּבְשִׁי (Song 5:1): a *qiṭl stem before every suffix (#584; JM § 96Ab). REVIEW."
     }
   ]
 }

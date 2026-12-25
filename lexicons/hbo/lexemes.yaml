@@ -421,7 +421,7 @@ lexemes:
   gloss: {en: honey}
   form: דְבַשׁ
   allomorphs:  # a segolate *dibš (qiṭl): its stem before a suffix (דִּבְשִׁי, Song 5:1; JM § 96Ab). REVIEW
-  - {form: "ד\u05B4ב\u05B0ש\u05C1", before: {startsIn: "ـ"}}
+  - {form: "ד\u05B4ב\u05B0ש\u05C1", before: {startsIn: ".*"}}
 - id: lexeme:dibber
   gloss: {en: to speak (piel)}
   lexemes: [lexeme:√דבר, lexeme:פיעל, lexeme:פיעל.perf-e]
@@ -952,10 +952,11 @@ lexemes:
   gloss: {en: woman; wife}
   notes: {en: 'Before a suffix or another noun: אֵשֶׁת ʾēšeṯ, אִשְׁתּוֹ ʾištô ''his wife''.'}
   form: אִשָּׁה
+  classes: [segolate-i]  # its stem before a suffix is that of אֵ֫שֶׁת, *ʾišt: אִשְׁתִּי, אִשְׁתְּךָ (JM § 96Ab, 99). REVIEW
   forms:
   - {feats: {Number: Plur}, spelled: {hbo-Hebr/tiberian: [נָשִׁים]}, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # JM § 99 (p. 295; § 97Fc): woman's construct אֵשֶׁת, with suffixes אִשְׁתּ-, plural נָשִׁים, of another root (REVIEW)
   - {feats: {Number: Plur}, form: נָשִׁים, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # JM § 99 (p. 295; § 97Fc): woman's construct אֵשֶׁת, with suffixes אִשְׁתּ-, plural נָשִׁים, of another root (REVIEW)
-  - {feats: {Number: Sing}, form: אִשְׁתּ, before: {startsIn: "ـ"}, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # JM § 99 (p. 295; § 97Fc): woman's construct אֵשֶׁת, with suffixes אִשְׁתּ-, plural נָשִׁים, of another root (REVIEW)
+  - {feats: {Number: Sing}, form: אִשְׁת, before: {startsIn: ".*"}, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # JM § 99 (p. 295; § 97Fc): woman's construct אֵשֶׁת, with suffixes אִשְׁתּ-, plural נָשִׁים, of another root (REVIEW)
   allomorphs:
   - {spelled: {hbo-Hebr/tiberian: [אִשְׁתּ]}}
 - id: lexeme:ivri
