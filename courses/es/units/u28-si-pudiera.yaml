@@ -100,7 +100,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Si yo fuera rico, le compraría una casa a Abuela.
-      tokens: [{surface: Si, lexeme: si}, {surface: yo, lexeme: yo}, {surface: fuera, lexemes: [{lexeme: ser, base: true, n: 3}, {lexeme: subj.impf}, {lexeme: sg.verb}]}, {surface: rico, lexemes: [{lexeme: rico, base: true, n: 4, head: 3, rel: xcomp}, {lexeme: masc}, {lexeme: sg}]}, {surface: le, lexeme: le}, {surface: compraría, lexemes: [{lexeme: comprar, base: true}, {lexeme: cond}, {lexeme: sg.verb}]}, {surface: una, lexemes: [{lexeme: un, base: true, n: 7, head: 8, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: casa, lexemes: [{lexeme: casa, base: true, n: 8}, {lexeme: sg}]}, {surface: a, lexeme: a, n: 9, head: 10, rel: case}, {surface: Abuela, lexemes: [{lexeme: abuela, base: true, n: 10}, {lexeme: sg}]}]
+      tokens: [{surface: Si, lexeme: si}, {surface: yo, lexeme: yo, n: 2, head: 3, rel: nsubj}, {surface: fuera, lexemes: [{lexeme: ser, base: true, n: 3}, {lexeme: subj.impf}, {lexeme: sg.verb}]}, {surface: rico, lexemes: [{lexeme: rico, base: true, n: 4, head: 3, rel: xcomp}, {lexeme: masc}, {lexeme: sg}]}, {surface: le, lexeme: le}, {surface: compraría, lexemes: [{lexeme: comprar, base: true, n: 6}, {lexeme: cond}, {lexeme: sg.verb}]}, {surface: una, lexemes: [{lexeme: un, base: true, n: 7, head: 8, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: casa, lexemes: [{lexeme: casa, base: true, n: 8, head: 6, rel: obj}, {lexeme: sg}]}, {surface: a, lexeme: a, n: 9, head: 10, rel: case}, {surface: Abuela, lexemes: [{lexeme: abuela, base: true, n: 10}, {lexeme: sg}]}]
       reverse: |-
         Si [yo] (fuera|fuese) rico (le compraría|compraría) una casa a (Abuela|la abuela|mi abuela)
         (Le compraría|Compraría) una casa a (Abuela|la abuela|mi abuela) si [yo] (fuera|fuese) rico
@@ -114,7 +114,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Papi dice que si pudiera, volvería a vivir en su tierra.
-      tokens: [{surface: Papi, lexemes: [{lexeme: papi, base: true}, {lexeme: sg}]}, {surface: dice, lexemes: [{lexeme: decir, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: que, lexeme: que}, {surface: si, lexeme: si}, {surface: pudiera, lexemes: [{lexeme: poder, base: true}, {lexeme: subj.impf}, {lexeme: sg.verb}]}, {surface: volvería, lexemes: [{lexeme: volver, base: true}, {lexeme: cond}, {lexeme: sg.verb}]}, {surface: a, lexeme: a}, {surface: vivir, lexemes: [{lexeme: vivir, base: true}, {lexeme: inf}]}, {surface: en, lexeme: en, n: 9, head: 11, rel: case}, {surface: su, lexemes: [{lexeme: su, base: true, n: 10, head: 11, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: tierra, lexemes: [{lexeme: tierra, base: true, n: 11}, {lexeme: sg}]}]
+      tokens: [{surface: Papi, lexemes: [{lexeme: papi, base: true, n: 1, head: 2, rel: nsubj}, {lexeme: sg}]}, {surface: dice, lexemes: [{lexeme: decir, base: true, n: 2}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: que, lexeme: que}, {surface: si, lexeme: si}, {surface: pudiera, lexemes: [{lexeme: poder, base: true}, {lexeme: subj.impf}, {lexeme: sg.verb}]}, {surface: volvería, lexemes: [{lexeme: volver, base: true}, {lexeme: cond}, {lexeme: sg.verb}]}, {surface: a, lexeme: a}, {surface: vivir, lexemes: [{lexeme: vivir, base: true}, {lexeme: inf}]}, {surface: en, lexeme: en, n: 9, head: 11, rel: case}, {surface: su, lexemes: [{lexeme: su, base: true, n: 10, head: 11, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: tierra, lexemes: [{lexeme: tierra, base: true, n: 11}, {lexeme: sg}]}]
       reverse: (Papi|Mi papá|Mi padre) dice que si (pudiera|pudiese) (volvería a vivir en|regresaría a vivir a|regresaría a|volvería a) su tierra
   translations:
     en: (Dad|Papi|My dad|My father) says [that] if he could, (he'd|he would) (live in|go back to live in|go back to living in|go back to|return to) his (homeland|home country|native land) [again].
@@ -123,7 +123,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Si Papi se jubilara, se mudaría a Cienfuegos.
-      tokens: [{surface: Si, lexeme: si}, {surface: Papi, lexemes: [{lexeme: papi, base: true}, {lexeme: sg}]}, {surface: se, lexeme: se}, {surface: jubilara, lexemes: [{lexeme: jubilarse, base: true}, {lexeme: subj.impf}, {lexeme: sg.verb}]}, {surface: se, lexeme: se}, {surface: mudaría, lexemes: [{lexeme: mudarse, base: true}, {lexeme: cond}, {lexeme: sg.verb}]}, {surface: a, lexeme: a, n: 7, head: 8, rel: case}, {surface: Cienfuegos, lexeme: cienfuegos, n: 8}]
+      tokens: [{surface: Si, lexeme: si}, {surface: Papi, lexemes: [{lexeme: papi, base: true, n: 2, head: 4, rel: nsubj}, {lexeme: sg}]}, {surface: se, lexeme: se}, {surface: jubilara, lexemes: [{lexeme: jubilarse, base: true, n: 4}, {lexeme: subj.impf}, {lexeme: sg.verb}]}, {surface: se, lexeme: se}, {surface: mudaría, lexemes: [{lexeme: mudarse, base: true}, {lexeme: cond}, {lexeme: sg.verb}]}, {surface: a, lexeme: a, n: 7, head: 8, rel: case}, {surface: Cienfuegos, lexeme: cienfuegos, n: 8}]
       reverse: |-
         Si (Papi|mi papá|mi padre) se (jubilara|jubilase|retirara) se (mudaría|iría a vivir|iría) a Cienfuegos
         (Papi|Mi papá|Mi padre) se (mudaría|iría a vivir|iría) a Cienfuegos si se (jubilara|jubilase|retirara)
@@ -177,7 +177,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Si Yunior tuviera dinero, abriría un paladar en La Habana.
-      tokens: [{surface: Si, lexeme: si}, {surface: Yunior, lexeme: yunior}, {surface: tuviera, lexemes: [{lexeme: tener, base: true}, {lexeme: subj.impf}, {lexeme: sg.verb}]}, {surface: dinero, lexemes: [{lexeme: dinero, base: true}, {lexeme: sg}]}, {surface: abriría, lexemes: [{lexeme: abrir, base: true}, {lexeme: cond}, {lexeme: sg.verb}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 6, head: 7, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: paladar, lexemes: [{lexeme: paladar, base: true, n: 7}, {lexeme: sg}]}, {surface: en, lexeme: en, n: 8, head: 10, rel: case}, {surface: La, lexemes: [{lexeme: el, base: true, n: 9, head: 10, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Habana, lexeme: habana, n: 10}]
+      tokens: [{surface: Si, lexeme: si}, {surface: Yunior, lexeme: yunior, n: 2, head: 3, rel: nsubj}, {surface: tuviera, lexemes: [{lexeme: tener, base: true, n: 3}, {lexeme: subj.impf}, {lexeme: sg.verb}]}, {surface: dinero, lexemes: [{lexeme: dinero, base: true, n: 4, head: 3, rel: obj}, {lexeme: sg}]}, {surface: abriría, lexemes: [{lexeme: abrir, base: true, n: 5}, {lexeme: cond}, {lexeme: sg.verb}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 6, head: 7, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: paladar, lexemes: [{lexeme: paladar, base: true, n: 7, head: 5, rel: obj}, {lexeme: sg}]}, {surface: en, lexeme: en, n: 8, head: 10, rel: case}, {surface: La, lexemes: [{lexeme: el, base: true, n: 9, head: 10, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Habana, lexeme: habana, n: 10}]
       reverse: |-
         Si Yunior (tuviera|tuviese) [el] dinero (abriría|pondría) un paladar en La Habana
         Yunior (abriría|pondría) un paladar en La Habana si (tuviera|tuviese) [el] dinero
@@ -192,7 +192,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Si yo fuera rica, abriría un paladar con Marisol.
-      tokens: [{surface: Si, lexeme: si}, {surface: yo, lexeme: yo}, {surface: fuera, lexemes: [{lexeme: ser, base: true, n: 3}, {lexeme: subj.impf}, {lexeme: sg.verb}]}, {surface: rica, lexemes: [{lexeme: rico, base: true, n: 4, head: 3, rel: xcomp}, {lexeme: fem}, {lexeme: sg}]}, {surface: abriría, lexemes: [{lexeme: abrir, base: true}, {lexeme: cond}, {lexeme: sg.verb}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 6, head: 7, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: paladar, lexemes: [{lexeme: paladar, base: true, n: 7}, {lexeme: sg}]}, {surface: con, lexeme: con, n: 8, head: 9, rel: case}, {surface: Marisol, lexeme: marisol, n: 9}]
+      tokens: [{surface: Si, lexeme: si}, {surface: yo, lexeme: yo, n: 2, head: 3, rel: nsubj}, {surface: fuera, lexemes: [{lexeme: ser, base: true, n: 3}, {lexeme: subj.impf}, {lexeme: sg.verb}]}, {surface: rica, lexemes: [{lexeme: rico, base: true, n: 4, head: 3, rel: xcomp}, {lexeme: fem}, {lexeme: sg}]}, {surface: abriría, lexemes: [{lexeme: abrir, base: true, n: 5}, {lexeme: cond}, {lexeme: sg.verb}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 6, head: 7, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: paladar, lexemes: [{lexeme: paladar, base: true, n: 7, head: 5, rel: obj}, {lexeme: sg}]}, {surface: con, lexeme: con, n: 8, head: 9, rel: case}, {surface: Marisol, lexeme: marisol, n: 9}]
       reverse: |-
         Si [yo] (fuera|fuese) rica (abriría|pondría) un paladar con (Marisol|mi hija)
         (Abriría|Pondría) un paladar con (Marisol|mi hija) si [yo] (fuera|fuese) rica
@@ -218,7 +218,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Si abriéramos un paladar, Abuela cocinaría para los clientes.
-      tokens: [{surface: Si, lexeme: si}, {surface: abriéramos, lexemes: [{lexeme: abrir, base: true}, {lexeme: subj.impf}, {lexeme: 1pl}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: paladar, lexemes: [{lexeme: paladar, base: true, n: 4}, {lexeme: sg}]}, {surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: cocinaría, lexemes: [{lexeme: cocinar, base: true}, {lexeme: cond}, {lexeme: sg.verb}]}, {surface: para, lexeme: para, n: 7, head: 9, rel: case}, {surface: los, lexemes: [{lexeme: el, base: true, n: 8, head: 9, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: clientes, lexemes: [{lexeme: cliente, base: true, n: 9}, {lexeme: pl}]}]
+      tokens: [{surface: Si, lexeme: si}, {surface: abriéramos, lexemes: [{lexeme: abrir, base: true, n: 2}, {lexeme: subj.impf}, {lexeme: 1pl}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: paladar, lexemes: [{lexeme: paladar, base: true, n: 4, head: 2, rel: obj}, {lexeme: sg}]}, {surface: Abuela, lexemes: [{lexeme: abuela, base: true, n: 5, head: 6, rel: nsubj}, {lexeme: sg}]}, {surface: cocinaría, lexemes: [{lexeme: cocinar, base: true, n: 6}, {lexeme: cond}, {lexeme: sg.verb}]}, {surface: para, lexeme: para, n: 7, head: 9, rel: case}, {surface: los, lexemes: [{lexeme: el, base: true, n: 8, head: 9, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: clientes, lexemes: [{lexeme: cliente, base: true, n: 9}, {lexeme: pl}]}]
       reverse: |-
         Si (abriéramos|abriésemos) un paladar (Abuela|la abuela|mi abuela) cocinaría para los clientes
         Abuela cocinaría para los clientes si abriéramos un paladar
@@ -232,7 +232,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: El mejor plato del paladar sería la ropa vieja de Abuela.
-      tokens: [{surface: El, lexemes: [{lexeme: el, base: true, n: 1, head: 3, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: mejor, lexemes: [{lexeme: mejor, base: true, n: 2, head: 3, rel: amod}, {lexeme: masc}, {lexeme: sg}]}, {surface: plato, lexemes: [{lexeme: plato, base: true, n: 3}, {lexeme: sg}]}, {surface: del, lexeme: del, n: 4, head: 5, rel: case}, {surface: paladar, lexemes: [{lexeme: paladar, base: true, n: 5}, {lexeme: sg}]}, {surface: sería, lexemes: [{lexeme: ser, base: true}, {lexeme: cond}, {lexeme: sg.verb}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: ropa, lexemes: [{lexeme: ropa-vieja, base: true, n: 8}, {lexeme: sg}]}, {surface: vieja, lexemes: [{lexeme: ropa-vieja, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 10, head: 11, rel: case}, {surface: Abuela, lexemes: [{lexeme: abuela, base: true, n: 11}, {lexeme: sg}]}]
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true, n: 1, head: 3, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: mejor, lexemes: [{lexeme: mejor, base: true, n: 2, head: 3, rel: amod}, {lexeme: masc}, {lexeme: sg}]}, {surface: plato, lexemes: [{lexeme: plato, base: true, n: 3, head: 6, rel: nsubj}, {lexeme: sg}]}, {surface: del, lexeme: del, n: 4, head: 5, rel: case}, {surface: paladar, lexemes: [{lexeme: paladar, base: true, n: 5}, {lexeme: sg}]}, {surface: sería, lexemes: [{lexeme: ser, base: true, n: 6}, {lexeme: cond}, {lexeme: sg.verb}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: ropa, lexemes: [{lexeme: ropa-vieja, base: true, n: 8, head: 6, rel: xcomp}, {lexeme: sg}]}, {surface: vieja, lexemes: [{lexeme: ropa-vieja, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 10, head: 11, rel: case}, {surface: Abuela, lexemes: [{lexeme: abuela, base: true, n: 11}, {lexeme: sg}]}]
       reverse: El mejor plato del paladar sería la ropa vieja de (Abuela|la abuela|mi abuela)
   translations:
     en: The best dish (at|in|of) the (paladar|restaurant) would be (Grandma's|Grandmother's|Abuela's|my grandma's|my grandmother's) ropa vieja.
@@ -322,7 +322,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Abuela estaría muy orgullosa si sus nietos hablaran bien español.
-      tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: estaría, lexemes: [{lexeme: estar, base: true}, {lexeme: cond}, {lexeme: sg.verb}]}, {surface: muy, lexeme: muy}, {surface: orgullosa, lexemes: [{lexeme: orgulloso, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: si, lexeme: si}, {surface: sus, lexemes: [{lexeme: su, base: true, n: 6, head: 7, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: nietos, lexemes: [{lexeme: nieto, base: true, n: 7}, {lexeme: pl}]}, {surface: hablaran, lexemes: [{lexeme: hablar, base: true}, {lexeme: subj.impf}, {lexeme: 3pl}]}, {surface: bien, lexeme: bien}, {surface: español, lexemes: [{lexeme: español, base: true}, {lexeme: sg}]}]
+      tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true, n: 1, head: 2, rel: nsubj}, {lexeme: sg}]}, {surface: estaría, lexemes: [{lexeme: estar, base: true, n: 2}, {lexeme: cond}, {lexeme: sg.verb}]}, {surface: muy, lexeme: muy}, {surface: orgullosa, lexemes: [{lexeme: orgulloso, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: si, lexeme: si}, {surface: sus, lexemes: [{lexeme: su, base: true, n: 6, head: 7, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: nietos, lexemes: [{lexeme: nieto, base: true, n: 7}, {lexeme: pl}]}, {surface: hablaran, lexemes: [{lexeme: hablar, base: true, n: 8}, {lexeme: subj.impf}, {lexeme: 3pl}]}, {surface: bien, lexeme: bien}, {surface: español, lexemes: [{lexeme: español, base: true, n: 10, head: 8, rel: obj}, {lexeme: sg}]}]
       reverse: |-
         (Abuela|La abuela|Mi abuela) estaría muy orgullosa si sus nietos (hablaran|hablasen) (bien [el] español|[el] español bien)
         Si sus nietos hablaran bien español, Abuela estaría muy orgullosa
@@ -393,7 +393,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Si yo viviera en otro país, extrañaría mucho a mi familia.
-      tokens: [{surface: Si, lexeme: si}, {surface: yo, lexeme: yo}, {surface: viviera, lexemes: [{lexeme: vivir, base: true}, {lexeme: subj.impf}, {lexeme: sg.verb}]}, {surface: en, lexeme: en, n: 4, head: 5, rel: case}, {surface: otro, lexemes: [{lexeme: otro, base: true, n: 5}, {lexeme: masc}, {lexeme: sg}]}, {surface: país, lexemes: [{lexeme: país, base: true}, {lexeme: sg}]}, {surface: extrañaría, lexemes: [{lexeme: extrañar, base: true}, {lexeme: cond}, {lexeme: sg.verb}]}, {surface: mucho, lexeme: mucho.adv}, {surface: a, lexeme: a, n: 9, head: 11, rel: case}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 10, head: 11, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: familia, lexemes: [{lexeme: familia, base: true, n: 11}, {lexeme: sg}]}]
+      tokens: [{surface: Si, lexeme: si}, {surface: yo, lexeme: yo, n: 2, head: 3, rel: nsubj}, {surface: viviera, lexemes: [{lexeme: vivir, base: true, n: 3}, {lexeme: subj.impf}, {lexeme: sg.verb}]}, {surface: en, lexeme: en, n: 4, head: 5, rel: case}, {surface: otro, lexemes: [{lexeme: otro, base: true, n: 5}, {lexeme: masc}, {lexeme: sg}]}, {surface: país, lexemes: [{lexeme: país, base: true}, {lexeme: sg}]}, {surface: extrañaría, lexemes: [{lexeme: extrañar, base: true}, {lexeme: cond}, {lexeme: sg.verb}]}, {surface: mucho, lexeme: mucho.adv}, {surface: a, lexeme: a, n: 9, head: 11, rel: case}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 10, head: 11, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: familia, lexemes: [{lexeme: familia, base: true, n: 11}, {lexeme: sg}]}]
       reverse: |-
         Si [yo] (viviera|viviese) en otro país (extrañaría mucho|echaría mucho de menos) a mi familia
         Extrañaría mucho a mi familia si viviera en otro país
@@ -421,7 +421,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Si yo fuera tú, primo, estudiaría inglés.
-      tokens: [{surface: Si, lexeme: si}, {surface: yo, lexeme: yo}, {surface: fuera, lexemes: [{lexeme: ser, base: true}, {lexeme: subj.impf}, {lexeme: sg.verb}]}, {surface: tú, lexeme: tú}, {surface: primo, lexemes: [{lexeme: primo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: estudiaría, lexemes: [{lexeme: estudiar, base: true}, {lexeme: cond}, {lexeme: sg.verb}]}, {surface: inglés, lexemes: [{lexeme: inglés, base: true}, {lexeme: sg}]}]
+      tokens: [{surface: Si, lexeme: si}, {surface: yo, lexeme: yo, n: 2, head: 3, rel: nsubj}, {surface: fuera, lexemes: [{lexeme: ser, base: true, n: 3}, {lexeme: subj.impf}, {lexeme: sg.verb}]}, {surface: tú, lexeme: tú}, {surface: primo, lexemes: [{lexeme: primo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: estudiaría, lexemes: [{lexeme: estudiar, base: true, n: 6}, {lexeme: cond}, {lexeme: sg.verb}]}, {surface: inglés, lexemes: [{lexeme: inglés, base: true, n: 7, head: 6, rel: obj}, {lexeme: sg}]}]
       reverse: |-
         Si yo (fuera|fuese) tú [primo] estudiaría inglés
         [Primo] si yo (fuera|fuese) tú estudiaría inglés
@@ -504,7 +504,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Si nosotros ahorráramos, viajaríamos a Cuba.
-      tokens: [{surface: Si, lexeme: si}, {surface: nosotros, lexeme: nosotros}, {surface: ahorráramos, lexemes: [{lexeme: ahorrar, surface: ahorr, base: true}, {lexeme: subj.impf}, {lexeme: 1pl, surface: áramos}]},
+      tokens: [{surface: Si, lexeme: si}, {surface: nosotros, lexeme: nosotros, n: 2, head: 3, rel: nsubj}, {surface: ahorráramos, lexemes: [{lexeme: ahorrar, surface: ahorr, base: true, n: 3}, {lexeme: subj.impf}, {lexeme: 1pl, surface: áramos}]},
         {surface: viajaríamos, lexemes: [{lexeme: viajar, surface: viajar, base: true}, {lexeme: cond}, {lexeme: 1pl, surface: íamos}]}, {surface: a, lexeme: a}, {surface: Cuba, lexeme: cuba}]
       reverse: Si [(nosotros|nosotras)] ahorráramos, [(nosotros|nosotras)] viajaríamos a Cuba
   translations:
@@ -546,7 +546,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Si tú estudiaras, aprenderías inglés.
-      tokens: [{surface: Si, lexeme: si}, {surface: tú, lexeme: tú}, {surface: estudiaras, lexemes: [{lexeme: estudiar, surface: estudi, base: true}, {lexeme: subj.impf}, {lexeme: 2sg, surface: aras}]},
+      tokens: [{surface: Si, lexeme: si}, {surface: tú, lexeme: tú, n: 2, head: 3, rel: nsubj}, {surface: estudiaras, lexemes: [{lexeme: estudiar, surface: estudi, base: true, n: 3}, {lexeme: subj.impf}, {lexeme: 2sg, surface: aras}]},
         {surface: aprenderías, lexemes: [{lexeme: aprender, surface: aprender, base: true}, {lexeme: cond}, {lexeme: 2sg, surface: ías}]}, {surface: inglés, lexemes: [{lexeme: inglés, base: true}, {lexeme: sg}]}]
       reverse: Si [tú] estudiaras, [tú] aprenderías inglés
   translations:
@@ -578,7 +578,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Si tú aprendieras inglés, trabajarías en Miami.
-      tokens: [{surface: Si, lexeme: si}, {surface: tú, lexeme: tú}, {surface: aprendieras, lexemes: [{lexeme: aprender, surface: aprend, base: true}, {lexeme: subj.impf}, {lexeme: 2sg, surface: ieras}]},
+      tokens: [{surface: Si, lexeme: si}, {surface: tú, lexeme: tú, n: 2, head: 3, rel: nsubj}, {surface: aprendieras, lexemes: [{lexeme: aprender, surface: aprend, base: true, n: 3}, {lexeme: subj.impf}, {lexeme: 2sg, surface: ieras}]},
         {surface: inglés, lexemes: [{lexeme: inglés, base: true}, {lexeme: sg}]}, {surface: trabajarías, lexemes: [{lexeme: trabajar, surface: trabajar, base: true}, {lexeme: cond}, {lexeme: 2sg, surface: ías}]},
         {surface: en, lexeme: en}, {surface: Miami, lexeme: miami}]
       reverse: Si [tú] aprendieras inglés, [tú] trabajarías en Miami
@@ -1139,7 +1139,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Si yo pudiera, volvería a Cienfuegos a ver la casa donde nací.
-          tokens: [{surface: Si, lexeme: si}, {surface: yo, lexeme: yo}, {surface: pudiera, lexemes: [{lexeme: poder, base: true}, {lexeme: subj.impf}, {lexeme: sg.verb}]}, {surface: volvería, lexemes: [{lexeme: volver, base: true}, {lexeme: cond}, {lexeme: sg.verb}]}, {surface: a, lexeme: a, n: 5, head: 6, rel: case}, {surface: Cienfuegos, lexeme: cienfuegos, n: 6}, {surface: a, lexeme: a}, {surface: ver, lexemes: [{lexeme: ver, base: true}, {lexeme: inf}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 9, head: 10, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: casa, lexemes: [{lexeme: casa, base: true, n: 10}, {lexeme: sg}]}, {surface: donde, lexeme: donde}, {surface: nací, lexemes: [{lexeme: nacer, base: true}, {lexeme: pret}, {lexeme: 1sg}]}]
+          tokens: [{surface: Si, lexeme: si}, {surface: yo, lexeme: yo, n: 2, head: 3, rel: nsubj}, {surface: pudiera, lexemes: [{lexeme: poder, base: true, n: 3}, {lexeme: subj.impf}, {lexeme: sg.verb}]}, {surface: volvería, lexemes: [{lexeme: volver, base: true}, {lexeme: cond}, {lexeme: sg.verb}]}, {surface: a, lexeme: a, n: 5, head: 6, rel: case}, {surface: Cienfuegos, lexeme: cienfuegos, n: 6}, {surface: a, lexeme: a}, {surface: ver, lexemes: [{lexeme: ver, base: true, n: 8}, {lexeme: inf}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 9, head: 10, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: casa, lexemes: [{lexeme: casa, base: true, n: 10, head: 8, rel: obj}, {lexeme: sg}]}, {surface: donde, lexeme: donde}, {surface: nací, lexemes: [{lexeme: nacer, base: true}, {lexeme: pret}, {lexeme: 1sg}]}]
       translations:
         en: If I could, I'd go back to Cienfuegos to see the house where I was born.
   - line:
@@ -1147,7 +1147,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Y si yo tuviera la visa, me iría a Miami mañana.
-          tokens: [{surface: Y, lexeme: y}, {surface: si, lexeme: si}, {surface: yo, lexeme: yo}, {surface: tuviera, lexemes: [{lexeme: tener, base: true}, {lexeme: subj.impf}, {lexeme: sg.verb}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: visa, lexemes: [{lexeme: visa, base: true, n: 6}, {lexeme: sg}]}, {surface: me, lexeme: me}, {surface: iría, lexemes: [{lexeme: irse, base: true}, {lexeme: cond}, {lexeme: sg.verb}]}, {surface: a, lexeme: a, n: 9, head: 10, rel: case}, {surface: Miami, lexeme: miami, n: 10}, {surface: mañana, lexeme: mañana}]
+          tokens: [{surface: Y, lexeme: y}, {surface: si, lexeme: si}, {surface: yo, lexeme: yo, n: 3, head: 4, rel: nsubj}, {surface: tuviera, lexemes: [{lexeme: tener, base: true, n: 4}, {lexeme: subj.impf}, {lexeme: sg.verb}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: visa, lexemes: [{lexeme: visa, base: true, n: 6, head: 4, rel: obj}, {lexeme: sg}]}, {surface: me, lexeme: me}, {surface: iría, lexemes: [{lexeme: irse, base: true}, {lexeme: cond}, {lexeme: sg.verb}]}, {surface: a, lexeme: a, n: 9, head: 10, rel: case}, {surface: Miami, lexeme: miami, n: 10}, {surface: mañana, lexeme: mañana}]
       translations:
         en: And if I had the visa, I'd leave for Miami tomorrow.
   - line:
@@ -1194,7 +1194,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Si tuviera dinero, abriría un paladar aquí en Centro Habana.
-          tokens: [{surface: Si, lexeme: si}, {surface: tuviera, lexemes: [{lexeme: tener, base: true}, {lexeme: subj.impf}, {lexeme: sg.verb}]}, {surface: dinero, lexemes: [{lexeme: dinero, base: true}, {lexeme: sg}]}, {surface: abriría, lexemes: [{lexeme: abrir, base: true}, {lexeme: cond}, {lexeme: sg.verb}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 5, head: 6, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: paladar, lexemes: [{lexeme: paladar, base: true, n: 6}, {lexeme: sg}]}, {surface: aquí, lexeme: aquí}, {surface: en, lexeme: en, n: 8, head: 9, rel: case}, {surface: Centro, lexeme: centro, n: 9}, {surface: Habana, lexeme: habana}]
+          tokens: [{surface: Si, lexeme: si}, {surface: tuviera, lexemes: [{lexeme: tener, base: true, n: 2}, {lexeme: subj.impf}, {lexeme: sg.verb}]}, {surface: dinero, lexemes: [{lexeme: dinero, base: true, n: 3, head: 2, rel: obj}, {lexeme: sg}]}, {surface: abriría, lexemes: [{lexeme: abrir, base: true, n: 4}, {lexeme: cond}, {lexeme: sg.verb}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 5, head: 6, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: paladar, lexemes: [{lexeme: paladar, base: true, n: 6, head: 4, rel: obj}, {lexeme: sg}]}, {surface: aquí, lexeme: aquí}, {surface: en, lexeme: en, n: 8, head: 9, rel: case}, {surface: Centro, lexeme: centro, n: 9}, {surface: Habana, lexeme: habana}]
       translations:
         en: If I had money, I'd open a paladar here in Centro Habana.
   - line:
@@ -1240,7 +1240,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Si pudiera, hablaría español tan bien como Abuela.
-          tokens: [{surface: Si, lexeme: si}, {surface: pudiera, lexemes: [{lexeme: poder, base: true}, {lexeme: subj.impf}, {lexeme: sg.verb}]}, {surface: hablaría, lexemes: [{lexeme: hablar, base: true}, {lexeme: cond}, {lexeme: sg.verb}]}, {surface: español, lexemes: [{lexeme: español, base: true}, {lexeme: sg}]}, {surface: tan, lexeme: tan}, {surface: bien, lexeme: bien}, {surface: como, lexeme: como.like}, {surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
+          tokens: [{surface: Si, lexeme: si}, {surface: pudiera, lexemes: [{lexeme: poder, base: true}, {lexeme: subj.impf}, {lexeme: sg.verb}]}, {surface: hablaría, lexemes: [{lexeme: hablar, base: true, n: 3}, {lexeme: cond}, {lexeme: sg.verb}]}, {surface: español, lexemes: [{lexeme: español, base: true, n: 4, head: 3, rel: obj}, {lexeme: sg}]}, {surface: tan, lexeme: tan}, {surface: bien, lexeme: bien}, {surface: como, lexeme: como.like}, {surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
       translations:
         en: If I could, I'd speak Spanish as well as Grandma.
   - line:

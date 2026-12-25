@@ -83,7 +83,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Rozprávky boli zapísané.
-      tokens: [{surface: Rozprávky, lexemes: [{lexeme: rozprávka, base: true}, {lexeme: nom.pl}]}, {surface: boli, lexemes: [{lexeme: byť, base: true}, {lexeme: pst.pl}]}, {surface: zapísané, lexemes: [{lexeme: zapísať, base: true}, {lexeme: pass}, {lexeme: fem}, {lexeme: nom.pl}]}]
+      tokens: [{surface: Rozprávky, lexemes: [{lexeme: rozprávka, base: true, n: 1, head: 2, rel: nsubj}, {lexeme: nom.pl}]}, {surface: boli, lexemes: [{lexeme: byť, base: true, n: 2}, {lexeme: pst.pl}]}, {surface: zapísané, lexemes: [{lexeme: zapísať, base: true}, {lexeme: pass}, {lexeme: fem}, {lexeme: nom.pl}]}]
       reverse: Rozprávky boli zapísané
   translations:
     en: |-
@@ -105,7 +105,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Kniha bola vydaná v Martine.
-      tokens: [{surface: Kniha, lexemes: [{lexeme: kniha, base: true}, {lexeme: nom.sg}]}, {surface: bola, lexemes: [{lexeme: byť, base: true}, {lexeme: pst.f}]}, {surface: vydaná, lexemes: [{lexeme: vydať, base: true}, {lexeme: pass}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: v, lexeme: v}, {surface: Martine, lexemes: [{lexeme: martin, base: true}, {lexeme: loc.sg}]}]
+      tokens: [{surface: Kniha, lexemes: [{lexeme: kniha, base: true, n: 1, head: 2, rel: nsubj}, {lexeme: nom.sg}]}, {surface: bola, lexemes: [{lexeme: byť, base: true, n: 2}, {lexeme: pst.f}]}, {surface: vydaná, lexemes: [{lexeme: vydať, base: true}, {lexeme: pass}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: v, lexeme: v}, {surface: Martine, lexemes: [{lexeme: martin, base: true}, {lexeme: loc.sg}]}]
       reverse: Kniha bola vydaná v Martine
   translations:
     en: The book was published in Martin.
@@ -114,7 +114,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Tá rozprávka je napísaná pre deti.
-      tokens: [{surface: Tá, lexemes: [{lexeme: ten, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: rozprávka, lexemes: [{lexeme: rozprávka, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: napísaná, lexemes: [{lexeme: napísať, base: true}, {lexeme: pass}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: pre, lexeme: pre}, {surface: deti, lexemes: [{lexeme: dieťa, base: true}, {lexeme: acc.pl}]}]
+      tokens: [{surface: Tá, lexemes: [{lexeme: ten, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: rozprávka, lexemes: [{lexeme: rozprávka, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true, n: 3}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: napísaná, lexemes: [{lexeme: napísať, base: true}, {lexeme: pass}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: pre, lexeme: pre}, {surface: deti, lexemes: [{lexeme: dieťa, base: true}, {lexeme: acc.pl}]}]
       reverse: Tá rozprávka je napísaná pre deti
   translations:
     en: That (tale|story) is written for children.
@@ -457,8 +457,8 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Lucka vie, kde je stanica.
-      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: vie, lexemes: [{lexeme: vedieť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: kde, lexeme: kde},
-        {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: stanica, lexemes: [{lexeme: stanica, base: true}, {lexeme: nom.sg}]}]
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true, n: 1, head: 2, rel: nsubj}, {lexeme: nom.sg}]}, {surface: vie, lexemes: [{lexeme: vedieť, base: true, n: 2}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: kde, lexeme: kde},
+        {surface: je, lexemes: [{lexeme: byť, base: true, n: 4}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: stanica, lexemes: [{lexeme: stanica, base: true, n: 5, head: 4, rel: nsubj}, {lexeme: nom.sg}]}]
       reverse: Lucka vie, kde je stanica
   translations:
     en: Lucka knows where the station is.
@@ -471,8 +471,8 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Samko vie, kde je stanica.
-      tokens: [{surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: vie, lexemes: [{lexeme: vedieť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: kde, lexeme: kde},
-        {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: stanica, lexemes: [{lexeme: stanica, base: true}, {lexeme: nom.sg}]}]
+      tokens: [{surface: Samko, lexemes: [{lexeme: samko, base: true, n: 1, head: 2, rel: nsubj}, {lexeme: nom.sg}]}, {surface: vie, lexemes: [{lexeme: vedieť, base: true, n: 2}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: kde, lexeme: kde},
+        {surface: je, lexemes: [{lexeme: byť, base: true, n: 4}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: stanica, lexemes: [{lexeme: stanica, base: true, n: 5, head: 4, rel: nsubj}, {lexeme: nom.sg}]}]
       reverse: Samko vie, kde je stanica
   translations:
     en: Samko knows where the station is.
@@ -485,8 +485,8 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Simona vie, kde je stanica.
-      tokens: [{surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: vie, lexemes: [{lexeme: vedieť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: kde, lexeme: kde},
-        {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: stanica, lexemes: [{lexeme: stanica, base: true}, {lexeme: nom.sg}]}]
+      tokens: [{surface: Simona, lexemes: [{lexeme: simona, base: true, n: 1, head: 2, rel: nsubj}, {lexeme: nom.sg}]}, {surface: vie, lexemes: [{lexeme: vedieť, base: true, n: 2}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: kde, lexeme: kde},
+        {surface: je, lexemes: [{lexeme: byť, base: true, n: 4}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: stanica, lexemes: [{lexeme: stanica, base: true, n: 5, head: 4, rel: nsubj}, {lexeme: nom.sg}]}]
       reverse: Simona vie, kde je stanica
   translations:
     en: Simona knows where the station is.
@@ -499,8 +499,8 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Dominik vie, kde je stanica.
-      tokens: [{surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: vie, lexemes: [{lexeme: vedieť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: kde, lexeme: kde},
-        {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: stanica, lexemes: [{lexeme: stanica, base: true}, {lexeme: nom.sg}]}]
+      tokens: [{surface: Dominik, lexemes: [{lexeme: dominik, base: true, n: 1, head: 2, rel: nsubj}, {lexeme: nom.sg}]}, {surface: vie, lexemes: [{lexeme: vedieť, base: true, n: 2}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: kde, lexeme: kde},
+        {surface: je, lexemes: [{lexeme: byť, base: true, n: 4}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: stanica, lexemes: [{lexeme: stanica, base: true, n: 5, head: 4, rel: nsubj}, {lexeme: nom.sg}]}]
       reverse: Dominik vie, kde je stanica
   translations:
     en: Dominik knows where the station is.
@@ -750,7 +750,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: List je prečítaný.
-      tokens: [{surface: List, lexemes: [{lexeme: list, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: prečítaný, lexemes: [
+      tokens: [{surface: List, lexemes: [{lexeme: list, base: true, n: 1, head: 2, rel: nsubj}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true, n: 2}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: prečítaný, lexemes: [
             {lexeme: prečítať, base: true}, {lexeme: pass}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}]
       reverse: List je prečítaný
   translations:
@@ -764,7 +764,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Kniha je už prečítaná.
-      tokens: [{surface: Kniha, lexemes: [{lexeme: kniha, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: už, lexeme: už},
+      tokens: [{surface: Kniha, lexemes: [{lexeme: kniha, base: true, n: 1, head: 2, rel: nsubj}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true, n: 2}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: už, lexeme: už},
         {surface: prečítaná, lexemes: [{lexeme: prečítať, base: true}, {lexeme: pass}, {lexeme: fem}, {lexeme: nom.sg}]}]
       reverse: Kniha je už prečítaná
   translations:
@@ -792,7 +792,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Babka, ktorá rozprávka je najkrajšia?
-          tokens: [{surface: Babka, lexemes: [{lexeme: babka, base: true}, {lexeme: nom.sg}]}, {surface: ktorá, lexemes: [{lexeme: ktorý, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: rozprávka, lexemes: [{lexeme: rozprávka, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: najkrajšia, lexemes: [{lexeme: pekný, base: true}, {lexeme: sup}, {lexeme: fem}, {lexeme: nom.sg}]}]
+          tokens: [{surface: Babka, lexemes: [{lexeme: babka, base: true, n: 1, head: 4, rel: vocative}, {lexeme: nom.sg}]}, {surface: ktorá, lexemes: [{lexeme: ktorý, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: rozprávka, lexemes: [{lexeme: rozprávka, base: true, n: 3, head: 4, rel: nsubj}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true, n: 4}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: najkrajšia, lexemes: [{lexeme: pekný, base: true}, {lexeme: sup}, {lexeme: fem}, {lexeme: nom.sg}]}]
       translations:
         en: Grandma, which tale is the most beautiful?
   - line:
@@ -845,7 +845,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Veľmi dávno. Kniha bola vydaná v Martine.
-          tokens: [{surface: Veľmi, lexeme: veľmi}, {surface: dávno, lexeme: dávno}, {surface: Kniha, lexemes: [{lexeme: kniha, base: true}, {lexeme: nom.sg}]}, {surface: bola, lexemes: [{lexeme: byť, base: true}, {lexeme: pst.f}]}, {surface: vydaná, lexemes: [{lexeme: vydať, base: true}, {lexeme: pass}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: v, lexeme: v}, {surface: Martine, lexemes: [{lexeme: martin, base: true}, {lexeme: loc.sg}]}]
+          tokens: [{surface: Veľmi, lexeme: veľmi}, {surface: dávno, lexeme: dávno}, {surface: Kniha, lexemes: [{lexeme: kniha, base: true, n: 3, head: 4, rel: nsubj}, {lexeme: nom.sg}]}, {surface: bola, lexemes: [{lexeme: byť, base: true, n: 4}, {lexeme: pst.f}]}, {surface: vydaná, lexemes: [{lexeme: vydať, base: true}, {lexeme: pass}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: v, lexeme: v}, {surface: Martine, lexemes: [{lexeme: martin, base: true}, {lexeme: loc.sg}]}]
       translations:
         en: A very long time ago. The book was published in Martin.
   - line:
