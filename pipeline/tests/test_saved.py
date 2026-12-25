@@ -65,6 +65,8 @@ def test_only_a_course_of_the_repository_is_read_kept(
 ) -> None:
     # `nabu gates build` and the tests read a kept compile (saved.kept); a copy of a course, which
     # a test or command may have edited, is always compiled.
+    # CI's nightly run sets the variable for the whole suite (ci.yml, #578).
+    monkeypatch.delenv(saved.FRESH, raising=False)
     course, _ = course_in(tmp_path)
     assert saved.kept(course) is None, "not under courses/ of the repository"
     calls: list[Path] = []
