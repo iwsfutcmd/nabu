@@ -111,7 +111,7 @@ labels:
 rules:
 - id: 'rule:jv-nasal'
   name: {en: 'the nasal prefix of the active voice'}
-  branches: {p: {en: 'm- in place of p or w'}, t: {en: 'n- in place of t'}, s: {en: 'ny- in place of s or c'}, k: {en: 'ng- in place of k'}, b: {en: 'm- before b'}, d: {en: 'n- before d, dh or j'}, g: {en: 'ng- before g, a vowel, l or r'}, m: {en: 'nothing before m or n, already nasal (mireng, masak, mlaku)'}}
+  branches: {p: {en: 'm- in place of p or w'}, t: {en: 'n- in place of t or th'}, s: {en: 'ny- in place of s or c'}, k: {en: 'ng- in place of k'}, b: {en: 'm- before b'}, d: {en: 'n- before d, dh or j'}, g: {en: 'ng- before g, a vowel, l or r'}, m: {en: 'nothing before m or n, already nasal (mireng, masak, mlaku)'}}
 - id: 'rule:jv-suffix-vowel'
   name: {en: 'the last vowel before a suffix'}
   branches: {i: {en: 'è in place of a last i (mbalèni)'}, u: {en: 'o in place of a last u (nunggoni, nukokaké)'}, e: {en: 'è in place of a last é (nduwèni, nggawèkaké)'}}
@@ -155,6 +155,7 @@ phonology:  # in order, each once over the whole form
 - {id: 'rule:jv-salin-swara', branch: o, find: 'a', before: ['{C}{V}-', '{C}{V}{C}-', '{C}{V}{C}{C}-', '{C}{C}{V}-', '{C}{C}{V}{C}-', '{C}{C}{V}{C}{C}-', '{C}{C}{C}{V}-', '{C}{C}{C}{V}{C}-'], to: 'o', when: {with: ['lexeme:dwi']}}
 - {id: 'rule:jv-salin-swara', branch: a, find: '{V}', before: ['-', '{C}-', '{C}{C}-'], to: 'a', when: {with: ['lexeme:dwi']}}
 - {id: 'rule:jv-nasal', branch: p, find: 'N+[pw]', to: 'm'}
+- {id: 'rule:jv-nasal', branch: t, find: 'N+th', to: 'n'}  # thuthuk, nuthuk: th is one sound (REVIEW: Claude's knowledge of the standard language)
 - {id: 'rule:jv-nasal', branch: t, find: 'N+t', to: 'n'}
 - {id: 'rule:jv-nasal', branch: s, find: 'N+[sc]', to: 'ny'}
 - {id: 'rule:jv-nasal', branch: k, find: 'N+k', to: 'ng'}

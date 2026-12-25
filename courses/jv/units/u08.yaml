@@ -15,6 +15,7 @@ nodes:
   introduces:
   - lexeme:mbukak
   - lexeme:lawang
+  - lexeme:nuthuk
   - lexeme:mbikak
   - lexeme:kori
   - lexeme:nutup
@@ -2965,6 +2966,24 @@ sentences:
   translations:
     en: (He|She) (fries|is frying|fried) two eggs.
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u08.158
+  node: jv.u08.active
+  tags:
+  - {register: ngoko-lugu}
+  - {register: ngoko-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦲꦏꦸ\u200bꦤꦸꦛꦸꦏ꧀\u200bꦭꦮꦁꦔꦺ꧉"
+      tokens: [{surface: ꦲꦏꦸ, lexeme: aku, readings: {pujl: aku}}, {surface: ꦤꦸꦛꦸꦏ꧀, lexemes: [{lexeme: av}, {lexeme: nuthuk, base: true}], readings: {pujl: nuthuk}}, {surface: ꦭꦮꦁꦔꦺ, lexemes: [{lexeme: lawang,
+              base: true}, {lexeme: e}], readings: {pujl: lawangé}}]
+      reverse: "ꦲꦏꦸ\u200bꦤꦸꦛꦸꦏ꧀\u200bꦭꦮꦁꦔꦺ꧉"
+    jv-Latn/pujl:
+      text: Aku nuthuk lawangé.
+      tokens: [{surface: Aku, lexeme: aku}, {surface: nuthuk, lexemes: [{lexeme: av}, {lexeme: nuthuk, base: true}]}, {surface: lawangé, lexemes: [{lexeme: lawang, base: true}, {lexeme: e}]}]
+      reverse: Aku nuthuk lawangé.
+  translations:
+    en: I (knock on|am knocking on|knocked on) the door.
+  provenance: {author: 'llm:claude@jv-second-words-30', status: draft}
 stories:
 - id: jv.story.u08
   node: jv.u08.story

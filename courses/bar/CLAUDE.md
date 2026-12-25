@@ -56,3 +56,6 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lex
   wischn, lossn on closed-first); Meis and nimp left to closed-first's gates as on main; main's lessons write Briader
   and Stubn (two of three words), its ua gates ask Biacher. Their gates are the library's
   `gates/hosts.txt`. A lesson writing a host's gated form (Biacher, er betet, du wisch …) takes its gates' host away.
+- sterbm and huastn (#30, `llm:claude@bar-second-words-30`, gates `llm:claude@bar-gates-30`) are taught in the
+  infinitive alone: the gates ask *stirp*, *gstorbm* and *huaschtet*, the second words of gip, gholfn and koschtet. No
+  lesson line may write those forms. Their clips are #654.

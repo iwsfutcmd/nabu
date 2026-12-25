@@ -3620,6 +3620,60 @@ sentences:
   translations:
     en: My friend (gives|is giving|gave) the dog (a drink|something to drink|water).
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.u15.194
+  node: jv.u15.literary
+  tags:
+  - {register: ngoko-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦫꦺꦴꦠꦶꦤꦺ\u200bꦝꦶꦤꦲꦂ\u200bꦧꦥꦏ꧀꧈"
+      tokens: [{surface: ꦫꦺꦴꦠꦶꦤꦺ, lexemes: [{lexeme: roti, base: true}, {lexeme: e}], readings: {pujl: rotiné}}, {surface: ꦝꦶꦤꦲꦂ, lexemes: [{lexeme: in}, {lexeme: dhahar, base: true}], readings: {pujl: dhinahar}},
+        {surface: ꦧꦥꦏ꧀, lexeme: bapak, readings: {pujl: bapak}}]
+      reverse: "ꦫꦺꦴꦠꦶꦤꦺ\u200bꦝꦶꦤꦲꦂ\u200bꦧꦥꦏ꧀꧈"
+    jv-Latn/pujl:
+      text: Rotiné dhinahar bapak.
+      tokens: [{surface: Rotiné, lexemes: [{lexeme: roti, surface: Roti, base: true}, {lexeme: e, surface: né}]}, {surface: dhinahar, lexemes: [{lexeme: in}, {lexeme: dhahar, base: true}]}, {surface: bapak,
+          lexeme: bapak}]
+      reverse: Rotiné dhinahar bapak.
+  translations:
+    en: (The bread was eaten by (Father|Dad)|(Father|Dad) ate the bread).
+  provenance: {author: 'llm:claude@jv-second-words-30', status: draft}
+- id: s.u15.195
+  node: jv.u15.abroad
+  gate: true
+  tags:
+  - {register: ngoko-lugu}
+  forms:
+    jv-Java/simplified:
+      text: "ꦭꦮꦁꦔꦺ\u200bꦛꦶꦤꦸꦛꦸꦏ꧀\u200bꦧꦸꦢꦶ꧉"
+      tokens: [{surface: ꦭꦮꦁꦔꦺ, lexemes: [{lexeme: lawang, base: true}, {lexeme: e}], readings: {pujl: lawangé}}, {surface: ꦛꦶꦤꦸꦛꦸꦏ꧀, lexemes: [{lexeme: in}, {lexeme: nuthuk, base: true}], readings: {pujl: thinuthuk}},
+        {surface: ꦧꦸꦢꦶ, lexeme: budi, readings: {pujl: Budi}}]
+      reverse: "ꦭꦮꦁꦔꦺ\u200bꦛꦶꦤꦸꦛꦸꦏ꧀\u200bꦧꦸꦢꦶ꧉"
+    jv-Latn/pujl:
+      text: Lawangé thinuthuk Budi.
+      tokens: [{surface: Lawangé, lexemes: [{lexeme: lawang, base: true}, {lexeme: e}]}, {surface: thinuthuk, lexemes: [{lexeme: in}, {lexeme: nuthuk, base: true}]}, {surface: Budi, lexeme: budi}]
+      reverse: Lawangé thinuthuk Budi.
+  translations:
+    en: (The door was knocked on by Budi|Budi knocked on the door).
+  provenance: {author: 'llm:claude@jv-gates-30', status: draft}
+- id: s.u15.196
+  node: jv.u15.abroad
+  gate: true
+  tags:
+  - {register: ngoko-lugu}
+  forms:
+    jv-Java/simplified:
+      text: "ꦭꦮꦁꦔꦺ\u200bꦛꦶꦤꦸꦛꦸꦏ꧀\u200bꦒꦸꦫꦸ꧉"
+      tokens: [{surface: ꦭꦮꦁꦔꦺ, lexemes: [{lexeme: lawang, base: true}, {lexeme: e}], readings: {pujl: lawangé}}, {surface: ꦛꦶꦤꦸꦛꦸꦏ꧀, lexemes: [{lexeme: in}, {lexeme: nuthuk, base: true}], readings: {pujl: thinuthuk}},
+        {surface: ꦒꦸꦫꦸ, lexeme: guru, readings: {pujl: guru}}]
+      reverse: "ꦭꦮꦁꦔꦺ\u200bꦛꦶꦤꦸꦛꦸꦏ꧀\u200bꦒꦸꦫꦸ꧉"
+    jv-Latn/pujl:
+      text: Lawangé thinuthuk guru.
+      tokens: [{surface: Lawangé, lexemes: [{lexeme: lawang, base: true}, {lexeme: e}]}, {surface: thinuthuk, lexemes: [{lexeme: in}, {lexeme: nuthuk, base: true}]}, {surface: guru, lexeme: guru}]
+      reverse: Lawangé thinuthuk guru.
+  translations:
+    en: (The door was knocked on by the teacher|The teacher knocked on the door).
+  provenance: {author: 'llm:claude@jv-gates-30', status: draft}
 stories:
 - id: jv.story.u15
   node: jv.u15.story

@@ -32,6 +32,7 @@ nodes:
   - lexeme:abi
   - lexeme:siyah
   - lexeme:sabz
+  - lexeme:parvane
 - id: fa.cv07.cheaper
   kind: lesson
   introduces: []
@@ -1368,6 +1369,19 @@ sentences:
     en: (He|She) wants to take the bag.
   provenance:
     author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv07.88
+  node: fa.cv07.colours
+  forms:
+    fa-Arab/standard:
+      text: این پروانه سبز است.
+      tokens: [{surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: پروانه, lexeme: parvane, readings: {persian-transcription: parvāneh}, vocalized: پَروانِه}, {surface: سبز, lexeme: sabz,
+          readings: {persian-transcription: sabz}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: این پروانه سبز است
+  translations:
+    en: This (butterfly|moth) is green.
+  provenance:
+    author: llm:claude@fa-second-words-30
     status: draft
 stories:
 - id: fa.story.cv07

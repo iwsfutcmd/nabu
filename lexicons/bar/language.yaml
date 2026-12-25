@@ -189,7 +189,7 @@ rules:
   branches: {ea: {en: "ea becomes ia (gian)"}, ua: {en: "ua becomes ia (tian)"}}
 - id: 'rule:bar-ablaut'
   name: {en: "the participle's vowel (trunkn, gholfn)"}
-  branches: {u: {en: "i becomes u before a nasal (trinkn, trunkn)"}, o: {en: "e becomes o before l (helfn, gholfn)"}}
+  branches: {u: {en: "i becomes u before a nasal (trinkn, trunkn)"}, o: {en: "e becomes o before l or r (helfn, gholfn; sterbm, gstorbm)"}}
 - id: 'rule:bar-third-fusion'
   name: {en: "the stem and -t for he and she"}
   branches: {b: {en: "b and -t become p (gip)"}, m: {en: "mm and -t become mp (kimp)"}}
@@ -269,7 +269,7 @@ phonology:  # in order, each once over the whole form
 - {id: 'rule:bar-ian', branch: ea, when: {class: ian, feats: {VerbForm: 'Fin,Inf'}}, find: ea+n, at: end, to: ia+n}  # gea+n, gian (Moser: gian [gian¹]; gian mer)
 - {id: 'rule:bar-ian', branch: ua, when: {class: ian, feats: {VerbForm: 'Fin,Inf'}}, find: ua+n, at: end, to: ia+n}  # tua+n, tian (Moser: tian)
 - {id: 'rule:bar-ablaut', branch: u, when: {class: ablaut-iii, feats: {VerbForm: Part}}, find: i, before: '{N}', to: u}  # trink, trunk; find, fund; sing, sung (the course: trunkn)
-- {id: 'rule:bar-ablaut', branch: o, when: {class: ablaut-iii, feats: {VerbForm: Part}}, find: e, before: l, to: o}  # helf, holf (the course: gholfn)
+- {id: 'rule:bar-ablaut', branch: o, when: {class: ablaut-iii, feats: {VerbForm: Part}}, find: e, before: [l, r], to: o}  # helf, holf (the course: gholfn); sterb, storb (REVIEW: Claude's, as in German)
 - {id: 'rule:bar-third-fusion', branch: b, when: {class: e-i, feats: {Number: Sing, Person: '3', Tense: Pres}}, find: b+t, to: p+}  # gib+t, gip (Moser: gip)
 - {id: 'rule:bar-third-fusion', branch: m, when: {class: e-i, feats: {Number: Sing, Person: '3', Tense: Pres}}, find: mm+t, to: mp+}  # kimm+t, kimp (Moser: kimp)
 - {id: 'rule:bar-ge', branch: plosive, find: g+, at: start, before: '{GE}', to: ''}  # REVIEW: no g- before b, d, g, k, p, t, z (Moser: ge-: buntn, pfiffn, the fusion of some dialects, varying by region; his gebeitet [beitn] is a dialect keeping it, #222; the course: kemmen, trunkn, kaft, brocht, gongen)

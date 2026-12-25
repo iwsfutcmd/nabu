@@ -82,7 +82,7 @@ the rules read them, each with its condition.
   before its base and moved after its first consonant by `rule:jv-infix` (tinulis, ginawé; dh and th are one sound:
   dhinahar). None has a form on a verb of no voice.
 - **The active's nasal prefix** (Wedhawati et al. pp. 129-140) is `av`'s form N, which `rule:jv-nasal` rewrites by the
-  stem's first sound, in order: N with p or w is m (pangan mangan, waca maca), with t n (tulis nulis), with s or c ny
+  stem's first sound, in order: N with p or w is m (pangan mangan, waca maca), with t or th n (tulis nulis, thuthuk nuthuk), with s or c ny
   (suwun nyuwun), with k ng (kirim ngirim); before b it is m (mbukak), before d, dh or j n (ndeleng, njupuk), before g,
   a vowel, l or r ng (nggawa, ngombé); before m or n, a stem already nasal, nothing (mireng, mlaku: `m`). Each branch
   is a memory under the rule (`p`, `t`, `s`, `k`, `b`, `d`, `g`, `m`).

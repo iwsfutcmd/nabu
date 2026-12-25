@@ -10,7 +10,7 @@ nodes:
 - {id: bar.u08.gongen, kind: lesson, introduces: ['lexeme:freind', 'lexeme:freindin', 'lexeme:kronk', 'lexeme:wien']}
 - {id: bar.u08.wor, kind: lesson, introduces: ['lexeme:wochnend', 'lexeme:fescht', 'lexeme:zfriedn', 'lexeme:miad', 'lexeme:past']}
 - {id: bar.u08.sechn, kind: lesson, introduces: ['lexeme:sechn', 'lexeme:schaugn', 'lexeme:film', 'lexeme:buach', 'lexeme:sogn', 'lexeme:frogn']}
-- {id: bar.u08.helfn, kind: lesson, introduces: ['lexeme:helfn', 'lexeme:spieln', 'lexeme:ratschn', 'lexeme:bringen']}
+- {id: bar.u08.helfn, kind: lesson, introduces: ['lexeme:helfn', 'lexeme:huastn', 'lexeme:sterbm', 'lexeme:spieln', 'lexeme:ratschn', 'lexeme:bringen']}
 - {id: bar.u08.vergessn, kind: lesson, introduces: ['lexeme:vergessn']}
 - {id: bar.u08.story, kind: story}
 sentences:
@@ -1296,6 +1296,116 @@ sentences:
     en: She has four books.
   provenance:
     author: llm:claude@bar-gates-v1
+    status: draft
+- id: s.u08.281
+  node: bar.u08.helfn
+  forms:
+    bar-Latn/moser:
+      text: Der Opa muaß huastn.
+      tokens: [{surface: Der, lexemes: [{lexeme: der, base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: Opa, lexemes: [{lexeme: opa, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: muaß, lexemes: [
+            {lexeme: miassn, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: huastn, lexemes: [{lexeme: huastn, surface: huast, base: true}, {lexeme: inf, surface: n}]}]
+      reverse: Der Opa muaß huastn
+  translations:
+    en: (Grandpa|Granddad|The grandfather) has to cough.
+  provenance:
+    author: llm:claude@bar-second-words-30
+    status: draft
+- id: s.u08.282
+  node: bar.u08.helfn
+  forms:
+    bar-Latn/moser:
+      text: I will nit sterbm.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: will, lexemes: [{lexeme: welln, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: nit, lexeme: nit}, {surface: sterbm,
+          lexemes: [{lexeme: sterbm, surface: sterb, base: true}, {lexeme: inf, surface: m}]}]
+      reverse: I will nit sterbm
+  translations:
+    en: I (don't|do not) want to die.
+  provenance:
+    author: llm:claude@bar-second-words-30
+    status: draft
+- id: s.u08.283
+  node: bar.u08.vergessn
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Der Hund stirp.
+      tokens: [{surface: Der, lexemes: [{lexeme: der, base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: Hund, lexemes: [{lexeme: hund, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: stirp, lexemes: [
+            {lexeme: sterbm, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
+      reverse: Der Hund stirp
+  translations:
+    en: The dog (is dying|dies).
+  provenance:
+    author: llm:claude@bar-gates-30
+    status: draft
+- id: s.u08.284
+  node: bar.u08.vergessn
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Di Maus stirp.
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Maus, lexemes: [{lexeme: maus, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: stirp, lexemes: [
+            {lexeme: sterbm, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
+      reverse: Di Maus stirp
+  translations:
+    en: The mouse (is dying|dies).
+  provenance:
+    author: llm:claude@bar-gates-30
+    status: draft
+- id: s.u08.285
+  node: bar.u08.vergessn
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Di Kotz isch gstorbm.
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Kotz, lexemes: [{lexeme: kotz, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [
+            {lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: gstorbm, lexemes: [{lexeme: sterbm, base: true}, {lexeme: ptcp}]}]
+      reverse: Di Kotz isch gstorbm
+  translations:
+    en: The cat (died|has died).
+  provenance:
+    author: llm:claude@bar-gates-30
+    status: draft
+- id: s.u08.286
+  node: bar.u08.vergessn
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Der Hund isch geschter gstorbm.
+      tokens: [{surface: Der, lexemes: [{lexeme: der, base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: Hund, lexemes: [{lexeme: hund, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [
+            {lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: geschter, lexeme: geschter}, {surface: gstorbm, lexemes: [{lexeme: sterbm, base: true}, {lexeme: ptcp}]}]
+      reverse: Der Hund isch geschter gstorbm
+  translations:
+    en: The dog died yesterday.
+  provenance:
+    author: llm:claude@bar-gates-30
+    status: draft
+- id: s.u08.287
+  node: bar.u08.vergessn
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Der Opa huaschtet.
+      tokens: [{surface: Der, lexemes: [{lexeme: der, base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: Opa, lexemes: [{lexeme: opa, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: huaschtet,
+          lexemes: [{lexeme: huastn, surface: huascht, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: et}]}]
+      reverse: Der Opa huaschtet
+  translations:
+    en: (Grandpa|Granddad|The grandfather) (is coughing|coughs).
+  provenance:
+    author: llm:claude@bar-gates-30
+    status: draft
+- id: s.u08.288
+  node: bar.u08.vergessn
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Di Oma huaschtet.
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Oma, lexemes: [{lexeme: oma, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: huaschtet, lexemes: [
+            {lexeme: huastn, surface: huascht, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: et}]}]
+      reverse: Di Oma huaschtet
+  translations:
+    en: (Grandma|Granny|The grandmother) (is coughing|coughs).
+  provenance:
+    author: llm:claude@bar-gates-30
     status: draft
 stories:
 - id: bar.story.u08

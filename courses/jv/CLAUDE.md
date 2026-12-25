@@ -73,3 +73,5 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lex
 - jv's closed-first track: units/cf01-cf13 and cv01-cv13 (each cv a main-track unit's lessons and story), written with
   the main track by the course's generator (`nabu/notes/jv/generator`: `gen.py` over one spec a unit, every level of a
   line from one spec); docs/rules/jv-closed.md lists every closed lexeme, ngoko and krama taught together.
+- The infix after dh or th (`rule:jv-infix|h`; #30, `llm:claude@jv-second-words-30`): lessons write *dhinahar*, the gates
+  ask *thinuthuk* (nuthuk, taught in the active), which no lesson line may write. Their clips are #654.

@@ -238,8 +238,8 @@ choices).
 REVIEW:
 
 - **Class `ablaut-iii`** (trinkn, findn, singen, schwimmen, helfn): the participle's stem vowel is u where the stem has i before a
-  nasal, o where it has e before l (`rule:bar-ablaut|u`, `|o`), as German's third ablaut series. The course has trunkn
-  and gholfn; gfundn, gsungen and gschwummen are Claude's.
+  nasal, o where it has e before l or r (`rule:bar-ablaut|u`, `|o`), as German's third ablaut series. The course has trunkn
+  and gholfn; gfundn, gsungen, gschwummen and gstorbm (sterbm, 2026-12-25) are Claude's.
 - **Class `ian`** (gian, tian): ea and ua are said ia before the -n of the infinitive and the plural's we and they
   (`rule:bar-ian|ea`, `|ua`; Moser: gian [gian¹], gian mer; tian), but i gea, er geat, er tuat.
 - **The third person's fusion** in class `e-i` (`rule:bar-third-fusion|b`, `|m`): gib+t is gip, kimm+t is kimp
