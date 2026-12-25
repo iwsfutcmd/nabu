@@ -369,7 +369,7 @@ notation:
 # The stated classes the rewrites read (REVIEW; none ships).
 classes:
 - {id: qamets-after-article, pos: NOUN, notes: {en: 'REVIEW: a noun whose first vowel is qamets after the article (הָאָרֶץ, הָהָר, הָעָם, הַגָּן: JM § 35f): stated per noun, as the lexicon cannot say which.'}}
-- {id: alef-quiescent, pos: NOUN, notes: {en: 'REVIEW: אֱלֹהִים after בְּ, כְּ, לְ, וְ: its alef quiescent, the prefix with tsere (לֵאלֹהִים, וֵאלֹהֵי: JM § 103b).'}}
+- {id: alef-quiescent, pos: NOUN, notes: {en: 'REVIEW: אֱלֹהִים after בְּ, כְּ, לְ, וְ: its alef quiescent, the prefix with tsere (לֵאלֹהִים, וֵאלֹהֵי: JM § 103b); אָדוֹן with its vowel reduced, the prefix with patah (לַאדֹנִי, Gen 24:36).'}}
 - {id: alef-quiescent-verb, pos: VERB, notes: {en: 'REVIEW: אָמַר''s infinitive after לְ: לֵאמֹר (JM § 73f).'}}
 - {id: suffix-plene, pos: ADV, notes: {en: 'REVIEW: the course writes this word with the 2ms suffix''s plene ketiv -ḵâ (אַיֶּכָּה, Gn 3:9: JM § 94h n. 4).'}}
 - {id: light-prep, pos: ADP, notes: {en: 'REVIEW: the prepositions written on their word (בְּ, לְ): before a suffix, the singular noun''s series on the bare letter: -î (בִּי, לִי), -ḵā (לְךָ), -ô (לוֹ), and qamets before the others (לָךְ, לָהּ, לָנוּ, לָכֶם, לָהֶם): JM § 103b, P1.'}}
@@ -383,6 +383,7 @@ classes:
 - {id: gentilic, pos: NOUN, notes: {en: 'A gentilic in -î (עִבְרִי, מִצְרִי, פְּלִשְׁתִּי): its feminine -iyyâ, the yod doubled (עִבְרִיָּה); its plural -îm, the -î contracted with it (עִבְרִים, פְּלִשְׁתִּים), -iyyîm free beside it (הָעִבְרִיִּים, Ex 3:18: 1 of 18 in the Codex, פְּלִשְׁתִּיִּים 2 of about 250; JM § 88Mg).'}}
 - {id: fem-et, pos: ADJ, notes: {en: 'An adjective whose feminine singular is -eṯ, not -â (אַחֶ֫רֶת: JM § 89): its last syllable a segolate (rule:hbo-segolate): stated per adjective.'}}
 - {id: virtual-doubling, pos: ADJ, notes: {en: 'An adjective whose guttural was doubled of old (אַחֵר < *ʾaḥḥir): its patah reduces two syllables before the stress (אֲחֵרִים, אֲחֵרוֹת): stated per adjective.'}}
+- {id: hollow-straight, pos: VERB, notes: {en: 'REVIEW: a hollow hiphil whose perfect takes a consonant ending straight on, without the linking ô: הֵמַתִּי, הֵבֵאתִי (JM § 80i).'}}
 - {id: apocope-ee, pos: VERB, notes: {en: 'A III-he verb whose short form is not segholised, its prefix with ē (a in the hiphil: וַיַּשְׁקְ) and its last two radicals a cluster (וַיֵּבְךְּ, וַיֵּשְׁתְּ: JM § 79i, p. 191); the second radical cannot say which (וַיִּרֶב): stated per verb.'}}
 - {id: alef-e, pos: VERB, notes: {en: 'REVIEW: a I-alef verb whose imperfect is that of a I-guttural, not of the quiescent alef: יֶאֱהַב, וַיֶּאֱהַב, יֶאֱהָבַנִי (Pr 3:12, Gn 29:18, 29:32), its 1cs as אֹמַר''s (וָאֹהַב, Mal 1:2; JM § 73a, 68): stated per verb.'}}
 - {id: pause-a, pos: VERB, notes: {en: 'REVIEW: a I-alef verb whose imperfect keeps a in pause (וַיֹּאמַר: JM § 73d): stated per verb.'}}
@@ -648,6 +649,8 @@ stems:
 - {id: perf-c, form: hiphil, template: "ה\u05B41\u05B02\u05B73"}
 - {id: perf-c, form: hiphil, class: i-yod, template: "הו\u05B92\u05B73"}
 - {id: perf-c, form: hiphil, class: i-yod, radical: 3, in: "{A}", template: "הו\u05B92\u05B53"}  # הוֹצֵאתִי (JM § 78)
+- {id: perf-c, form: hiphil, class: hollow-straight, template: "ה\u05B51\u05B73"}  # הֵמַתִּי, הֵמַתָּה: no linking ô (JM § 80i). REVIEW (#612, #616)
+- {id: perf-c, form: hiphil, class: hollow-straight, radical: 3, in: "{A}", template: "ה\u05B51\u05B53"}  # הֵבֵאתִי: the same before a quiescent alef (JM § 78, 80i). REVIEW
 - {id: impf, feats: {Mood: 'Ind,Jus,Opt'}, form: hiphil, template: "ـ\u05B71\u05B02\u05B4י3"}  # יַרְבִּיץ, יַסְתִּיר
 - {id: impf, feats: {Mood: 'Ind,Jus,Opt'}, form: hiphil, class: i-nun, template: "ـ\u05B72\u05B4\u05BCי3"}  # יַגִּיד
 - {id: impf, feats: {Mood: 'Ind,Jus,Opt'}, form: hiphil, radical: 1, in: "{G}", template: "ـ\u05B71\u05B22\u05B4י3"}  # יַאֲרִיךְ, יַעֲמִיד: a guttural first radical takes hataf patah (JM § 68)
@@ -1025,6 +1028,9 @@ phonology:
 - {id: 'rule:hbo-conjunction', branch: shureq, find: "ו\u05B0+", before: ["{LAB}*", "{L}{SHV}"], to: "ו\u05BC+"}
 - {id: 'rule:hbo-preposition', branch: shewa, find: "{BKL}\u05B0+", before: "{L}{SHV}", to: "{BKL}\u05B4+"}
 - {id: 'rule:hbo-preposition', branch: shewa, find: "{BKL}\u05B0\u05BC+", before: "{L}{SHV}", to: "{BKL}\u05B4\u05BC+"}  # doubled after מִ: מִלִּפְנֵי
+- {id: 'rule:hbo-preposition', branch: hataf, find: "{BKL}\u05B0+", before: "{L}{HPA}", to: "{BKL}\u05B7+"}  # the same once a noun's first qamets is reduced: לַאדֹנִי (JM § 103b). REVIEW (#616)
+- {id: 'rule:hbo-conjunction', branch: hataf, find: "ו\u05B0+", before: "{L}{HPA}", to: "ו\u05B7+"}
+- {id: 'rule:hbo-quiescent-alef', branch: prefix, when: {class: alef-quiescent}, find: "{L}\u05B7+א\u05B2", to: "{L}\u05B7+א"}  # לַאדֹנִי, וַאדֹנִי (JM § 103b). REVIEW (#616)
 # Bound to the next word by a maqaf (the text's: `context: bound`), after the construct's shape, a word gives up its
 # stress to the next and is said with it, a proclitic (JM § 13a, p. 53). The vowel that loses the stress, in a closed
 # last syllable, is shortened: a tsere segol, a holem qamets qatan (JM § 13c, p. 54; § 29c, p. 90: אֶת־, אֶל־, לֶךְ־,

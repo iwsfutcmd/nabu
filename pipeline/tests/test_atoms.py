@@ -268,10 +268,14 @@ def test_hbo_final_letters_are_their_ordinary_ones_and_the_name_reads_by_itself(
         assert r.hosts_of(kind, atom) == {name}
         for t in needs.tracks:
             assert not any(x.atom == atom for x in t.rules)
+    # Two verbs take the pausal -ēr / -ēl on main (amar, akhal): lessons write one, gates ask the
+    # other (ADR 0172).
+    paired = {("rule:hbo-pause|alef-verb", MAIN)}
     for kind, atoms in r.atoms.items():
         for atom in atoms:
             for track in r.tracks:
-                assert r.status(kind, atom, track) not in SHORT, (atom, track)
+                short = r.status(kind, atom, track) in SHORT
+                assert short == ((atom, track) in paired), (atom, track)
 
 
 def test_a_quirk_another_word_takes_is_short_as_any_atom() -> None:

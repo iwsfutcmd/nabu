@@ -206,6 +206,17 @@ def test_a_course_writing_its_points_builds_pointed_words_and_a_plain_reverse(
     again = gb.build(spec, src, words, gb.placing(c, atoms), c.lang, None)
     out = again.built[0].sentence["forms"]["hbo-Hebr/tiberian"]
     assert out["text"] == form["text"]
+    # A context reaches core (#616): pause makes תֹּאמֵר of תֹּאמַר.
+    said: dict[str | None, str] = {}
+    for context in (None, "pause"):
+        ids = ("amar", "impf-2", "yiqtol", "ms.verb")
+        lexemes: list[dict[str, Any]] = [
+            {"lexeme": f"lexeme:{x}"} | ({"base": True} if x == "amar" else {}) for x in ids
+        ]
+        token, problems = words.word(gb.Word(lexemes=lexemes, context=context))
+        assert token is not None and not problems
+        said[context] = str(token.by_orth["hbo-Hebr/tiberian"]["surface"])
+    assert said["pause"] == said[None].replace("\u05b7", "\u05b5") != said[None]
     assert all(t.get("readings", {}).get("tiberian") != "x" for t in out["tokens"])
 
 

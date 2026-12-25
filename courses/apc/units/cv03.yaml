@@ -870,6 +870,25 @@ sentences:
   provenance:
     author: llm:claude@apc-gates-v1
     status: draft
+- id: s.cv03.355
+  node: apc.cv03.live
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: فتحت الباب.
+      tokens: [{surface: فتحت, lexemes: [{lexeme: fata7, surface: فتح, base: true}, {lexeme: perf-3fs, surface: ت}], vocalized: فَتْحِت}, {surface: الباب, lexemes: [{lexeme: el, surface: ال}, {lexeme: beb,
+              surface: باب, base: true}, {lexeme: sg}]}]
+      reverse: فتحت الباب
+    apc-Latn/arabizi:
+      text: fat7et el beb.
+      tokens: [{surface: fat7et, lexemes: [{lexeme: fata7, surface: fat7e, base: true}, {lexeme: perf-3fs, surface: t}]}, {surface: el, lexeme: el}, {surface: beb, lexemes: [{lexeme: beb, base: true}, {
+              lexeme: sg}]}]
+      reverse: fat7et el beb
+  translations:
+    en: She opened the door.
+  provenance:
+    author: llm:claude@apc-gates-v4
+    status: draft
 stories:
 - id: apc.story.cv03
   node: apc.cv03.story

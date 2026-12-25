@@ -902,6 +902,61 @@ sentences:
   provenance:
     author: llm:claude@apc-gates-v1
     status: draft
+- id: s.party.219
+  node: apc.party.how
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: بتعجبني الحفلة.
+      tokens: [{surface: بتعجبني, lexemes: [{lexeme: ind, surface: ب}, {lexeme: impf-3fs, surface: ت}, {lexeme: 3ajab, surface: عجب, base: true}, {lexeme: obj-1sg, surface: ني}], vocalized: بْتَعْجِبْني},
+        {surface: الحفلة, lexemes: [{lexeme: el, surface: ال}, {lexeme: 7afle, surface: حفلة, base: true}, {lexeme: sg}]}]
+      reverse: بتعجبني الحفلة
+    apc-Latn/arabizi:
+      text: bta3jebni el 7afle.
+      tokens: [{surface: bta3jebni, lexemes: [{lexeme: ind, surface: b}, {lexeme: impf-3fs, surface: ta}, {lexeme: 3ajab, surface: 3jeb, base: true}, {lexeme: obj-1sg, surface: ni}]}, {surface: el, lexeme: el},
+        {surface: 7afle, lexemes: [{lexeme: 7afle, base: true}, {lexeme: sg}]}]
+      reverse: bta3jebni el 7afle
+  translations:
+    en: I like the party.
+  provenance:
+    author: llm:claude@apc-gates-v4
+    status: draft
+- id: s.party.220
+  node: apc.party.how
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: بتعجبني الضيعة.
+      tokens: [{surface: بتعجبني, lexemes: [{lexeme: ind, surface: ب}, {lexeme: impf-3fs, surface: ت}, {lexeme: 3ajab, surface: عجب, base: true}, {lexeme: obj-1sg, surface: ني}], vocalized: بْتَعْجِبْني},
+        {surface: الضيعة, lexemes: [{lexeme: el, surface: ال}, {lexeme: day3a, surface: ضيعة, base: true}, {lexeme: sg}]}]
+      reverse: بتعجبني الضيعة
+    apc-Latn/arabizi:
+      text: bta3jebni el day3a.
+      tokens: [{surface: bta3jebni, lexemes: [{lexeme: ind, surface: b}, {lexeme: impf-3fs, surface: ta}, {lexeme: 3ajab, surface: 3jeb, base: true}, {lexeme: obj-1sg, surface: ni}]}, {surface: el, lexeme: el},
+        {surface: day3a, lexemes: [{lexeme: day3a, base: true}, {lexeme: sg}]}]
+      reverse: bta3jebni el day3a
+  translations:
+    en: I like the village.
+  provenance:
+    author: llm:claude@apc-gates-v4
+    status: draft
+- id: s.party.221
+  node: apc.party.how
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: زارونا.
+      tokens: [{surface: زارونا, lexemes: [{lexeme: zar, surface: زار, base: true}, {lexeme: perf-3pl, surface: و}, {lexeme: obj-1pl, surface: نا}]}]
+      reverse: زارونا
+    apc-Latn/arabizi:
+      text: zaruna.
+      tokens: [{surface: zaruna, lexemes: [{lexeme: zar, base: true}, {lexeme: perf-3pl}, {lexeme: obj-1pl}]}]
+      reverse: zaruna
+  translations:
+    en: They visited us.
+  provenance:
+    author: llm:claude@apc-gates-v4
+    status: draft
 stories:
 - id: apc.story.wedding
   node: apc.party.story

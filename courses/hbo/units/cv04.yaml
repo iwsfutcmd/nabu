@@ -536,6 +536,37 @@ sentences:
   provenance:
     author: llm:claude@hbo-gates-v5
     status: draft
+- id: s.cv04.38
+  node: hbo.cv04.give
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: אֶשְׁלַח אֶת־הַגָּמָל׃
+      tokens: [{surface: אֶשְׁלַח, lexemes: [{lexeme: impf-1cs, surface: אֶ}, {lexeme: shalach, surface: שְׁלַח, base: true}, {lexeme: yiqtol}], readings: {tiberian: ʾéšlaḥ}}, {surface: אֶת, lexeme: et,
+          readings: {tiberian: ʾeṯ-}, context: bound}, {surface: הַגָּמָל, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: gamal, surface: גָּמָל, base: true}, {lexeme: sg}], readings: {tiberian: haggāmāl}}]
+      reverse: אשלח את הגמל
+  translations:
+    en: I will send the camel.
+  provenance:
+    author: llm:claude@hbo-gates-v11
+    status: draft
+- id: s.cv04.39
+  node: hbo.cv04.give
+  gate: true
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    hbo-Hebr/tiberian:
+      text: שָׁלַחַתְּ אֶת־הַגָּמָל׃
+      tokens: [{surface: שָׁלַחַתְּ, lexemes: [{lexeme: shalach, surface: שָׁלַחַ, base: true}, {lexeme: qatal}, {lexeme: perf-2fs, surface: תְּ}], readings: {tiberian: šāláḥatt}}, {surface: אֶת, lexeme: et,
+          readings: {tiberian: ʾeṯ-}, context: bound}, {surface: הַגָּמָל, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: gamal, surface: גָּמָל, base: true}, {lexeme: sg}], readings: {tiberian: haggāmāl}}]
+      reverse: שלחת את הגמל
+  translations:
+    en: You sent the camel.
+  provenance:
+    author: llm:claude@hbo-gates-v11
+    status: draft
 stories:
 - id: hbo.story.cv04
   node: hbo.cv04.story

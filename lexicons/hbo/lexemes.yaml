@@ -28,8 +28,9 @@ lexemes:
   pos: NOUN
   gloss: {en: 'lord, master; (אֲדֹנִי) sir'}
   form: אָדוֹן
+  classes: [alef-quiescent]
   allomorphs:
-  - {spelled: {hbo-Hebr/tiberian: [אֲדֹנִ]}}
+  - {spelled: {hbo-Hebr/tiberian: [אֲדֹנִ, אדֹנִ]}}
 - id: lexeme:ah
   pos: NOUN
   classes: [construct-i]
@@ -746,6 +747,7 @@ lexemes:
   - {feats: {Gender: Masc, Number: Plur}, form: הֵמָּה, free: true, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # the long form of הֵם, as free (Ps 23:4; JM § 39a). REVIEW
 - id: lexeme:hemit
   gloss: {en: 'to kill, put to death (hiphil of מוּת)'}
+  classes: [hollow-straight]
   lexemes: [lexeme:√מות, lexeme:הפעיל]
 - id: lexeme:heref
   gloss: {en: 'to taunt, defy (piel)'}
@@ -769,6 +771,7 @@ lexemes:
   form: "הֶ\u05ABבֶל"
 - id: lexeme:hevi
   gloss: {en: to bring (hiphil of בּוֹא)}
+  classes: [hollow-straight]
   lexemes: [lexeme:√בוא, lexeme:הפעיל]
 - id: lexeme:hevron
   pos: PROPN
@@ -1721,6 +1724,7 @@ lexemes:
   - {form: "ـ\u05B8\u05ABנו\u05BC", after: {class: light-prep}}  # לָנוּ (JM § 103b)
   - {form: "ـ\u05B8\u05ABנו\u05BC", after: {pos: VERB, endsIn: "{CLOSE}", with: ['lexeme:perf-3ms']}}  # the perfect's -ānû: שְׁלָחָנוּ, נְתָנָנוּ (JM § 61d)
   - {form: "ـ\u05B8\u05ABנו\u05BC", after: {pos: VERB, endsIn: "א", with: ['lexeme:perf-3ms']}}  # the same after a quiescent alef: בְּרָאָנוּ (Mal 2:10; JM § 78)
+  - {form: "ـ\u05B5\u05ABנו\u05BC", after: {pos: VERB, endsIn: "א"}}  # and in the imperfect and imperative: תְּבִיאֵנוּ (JM § 78). REVIEW (#616)
   - {form: "ـ\u05B5\u05ABנו\u05BC", after: {endsIn: "{CLOSE}"}}  # after a bare final consonant: the singular noun's series, its vowel on the carrier (JM P1, pp. 618-619)
   - {form: "ـ\u05B5\u05ABנו\u05BC", after: {pos: NOUN, endsIn: "{L}{QAM}+?ה"}}  # after a feminine's -â, which is -āṯ- before it (rule:hbo-feminine-suffix: רָעָתָם; JM § 94, P5; REVIEW)
   - {form: "ـ\u05B5\u05ABנו\u05BC", after: {pos: NOUN, endsIn: "{L}{SEG}ה"}}  # after a noun in -eh, which goes before it (rule:hbo-iii-he-noun): מִקְנֵנוּ (Ex 10:26); JM § 96Bf, paradigm 20. REVIEW

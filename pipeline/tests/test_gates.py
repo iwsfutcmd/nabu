@@ -20,7 +20,7 @@ from nabu.gates import (
     _unmatched,  # pyright: ignore[reportPrivateUsage]
 )
 
-from .conftest import FIXTURES, CoreCli
+from .conftest import FIXTURES, CoreCli, compiled_course
 
 CLEAN: dict[str, Any] = yamlio.load((FIXTURES / "clean.yaml").read_text(encoding="utf-8"))
 GATE: dict[str, Any] = {
@@ -223,3 +223,13 @@ def test_cycles_are_read_in_course_order() -> None:
     found = _settle([a, s], Needs("x", ["production"], []), {"main": {"A": "rule", "S": "rule"}})
     assert (a.tests[0].ready, s.tests[0].ready) == (["S"], ["A"])
     assert found.circular == [("main", "A"), ("main", "S")]
+
+
+def test_a_verb_of_a_root_is_no_derived_word(core_cli: CoreCli) -> None:
+    """A rule only composites take is their own where a part of each is a word, never where the
+    parts are a root and its Form: every hbo verb is one (#616)."""
+    _diags, hbo = compiled_course(core_cli, "hbo")
+    assert hbo is not None and hbo.gate_needs is not None
+    for track in hbo.gate_needs.tracks:
+        assert "rule:hbo-wayyiqtol|alef" in {t.atom for t in track.rules}
+        assert "rule:hbo-wayyiqtol|alef" not in track.own

@@ -959,6 +959,54 @@ sentences:
   provenance:
     author: llm:claude@hbo-second-words-v8
     status: draft
+- id: s.13.73
+  node: hbo.u13.where-you-die
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: לָקַחַת אֶת־הַדָּבָר׃
+      tokens: [{surface: לָקַחַת, lexemes: [{lexeme: le, surface: לָ}, {lexeme: laqach, surface: קַחַת, base: true}, {lexeme: inf}], readings: {tiberian: lāqáḥaṯ}}, {surface: אֶת, lexeme: et, readings: {
+            tiberian: ʾeṯ-}, context: bound}, {surface: הַדָּבָר, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: davar, surface: דָּבָר, base: true}, {lexeme: sg}], readings: {tiberian: haddāḇār}}]
+      reverse: לקחת את הדבר
+  translations:
+    en: to take the thing
+  provenance:
+    author: llm:claude@hbo-gates-v11
+    status: draft
+- id: s.13.74
+  node: hbo.u13.where-you-die
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: יַהַרְגֶךָ׃
+      tokens: [{surface: יַהַרְגֶךָ, lexemes: [{lexeme: impf-3, surface: יַ}, {lexeme: harag, surface: הַרְגֶ, base: true}, {lexeme: yiqtol}, {lexeme: ms.verb}, {lexeme: sfx-2ms, surface: ךָ}], readings: {
+            tiberian: yaharḡéḵā}, context: pause}]
+      reverse: יהרגך
+  translations:
+    en: He will kill you.
+  provenance:
+    author: llm:claude@hbo-gates-v11
+    status: draft
+- id: s.13.75
+  node: hbo.u13.where-you-die
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: אֶעֶזְבֶךָ׃
+      tokens: [{surface: אֶעֶזְבֶךָ, lexemes: [{lexeme: impf-1cs, surface: אֶ}, {lexeme: azav, surface: עֶזְבֶ, base: true}, {lexeme: yiqtol}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: ʾeʿezḇéḵā},
+          context: pause}]
+      reverse: אעזבך
+  translations:
+    en: I will leave you.
+  provenance:
+    author: llm:claude@hbo-gates-v11
+    status: draft
 stories:
 - id: hbo.story.where-you-go
   node: hbo.u13.story
