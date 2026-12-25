@@ -23,9 +23,10 @@ def test_chg_subjects_are_found_and_nothing_fails(core_cli: CoreCli) -> None:
     assert forms["s.cv04.2"].found == [Relation(1, 3, "nsubj")]
     # ul šahardä aṭ yoq: ul as "that" is a determiner, no subject.
     assert forms["s.02.24"].found == []
-    # ul bazārǧa barur erdi: two verbs mark a third person.
-    assert forms["s.13.20"].found == []
-    assert [n for n, _ in forms["s.13.20"].unsettled] == [1]
+    # ul bazārǧa barur erdi: two verbs mark a third person, so the source states which (#30; core
+    # alone leaves it unsettled: conformance find-heads/chg/s.13.20).
+    assert forms["s.13.20"].found == [Relation(1, 4, "nsubj")]
+    assert not any(f.unsettled for f in forms.values())
 
 
 def test_a_language_with_no_phrase_finds_nothing(core_cli: CoreCli) -> None:

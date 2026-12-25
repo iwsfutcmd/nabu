@@ -1053,7 +1053,7 @@ const markJoined = (lang: CompiledLanguage, words: readonly PhraseWord[], unsett
     let run: number[] = [];
     for (const u of unsettled.filter((x) => x.heads.some((h) => `${h.head} ${h.rel}` === key))) {
       const last = run.at(-1);
-      const between = last === undefined ? [] : words.slice((at.get(last) as number) + 1, at.get(u.n) as number);
+      const between = last === undefined ? [] : words.slice((at.get(last) as number) + 1, at.get(u.n));
       const from = last === undefined ? 0 : (at.get(last) as number) + 1;
       if (between.some((w, i) => w.n !== head && ["VERB", "AUX"].includes(posAt(from + i) ?? ""))) run = [];
       run.push(u.n);
