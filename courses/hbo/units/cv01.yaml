@@ -502,6 +502,23 @@ sentences:
   provenance:
     author: llm:claude@hbo-gates-v3
     status: draft
+- id: s.cv01.33
+  node: hbo.cv01.children
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: אָבִיךָ מֶלֶךְ׃
+      tokens: [{surface: אָבִיךָ, lexemes: [{lexeme: av, surface: אָבִי, base: true}, {lexeme: sg}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: ʾāḇî́ḵā}}, {surface: מֶלֶךְ, lexemes: [{lexeme: melekh,
+              base: true}, {lexeme: sg}], readings: {tiberian: méleḵ}}]
+      reverse: אביך מלך
+  translations:
+    en: Your father is a king.
+  provenance:
+    author: llm:claude@hbo-gates-v11
+    status: draft
 stories:
 - id: hbo.story.cv01
   node: hbo.cv01.story

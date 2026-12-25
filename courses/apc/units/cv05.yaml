@@ -38,6 +38,7 @@ nodes:
   - lexeme:mabsout
   - lexeme:ta3ban
   - lexeme:shabeb
+  - lexeme:3azam
 - id: apc.cv05.story
   kind: story
 sentences:
@@ -663,6 +664,84 @@ sentences:
     en: See Rami!
   provenance:
     author: llm:claude@apc-gates-v1
+    status: draft
+- id: s.cv05.351
+  node: apc.cv05.going-out
+  forms:
+    apc-Arab/standard:
+      text: رامي عزمني.
+      tokens: [{surface: رامي, lexeme: rami}, {surface: عزمني, lexemes: [{lexeme: 3azam, surface: عزم, base: true}, {lexeme: perf-3ms}, {lexeme: obj-1sg, surface: ني}]}]
+      reverse: رامي عزمني
+    apc-Latn/arabizi:
+      text: Rami 3azamni.
+      tokens: [{surface: Rami, lexeme: rami}, {surface: 3azamni, lexemes: [{lexeme: 3azam, surface: 3azam, base: true}, {lexeme: perf-3ms}, {lexeme: obj-1sg, surface: ni}]}]
+      reverse: Rami 3azamni
+  translations:
+    en: Rami invited me.
+  provenance:
+    author: llm:claude@apc-616-lessons-v1
+    status: draft
+- id: s.cv05.352
+  node: apc.cv05.going-out
+  forms:
+    apc-Arab/standard:
+      text: نور عزمني عالبيت.
+      tokens: [{surface: نور, lexeme: nour}, {surface: عزمني, lexemes: [{lexeme: 3azam, surface: عزم, base: true}, {lexeme: perf-3ms}, {lexeme: obj-1sg, surface: ني}]}, {surface: عالبيت, lexemes: [{lexeme: 3a,
+              surface: ع}, {lexeme: el, surface: ال}, {lexeme: bet, surface: بيت, base: true}, {lexeme: sg}]}]
+      reverse: نور عزمني عالبيت
+    apc-Latn/arabizi:
+      text: Nour 3azamni 3albet.
+      tokens: [{surface: Nour, lexeme: nour}, {surface: 3azamni, lexemes: [{lexeme: 3azam, surface: 3azam, base: true}, {lexeme: perf-3ms}, {lexeme: obj-1sg, surface: ni}]}, {surface: 3albet, lexemes: [
+            {lexeme: 3a, surface: 3a, base: true}, {lexeme: el, surface: l}, {lexeme: bet, surface: bet}, {lexeme: sg}]}]
+      reverse: Nour 3azamni 3albet
+  translations:
+    en: Nour invited me home.
+  provenance:
+    author: llm:claude@apc-616-lessons-v1
+    status: draft
+- id: s.cv05.353
+  node: apc.cv05.going-out
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: بدّي اعزمك.
+      tokens: [{surface: بدّي, lexemes: [{lexeme: badd, surface: بدّ, base: true}, {lexeme: poss-1sg, surface: ي}]}, {surface: اعزمك, lexemes: [{lexeme: sub}, {lexeme: impf-1sg}, {lexeme: 3azam, surface: اعزم,
+              base: true}, {lexeme: obj-2ms, surface: ك}]}]
+      reverse: بدّي اعزمك
+    apc-Latn/arabizi:
+      text: baddi a3zmak.
+      tokens: [{surface: baddi, lexemes: [{lexeme: badd, surface: badd, base: true}, {lexeme: poss-1sg, surface: i}]}, {surface: a3zmak, lexemes: [{lexeme: sub}, {lexeme: impf-1sg}, {lexeme: 3azam, surface: a3zm,
+              base: true}, {lexeme: obj-2ms, surface: ak}]}]
+      reverse: baddi a3zmak
+  translations:
+    en: I (want to|would like to) invite you.
+  provenance:
+    author: llm:claude@apc-gates-v4
+    status: draft
+- id: s.cv05.354
+  node: apc.cv05.going-out
+  gate: true
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    apc-Arab/standard:
+      text: بدّي اعزمك.
+      tokens: [{surface: بدّي, lexemes: [{lexeme: badd, surface: بدّ, base: true}, {lexeme: poss-1sg, surface: ي}]}, {surface: اعزمك, lexemes: [{lexeme: sub}, {lexeme: impf-1sg}, {lexeme: 3azam, surface: اعزم,
+              base: true}, {lexeme: obj-2fs, surface: ك}], vocalized: اَعْزْمِك}]
+      reverse: بدّي اعزمك
+    apc-Latn/arabizi:
+      text: baddi a3zmik.
+      tokens: [{surface: baddi, lexemes: [{lexeme: badd, surface: badd, base: true}, {lexeme: poss-1sg, surface: i}]}, {surface: a3zmik, lexemes: [{lexeme: sub}, {lexeme: impf-1sg}, {lexeme: 3azam, surface: a3zm,
+              base: true}, {lexeme: obj-2fs, surface: ik}]}]
+      reverse: baddi a3zmik
+  translations:
+    en: I (want to|would like to) invite you.
+  provenance:
+    author: llm:claude@apc-gates-v4
     status: draft
 stories:
 - id: apc.story.cv05

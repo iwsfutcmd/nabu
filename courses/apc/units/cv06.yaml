@@ -932,6 +932,24 @@ sentences:
   provenance:
     author: llm:claude@apc-gates-v1
     status: draft
+- id: s.cv06.378
+  node: apc.cv06.market
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: فستانا جديد.
+      tokens: [{surface: فستانا, lexemes: [{lexeme: fostan, surface: فستا, base: true}, {lexeme: sg}, {lexeme: poss-1pl, surface: نا}], vocalized: فُسْتانّا}, {surface: جديد, lexemes: [{lexeme: jdid, base: true},
+            {lexeme: ms}], vocalized: جْديد}]
+      reverse: فستانا جديد
+    apc-Latn/arabizi:
+      text: fostanna jdid.
+      tokens: [{surface: fostanna, lexemes: [{lexeme: fostan, surface: fosta, base: true}, {lexeme: sg}, {lexeme: poss-1pl, surface: nna}]}, {surface: jdid, lexemes: [{lexeme: jdid, base: true}, {lexeme: ms}]}]
+      reverse: fostanna jdid
+  translations:
+    en: Our dress is new.
+  provenance:
+    author: llm:claude@apc-gates-v4
+    status: draft
 stories:
 - id: apc.story.cv06
   node: apc.cv06.story

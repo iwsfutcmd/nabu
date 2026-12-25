@@ -23,10 +23,11 @@ Targets, per track, from the atoms report (nabu.atoms):
 - **A bound lexeme of one form** (`affix`: chg's ablative, uz's -chi): used productively, so
   gated as an atom is, on a new host (a word its paradigms merge it onto that no text of the
   track writes with it).
-- A rule's atom whose every host is one lexeme, or a derived word (a composite, ADR 0170), is
-  those lexemes' own: no new host can be found for it, since each is learned whole. So is a
-  rule, allomorph or bound lexeme whose every host is closed-class (yue's plural 哋); and an
-  atom one word's entry states as its own (`quirks`: hbo's divine name).
+- A rule's atom whose every host is one lexeme, or a derived word (a composite with a word among
+  its parts, ADR 0170: never a verb, a root in its Form, #616), is those lexemes' own: no new
+  host can be found for it, since each is learned whole. So is a rule, allomorph or bound lexeme
+  whose every host is closed-class (yue's plural 哋); and an atom one word's entry states as its
+  own (`quirks`: hbo's divine name).
 - **A lexeme's atoms** (ADR 0173 §5): each lexeme the track introduces, zeros left out (never
   asked alone, ADR 0159) and bound lexemes (above); and a base's own allomorphs (chg män's
   meṉ-). Its gate needs no new host, only a sentence never seen. The closed-class ones

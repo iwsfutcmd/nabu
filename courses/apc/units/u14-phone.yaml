@@ -1297,6 +1297,106 @@ sentences:
   provenance:
     author: llm:claude@apc-gates-v1
     status: draft
+- id: s.phone.375
+  node: apc.phone.send
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: تلفونا هون.
+      tokens: [{surface: تلفونا, lexemes: [{lexeme: telefon, surface: تلفو, base: true}, {lexeme: sg}, {lexeme: poss-1pl, surface: نا}], vocalized: تِلِفونّا}, {surface: هون, lexeme: hon}]
+      reverse: تلفونا هون
+    apc-Latn/arabizi:
+      text: telefonna hon.
+      tokens: [{surface: telefonna, lexemes: [{lexeme: telefon, surface: telefo, base: true}, {lexeme: sg}, {lexeme: poss-1pl, surface: nna}]}, {surface: hon, lexeme: hon}]
+      reverse: telefonna hon
+  translations:
+    en: Our phone is here.
+  provenance:
+    author: llm:claude@apc-gates-v4
+    status: draft
+- id: s.phone.376
+  node: apc.phone.send
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: عمولي قهوة!
+      tokens: [{surface: عمولي, lexemes: [{lexeme: 3emel, surface: عمو, base: true}, {lexeme: imp}, {lexeme: ms.verb}, {lexeme: la-1sg, surface: لي}], vocalized: عْمولّي}, {surface: قهوة, lexemes: [{lexeme: ahwe,
+              base: true}, {lexeme: sg}]}]
+      reverse: عمولي قهوة
+    apc-Latn/arabizi:
+      text: 3molli ahwe!
+      tokens: [{surface: 3molli, lexemes: [{lexeme: 3emel, surface: 3mo, base: true}, {lexeme: imp}, {lexeme: ms.verb}, {lexeme: la-1sg, surface: lli}]}, {surface: ahwe, lexemes: [{lexeme: ahwe, base: true},
+            {lexeme: sg}]}]
+      reverse: 3molli ahwe
+  translations:
+    en: Make me (some|a) coffee!
+  provenance:
+    author: llm:claude@apc-gates-v4
+    status: draft
+- id: s.phone.377
+  node: apc.phone.send
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: عمولي شاي!
+      tokens: [{surface: عمولي, lexemes: [{lexeme: 3emel, surface: عمو, base: true}, {lexeme: imp}, {lexeme: ms.verb}, {lexeme: la-1sg, surface: لي}], vocalized: عْمولّي}, {surface: شاي, lexemes: [{lexeme: shay,
+              base: true}, {lexeme: sg}]}]
+      reverse: عمولي شاي
+    apc-Latn/arabizi:
+      text: 3molli shay!
+      tokens: [{surface: 3molli, lexemes: [{lexeme: 3emel, surface: 3mo, base: true}, {lexeme: imp}, {lexeme: ms.verb}, {lexeme: la-1sg, surface: lli}]}, {surface: shay, lexemes: [{lexeme: shay, base: true},
+            {lexeme: sg}]}]
+      reverse: 3molli shay
+  translations:
+    en: Make me (some|a) tea!
+  provenance:
+    author: llm:claude@apc-gates-v4
+    status: draft
+- id: s.phone.378
+  node: apc.phone.send
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: شفلي التلفون!
+      tokens: [{surface: شفلي, lexemes: [{lexeme: shef, surface: شف, base: true}, {lexeme: imp}, {lexeme: ms.verb}, {lexeme: la-1sg, surface: لي}], vocalized: شِفْلي}, {surface: التلفون, lexemes: [{lexeme: el,
+              surface: ال}, {lexeme: telefon, surface: تلفون, base: true}, {lexeme: sg}]}]
+      reverse: شفلي التلفون
+    apc-Latn/arabizi:
+      text: shefli el telefon!
+      tokens: [{surface: shefli, lexemes: [{lexeme: shef, surface: shef, base: true}, {lexeme: imp}, {lexeme: ms.verb}, {lexeme: la-1sg, surface: li}]}, {surface: el, lexeme: el}, {surface: telefon, lexemes: [
+            {lexeme: telefon, base: true}, {lexeme: sg}]}]
+      reverse: shefli el telefon
+  translations:
+    en: Check the phone for me!
+  provenance:
+    author: llm:claude@apc-gates-v4
+    status: draft
+- id: s.phone.379
+  node: apc.phone.send
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: شافوني.
+      tokens: [{surface: شافوني, lexemes: [{lexeme: shef, surface: شاف, base: true}, {lexeme: perf-3pl, surface: و}, {lexeme: obj-1sg, surface: ني}]}]
+      reverse: شافوني
+    apc-Latn/arabizi:
+      text: shefuni.
+      tokens: [{surface: shefuni, lexemes: [{lexeme: shef, base: true}, {lexeme: perf-3pl}, {lexeme: obj-1sg}]}]
+      reverse: shefuni
+  translations:
+    en: They saw me.
+  provenance:
+    author: llm:claude@apc-gates-v4
+    status: draft
 stories:
 - id: apc.story.teta-calls
   node: apc.phone.story

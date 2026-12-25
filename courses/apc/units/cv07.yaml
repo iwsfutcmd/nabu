@@ -998,6 +998,78 @@ sentences:
   provenance:
     author: llm:claude@apc-345-gates-v1
     status: draft
+- id: s.cv07.141
+  node: apc.cv07.village
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: بدّي آكل خبز.
+      tokens: [{surface: بدّي, lexemes: [{lexeme: badd, surface: بدّ, base: true}, {lexeme: poss-1sg, surface: ي}]}, {surface: آكل, lexemes: [{lexeme: sub}, {lexeme: impf-1sg}, {lexeme: akal, base: true}]},
+        {surface: خبز, lexemes: [{lexeme: khebz, base: true}, {lexeme: sg}]}]
+      reverse: بدّي آكل خبز
+    apc-Latn/arabizi:
+      text: baddi ekol khebz.
+      tokens: [{surface: baddi, lexemes: [{lexeme: badd, surface: badd, base: true}, {lexeme: poss-1sg, surface: i}]}, {surface: ekol, lexemes: [{lexeme: sub}, {lexeme: impf-1sg}, {lexeme: akal, base: true}]},
+        {surface: khebz, lexemes: [{lexeme: khebz, base: true}, {lexeme: sg}]}]
+      reverse: baddi ekol khebz
+  translations:
+    en: I (want to|would like to) eat bread.
+  provenance:
+    author: llm:claude@apc-gates-v4
+    status: draft
+- id: s.cv07.142
+  node: apc.cv07.village
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: بدّي آكل هون.
+      tokens: [{surface: بدّي, lexemes: [{lexeme: badd, surface: بدّ, base: true}, {lexeme: poss-1sg, surface: ي}]}, {surface: آكل, lexemes: [{lexeme: sub}, {lexeme: impf-1sg}, {lexeme: akal, base: true}]},
+        {surface: هون, lexeme: hon}]
+      reverse: بدّي آكل هون
+    apc-Latn/arabizi:
+      text: baddi ekol hon.
+      tokens: [{surface: baddi, lexemes: [{lexeme: badd, surface: badd, base: true}, {lexeme: poss-1sg, surface: i}]}, {surface: ekol, lexemes: [{lexeme: sub}, {lexeme: impf-1sg}, {lexeme: akal, base: true}]},
+        {surface: hon, lexeme: hon}]
+      reverse: baddi ekol hon
+  translations:
+    en: I (want to|would like to) eat here.
+  provenance:
+    author: llm:claude@apc-gates-v4
+    status: draft
+- id: s.cv07.143
+  node: apc.cv07.village
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: لازم آكل.
+      tokens: [{surface: لازم, lexeme: lezem}, {surface: آكل, lexemes: [{lexeme: sub}, {lexeme: impf-1sg}, {lexeme: akal, base: true}]}]
+      reverse: لازم آكل
+    apc-Latn/arabizi:
+      text: lezem ekol.
+      tokens: [{surface: lezem, lexeme: lezem}, {surface: ekol, lexemes: [{lexeme: sub}, {lexeme: impf-1sg}, {lexeme: akal, base: true}]}]
+      reverse: lezem ekol
+  translations:
+    en: I (have to|must|need to) eat.
+  provenance:
+    author: llm:claude@apc-gates-v4
+    status: draft
+- id: s.cv07.144
+  node: apc.cv07.village
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: لازم آكل هون.
+      tokens: [{surface: لازم, lexeme: lezem}, {surface: آكل, lexemes: [{lexeme: sub}, {lexeme: impf-1sg}, {lexeme: akal, base: true}]}, {surface: هون, lexeme: hon}]
+      reverse: لازم آكل هون
+    apc-Latn/arabizi:
+      text: lezem ekol hon.
+      tokens: [{surface: lezem, lexeme: lezem}, {surface: ekol, lexemes: [{lexeme: sub}, {lexeme: impf-1sg}, {lexeme: akal, base: true}]}, {surface: hon, lexeme: hon}]
+      reverse: lezem ekol hon
+  translations:
+    en: I (have to|must|need to) eat here.
+  provenance:
+    author: llm:claude@apc-gates-v4
+    status: draft
 stories:
 - id: apc.story.cv07
   node: apc.cv07.story

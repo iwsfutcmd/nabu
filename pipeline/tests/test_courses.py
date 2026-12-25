@@ -167,7 +167,6 @@ EXPECTED_WARNINGS = {
         ("gate.missing", "rule:hbo-plural-suffix|dual (main)"),
         ("gate.missing", "rule:hbo-preposition|shewa (closed-first)"),
         ("gate.missing", "rule:hbo-quiescent-alef|prefix (closed-first)"),
-        ("gate.missing", "rule:hbo-quiescent-alef|prefix (main)"),
         ("gate.missing", "rule:hbo-reduction|hataf (main)"),
         ("gate.missing", "rule:hbo-relative|double (closed-first)"),
         ("gate.missing", "rule:hbo-relative|double (main)"),

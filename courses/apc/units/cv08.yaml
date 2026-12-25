@@ -1137,6 +1137,23 @@ sentences:
   provenance:
     author: llm:claude@apc-345-gates-v1
     status: draft
+- id: s.cv08.620
+  node: apc.cv08.know
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: درست هون.
+      tokens: [{surface: درست, lexemes: [{lexeme: daras, surface: درس, base: true}, {lexeme: perf-3fs, surface: ت}], vocalized: دَرْسِت}, {surface: هون, lexeme: hon}]
+      reverse: درست هون
+    apc-Latn/arabizi:
+      text: darset hon.
+      tokens: [{surface: darset, lexemes: [{lexeme: daras, surface: darse, base: true}, {lexeme: perf-3fs, surface: t}]}, {surface: hon, lexeme: hon}]
+      reverse: darset hon
+  translations:
+    en: She studied here.
+  provenance:
+    author: llm:claude@apc-gates-v4
+    status: draft
 stories:
 - id: apc.story.cv08
   node: apc.cv08.story

@@ -942,6 +942,7 @@ class Words:
                         for x in w.lexemes
                     ),
                     f"next={following}",
+                    f"context={w.context}",
                 )
                 if k not in cache:
                     cache[k] = self.word(w, following)
@@ -960,6 +961,9 @@ class Words:
         them, which an allomorph's `before` reads (apc tna3shar before a noun, tna3sh alone)."""
         lx = self.sided(copy.deepcopy(w.lexemes))
         context: dict[str, Any] = {} if following is None else {"next": following}
+        if w.context is not None:
+            # As the compiler asks (nabu.forms): hbo's pause and nesiga are rules' conditions.
+            context["context"] = [w.context]
         ok, r = self.cli.try_result(
             "realise-token", **self.args, lexemes=lx, spellings=False, **context
         )
@@ -1028,9 +1032,9 @@ class Words:
             if known:
                 # As the course writes it, in the case core spells it (a sentence's first word is
                 # capitalised by the sentence) and without a join its next word gave it there; never
-                # a token read in a context (hbo's pause: שְׁמֶךָ is not שִׁמְךָ), which core was
-                # not asked for, and first one written as core spells it (not with a mark the word
-                # before gave it: hbo's dagesh after מַה־).
+                # a token read in another context (hbo's pause: שְׁמֶךָ is not שִׁמְךָ), and first
+                # one written as core spells it (not with a mark the word before gave it: hbo's
+                # dagesh after מַה־).
                 # Where the orthography capitalises no sentence (Arabizi), a capital the course
                 # writes is the word's own (Beirut, Adam), and the word is copied with it.
                 own_case = case_locale(self.profiles[orth]) is None
@@ -1038,7 +1042,7 @@ class Words:
                     (
                         t
                         for t in known
-                        if not t.get("context")
+                        if t.get("context") == w.context
                         and (
                             own_case
                             or (str(t["surface"])[:1] != str(t["surface"])[:1].lower())

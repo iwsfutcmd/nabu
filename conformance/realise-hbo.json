@@ -18581,6 +18581,308 @@
         }
       },
       "note": "וַיַּעַל: a III-he hiphil's short form with a guttural first radical, written as the qal's (JM § 79i, p. 191; #612)."
+    },
+    {
+      "id": "realise/hbo/perf-c/hemit",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:hemit",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:qatal"
+          },
+          {
+            "lexeme": "lexeme:perf-1cs"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "הֵמַ֫+תִּי",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-dagesh-lene",
+              "branch": "closed"
+            },
+            {
+              "rule": "rule:hbo-ending-once",
+              "branch": "once"
+            },
+            {
+              "rule": "rule:hbo-stress",
+              "branch": "stress"
+            }
+          ]
+        }
+      },
+      "note": "הֵמַתִּי: a hollow hiphil that takes its ending straight on (JM § 80i; class hollow-straight; #612)."
+    },
+    {
+      "id": "realise/hbo/perf-c/hevi",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:hevi",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:qatal"
+          },
+          {
+            "lexeme": "lexeme:perf-1cs"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "הֵבֵ֫א+תִי",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress",
+              "branch": "stress"
+            }
+          ]
+        }
+      },
+      "note": "הֵבֵאתִי: the same before a quiescent alef (JM § 78)."
+    },
+    {
+      "id": "realise/hbo/preposition/adon",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:le"
+          },
+          {
+            "lexeme": "lexeme:adon",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sg"
+          },
+          {
+            "lexeme": "lexeme:sfx-1cs"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "לַ+אדוֹןִ֫+י",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress",
+              "branch": "stress"
+            },
+            {
+              "rule": "rule:hbo-reduction",
+              "branch": "propretonic"
+            },
+            {
+              "rule": "rule:hbo-preposition",
+              "branch": "hataf"
+            },
+            {
+              "rule": "rule:hbo-quiescent-alef",
+              "branch": "prefix"
+            }
+          ]
+        }
+      },
+      "note": "לַאדֹנִי (Gn 24:36): the preposition again after the noun is reduced, its alef quiescent (JM § 103b; #616)."
+    },
+    {
+      "id": "realise/hbo/conjunction/adon",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:we"
+          },
+          {
+            "lexeme": "lexeme:adon",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:sg"
+          },
+          {
+            "lexeme": "lexeme:sfx-1cs"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "וַ+אדוֹןִ֫+י",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress",
+              "branch": "stress"
+            },
+            {
+              "rule": "rule:hbo-reduction",
+              "branch": "propretonic"
+            },
+            {
+              "rule": "rule:hbo-conjunction",
+              "branch": "hataf"
+            },
+            {
+              "rule": "rule:hbo-quiescent-alef",
+              "branch": "prefix"
+            }
+          ]
+        }
+      },
+      "note": "וַאדֹנִי (Gn 18:12): the same after the conjunction (#616)."
+    },
+    {
+      "id": "realise/hbo/sfx/hevi-1cp",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:impf-2"
+          },
+          {
+            "lexeme": "lexeme:hevi",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:yiqtol"
+          },
+          {
+            "lexeme": "lexeme:ms.verb"
+          },
+          {
+            "lexeme": "lexeme:sfx-1cp"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "תְ+בִיאֵ֫+נוּ",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-reduction",
+              "branch": "prefix"
+            }
+          ]
+        }
+      },
+      "note": "תְּבִיאֵנוּ: the imperfect's -ēnû after a quiescent alef (JM § 78; #616)."
+    },
+    {
+      "id": "realise/hbo/pause/ekha-verb-azav",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:impf-1cs"
+          },
+          {
+            "lexeme": "lexeme:azav",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:yiqtol"
+          },
+          {
+            "lexeme": "lexeme:sfx-2ms"
+          }
+        ],
+        "context": [
+          "pause"
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "אֶ+עֶזְבֶ֫+ךָ",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-pause",
+              "branch": "ekha-verb"
+            },
+            {
+              "rule": "rule:hbo-reduction",
+              "branch": "hataf"
+            }
+          ]
+        }
+      },
+      "note": "אֶעֶזְבֶךָ in pause: a verb with holem before -ekha (#616)."
+    },
+    {
+      "id": "realise/hbo/pause/hithpael-hitchabbe",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:impf-3"
+          },
+          {
+            "lexeme": "lexeme:hitchabbe",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:yiqtol"
+          },
+          {
+            "lexeme": "lexeme:ms.verb"
+          }
+        ],
+        "context": [
+          "pause"
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "יִ+תְחַבָּ֫א",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-pause",
+              "branch": "hithpael"
+            },
+            {
+              "rule": "rule:hbo-stress",
+              "branch": "stress"
+            }
+          ]
+        }
+      },
+      "note": "יִתְחַבָּא in pause (as יִתְנַשָּׂא, Nu 23:24; #616)."
     }
   ]
 }

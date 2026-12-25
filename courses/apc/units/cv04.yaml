@@ -907,6 +907,40 @@ sentences:
   provenance:
     author: llm:claude@apc-gates-v1
     status: draft
+- id: s.cv04.139
+  node: apc.cv04.noon
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: قريت هون.
+      tokens: [{surface: قريت, lexemes: [{lexeme: 2ara, base: true}, {lexeme: perf-1sg}]}, {surface: هون, lexeme: hon}]
+      reverse: قريت هون
+    apc-Latn/arabizi:
+      text: 2rit hon.
+      tokens: [{surface: 2rit, lexemes: [{lexeme: 2ara, base: true}, {lexeme: perf-1sg}]}, {surface: hon, lexeme: hon}]
+      reverse: 2rit hon
+  translations:
+    en: I read here.
+  provenance:
+    author: llm:claude@apc-gates-v4
+    status: draft
+- id: s.cv04.140
+  node: apc.cv04.noon
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: قرت هون.
+      tokens: [{surface: قرت, lexemes: [{lexeme: 2ara, surface: قر, base: true}, {lexeme: perf-3fs, surface: ت}], vocalized: قَرِت}, {surface: هون, lexeme: hon}]
+      reverse: قرت هون
+    apc-Latn/arabizi:
+      text: 2aret hon.
+      tokens: [{surface: 2aret, lexemes: [{lexeme: 2ara, surface: 2are, base: true}, {lexeme: perf-3fs, surface: t}]}, {surface: hon, lexeme: hon}]
+      reverse: 2aret hon
+  translations:
+    en: She read here.
+  provenance:
+    author: llm:claude@apc-gates-v4
+    status: draft
 stories:
 - id: apc.story.cv04
   node: apc.cv04.story

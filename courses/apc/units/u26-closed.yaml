@@ -482,6 +482,42 @@ sentences:
   provenance:
     author: llm:claude@apc-345-gates-v1
     status: draft
+- id: s.closed.31
+  node: apc.closed.was
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: كسرت الفنجان.
+      tokens: [{surface: كسرت, lexemes: [{lexeme: kasar, surface: كسر, base: true}, {lexeme: perf-3fs, surface: ت}], vocalized: كَسْرِت}, {surface: الفنجان, lexemes: [{lexeme: el, surface: ال}, {lexeme: fenjen,
+              surface: فنجان, base: true}, {lexeme: sg}]}]
+      reverse: كسرت الفنجان
+    apc-Latn/arabizi:
+      text: kasret el fenjen.
+      tokens: [{surface: kasret, lexemes: [{lexeme: kasar, surface: kasre, base: true}, {lexeme: perf-3fs, surface: t}]}, {surface: el, lexeme: el}, {surface: fenjen, lexemes: [{lexeme: fenjen, base: true},
+            {lexeme: sg}]}]
+      reverse: kasret el fenjen
+  translations:
+    en: She broke the cup.
+  provenance:
+    author: llm:claude@apc-gates-v4
+    status: draft
+- id: s.closed.32
+  node: apc.closed.was
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: منعتني.
+      tokens: [{surface: منعتني, lexemes: [{lexeme: mana3, surface: منع, base: true}, {lexeme: perf-3fs, surface: ت}, {lexeme: obj-1sg, surface: ني}], vocalized: مَنْعِتْني}]
+      reverse: منعتني
+    apc-Latn/arabizi:
+      text: man3etni.
+      tokens: [{surface: man3etni, lexemes: [{lexeme: mana3, surface: man3e, base: true}, {lexeme: perf-3fs, surface: t}, {lexeme: obj-1sg, surface: ni}]}]
+      reverse: man3etni
+  translations:
+    en: She stopped me.
+  provenance:
+    author: llm:claude@apc-gates-v4
+    status: draft
 stories:
 - id: apc.story.closed
   node: apc.closed.story

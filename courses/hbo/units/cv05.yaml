@@ -726,6 +726,20 @@ sentences:
   provenance:
     author: llm:claude@hbo-gates-v3
     status: draft
+- id: s.cv05.50
+  node: hbo.cv05.know
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: וָאֲדַבֵּר אֶל־הָעָם׃
+      tokens: [{surface: וָאֲדַבֵּר, lexemes: [{lexeme: wayyiqtol, surface: וָ}, {lexeme: impf-1cs, surface: אֲ}, {lexeme: dibber, surface: דַבֵּר, base: true}], readings: {tiberian: wāʾăḏabbēr}}, {surface: אֶל,
+          lexeme: el, readings: {tiberian: ʾel-}, context: bound}, {surface: הָעָם, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: am, surface: עָם, base: true}, {lexeme: sg}], readings: {tiberian: hāʿām}}]
+      reverse: ואדבר אל העם
+  translations:
+    en: And I spoke to the people.
+  provenance:
+    author: llm:claude@hbo-gates-v11
+    status: draft
 stories:
 - id: hbo.story.cv05
   node: hbo.cv05.story
