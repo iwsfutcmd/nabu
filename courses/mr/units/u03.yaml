@@ -536,8 +536,8 @@ sentences:
   forms:
     mr-Deva/standard:
       text: राहुल मासा खातो.
-      tokens: [{surface: राहुल, lexemes: [{lexeme: rahul, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: rāhul}}, {surface: मासा, lexemes: [{lexeme: masa, surface: मास, base: true}, {
-              lexeme: dir.sg, surface: ा}], readings: {marathi-transcription: māsā}}, {surface: खातो, lexemes: [{lexeme: kha, base: true}, {lexeme: prs}, {lexeme: m}, {lexeme: 3sg}], readings: {marathi-transcription: khāto}}]
+      tokens: [{surface: राहुल, lexemes: [{lexeme: rahul, base: true, n: 1, head: 4, rel: nsubj}, {lexeme: dir.sg}], readings: {marathi-transcription: rāhul}}, {surface: मासा, lexemes: [{lexeme: masa, surface: मास, base: true}, {
+              lexeme: dir.sg, surface: ा}], readings: {marathi-transcription: māsā}}, {surface: खातो, lexemes: [{lexeme: kha, base: true, n: 4}, {lexeme: prs}, {lexeme: m}, {lexeme: 3sg}], readings: {marathi-transcription: khāto}}]
       reverse: राहुल मासा खातो.
   translations:
     en: Rahul eats fish.
@@ -657,9 +657,9 @@ sentences:
   forms:
     mr-Deva/standard:
       text: माझी मैत्रीण पोळी खाते.
-      tokens: [{surface: माझी, lexemes: [{lexeme: maza, base: true}, {lexeme: f}, {lexeme: dir.sg}], readings: {marathi-transcription: mājhī}}, {surface: मैत्रीण, lexemes: [{lexeme: maitrin, base: true},
+      tokens: [{surface: माझी, lexemes: [{lexeme: maza, base: true}, {lexeme: f}, {lexeme: dir.sg}], readings: {marathi-transcription: mājhī}}, {surface: मैत्रीण, lexemes: [{lexeme: maitrin, base: true, n: 2, head: 4, rel: nsubj},
             {lexeme: dir.sg}], readings: {marathi-transcription: maitrīṇ}}, {surface: पोळी, lexemes: [{lexeme: poli, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: poḷī}}, {surface: खाते,
-          lexemes: [{lexeme: kha, base: true}, {lexeme: prs}, {lexeme: f}, {lexeme: 3sg}], readings: {marathi-transcription: khāte}}]
+          lexemes: [{lexeme: kha, base: true, n: 4}, {lexeme: prs}, {lexeme: f}, {lexeme: 3sg}], readings: {marathi-transcription: khāte}}]
       reverse: माझी मैत्रीण पोळी खाते.
   translations:
     en: (My friend eats (the chapati|a chapati)|My friend is eating (the chapati|a chapati)).

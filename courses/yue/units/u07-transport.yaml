@@ -90,13 +90,13 @@ sentences:
   forms:
     yue-Hant-HK/standard:
       text: 你搭唔搭小巴呀？
-      tokens: [{surface: 你, lexeme: 你, readings: {jyutping: nei5}}, {surface: 搭, lexeme: 搭, readings: {jyutping: daap3}}, {surface: 唔, lexeme: 唔, readings: {jyutping: m4}}, {surface: 搭, lexeme: 搭, readings: {jyutping: daap3}}, {surface: 小巴, lexeme: 小巴, readings: {jyutping: siu2 baa1}}, {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}]
+      tokens: [{surface: 你, lexeme: 你, readings: {jyutping: nei5}, n: 1, head: 2, rel: nsubj}, {surface: 搭, lexeme: 搭, readings: {jyutping: daap3}, n: 2}, {surface: 唔, lexeme: 唔, readings: {jyutping: m4}}, {surface: 搭, lexeme: 搭, readings: {jyutping: daap3}, n: 4}, {surface: 小巴, lexeme: 小巴, readings: {jyutping: siu2 baa1}, n: 5, head: 4, rel: obj}, {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}]
       reverse: |-
         你搭唔搭小巴[呀]
         你搭小巴嗎
     yue-Latn/jyutping:
       text: nei5 daap3 m4 daap3 siu2 baa1 aa3?
-      tokens: [{surface: nei5, lexeme: 你, readings: {characters: 你}}, {surface: daap3, lexeme: 搭, readings: {characters: 搭}}, {surface: m4, lexeme: 唔, readings: {characters: 唔}}, {surface: daap3, lexeme: 搭, readings: {characters: 搭}}, {surface: siu2 baa1, lexeme: 小巴, readings: {characters: 小巴}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      tokens: [{surface: nei5, lexeme: 你, n: 1, head: 2, rel: nsubj, readings: {characters: 你}}, {surface: daap3, lexeme: 搭, n: 2, readings: {characters: 搭}}, {surface: m4, lexeme: 唔, readings: {characters: 唔}}, {surface: daap3, lexeme: 搭, n: 4, readings: {characters: 搭}}, {surface: siu2 baa1, lexeme: 小巴, n: 5, head: 4, rel: obj, readings: {characters: 小巴}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
       reverse: |-
         nei5 daap3 m4 daap3 siu2 baa1 [(aa3|aa4)]
         nei5 daap3 siu2 baa1 maa3
@@ -109,13 +109,13 @@ sentences:
   forms:
     yue-Hant-HK/standard:
       text: 我哋搭電車去中環啦！
-      tokens: [{surface: 我哋, lexemes: [{lexeme: 我, surface: 我, base: true}, {lexeme: pl, surface: 哋}], readings: {jyutping: ngo5 dei6}}, {surface: 搭, lexeme: 搭, readings: {jyutping: daap3}}, {surface: 電車, lexeme: 電車, readings: {jyutping: din6 ce1}}, {surface: 去, lexeme: 去, readings: {jyutping: heoi3}}, {surface: 中環, lexeme: 中環, readings: {jyutping: zung1 waan4}}, {surface: 啦, lexeme: 啦, readings: {jyutping: laa1}}]
+      tokens: [{surface: 我哋, lexemes: [{lexeme: 我, surface: 我, base: true}, {lexeme: pl, surface: 哋}], readings: {jyutping: ngo5 dei6}}, {surface: 搭, lexeme: 搭, readings: {jyutping: daap3}, n: 3}, {surface: 電車, lexeme: 電車, readings: {jyutping: din6 ce1}, n: 4, head: 3, rel: obj}, {surface: 去, lexeme: 去, readings: {jyutping: heoi3}, n: 5}, {surface: 中環, lexeme: 中環, readings: {jyutping: zung1 waan4}, n: 6, head: 5, rel: obj}, {surface: 啦, lexeme: 啦, readings: {jyutping: laa1}}]
       reverse: |-
         [我(哋|地)]搭電車去中環啦
         不如搭電車去中環啦
     yue-Latn/jyutping:
       text: ngo5 dei6 daap3 din6 ce1 heoi3 zung1 waan4 laa1!
-      tokens: [{surface: ngo5 dei6, lexemes: [{lexeme: 我, surface: 'ngo5 ', base: true}, {lexeme: pl, surface: dei6}], readings: {characters: 我哋}}, {surface: daap3, lexeme: 搭, readings: {characters: 搭}}, {surface: din6 ce1, lexeme: 電車, readings: {characters: 電車}}, {surface: heoi3, lexeme: 去, readings: {characters: 去}}, {surface: zung1 waan4, lexeme: 中環, readings: {characters: 中環}}, {surface: laa1, lexeme: 啦, readings: {characters: 啦}}]
+      tokens: [{surface: ngo5 dei6, lexemes: [{lexeme: 我, surface: 'ngo5 ', base: true}, {lexeme: pl, surface: dei6}], readings: {characters: 我哋}}, {surface: daap3, lexeme: 搭, n: 3, readings: {characters: 搭}}, {surface: din6 ce1, lexeme: 電車, n: 4, head: 3, rel: obj, readings: {characters: 電車}}, {surface: heoi3, lexeme: 去, n: 5, readings: {characters: 去}}, {surface: zung1 waan4, lexeme: 中環, n: 6, head: 5, rel: obj, readings: {characters: 中環}}, {surface: laa1, lexeme: 啦, readings: {characters: 啦}}]
       reverse: |-
         [ngo5 dei6] daap3 din6 ce1 heoi3 zung1 waan4 laa1
         bat1 jyu4 daap3 din6 ce1 heoi3 zung1 waan4 laa1
@@ -268,11 +268,11 @@ sentences:
   forms:
     yue-Hant-HK/standard:
       text: 搭地鐵要二十分鐘。
-      tokens: [{surface: 搭, lexeme: 搭, readings: {jyutping: daap3}}, {surface: 地鐵, lexeme: 地鐵, readings: {jyutping: dei6 tit3}}, {surface: 要, lexeme: 要, readings: {jyutping: jiu3}}, {surface: 二十, lexemes: [{lexeme: 二, surface: 二}, {lexeme: 十, surface: 十}], readings: {jyutping: ji6 sap6}}, {surface: 分鐘, lexeme: 分鐘, readings: {jyutping: fan1 zung1}}]
+      tokens: [{surface: 搭, lexeme: 搭, readings: {jyutping: daap3}, n: 1}, {surface: 地鐵, lexeme: 地鐵, readings: {jyutping: dei6 tit3}, n: 2, head: 1, rel: obj}, {surface: 要, lexeme: 要, readings: {jyutping: jiu3}, n: 3}, {surface: 二十, lexemes: [{lexeme: 二, surface: 二}, {lexeme: 十, surface: 十}], readings: {jyutping: ji6 sap6}}, {surface: 分鐘, lexeme: 分鐘, readings: {jyutping: fan1 zung1}, n: 6, head: 3, rel: obj}]
       reverse: 搭地鐵要(二十|廿)分鐘
     yue-Latn/jyutping:
       text: daap3 dei6 tit3 jiu3 ji6 sap6 fan1 zung1.
-      tokens: [{surface: daap3, lexeme: 搭, readings: {characters: 搭}}, {surface: dei6 tit3, lexeme: 地鐵, readings: {characters: 地鐵}}, {surface: jiu3, lexeme: 要, readings: {characters: 要}}, {surface: ji6 sap6, lexemes: [{lexeme: 二, surface: 'ji6 '}, {lexeme: 十, surface: sap6}], readings: {characters: 二十}}, {surface: fan1 zung1, lexeme: 分鐘, readings: {characters: 分鐘}}]
+      tokens: [{surface: daap3, lexeme: 搭, n: 1, readings: {characters: 搭}}, {surface: dei6 tit3, lexeme: 地鐵, n: 2, head: 1, rel: obj, readings: {characters: 地鐵}}, {surface: jiu3, lexeme: 要, n: 3, readings: {characters: 要}}, {surface: ji6 sap6, lexemes: [{lexeme: 二, surface: 'ji6 '}, {lexeme: 十, surface: sap6}], readings: {characters: 二十}}, {surface: fan1 zung1, lexeme: 分鐘, n: 6, head: 3, rel: obj, readings: {characters: 分鐘}}]
       reverse: daap3 dei6 tit3 jiu3 (ji6 sap6|jaa6) fan1 zung1
   translations:
     en: |-
@@ -908,12 +908,12 @@ sentences:
   forms:
     yue-Hant-HK/standard:
       text: 我冇八達通，要買張飛。
-      tokens: [{surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 冇, lexeme: 冇, readings: {jyutping: mou5}}, {surface: 八達通, lexeme: 八達通, readings: {jyutping: baat3 daat6 tung1}}, {surface: 要,
+      tokens: [{surface: 我, lexeme: 我, readings: {jyutping: ngo5}, n: 1, head: 2, rel: nsubj}, {surface: 冇, lexeme: 冇, readings: {jyutping: mou5}, n: 2}, {surface: 八達通, lexeme: 八達通, readings: {jyutping: baat3 daat6 tung1}, n: 3, head: 2, rel: obj}, {surface: 要,
           lexeme: 要, readings: {jyutping: jiu3}}, {surface: 買, lexeme: 買, readings: {jyutping: maai5}}, {surface: 張, lexeme: 張, readings: {jyutping: zoeng1}}, {surface: 飛, lexeme: 飛, readings: {jyutping: fei1}}]
       reverse: 我冇八達通要買張飛
     yue-Latn/jyutping:
       text: ngo5 mou5 baat3 daat6 tung1, jiu3 maai5 zoeng1 fei1.
-      tokens: [{surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: mou5, lexeme: 冇, readings: {characters: 冇}}, {surface: baat3 daat6 tung1, lexeme: 八達通, readings: {characters: 八達通}}, {surface: jiu3, lexeme: 要, readings: {characters: 要}}, {surface: maai5, lexeme: 買, readings: {characters: 買}}, {surface: zoeng1, lexeme: 張, readings: {characters: 張}}, {surface: fei1, lexeme: 飛, readings: {characters: 飛}}]
+      tokens: [{surface: ngo5, lexeme: 我, n: 1, head: 2, rel: nsubj, readings: {characters: 我}}, {surface: mou5, lexeme: 冇, n: 2, readings: {characters: 冇}}, {surface: baat3 daat6 tung1, lexeme: 八達通, n: 3, head: 2, rel: obj, readings: {characters: 八達通}}, {surface: jiu3, lexeme: 要, readings: {characters: 要}}, {surface: maai5, lexeme: 買, readings: {characters: 買}}, {surface: zoeng1, lexeme: 張, readings: {characters: 張}}, {surface: fei1, lexeme: 飛, readings: {characters: 飛}}]
       reverse: ngo5 mou5 baat3 daat6 tung1 jiu3 maai5 zoeng1 fei1
   translations:
     en: I don't have an Octopus card, [I ](have to|need to) buy a ticket.

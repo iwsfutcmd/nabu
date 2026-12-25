@@ -1397,13 +1397,15 @@ sentences:
   forms:
     mr-Deva/standard:
       text: जर तो आजारी असेल तर तो घरी असेल.
-      tokens: [{surface: जर, lexeme: jar, readings: {marathi-transcription: jar}}, {surface: तो, lexemes: [{lexeme: to, base: true, feats: {Gender: Masc, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: to}},
-        {surface: आजारी, lexeme: ajari, readings: {marathi-transcription: ājārī}}, {surface: असेल, lexemes: [{lexeme: as, base: true}, {lexeme: fut}, {lexeme: 3sg}], readings: {marathi-transcription: asel}},
-        {surface: तर, lexeme: tar, readings: {marathi-transcription: tar}}, {surface: तो, lexemes: [{lexeme: to, base: true, feats: {Gender: Masc, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: to}},
-        {surface: घरी, lexeme: ghari, readings: {marathi-transcription: gharī}}, {surface: असेल, lexemes: [{lexeme: as, base: true}, {lexeme: fut}, {lexeme: 3sg}], readings: {marathi-transcription: asel}}]
+      tokens: [{surface: जर, lexeme: jar, readings: {marathi-transcription: jar}}, {surface: तो, lexemes: [{lexeme: to, base: true, n: 2, head: 4, rel: nsubj, feats: {Gender: Masc, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: to}},
+        {surface: आजारी, lexeme: ajari, readings: {marathi-transcription: ājārī}}, {surface: असेल, lexemes: [{lexeme: as, base: true, n: 4}, {lexeme: fut}, {lexeme: 3sg}], readings: {marathi-transcription: asel}},
+        {surface: तर, lexeme: tar, readings: {marathi-transcription: tar}}, {surface: तो, lexemes: [{lexeme: to, base: true, n: 6, head: 8, rel: nsubj, feats: {Gender: Masc, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: to}},
+        {surface: घरी, lexeme: ghari, readings: {marathi-transcription: gharī}}, {surface: असेल, lexemes: [{lexeme: as, base: true, n: 8}, {lexeme: fut}, {lexeme: 3sg}], readings: {marathi-transcription: asel}}]
       reverse: |-
         जर तो आजारी असेल तर तो घरी असेल.
         जर तो आजारी असेल तर घरी असेल.
+        जर आजारी असेल तर तो घरी असेल.
+        जर आजारी असेल तर घरी असेल.
   translations:
     en: If he is (ill|sick), (he will|he'll) be (at home|home)
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}

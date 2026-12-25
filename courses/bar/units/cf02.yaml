@@ -74,9 +74,9 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Na, des isch nit Hannes, des isch Luis.
-      tokens: [{surface: Na, lexeme: na}, {surface: des, lexemes: [{lexeme: des, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: nit,
-          lexeme: nit}, {surface: Hannes, lexemes: [{lexeme: hannes, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: des, lexemes: [{lexeme: des, base: true}, {lexeme: nom}]}, {surface: isch, lexemes: [
-            {lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Luis, lexemes: [{lexeme: luis, base: true}, {lexeme: sg}, {lexeme: nom}]}]
+      tokens: [{surface: Na, lexeme: na}, {surface: des, lexemes: [{lexeme: des, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true, n: 3}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: nit,
+          lexeme: nit}, {surface: Hannes, lexemes: [{lexeme: hannes, base: true, n: 5, head: 3, rel: xcomp}, {lexeme: sg}, {lexeme: nom}]}, {surface: des, lexemes: [{lexeme: des, base: true, n: 6, head: 7, rel: nsubj}, {lexeme: nom}]}, {surface: isch, lexemes: [
+            {lexeme: sein, base: true, n: 7}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Luis, lexemes: [{lexeme: luis, base: true, n: 8, head: 7, rel: xcomp}, {lexeme: sg}, {lexeme: nom}]}]
       reverse: Na des isch nit Hannes des isch Luis
   translations:
     en: No, (that's not|that isn't|that is not) Hannes, (that's|that is) Luis.
@@ -197,9 +197,9 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Luis isch nit do, ober Lena isch do.
-      tokens: [{surface: Luis, lexemes: [{lexeme: luis, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: nit,
-          lexeme: nit}, {surface: do, lexeme: do}, {surface: ober, lexeme: ober}, {surface: Lena, lexemes: [{lexeme: lena, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein,
-              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: do, lexeme: do}]
+      tokens: [{surface: Luis, lexemes: [{lexeme: luis, base: true, n: 1, head: 2, rel: nsubj}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true, n: 2}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: nit,
+          lexeme: nit}, {surface: do, lexeme: do}, {surface: ober, lexeme: ober}, {surface: Lena, lexemes: [{lexeme: lena, base: true, n: 6, head: 7, rel: nsubj}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein,
+              base: true, n: 7}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: do, lexeme: do}]
       reverse: Luis isch nit do ober Lena isch do
   translations:
     en: Luis (isn't|is not) here, but Lena is.
@@ -384,8 +384,8 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Lena isch do, ober Luis isch nit do.
-      tokens: [{surface: Lena, lexemes: [{lexeme: lena, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: do, lexeme: do},
-        {surface: ober, lexeme: ober}, {surface: Luis, lexemes: [{lexeme: luis, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
+      tokens: [{surface: Lena, lexemes: [{lexeme: lena, base: true, n: 1, head: 2, rel: nsubj}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true, n: 2}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: do, lexeme: do},
+        {surface: ober, lexeme: ober}, {surface: Luis, lexemes: [{lexeme: luis, base: true, n: 5, head: 6, rel: nsubj}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true, n: 6}, {lexeme: pres}, {lexeme: 3sg}]},
         {surface: nit, lexeme: nit}, {surface: do, lexeme: do}]
       reverse: Lena isch do, ober Luis isch nit do
   translations:
@@ -399,8 +399,8 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Hannes isch do, ober Luis isch nit do.
-      tokens: [{surface: Hannes, lexemes: [{lexeme: hannes, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: do,
-          lexeme: do}, {surface: ober, lexeme: ober}, {surface: Luis, lexemes: [{lexeme: luis, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres},
+      tokens: [{surface: Hannes, lexemes: [{lexeme: hannes, base: true, n: 1, head: 2, rel: nsubj}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true, n: 2}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: do,
+          lexeme: do}, {surface: ober, lexeme: ober}, {surface: Luis, lexemes: [{lexeme: luis, base: true, n: 5, head: 6, rel: nsubj}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true, n: 6}, {lexeme: pres},
             {lexeme: 3sg}]}, {surface: nit, lexeme: nit}, {surface: do, lexeme: do}]
       reverse: Hannes isch do, ober Luis isch nit do
   translations:

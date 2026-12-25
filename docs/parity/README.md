@@ -132,8 +132,8 @@ commands that were missing, traps, what took longest. Later agents read it.
   "they came"), which translates otherwise (ADR 0085). `nabu variants --write` only adds: after tightening a rule,
   check out the units and write the variants again.
 - `nabu heads` reads a head a token states (`n`, `head`, `rel` on its lexeme, since jv #68): an unsettled word is
-  settled in the source. chg keeps 16 unsettled, uz 11 (a subject shared by two clauses, a possessor before two nouns,
-  a noun before a noun: *oʻgʻil bola*); jv stated all 132 of its own.
+  settled in the source. None is left unsettled but es s.u12.34's two (stating them would compose *Cuando él era niña*,
+  #465); words a conjunction joins (*stôl a stolička*) are counted apart, as `joined` (the owner on #30, 2026-12-24).
 - A stated `n` counts the compiled token's lexemes, after a zero folds into its base (jv's `av`): numbering the
   source's list gives `parse.token-relation` errors whose message names the lexeme each `n` is. A first clause's
   subject (*Yèn aku bisa, aku teka*) is a rival of the main clause's for one head: state both.

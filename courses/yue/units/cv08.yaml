@@ -366,12 +366,12 @@ sentences:
   forms:
     yue-Hant-HK/standard:
       text: 我要去超市買嘢。
-      tokens: [{surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 要, lexeme: 要, readings: {jyutping: jiu3}}, {surface: 去, lexeme: 去, readings: {jyutping: heoi3}}, {surface: 超市, lexeme: 超市, readings: {
-            jyutping: ciu1 si5}}, {surface: 買, lexeme: 買, readings: {jyutping: maai5}}, {surface: 嘢, lexeme: 嘢, readings: {jyutping: je5}}]
+      tokens: [{surface: 我, lexeme: 我, readings: {jyutping: ngo5}, n: 1, head: 3, rel: nsubj}, {surface: 要, lexeme: 要, readings: {jyutping: jiu3}}, {surface: 去, lexeme: 去, readings: {jyutping: heoi3}, n: 3}, {surface: 超市, lexeme: 超市, readings: {
+            jyutping: ciu1 si5}, n: 4, head: 3, rel: obj}, {surface: 買, lexeme: 買, readings: {jyutping: maai5}, n: 5}, {surface: 嘢, lexeme: 嘢, readings: {jyutping: je5}, n: 6, head: 5, rel: obj}]
       reverse: 我要去超市買嘢
     yue-Latn/jyutping:
       text: ngo5 jiu3 heoi3 ciu1 si5 maai5 je5.
-      tokens: [{surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: jiu3, lexeme: 要, readings: {characters: 要}}, {surface: heoi3, lexeme: 去, readings: {characters: 去}}, {surface: ciu1 si5, lexeme: 超市, readings: {characters: 超市}}, {surface: maai5, lexeme: 買, readings: {characters: 買}}, {surface: je5, lexeme: 嘢, readings: {characters: 嘢}}]
+      tokens: [{surface: ngo5, lexeme: 我, n: 1, head: 3, rel: nsubj, readings: {characters: 我}}, {surface: jiu3, lexeme: 要, readings: {characters: 要}}, {surface: heoi3, lexeme: 去, n: 3, readings: {characters: 去}}, {surface: ciu1 si5, lexeme: 超市, n: 4, head: 3, rel: obj, readings: {characters: 超市}}, {surface: maai5, lexeme: 買, n: 5, readings: {characters: 買}}, {surface: je5, lexeme: 嘢, n: 6, head: 5, rel: obj, readings: {characters: 嘢}}]
       reverse: ngo5 jiu3 heoi3 ciu1 si5 maai5 je5
   translations:
     en: |-

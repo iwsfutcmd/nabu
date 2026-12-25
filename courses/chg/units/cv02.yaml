@@ -1555,10 +1555,13 @@ sentences:
   forms:
     chg-Arab/standard:
       text: بیز سونی ایچساک کتامیز.
-      tokens: [{surface: بیز, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}], readings: {schluessel: biz}}, {surface: سونی, lexemes: [{lexeme: su, surface: سو, base: true}, {lexeme: acc, surface: نی}],
-          readings: {schluessel: suni}}, {surface: ایچساک, lexemes: [{lexeme: ich, surface: ایچ, base: true}, {lexeme: cond, surface: سا}, {lexeme: pp1p, surface: ک}], readings: {schluessel: ičsäk}}, {
+      tokens: [{surface: بیز, lexemes: [{lexeme: biz, base: true, n: 1, head: 4, rel: nsubj}, {lexeme: nom}], readings: {schluessel: biz}}, {surface: سونی, lexemes: [{lexeme: su, surface: سو, base: true}, {lexeme: acc, surface: نی}],
+          readings: {schluessel: suni}}, {surface: ایچساک, lexemes: [{lexeme: ich, surface: ایچ, base: true, n: 4}, {lexeme: cond, surface: سا}, {lexeme: pp1p, surface: ک}], readings: {schluessel: ičsäk}}, {
           surface: کتامیز, lexemes: [{lexeme: kat, surface: کت, base: true}, {lexeme: pres, surface: ا}, {lexeme: p1p, surface: میز}], readings: {schluessel: kätämiz}}]
-      reverse: بیز سونی ایچساک کتامیز
+      reverse: |-
+        بیز سونی ایچساک کتامیز
+        بیزلار سونی ایچساک کتامیز
+        سونی ایچساک کتامیز
   translations:
     en: If we drink the water, we (will leave|leave).
   provenance:

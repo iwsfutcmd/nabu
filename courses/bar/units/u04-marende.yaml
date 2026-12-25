@@ -1570,7 +1570,7 @@ stories:
       forms:
         bar-Latn/moser:
           text: Jo, Hannes! Do isch nou Speck und Kas.
-          tokens: [{surface: Jo, lexeme: jo}, {surface: Hannes, lexemes: [{lexeme: hannes, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: Do, lexeme: do}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: nou, lexeme: nou}, {surface: Speck, lexemes: [{lexeme: speck, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: und, lexeme: und}, {surface: Kas, lexemes: [{lexeme: kas, base: true}, {lexeme: sg}, {lexeme: nom}]}]
+          tokens: [{surface: Jo, lexeme: jo}, {surface: Hannes, lexemes: [{lexeme: hannes, base: true, n: 2, head: 4, rel: vocative}, {lexeme: sg}, {lexeme: nom}]}, {surface: Do, lexeme: do}, {surface: isch, lexemes: [{lexeme: sein, base: true, n: 4}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: nou, lexeme: nou}, {surface: Speck, lexemes: [{lexeme: speck, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: und, lexeme: und}, {surface: Kas, lexemes: [{lexeme: kas, base: true}, {lexeme: sg}, {lexeme: nom}]}]
       translations:
         en: Yes, Hannes! There's still speck and cheese.
   - choose:

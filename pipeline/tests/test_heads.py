@@ -23,9 +23,10 @@ def test_chg_subjects_are_found_and_nothing_fails(core_cli: CoreCli) -> None:
     assert forms["s.cv04.2"].found == [Relation(1, 3, "nsubj")]
     # ul šahardä aṭ yoq: ul as "that" is a determiner, no subject.
     assert forms["s.02.24"].found == []
-    # ul bazārǧa barur erdi: two verbs mark a third person.
-    assert forms["s.13.20"].found == []
-    assert [n for n, _ in forms["s.13.20"].unsettled] == [1]
+    # ul bazārǧa barur erdi: two verbs mark a third person, so the source states which (#30; core
+    # alone leaves it unsettled: conformance find-heads/chg/s.13.20).
+    assert forms["s.13.20"].found == [Relation(1, 4, "nsubj")]
+    assert not any(f.unsettled for f in forms.values())
 
 
 def test_a_language_with_no_phrase_finds_nothing(core_cli: CoreCli) -> None:
@@ -62,3 +63,12 @@ def test_a_subject_two_clauses_share_is_told(core_cli: CoreCli) -> None:
     assert compiled is not None and compiled.tokens is not None
     apc = {f.item: f for f in find(compiled.tokens, "apc-Arab/standard", core_cli)}
     assert apc["s.cv07.15"].shared
+
+
+def test_joined_words_are_told_apart(core_cli: CoreCli) -> None:
+    # Tu je stôl a stolička: together the subject, so neither has a head to state (#30).
+    _diags, compiled = compiled_course(core_cli, "sk")
+    assert compiled is not None and compiled.tokens is not None
+    sk = {f.item: f for f in find(compiled.tokens, "sk-Latn/standard", core_cli)}
+    assert not sk["s.u03.14"].unsettled
+    assert [n for n, _ in sk["s.u03.14"].joined] == [3, 5]

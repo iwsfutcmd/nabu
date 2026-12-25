@@ -1048,11 +1048,14 @@ sentences:
   forms:
     chg-Arab/standard:
       text: بیز شهرغه کیرساک پادشاهنی کورامیز.
-      tokens: [{surface: بیز, lexemes: [{lexeme: biz, base: true}, {lexeme: nom}], readings: {schluessel: biz}}, {surface: شهرغه, lexemes: [{lexeme: shahar, surface: شهر, base: true}, {lexeme: dat, surface: غه}],
-          readings: {schluessel: šahargä}}, {surface: کیرساک, lexemes: [{lexeme: kir, surface: کیر, base: true}, {lexeme: cond, surface: سا}, {lexeme: pp1p, surface: ک}], readings: {schluessel: kirsäk}},
+      tokens: [{surface: بیز, lexemes: [{lexeme: biz, base: true, n: 1, head: 4, rel: nsubj}, {lexeme: nom}], readings: {schluessel: biz}}, {surface: شهرغه, lexemes: [{lexeme: shahar, surface: شهر, base: true}, {lexeme: dat, surface: غه}],
+          readings: {schluessel: šahargä}}, {surface: کیرساک, lexemes: [{lexeme: kir, surface: کیر, base: true, n: 4}, {lexeme: cond, surface: سا}, {lexeme: pp1p, surface: ک}], readings: {schluessel: kirsäk}},
         {surface: پادشاهنی, lexemes: [{lexeme: padishah, surface: پادشاه, base: true}, {lexeme: acc, surface: نی}], readings: {schluessel: pādišāhni}}, {surface: کورامیز, lexemes: [{lexeme: kor, surface: کور,
               base: true}, {lexeme: pres, surface: ا}, {lexeme: p1p, surface: میز}], readings: {schluessel: körämiz}}]
-      reverse: بیز شهرغه کیرساک پادشاهنی کورامیز
+      reverse: |-
+        بیز شهرغه کیرساک پادشاهنی کورامیز
+        بیزلار شهرغه کیرساک پادشاهنی کورامیز
+        شهرغه کیرساک پادشاهنی کورامیز
   translations:
     en: If we enter the (city|town), we (will see|see) the king.
   provenance:

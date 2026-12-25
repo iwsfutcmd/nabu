@@ -734,9 +734,9 @@ sentences:
   forms:
     mr-Deva/standard:
       text: राहुल भात खाऊन घरी आला.
-      tokens: [{surface: राहुल, lexemes: [{lexeme: rahul, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: rāhul}}, {surface: भात, lexemes: [{lexeme: bhat, base: true}, {lexeme: dir.sg}],
+      tokens: [{surface: राहुल, lexemes: [{lexeme: rahul, base: true, n: 1, head: 5, rel: nsubj}, {lexeme: dir.sg}], readings: {marathi-transcription: rāhul}}, {surface: भात, lexemes: [{lexeme: bhat, base: true}, {lexeme: dir.sg}],
           readings: {marathi-transcription: bhāt}}, {surface: खाऊन, lexemes: [{lexeme: kha, base: true}, {lexeme: cvb}], readings: {marathi-transcription: khāūn}}, {surface: घरी, lexeme: ghari, readings: {
-            marathi-transcription: gharī}}, {surface: आला, lexemes: [{lexeme: ye, base: true}, {lexeme: pst}, {lexeme: m}, {lexeme: 3sg}], readings: {marathi-transcription: ālā}}]
+            marathi-transcription: gharī}}, {surface: आला, lexemes: [{lexeme: ye, base: true, n: 5}, {lexeme: pst}, {lexeme: m}, {lexeme: 3sg}], readings: {marathi-transcription: ālā}}]
       reverse: राहुल भात खाऊन घरी आला.
   translations:
     en: Rahul ate (rice|the rice) and came home.
@@ -1177,12 +1177,12 @@ stories:
       forms:
         mr-Deva/standard:
           text: हे मोदक तुझ्यासाठी आहेत. माझ्या आईने मोदक केले.
-          tokens: [{surface: हे, lexemes: [{lexeme: ha, base: true, n: 1, head: 4, rel: nsubj, feats: {Gender: Masc, Number: Plur}}, {lexeme: dir}], readings: {marathi-transcription: he}}, {surface: मोदक, lexemes: [{lexeme: modak, base: true}, {lexeme: dir.pl}],
+          tokens: [{surface: हे, lexemes: [{lexeme: ha, base: true, n: 1, head: 5, rel: nsubj, feats: {Gender: Masc, Number: Plur}}, {lexeme: dir}], readings: {marathi-transcription: he}}, {surface: मोदक, lexemes: [{lexeme: modak, base: true, n: 2, head: 5, rel: nsubj}, {lexeme: dir.pl}],
               readings: {marathi-transcription: modak}}, {surface: तुझ्यासाठी, lexemes: [{lexeme: tuza, surface: तुझ्या, base: true}, {lexeme: m}, {lexeme: obl.sg}, {lexeme: sathi, surface: साठी}], readings: {
-                marathi-transcription: tujhyāsāṭhī}}, {surface: आहेत, lexemes: [{lexeme: as, base: true, n: 4}, {lexeme: prs}, {lexeme: 3pl}], readings: {marathi-transcription: āhet}}, {surface: माझ्या, lexemes: [
+                marathi-transcription: tujhyāsāṭhī}}, {surface: आहेत, lexemes: [{lexeme: as, base: true, n: 5}, {lexeme: prs}, {lexeme: 3pl}], readings: {marathi-transcription: āhet}}, {surface: माझ्या, lexemes: [
                 {lexeme: maza, base: true}, {lexeme: m}, {lexeme: obl.sg}], readings: {marathi-transcription: mājhyā}}, {surface: आईने, lexemes: [{lexeme: ai, surface: आई, base: true}, {lexeme: obl.sg},
-                {lexeme: ne, surface: ने}], readings: {marathi-transcription: āīne}}, {surface: मोदक, lexemes: [{lexeme: modak, base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: modak}},
-            {surface: केले, lexemes: [{lexeme: kar, base: true}, {lexeme: pst}, {lexeme: m}, {lexeme: 3pl}], readings: {marathi-transcription: kele}}]
+                {lexeme: ne, surface: ने}], readings: {marathi-transcription: āīne}}, {surface: मोदक, lexemes: [{lexeme: modak, base: true, n: 9, head: 10, rel: obj}, {lexeme: dir.pl}], readings: {marathi-transcription: modak}},
+            {surface: केले, lexemes: [{lexeme: kar, base: true, n: 10}, {lexeme: pst}, {lexeme: m}, {lexeme: 3pl}], readings: {marathi-transcription: kele}}]
       translations:
         en: These modaks are for you. My mother made the modaks.
   - line:

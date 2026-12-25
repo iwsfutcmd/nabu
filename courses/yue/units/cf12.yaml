@@ -371,13 +371,13 @@ sentences:
   forms:
     yue-Hant-HK/standard:
       text: 你食飯嘅時候唔好講電話。
-      tokens: [{surface: 你, lexeme: 你, readings: {jyutping: nei5}}, {surface: 食, lexeme: 食, readings: {jyutping: sik6}}, {surface: 飯, lexeme: 飯, readings: {jyutping: faan6}}, {surface: 嘅, lexeme: 嘅, readings: {
+      tokens: [{surface: 你, lexeme: 你, readings: {jyutping: nei5}, n: 1, head: 2, rel: nsubj}, {surface: 食, lexeme: 食, readings: {jyutping: sik6}, n: 2}, {surface: 飯, lexeme: 飯, readings: {jyutping: faan6}, n: 3, head: 2, rel: obj}, {surface: 嘅, lexeme: 嘅, readings: {
             jyutping: ge3}}, {surface: 時候, lexeme: 時候, readings: {jyutping: si4 hau6}}, {surface: 唔, lexeme: 唔, readings: {jyutping: m4}}, {surface: 好, lexeme: 好, readings: {jyutping: hou2}}, {surface: 講,
-          lexeme: 講, readings: {jyutping: gong2}}, {surface: 電話, lexeme: 電話, readings: {jyutping: din6 waa2}}]
+          lexeme: 講, readings: {jyutping: gong2}, n: 8}, {surface: 電話, lexeme: 電話, readings: {jyutping: din6 waa2}, n: 9, head: 8, rel: obj}]
       reverse: 你食飯嘅時候唔好講電話
     yue-Latn/jyutping:
       text: nei5 sik6 faan6 ge3 si4 hau6 m4 hou2 gong2 din6 waa2.
-      tokens: [{surface: nei5, lexeme: 你, readings: {characters: 你}}, {surface: sik6, lexeme: 食, readings: {characters: 食}}, {surface: faan6, lexeme: 飯, readings: {characters: 飯}}, {surface: ge3, lexeme: 嘅, readings: {characters: 嘅}}, {surface: si4 hau6, lexeme: 時候, readings: {characters: 時候}}, {surface: m4, lexeme: 唔, readings: {characters: 唔}}, {surface: hou2, lexeme: 好, readings: {characters: 好}}, {surface: gong2, lexeme: 講, readings: {characters: 講}}, {surface: din6 waa2, lexeme: 電話, readings: {characters: 電話}}]
+      tokens: [{surface: nei5, lexeme: 你, n: 1, head: 2, rel: nsubj, readings: {characters: 你}}, {surface: sik6, lexeme: 食, n: 2, readings: {characters: 食}}, {surface: faan6, lexeme: 飯, n: 3, head: 2, rel: obj, readings: {characters: 飯}}, {surface: ge3, lexeme: 嘅, readings: {characters: 嘅}}, {surface: si4 hau6, lexeme: 時候, readings: {characters: 時候}}, {surface: m4, lexeme: 唔, readings: {characters: 唔}}, {surface: hou2, lexeme: 好, readings: {characters: 好}}, {surface: gong2, lexeme: 講, n: 8, readings: {characters: 講}}, {surface: din6 waa2, lexeme: 電話, n: 9, head: 8, rel: obj, readings: {characters: 電話}}]
       reverse: nei5 sik6 faan6 ge3 si4 hau6 m4 hou2 gong2 din6 waa2
   translations:
     en: |-
@@ -548,13 +548,13 @@ sentences:
   forms:
     yue-Hant-HK/standard:
       text: 佢識講英文，但係唔識講廣東話。
-      tokens: [{surface: 佢, lexeme: 佢, readings: {jyutping: keoi5}}, {surface: 識, lexeme: 識, readings: {jyutping: sik1}}, {surface: 講, lexeme: 講, readings: {jyutping: gong2}}, {surface: 英文, lexeme: 英文,
-          readings: {jyutping: jing1 man2}}, {surface: 但係, lexeme: 但係, readings: {jyutping: daan6 hai6}}, {surface: 唔, lexeme: 唔, readings: {jyutping: m4}}, {surface: 識, lexeme: 識, readings: {jyutping: sik1}},
-        {surface: 講, lexeme: 講, readings: {jyutping: gong2}}, {surface: 廣東話, lexeme: 廣東話, readings: {jyutping: gwong2 dung1 waa2}}]
+      tokens: [{surface: 佢, lexeme: 佢, readings: {jyutping: keoi5}, n: 1, head: 2, rel: nsubj}, {surface: 識, lexeme: 識, readings: {jyutping: sik1}, n: 2}, {surface: 講, lexeme: 講, readings: {jyutping: gong2}, n: 3}, {surface: 英文, lexeme: 英文,
+          readings: {jyutping: jing1 man2}, n: 4, head: 3, rel: obj}, {surface: 但係, lexeme: 但係, readings: {jyutping: daan6 hai6}}, {surface: 唔, lexeme: 唔, readings: {jyutping: m4}}, {surface: 識, lexeme: 識, readings: {jyutping: sik1}},
+        {surface: 講, lexeme: 講, readings: {jyutping: gong2}, n: 8}, {surface: 廣東話, lexeme: 廣東話, readings: {jyutping: gwong2 dung1 waa2}, n: 9, head: 8, rel: obj}]
       reverse: 佢識講英文但係唔識講廣東話
     yue-Latn/jyutping:
       text: keoi5 sik1 gong2 jing1 man2, daan6 hai6 m4 sik1 gong2 gwong2 dung1 waa2.
-      tokens: [{surface: keoi5, lexeme: 佢, readings: {characters: 佢}}, {surface: sik1, lexeme: 識, readings: {characters: 識}}, {surface: gong2, lexeme: 講, readings: {characters: 講}}, {surface: jing1 man2, lexeme: 英文, readings: {characters: 英文}}, {surface: daan6 hai6, lexeme: 但係, readings: {characters: 但係}}, {surface: m4, lexeme: 唔, readings: {characters: 唔}}, {surface: sik1, lexeme: 識, readings: {characters: 識}}, {surface: gong2, lexeme: 講, readings: {characters: 講}}, {surface: gwong2 dung1 waa2, lexeme: 廣東話, readings: {characters: 廣東話}}]
+      tokens: [{surface: keoi5, lexeme: 佢, n: 1, head: 2, rel: nsubj, readings: {characters: 佢}}, {surface: sik1, lexeme: 識, n: 2, readings: {characters: 識}}, {surface: gong2, lexeme: 講, n: 3, readings: {characters: 講}}, {surface: jing1 man2, lexeme: 英文, n: 4, head: 3, rel: obj, readings: {characters: 英文}}, {surface: daan6 hai6, lexeme: 但係, readings: {characters: 但係}}, {surface: m4, lexeme: 唔, readings: {characters: 唔}}, {surface: sik1, lexeme: 識, readings: {characters: 識}}, {surface: gong2, lexeme: 講, n: 8, readings: {characters: 講}}, {surface: gwong2 dung1 waa2, lexeme: 廣東話, n: 9, head: 8, rel: obj, readings: {characters: 廣東話}}]
       reverse: keoi5 sik1 gong2 jing1 man2 daan6 hai6 m4 sik1 gong2 gwong2 dung1 waa2
   translations:
     en: (He|She) can speak English, but (he|she |)can't speak Cantonese.

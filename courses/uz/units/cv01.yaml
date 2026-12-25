@@ -216,9 +216,11 @@ sentences:
   forms:
     uz-Latn/standard:
       text: Mening akam yoʻq, opam bor.
-      tokens: [{surface: Mening, lexemes: [{lexeme: men, surface: Men, base: true}, {lexeme: gen, surface: ing}]}, {surface: akam, lexemes: [{lexeme: aka, surface: aka, base: true}, {lexeme: poss-1sg, surface: m},
+      tokens: [{surface: Mening, lexemes: [{lexeme: men, surface: Men, base: true, n: 1, head: 3, rel: nmod:poss}, {lexeme: gen, surface: ing}]}, {surface: akam, lexemes: [{lexeme: aka, surface: aka, base: true, n: 3}, {lexeme: poss-1sg, surface: m},
             {lexeme: nom}]}, {surface: yoʻq, lexeme: yoq}, {surface: opam, lexemes: [{lexeme: opa, surface: opa, base: true}, {lexeme: poss-1sg, surface: m}, {lexeme: nom}]}, {surface: bor, lexeme: bor}]
-      reverse: Mening akam yoʻq opam bor
+      reverse: |-
+        Mening akam yoʻq opam bor
+        akam yoʻq opam bor
     uz-Cyrl/standard:
       text: Менинг акам йўқ, опам бор.
       tokens: [{surface: Менинг, lexemes: [{lexeme: men, surface: Мен, base: true}, {lexeme: gen, surface: инг}]}, {surface: акам, lexemes: [{lexeme: aka, surface: ака, base: true}, {lexeme: poss-1sg, surface: м},

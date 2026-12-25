@@ -717,6 +717,9 @@ export interface FoundHead {
 export interface UnsettledHead {
   readonly n: number;
   readonly heads: readonly { readonly head: number; readonly rel: string }[];
+  /** One of words a conjunction joins under one head (sk Tu je stôl a stolička): together its subject, so neither has a head
+   * of its own to state (#30, the owner's ruling of 2026-12-24). Counted apart from what is still to settle. */
+  readonly joined?: true;
 }
 
 export interface HeadSearch {
@@ -821,6 +824,9 @@ export const findHeads = (lang: CompiledLanguage, words: readonly PhraseWord[], 
     return entry?.pos === "PRON" && entry.on !== undefined;
   };
   // A word with a preposition of its own is no head's subject (es Daniel va a ir con él: él is con's, not va's).
+  // A relation a head is marked for, or its frame's slot, is one word's: where the source states that word, no other takes it
+  // (hbo הָאָדָם מִתְהַלֵּךְ בַּגָּן, its subject stated: the garden is none; #30).
+  const filled = new Set(words.flatMap((d) => (d.head !== undefined && d.rel !== undefined ? [`${d.head} ${d.rel}`] : [])));
   const hasCase = new Set(words.flatMap((d) => (d.rel === "case" && d.head !== undefined ? [d.head] : [])));
   for (const [i, w] of words.entries()) {
     if (w.head !== undefined || w.rel !== undefined || hasCase.has(w.n) || marksItself(w)) continue;
@@ -859,7 +865,7 @@ export const findHeads = (lang: CompiledLanguage, words: readonly PhraseWord[], 
         // A governed value the word has alone (grc μήτηρ's nominative) proves more than one it shares with others (the
         // neuter παιδίον's Acc,Nom,Voc): it is counted with the evidence, to rank rivals.
         const exact = governed.filter(([f, v]) => own[f] === v).map(([f]) => `as:${f}`);
-        if (unchanged && (marked || listed)) takes.set(w.n, [...(takes.get(w.n) ?? []), { head: h.n, rel, evidence: marked ? new Set([...evidence, ...exact]) : new Set<string>(), given: new Set(Object.entries(chosen?.marks ?? {}).filter(([from]) => given.has(from)).map(([, to]) => to)) }]);
+        if (unchanged && (listed || (marked && !filled.has(`${h.n} ${rel}`)))) takes.set(w.n, [...(takes.get(w.n) ?? []), { head: h.n, rel, evidence: marked ? new Set([...evidence, ...exact]) : new Set<string>(), given: new Set(Object.entries(chosen?.marks ?? {}).filter(([from]) => given.has(from)).map(([, to]) => to)) }]);
         if (unchanged && listed && !marked) byList.add(`${w.n}>${h.n}:${rel}`);
       }
     }
@@ -881,7 +887,7 @@ export const findHeads = (lang: CompiledLanguage, words: readonly PhraseWord[], 
       if (frame === undefined) continue;
       const side = i < j ? "before" : "after";
       for (const [rel, slot] of Object.entries(frame)) {
-        if (ownRels.has(rel) || !fitsSlot(slot, entry, side, () => writtenOf(w))) continue;
+        if (ownRels.has(rel) || filled.has(`${h.n} ${rel}`) || !fitsSlot(slot, entry, side, () => writtenOf(w))) continue;
         // A word that fits two slots alike (a copula's subject and what is said of it, both nominative) is placed by neither
         // alone: grc τὰ γράμματα, a neuter plural beside a singular ἐστιν, is no predicate for failing to agree.
         if (Object.entries(frame).some(([r, other]) => r !== rel && other.as !== undefined && fitsSlot(other, entry, side, () => writtenOf(w)))) continue;
@@ -1026,7 +1032,35 @@ export const findHeads = (lang: CompiledLanguage, words: readonly PhraseWord[], 
     const others = across.get(f.n);
     return others === undefined ? f : { ...f, across: others };
   });
-  return ok({ found: told.sort(byN), unsettled: unsettled.sort(byN) });
+  return ok({ found: told.sort(byN), unsettled: markJoined(lang, words, unsettled.sort(byN)) });
+};
+
+/**
+ * Of the words left `unsettled`, those a conjunction joins (`joined`): words one head could take by one relation, a
+ * conjunction before the last of them (bar Do isch Speck, Kas und Brot) and no verb between them but that head (grc
+ * ἡμέρα ἐστὶν ἢ νύξ).
+ */
+const markJoined = (lang: CompiledLanguage, words: readonly PhraseWord[], unsettled: readonly UnsettledHead[]): UnsettledHead[] => {
+  const at = new Map(words.map((w, i) => [w.n, i]));
+  const posAt = (i: number): string | undefined => {
+    const base = baseOf(words[i] as PhraseWord);
+    return base === undefined ? undefined : lang.lexemes.get(lexemeId(base.lexeme))?.pos;
+  };
+  const joined = new Set<number>();
+  const keys = new Set(unsettled.flatMap((u) => u.heads.map((h) => `${h.head} ${h.rel}`)));
+  for (const key of keys) {
+    const head = Number(key.split(" ")[0]);
+    let run: number[] = [];
+    for (const u of unsettled.filter((x) => x.heads.some((h) => `${h.head} ${h.rel}` === key))) {
+      const last = run.at(-1);
+      const between = last === undefined ? [] : words.slice((at.get(last) as number) + 1, at.get(u.n));
+      const from = last === undefined ? 0 : (at.get(last) as number) + 1;
+      if (between.some((w, i) => w.n !== head && ["VERB", "AUX"].includes(posAt(from + i) ?? ""))) run = [];
+      run.push(u.n);
+      if (run.length > 1 && between.some((_, i) => posAt(from + i) === "CCONJ")) for (const n of run) joined.add(n);
+    }
+  }
+  return unsettled.map((u) => (joined.has(u.n) ? { ...u, joined: true } : u));
 };
 
 /**

@@ -130,9 +130,9 @@ sentences:
   forms:
     bar-Latn/moser:
       text: Di Mamme isch do, ober der Tatte isch dert.
-      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Mamme, lexemes: [{lexeme: mamme, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [
-            {lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: do, lexeme: do}, {surface: ober, lexeme: ober}, {surface: der, lexemes: [{lexeme: der, base: true}, {lexeme: ms}, {lexeme: nom}]},
-        {surface: Tatte, lexemes: [{lexeme: tatte, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dert, lexeme: dert}]
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Mamme, lexemes: [{lexeme: mamme, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [
+            {lexeme: sein, base: true, n: 3}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: do, lexeme: do}, {surface: ober, lexeme: ober}, {surface: der, lexemes: [{lexeme: der, base: true}, {lexeme: ms}, {lexeme: nom}]},
+        {surface: Tatte, lexemes: [{lexeme: tatte, base: true, n: 7, head: 8, rel: nsubj}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [{lexeme: sein, base: true, n: 8}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dert, lexeme: dert}]
       reverse: Di Mamme isch do ober der Tatte isch dert
   translations:
     en: (Mum|Mom) is here, but (Dad|Daddy) is (there|over there).

@@ -322,10 +322,12 @@ sentences:
   forms:
     uz-Latn/standard:
       text: Men kulmoqchiman, lekin kulmayman.
-      tokens: [{surface: Men, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: kulmoqchiman, lexemes: [{lexeme: kulmoq, surface: kul, base: true}, {lexeme: want, surface: moqchi}, {lexeme: cop-1sg,
+      tokens: [{surface: Men, lexemes: [{lexeme: men, base: true, n: 1, head: 2, rel: nsubj}, {lexeme: nom}]}, {surface: kulmoqchiman, lexemes: [{lexeme: kulmoq, surface: kul, base: true, n: 2}, {lexeme: want, surface: moqchi}, {lexeme: cop-1sg,
               surface: man}]}, {surface: lekin, lexeme: lekin}, {surface: kulmayman, lexemes: [{lexeme: kulmoq, surface: kul, base: true}, {lexeme: neg, surface: ma}, {lexeme: pres, surface: y}, {lexeme: cop-1sg,
               surface: man}]}]
-      reverse: Men kulmoqchiman lekin kulmayman
+      reverse: |-
+        Men kulmoqchiman lekin kulmayman
+        kulmoqchiman lekin kulmayman
     uz-Cyrl/standard:
       text: Мен кулмоқчиман, лекин кулмайман.
       tokens: [{surface: Мен, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: кулмоқчиман, lexemes: [{lexeme: kulmoq, surface: кул, base: true}, {lexeme: want, surface: моқчи}, {lexeme: cop-1sg,

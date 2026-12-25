@@ -41,6 +41,9 @@ class FormHeads:
     surfaces: list[str]
     found: list[Relation] = field(default_factory=lambda: [])
     unsettled: list[tuple[int, list[Relation]]] = field(default_factory=lambda: [])
+    #: Words a conjunction joins under one head (sk Tu je stôl a stolička), which have none of their
+    #: own to state: not among `unsettled` (#30, the owner's ruling of 2026-12-24).
+    joined: list[tuple[int, list[Relation]]] = field(default_factory=lambda: [])
     error: str | None = None
     #: Words whose head the source states, or core found in their own clause, that could also take
     #: another head with no word of theirs by that relation: one subject of two verbs (bar Mir essn
@@ -176,6 +179,15 @@ def find(report: TokenReport, orth: str, cli: CoreCli) -> list[FormHeads]:
                 [Relation(int(u["n"]), int(h["head"]), str(h["rel"])) for h in u["heads"]],
             )
             for u in heads["unsettled"]
+            if not u.get("joined")
+        ]
+        joined = [
+            (
+                int(u["n"]),
+                [Relation(int(u["n"]), int(h["head"]), str(h["rel"])) for h in u["heads"]],
+            )
+            for u in heads["unsettled"]
+            if u.get("joined")
         ]
         stated = stated_heads(sites)
         shared: set[int] = set()
@@ -197,7 +209,12 @@ def find(report: TokenReport, orth: str, cli: CoreCli) -> list[FormHeads]:
                     shared.add(n)
         out.append(
             FormHeads(
-                *where, found=found, unsettled=unsettled, shared=frozenset(shared), sites=sites
+                *where,
+                found=found,
+                unsettled=unsettled,
+                joined=joined,
+                shared=frozenset(shared),
+                sites=sites,
             )
         )
     return out
@@ -208,10 +225,12 @@ def format_report(forms: Sequence[FormHeads]) -> list[str]:
     error (`✗`), as file:line."""
     found = sum(len(f.found) for f in forms)
     unsettled = sum(len(f.unsettled) for f in forms)
+    joined = sum(len(f.joined) for f in forms)
     errors = sum(1 for f in forms if f.error is not None)
     lines = [
         f"{len(forms)} forms: {sum(1 for f in forms if f.found)} with a head found, "
-        f"{found} relations found, {unsettled} words unsettled, {errors} errors"
+        f"{found} relations found, {unsettled} words unsettled, "
+        f"{joined} joined by a conjunction, {errors} errors"
     ]
     for f in forms:
         word = f.surfaces
@@ -223,4 +242,7 @@ def format_report(forms: Sequence[FormHeads]) -> list[str]:
         for n, heads in f.unsettled:
             could = " or ".join(f"-{h.rel}-> {word[h.head - 1]}" for h in heads)
             lines.append(f"{where}: ? {word[n - 1]} {could}")
+        for n, heads in f.joined:
+            could = " or ".join(f"-{h.rel}-> {word[h.head - 1]}" for h in heads)
+            lines.append(f"{where}: & {word[n - 1]} {could}")
     return lines

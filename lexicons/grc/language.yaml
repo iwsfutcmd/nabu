@@ -164,6 +164,8 @@ phrase:
       drop: {where: {Person: '1,2'}}
       or:
       - {rel: det, pos: [NOUN, PROPN], agrees: [Gender, Number, Case]}
+      # An object stated on its token, where its form is a nominative's too (οἴεταί τι εἰδέναι). REVIEW (#30).
+      - {rel: obj, pos: [VERB], as: {Case: Acc}}
     notes: {en: 'A subject pronoun is nominative and its verb takes its person and number: ἐγὼ λέγω, σὺ λέγεις, ἡμεῖς λέγομεν. The first and second persons are mostly left out, since the ending says who is meant (CGCG 29.1); a third person''s pronoun (οὗτος, αὐτός) says more than the ending and stays. A demonstrative beside a noun takes its gender, number and case (οὗτος ὁ ἀνήρ: CGCG 29.32).'}
   NOUN:
     'on':

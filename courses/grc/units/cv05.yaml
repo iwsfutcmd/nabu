@@ -836,7 +836,7 @@ stories:
       forms:
         grc-Grek/polytonic:
           text: κελεύει ὑμᾶς, ἔφη, Πολέμαρχος περιμεῖναι.
-          tokens: [{surface: κελεύει, lexemes: [{lexeme: keleuo, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: κελεύει}}, {surface: ὑμᾶς, lexemes: [{lexeme: hymeis, base: true}, {lexeme: acc}], readings: {attic: ῡ̔μᾶς}}, {surface: ἔφη, lexemes: [{lexeme: phemi, base: true}, {lexeme: impf}, {lexeme: 3sg}], readings: {attic: ἔφη}}, {surface: Πολέμαρχος, lexemes: [{lexeme: polemarchos, base: true}, {lexeme: nom.sg}], readings: {attic: Πολέμᾰρχος}}, {surface: περιμεῖναι, lexemes: [{lexeme: perimeno, base: true}, {lexeme: aor.stem}, {lexeme: inf}], readings: {attic: περῐμεῖναι}}]
+          tokens: [{surface: κελεύει, lexemes: [{lexeme: keleuo, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: κελεύει}}, {surface: ὑμᾶς, lexemes: [{lexeme: hymeis, base: true}, {lexeme: acc}], readings: {attic: ῡ̔μᾶς}}, {surface: ἔφη, lexemes: [{lexeme: phemi, base: true, n: 3}, {lexeme: impf}, {lexeme: 3sg}], readings: {attic: ἔφη}}, {surface: Πολέμαρχος, lexemes: [{lexeme: polemarchos, base: true, n: 4, head: 3, rel: nsubj}, {lexeme: nom.sg}], readings: {attic: Πολέμᾰρχος}}, {surface: περιμεῖναι, lexemes: [{lexeme: perimeno, base: true}, {lexeme: aor.stem}, {lexeme: inf}], readings: {attic: περῐμεῖναι}}]
       translations:
         en: “Polemarchus tells you to wait,” he said.
   - line:
@@ -845,7 +845,7 @@ stories:
       forms:
         grc-Grek/polytonic:
           text: οὗτος, ἔφη, ὄπισθεν προσέρχεται· ἀλλὰ περιμένετε.
-          tokens: [{surface: οὗτος, lexemes: [{lexeme: houtos, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: οὗτος}}, {surface: ἔφη, lexemes: [{lexeme: phemi, base: true}, {lexeme: impf}, {lexeme: 3sg}], readings: {attic: ἔφη}}, {surface: ὄπισθεν, lexeme: opisthen, readings: {attic: ὄπῐσθεν}}, {surface: προσέρχεται, lexemes: [{lexeme: proserchomai, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: προσέρχεται}}, {surface: ἀλλὰ, lexeme: alla, readings: {attic: ᾰ̓λλᾰ̀}}, {surface: περιμένετε, lexemes: [{lexeme: perimeno, base: true}, {lexeme: imp.2pl}], readings: {attic: περῐμένετε}}]
+          tokens: [{surface: οὗτος, lexemes: [{lexeme: houtos, base: true, n: 1, head: 4, rel: nsubj}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: οὗτος}}, {surface: ἔφη, lexemes: [{lexeme: phemi, base: true}, {lexeme: impf}, {lexeme: 3sg}], readings: {attic: ἔφη}}, {surface: ὄπισθεν, lexeme: opisthen, readings: {attic: ὄπῐσθεν}}, {surface: προσέρχεται, lexemes: [{lexeme: proserchomai, base: true, n: 4}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: προσέρχεται}}, {surface: ἀλλὰ, lexeme: alla, readings: {attic: ᾰ̓λλᾰ̀}}, {surface: περιμένετε, lexemes: [{lexeme: perimeno, base: true}, {lexeme: imp.2pl}], readings: {attic: περῐμένετε}}]
       translations:
         en: “There he is,” he said, “coming up behind. Just wait.”
   - choose:

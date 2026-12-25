@@ -1609,9 +1609,11 @@ sentences:
   forms:
     uz-Latn/standard:
       text: Men uxladim, chunki charchadim.
-      tokens: [{surface: Men, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: uxladim, lexemes: [{lexeme: uxlamoq, surface: uxla, base: true}, {lexeme: past, surface: di}, {lexeme: past-1sg,
+      tokens: [{surface: Men, lexemes: [{lexeme: men, base: true, n: 1, head: 2, rel: nsubj}, {lexeme: nom}]}, {surface: uxladim, lexemes: [{lexeme: uxlamoq, surface: uxla, base: true, n: 2}, {lexeme: past, surface: di}, {lexeme: past-1sg,
               surface: m}]}, {surface: chunki, lexeme: chunki}, {surface: charchadim, lexemes: [{lexeme: charchamoq, surface: charcha, base: true}, {lexeme: past, surface: di}, {lexeme: past-1sg, surface: m}]}]
-      reverse: Men uxladim, chunki charchadim
+      reverse: |-
+        Men uxladim, chunki charchadim
+        uxladim, chunki charchadim
     uz-Cyrl/standard:
       text: Мен ухладим, чунки чарчадим.
       tokens: [{surface: Мен, lexemes: [{lexeme: men, base: true}, {lexeme: nom}]}, {surface: ухладим, lexemes: [{lexeme: uxlamoq, surface: ухла, base: true}, {lexeme: past, surface: ди}, {lexeme: past-1sg,

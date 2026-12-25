@@ -393,7 +393,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Si yo viviera en otro país, extrañaría mucho a mi familia.
-      tokens: [{surface: Si, lexeme: si}, {surface: yo, lexeme: yo, n: 2, head: 3, rel: nsubj}, {surface: viviera, lexemes: [{lexeme: vivir, base: true, n: 3}, {lexeme: subj.impf}, {lexeme: sg.verb}]}, {surface: en, lexeme: en, n: 4, head: 5, rel: case}, {surface: otro, lexemes: [{lexeme: otro, base: true, n: 5}, {lexeme: masc}, {lexeme: sg}]}, {surface: país, lexemes: [{lexeme: país, base: true}, {lexeme: sg}]}, {surface: extrañaría, lexemes: [{lexeme: extrañar, base: true}, {lexeme: cond}, {lexeme: sg.verb}]}, {surface: mucho, lexeme: mucho.adv}, {surface: a, lexeme: a, n: 9, head: 11, rel: case}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 10, head: 11, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: familia, lexemes: [{lexeme: familia, base: true, n: 11}, {lexeme: sg}]}]
+      tokens: [{surface: Si, lexeme: si}, {surface: yo, lexeme: yo, n: 2, head: 3, rel: nsubj}, {surface: viviera, lexemes: [{lexeme: vivir, base: true, n: 3}, {lexeme: subj.impf}, {lexeme: sg.verb}]}, {surface: en, lexeme: en, n: 4, head: 5, rel: case}, {surface: otro, lexemes: [{lexeme: otro, base: true, n: 5}, {lexeme: masc}, {lexeme: sg}]}, {surface: país, lexemes: [{lexeme: país, base: true, n: 6, head: 3, rel: obl}, {lexeme: sg}]}, {surface: extrañaría, lexemes: [{lexeme: extrañar, base: true}, {lexeme: cond}, {lexeme: sg.verb}]}, {surface: mucho, lexeme: mucho.adv}, {surface: a, lexeme: a, n: 9, head: 11, rel: case}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 10, head: 11, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: familia, lexemes: [{lexeme: familia, base: true, n: 11}, {lexeme: sg}]}]
       reverse: |-
         Si [yo] (viviera|viviese) en otro país (extrañaría mucho|echaría mucho de menos) a mi familia
         Extrañaría mucho a mi familia si viviera en otro país
@@ -421,7 +421,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Si yo fuera tú, primo, estudiaría inglés.
-      tokens: [{surface: Si, lexeme: si}, {surface: yo, lexeme: yo, n: 2, head: 3, rel: nsubj}, {surface: fuera, lexemes: [{lexeme: ser, base: true, n: 3}, {lexeme: subj.impf}, {lexeme: sg.verb}]}, {surface: tú, lexeme: tú}, {surface: primo, lexemes: [{lexeme: primo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: estudiaría, lexemes: [{lexeme: estudiar, base: true, n: 6}, {lexeme: cond}, {lexeme: sg.verb}]}, {surface: inglés, lexemes: [{lexeme: inglés, base: true, n: 7, head: 6, rel: obj}, {lexeme: sg}]}]
+      tokens: [{surface: Si, lexeme: si}, {surface: yo, lexeme: yo, n: 2, head: 3, rel: nsubj}, {surface: fuera, lexemes: [{lexeme: ser, base: true, n: 3}, {lexeme: subj.impf}, {lexeme: sg.verb}]}, {surface: tú, lexeme: tú}, {surface: primo, lexemes: [{lexeme: primo, base: true, n: 5, head: 6, rel: vocative}, {lexeme: masc}, {lexeme: sg}]}, {surface: estudiaría, lexemes: [{lexeme: estudiar, base: true, n: 6}, {lexeme: cond}, {lexeme: sg.verb}]}, {surface: inglés, lexemes: [{lexeme: inglés, base: true, n: 7, head: 6, rel: obj}, {lexeme: sg}]}]
       reverse: |-
         Si yo (fuera|fuese) tú [primo] estudiaría inglés
         [Primo] si yo (fuera|fuese) tú estudiaría inglés
@@ -1177,7 +1177,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Yo no sé, primo. Si me sacara el bombo, no sé si me iría.
-          tokens: [{surface: Yo, lexeme: yo, n: 1, head: 3, rel: nsubj}, {surface: 'no', lexeme: 'no'}, {surface: sé, lexemes: [{lexeme: saber, base: true, n: 3}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: primo, lexemes: [{lexeme: primo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: Si, lexeme: si}, {surface: me, lexeme: me}, {surface: sacara, lexemes: [{lexeme: sacar, base: true, n: 7}, {lexeme: subj.impf}, {lexeme: sg.verb}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 8, head: 9, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: bombo, lexemes: [{lexeme: bombo, base: true, n: 9, head: 7, rel: obj}, {lexeme: sg}]}, {surface: 'no', lexeme: 'no'}, {surface: sé, lexemes: [{lexeme: saber, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: si, lexeme: si}, {surface: me, lexeme: me}, {surface: iría, lexemes: [{lexeme: irse, base: true}, {lexeme: cond}, {lexeme: sg.verb}]}]
+          tokens: [{surface: Yo, lexeme: yo, n: 1, head: 3, rel: nsubj}, {surface: 'no', lexeme: 'no'}, {surface: sé, lexemes: [{lexeme: saber, base: true, n: 3}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: primo, lexemes: [{lexeme: primo, base: true, n: 4, head: 3, rel: vocative}, {lexeme: masc}, {lexeme: sg}]}, {surface: Si, lexeme: si}, {surface: me, lexeme: me}, {surface: sacara, lexemes: [{lexeme: sacar, base: true, n: 7}, {lexeme: subj.impf}, {lexeme: sg.verb}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 8, head: 9, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: bombo, lexemes: [{lexeme: bombo, base: true, n: 9, head: 7, rel: obj}, {lexeme: sg}]}, {surface: 'no', lexeme: 'no'}, {surface: sé, lexemes: [{lexeme: saber, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: si, lexeme: si}, {surface: me, lexeme: me}, {surface: iría, lexemes: [{lexeme: irse, base: true}, {lexeme: cond}, {lexeme: sg.verb}]}]
       translations:
         en: I don't know, cousin. If I won the visa lottery, I don't know if I'd go.
   - line:
@@ -1240,7 +1240,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Si pudiera, hablaría español tan bien como Abuela.
-          tokens: [{surface: Si, lexeme: si}, {surface: pudiera, lexemes: [{lexeme: poder, base: true}, {lexeme: subj.impf}, {lexeme: sg.verb}]}, {surface: hablaría, lexemes: [{lexeme: hablar, base: true, n: 3}, {lexeme: cond}, {lexeme: sg.verb}]}, {surface: español, lexemes: [{lexeme: español, base: true, n: 4, head: 3, rel: obj}, {lexeme: sg}]}, {surface: tan, lexeme: tan}, {surface: bien, lexeme: bien}, {surface: como, lexeme: como.like}, {surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
+          tokens: [{surface: Si, lexeme: si}, {surface: pudiera, lexemes: [{lexeme: poder, base: true}, {lexeme: subj.impf}, {lexeme: sg.verb}]}, {surface: hablaría, lexemes: [{lexeme: hablar, base: true, n: 3}, {lexeme: cond}, {lexeme: sg.verb}]}, {surface: español, lexemes: [{lexeme: español, base: true, n: 4, head: 3, rel: obj}, {lexeme: sg}]}, {surface: tan, lexeme: tan}, {surface: bien, lexeme: bien}, {surface: como, lexeme: como.like}, {surface: Abuela, lexemes: [{lexeme: abuela, base: true, n: 8, head: 3, rel: obl}, {lexeme: sg}]}]
       translations:
         en: If I could, I'd speak Spanish as well as Grandma.
   - line:

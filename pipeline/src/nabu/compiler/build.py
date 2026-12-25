@@ -1005,6 +1005,8 @@ def compile_course(
     sentence_parts = _curriculum(ctx, course, units, compiled_forms, taught)
     stories = compile_stories(ctx, course, units, compiled_forms, taught)
     _register_scopes(ctx, course, units, compiled_forms, stories.lines)
+    for line in stories.lines:
+        _relations(ctx, "a story line", line.tokens, line.doc.loc(*line.at))
     if not course.situations:
         for unit in units:
             if (

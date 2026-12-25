@@ -132,6 +132,7 @@ course sentence's tokens.
 | s.06.39: two clauses, two subjects: stated in the source | `wayyiqtol,impf-3,*halakh,ms.verb avram ke,*asher *dibber,qatal,perf-3ms *el,sfx-3ms yhwh` | none |  |
 | s.02.32: a noun subject beside its participle | `*ruach,sg,cons *elohim,sg *rachaf,ptc,fs` | 1 → 3 nsubj |  |
 | s.01.17: a noun beside a finite verb: not proven | `impf-3,*hayah,jus,ms.verb *or,sg` | none |  |
+| s.03.20: a participle whose subject is stated takes no other (#30) | `ha,*adam,sg>2:nsubj *hithallekh,ptc,ms be,ha,*gan,sg` | none |  |
 
 ## Left out
 

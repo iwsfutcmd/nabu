@@ -262,7 +262,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: οἴεταί τι εἰδέναι οὐκ εἰδώς.
-      tokens: [{surface: οἴεταί, lexemes: [{lexeme: oiomai, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: οἴεταί}}, {surface: τι, lexemes: [{lexeme: tis.indef, base: true}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τῐ}}, {surface: εἰδέναι, lexemes: [{lexeme: oida, base: true}, {lexeme: inf}], readings: {attic: εἰδέναι}}, {surface: οὐκ, lexeme: ou, readings: {attic: οὐκ}}, {surface: εἰδώς, lexemes: [{lexeme: oida, base: true}, {lexeme: ptcp}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: εἰδώς}}]
+      tokens: [{surface: οἴεταί, lexemes: [{lexeme: oiomai, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: οἴεταί}}, {surface: τι, lexemes: [{lexeme: tis.indef, base: true, n: 2, head: 3, rel: obj}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τῐ}}, {surface: εἰδέναι, lexemes: [{lexeme: oida, base: true, n: 3}, {lexeme: inf}], readings: {attic: εἰδέναι}}, {surface: οὐκ, lexeme: ou, readings: {attic: οὐκ}}, {surface: εἰδώς, lexemes: [{lexeme: oida, base: true}, {lexeme: ptcp}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: εἰδώς}}]
       reverse: οἴεταί τι εἰδέναι οὐκ εἰδώς
   translations:
     en: |-
@@ -9655,10 +9655,10 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ὁ πατὴρ μένει, ἡ δὲ μήτηρ πορεύεται.
-      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: πατὴρ, lexemes: [{lexeme: pater, base: true}, {lexeme: nom.sg}], readings: {
-            attic: πᾰτὴρ}}, {surface: μένει, lexemes: [{lexeme: meno, surface: μέν, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: ει}], readings: {attic: μένει}}, {surface: ἡ, lexemes: [{lexeme: ho,
-              base: true}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: ἡ}}, {surface: δὲ, lexeme: de, readings: {attic: δὲ}}, {surface: μήτηρ, lexemes: [{lexeme: meter, base: true}, {lexeme: nom.sg}],
-          readings: {attic: μήτηρ}}, {surface: πορεύεται, lexemes: [{lexeme: poreuomai, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: πορεύεται}}]
+      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: πατὴρ, lexemes: [{lexeme: pater, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: nom.sg}], readings: {
+            attic: πᾰτὴρ}}, {surface: μένει, lexemes: [{lexeme: meno, surface: μέν, base: true, n: 3}, {lexeme: pres}, {lexeme: 3sg, surface: ει}], readings: {attic: μένει}}, {surface: ἡ, lexemes: [{lexeme: ho,
+              base: true}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: ἡ}}, {surface: δὲ, lexeme: de, readings: {attic: δὲ}}, {surface: μήτηρ, lexemes: [{lexeme: meter, base: true, n: 7, head: 8, rel: nsubj}, {lexeme: nom.sg}],
+          readings: {attic: μήτηρ}}, {surface: πορεύεται, lexemes: [{lexeme: poreuomai, base: true, n: 8}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: πορεύεται}}]
       reverse: ὁ πατὴρ μένει, ἡ δὲ μήτηρ πορεύεται
   translations:
     en: (The|My) father is staying, and (the|my) mother is going.
@@ -9910,9 +9910,9 @@ sentences:
     grc-Grek/polytonic:
       text: ὁ μὲν πατὴρ μένει, ἡ δὲ μήτηρ πορεύεται.
       tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: μὲν, lexeme: men, readings: {attic: μὲν}}, {surface: πατὴρ, lexemes: [
-            {lexeme: pater, base: true}, {lexeme: nom.sg}], readings: {attic: πᾰτὴρ}}, {surface: μένει, lexemes: [{lexeme: meno, surface: μέν, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: ει}], readings: {
+            {lexeme: pater, base: true, n: 3, head: 4, rel: nsubj}, {lexeme: nom.sg}], readings: {attic: πᾰτὴρ}}, {surface: μένει, lexemes: [{lexeme: meno, surface: μέν, base: true, n: 4}, {lexeme: pres}, {lexeme: 3sg, surface: ει}], readings: {
             attic: μένει}}, {surface: ἡ, lexemes: [{lexeme: ho, base: true}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: ἡ}}, {surface: δὲ, lexeme: de, readings: {attic: δὲ}}, {surface: μήτηρ, lexemes: [
-            {lexeme: meter, base: true}, {lexeme: nom.sg}], readings: {attic: μήτηρ}}, {surface: πορεύεται, lexemes: [{lexeme: poreuomai, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: πορεύεται}}]
+            {lexeme: meter, base: true, n: 8, head: 9, rel: nsubj}, {lexeme: nom.sg}], readings: {attic: μήτηρ}}, {surface: πορεύεται, lexemes: [{lexeme: poreuomai, base: true, n: 9}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: πορεύεται}}]
       reverse: ὁ μὲν πατὴρ μένει, ἡ δὲ μήτηρ πορεύεται
   translations:
     en: The father is staying, but the mother is going.
@@ -10399,7 +10399,7 @@ stories:
       forms:
         grc-Grek/polytonic:
           text: ἀλλ’ οὗτος μὲν οἴεταί τι εἰδέναι οὐκ εἰδώς,
-          tokens: [{surface: ἀλλ’, lexeme: alla, readings: {attic: ᾰ̓λλ’}}, {surface: οὗτος, lexemes: [{lexeme: houtos, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: οὗτος}}, {surface: μὲν, lexeme: men, readings: {attic: μὲν}}, {surface: οἴεταί, lexemes: [{lexeme: oiomai, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: οἴεταί}}, {surface: τι, lexemes: [{lexeme: tis.indef, base: true}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τῐ}}, {surface: εἰδέναι, lexemes: [{lexeme: oida, base: true}, {lexeme: inf}], readings: {attic: εἰδέναι}}, {surface: οὐκ, lexeme: ou, readings: {attic: οὐκ}}, {surface: εἰδώς, lexemes: [{lexeme: oida, base: true}, {lexeme: ptcp}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: εἰδώς}}]
+          tokens: [{surface: ἀλλ’, lexeme: alla, readings: {attic: ᾰ̓λλ’}}, {surface: οὗτος, lexemes: [{lexeme: houtos, base: true, n: 2, head: 4, rel: nsubj}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: οὗτος}}, {surface: μὲν, lexeme: men, readings: {attic: μὲν}}, {surface: οἴεταί, lexemes: [{lexeme: oiomai, base: true, n: 4}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: οἴεταί}}, {surface: τι, lexemes: [{lexeme: tis.indef, base: true, n: 5, head: 6, rel: obj}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τῐ}}, {surface: εἰδέναι, lexemes: [{lexeme: oida, base: true, n: 6}, {lexeme: inf}], readings: {attic: εἰδέναι}}, {surface: οὐκ, lexeme: ou, readings: {attic: οὐκ}}, {surface: εἰδώς, lexemes: [{lexeme: oida, base: true}, {lexeme: ptcp}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: εἰδώς}}]
       translations:
         en: he thinks he knows something when he does not,
   - line:

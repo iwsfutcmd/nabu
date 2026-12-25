@@ -797,15 +797,13 @@ sentences:
   forms:
     yue-Hant-HK/standard:
       text: 我哋七點三個字食晚飯。
-      tokens: [{surface: 我哋, lexemes: [{lexeme: 我, surface: 我, base: true}, {lexeme: pl, surface: 哋}], readings: {jyutping: ngo5 dei6}}, {surface: 七, lexeme: 七, readings: {jyutping: cat1}}, {surface: 點,
+      tokens: [{surface: 我哋, lexemes: [{lexeme: 我, surface: 我, base: true, n: 1, head: 8, rel: nsubj}, {lexeme: pl, surface: 哋}], readings: {jyutping: ngo5 dei6}}, {surface: 七, lexeme: 七, readings: {jyutping: cat1}}, {surface: 點,
           lexeme: 點, readings: {jyutping: dim2}}, {surface: 三, lexeme: 三, readings: {jyutping: saam1}}, {surface: 個, lexeme: 個, readings: {jyutping: go3}}, {surface: 字, lexeme: 字, readings: {jyutping: zi6}},
-        {surface: 食, lexeme: 食, readings: {jyutping: sik6}}, {surface: 晚飯, lexeme: 晚飯, readings: {jyutping: maan5 faan6}}]
+        {surface: 食, lexeme: 食, readings: {jyutping: sik6}, n: 8}, {surface: 晚飯, lexeme: 晚飯, readings: {jyutping: maan5 faan6}}]
       reverse: 我哋七點三個字食晚飯
     yue-Latn/jyutping:
       text: ngo5 dei6 cat1 dim2 saam1 go3 zi6 sik6 maan5 faan6.
-      tokens: [{surface: ngo5 dei6, lexemes: [{lexeme: 我, surface: 'ngo5 ', base: true}, {lexeme: pl, surface: dei6}], readings: {characters: 我哋}}, {surface: cat1, lexeme: 七, readings: {characters: 七}},
-        {surface: dim2, lexeme: 點, readings: {characters: 點}}, {surface: saam1, lexeme: 三, readings: {characters: 三}}, {surface: go3, lexeme: 個, readings: {characters: 個}}, {surface: zi6, lexeme: 字, readings: {
-            characters: 字}}, {surface: sik6, lexeme: 食, readings: {characters: 食}}, {surface: maan5 faan6, lexeme: 晚飯, readings: {characters: 晚飯}}]
+      tokens: [{surface: ngo5 dei6, lexemes: [{lexeme: 我, surface: 'ngo5 ', base: true, n: 1, head: 8, rel: nsubj}, {lexeme: pl, surface: dei6}], readings: {characters: 我哋}}, {surface: cat1, lexeme: 七, readings: {characters: 七}}, {surface: dim2, lexeme: 點, readings: {characters: 點}}, {surface: saam1, lexeme: 三, readings: {characters: 三}}, {surface: go3, lexeme: 個, readings: {characters: 個}}, {surface: zi6, lexeme: 字, readings: {characters: 字}}, {surface: sik6, lexeme: 食, n: 8, readings: {characters: 食}}, {surface: maan5 faan6, lexeme: 晚飯, readings: {characters: 晚飯}}]
       reverse: ngo5 dei6 cat1 dim2 saam1 go3 zi6 sik6 maan5 faan6
   translations:
     en: We (have|eat) dinner at (a quarter past seven|seven fifteen).
