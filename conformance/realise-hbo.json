@@ -18315,7 +18315,7 @@
           ]
         }
       },
-      "note": "אִשְׁתִּי (Gn 20:11): the suffixed stem before every suffix, not -ô alone (#584); its ת with dagesh lene as a segolate's (JM § 96Ab, 99). REVIEW."
+      "note": "אִשְׁתִּי (Gn 20:11): the suffixed stem before every suffix, not -ô alone (#584); its ת with dagesh lene as a segolate's (JM § 99c; Paradigm 19.19, p. 647)."
     },
     {
       "id": "realise/hbo/suffix/ishah-2ms",
@@ -18353,7 +18353,7 @@
           ]
         }
       },
-      "note": "אִשְׁתְּךָ (Gn 12:18): the same before -ḵā (#584; JM § 99). REVIEW."
+      "note": "אִשְׁתְּךָ (Gn 12:18): the same before -ḵā (#584; JM Paradigm 19.19, p. 647)."
     },
     {
       "id": "realise/hbo/suffix/devash-1cs",
@@ -18387,7 +18387,7 @@
           ]
         }
       },
-      "note": "דִּבְשִׁי (Song 5:1): a *qiṭl stem before every suffix (#584; JM § 96Ab). REVIEW."
+      "note": "דִּבְשִׁי (Song 5:1): a *qiṭl stem before every suffix (#584; JM § 96Ak, p. 275)."
     },
     {
       "id": "realise/hbo/apocope/hishqah",
@@ -18428,7 +18428,7 @@
           ]
         }
       },
-      "note": "וַיַּשְׁקְ (Gn 29:10): a hiphil's short form with its last two radicals a cluster (JM § 79i; #612). REVIEW."
+      "note": "וַיַּשְׁקְ (Gn 29:10): a hiphil's short form with its last two radicals a cluster (JM § 79i, p. 191; #612)."
     },
     {
       "id": "realise/hbo/iii-he/hishqah-impf-mp",
@@ -18465,7 +18465,122 @@
           ]
         }
       },
-      "note": "יַשְׁקוּ (Gn 29:2): a III-he hiphil's he gone before a vowel ending (JM § 79; #612). REVIEW."
+      "note": "יַשְׁקוּ (Gn 29:2): a III-he hiphil's he gone before a vowel ending (JM Paradigm 11, p. 633; #612)."
+    },
+    {
+      "id": "realise/hbo/iii-he/heelah-impf-ms",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:impf-3"
+          },
+          {
+            "lexeme": "lexeme:heelah",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:yiqtol"
+          },
+          {
+            "lexeme": "lexeme:ms.verb"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "יַ+עֲלֶ֫ה",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress",
+              "branch": "stress"
+            }
+          ]
+        }
+      },
+      "note": "יַעֲלֶה: a III-he hiphil with a guttural first radical, its hataf patah (JM Paradigm 4, p. 624, with Paradigm 11, p. 633; #612)."
+    },
+    {
+      "id": "realise/hbo/iii-he/heelah-wayy-mp",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:wayyiqtol"
+          },
+          {
+            "lexeme": "lexeme:impf-3"
+          },
+          {
+            "lexeme": "lexeme:heelah",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:mp.verb"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "וַ+יַּ+עֲל+וּ֫",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-wayyiqtol",
+              "branch": "double"
+            },
+            {
+              "rule": "rule:hbo-stress",
+              "branch": "stress"
+            }
+          ]
+        }
+      },
+      "note": "וַיַּעֲלוּ: the same before a vowel ending (JM Paradigms 4 and 11; #612)."
+    },
+    {
+      "id": "realise/hbo/iii-he/heelah-wayy-ms",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:wayyiqtol"
+          },
+          {
+            "lexeme": "lexeme:impf-3"
+          },
+          {
+            "lexeme": "lexeme:heelah",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:ms.verb"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "וַ+יַּ֫+עַל",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-wayyiqtol",
+              "branch": "double"
+            }
+          ]
+        }
+      },
+      "note": "וַיַּעַל: a III-he hiphil's short form with a guttural first radical, written as the qal's (JM § 79i, p. 191; #612)."
     }
   ]
 }
