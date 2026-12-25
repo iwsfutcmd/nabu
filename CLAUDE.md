@@ -604,8 +604,8 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
   spec format); `nabu gates unwrite`. Specs stay in the library. Marks and spacing between words are the profile's
   `writing` (`space`, `capitalise`, `joins`: `bound` for hbo's maqaf; REVIEW); an orthography with no `spell` takes a word only as the course writes it;
   a ruby layer with no `answer` is spelled in the orthography of its `lang`. A bound lexeme or rule whose every host is
-  closed-class is those lexemes' own; so is an atom an entry's `quirks` names (hbo's יהוה and נתן; the owner's call, never to
-  drop a count). A profile's `shapes` makes a letter's two shapes (ך, כ) one in reading atoms (ADR 0172, amended).
+  closed-class is those lexemes' own; so is an atom an entry's `quirks` names (hbo's יהוה and נתן; בן and שם share one; the owner's call, never to
+  drop a count). An ending that writes nothing (core `silent`) on words never without it (`cells`) has no gate. A profile's `shapes` makes a letter's two shapes (ך, כ) one in reading atoms (ADR 0172, amended).
 - Core: `gateSentences`, `makeGate`, `readyOf`, `learnedOf`, `openGates`, `gateCards`, `standingOf` (projections). The
   fold keeps `supplied`, `gates`, `gateSentences`, `suspended`; events carry `exercise.gate` and `outcome.gate`, so the
   fold reads no bundle. Settings: `GATE` (learner/gate-settings.ts, never from pacing.ts), `PACE[band].gateRetry`.

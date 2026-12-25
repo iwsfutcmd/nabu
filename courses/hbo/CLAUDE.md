@@ -99,11 +99,13 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lex
   second word over the whole scope a rule could have, not only its present condition. The suffix -î's elsewhere
   allomorph is -î as well, no atom of its own (הִנְנִי takes -nî). Not short though on one word (the owner,
   2026-12-22; ADR 0172's amendment): יהוה's qere and readings, its own by its entry's `quirks` (a word gets one
-  only by the owner's call; נתן's nun into the ת, `rule:hbo-assimilation|nun`, is the other: 2026-12-23), and ך = k (וַיֵּבְךְּ), one atom with כ = k by the profile's `shapes` (all five final forms).
+  only by the owner's call; נתן's nun into the ת, `rule:hbo-assimilation|nun`, is another: 2026-12-23; בֵּן and שֵׁם share `rule:hbo-short-tsere|suffix`: 2026-12-25), and ך = k (וַיֵּבְךְּ), one atom with כ = k by the profile's `shapes` (all five final forms).
   Second words v8 (#242, `llm:claude@hbo-second-words-v8`, gates `llm:claude@hbo-gates-v10`; specs in the library at
   nabu/notes/hbo/second-words-v8/): the article before עָ (הֶעָרִים; הָעָם was there), a verb's last ת into its ending (מַתִּי,
   gates כָּרַתִּי, כָּרַתָּ with new כָּרַת and בְּרִית), וַיֵּשְׁתְּ (cv04 had the unattested וַיִּשֶׁת). On main רָאִיתִי, בָּאתִי and אָמַרְתְּ are
   gates' new hosts: no lesson line may write them.
+  אֱלֹהִים takes `sg` where it is God (אֱלֹהֵי אַבְרָהָם too) and `pl` where it is gods (אֱלֹהִים אֲחֵרִים); מַיִם, שָׁמַיִם, פָּנִים and
+  רַחֲמִים have `cells: [{Number: Plur}]`, so their silent plural is no gate's (ADR 0172, amended 2026-12-25).
   Second words v9 (#242, `llm:claude@hbo-second-words-v9`; library: nabu/notes/hbo/second-words-v9/): the same letter
   written once (`rule:hbo-ending-once`, split from נתן's nun) on כָּרַתָּ (main) and נָתַנּוּ (closed-first) beside מַתִּי.
 

@@ -149,7 +149,8 @@ lexeme's atom, gated with it. So is a rule whose every host in the course is one
 only (chg's fleeting n, which only ul, bu, män and sän have; su's fleeting y): no learner carries it to a word never
 seen with it, so it is gated as those lexemes' own (anywhere, in a sentence never seen), and set aside where its one
 host is open-class, with the open-class lexemes. (Amended 2026-12-22, Proposed: so is an atom that a word's entry states
-as its own, `quirks`, a reading's too: ADR 0172's amendment.)
+as its own, `quirks`, a reading's too: ADR 0172's amendment. Amended 2026-12-25, Proposed: or that each of its words'
+entries states; and an ending that writes nothing, on words that never stand without it, has no gate.)
 
 A bound lexeme (an affix, or a word of its own that merges onto another: chg's copula) is used productively, so its
 gate is a rule's: on a **new host**, a word it merges onto that the learner has never seen with it (the owner,

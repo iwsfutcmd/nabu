@@ -1625,6 +1625,166 @@
     }
    },
    "note": "an allomorph chosen by sound alone names no pattern"
+  },
+  {
+   "id": "atoms/silent",
+   "op": "atoms",
+   "args": {
+    "language": {
+     "id": "zz",
+     "license": "CC0-1.0",
+     "provenance": {
+      "author": "llm:claude@atoms-fixture",
+      "status": "draft"
+     },
+     "dimensions": {
+      "NOUN": [
+       "Number"
+      ]
+     },
+     "features": {
+      "Number": [
+       "Plur",
+       "Sing"
+      ]
+     },
+     "requires": {
+      "NOUN": [
+       "Number"
+      ]
+     },
+     "classes": [
+      {
+       "id": "plural-only",
+       "pos": "NOUN",
+       "gloss": {
+        "en": "nouns already plural"
+       }
+      }
+     ]
+    },
+    "lexicon": {
+     "language": "zz",
+     "license": "CC0-1.0",
+     "provenance": {
+      "author": "llm:claude@atoms-fixture",
+      "status": "draft"
+     },
+     "lexemes": [
+      {
+       "id": "lexeme:park",
+       "pos": "NOUN",
+       "form": "park"
+      },
+      {
+       "id": "lexeme:pl",
+       "realises": {
+        "Number": "Plur"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "NOUN"
+        ],
+        "lacks": [
+         "Number"
+        ]
+       },
+       "allomorphs": [
+        {
+         "form": "",
+         "after": {
+          "class": "plural-only"
+         }
+        },
+        {
+         "form": "s"
+        }
+       ]
+      },
+      {
+       "id": "lexeme:sg",
+       "realises": {
+        "Number": "Sing"
+       },
+       "on": {
+        "at": "after",
+        "pos": [
+         "NOUN"
+        ],
+        "lacks": [
+         "Number"
+        ]
+       },
+       "allomorphs": [
+        {
+         "none": true,
+         "after": {
+          "class": "plural-only"
+         }
+        },
+        {
+         "form": ""
+        }
+       ]
+      },
+      {
+       "id": "lexeme:tangs",
+       "pos": "NOUN",
+       "classes": [
+        "plural-only"
+       ],
+       "form": "tangs"
+      }
+     ]
+    }
+   },
+   "expected": {
+    "allomorphs": [
+     {
+      "lexeme": "lexeme:pl",
+      "atoms": [
+       "lexeme:pl|after.class=plural-only",
+       "lexeme:pl|else"
+      ],
+      "ranges": {
+       "lexeme:pl|after.class=plural-only": [
+        "after.class=plural-only"
+       ],
+       "lexeme:pl|else": [
+        "else"
+       ]
+      },
+      "patterns": {},
+      "silent": [
+       "lexeme:pl|after.class=plural-only"
+      ]
+     },
+     {
+      "lexeme": "lexeme:sg",
+      "atoms": [
+       "lexeme:sg|after.class=plural-only",
+       "lexeme:sg|else"
+      ],
+      "ranges": {
+       "lexeme:sg|after.class=plural-only": [
+        "after.class=plural-only"
+       ],
+       "lexeme:sg|else": [
+        "else"
+       ]
+      },
+      "gaps": [
+       "lexeme:sg|after.class=plural-only"
+      ],
+      "silent": [
+       "lexeme:sg|else"
+      ]
+     }
+    ],
+    "rules": []
+   },
+   "note": "an allomorph that writes nothing is named apart (`silent`), as a gap is (`gaps`): what writes nothing is not what cannot be written"
   }
  ]
 }

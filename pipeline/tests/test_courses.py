@@ -94,14 +94,6 @@ EXPECTED_WARNINGS = {
         # gate target (#359).
         ("track.closed-untaught", "closed-first never introduces the closed lexeme lexeme:def"),
     },
-    "hbo": {
-        # What the language gives no word for (#242): a noun that is plural of itself is never
-        # met without its plural, so no word is left for a gate; and two nouns alone (ben, shem)
-        # shorten to a shewa before a suffix, both in the lessons and stories throughout.
-        ("gate.missing", "lexeme:pl|after.class=plural-only (main)"),
-        ("gate.missing", "rule:hbo-short-tsere|suffix (closed-first)"),
-        ("gate.missing", "rule:hbo-short-tsere|suffix (main)"),
-    },
 }
 TOOLS = {
     "fa": ["hazm", "icu"],

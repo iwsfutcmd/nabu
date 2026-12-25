@@ -308,6 +308,7 @@ lexemes:
   notes: {en: 'With suffixes בְּנִי bənî ''my son'', בִּנְךָ binḵā ''your son''; plural בָּנִים bānîm ''sons, children''.'}
   form: בֵן
   classes: [construct-same, short-tsere]
+  quirks: ['rule:hbo-short-tsere|suffix']  # of ben and shem alone (the owner, 2026-12-25, #242)
   forms:
   - {feats: {Number: Plur}, spelled: {hbo-Hebr/tiberian: [בָנֶי, בָּנֶי]}, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # JM § 98, no. 4 (p. 292): the plural בָּנִים, irregular (REVIEW)
   - {feats: {Number: Plur}, form: בָנִים, status: listed, statement: {author: 'llm:claude@provisional', status: draft}}  # REVIEW (closed-first track)
@@ -494,6 +495,7 @@ lexemes:
   gloss: {en: God; gods}
   notes: {en: 'Plural in form (-îm), but as the name of Israel''s God it takes singular verbs: וַיֹּאמֶר אֱלֹהִים ''and God said''.'}
   form: אֱלֹהִים
+  cells: [{Number: Sing}, {Number: Plur}]  # REVIEW: God, and gods; no dual
   classes: [alef-quiescent, plural-only]
   allomorphs:
   - {spelled: {hbo-Hebr/tiberian: [אֱלֹהֶי, אֱלֹהֵי, אלֹהַיִ, אֱלֹהַיִ]}}
@@ -1185,6 +1187,7 @@ lexemes:
   notes: {en: 'Always plural in form: "מַיִם" máyim, ''water''.'}
   image: {file: ../../courses/images/water.svg, license: CC0-1.0, provenance: {author: 'llm:claude@e7d707f749db', status: draft}, source: Drawn for Nabu (courses/images)}
   form: "מַ\u05ABיִם"
+  cells: [{Number: Plur}]  # REVIEW: only a plural
 - id: lexeme:meat
   pos: NOUN
   gloss: {en: 'a little, a few'}
@@ -1448,6 +1451,7 @@ lexemes:
   gloss: {en: 'face; front, surface'}
   notes: {en: 'Always plural in form. Before another noun it is פְּנֵי pənê, ''the face of'': עַל־פְּנֵי הַמָּיִם.'}
   form: פָנִים
+  cells: [{Number: Plur}]  # REVIEW: only a plural
 - id: lexeme:par
   pos: PART
   label: PAR
@@ -1637,6 +1641,7 @@ lexemes:
   classes: [plural-only]
   gloss: {en: 'compassion, mercy'}
   form: רַחֲמִים
+  cells: [{Number: Plur}]  # REVIEW: only a plural
 - id: lexeme:raq
   pos: ADV
   gloss: {en: 'only; but'}
@@ -1941,6 +1946,7 @@ lexemes:
   notes: {en: 'Always plural in form: "הַשָּׁמַיִם" haššāmáyim, ''the heavens'', also ''the sky''.'}
   image: {file: ../../courses/images/sky.svg, license: CC0-1.0, provenance: {author: 'llm:claude@sky-2026-12-15', status: draft}, source: Drawn for Nabu (courses/images)}
   form: "שָׁמַ\u05ABיִם"
+  cells: [{Number: Plur}]  # REVIEW: only a plural
 - id: lexeme:shatah
   gloss: {en: to drink}
   lexemes: [lexeme:√שׁתה, lexeme:קל]
@@ -1963,6 +1969,7 @@ lexemes:
   image: {file: ../../courses/images/name-tag.svg, license: CC0-1.0, provenance: {author: 'llm:claude@949422768931', status: draft}, source: Drawn for Nabu (courses/images)}
   form: שֵׁם
   classes: [construct-same, short-tsere]
+  quirks: ['rule:hbo-short-tsere|suffix']  # of ben and shem alone (the owner, 2026-12-25, #242)
   allomorphs:
   - {spelled: {hbo-Hebr/tiberian: [שְׁמ, שְׁמֶ, שְּׁמֶ, שְׁמִ]}}
 - id: lexeme:sheqer
