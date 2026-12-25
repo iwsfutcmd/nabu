@@ -383,7 +383,7 @@ classes:
 - {id: gentilic, pos: NOUN, notes: {en: 'A gentilic in -î (עִבְרִי, מִצְרִי, פְּלִשְׁתִּי): its feminine -iyyâ, the yod doubled (עִבְרִיָּה); its plural -îm, the -î contracted with it (עִבְרִים, פְּלִשְׁתִּים), -iyyîm free beside it (הָעִבְרִיִּים, Ex 3:18: 1 of 18 in the Codex, פְּלִשְׁתִּיִּים 2 of about 250; JM § 88Mg).'}}
 - {id: fem-et, pos: ADJ, notes: {en: 'An adjective whose feminine singular is -eṯ, not -â (אַחֶ֫רֶת: JM § 89): its last syllable a segolate (rule:hbo-segolate): stated per adjective.'}}
 - {id: virtual-doubling, pos: ADJ, notes: {en: 'An adjective whose guttural was doubled of old (אַחֵר < *ʾaḥḥir): its patah reduces two syllables before the stress (אֲחֵרִים, אֲחֵרוֹת): stated per adjective.'}}
-- {id: apocope-ee, pos: VERB, notes: {en: 'A III-he verb whose short form is not segholised, its prefix with ē and its last two radicals a cluster (וַיֵּבְךְּ, וַיֵּשְׁתְּ: JM § 79i, p. 191); the second radical cannot say which (וַיִּרֶב): stated per verb.'}}
+- {id: apocope-ee, pos: VERB, notes: {en: 'A III-he verb whose short form is not segholised, its prefix with ē (a in the hiphil: וַיַּשְׁקְ) and its last two radicals a cluster (וַיֵּבְךְּ, וַיֵּשְׁתְּ: JM § 79i, p. 191); the second radical cannot say which (וַיִּרֶב): stated per verb.'}}
 - {id: alef-e, pos: VERB, notes: {en: 'REVIEW: a I-alef verb whose imperfect is that of a I-guttural, not of the quiescent alef: יֶאֱהַב, וַיֶּאֱהַב, יֶאֱהָבַנִי (Pr 3:12, Gn 29:18, 29:32), its 1cs as אֹמַר''s (וָאֹהַב, Mal 1:2; JM § 73a, 68): stated per verb.'}}
 - {id: pause-a, pos: VERB, notes: {en: 'REVIEW: a I-alef verb whose imperfect keeps a in pause (וַיֹּאמַר: JM § 73d): stated per verb.'}}
 - {id: pause-keeps, pos: NOUN, notes: {en: 'REVIEW: a segolate whose segol stays in pause (מֶ֫לֶךְ: JM § 32c; the Codex has מֶלֶךְ in pause 29 times, מָלֶךְ never): stated per noun.'}}
@@ -654,6 +654,8 @@ stems:
 - {id: impf, feats: {Mood: 'Ind,Jus,Opt'}, form: hiphil, class: hollow, template: "ـ\u05B81\u05B4י3"}  # יָמִית
 - {id: impf, feats: {Mood: 'Ind,Jus,Opt'}, form: hiphil, class: i-yod, template: "ـו\u05B92\u05B4י3"}  # יוֹשִׁיעַ
 - {id: impf, feats: {Mood: 'Ind,Jus,Opt'}, form: hiphil, class: iii-he, template: "ـ\u05B71\u05B02\u05B6ה"}  # יַנְחֶה
+- {id: impf-v, feats: {Mood: 'Ind,Jus,Opt'}, form: hiphil, class: iii-he, template: "ـ\u05B71\u05B02"}  # יַשְׁקוּ (Gn 29:2): the he gone before a vowel ending, as the imperative's (JM § 79). REVIEW
+- {id: impf-v, feats: {Mood: 'Ind,Jus,Opt'}, form: hiphil, class: iii-he, radical: 1, in: "{G}", template: "ـ\u05B71\u05B22"}  # וַיַּעֲלוּ: a guttural first radical, hataf patah (JM § 68, 79). REVIEW
 - {id: impf-s, feats: {Aspect: Imp, Mood: 'Ind,Jus,Opt'}, lacks: [Tense], form: hiphil, class: iii-he, template: "ـ\u05B71\u05B02"}  # יַנְחֵנִי, וַתַּשְׁקֵהוּ: the he gone before the suffix (JM § 79)
 - {id: impf-s, feats: {Tense: Past}, form: hiphil, class: iii-he, template: "ـ\u05B71\u05B02"}  # the same after the wayyiqtol's vav
 - {id: impf-s, feats: {Aspect: Imp, Mood: 'Ind,Jus,Opt'}, lacks: [Tense], form: hiphil, template: "ـ\u05B71\u05B02\u05B4י3"}  # יַרְבִּיצֵנִי: the hiphil's long î before a suffix, the jussive's and wayyiqtol's too (JM § 54c, 61)
@@ -667,6 +669,7 @@ stems:
 - {id: wayy, feats: {Tense: Past}, form: hiphil, template: "ـ\u05B71\u05B02\u05B53"}  # וַיַּבְדֵּל, וַיַּסְתֵּר: the short form (JM § 54c)
 - {id: wayy, feats: {Tense: Past}, form: hiphil, class: i-nun, template: "ـ\u05B72\u05B5\u05BC3"}  # וַיַּגֵּד
 - {id: wayy, feats: {Tense: Past}, form: hiphil, class: i-yod, template: "ـ\u05B9\u05AB2\u05B63"}  # וַתֹּרֶד (JM § 75)
+- {id: wayy, feats: {Tense: Past}, form: hiphil, class: apocope-ee, template: "ـ\u05B71\u05B02"}  # וַיַּשְׁקְ (Gn 29:10): not segholised, its last two radicals a cluster, as the qal's (JM § 79i); a in the prefix, the hiphil's. REVIEW
 - {id: wayy, feats: {Tense: Past}, form: hiphil, class: hollow, template: "ـ\u05B8\u05AB1\u05B63"}  # וַיָּשֶׁב
 - {id: impv, feats: {Mood: Imp}, form: hiphil, template: "ה\u05B71\u05B02\u05B53"}  # הַבְדֵּל
 - {id: impv, feats: {Mood: Imp}, form: hiphil, class: i-nun, template: "ה\u05B72\u05B5\u05BC3"}  # הַגֵּד
