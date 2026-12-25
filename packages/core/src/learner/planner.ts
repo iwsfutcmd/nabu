@@ -408,7 +408,7 @@ export const plan = (course: CourseView, state: LearnerState, request: SessionRe
   const { now } = options;
   const orthography = course.orthography;
   if (request.mode === "placement") {
-    const placement = placementTest(course, options.seed, exclude);
+    const placement = placementTest(course, options.seed, exclude, state);
     const all = placement.test.blocks.flatMap((b) => [...b.exercises, ...b.steps.map((s) => s.exercise)]);
     const predictions: Record<string, number> = Object.fromEntries(all.map((ex) => [ex.id, predictExercise(state, ex, orthography, now)]));
     const exercises = runTest(placement.test, new Map()).next;

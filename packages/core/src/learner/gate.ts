@@ -123,13 +123,38 @@ type Direction = "production" | "understanding";
  * to, by its id, keyed `target direction`.
  */
 const matching = (index: GateIndex, state: LearnerState, shownOn: ShownOn): ReadonlyMap<string, ReadonlySet<string>> => {
-  const edges = new Map<string, string[]>();
+  const { slots, edges } = poolGraph(index, state, shownOn);
+  const owner = maximum(slots, (slot) => (edges.get(slot) ?? []).map((e) => e.id));
+  const out = new Map<string, Set<string>>();
+  for (const [id, slot] of owner) {
+    const key = slots[slot] as string;
+    out.set(key, (out.get(key) ?? new Set()).add(id));
+  }
+  return out;
+};
+
+/** A gate sentence that can still test a slot's target in its direction, on the word it tests it on. */
+interface PoolEdge {
+  readonly id: string;
+  readonly target: string;
+  readonly direction: Direction;
+  readonly host: LexemeId | undefined;
+}
+
+/** What is left to pass (a slot a pass, `target direction`), and the sentences that can still test each (`fresh`). */
+interface PoolGraph {
+  readonly slots: readonly string[];
+  readonly edges: ReadonlyMap<string, readonly PoolEdge[]>;
+}
+
+const poolGraph = (index: GateIndex, state: LearnerState, shownOn: ShownOn): PoolGraph => {
+  const edges = new Map<string, PoolEdge[]>();
   for (const { sentence } of index.pool) {
     for (const test of sentence.tests ?? []) {
       for (const direction of ["production", "understanding"] as const) {
         if (!fresh(state, sentence, test, direction, shownOn)) continue;
         const key = `${test.target} ${direction}`;
-        edges.set(key, [...(edges.get(key) ?? []), sentence.id]);
+        edges.set(key, [...(edges.get(key) ?? []), { id: sentence.id, target: test.target, direction, host: test.host }]);
       }
     }
   }
@@ -139,9 +164,15 @@ const matching = (index: GateIndex, state: LearnerState, shownOn: ShownOn): Read
       const left = GATE.passes - (state.gates[target]?.[direction].length ?? 0);
       for (let k = 0; k < left; k++) slots.push(`${target} ${direction}`);
     }
-  const owner = new Map<string, number>();
+  return { slots, edges };
+};
+
+/** A maximum matching of slots to sentences (augmenting paths, in the slots' order), from the pairs `kept`: sentence id → slot. */
+const maximum = (slots: readonly string[], idsOf: (slot: string) => readonly string[], kept: ReadonlyMap<string, number> = new Map()): ReadonlyMap<string, number> => {
+  const owner = new Map(kept);
+  const matched = new Set(owner.values());
   const augment = (slot: number, visited: Set<string>): boolean => {
-    for (const id of edges.get(slots[slot] as string) ?? []) {
+    for (const id of idsOf(slots[slot] as string)) {
       if (visited.has(id)) continue;
       visited.add(id);
       const other = owner.get(id);
@@ -152,13 +183,76 @@ const matching = (index: GateIndex, state: LearnerState, shownOn: ShownOn): Read
     }
     return false;
   };
-  for (let slot = 0; slot < slots.length; slot++) augment(slot, new Set());
-  const out = new Map<string, Set<string>>();
-  for (const [id, slot] of owner) {
-    const key = slots[slot] as string;
-    out.set(key, (out.get(key) ?? new Set()).add(id));
-  }
-  return out;
+  for (let slot = 0; slot < slots.length; slot++) if (!matched.has(slot)) augment(slot, new Set());
+  return owner;
+};
+
+/**
+ * The pool as a placement test draws on it (ADR 0185, amended 2026-12-23): the gate sentences taken for the test so
+ * far, and a matching that still gives every slot the pool could serve before the test a sentence, however the taken
+ * ones are answered.
+ */
+export interface GateReserve {
+  readonly graph: PoolGraph;
+  /** What each sentence can still test in each direction (`id direction`): its tests new to the learner. */
+  readonly tests: ReadonlyMap<string, readonly BundleGateTest[]>;
+  /** The sentences taken, each with the direction it is asked in. */
+  readonly taken: ReadonlyMap<string, Direction>;
+  /** Words the taken sentences show each target on (`target host`), with the sentences that do. */
+  readonly shown: ReadonlyMap<string, ReadonlySet<string>>;
+  readonly owner: ReadonlyMap<string, number>;
+}
+
+export const gateReserve = (course: CourseView, state: LearnerState): GateReserve => {
+  const index = gateIndex(course);
+  const shownOn = shownOnOf(index, state);
+  const graph = poolGraph(index, state, shownOn);
+  const tests = new Map(
+    index.pool.flatMap(({ sentence }) =>
+      (["production", "understanding"] as const).map((direction) => [`${sentence.id} ${direction}`, (sentence.tests ?? []).filter((t) => fresh(state, sentence, t, direction, shownOn))] as const),
+    ),
+  );
+  return { graph, tests, taken: new Map(), shown: new Map(), owner: maximum(graph.slots, (slot) => (graph.edges.get(slot) ?? []).map((e) => e.id)) };
+};
+
+/**
+ * Whether a sentence can serve a slot beside those taken: a taken one only in the direction it is asked in (passed, it
+ * is used up; missed, it may come back there), and never on a word another taken one shows the target on.
+ */
+const serves = (reserve: Pick<GateReserve, "taken" | "shown">, e: PoolEdge): boolean => {
+  const asked = reserve.taken.get(e.id);
+  if (asked !== undefined && asked !== e.direction) return false;
+  const by = e.host === undefined ? undefined : reserve.shown.get(`${e.target} ${e.host}`);
+  return by === undefined || [...by].every((id) => id === e.id);
+};
+
+/** What a placement test may ask of a gate sentence in a direction: its tests new to the learner, on a word no sentence taken shows with the target. */
+export const untaken = (reserve: GateReserve, sentence: BundleSentence, direction: Direction): readonly BundleGateTest[] =>
+  (reserve.tests.get(`${sentence.id} ${direction}`) ?? []).filter((t) => t.host === undefined || !reserve.shown.has(`${t.target} ${t.host}`));
+
+/**
+ * The reserve with a gate sentence taken in a direction; undefined where that could leave a target without a sentence
+ * the pool could still give it. Right, the card fills the slot the matching gives its sentence; wrong, the sentence may
+ * come back for it: so while the matching stays as large, no answer strands a target.
+ */
+export const takeGate = (reserve: GateReserve, sentence: BundleSentence, direction: Direction): GateReserve | undefined => {
+  const taken = new Map(reserve.taken).set(sentence.id, direction);
+  const shown = new Map(reserve.shown);
+  for (const { atom, host } of sentence.atoms ?? []) shown.set(`${atom} ${host}`, new Set(shown.get(`${atom} ${host}`)).add(sentence.id));
+  const { slots, edges } = reserve.graph;
+  const lists = new Map<string, readonly string[]>();
+  const idsOf = (slot: string): readonly string[] => {
+    const known = lists.get(slot);
+    if (known !== undefined) return known;
+    const ids = (edges.get(slot) ?? []).flatMap((e) => (serves({ taken, shown }, e) ? [e.id] : []));
+    lists.set(slot, ids);
+    return ids;
+  };
+  // Only the sentence's own pair, and those of the targets it shows, can have broken.
+  const touched = new Set((sentence.atoms ?? []).flatMap(({ atom }) => [`${atom} production`, `${atom} understanding`]));
+  const kept = new Map([...reserve.owner].filter(([id, slot]) => (id !== sentence.id && !touched.has(slots[slot] as string)) || idsOf(slots[slot] as string).includes(id)));
+  const owner = maximum(slots, idsOf, kept);
+  return owner.size < reserve.owner.size ? undefined : { ...reserve, taken, shown, owner };
 };
 
 /** Words a gate has shown each target on (`target host`), with the gate sentences that showed them. */

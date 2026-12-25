@@ -163,7 +163,7 @@ describe.each(POOLS)("a learner of $label who follows the app", ({ id, orthograp
     // Only a pass uses a sentence up (§4): a missed understanding gate's sentence is shown but never answered, so it
     // may come back for understanding; a passed one is answered.
     for (const e of log) {
-      if (e.type !== "answer_submitted" || e.exercise.gate === undefined || e.exercise.gate.placement === true) continue;
+      if (e.type !== "answer_submitted" || e.exercise.gate === undefined) continue;
       const record = state.gateSentences[e.exercise.item];
       expect(record?.tried, e.exercise.item).toBeDefined();
       if (e.exercise.gate.direction === "understanding") expect(record?.shown).toBeDefined();
@@ -202,10 +202,10 @@ describe.each(POOLS.filter((p) => p.kind === "closed-first"))("a learner placed 
       log.push(e);
       if (e.type === "session_completed" && e.mode === "placement") placed = new Set(placedParts(course, e.placed ?? []));
     };
-    // A gate a session offered (its sentence tried; a placement probe leaves none) on a placed target.
+    // A gate a session offered on a placed target: its sentence tried since the placement, which the walk takes before its first day.
     const pool = gateIndex(course).pool;
     const tested = (state: LearnerState): readonly string[] =>
-      pool.flatMap(({ sentence }) => (state.gateSentences[sentence.id]?.tried === undefined ? [] : (sentence.tests ?? []).map((t) => t.target))).filter((t) => placed.has(targetLexeme(t) ?? t));
+      pool.flatMap(({ sentence }) => ((state.gateSentences[sentence.id]?.tried ?? "") < "2026-01-01" ? [] : (sentence.tests ?? []).map((t) => t.target))).filter((t) => placed.has(targetLexeme(t) ?? t));
     const r = simulate(id, orthography, 41, 1.3, onEvent, { days: PLACED_HORIZON, gates: true, placed: Math.floor(units / 2), until: (state) => tested(state).length > 0, ...(track === undefined ? {} : { track }) });
     const state = replay(log);
     const index = gateIndex(course);
