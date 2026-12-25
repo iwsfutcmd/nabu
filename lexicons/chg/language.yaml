@@ -170,6 +170,9 @@ rules:
 - id: 'rule:chg-fleeting-n'
   name: {en: "the stems of ul, bu, män and sän"}
   branches: {drop: {en: before an ending with n}, ng: {en: before the dative}, n: {en: elsewhere}}
+- id: 'rule:chg-fleeting-y'
+  name: {en: "the stem of su"}
+  branches: {drop: {en: at the end and before a consonant}, y: {en: before a vowel}}
 - id: 'rule:chg-fleeting-vowel'
   name: {en: "a word's last syllable before an ending"}
   branches: {drop: {en: before an ending that begins with a vowel}, stays: {en: elsewhere}}
@@ -178,6 +181,7 @@ rules:
   branches: {drop: {en: after a vowel}, y: {en: "after a vowel, in an ending that keeps a glide"}, stays: {en: after a consonant}}
 - id: 'rule:chg-stem'
   name: {en: a verb's stem inside a word}
+  branches: {ending: {en: before an ending}, bare: {en: with no ending}}
 # What a learner is shown for a condition an allomorph is chosen by, as "after …" or "before …" (ADR 0173 §3a).
 # Drafted 2026-12-13, every one REVIEW.
 conditionNames:
@@ -354,5 +358,5 @@ phonology:
 - {id: 'rule:chg-linking-vowel', branch: stays, find: "\u016C", to: "U"}
 - {id: 'rule:chg-linking-vowel', branch: stays, find: "\u0102\u0329", to: "A\u0329"}  # (a rewrite moves no marks: each stays apart)
 - {id: 'rule:chg-linking-vowel', branch: stays, find: "\u0102", to: "A"}
-- {id: 'rule:chg-stem', find: "-+", to: "+"}  # a stem cited bare (al-, bar-) is written without its hyphen in a word
-- {id: 'rule:chg-stem', find: "-", at: end, to: ""}  # (the ezafe's and the article's hyphens stay: tārīḫ-i, al-qiṣṣa)
+- {id: 'rule:chg-stem', branch: ending, find: "-+", to: "+"}  # a stem cited bare (al-, bar-) is written without its hyphen in a word
+- {id: 'rule:chg-stem', branch: bare, find: "-", at: end, to: ""}  # (the ezafe's and the article's hyphens stay: tārīḫ-i, al-qiṣṣa)
