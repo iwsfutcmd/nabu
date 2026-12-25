@@ -124,16 +124,8 @@ EXPECTED_WARNINGS = {
         ("gate.missing", "lexeme:pl|after.class=plural-ot (closed-first)"),
         ("gate.missing", "lexeme:sfx-1cp|else (closed-first)"),
         ("gate.missing", "lexeme:sfx-1cs|form=נִ֤י (closed-first)"),
-        (
-            "gate.missing",
-            "lexeme:sfx-2fs|after.class=construct-i;after.feats.Number=Sing (closed-first)",
-        ),
         ("gate.missing", "lexeme:sfx-2fs|else (closed-first)"),
         ("gate.missing", "lexeme:sfx-2fs|else (main)"),
-        (
-            "gate.missing",
-            "lexeme:sfx-2ms|after.class=construct-i;after.feats.Number=Sing (closed-first)",
-        ),
         ("gate.missing", "lexeme:sfx-2ms|else (closed-first)"),
         # Nouns in -eh with -hem (#512): no other noun of the course hosts it yet (#242).
         ("gate.missing", "lexeme:sfx-3mp|after.endsIn={L}{SEG}ה;after.pos=NOUN (closed-first)"),
@@ -141,10 +133,6 @@ EXPECTED_WARNINGS = {
         ("gate.missing", "rule:hbo-iii-he-noun|apparent-plural (closed-first)"),
         ("gate.missing", "rule:hbo-iii-he-noun|apparent-plural (main)"),
         ("gate.missing", "lexeme:sfx-3mp|else (closed-first)"),
-        (
-            "gate.missing",
-            "lexeme:sfx-3ms|after.class=construct-i;after.feats.Number=Sing (closed-first)",
-        ),
         ("gate.missing", "lexeme:sfx-3ms|after.endsIn={L}{FULL}י (closed-first)"),
         ("gate.missing", "lexeme:sfx-3ms|after.endsIn={L}{FULL}י (main)"),
         ("gate.missing", "lexeme:sfx-3ms|form=ה֤וּ (closed-first)"),
