@@ -567,7 +567,8 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
   `phrase` (`agrees`, `as`, `marks`, `marksOnly`, `brings`, `drop`, `unmarked`, `opens`). Never a phrase rule beside `on`.
   A head's lexeme taken away for what it marks keeps asking its other values (apc perf-3ms: Aspect=Perf beside the person).
   Heads not stated are found by `findHeads` (`nabu heads <course>`); unsettled ones are stated on tokens. A
-  word two verbs could take is its own clause's (`clause`, #472; the other told as `across`). Never guess a head in Python. A sentence's `reverse` must take every phrase variant (`grading.variant-missing`): `nabu variants
+  word two verbs could take is its own clause's (`clause`, #472; the other told as `across`). Never guess a head in
+  Python. A sentence's `reverse` must take every phrase variant (`grading.variant-missing`): `nabu variants
   <course> --write`, never by hand. A role's `clause` (conjunctions joining clauses; `clausesOf`) and `binding`
   (`reflexive`) bound where `swapsAt` looks for a pronoun a subject swap would bind (ADR 0171, 2026-12-17).
   A `postpositive` lexeme (grc μέν, δέ) leans on the word before it: a variant never leaves that word out.
