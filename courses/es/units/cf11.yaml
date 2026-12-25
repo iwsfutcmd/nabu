@@ -451,7 +451,9 @@ sentences:
       text: Él viaja aunque no tiene dinero.
       tokens: [{surface: Él, lexeme: él}, {surface: viaja, lexemes: [{lexeme: viajar, surface: viaj, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: a}]}, {surface: aunque, lexeme: aunque}, {surface: 'no',
           lexeme: 'no'}, {surface: tiene, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dinero, lexemes: [{lexeme: dinero, base: true}, {lexeme: sg}]}]
-      reverse: Él viaja aunque no tiene dinero
+      reverse: |-
+        Él viaja aunque no tiene dinero
+        viaja aunque no tiene dinero
   translations:
     en: He travels even though he (doesn't|does not) have money.
   provenance:
@@ -548,7 +550,9 @@ sentences:
       text: Él estudia porque quiere viajar.
       tokens: [{surface: Él, lexeme: él}, {surface: estudia, lexemes: [{lexeme: estudiar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: porque, lexeme: porque}, {surface: quiere, lexemes: [{lexeme: querer,
               base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: viajar, lexemes: [{lexeme: viajar, base: true}, {lexeme: inf}]}]
-      reverse: Él estudia porque quiere viajar
+      reverse: |-
+        Él estudia porque quiere viajar
+        estudia porque quiere viajar
   translations:
     en: He studies because he wants to travel.
   provenance:

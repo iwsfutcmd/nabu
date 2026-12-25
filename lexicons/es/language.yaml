@@ -112,6 +112,10 @@ phrase:
       - rel: xcomp
         pos: [AUX]
         semantic: group
+      # An object marks nothing on its verb, so the merge finds none; stated on its token where the verb's ending says no
+      # person and it would be taken for the subject (pero tenía un patio grande: the house had it). REVIEW (#472).
+      - rel: obj
+        pos: [VERB]
     realises: {Person: '3'}
     # REVIEW (#588; the owner, 2026-12-23): a singular noun needs a determiner, but for these classes. What determines
     # it: a determiner (but mucho, which only says how much: mucho café), or al and del, which hold the article. The rest that stand bare (de niño, en avión, tener
@@ -143,7 +147,14 @@ phrase:
       rel: cc
       at: before
       pos: [PRON]
+    # REVIEW (#472): pero joins clauses; y, o, ni and sino join words as often, and their place does not say which.
+    clause: {lacks: ['lexeme:ni', 'lexeme:o', 'lexeme:sino', 'lexeme:y']}
     notes: {en: 'A conjunction before a subject pronoun set against the subject before it is that pronoun''s (su padre construyó el bohío, y ella construyó una familia): left out, the pronoun would leave the second verb to the first subject, so it stays (core: never a word with words of its own). A departure from UD, which hangs it on the clause''s verb; stated on its token only where the subjects differ (#560). REVIEW.'}
+  # REVIEW (#472): a subordinator (porque, aunque, cuando, mientras, que, si) ends the clause it stands in; como (like) and
+  # que (than) stand before a noun compared. One opening the sentence leaves its clause and the next together.
+  SCONJ:
+    clause: {lacks: ['lexeme:como.like', 'lexeme:que.than']}
+    notes: {en: 'A subordinator ends the clause it stands in: in él sabe que ella está aquí each verb has its own subject.'}
   ADP:
     'on':
       rel: case

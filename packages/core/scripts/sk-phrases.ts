@@ -279,8 +279,9 @@ pronoun subject is found; a demonstrative, an adjective or a preposition is not 
 that needs one states it. A subject two verbs would take (*My ideme na vandrovku; poď, budeme traja*) is stated on its
 token in the source (\`n\`, \`head\`, \`rel\`), to the first verb; so is a particle's word (*ani ja*). Of two nominatives
 on either side of byť a name is described, the subject, else the first, and the other is said of it (*Marta je Poľka*;
-language.yaml \`predication\`, ADR 0190); two joined or compared stay unsettled. Each row is a
-course sentence's tokens.
+language.yaml \`predication\`, ADR 0190); two joined or compared stay unsettled. A word two verbs would take is the
+subject of its own clause's (language.yaml \`clause\`: what ale or a subordinator ends), and the search tells the other
+(\`across\`, #472). Each row is a course sentence's tokens.
 
 | sentence | the words | found | unsettled |
 |---|---|---|---|
@@ -292,6 +293,8 @@ const FOUND = [
   ["s.u02.9", "*marta,nom.sg *byť,pres,3sg *poľka,nom.sg", "two nominatives beside byť: the name is described"],
   ["name-after-byť", "*brat,nom.sg *byť,pres,3sg *rudo,nom.sg", "the name after the verb (Brat je Rudo): still the one described"],
   ["s.u18.3", "*liam,nom.sg *byť,pres,3sg než *samko,nom.sg", "one compared, after než: unsettled"],
+  ["s.cv04.73", "*mama,nom.sg *piť,pres,3sg *víno,acc.sg ale *otec,nom.sg *piť,pres,3sg *mlieko,acc.sg", "ale between two clauses: each verb its own subject (#472)"],
+  ["s.cv08.64", "*lucka,nom.sg *byť,pres,3sg doma lebo *pršať,pres,3sg", "lebo ends the first clause: Lucka is je's (#472)"],
 ] as const;
 for (const [id, spec, why] of FOUND) {
   const words = parsePhrase(spec);

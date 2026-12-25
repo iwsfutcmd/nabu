@@ -544,7 +544,9 @@ sentences:
       text: Yo trabajo aunque estoy mal.
       tokens: [{surface: Yo, lexeme: yo}, {surface: trabajo, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: aunque, lexeme: aunque}, {surface: estoy, lexemes: [{lexeme: estar,
               base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: mal, lexeme: mal}]
-      reverse: Yo trabajo aunque estoy mal
+      reverse: |-
+        Yo trabajo aunque estoy mal
+        trabajo aunque estoy mal
   translations:
     en: I('m working| am working| work) even though I('m not| am not) well.
   provenance:
@@ -558,7 +560,9 @@ sentences:
       text: Ella camina aunque llueve.
       tokens: [{surface: Ella, lexeme: ella}, {surface: camina, lexemes: [{lexeme: caminar, surface: camin, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: a}]}, {surface: aunque, lexeme: aunque}, {
           surface: llueve, lexemes: [{lexeme: llover, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
-      reverse: Ella camina aunque llueve
+      reverse: |-
+        Ella camina aunque llueve
+        camina aunque llueve
   translations:
     en: She walks even though it('s raining| is raining| rains).
   provenance:

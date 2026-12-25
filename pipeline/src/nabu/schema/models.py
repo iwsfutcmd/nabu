@@ -2343,7 +2343,7 @@ type Lack1 = Annotated[str, Field(pattern="^(lexeme:\\S+|[A-Z][A-Za-z0-9]*(\\[[a
 
 class Clause(BaseModel):
     """
-    A lexeme of it joins clauses (ADR 0171, amendment of 2026-12-17): the word it stands in, free or bound (chg ammā; -ke after a verb of saying), ends a clause and the next word begins another. `true`, or `lacks` (as `on.lacks`: a lexeme the word must not have, a feature the lexeme must not have) for those that join words, not clauses (chg wa). Read by core `clausesOf`; a language stating none has one clause a phrase.
+    A lexeme of it joins clauses (ADR 0171, amendment of 2026-12-17): the word it stands in, free or bound (chg ammā; -ke after a verb of saying), ends a clause and the next word begins another. `true`, or `lacks` (as `on.lacks`: a lexeme the word must not have, a feature the lexeme must not have) for those that join words, not clauses (chg wa). Read by core `clausesOf` (a swap's binding, and `findHeads`: a word two heads could take is its own clause's); a language stating none has one clause a phrase.
     """
 
     model_config = ConfigDict(
@@ -8012,7 +8012,7 @@ class PhraseRole(BaseModel):
     clause: Annotated[
         Literal[True] | Clause | None,
         Field(
-            description="A lexeme of it joins clauses (ADR 0171, amendment of 2026-12-17): the word it stands in, free or bound (chg ammā; -ke after a verb of saying), ends a clause and the next word begins another. `true`, or `lacks` (as `on.lacks`: a lexeme the word must not have, a feature the lexeme must not have) for those that join words, not clauses (chg wa). Read by core `clausesOf`; a language stating none has one clause a phrase."
+            description="A lexeme of it joins clauses (ADR 0171, amendment of 2026-12-17): the word it stands in, free or bound (chg ammā; -ke after a verb of saying), ends a clause and the next word begins another. `true`, or `lacks` (as `on.lacks`: a lexeme the word must not have, a feature the lexeme must not have) for those that join words, not clauses (chg wa). Read by core `clausesOf` (a swap's binding, and `findHeads`: a word two heads could take is its own clause's); a language stating none has one clause a phrase."
         ),
     ] = None
     binding: Annotated[

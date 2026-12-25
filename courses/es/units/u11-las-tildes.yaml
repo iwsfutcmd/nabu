@@ -692,7 +692,9 @@ sentences:
       text: Yo no como porque no tengo hambre.
       tokens: [{surface: Yo, lexeme: yo}, {surface: 'no', lexeme: 'no'}, {surface: como, lexemes: [{lexeme: comer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: porque, lexeme: porque}, {surface: 'no',
           lexeme: 'no'}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: hambre, lexemes: [{lexeme: hambre, base: true}, {lexeme: sg}]}]
-      reverse: Yo no como porque no tengo hambre
+      reverse: |-
+        Yo no como porque no tengo hambre
+        no como porque no tengo hambre
   translations:
     en: I('m not eating| am not eating| don't eat) because I('m not| am not) hungry.
   provenance:

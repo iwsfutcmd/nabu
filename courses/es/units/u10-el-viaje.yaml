@@ -668,7 +668,9 @@ sentences:
       text: Yo quiero ir, pero no puedo.
       tokens: [{surface: Yo, lexeme: yo}, {surface: quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: ir, lexemes: [{lexeme: ir, base: true}, {lexeme: inf}]}, {
           surface: pero, lexeme: pero}, {surface: 'no', lexeme: 'no'}, {surface: puedo, lexemes: [{lexeme: poder, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
-      reverse: Yo quiero ir, pero no puedo
+      reverse: |-
+        Yo quiero ir, pero no puedo
+        quiero ir, pero no puedo
   translations:
     en: I want to go, but I (can't|cannot).
   provenance:

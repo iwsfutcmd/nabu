@@ -5169,6 +5169,205 @@
    "note": "s.cf05.10: a pronoun after its verb, in a Cuban question."
   },
   {
+   "id": "find-heads/es/s.u10.49",
+   "op": "find-heads",
+   "args": {
+    "lang": "es",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:yo"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:querer",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ir",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:inf"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:pero"
+       }
+      ]
+     },
+     {
+      "n": 5,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:no"
+       }
+      ]
+     },
+     {
+      "n": 6,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:poder",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "found": [
+      {
+       "n": 1,
+       "head": 2,
+       "rel": "nsubj",
+       "across": [
+        {
+         "head": 6,
+         "rel": "nsubj"
+        }
+       ]
+      }
+     ],
+     "unsettled": []
+    }
+   },
+   "note": "s.u10.49: a subject two verbs could take: its own clause's (#472)."
+  },
+  {
+   "id": "find-heads/es/s.cf08.33",
+   "op": "find-heads",
+   "args": {
+    "lang": "es",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:él"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:saber",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:3sg"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:que"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ella"
+       }
+      ]
+     },
+     {
+      "n": 5,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:estar",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:3sg"
+       }
+      ]
+     },
+     {
+      "n": 6,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:aquí"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "found": [
+      {
+       "n": 1,
+       "head": 2,
+       "rel": "nsubj",
+       "across": [
+        {
+         "head": 5,
+         "rel": "nsubj"
+        }
+       ]
+      },
+      {
+       "n": 4,
+       "head": 5,
+       "rel": "nsubj",
+       "across": [
+        {
+         "head": 2,
+         "rel": "nsubj"
+        }
+       ]
+      }
+     ],
+     "unsettled": []
+    }
+   },
+   "note": "s.cf08.33: que begins a clause with a subject of its own (#472)."
+  },
+  {
    "id": "phrase-variants/es/yo-before",
    "op": "phrase-variants",
    "args": {
