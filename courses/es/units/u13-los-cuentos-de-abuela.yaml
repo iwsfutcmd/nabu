@@ -28,7 +28,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Cuando yo era joven, vivía en Matanzas.
-      tokens: [{surface: Cuando, lexeme: cuando}, {surface: yo, lexeme: yo}, {surface: era, lexemes: [{lexeme: ser, base: true, n: 3}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: joven, lexemes: [{lexeme: joven, base: true, n: 4, head: 3, rel: xcomp}, {lexeme: masc}, {lexeme: sg}]}, {surface: vivía, lexemes: [{lexeme: vivir, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: en, lexeme: en, n: 6, head: 7, rel: case}, {surface: Matanzas, lexeme: matanzas, n: 7}]
+      tokens: [{surface: Cuando, lexeme: cuando}, {surface: yo, lexeme: yo, n: 2, head: 3, rel: nsubj}, {surface: era, lexemes: [{lexeme: ser, base: true, n: 3}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: joven, lexemes: [{lexeme: joven, base: true, n: 4, head: 3, rel: xcomp}, {lexeme: masc}, {lexeme: sg}]}, {surface: vivía, lexemes: [{lexeme: vivir, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: en, lexeme: en, n: 6, head: 7, rel: case}, {surface: Matanzas, lexeme: matanzas, n: 7}]
       reverse: |-
         Cuando [yo] era joven [yo] vivía en Matanzas
         [Yo] vivía en Matanzas cuando [yo] era joven
@@ -114,7 +114,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: La gente bailaba y comía en el patio.
-      tokens: [{surface: La, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: gente, lexemes: [{lexeme: gente, base: true, n: 2}, {lexeme: sg}]}, {surface: bailaba, lexemes: [{lexeme: bailar, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: y, lexeme: y}, {surface: comía, lexemes: [{lexeme: comer, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: en, lexeme: en, n: 6, head: 8, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: patio, lexemes: [{lexeme: patio, base: true, n: 8}, {lexeme: sg}]}]
+      tokens: [{surface: La, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: gente, lexemes: [{lexeme: gente, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: sg}]}, {surface: bailaba, lexemes: [{lexeme: bailar, base: true, n: 3}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: y, lexeme: y}, {surface: comía, lexemes: [{lexeme: comer, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: en, lexeme: en, n: 6, head: 8, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: patio, lexemes: [{lexeme: patio, base: true, n: 8}, {lexeme: sg}]}]
       reverse: La gente bailaba y comía en el patio
   translations:
     en: '[The] people (danced|were dancing|used to dance|would dance) and (ate|were eating|used to eat|would eat) in the (yard|backyard|patio).'
@@ -134,7 +134,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Abuela Cachita era muy penosa y no bailaba mucho.
-      tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: Cachita, lexeme: cachita}, {surface: era, lexemes: [{lexeme: ser, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: muy, lexeme: muy}, {surface: penosa, lexemes: [{lexeme: penoso, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: 'no', lexeme: 'no'}, {surface: bailaba, lexemes: [{lexeme: bailar, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: mucho, lexeme: mucho.adv}]
+      tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true, n: 1, head: 3, rel: nsubj}, {lexeme: sg}]}, {surface: Cachita, lexeme: cachita}, {surface: era, lexemes: [{lexeme: ser, base: true, n: 3}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: muy, lexeme: muy}, {surface: penosa, lexemes: [{lexeme: penoso, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: 'no', lexeme: 'no'}, {surface: bailaba, lexemes: [{lexeme: bailar, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: mucho, lexeme: mucho.adv}]
       reverse: (Abuela Cachita|La abuela Cachita|Mi abuela Cachita) era muy (penosa|tímida) y no bailaba mucho
   translations:
     en: (Grandma|Grandmother|Abuela|My grandma|My grandmother) Cachita was (very|really|so) shy and (didn't|did not|wouldn't|would not) dance (much|a lot).
@@ -216,7 +216,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Tu abuelo era mecánico y trabajaba en Matanzas.
-      tokens: [{surface: Tu, lexemes: [{lexeme: tu, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true, n: 2}, {lexeme: sg}]}, {surface: era, lexemes: [{lexeme: ser, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: mecánico, lexemes: [{lexeme: mecánico, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: trabajaba, lexemes: [{lexeme: trabajar, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: en, lexeme: en, n: 7, head: 8, rel: case}, {surface: Matanzas, lexeme: matanzas, n: 8}]
+      tokens: [{surface: Tu, lexemes: [{lexeme: tu, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: sg}]}, {surface: era, lexemes: [{lexeme: ser, base: true, n: 3}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: mecánico, lexemes: [{lexeme: mecánico, base: true, n: 4, head: 3, rel: xcomp}, {lexeme: masc}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: trabajaba, lexemes: [{lexeme: trabajar, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: en, lexeme: en, n: 7, head: 8, rel: case}, {surface: Matanzas, lexeme: matanzas, n: 8}]
       reverse: Tu abuelo era mecánico y trabajaba en Matanzas
   translations:
     en: Your (grandfather|grandpa) was a mechanic and (worked|used to work|was working) in Matanzas.
@@ -846,7 +846,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Yo tenía diecinueve años y vivía en el campo, cerca de Matanzas.
-          tokens: [{surface: Yo, lexeme: yo}, {surface: tenía, lexemes: [{lexeme: tener, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: diecinueve, lexeme: diecinueve}, {surface: años, lexemes: [{lexeme: año, base: true}, {lexeme: pl}]}, {surface: y, lexeme: y}, {surface: vivía, lexemes: [{lexeme: vivir, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: en, lexeme: en, n: 7, head: 9, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true, n: 8, head: 9, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: campo, lexemes: [{lexeme: campo, base: true, n: 9}, {lexeme: sg}]}, {surface: cerca, lexeme: cerca}, {surface: de, lexeme: de, n: 11, head: 12, rel: case}, {surface: Matanzas, lexeme: matanzas, n: 12}]
+          tokens: [{surface: Yo, lexeme: yo, n: 1, head: 2, rel: nsubj}, {surface: tenía, lexemes: [{lexeme: tener, base: true, n: 2}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: diecinueve, lexeme: diecinueve}, {surface: años, lexemes: [{lexeme: año, base: true}, {lexeme: pl}]}, {surface: y, lexeme: y}, {surface: vivía, lexemes: [{lexeme: vivir, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: en, lexeme: en, n: 7, head: 9, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true, n: 8, head: 9, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: campo, lexemes: [{lexeme: campo, base: true, n: 9}, {lexeme: sg}]}, {surface: cerca, lexeme: cerca}, {surface: de, lexeme: de, n: 11, head: 12, rel: case}, {surface: Matanzas, lexeme: matanzas, n: 12}]
       translations:
         en: I was nineteen and lived in the country, near Matanzas.
   - line:
@@ -875,7 +875,7 @@ stories:
       forms:
         es-Latn/standard:
           text: No, mi vida. Yo era muy penosa y bailaba con mis primos.
-          tokens: [{surface: 'No', lexeme: 'no'}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 2, head: 3, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: vida, lexemes: [{lexeme: vida, base: true, n: 3}, {lexeme: sg}]}, {surface: Yo, lexeme: yo}, {surface: era, lexemes: [{lexeme: ser, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: muy, lexeme: muy}, {surface: penosa, lexemes: [{lexeme: penoso, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: bailaba, lexemes: [{lexeme: bailar, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: con, lexeme: con, n: 10, head: 12, rel: case}, {surface: mis, lexemes: [{lexeme: mi, base: true, n: 11, head: 12, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: primos, lexemes: [{lexeme: primo, base: true, n: 12}, {lexeme: masc}, {lexeme: pl}]}]
+          tokens: [{surface: 'No', lexeme: 'no'}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 2, head: 3, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: vida, lexemes: [{lexeme: vida, base: true, n: 3}, {lexeme: sg}]}, {surface: Yo, lexeme: yo, n: 4, head: 5, rel: nsubj}, {surface: era, lexemes: [{lexeme: ser, base: true, n: 5}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: muy, lexeme: muy}, {surface: penosa, lexemes: [{lexeme: penoso, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: bailaba, lexemes: [{lexeme: bailar, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: con, lexeme: con, n: 10, head: 12, rel: case}, {surface: mis, lexemes: [{lexeme: mi, base: true, n: 11, head: 12, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: primos, lexemes: [{lexeme: primo, base: true, n: 12}, {lexeme: masc}, {lexeme: pl}]}]
       translations:
         en: No, darling. I was very shy, and I danced with my cousins.
   - line:
@@ -891,7 +891,7 @@ stories:
       forms:
         es-Latn/standard:
           text: ¡No era vieja! Era una máquina del cincuenta y siete.
-          tokens: [{surface: 'No', lexeme: 'no'}, {surface: era, lexemes: [{lexeme: ser, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: vieja, lexemes: [{lexeme: viejo, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: Era, lexemes: [{lexeme: ser, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: una, lexemes: [{lexeme: un, base: true, n: 5, head: 6, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: máquina, lexemes: [{lexeme: máquina, base: true, n: 6}, {lexeme: sg}]}, {surface: del, lexeme: del, n: 7, head: 8, rel: case}, {surface: cincuenta, lexeme: cincuenta, n: 8}, {surface: y, lexeme: y}, {surface: siete, lexeme: siete}]
+          tokens: [{surface: 'No', lexeme: 'no'}, {surface: era, lexemes: [{lexeme: ser, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: vieja, lexemes: [{lexeme: viejo, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: Era, lexemes: [{lexeme: ser, base: true, n: 4}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: una, lexemes: [{lexeme: un, base: true, n: 5, head: 6, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: máquina, lexemes: [{lexeme: máquina, base: true, n: 6, head: 4, rel: xcomp}, {lexeme: sg}]}, {surface: del, lexeme: del, n: 7, head: 8, rel: case}, {surface: cincuenta, lexeme: cincuenta, n: 8}, {surface: y, lexeme: y}, {surface: siete, lexeme: siete}]
       translations:
         en: It wasn't old! It was a 1957 car.
   - choose:

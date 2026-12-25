@@ -918,9 +918,11 @@ sentences:
     es-Latn/standard:
       text: La ciudad en la cual ella vive es grande.
       tokens: [{surface: La, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: ciudad, lexemes: [{lexeme: ciudad, base: true}, {lexeme: sg}]}, {surface: en, lexeme: en}, {surface: la,
-          lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: cual, lexeme: cual}, {surface: ella, lexeme: ella}, {surface: vive, lexemes: [{lexeme: vivir, base: true}, {lexeme: pres},
+          lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: cual, lexeme: cual}, {surface: ella, lexeme: ella, n: 6, head: 7, rel: nsubj}, {surface: vive, lexemes: [{lexeme: vivir, base: true, n: 7}, {lexeme: pres},
             {lexeme: 3sg}]}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: grande, lexemes: [{lexeme: grande, base: true}, {lexeme: fem}, {lexeme: sg}]}]
-      reverse: La ciudad en la cual ella vive es grande
+      reverse: |-
+        La ciudad en la cual ella vive es grande
+        La ciudad en la cual vive es grande
   translations:
     en: The city (where|in which|that) she lives (in|) is big.
   provenance:
@@ -947,9 +949,11 @@ sentences:
     es-Latn/standard:
       text: La escuela donde ella estudia es grande.
       tokens: [{surface: La, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: escuela, lexemes: [{lexeme: escuela, base: true}, {lexeme: sg}]}, {surface: donde, lexeme: donde},
-        {surface: ella, lexeme: ella}, {surface: estudia, lexemes: [{lexeme: estudiar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {
+        {surface: ella, lexeme: ella, n: 4, head: 5, rel: nsubj}, {surface: estudia, lexemes: [{lexeme: estudiar, base: true, n: 5}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {
               lexeme: 3sg}]}, {surface: grande, lexemes: [{lexeme: grande, base: true}, {lexeme: fem}, {lexeme: sg}]}]
-      reverse: La escuela donde ella estudia es grande
+      reverse: |-
+        La escuela donde ella estudia es grande
+        La escuela donde estudia es grande
   translations:
     en: The school where she studies is big.
   provenance:
@@ -962,9 +966,11 @@ sentences:
     es-Latn/standard:
       text: La bodega donde él trabaja está cerca.
       tokens: [{surface: La, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: bodega, lexemes: [{lexeme: bodega, base: true}, {lexeme: sg}]}, {surface: donde, lexeme: donde},
-        {surface: él, lexeme: él}, {surface: trabaja, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: está, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {
+        {surface: él, lexeme: él, n: 4, head: 5, rel: nsubj}, {surface: trabaja, lexemes: [{lexeme: trabajar, base: true, n: 5}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: está, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {
               lexeme: 3sg}]}, {surface: cerca, lexeme: cerca}]
-      reverse: La bodega donde él trabaja está cerca
+      reverse: |-
+        La bodega donde él trabaja está cerca
+        La bodega donde trabaja está cerca
   translations:
     en: The bodega where he works is (near|close|nearby).
   provenance:

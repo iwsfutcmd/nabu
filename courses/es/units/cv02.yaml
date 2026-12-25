@@ -482,9 +482,11 @@ sentences:
     es-Latn/standard:
       text: La calle en la cual él trabaja es vieja.
       tokens: [{surface: La, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: calle, lexemes: [{lexeme: calle, base: true}, {lexeme: sg}]}, {surface: en, lexeme: en}, {surface: la,
-          lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: cual, lexeme: cual}, {surface: él, lexeme: él}, {surface: trabaja, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres},
+          lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: cual, lexeme: cual}, {surface: él, lexeme: él, n: 6, head: 7, rel: nsubj}, {surface: trabaja, lexemes: [{lexeme: trabajar, base: true, n: 7}, {lexeme: pres},
             {lexeme: 3sg}]}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: vieja, lexemes: [{lexeme: viejo, base: true}, {lexeme: fem}, {lexeme: sg}]}]
-      reverse: La calle en la cual él trabaja es vieja
+      reverse: |-
+        La calle en la cual él trabaja es vieja
+        La calle en la cual trabaja es vieja
   translations:
     en: The street (where|on which|that) he works (on|) is old.
   provenance:

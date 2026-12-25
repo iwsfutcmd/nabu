@@ -411,7 +411,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: To je Simona a to je Rudo.
-      tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: a, lexeme: a}, {surface: to, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Rudo, lexemes: [{lexeme: rudo, base: true}, {lexeme: nom.sg}]}]
+      tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true, n: 2}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Simona, lexemes: [{lexeme: simona, base: true, n: 3, head: 2, rel: xcomp}, {lexeme: nom.sg}]}, {surface: a, lexeme: a}, {surface: to, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true, n: 6}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Rudo, lexemes: [{lexeme: rudo, base: true, n: 7, head: 6, rel: xcomp}, {lexeme: nom.sg}]}]
       reverse: To je Simona a to je Rudo
   translations:
     en: (That's|That is|This is) Simona and (that's|that is|this is) Rudo.
@@ -459,7 +459,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Ja som Simona. A to je Rudo.
-          tokens: [{surface: Ja, lexemes: [{lexeme: ja, base: true}, {lexeme: nom}]}, {surface: som, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: A, lexeme: a}, {surface: to, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Rudo, lexemes: [{lexeme: rudo, base: true}, {lexeme: nom.sg}]}]
+          tokens: [{surface: Ja, lexemes: [{lexeme: ja, base: true}, {lexeme: nom}]}, {surface: som, lexemes: [{lexeme: byť, base: true, n: 2}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Simona, lexemes: [{lexeme: simona, base: true, n: 3, head: 2, rel: xcomp}, {lexeme: nom.sg}]}, {surface: A, lexeme: a}, {surface: to, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true, n: 6}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Rudo, lexemes: [{lexeme: rudo, base: true, n: 7, head: 6, rel: xcomp}, {lexeme: nom.sg}]}]
       translations:
         en: I'm Simona. And this is Rudo.
   - line:

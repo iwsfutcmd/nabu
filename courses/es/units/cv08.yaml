@@ -114,9 +114,9 @@ sentences:
   forms:
     es-Latn/standard:
       text: Mi primo me esperaba en el aeropuerto.
-      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: primo, lexemes: [{lexeme: primo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: me, lexeme: me},
-        {surface: esperaba, lexemes: [{lexeme: esperar, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: en, lexeme: en}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]},
-        {surface: aeropuerto, lexemes: [{lexeme: aeropuerto, base: true}, {lexeme: sg}]}]
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: primo, lexemes: [{lexeme: primo, base: true, n: 2, head: 4, rel: nsubj}, {lexeme: masc}, {lexeme: sg}]}, {surface: me, lexeme: me},
+        {surface: esperaba, lexemes: [{lexeme: esperar, base: true, n: 4}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: en, lexeme: en, n: 5, head: 7, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true, n: 6, head: 7, rel: det}, {lexeme: masc}, {lexeme: sg}]},
+        {surface: aeropuerto, lexemes: [{lexeme: aeropuerto, base: true, n: 7}, {lexeme: sg}]}]
       reverse: Mi primo me esperaba en el aeropuerto
   translations:
     en: My cousin was waiting for me at the airport.
@@ -493,7 +493,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Si nosotros trabajáramos menos, descansaríamos.
-      tokens: [{surface: Si, lexeme: si}, {surface: nosotros, lexeme: nosotros}, {surface: trabajáramos, lexemes: [{lexeme: trabajar, surface: trabaj, base: true}, {lexeme: subj.impf}, {lexeme: 1pl, surface: áramos}]},
+      tokens: [{surface: Si, lexeme: si}, {surface: nosotros, lexeme: nosotros, n: 2, head: 3, rel: nsubj}, {surface: trabajáramos, lexemes: [{lexeme: trabajar, surface: trabaj, base: true, n: 3}, {lexeme: subj.impf}, {lexeme: 1pl, surface: áramos}]},
         {surface: menos, lexeme: menos}, {surface: descansaríamos, lexemes: [{lexeme: descansar, surface: descansar, base: true}, {lexeme: cond}, {lexeme: 1pl, surface: íamos}]}]
       reverse: Si [(nosotros|nosotras)] trabajáramos menos, [(nosotros|nosotras)] descansaríamos
   translations:
@@ -2165,9 +2165,9 @@ sentences:
   forms:
     es-Latn/standard:
       text: Mi abuelo es muy conocido en el barrio.
-      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser,
-              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: muy, lexeme: muy}, {surface: conocido, lexemes: [{lexeme: conocer, surface: conoc, base: true}, {lexeme: part, surface: id}, {lexeme: masc,
-              surface: o}, {lexeme: sg}]}, {surface: en, lexeme: en}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: barrio, lexemes: [{lexeme: barrio, base: true},
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser,
+              base: true, n: 3}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: muy, lexeme: muy}, {surface: conocido, lexemes: [{lexeme: conocer, surface: conoc, base: true}, {lexeme: part, surface: id}, {lexeme: masc,
+              surface: o}, {lexeme: sg}]}, {surface: en, lexeme: en, n: 8, head: 10, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true, n: 9, head: 10, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: barrio, lexemes: [{lexeme: barrio, base: true, n: 10},
             {lexeme: sg}]}]
       reverse: Mi abuelo es muy conocido en el barrio
   translations:
@@ -2181,9 +2181,9 @@ sentences:
   forms:
     es-Latn/standard:
       text: Mi abuela es muy conocida en el barrio.
-      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser,
-              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: muy, lexeme: muy}, {surface: conocida, lexemes: [{lexeme: conocer, surface: conoc, base: true}, {lexeme: part, surface: id}, {lexeme: fem,
-              surface: a}, {lexeme: sg}]}, {surface: en, lexeme: en}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: barrio, lexemes: [{lexeme: barrio, base: true},
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser,
+              base: true, n: 3}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: muy, lexeme: muy}, {surface: conocida, lexemes: [{lexeme: conocer, surface: conoc, base: true}, {lexeme: part, surface: id}, {lexeme: fem,
+              surface: a}, {lexeme: sg}]}, {surface: en, lexeme: en, n: 8, head: 10, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true, n: 9, head: 10, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: barrio, lexemes: [{lexeme: barrio, base: true, n: 10},
             {lexeme: sg}]}]
       reverse: Mi abuela es muy conocida en el barrio
   translations:
@@ -2258,9 +2258,9 @@ stories:
         es-Latn/standard:
           text: ¡Muy bueno! Mi primo Yunior me esperaba en el aeropuerto.
           tokens: [{surface: Muy, lexeme: muy}, {surface: bueno, lexemes: [{lexeme: bueno, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc},
-                {lexeme: sg}]}, {surface: primo, lexemes: [{lexeme: primo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: Yunior, lexeme: yunior}, {surface: me, lexeme: me}, {surface: esperaba,
-              lexemes: [{lexeme: esperar, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: en, lexeme: en}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {
-              surface: aeropuerto, lexemes: [{lexeme: aeropuerto, base: true}, {lexeme: sg}]}]
+                {lexeme: sg}]}, {surface: primo, lexemes: [{lexeme: primo, base: true, n: 4, head: 7, rel: nsubj}, {lexeme: masc}, {lexeme: sg}]}, {surface: Yunior, lexeme: yunior}, {surface: me, lexeme: me}, {surface: esperaba,
+              lexemes: [{lexeme: esperar, base: true, n: 7}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: en, lexeme: en, n: 8, head: 10, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true, n: 9, head: 10, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {
+              surface: aeropuerto, lexemes: [{lexeme: aeropuerto, base: true, n: 10}, {lexeme: sg}]}]
       translations:
         en: Very good! My cousin Yunior was waiting for me at the airport.
   - choose:

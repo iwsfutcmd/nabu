@@ -183,7 +183,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Pán Baláž je lekár.
-      tokens: [{surface: Pán, lexemes: [{lexeme: pán, base: true}, {lexeme: nom.sg}]}, {surface: Baláž, lexemes: [{lexeme: baláž, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: lekár, lexemes: [{lexeme: lekár, base: true}, {lexeme: nom.sg}]}]
+      tokens: [{surface: Pán, lexemes: [{lexeme: pán, base: true, n: 1, head: 3, rel: nsubj}, {lexeme: nom.sg}]}, {surface: Baláž, lexemes: [{lexeme: baláž, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true, n: 3}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: lekár, lexemes: [{lexeme: lekár, base: true, n: 4, head: 3, rel: xcomp}, {lexeme: nom.sg}]}]
       reverse: Pán Baláž je lekár
   translations:
     en: Mr Baláž is a doctor.
@@ -563,7 +563,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Áno. To je námestie. Je veľké a staré.
-          tokens: [{surface: Áno, lexeme: áno}, {surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: námestie, lexemes: [{lexeme: námestie, base: true}, {lexeme: nom.sg}]}, {surface: Je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: veľké, lexemes: [{lexeme: veľký, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: a, lexeme: a}, {surface: staré, lexemes: [{lexeme: starý, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}]
+          tokens: [{surface: Áno, lexeme: áno}, {surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true, n: 3}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: námestie, lexemes: [{lexeme: námestie, base: true, n: 4, head: 3, rel: xcomp}, {lexeme: nom.sg}]}, {surface: Je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: veľké, lexemes: [{lexeme: veľký, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: a, lexeme: a}, {surface: staré, lexemes: [{lexeme: starý, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}]
       translations:
         en: Yes. This is the square. It's big and old.
   - line:
@@ -603,7 +603,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Nemocnica nie je tu. Je tam.
-          tokens: [{surface: Nemocnica, lexemes: [{lexeme: nemocnica, base: true}, {lexeme: nom.sg}]}, {surface: nie, lexeme: nie}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tu, lexeme: tu}, {surface: Je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tam, lexeme: tam}]
+          tokens: [{surface: Nemocnica, lexemes: [{lexeme: nemocnica, base: true, n: 1, head: 3, rel: nsubj}, {lexeme: nom.sg}]}, {surface: nie, lexeme: nie}, {surface: je, lexemes: [{lexeme: byť, base: true, n: 3}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tu, lexeme: tu}, {surface: Je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: tam, lexeme: tam}]
       translations:
         en: The hospital isn't here. It's over there.
   - line:

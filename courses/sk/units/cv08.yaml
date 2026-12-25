@@ -235,9 +235,9 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Hotel je drahý, chata je lacnejšia.
-      tokens: [{surface: Hotel, lexemes: [{lexeme: hotel, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: drahý, lexemes: [
-            {lexeme: drahý, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}, {surface: chata, lexemes: [{lexeme: chata, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť,
-              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: lacnejšia, lexemes: [{lexeme: lacný, base: true}, {lexeme: cmp}, {lexeme: fem}, {lexeme: nom.sg}]}]
+      tokens: [{surface: Hotel, lexemes: [{lexeme: hotel, base: true, n: 1, head: 2, rel: nsubj}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true, n: 2}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: drahý, lexemes: [
+            {lexeme: drahý, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}, {surface: chata, lexemes: [{lexeme: chata, base: true, n: 4, head: 5, rel: nsubj}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť,
+              base: true, n: 5}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: lacnejšia, lexemes: [{lexeme: lacný, base: true}, {lexeme: cmp}, {lexeme: fem}, {lexeme: nom.sg}]}]
       reverse: Hotel je drahý chata je lacnejšia
   translations:
     en: The hotel is expensive, the cabin is cheaper.
@@ -839,8 +839,8 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Ak prší, Lucka je doma.
-      tokens: [{surface: Ak, lexeme: ak}, {surface: prší, lexemes: [{lexeme: pršať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]},
-        {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: doma, lexeme: doma}]
+      tokens: [{surface: Ak, lexeme: ak}, {surface: prší, lexemes: [{lexeme: pršať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Lucka, lexemes: [{lexeme: lucka, base: true, n: 3, head: 4, rel: nsubj}, {lexeme: nom.sg}]},
+        {surface: je, lexemes: [{lexeme: byť, base: true, n: 4}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: doma, lexeme: doma}]
       reverse: Ak prší, Lucka je doma
   translations:
     en: If it (rains|is raining|'s raining), Lucka is (at home|home).
@@ -853,8 +853,8 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Ak prší, Samko je doma.
-      tokens: [{surface: Ak, lexeme: ak}, {surface: prší, lexemes: [{lexeme: pršať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]},
-        {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: doma, lexeme: doma}]
+      tokens: [{surface: Ak, lexeme: ak}, {surface: prší, lexemes: [{lexeme: pršať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Samko, lexemes: [{lexeme: samko, base: true, n: 3, head: 4, rel: nsubj}, {lexeme: nom.sg}]},
+        {surface: je, lexemes: [{lexeme: byť, base: true, n: 4}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: doma, lexeme: doma}]
       reverse: Ak prší, Samko je doma
   translations:
     en: If it (rains|is raining|'s raining), Samko is (at home|home).
@@ -867,8 +867,8 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Ak prší, Simona je doma.
-      tokens: [{surface: Ak, lexeme: ak}, {surface: prší, lexemes: [{lexeme: pršať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]},
-        {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: doma, lexeme: doma}]
+      tokens: [{surface: Ak, lexeme: ak}, {surface: prší, lexemes: [{lexeme: pršať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Simona, lexemes: [{lexeme: simona, base: true, n: 3, head: 4, rel: nsubj}, {lexeme: nom.sg}]},
+        {surface: je, lexemes: [{lexeme: byť, base: true, n: 4}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: doma, lexeme: doma}]
       reverse: Ak prší, Simona je doma
   translations:
     en: If it (rains|is raining|'s raining), Simona is (at home|home).
@@ -881,8 +881,8 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Ak prší, Dominik je doma.
-      tokens: [{surface: Ak, lexeme: ak}, {surface: prší, lexemes: [{lexeme: pršať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]},
-        {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: doma, lexeme: doma}]
+      tokens: [{surface: Ak, lexeme: ak}, {surface: prší, lexemes: [{lexeme: pršať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Dominik, lexemes: [{lexeme: dominik, base: true, n: 3, head: 4, rel: nsubj}, {lexeme: nom.sg}]},
+        {surface: je, lexemes: [{lexeme: byť, base: true, n: 4}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: doma, lexeme: doma}]
       reverse: Ak prší, Dominik je doma
   translations:
     en: If it (rains|is raining|'s raining), Dominik is (at home|home).
@@ -909,8 +909,8 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Keď prší, Lucka je doma.
-      tokens: [{surface: Keď, lexeme: keď}, {surface: prší, lexemes: [{lexeme: pršať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]},
-        {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: doma, lexeme: doma}]
+      tokens: [{surface: Keď, lexeme: keď}, {surface: prší, lexemes: [{lexeme: pršať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Lucka, lexemes: [{lexeme: lucka, base: true, n: 3, head: 4, rel: nsubj}, {lexeme: nom.sg}]},
+        {surface: je, lexemes: [{lexeme: byť, base: true, n: 4}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: doma, lexeme: doma}]
       reverse: Keď prší, Lucka je doma
   translations:
     en: When it (rains|is raining|'s raining), Lucka is (at home|home).
@@ -1057,8 +1057,8 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Keď prší, Samko je doma.
-      tokens: [{surface: Keď, lexeme: keď}, {surface: prší, lexemes: [{lexeme: pršať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]},
-        {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: doma, lexeme: doma}]
+      tokens: [{surface: Keď, lexeme: keď}, {surface: prší, lexemes: [{lexeme: pršať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Samko, lexemes: [{lexeme: samko, base: true, n: 3, head: 4, rel: nsubj}, {lexeme: nom.sg}]},
+        {surface: je, lexemes: [{lexeme: byť, base: true, n: 4}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: doma, lexeme: doma}]
       reverse: Keď prší, Samko je doma
   translations:
     en: When it (rains|is raining|'s raining), Samko is (at home|home).
@@ -1071,8 +1071,8 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Keď prší, Simona je doma.
-      tokens: [{surface: Keď, lexeme: keď}, {surface: prší, lexemes: [{lexeme: pršať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]},
-        {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: doma, lexeme: doma}]
+      tokens: [{surface: Keď, lexeme: keď}, {surface: prší, lexemes: [{lexeme: pršať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Simona, lexemes: [{lexeme: simona, base: true, n: 3, head: 4, rel: nsubj}, {lexeme: nom.sg}]},
+        {surface: je, lexemes: [{lexeme: byť, base: true, n: 4}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: doma, lexeme: doma}]
       reverse: Keď prší, Simona je doma
   translations:
     en: When it (rains|is raining|'s raining), Simona is (at home|home).
@@ -1085,8 +1085,8 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Keď prší, Dominik je doma.
-      tokens: [{surface: Keď, lexeme: keď}, {surface: prší, lexemes: [{lexeme: pršať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]},
-        {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: doma, lexeme: doma}]
+      tokens: [{surface: Keď, lexeme: keď}, {surface: prší, lexemes: [{lexeme: pršať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Dominik, lexemes: [{lexeme: dominik, base: true, n: 3, head: 4, rel: nsubj}, {lexeme: nom.sg}]},
+        {surface: je, lexemes: [{lexeme: byť, base: true, n: 4}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: doma, lexeme: doma}]
       reverse: Keď prší, Dominik je doma
   translations:
     en: When it (rains|is raining|'s raining), Dominik is (at home|home).
@@ -1099,8 +1099,8 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Keď prší, Liam je doma.
-      tokens: [{surface: Keď, lexeme: keď}, {surface: prší, lexemes: [{lexeme: pršať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Liam, lexemes: [{lexeme: liam, base: true}, {lexeme: nom.sg}]},
-        {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: doma, lexeme: doma}]
+      tokens: [{surface: Keď, lexeme: keď}, {surface: prší, lexemes: [{lexeme: pršať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Liam, lexemes: [{lexeme: liam, base: true, n: 3, head: 4, rel: nsubj}, {lexeme: nom.sg}]},
+        {surface: je, lexemes: [{lexeme: byť, base: true, n: 4}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: doma, lexeme: doma}]
       reverse: Keď prší, Liam je doma
   translations:
     en: When it (rains|is raining|'s raining), Liam is (at home|home).
@@ -1213,8 +1213,8 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Prší, preto je Lucka doma.
-      tokens: [{surface: Prší, lexemes: [{lexeme: pršať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: preto, lexeme: preto}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres},
-            {lexeme: 3sg}]}, {surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: doma, lexeme: doma}]
+      tokens: [{surface: Prší, lexemes: [{lexeme: pršať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: preto, lexeme: preto}, {surface: je, lexemes: [{lexeme: byť, base: true, n: 3}, {lexeme: pres},
+            {lexeme: 3sg}]}, {surface: Lucka, lexemes: [{lexeme: lucka, base: true, n: 4, head: 3, rel: nsubj}, {lexeme: nom.sg}]}, {surface: doma, lexeme: doma}]
       reverse: Prší, preto je Lucka doma
   translations:
     en: It's raining, so Lucka is (at home|home).
@@ -1227,8 +1227,8 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Prší, preto je Samko doma.
-      tokens: [{surface: Prší, lexemes: [{lexeme: pršať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: preto, lexeme: preto}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres},
-            {lexeme: 3sg}]}, {surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: doma, lexeme: doma}]
+      tokens: [{surface: Prší, lexemes: [{lexeme: pršať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: preto, lexeme: preto}, {surface: je, lexemes: [{lexeme: byť, base: true, n: 3}, {lexeme: pres},
+            {lexeme: 3sg}]}, {surface: Samko, lexemes: [{lexeme: samko, base: true, n: 4, head: 3, rel: nsubj}, {lexeme: nom.sg}]}, {surface: doma, lexeme: doma}]
       reverse: Prší, preto je Samko doma
   translations:
     en: It's raining, so Samko is (at home|home).
@@ -1241,8 +1241,8 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Prší, preto je Simona doma.
-      tokens: [{surface: Prší, lexemes: [{lexeme: pršať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: preto, lexeme: preto}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres},
-            {lexeme: 3sg}]}, {surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}, {surface: doma, lexeme: doma}]
+      tokens: [{surface: Prší, lexemes: [{lexeme: pršať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: preto, lexeme: preto}, {surface: je, lexemes: [{lexeme: byť, base: true, n: 3}, {lexeme: pres},
+            {lexeme: 3sg}]}, {surface: Simona, lexemes: [{lexeme: simona, base: true, n: 4, head: 3, rel: nsubj}, {lexeme: nom.sg}]}, {surface: doma, lexeme: doma}]
       reverse: Prší, preto je Simona doma
   translations:
     en: It's raining, so Simona is (at home|home).
@@ -1255,8 +1255,8 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Prší, preto je Dominik doma.
-      tokens: [{surface: Prší, lexemes: [{lexeme: pršať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: preto, lexeme: preto}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres},
-            {lexeme: 3sg}]}, {surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: doma, lexeme: doma}]
+      tokens: [{surface: Prší, lexemes: [{lexeme: pršať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: preto, lexeme: preto}, {surface: je, lexemes: [{lexeme: byť, base: true, n: 3}, {lexeme: pres},
+            {lexeme: 3sg}]}, {surface: Dominik, lexemes: [{lexeme: dominik, base: true, n: 4, head: 3, rel: nsubj}, {lexeme: nom.sg}]}, {surface: doma, lexeme: doma}]
       reverse: Prší, preto je Dominik doma
   translations:
     en: It's raining, so Dominik is (at home|home).

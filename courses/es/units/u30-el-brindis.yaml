@@ -92,7 +92,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Mami le pidió a Daniel que hiciera el brindis en español.
-      tokens: [{surface: Mami, lexemes: [{lexeme: mami, base: true}, {lexeme: sg}]}, {surface: le, lexeme: le}, {surface: pidió, lexemes: [{lexeme: pedir, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: a, lexeme: a, n: 4, head: 5, rel: case}, {surface: Daniel, lexeme: daniel, n: 5}, {surface: que, lexeme: que}, {surface: hiciera, lexemes: [{lexeme: hacer, base: true}, {lexeme: subj.impf}, {lexeme: sg.verb}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 8, head: 9, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: brindis, lexemes: [{lexeme: brindis, base: true, n: 9}, {lexeme: sg}]}, {surface: en, lexeme: en, n: 10, head: 11, rel: case}, {surface: español, lexemes: [{lexeme: español, base: true, n: 11}, {lexeme: sg}]}]
+      tokens: [{surface: Mami, lexemes: [{lexeme: mami, base: true, n: 1, head: 3, rel: nsubj}, {lexeme: sg}]}, {surface: le, lexeme: le}, {surface: pidió, lexemes: [{lexeme: pedir, base: true, n: 3}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: a, lexeme: a, n: 4, head: 5, rel: case}, {surface: Daniel, lexeme: daniel, n: 5}, {surface: que, lexeme: que}, {surface: hiciera, lexemes: [{lexeme: hacer, base: true, n: 7}, {lexeme: subj.impf}, {lexeme: sg.verb}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 8, head: 9, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: brindis, lexemes: [{lexeme: brindis, base: true, n: 9, head: 7, rel: obj}, {lexeme: sg}]}, {surface: en, lexeme: en, n: 10, head: 11, rel: case}, {surface: español, lexemes: [{lexeme: español, base: true, n: 11}, {lexeme: sg}]}]
       reverse: |-
         (Mami|Mamá|Su mamá) le pidió a Daniel que hiciera el brindis en español
         Mami le pidió a Daniel que hiciese el brindis en español
@@ -253,7 +253,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Cuando era niña, vivía en un bohío en Matanzas.
-      tokens: [{surface: Cuando, lexeme: cuando}, {surface: era, lexemes: [{lexeme: ser, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: niña, lexemes: [{lexeme: niño, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: vivía, lexemes: [{lexeme: vivir, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: en, lexeme: en, n: 5, head: 7, rel: case}, {surface: un, lexemes: [{lexeme: un, base: true, n: 6, head: 7, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: bohío, lexemes: [{lexeme: bohío, base: true, n: 7}, {lexeme: sg}]}, {surface: en, lexeme: en, n: 8, head: 9, rel: case}, {surface: Matanzas, lexeme: matanzas, n: 9}]
+      tokens: [{surface: Cuando, lexeme: cuando}, {surface: era, lexemes: [{lexeme: ser, base: true, n: 2}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: niña, lexemes: [{lexeme: niño, base: true, n: 3, head: 2, rel: xcomp}, {lexeme: fem}, {lexeme: sg}]}, {surface: vivía, lexemes: [{lexeme: vivir, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: en, lexeme: en, n: 5, head: 7, rel: case}, {surface: un, lexemes: [{lexeme: un, base: true, n: 6, head: 7, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: bohío, lexemes: [{lexeme: bohío, base: true, n: 7}, {lexeme: sg}]}, {surface: en, lexeme: en, n: 8, head: 9, rel: case}, {surface: Matanzas, lexeme: matanzas, n: 9}]
       reverse: |-
         (Cuando [yo] era niña|De niña) [yo] vivía en un bohío en Matanzas
         Vivía en un bohío en Matanzas cuando era niña

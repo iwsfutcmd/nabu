@@ -54,7 +54,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Cuando Mami nació, abuela ya había llegado a Miami.
-      tokens: [{surface: Cuando, lexeme: cuando}, {surface: Mami, lexemes: [{lexeme: mami, base: true}, {lexeme: sg}]}, {surface: nació, lexemes: [{lexeme: nacer, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: ya, lexeme: ya}, {surface: había, lexemes: [{lexeme: haber, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: llegado, lexemes: [{lexeme: llegar, base: true}, {lexeme: part}]}, {surface: a, lexeme: a, n: 8, head: 9, rel: case}, {surface: Miami, lexeme: miami, n: 9}]
+      tokens: [{surface: Cuando, lexeme: cuando}, {surface: Mami, lexemes: [{lexeme: mami, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: sg}]}, {surface: nació, lexemes: [{lexeme: nacer, base: true, n: 3}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true, n: 4, head: 6, rel: nsubj}, {lexeme: sg}]}, {surface: ya, lexeme: ya}, {surface: había, lexemes: [{lexeme: haber, base: true, n: 6}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: llegado, lexemes: [{lexeme: llegar, base: true}, {lexeme: part}]}, {surface: a, lexeme: a, n: 8, head: 9, rel: case}, {surface: Miami, lexeme: miami, n: 9}]
       reverse: |-
         Cuando (Mami|mamá|mi mamá|mi mami) nació (abuela|la abuela|mi abuela) ya había llegado a Miami
         (Abuela|La abuela|Mi abuela) ya había llegado a Miami cuando (Mami|mamá|mi mamá|mi mami) nació
@@ -76,7 +76,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Doña Ofelia había llegado a Miami antes que abuela.
-      tokens: [{surface: Doña, lexemes: [{lexeme: don, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: Ofelia, lexeme: ofelia}, {surface: había, lexemes: [{lexeme: haber, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: llegado, lexemes: [{lexeme: llegar, base: true}, {lexeme: part}]}, {surface: a, lexeme: a, n: 5, head: 6, rel: case}, {surface: Miami, lexeme: miami, n: 6}, {surface: antes, lexeme: antes}, {surface: que, lexeme: que}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
+      tokens: [{surface: Doña, lexemes: [{lexeme: don, base: true, n: 1, head: 3, rel: nsubj}, {lexeme: fem}, {lexeme: sg}]}, {surface: Ofelia, lexeme: ofelia}, {surface: había, lexemes: [{lexeme: haber, base: true, n: 3}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: llegado, lexemes: [{lexeme: llegar, base: true}, {lexeme: part}]}, {surface: a, lexeme: a, n: 5, head: 6, rel: case}, {surface: Miami, lexeme: miami, n: 6}, {surface: antes, lexeme: antes}, {surface: que, lexeme: que}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
       reverse: |-
         Doña Ofelia había llegado a Miami antes que (abuela|la abuela|mi abuela)
         Doña Ofelia había llegado a Miami antes de la abuela
@@ -122,7 +122,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Abuela nunca había visto el mar de noche.
-      tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: nunca, lexeme: nunca}, {surface: había, lexemes: [{lexeme: haber, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: visto, lexemes: [{lexeme: ver, base: true}, {lexeme: part}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: mar, lexemes: [{lexeme: mar, base: true, n: 6}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 7, head: 8, rel: case}, {surface: noche, lexemes: [{lexeme: noche, base: true, n: 8}, {lexeme: sg}]}]
+      tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true, n: 1, head: 3, rel: nsubj}, {lexeme: sg}]}, {surface: nunca, lexeme: nunca}, {surface: había, lexemes: [{lexeme: haber, base: true, n: 3}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: visto, lexemes: [{lexeme: ver, base: true, n: 4}, {lexeme: part}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: mar, lexemes: [{lexeme: mar, base: true, n: 6, head: 4, rel: obj}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 7, head: 8, rel: case}, {surface: noche, lexemes: [{lexeme: noche, base: true, n: 8}, {lexeme: sg}]}]
       reverse: |-
         (Abuela|La abuela|Mi abuela) nunca había visto el mar de noche
         Abuela no había visto nunca el mar de noche
@@ -237,7 +237,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Papi era muy joven y tenía mucho miedo.
-      tokens: [{surface: Papi, lexemes: [{lexeme: papi, base: true}, {lexeme: sg}]}, {surface: era, lexemes: [{lexeme: ser, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: muy, lexeme: muy}, {surface: joven, lexemes: [{lexeme: joven, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: tenía, lexemes: [{lexeme: tener, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: mucho, lexemes: [{lexeme: mucho, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: miedo, lexemes: [{lexeme: miedo, base: true}, {lexeme: sg}]}]
+      tokens: [{surface: Papi, lexemes: [{lexeme: papi, base: true, n: 1, head: 2, rel: nsubj}, {lexeme: sg}]}, {surface: era, lexemes: [{lexeme: ser, base: true, n: 2}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: muy, lexeme: muy}, {surface: joven, lexemes: [{lexeme: joven, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: tenía, lexemes: [{lexeme: tener, base: true, n: 6}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: mucho, lexemes: [{lexeme: mucho, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: miedo, lexemes: [{lexeme: miedo, base: true, n: 8, head: 6, rel: obj}, {lexeme: sg}]}]
       reverse: (Papi|Papá|Mi papá|Mi papi) era muy joven y tenía mucho miedo
   translations:
     en: |-
@@ -303,7 +303,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Abuela trabajaba en una factoría y estudiaba inglés por la noche.
-      tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: trabajaba, lexemes: [{lexeme: trabajar, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: en, lexeme: en, n: 3, head: 5, rel: case}, {surface: una, lexemes: [{lexeme: un, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: factoría, lexemes: [{lexeme: factoría, base: true, n: 5}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: estudiaba, lexemes: [{lexeme: estudiar, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: inglés, lexemes: [{lexeme: inglés, base: true}, {lexeme: sg}]}, {surface: por, lexeme: por, n: 9, head: 11, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 10, head: 11, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: noche, lexemes: [{lexeme: noche, base: true, n: 11}, {lexeme: sg}]}]
+      tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true, n: 1, head: 2, rel: nsubj}, {lexeme: sg}]}, {surface: trabajaba, lexemes: [{lexeme: trabajar, base: true, n: 2}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: en, lexeme: en, n: 3, head: 5, rel: case}, {surface: una, lexemes: [{lexeme: un, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: factoría, lexemes: [{lexeme: factoría, base: true, n: 5}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: estudiaba, lexemes: [{lexeme: estudiar, base: true, n: 7}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: inglés, lexemes: [{lexeme: inglés, base: true, n: 8, head: 7, rel: obj}, {lexeme: sg}]}, {surface: por, lexeme: por, n: 9, head: 11, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 10, head: 11, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: noche, lexemes: [{lexeme: noche, base: true, n: 11}, {lexeme: sg}]}]
       reverse: (Abuela|La abuela|Mi abuela) trabajaba en una (factoría|fábrica) y estudiaba inglés (por la noche|en la noche|de noche)
   translations:
     en: (Grandma|Grandmother|Abuela|My grandma|My grandmother) (worked|used to work) in a factory and (studied|used to study) English (at night|in the evening).
@@ -409,7 +409,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Antes, Daniel no sabía cómo su familia había llegado a Miami.
-      tokens: [{surface: Antes, lexeme: antes}, {surface: Daniel, lexeme: daniel}, {surface: 'no', lexeme: 'no'}, {surface: sabía, lexemes: [{lexeme: saber, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: cómo, lexeme: cómo}, {surface: su, lexemes: [{lexeme: su, base: true, n: 6, head: 7, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: familia, lexemes: [{lexeme: familia, base: true, n: 7}, {lexeme: sg}]}, {surface: había, lexemes: [{lexeme: haber, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: llegado, lexemes: [{lexeme: llegar, base: true}, {lexeme: part}]}, {surface: a, lexeme: a, n: 10, head: 11, rel: case}, {surface: Miami, lexeme: miami, n: 11}]
+      tokens: [{surface: Antes, lexeme: antes}, {surface: Daniel, lexeme: daniel}, {surface: 'no', lexeme: 'no'}, {surface: sabía, lexemes: [{lexeme: saber, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: cómo, lexeme: cómo}, {surface: su, lexemes: [{lexeme: su, base: true, n: 6, head: 7, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: familia, lexemes: [{lexeme: familia, base: true, n: 7, head: 8, rel: nsubj}, {lexeme: sg}]}, {surface: había, lexemes: [{lexeme: haber, base: true, n: 8}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: llegado, lexemes: [{lexeme: llegar, base: true}, {lexeme: part}]}, {surface: a, lexeme: a, n: 10, head: 11, rel: case}, {surface: Miami, lexeme: miami, n: 11}]
       reverse: |-
         Antes Daniel no sabía cómo su familia había llegado a Miami
         Antes, Daniel no sabía cómo había llegado su familia a Miami
@@ -610,7 +610,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Yo nunca había salido de Matanzas, y ahora tenía que salir de Cuba.
-          tokens: [{surface: Yo, lexeme: yo}, {surface: nunca, lexeme: nunca}, {surface: había, lexemes: [{lexeme: haber, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: salido, lexemes: [{lexeme: salir, base: true}, {lexeme: part}]}, {surface: de, lexeme: de, n: 5, head: 6, rel: case}, {surface: Matanzas, lexeme: matanzas, n: 6}, {surface: y, lexeme: y}, {surface: ahora, lexeme: ahora}, {surface: tenía, lexemes: [{lexeme: tener-que, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: que, lexeme: tener-que}, {surface: salir, lexemes: [{lexeme: salir, base: true}, {lexeme: inf}]}, {surface: de, lexeme: de, n: 12, head: 13, rel: case}, {surface: Cuba, lexeme: cuba, n: 13}]
+          tokens: [{surface: Yo, lexeme: yo, n: 1, head: 3, rel: nsubj}, {surface: nunca, lexeme: nunca}, {surface: había, lexemes: [{lexeme: haber, base: true, n: 3}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: salido, lexemes: [{lexeme: salir, base: true}, {lexeme: part}]}, {surface: de, lexeme: de, n: 5, head: 6, rel: case}, {surface: Matanzas, lexeme: matanzas, n: 6}, {surface: y, lexeme: y}, {surface: ahora, lexeme: ahora}, {surface: tenía, lexemes: [{lexeme: tener-que, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: que, lexeme: tener-que}, {surface: salir, lexemes: [{lexeme: salir, base: true}, {lexeme: inf}]}, {surface: de, lexeme: de, n: 12, head: 13, rel: case}, {surface: Cuba, lexeme: cuba, n: 13}]
       translations:
         en: I had never been out of Matanzas, and now I had to leave Cuba.
   - line:
