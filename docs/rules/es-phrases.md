@@ -182,6 +182,8 @@ adds the variants to the accept sets.
 | <bdi lang="es-Latn-CU">yo iría</bdi>: yo beside a verb that does not say its person: stays (#560) | none |
 | <bdi lang="es-Latn-CU">y ella vive</bdi>: y ella, set against an earlier subject: stays (#560) | none |
 | <bdi lang="es-Latn-CU">yo mismo hice</bdi>: yo with mismo of its own: stays | none |
+| <bdi lang="es-Latn-CU">él sabe que ella está aquí</bdi>: ella stays: él would be taken for the one who is here (#472); él may go | <bdi lang="es-Latn-CU">sabe que ella está aquí</bdi> |
+| <bdi lang="es-Latn-CU">yo quiero ir pero yo puedo</bdi>: the same person twice: either yo may go (#472) | <bdi lang="es-Latn-CU">yo quiero ir pero puedo</bdi><br><bdi lang="es-Latn-CU">quiero ir pero yo puedo</bdi><br><bdi lang="es-Latn-CU">quiero ir pero puedo</bdi> |
 
 ## Swapped
 

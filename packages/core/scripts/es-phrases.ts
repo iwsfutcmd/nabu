@@ -232,6 +232,8 @@ const VARIANTS = [
   ["yo-cond", "yo>2:nsubj *ir,cond,sg.verb", "yo beside a verb that does not say its person: stays (#560)"],
   ["y-ella", "y>2:cc ella>3:nsubj *vivir,pres,3sg", "y ella, set against an earlier subject: stays (#560)"],
   ["yo-mismo", "yo>3:nsubj *mismo,masc,sg>1:det *hacer,pret,1sg", "yo with mismo of its own: stays"],
+  ["s.cf08.33", "él>2:nsubj *saber,pres,3sg que ella>5:nsubj *estar,pres,3sg aquí", "ella stays: él would be taken for the one who is here (#472); él may go"],
+  ["s.u10.49/yo", "yo>2:nsubj *querer,pres,1sg *ir,inf pero yo>6:nsubj *poder,pres,1sg", "the same person twice: either yo may go (#472)"],
 ] as const;
 for (const [id, spec, why] of VARIANTS) {
   const words = parsePhrase(spec);
