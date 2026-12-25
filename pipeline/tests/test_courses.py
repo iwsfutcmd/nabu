@@ -94,13 +94,6 @@ EXPECTED_WARNINGS = {
         # gate target (#359).
         ("track.closed-untaught", "closed-first never introduces the closed lexeme lexeme:def"),
     },
-    "mnc": {
-        # Gate targets no gate can test yet (ADR 0173): -si only on the two nouns the lessons
-        # write. They wait for lexicon entries or lessons. An ending no lesson writes (-se, -ko,
-        # closed-first's -ro of ombi) is no gate target (#359).
-        ("gate.missing", "lexeme:pl|after.class=pl-si (main)"),
-        ("gate.missing", "lexeme:pl|after.class=pl-si (closed-first)"),
-    },
     "hbo": {
         # What the language gives no word for (#242): a noun that is plural of itself is never
         # met without its plural, so no word is left for a gate; and two nouns alone (ben, shem)

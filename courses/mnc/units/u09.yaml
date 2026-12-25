@@ -37,6 +37,7 @@ nodes:
   - lexeme:pl
   - lexeme:haha
   - lexeme:hehe
+  - lexeme:aha
 - {id: mnc.u09.story, kind: story}
 sentences:
 - id: s.u09.1
@@ -372,6 +373,22 @@ sentences:
   translations:
     en: The women (are singing|sing|will sing).
   provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.u09.119
+  node: mnc.u09.plural
+  forms:
+    mnc-Mong/standard:
+      text: ᠠᡥᠠ ᡠᠴᡠᠯᡝᠮᠪᡳ᠉
+      tokens: [{surface: ᠠᡥᠠ, lexeme: aha, readings: {mollendorff: aha}}, {surface: ᡠᠴᡠᠯᡝᠮᠪᡳ, lexemes: [{lexeme: uculembi, surface: ᡠᠴᡠᠯᡝ,
+              base: true}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: uculembi}}]
+      reverse: ᠠᡥᠠ ᡠᠴᡠᠯᡝᠮᠪᡳ
+    mnc-Latn/mollendorff:
+      text: aha uculembi.
+      tokens: [{surface: aha, lexeme: aha}, {surface: uculembi, lexemes: [{lexeme: uculembi, surface: ucule, base: true}, {lexeme: impf,
+              surface: mbi}]}]
+      reverse: aha uculembi
+  translations:
+    en: The slave (is singing|sings|will sing).
+  provenance: {author: 'llm:claude@mnc-second-words-v1', status: draft}
 - id: s.u09.20
   node: mnc.u09.plural
   forms:
@@ -1459,6 +1476,40 @@ sentences:
   translations:
     en: The wives slept
   provenance: {author: 'llm:claude@mnc-gates-v1', status: draft}
+- id: s.u09.120
+  node: mnc.u09.plural
+  gate: true
+  forms:
+    mnc-Mong/standard:
+      text: ᠠᡥᠠᠰᡳ ᠠᠪᠠᠯᠠᠮᠪᡳ᠉
+      tokens: [{surface: ᠠᡥᠠᠰᡳ, lexemes: [{lexeme: aha, surface: ᠠᡥᠠ, base: true}, {lexeme: pl, surface: ᠰᡳ}], readings: {mollendorff: ahasi}}, {surface: ᠠᠪᠠᠯᠠᠮᠪᡳ, lexemes: [{lexeme: abalambi, surface: ᠠᠪᠠᠯᠠ,
+              base: true}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: abalambi}}]
+      reverse: ᠠᡥᠠᠰᡳ ᠠᠪᠠᠯᠠᠮᠪᡳ
+    mnc-Latn/mollendorff:
+      text: Ahasi abalambi.
+      tokens: [{surface: Ahasi, lexemes: [{lexeme: aha, surface: Aha, base: true}, {lexeme: pl, surface: si}]}, {surface: abalambi, lexemes: [{lexeme: abalambi, surface: abala, base: true}, {lexeme: impf,
+              surface: mbi}]}]
+      reverse: Ahasi abalambi
+  translations:
+    en: The slaves (are hunting|hunt|will hunt|go hunting).
+  provenance: {author: 'llm:claude@mnc-gates-v2', status: draft}
+- id: s.u09.121
+  node: mnc.u09.plural
+  gate: true
+  forms:
+    mnc-Mong/standard:
+      text: ᠠᡥᠠᠰᡳ ᡠᠴᡠᠯᡝᠮᠪᡳ᠉
+      tokens: [{surface: ᠠᡥᠠᠰᡳ, lexemes: [{lexeme: aha, surface: ᠠᡥᠠ, base: true}, {lexeme: pl, surface: ᠰᡳ}], readings: {mollendorff: ahasi}}, {surface: ᡠᠴᡠᠯᡝᠮᠪᡳ, lexemes: [{lexeme: uculembi, surface: ᡠᠴᡠᠯᡝ,
+              base: true}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: uculembi}}]
+      reverse: ᠠᡥᠠᠰᡳ ᡠᠴᡠᠯᡝᠮᠪᡳ
+    mnc-Latn/mollendorff:
+      text: Ahasi uculembi.
+      tokens: [{surface: Ahasi, lexemes: [{lexeme: aha, surface: Aha, base: true}, {lexeme: pl, surface: si}]}, {surface: uculembi, lexemes: [{lexeme: uculembi, surface: ucule, base: true}, {lexeme: impf,
+              surface: mbi}]}]
+      reverse: Ahasi uculembi
+  translations:
+    en: The slaves (are singing|sing|will sing).
+  provenance: {author: 'llm:claude@mnc-gates-v2', status: draft}
 stories:
 - id: mnc.story.u09
   node: mnc.u09.story

@@ -1828,6 +1828,46 @@
     }
    },
    "note": "si stores no nominative: nom does not merge onto it (`on.stored: true`); si alone is si."
+  },
+  {
+   "id": "realise/mnc/plural/ahasi",
+   "op": "realise-token",
+   "args": {
+    "lang": "mnc",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:aha",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pl"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "aha+si",
+     "status": "given",
+     "steps": [],
+     "morphs": [
+      {
+       "lexeme": "lexeme:aha",
+       "written": true
+      },
+      {
+       "lexeme": "lexeme:pl",
+       "written": true
+      }
+     ],
+     "feats": {
+      "Number": "Plur"
+     },
+     "inflected": true
+    }
+   },
+   "note": "ahasi: aha (slave) in the plural in -si (Gorelova 2002 p. 135; #635)."
   }
  ]
 }

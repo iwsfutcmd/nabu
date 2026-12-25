@@ -38,6 +38,7 @@ nodes:
   - lexeme:ahūn
   - lexeme:deo
   - lexeme:amban
+  - lexeme:aha
 sentences:
 - id: s.cf11.1
   node: mnc.cf11.indeed
@@ -310,6 +311,21 @@ sentences:
   translations:
     en: The women (came|have come).
   provenance: {author: 'llm:claude@mnc-draft-v1', status: draft}
+- id: s.cf11.115
+  node: mnc.cf11.plural
+  forms:
+    mnc-Mong/standard:
+      text: ᠠᡥᠠ ᠵᡳᡥᡝ᠉
+      tokens: [{surface: ᠠᡥᠠ, lexeme: aha, readings: {mollendorff: aha}}, {surface: ᠵᡳᡥᡝ, lexemes: [{lexeme: jimbi, surface: ᠵᡳ,
+              base: true}, {lexeme: prf, surface: ᡥᡝ}], readings: {mollendorff: jihe}}]
+      reverse: ᠠᡥᠠ ᠵᡳᡥᡝ
+    mnc-Latn/mollendorff:
+      text: aha jihe.
+      tokens: [{surface: aha, lexeme: aha}, {surface: jihe, lexemes: [{lexeme: jimbi, surface: ji, base: true}, {lexeme: prf, surface: he}]}]
+      reverse: aha jihe
+  translations:
+    en: The slave (came|has come).
+  provenance: {author: 'llm:claude@mnc-second-words-v1', status: draft}
 - id: s.cf11.16
   node: mnc.cf11.plural
   forms:
@@ -802,3 +818,35 @@ sentences:
   translations:
     en: This house is very (small|little)
   provenance: {author: 'llm:claude@mnc-gates-v1', status: draft}
+- id: s.cf11.116
+  node: mnc.cf11.plural
+  gate: true
+  forms:
+    mnc-Mong/standard:
+      text: ᠠᡥᠠᠰᡳ ᠵᡳᡥᡝ᠉
+      tokens: [{surface: ᠠᡥᠠᠰᡳ, lexemes: [{lexeme: aha, surface: ᠠᡥᠠ, base: true}, {lexeme: pl, surface: ᠰᡳ}], readings: {mollendorff: ahasi}}, {surface: ᠵᡳᡥᡝ, lexemes: [{lexeme: jimbi, surface: ᠵᡳ, base: true},
+            {lexeme: prf, surface: ᡥᡝ}], readings: {mollendorff: jihe}}]
+      reverse: ᠠᡥᠠᠰᡳ ᠵᡳᡥᡝ
+    mnc-Latn/mollendorff:
+      text: Ahasi jihe.
+      tokens: [{surface: Ahasi, lexemes: [{lexeme: aha, surface: Aha, base: true}, {lexeme: pl, surface: si}]}, {surface: jihe, lexemes: [{lexeme: jimbi, surface: ji, base: true}, {lexeme: prf, surface: he}]}]
+      reverse: Ahasi jihe
+  translations:
+    en: The slaves (came|have come).
+  provenance: {author: 'llm:claude@mnc-gates-v2', status: draft}
+- id: s.cf11.117
+  node: mnc.cf11.plural
+  gate: true
+  forms:
+    mnc-Mong/standard:
+      text: ᠠᡥᠠᠰᡳ ᡤᡝᠨᡝᡥᡝ᠉
+      tokens: [{surface: ᠠᡥᠠᠰᡳ, lexemes: [{lexeme: aha, surface: ᠠᡥᠠ, base: true}, {lexeme: pl, surface: ᠰᡳ}], readings: {mollendorff: ahasi}}, {surface: ᡤᡝᠨᡝᡥᡝ, lexemes: [{lexeme: genembi, surface: ᡤᡝᠨᡝ,
+              base: true}, {lexeme: prf, surface: ᡥᡝ}], readings: {mollendorff: genehe}}]
+      reverse: ᠠᡥᠠᠰᡳ ᡤᡝᠨᡝᡥᡝ
+    mnc-Latn/mollendorff:
+      text: Ahasi genehe.
+      tokens: [{surface: Ahasi, lexemes: [{lexeme: aha, surface: Aha, base: true}, {lexeme: pl, surface: si}]}, {surface: genehe, lexemes: [{lexeme: genembi, surface: gene, base: true}, {lexeme: prf, surface: he}]}]
+      reverse: Ahasi genehe
+  translations:
+    en: The slaves (went|have gone).
+  provenance: {author: 'llm:claude@mnc-gates-v2', status: draft}
