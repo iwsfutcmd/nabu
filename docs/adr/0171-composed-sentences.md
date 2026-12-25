@@ -269,7 +269,8 @@ were of this kind, not a matter of valency.
   other clauses are set aside. A word whose every head is in another clause keeps them, unsettled if there are several.
 - **What was set aside is told**, `across` on the found head. A verb it could also serve that has no subject of its own
   shares it (*yo era pobre, pero soy rico*), so the composer swaps no such word, as it already did where the source
-  states the head.
+  states the head. A head the source states no longer hides the second verb: apc's *I want a hot coffee, I'm cold* gave *I want
+  a hot coffee, you're cold*, and 14 such lines of two sentences are gone.
 - **A subject is never left out where an earlier one would be taken for it** (core `phraseVariants`): *él sabe que ella
   está aquí* is not *él sabe que está aquí*, where he is the one who is here. The test is the merge's: an earlier word
   under another head by the same relation, of another lexeme, that the verb as written would take. *Yo quiero ir, pero yo
