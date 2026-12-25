@@ -34,3 +34,5 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lex
 - mnc's pool (533 main, 479 closed-first, `llm:claude@mnc-gates-v1`, REVIEW; sources in `nabu/notes/mnc/gates`): edit
   the YAML now. The Manchu script's marks are its profile's `writing` (᠉ for . ? !). A build blames a gate that repeats
   another track's on the one already there, and refuses nothing: build the main track's specs first.
+- aha (slave, #635) is taught in the singular only, so that gates (`llm:claude@mnc-gates-v2`) can ask ahasi, the
+  plural in -si: never write ahasi in a lesson. The generator's specs have none of this: the YAML is the source.
