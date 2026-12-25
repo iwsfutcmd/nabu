@@ -1710,6 +1710,67 @@ sentences:
   provenance:
     author: llm:claude@hbo-gates-v11
     status: draft
+- id: s.09.125
+  node: hbo.u09.what-are-you-seeking
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: וַיֹּאמֶר הָאִישׁ הִנֵּנִי׃
+      tokens: [{surface: וַיֹּאמֶר, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: amar, base: true}, {lexeme: ms.verb}], readings: {tiberian: wayyṓʾmer}}, {surface: הָאִישׁ, lexemes: [{lexeme: ha,
+              surface: הָ}, {lexeme: ish, surface: אִישׁ, base: true}, {lexeme: sg}], readings: {tiberian: hāʾîš}}, {surface: הִנֵּנִי, lexemes: [{lexeme: hinneh, surface: הִנֵּ, base: true}, {lexeme: sfx-1cs,
+              surface: נִי}], readings: {tiberian: hinnḗnî}, context: pause}]
+      reverse: ויאמר האיש הנני
+  translations:
+    en: 'And the man said: Here I am.'
+  provenance:
+    author: llm:claude@hbo-gates-v12
+    status: draft
+- id: s.09.126
+  node: hbo.u09.what-are-you-seeking
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: הַאִישׁ אַתָּה׃
+      tokens: [{surface: הַאִישׁ, lexemes: [{lexeme: ha.q, surface: הַ}, {lexeme: ish, surface: אִישׁ, base: true}, {lexeme: sg}], readings: {tiberian: haʾîš}}, {surface: אַתָּה, lexeme: atta, readings: {
+            tiberian: ʾattâ}}]
+      reverse: האיש אתה
+  translations:
+    en: Are you a man?
+  provenance:
+    author: llm:claude@hbo-gates-v12
+    status: draft
+- id: s.09.127
+  node: hbo.u09.what-are-you-seeking
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: שְׁלַח־נָא׃
+      tokens: [{surface: שְׁלַח, lexemes: [{lexeme: shalach, base: true}, {lexeme: impv}, {lexeme: ms.verb}], readings: {tiberian: šəlaḥ-}, context: bound}, {surface: נָא, lexeme: na, readings: {tiberian: nāʾ}}]
+      reverse: שלח־נא
+  translations:
+    en: Please send.
+  provenance:
+    author: llm:claude@hbo-gates-v12
+    status: draft
+- id: s.09.128
+  node: hbo.u09.what-are-you-seeking
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הוּא שֹׁלֵחַ׃
+      tokens: [{surface: הוּא, lexeme: hu, readings: {tiberian: hûʾ}}, {surface: שֹׁלֵחַ, lexemes: [{lexeme: shalach, base: true}, {lexeme: ptc}, {lexeme: ms}], readings: {tiberian: šōlēaḥ}}]
+      reverse: הוא שלח
+  translations:
+    en: He is sending.
+  provenance:
+    author: llm:claude@hbo-gates-v12
+    status: draft
 stories:
 - id: hbo.story.seeking-my-brothers
   node: hbo.u09.story

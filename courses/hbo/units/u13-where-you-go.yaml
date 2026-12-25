@@ -1007,6 +1007,67 @@ sentences:
   provenance:
     author: llm:claude@hbo-gates-v11
     status: draft
+- id: s.13.76
+  node: hbo.u13.where-you-die
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֵּה הָעָם׃
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: הָעָם, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: am, surface: עָם, base: true}, {lexeme: sg}], readings: {tiberian: hāʿām}}]
+      reverse: הנה העם
+  translations:
+    en: Here is the people.
+  provenance:
+    author: llm:claude@hbo-gates-v12
+    status: draft
+- id: s.13.77
+  node: hbo.u13.where-you-die
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: תֶּן־לִי לֶחֶם׃
+      tokens: [{surface: תֶּן, lexemes: [{lexeme: natan, base: true}, {lexeme: impv}, {lexeme: ms.verb}], readings: {tiberian: ten-}, context: bound}, {surface: לִי, lexemes: [{lexeme: le, surface: לִ,
+              base: true}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: lî}}, {surface: לֶחֶם, lexemes: [{lexeme: lechem, base: true}, {lexeme: sg}], readings: {tiberian: léḥem}}]
+      reverse: תן־לי לחם
+  translations:
+    en: Give me bread.
+  provenance:
+    author: llm:claude@hbo-gates-v12
+    status: draft
+- id: s.13.78
+  node: hbo.u13.where-you-die
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: רָאִיתִי אֶת־הָעָם׃
+      tokens: [{surface: רָאִיתִי, lexemes: [{lexeme: raah, base: true}, {lexeme: qatal}, {lexeme: perf-1cs}], readings: {tiberian: rāʾî́ṯî}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}, context: bound},
+        {surface: הָעָם, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: am, surface: עָם, base: true}, {lexeme: sg}], readings: {tiberian: hāʿām}}]
+      reverse: ראיתי את־העם
+  translations:
+    en: I saw the people.
+  provenance:
+    author: llm:claude@hbo-gates-v12
+    status: draft
+- id: s.13.79
+  node: hbo.u13.where-you-die
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: תֶּן־לוֹ לֶחֶם׃
+      tokens: [{surface: תֶּן, lexemes: [{lexeme: natan, base: true}, {lexeme: impv}, {lexeme: ms.verb}], readings: {tiberian: ten-}, context: bound}, {surface: לוֹ, lexemes: [{lexeme: le, surface: ל, base: true},
+            {lexeme: sfx-3ms, surface: וֹ}], readings: {tiberian: lô}}, {surface: לֶחֶם, lexemes: [{lexeme: lechem, base: true}, {lexeme: sg}], readings: {tiberian: léḥem}}]
+      reverse: תן־לו לחם
+  translations:
+    en: Give him bread.
+  provenance:
+    author: llm:claude@hbo-gates-v12
+    status: draft
 stories:
 - id: hbo.story.where-you-go
   node: hbo.u13.story

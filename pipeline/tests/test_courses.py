@@ -102,67 +102,12 @@ EXPECTED_WARNINGS = {
         ("gate.missing", "lexeme:pl|after.class=pl-si (closed-first)"),
     },
     "hbo": {
-        # Gate targets the pools cannot fill yet (#66, ADR 0173, after the v3 pass): atoms with no
-        # new host (every word the paradigms take them on is written with them already), pausal
-        # and suffix allomorphs the rules do not give or no host the course has takes, and one or
-        # two short of their own sentences. Listed on #66.
-        # Allomorphs #388 stated (כָּמוֹהוּ, שְׁמַרְתִּ֫יו, the hollow perfect's -tem): no gate
-        # sentence asks them yet (#242).
-        ("gate.missing", "lexeme:kemo|form=כָמוֹ (closed-first)"),
-        ("gate.missing", "lexeme:kemo|form=כָמוֹ (main)"),
-        ("gate.missing", "lexeme:perf-1cs|form=תִי (main)"),
-        ("gate.missing", "lexeme:sfx-2mp|form=כֶם (main)"),
-        ("gate.missing", "lexeme:du|else (closed-first)"),
-        ("gate.missing", "lexeme:du|else (main)"),
-        ("gate.missing", "lexeme:du|form=ـַ֫יִם (closed-first)"),
-        ("gate.missing", "lexeme:du|form=ـַ֫יִם (main)"),
-        ("gate.missing", "lexeme:hinneh|before.with=lexeme:sfx-1cs;context=pause (closed-first)"),
-        ("gate.missing", "lexeme:hinneh|before.with=lexeme:sfx-1cs;context=pause (main)"),
-        ("gate.missing", "lexeme:mah|form=מֶה (closed-first)"),
-        ("gate.missing", "lexeme:pl|after.class=plural-only (closed-first)"),
+        # What the language gives no word for (#242): a noun that is plural of itself is never
+        # met without its plural, so no word is left for a gate; and two nouns alone (ben, shem)
+        # shorten to a shewa before a suffix, both in the lessons and stories throughout.
         ("gate.missing", "lexeme:pl|after.class=plural-only (main)"),
-        ("gate.missing", "lexeme:pl|after.class=plural-ot (closed-first)"),
-        ("gate.missing", "lexeme:sfx-1cp|else (closed-first)"),
-        ("gate.missing", "lexeme:sfx-1cs|form=נִ֤י (closed-first)"),
-        ("gate.missing", "lexeme:sfx-2fs|else (closed-first)"),
-        ("gate.missing", "lexeme:sfx-2fs|else (main)"),
-        ("gate.missing", "lexeme:sfx-2ms|else (closed-first)"),
-        # Nouns in -eh with -hem (#512): no other noun of the course hosts it yet (#242).
-        ("gate.missing", "lexeme:sfx-3mp|after.endsIn={L}{SEG}ה;after.pos=NOUN (closed-first)"),
-        ("gate.missing", "lexeme:sfx-3mp|after.endsIn={L}{SEG}ה;after.pos=NOUN (main)"),
-        ("gate.missing", "rule:hbo-iii-he-noun|apparent-plural (closed-first)"),
-        ("gate.missing", "rule:hbo-iii-he-noun|apparent-plural (main)"),
-        ("gate.missing", "lexeme:sfx-3mp|else (closed-first)"),
-        ("gate.missing", "lexeme:sfx-3ms|after.endsIn={L}{FULL}י (closed-first)"),
-        ("gate.missing", "lexeme:sfx-3ms|after.endsIn={L}{FULL}י (main)"),
-        ("gate.missing", "lexeme:sfx-3ms|form=ה֤וּ (closed-first)"),
-        ("gate.missing", "rule:hbo-construct|hataf (closed-first)"),
-        # הָהָר and הָעָם are in the lessons; the course has no third such word (#242).
-        ("gate.missing", "rule:hbo-article|stressed (closed-first)"),
-        ("gate.missing", "rule:hbo-article|stressed (main)"),
-        ("gate.missing", "rule:hbo-interrogative|guttural (closed-first)"),
-        ("gate.missing", "rule:hbo-interrogative|guttural (main)"),
-        ("gate.missing", "rule:hbo-maqaf|holem (closed-first)"),
-        ("gate.missing", "rule:hbo-maqaf|holem (main)"),
-        ("gate.missing", "rule:hbo-maqaf|proclitic (closed-first)"),
-        ("gate.missing", "rule:hbo-maqaf|proclitic (main)"),
-        ("gate.missing", "rule:hbo-maqaf|tsere (closed-first)"),
-        ("gate.missing", "rule:hbo-maqaf|tsere (main)"),
-        ("gate.missing", "rule:hbo-pause|akh (main)"),
-        ("gate.missing", "rule:hbo-pause|retract (closed-first)"),
-        ("gate.missing", "rule:hbo-pause|retract (main)"),
-        ("gate.missing", "rule:hbo-plural-suffix|dual (closed-first)"),
-        ("gate.missing", "rule:hbo-plural-suffix|dual (main)"),
-        ("gate.missing", "rule:hbo-preposition|shewa (closed-first)"),
-        ("gate.missing", "rule:hbo-quiescent-alef|prefix (closed-first)"),
-        ("gate.missing", "rule:hbo-reduction|hataf (main)"),
-        ("gate.missing", "rule:hbo-relative|double (closed-first)"),
-        ("gate.missing", "rule:hbo-relative|double (main)"),
-        ("gate.missing", "rule:hbo-short-tsere|closed (main)"),
         ("gate.missing", "rule:hbo-short-tsere|suffix (closed-first)"),
         ("gate.missing", "rule:hbo-short-tsere|suffix (main)"),
-        ("gate.missing", "spell:hbo-Hebr/tiberian|find=ֹ;after=[א-הז-ת][ּׁׂ]* (main)"),
-        ("gate.missing", "spell:hbo-Hebr/tiberian|find=ֻ;after=[א-ת][ּׁׂ]* (closed-first)"),
     },
     "grc": {
         # Gate targets the pools do not cover yet (ADR 0173): atoms the track's lessons write

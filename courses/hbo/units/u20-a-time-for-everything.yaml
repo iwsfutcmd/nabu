@@ -757,6 +757,7 @@ sentences:
     status: draft
 - id: s.20.58
   node: hbo.u20.the-blessing
+  gate: true
   forms:
     hbo-Hebr/tiberian:
       text: הִנֵּה יָדַי׃
@@ -916,6 +917,36 @@ sentences:
     en: He built (himself a city|a city for himself).
   provenance:
     author: llm:claude@hbo-gates-v11
+    status: draft
+- id: s.20.69
+  node: hbo.u20.the-blessing
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֵּה כַּפַּיִם׃
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: כַּפַּיִם, lexemes: [{lexeme: kaf, surface: כַּפַּ, base: true}, {lexeme: du, surface: יִם}], readings: {tiberian: kappáyim}}]
+      reverse: הנה כפים
+  translations:
+    en: Here are (two )?palms.
+  provenance:
+    author: llm:claude@hbo-gates-v12
+    status: draft
+- id: s.20.70
+  node: hbo.u20.the-blessing
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֵּה יָדֶיךָ׃
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: יָדֶיךָ, lexemes: [{lexeme: yad, surface: יָדֶ, base: true}, {lexeme: du}, {lexeme: sfx-2ms, surface: יךָ}], readings: {
+            tiberian: yāḏêḵā}}]
+      reverse: הנה ידיך
+  translations:
+    en: Here are your hands.
+  provenance:
+    author: llm:claude@hbo-gates-v12
     status: draft
 stories:
 - id: hbo.story.a-time-for-everything

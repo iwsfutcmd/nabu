@@ -533,6 +533,7 @@ sentences:
     status: draft
 - id: s.cv08.33
   node: hbo.cv08.bless
+  gate: true
   forms:
     hbo-Hebr/tiberian:
       text: הִנֵּה יָדֵינוּ׃
@@ -1500,18 +1501,6 @@ sentences:
       because their (evil|wickedness) has (come up|risen) before me
   provenance:
     author: llm:claude@hbo-second-words-v4
-    status: draft
-- id: s.cv08.105
-  node: hbo.cv08.second-words
-  forms:
-    hbo-Hebr/tiberian:
-      text: וַיַּרְא אֶת־מִקְנֵיהֶם׃
-      tokens: [{surface: וַיַּרְא, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: raah, base: true}, {lexeme: ms.verb}], readings: {tiberian: wayyarʾ}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}}, {surface: מִקְנֵיהֶם, lexemes: [{lexeme: miqneh, surface: מִקְנֵי, base: true}, {lexeme: sg}, {lexeme: sfx-3mp, surface: הֶם}], readings: {tiberian: miqnêhem}}]
-      reverse: וירא את מקניהם
-  translations:
-    en: And he saw their livestock.
-  provenance:
-    author: llm:claude@hbo-rule-gaps-501
     status: draft
 - id: s.cv08.106
   node: hbo.cv08.second-words
@@ -2732,6 +2721,261 @@ sentences:
     en: He built (me a city|a city for me).
   provenance:
     author: llm:claude@hbo-gates-v11
+    status: draft
+- id: s.cv08.184
+  node: hbo.cv08.bless
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֵּה יָדִי׃
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: יָדִי, lexemes: [{lexeme: yad, surface: יָדִ, base: true}, {lexeme: sg}, {lexeme: sfx-1cs, surface: י}], readings: {
+            tiberian: yāḏî}}]
+      reverse: הנה ידי
+  translations:
+    en: Here is my hand.
+  provenance:
+    author: llm:claude@hbo-second-words-v9
+    status: draft
+- id: s.cv08.185
+  node: hbo.cv08.covenant
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: אֵין לוֹ יָדַיִם׃
+      tokens: [{surface: אֵין, lexeme: eyn, readings: {tiberian: ʾên}}, {surface: לוֹ, lexemes: [{lexeme: le, surface: ל, base: true}, {lexeme: sfx-3ms, surface: וֹ}], readings: {tiberian: lô}}, {surface: יָדַיִם,
+          lexemes: [{lexeme: yad, surface: יָדַ, base: true}, {lexeme: du, surface: יִם}], readings: {tiberian: yāḏáyim}}]
+      reverse: אין לו ידים
+  translations:
+    en: He has no hands.
+  provenance:
+    author: llm:claude@hbo-gates-v12
+    status: draft
+- id: s.cv08.186
+  node: hbo.cv08.covenant
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: רָאִיתִי יָדַיִם׃
+      tokens: [{surface: רָאִיתִי, lexemes: [{lexeme: raah, base: true}, {lexeme: qatal}, {lexeme: perf-1cs}], readings: {tiberian: rāʾî́ṯî}}, {surface: יָדַיִם, lexemes: [{lexeme: yad, surface: יָדַ, base: true},
+            {lexeme: du, surface: יִם}], readings: {tiberian: yāḏáyim}}]
+      reverse: ראיתי ידים
+  translations:
+    en: I saw (two )?hands.
+  provenance:
+    author: llm:claude@hbo-gates-v12
+    status: draft
+- id: s.cv08.187
+  node: hbo.cv08.covenant
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: רָאִיתִי אֶת־יָדֶיךָ׃
+      tokens: [{surface: רָאִיתִי, lexemes: [{lexeme: raah, base: true}, {lexeme: qatal}, {lexeme: perf-1cs}], readings: {tiberian: rāʾî́ṯî}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}, context: bound},
+        {surface: יָדֶיךָ, lexemes: [{lexeme: yad, surface: יָדֶ, base: true}, {lexeme: du}, {lexeme: sfx-2ms, surface: יךָ}], readings: {tiberian: yāḏêḵā}}]
+      reverse: ראיתי את־ידיך
+  translations:
+    en: I saw your hands.
+  provenance:
+    author: llm:claude@hbo-gates-v12
+    status: draft
+- id: s.cv08.188
+  node: hbo.cv08.covenant
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֵּה גּוֹרָלוֹת׃
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: גּוֹרָלוֹת, lexemes: [{lexeme: goral, base: true}, {lexeme: pl}], readings: {tiberian: gôrālôṯ}}]
+      reverse: הנה גורלות
+  translations:
+    en: Here are lots.
+  provenance:
+    author: llm:claude@hbo-gates-v12
+    status: draft
+- id: s.cv08.189
+  node: hbo.cv08.covenant
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: שְׁמָעוּנִי׃
+      tokens: [{surface: שְׁמָעוּנִי, lexemes: [{lexeme: shama, surface: שְׁמָע, base: true}, {lexeme: qatal}, {lexeme: perf-3cp, surface: וּ}, {lexeme: sfx-1cs, surface: נִי}], readings: {tiberian: šəmāʿûnî}}]
+      reverse: שמעוני
+  translations:
+    en: They heard me.
+  provenance:
+    author: llm:claude@hbo-gates-v12
+    status: draft
+- id: s.cv08.190
+  node: hbo.cv08.covenant
+  gate: true
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    hbo-Hebr/tiberian:
+      text: לֹא שְׁמַעְתִּיךְ׃
+      tokens: [{surface: לֹא, lexeme: lo, readings: {tiberian: lōʾ}}, {surface: שְׁמַעְתִּיךְ, lexemes: [{lexeme: shama, surface: שְׁמַעְ, base: true}, {lexeme: qatal}, {lexeme: perf-1cs, surface: תִּי},
+            {lexeme: sfx-2fs, surface: ךְ}], readings: {tiberian: šəmaʿtîḵ}}]
+      reverse: לא שמעתיך
+  translations:
+    en: I did not hear you.
+  provenance:
+    author: llm:claude@hbo-gates-v12
+    status: draft
+- id: s.cv08.191
+  node: hbo.cv08.covenant
+  gate: true
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    hbo-Hebr/tiberian:
+      text: לֹא יְדַעְתִּיךְ׃
+      tokens: [{surface: לֹא, lexeme: lo, readings: {tiberian: lōʾ}}, {surface: יְדַעְתִּיךְ, lexemes: [{lexeme: yada, surface: יְדַעְ, base: true}, {lexeme: qatal}, {lexeme: perf-1cs, surface: תִּי}, {
+              lexeme: sfx-2fs, surface: ךְ}], readings: {tiberian: yəḏaʿtîḵ}}]
+      reverse: לא ידעתיך
+  translations:
+    en: I did not know you.
+  provenance:
+    author: llm:claude@hbo-gates-v12
+    status: draft
+- id: s.cv08.192
+  node: hbo.cv08.covenant
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: שְׁמָעוּהוּ׃
+      tokens: [{surface: שְׁמָעוּהוּ, lexemes: [{lexeme: shama, surface: שְׁמָע, base: true}, {lexeme: qatal}, {lexeme: perf-3cp, surface: וּ}, {lexeme: sfx-3ms, surface: הוּ}], readings: {tiberian: šəmāʿû́hû}}]
+      reverse: שמעוהו
+  translations:
+    en: They heard him.
+  provenance:
+    author: llm:claude@hbo-gates-v12
+    status: draft
+- id: s.cv08.193
+  node: hbo.cv08.covenant
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: יְדָעוּהוּ׃
+      tokens: [{surface: יְדָעוּהוּ, lexemes: [{lexeme: yada, surface: יְדָע, base: true}, {lexeme: qatal}, {lexeme: perf-3cp, surface: וּ}, {lexeme: sfx-3ms, surface: הוּ}], readings: {tiberian: yəḏāʿû́hû}}]
+      reverse: ידעוהו
+  translations:
+    en: They knew him.
+  provenance:
+    author: llm:claude@hbo-gates-v12
+    status: draft
+- id: s.cv08.194
+  node: hbo.cv08.covenant
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: מִקְנֵיהֶם בָּעִיר׃
+      tokens: [{surface: מִקְנֵיהֶם, lexemes: [{lexeme: miqneh, surface: מִקְנֵי, base: true}, {lexeme: sg}, {lexeme: sfx-3mp, surface: הֶם}], readings: {tiberian: miqnêhem}}, {surface: בָּעִיר, lexemes: [
+            {lexeme: be, surface: בָּ}, {lexeme: ha, surface: ''}, {lexeme: ir, surface: עִיר, base: true}, {lexeme: sg}], readings: {tiberian: bāʿîr}}]
+      reverse: מקניהם בעיר
+  translations:
+    en: Their livestock is in the city.
+  provenance:
+    author: llm:claude@hbo-gates-v12
+    status: draft
+- id: s.cv08.195
+  node: hbo.cv08.covenant
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: לֹא רָאִיתִי אֶת־מִקְנֵיהֶם׃
+      tokens: [{surface: לֹא, lexeme: lo, readings: {tiberian: lōʾ}}, {surface: רָאִיתִי, lexemes: [{lexeme: raah, base: true}, {lexeme: qatal}, {lexeme: perf-1cs}], readings: {tiberian: rāʾî́ṯî}}, {surface: אֶת,
+          lexeme: et, readings: {tiberian: ʾeṯ-}, context: bound}, {surface: מִקְנֵיהֶם, lexemes: [{lexeme: miqneh, surface: מִקְנֵי, base: true}, {lexeme: sg}, {lexeme: sfx-3mp, surface: הֶם}], readings: {
+            tiberian: miqnêhem}}]
+      reverse: לא ראיתי את־מקניהם
+  translations:
+    en: I did not see their livestock.
+  provenance:
+    author: llm:claude@hbo-gates-v12
+    status: draft
+- id: s.cv08.196
+  node: hbo.cv08.covenant
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: רָאִיתִי אֶת־מִקְנֵיהֶם׃
+      tokens: [{surface: רָאִיתִי, lexemes: [{lexeme: raah, base: true}, {lexeme: qatal}, {lexeme: perf-1cs}], readings: {tiberian: rāʾî́ṯî}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}, context: bound},
+        {surface: מִקְנֵיהֶם, lexemes: [{lexeme: miqneh, surface: מִקְנֵי, base: true}, {lexeme: sg}, {lexeme: sfx-3mp, surface: הֶם}], readings: {tiberian: miqnêhem}}]
+      reverse: ראיתי את־מקניהם
+  translations:
+    en: I saw their livestock.
+  provenance:
+    author: llm:claude@hbo-gates-v12
+    status: draft
+- id: s.cv08.197
+  node: hbo.cv08.covenant
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: מִקְנֵיהֶם פֹּה׃
+      tokens: [{surface: מִקְנֵיהֶם, lexemes: [{lexeme: miqneh, surface: מִקְנֵי, base: true}, {lexeme: sg}, {lexeme: sfx-3mp, surface: הֶם}], readings: {tiberian: miqnêhem}}, {surface: פֹּה, lexeme: po,
+          readings: {tiberian: pōh}}]
+      reverse: מקניהם פה
+  translations:
+    en: Their livestock is here.
+  provenance:
+    author: llm:claude@hbo-gates-v12
+    status: draft
+- id: s.cv08.199
+  node: hbo.cv08.bless
+  forms:
+    hbo-Hebr/tiberian:
+      text: בִּרְכַּת הַמֶּלֶךְ גְּדוֹלָה׃
+      tokens: [{surface: בִּרְכַּת, lexemes: [{lexeme: berakhah, base: true}, {lexeme: sg}, {lexeme: cons}], readings: {tiberian: birkaṯ}}, {surface: הַמֶּלֶךְ, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: melekh,
+              surface: מֶּלֶךְ, base: true}, {lexeme: sg}], readings: {tiberian: hamméleḵ}}, {surface: גְּדוֹלָה, lexemes: [{lexeme: gadol, base: true}, {lexeme: fs}], readings: {tiberian: gəḏôlâ}}]
+      reverse: ברכת המלך גדולה
+  translations:
+    en: The (king's blessing|blessing of the king) is great.
+  provenance:
+    author: llm:claude@hbo-second-words-v9
+    status: draft
+- id: s.cv08.200
+  node: hbo.cv08.bless
+  forms:
+    hbo-Hebr/tiberian:
+      text: מִנְחַת הַמֶּלֶךְ פֹּה׃
+      tokens: [{surface: מִנְחַת, lexemes: [{lexeme: minchah, base: true}, {lexeme: sg}, {lexeme: cons}], readings: {tiberian: minḥaṯ}}, {surface: הַמֶּלֶךְ, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: melekh,
+              surface: מֶּלֶךְ, base: true}, {lexeme: sg}], readings: {tiberian: hamméleḵ}}, {surface: פֹּה, lexeme: po, readings: {tiberian: pōh}}]
+      reverse: מנחת המלך פה
+  translations:
+    en: The (king's gift|gift of the king) is here.
+  provenance:
+    author: llm:claude@hbo-second-words-v9
+    status: draft
+- id: s.cv08.201
+  node: hbo.cv08.covenant
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: אַדְמַת הָאִישׁ׃
+      tokens: [{surface: אַדְמַת, lexemes: [{lexeme: adamah, base: true}, {lexeme: sg}, {lexeme: cons}], readings: {tiberian: ʾaḏmaṯ}}, {surface: הָאִישׁ, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ish,
+              surface: אִישׁ, base: true}, {lexeme: sg}], readings: {tiberian: hāʾîš}}]
+      reverse: אדמת האיש
+  translations:
+    en: the man's land
+  provenance:
+    author: llm:claude@hbo-gates-v12
+    status: draft
+- id: s.cv08.202
+  node: hbo.cv08.covenant
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֵּה אַדְמַת הָאִישׁ׃
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: אַדְמַת, lexemes: [{lexeme: adamah, base: true}, {lexeme: sg}, {lexeme: cons}], readings: {tiberian: ʾaḏmaṯ}}, {
+          surface: הָאִישׁ, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ish, surface: אִישׁ, base: true}, {lexeme: sg}], readings: {tiberian: hāʾîš}}]
+      reverse: הנה אדמת האיש
+  translations:
+    en: Here is the (man's land|land of the man).
+  provenance:
+    author: llm:claude@hbo-gates-v12
     status: draft
 stories:
 - id: hbo.story.cv08

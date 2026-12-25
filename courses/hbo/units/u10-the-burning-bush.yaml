@@ -1052,6 +1052,7 @@ sentences:
     status: draft
 - id: s.10.82
   node: hbo.u10.holy-ground
+  gate: true
   forms:
     hbo-Hebr/tiberian:
       text: וַיַּרְא אֶת־מִקְנֵיהֶם׃
@@ -1262,6 +1263,61 @@ sentences:
     en: And I loved Jacob.
   provenance:
     author: llm:claude@hbo-gates-v11
+    status: draft
+- id: s.10.96
+  node: hbo.u10.holy-ground
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֵּה יָדַיִם׃
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: יָדַיִם, lexemes: [{lexeme: yad, surface: יָדַ, base: true}, {lexeme: du, surface: יִם}], readings: {tiberian: yāḏáyim}}]
+      reverse: הנה ידים
+  translations:
+    en: Here are (two )?hands.
+  provenance:
+    author: llm:claude@hbo-gates-v12
+    status: draft
+- id: s.10.97
+  node: hbo.u10.holy-ground
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֵּה מִקְנֵיהֶם׃
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: מִקְנֵיהֶם, lexemes: [{lexeme: miqneh, surface: מִקְנֵי, base: true}, {lexeme: sg}, {lexeme: sfx-3mp, surface: הֶם}],
+          readings: {tiberian: miqnêhem}}]
+      reverse: הנה מקניהם
+  translations:
+    en: Here is their livestock.
+  provenance:
+    author: llm:claude@hbo-gates-v12
+    status: draft
+- id: s.10.98
+  node: hbo.u10.holy-ground
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: מִקְנֵיהֶם טוֹב׃
+      tokens: [{surface: מִקְנֵיהֶם, lexemes: [{lexeme: miqneh, surface: מִקְנֵי, base: true}, {lexeme: sg}, {lexeme: sfx-3mp, surface: הֶם}], readings: {tiberian: miqnêhem}}, {surface: טוֹב, lexemes: [
+            {lexeme: tov, base: true}, {lexeme: ms}], readings: {tiberian: ṭôḇ}}]
+      reverse: מקניהם טוב
+  translations:
+    en: Their livestock is good.
+  provenance:
+    author: llm:claude@hbo-gates-v12
+    status: draft
+- id: s.10.99
+  node: hbo.u10.holy-ground
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: מִקְנֵיהֶם בַּשָּׂדֶה׃
+      tokens: [{surface: מִקְנֵיהֶם, lexemes: [{lexeme: miqneh, surface: מִקְנֵי, base: true}, {lexeme: sg}, {lexeme: sfx-3mp, surface: הֶם}], readings: {tiberian: miqnêhem}}, {surface: בַּשָּׂדֶה, lexemes: [
+            {lexeme: be, surface: בַּ}, {lexeme: ha, surface: ''}, {lexeme: sadeh, surface: שָּׂדֶה, base: true}, {lexeme: sg}], readings: {tiberian: baśśāḏeh}}]
+      reverse: מקניהם בשדה
+  translations:
+    en: Their livestock is in the field.
+  provenance:
+    author: llm:claude@hbo-gates-v12
     status: draft
 stories:
 - id: hbo.story.the-burning-bush

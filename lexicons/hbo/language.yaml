@@ -210,7 +210,7 @@ rules:
   branches: {suffix: {en: "before a suffix"}}
 - id: 'rule:hbo-geminate'
   name: {en: "nouns and words with a doubled last letter"}
-  branches: {suffix: {en: "in a preposition before a suffix"}, hireq: {en: "after a tsere"}, patah: {en: "after a qamets"}, noun: {en: "in a noun before an ending"}, compensatory: {en: "where the letter is a guttural"}}
+  branches: {suffix: {en: "in a preposition before a suffix"}, hireq: {en: "after a tsere"}, qubuts: {en: "after a holem"}, patah: {en: "after a qamets"}, noun: {en: "in a noun before an ending"}, compensatory: {en: "where the letter is a guttural"}}
 - id: 'rule:hbo-guttural'
   name: {en: "a guttural at the end of a verb"}
   branches: {helping-vowel: {en: "in the ending for 'you' (a woman)"}}
@@ -805,6 +805,7 @@ phonology:
 # A noun of a geminate root (class doubling) doubles its last letter before an ending, a tsere before it hireq (עַם,
 # עַמִּי; אֵם, אִמּוֹ; כַּד, כַּדָּהּ); a guttural or resh, never doubled, lengthens the vowel before it (הַר, הָרִים: JM §§ 20, 98d). REVIEW.
 - {id: 'rule:hbo-geminate', branch: hireq, when: {class: doubling}, find: "{L}{TSE}{NG}*+", to: "{L}\u05B4{NG}\u05BC+"}
+- {id: 'rule:hbo-geminate', branch: qubuts, when: {class: doubling}, find: "{L}{HOL}{NG}*+", to: "{L}\u05BB{NG}\u05BC+"}  # a holem there qubuts: כֻּלָּם, כֻּלּוֹ (JM § 98e). REVIEW (#242)
 - {id: 'rule:hbo-geminate', branch: patah, when: {class: doubling}, find: "{L}{QAM}{NG}*+", to: "{L}\u05B7{NG}\u05BC+"}  # a qamets before the doubled letter is patah, the syllable closed (גְּמַלִּים, Gn 24:10: the doubling JM § 20; REVIEW)
 - {id: 'rule:hbo-geminate', branch: noun, when: {class: doubling}, find: "{NG}*+", after: "{L}*", to: "{NG}\u05BC+"}
 - {id: 'rule:hbo-geminate', branch: compensatory, when: {class: doubling}, find: "{L}{PAT}{GR}*+", to: "{L}\u05B8{GR}+"}

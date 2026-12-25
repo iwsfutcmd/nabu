@@ -486,6 +486,7 @@ sentences:
     status: draft
 - id: s.06.41
   node: hbo.u06.as-he-said
+  gate: true
   tags:
   - persons:
       addressee: m
@@ -785,6 +786,41 @@ sentences:
     en: I will hide.
   provenance:
     author: llm:claude@hbo-gates-v11
+    status: draft
+- id: s.06.62
+  node: hbo.u06.as-he-said
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: שְׁמָר־לְךָ׃
+      tokens: [{surface: שְׁמָר, lexemes: [{lexeme: shamar, base: true}, {lexeme: impv}, {lexeme: ms.verb}], readings: {tiberian: šəmor-}, context: bound}, {surface: לְךָ, lexemes: [{lexeme: le, surface: לְ,
+              base: true}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: ləḵā}}]
+      reverse: שמר־לך
+  translations:
+    en: Guard yourself.
+  provenance:
+    author: llm:claude@hbo-gates-v12
+    status: draft
+- id: s.06.63
+  node: hbo.u06.as-he-said
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: שְׁמָר־לִי אֶת־הַגָּן׃
+      tokens: [{surface: שְׁמָר, lexemes: [{lexeme: shamar, base: true}, {lexeme: impv}, {lexeme: ms.verb}], readings: {tiberian: šəmor-}, context: bound}, {surface: לִי, lexemes: [{lexeme: le, surface: לִ,
+              base: true}, {lexeme: sfx-1cs, surface: י}], readings: {tiberian: lî}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}, context: bound}, {surface: הַגָּן, lexemes: [{lexeme: ha, surface: הַ},
+            {lexeme: gan, surface: גָּן, base: true}, {lexeme: sg}], readings: {tiberian: haggān}}]
+      reverse: שמר־לי את־הגן
+  translations:
+    en: Guard the garden for me.
+  provenance:
+    author: llm:claude@hbo-gates-v12
     status: draft
 stories:
 - id: hbo.story.go-forth

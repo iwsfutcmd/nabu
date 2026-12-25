@@ -342,6 +342,18 @@ sentences:
   provenance:
     author: llm:claude@hbo-closed-first-v1
     status: draft
+- id: s.cf07.40
+  node: hbo.cf07.and-then
+  forms:
+    hbo-Hebr/tiberian:
+      text: מֶה הָיָה׃
+      tokens: [{surface: מֶה, lexeme: mah, readings: {tiberian: meh}}, {surface: הָיָה, lexemes: [{lexeme: hayah, base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: hāyâ}}]
+      reverse: מה היה
+  translations:
+    en: What happened?
+  provenance:
+    author: llm:claude@hbo-second-words-v9
+    status: draft
 - id: s.cf07.21
   node: hbo.cf07.and-then
   gate: true
@@ -501,4 +513,46 @@ sentences:
     en: And I went to the mountain.
   provenance:
     author: llm:claude@hbo-gates-v11
+    status: draft
+- id: s.cf07.31
+  node: hbo.cf07.and-then
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: וַיֹּאמֶר הִנֵּנִי׃
+      tokens: [{surface: וַיֹּאמֶר, lexemes: [{lexeme: wayyiqtol}, {lexeme: impf-3}, {lexeme: amar, base: true}, {lexeme: ms.verb}], readings: {tiberian: wayyṓʾmer}}, {surface: הִנֵּנִי, lexemes: [{lexeme: hinneh,
+              surface: הִנֵּ, base: true}, {lexeme: sfx-1cs, surface: נִי}], readings: {tiberian: hinnḗnî}, context: pause}]
+      reverse: ויאמר הנני
+  translations:
+    en: 'And he said: Here I am.'
+  provenance:
+    author: llm:claude@hbo-gates-v12
+    status: draft
+- id: s.cf07.41
+  node: hbo.cf07.and-then
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: מֶה הָיָה בָּעִיר׃
+      tokens: [{surface: מֶה, lexeme: mah, readings: {tiberian: meh}}, {surface: הָיָה, lexemes: [{lexeme: hayah, base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: hāyâ}}, {surface: בָּעִיר,
+          lexemes: [{lexeme: be, surface: בָּ}, {lexeme: ha, surface: ''}, {lexeme: ir, surface: עִיר, base: true}, {lexeme: sg}], readings: {tiberian: bāʿîr}}]
+      reverse: מה היה בעיר
+  translations:
+    en: What happened in the city?
+  provenance:
+    author: llm:claude@hbo-gates-v12
+    status: draft
+- id: s.cf07.42
+  node: hbo.cf07.and-then
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: מֶה הָיָה שָׁם׃
+      tokens: [{surface: מֶה, lexeme: mah, readings: {tiberian: meh}}, {surface: הָיָה, lexemes: [{lexeme: hayah, base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: hāyâ}}, {surface: שָׁם,
+          lexeme: sham, readings: {tiberian: šām}}]
+      reverse: מה היה שם
+  translations:
+    en: What happened there?
+  provenance:
+    author: llm:claude@hbo-gates-v12
     status: draft

@@ -33,6 +33,7 @@ nodes:
   - lexeme:yarad
   - lexeme:yatsa
   - lexeme:derekh
+  - lexeme:av.cloud
 - id: hbo.cv02.story
   kind: story
 sentences:
@@ -385,6 +386,7 @@ sentences:
     status: draft
 - id: s.cv02.25
   node: hbo.cv02.mountain-sea
+  gate: true
   tags:
   - persons:
       addressee: m
@@ -421,6 +423,18 @@ sentences:
     en: I have given you the land.
   provenance:
     author: llm:claude@hbo-second-words-v1
+    status: draft
+- id: s.cv02.80
+  node: hbo.cv02.mountain-sea
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֵּה עָב׃
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: עָב, lexemes: [{lexeme: av.cloud, base: true}, {lexeme: sg}], readings: {tiberian: ʿāḇ}}]
+      reverse: הנה עב
+  translations:
+    en: Here is a cloud.
+  provenance:
+    author: llm:claude@hbo-second-words-v9
     status: draft
 - id: s.cv02.28
   node: hbo.cv02.mountain-sea
@@ -1075,6 +1089,82 @@ sentences:
     en: Here I am on the road.
   provenance:
     author: llm:claude@hbo-gates-v3
+    status: draft
+- id: s.cv02.73
+  node: hbo.cv02.mountain-sea
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: שָׁמֶיךָ גְּדוֹלִים׃
+      tokens: [{surface: שָׁמֶיךָ, lexemes: [{lexeme: shamayim, surface: שָׁמֶי, base: true}, {lexeme: pl}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: šāmêḵā}}, {surface: גְּדוֹלִים, lexemes: [
+            {lexeme: gadol, base: true}, {lexeme: mp}], readings: {tiberian: gəḏôlîm}}]
+      reverse: שמיך גדולים
+  translations:
+    en: Your heavens are great.
+  provenance:
+    author: llm:claude@hbo-gates-v12
+    status: draft
+- id: s.cv02.74
+  node: hbo.cv02.mountain-sea
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    hbo-Hebr/tiberian:
+      text: שָׁמֶיךָ טוֹבִים׃
+      tokens: [{surface: שָׁמֶיךָ, lexemes: [{lexeme: shamayim, surface: שָׁמֶי, base: true}, {lexeme: pl}, {lexeme: sfx-2ms, surface: ךָ}], readings: {tiberian: šāmêḵā}}, {surface: טוֹבִים, lexemes: [
+            {lexeme: tov, base: true}, {lexeme: mp}], readings: {tiberian: ṭôḇîm}}]
+      reverse: שמיך טובים
+  translations:
+    en: Your heavens are good.
+  provenance:
+    author: llm:claude@hbo-gates-v12
+    status: draft
+- id: s.cv02.75
+  node: hbo.cv02.mountain-sea
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הָעִיר לֵאלֹהִים׃
+      tokens: [{surface: הָעִיר, lexemes: [{lexeme: ha, surface: הָ}, {lexeme: ir, surface: עִיר, base: true}, {lexeme: sg}], readings: {tiberian: hāʿîr}}, {surface: לֵאלֹהִים, lexemes: [{lexeme: le, surface: לֵ},
+            {lexeme: elohim, surface: אלֹהִים, base: true}, {lexeme: sg}], readings: {tiberian: lēʾlōhîm}}]
+      reverse: העיר לאלהים
+  translations:
+    en: The city belongs to God.
+  provenance:
+    author: llm:claude@hbo-gates-v12
+    status: draft
+- id: s.cv02.81
+  node: hbo.cv02.mountain-sea
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִנֵּה הָעָב׃
+      tokens: [{surface: הִנֵּה, lexeme: hinneh, readings: {tiberian: hinnēh}}, {surface: הָעָב, lexemes: [{lexeme: ha, surface: הָ, base: true}, {lexeme: av.cloud, surface: עָב}, {lexeme: sg}], readings: {
+            tiberian: hāʿāḇ}}]
+      reverse: הנה העב
+  translations:
+    en: Here is the cloud.
+  provenance:
+    author: llm:claude@hbo-gates-v12
+    status: draft
+- id: s.cv02.82
+  node: hbo.cv02.mountain-sea
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: רָאִיתִי אֶת־הָעָב׃
+      tokens: [{surface: רָאִיתִי, lexemes: [{lexeme: raah, base: true}, {lexeme: qatal}, {lexeme: perf-1cs}], readings: {tiberian: rāʾî́ṯî}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}, context: bound},
+        {surface: הָעָב, lexemes: [{lexeme: ha, surface: הָ, base: true}, {lexeme: av.cloud, surface: עָב}, {lexeme: sg}], readings: {tiberian: hāʿāḇ}}]
+      reverse: ראיתי את־העב
+  translations:
+    en: I saw the cloud.
+  provenance:
+    author: llm:claude@hbo-gates-v12
     status: draft
 stories:
 - id: hbo.story.cv02

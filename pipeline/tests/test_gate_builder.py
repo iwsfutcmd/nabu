@@ -217,6 +217,19 @@ def test_a_course_writing_its_points_builds_pointed_words_and_a_plain_reverse(
         assert token is not None and not problems
         said[context] = str(token.by_orth["hbo-Hebr/tiberian"]["surface"])
     assert said["pause"] == said[None].replace("\u05b7", "\u05b5") != said[None]
+    # The next word's letters reach core too (#242): מֶה before הָ, else מַה; and a word the spec
+    # says is bound takes the profile's binding join, a maqaf.
+    mah = gb.Word(lexemes=[{"lexeme": "lexeme:mah", "base": True}])
+    assert words.reads_letters(mah)
+    asked = [
+        words.word(mah, "lexeme:hayah", letters)[0]
+        for letters in ("\u05d4\u05b8\u05d9\u05b8\u05d4", "\u05d6\u05b9\u05bc\u05d0\u05ea")
+    ]
+    assert [t and t.spelled["hbo-Hebr/tiberian"] for t in asked] == [
+        "\u05de\u05b6\u05d4",
+        "\u05de\u05b7\u05d4",
+    ]
+    assert gb.binding(PROFILES["hbo-Hebr/tiberian"]) == "\u05be"
     assert all(t.get("readings", {}).get("tiberian") != "x" for t in out["tokens"])
 
 
