@@ -496,23 +496,38 @@ def report(
     asked = [
         x for x in every_introduced if cells.get(pos_of.get(x, "")) and not _invariable(lang, x)
     ]
+    # A cell of several values at once (`Case=Acc,Nom`: a neuter's one form for both) is a word's
+    # only where an exponent makes it, so it is asked strictly: a masculine has no such form
+    # (grc's pater). Any other cell may be made of zeros alone, and is still a form.
+    halves = [
+        (x, strict, half)
+        for x in asked
+        for strict in (False, True)
+        if (
+            half := [
+                c
+                for c in _cells_of(lang, x, cells[pos_of[x]])
+                if any("," in v for v in c.values()) == strict
+            ]
+        )
+    ]
     requests = [
         {
             "op": "paradigm",
             **source,
             "lexeme": x,
-            "cells": _cells_of(lang, x, cells[pos_of[x]]),
+            "cells": half,
             "spellings": False,
-            "strict": False,
+            "strict": strict,
         }
-        for x in asked
+        for x, strict, half in halves
     ]
     answers = cli.batch(requests) if requests else []
     forms: dict[str, set[str]] = {}
     #: lexeme → form → the lexemes merged to make it (a track can ask it where it has them all).
     form_needs: dict[str, dict[str, list[str]]] = defaultdict(dict)
     always: dict[str, set[str]] = {}
-    for x, answer in zip(asked, answers, strict=True):
+    for (x, _, _), answer in zip(halves, answers, strict=True):
         for r in cast(list[Any], answer):
             result = cast(dict[str, Any], r.get("result") or {})
             if not result.get("ok"):

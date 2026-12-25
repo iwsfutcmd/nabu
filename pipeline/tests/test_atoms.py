@@ -393,3 +393,13 @@ def test_an_atom_no_lesson_writes_is_no_gate_target() -> None:
     unwritten.stories["lexeme:kniha"].add("st.1")
     [t] = measure(r, lexicon, None).tracks
     assert [x.atom for x in t.rules] == [dat, nom]
+
+
+def test_a_cell_of_two_cases_at_once_is_a_neuters_alone(core_cli: CoreCli) -> None:
+    """A neuter's one form for nominative and accusative (`Case=Acc,Nom`) is no form of a
+    masculine: grc's pater takes no accent rule there, so of meter, thygater and pater the first
+    two alone move their accent (meter's is the gates')."""
+    _diags, compiled = compiled_course(core_cli, "grc")
+    assert compiled is not None and compiled.atoms is not None
+    e_grade = "rule:grc-accent|e-grade"
+    assert compiled.atoms.hosts_of("rule", e_grade) == {"lexeme:meter", "lexeme:thygater"}

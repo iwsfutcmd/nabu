@@ -70,3 +70,5 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lex
   The noun reads its subject's number (`controller: nsubj`, ADR 0187):
   a vy addressing one person states `feats: {Polite: Form}` on its token (vy `chooses: [Polite]`) and takes either number
   (vy ste brat, #319); the composer offers the polite swap too (*Vy nie ste brat*). A new polite line states it. REVIEW. Names are not stated.
+- Verbs in -ieť like rozumieť (`llm:claude@sk-second-words-v3`): lessons write rozumejú and zmúdrejú, and the commands of
+  ochorieť and rozumieť; the gates ask ochorejú and zmúdrej(te, me), which no lesson line may write.

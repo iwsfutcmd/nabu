@@ -84,3 +84,6 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lex
   `preposition`, which keeps the stem rules off it); an owner is genitive. ἐγώ, σύ, ἡμεῖς, ὑμεῖς store their person and
   may be left out, never before a `postpositive` (μέν, δέ, οὖν, γε, δή). Noun subjects are not found by `nabu heads`
   (nom.sg brings Number): state a head where a sentence needs one. REVIEW.
+- Second words (#573, `llm:claude@grc-second-words-v3`, gates `llm:claude@grc-gates-v9`): ν before -σι(ν) is taught on
+  Ἕλλησι and ἀλεκτρυόσι, γενοῦ stands for the aorist middle's command. No lesson line may write γείτων outside the
+  nominative (the gates' word for `grc-third-stem|short` too) nor ἀφικοῦ.
