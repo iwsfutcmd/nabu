@@ -236,7 +236,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Si tuviera dinero, viajaría.
-      tokens: [{surface: Si, lexeme: si}, {surface: tuviera, lexemes: [{lexeme: tener, base: true}, {lexeme: subj.impf}, {lexeme: sg.verb}]}, {surface: dinero, lexemes: [{lexeme: dinero, base: true}, {
+      tokens: [{surface: Si, lexeme: si}, {surface: tuviera, lexemes: [{lexeme: tener, base: true, n: 2}, {lexeme: subj.impf}, {lexeme: sg.verb}]}, {surface: dinero, lexemes: [{lexeme: dinero, base: true, n: 3, head: 2, rel: obj}, {
               lexeme: sg}]}, {surface: viajaría, lexemes: [{lexeme: viajar, base: true}, {lexeme: cond}, {lexeme: sg.verb}]}]
       reverse: Si tuviera dinero viajaría
   translations:
@@ -579,9 +579,13 @@ sentences:
   forms:
     es-Latn/standard:
       text: Si él tiene dinero, él viaja.
-      tokens: [{surface: Si, lexeme: si}, {surface: él, lexeme: él}, {surface: tiene, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dinero, lexemes: [{lexeme: dinero,
-              base: true}, {lexeme: sg}]}, {surface: él, lexeme: él}, {surface: viaja, lexemes: [{lexeme: viajar, surface: viaj, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: a}]}]
-      reverse: Si él tiene dinero, él viaja
+      tokens: [{surface: Si, lexeme: si}, {surface: él, lexeme: él, n: 2, head: 3, rel: nsubj}, {surface: tiene, lexemes: [{lexeme: tener, base: true, n: 3}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dinero, lexemes: [{lexeme: dinero,
+              base: true}, {lexeme: sg}]}, {surface: él, lexeme: él, n: 5, head: 6, rel: nsubj}, {surface: viaja, lexemes: [{lexeme: viajar, surface: viaj, base: true, n: 6}, {lexeme: pres}, {lexeme: 3sg, surface: a}]}]
+      reverse: |-
+        Si él tiene dinero, él viaja
+        Si él tiene dinero, viaja
+        Si tiene dinero, él viaja
+        Si tiene dinero, viaja
   translations:
     en: If he has money, he('ll travel| travels| will travel).
   provenance:
@@ -638,9 +642,11 @@ sentences:
   forms:
     es-Latn/standard:
       text: Él habla mejor que ella.
-      tokens: [{surface: Él, lexeme: él}, {surface: habla, lexemes: [{lexeme: hablar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mejor, lexemes: [{lexeme: mejor, base: true}, {lexeme: masc},
+      tokens: [{surface: Él, lexeme: él, n: 1, head: 2, rel: nsubj}, {surface: habla, lexemes: [{lexeme: hablar, base: true, n: 2}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mejor, lexemes: [{lexeme: mejor, base: true}, {lexeme: masc},
             {lexeme: sg}]}, {surface: que, lexeme: que.than}, {surface: ella, lexeme: ella}]
-      reverse: Él habla mejor que ella
+      reverse: |-
+        Él habla mejor que ella
+        habla mejor que ella
   translations:
     en: He speaks better than (she does|her|she).
   provenance:

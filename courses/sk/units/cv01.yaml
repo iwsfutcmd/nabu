@@ -907,7 +907,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Lucka je väčšia než Dominik.
-      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: väčšia, lexemes: [
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true, n: 1, head: 2, rel: nsubj}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true, n: 2}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: väčšia, lexemes: [
             {lexeme: veľký, base: true}, {lexeme: cmp}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: než, lexeme: než}, {surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}]
       reverse: Lucka je väčšia než Dominik
   translations:
@@ -921,7 +921,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Lucka je väčšia než Liam.
-      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: väčšia, lexemes: [
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true, n: 1, head: 2, rel: nsubj}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true, n: 2}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: väčšia, lexemes: [
             {lexeme: veľký, base: true}, {lexeme: cmp}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: než, lexeme: než}, {surface: Liam, lexemes: [{lexeme: liam, base: true}, {lexeme: nom.sg}]}]
       reverse: Lucka je väčšia než Liam
   translations:
@@ -1443,7 +1443,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Kniha je prečítaná.
-      tokens: [{surface: Kniha, lexemes: [{lexeme: kniha, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: prečítaná, lexemes: [
+      tokens: [{surface: Kniha, lexemes: [{lexeme: kniha, base: true, n: 1, head: 2, rel: nsubj}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true, n: 2}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: prečítaná, lexemes: [
             {lexeme: prečítať, base: true}, {lexeme: pass}, {lexeme: fem}, {lexeme: nom.sg}]}]
       reverse: Kniha je prečítaná
   translations:
@@ -1457,8 +1457,8 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Tá kniha je už prečítaná.
-      tokens: [{surface: Tá, lexemes: [{lexeme: ten, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: kniha, lexemes: [{lexeme: kniha, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [
-            {lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: už, lexeme: už}, {surface: prečítaná, lexemes: [{lexeme: prečítať, base: true}, {lexeme: pass}, {lexeme: fem}, {lexeme: nom.sg}]}]
+      tokens: [{surface: Tá, lexemes: [{lexeme: ten, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: kniha, lexemes: [{lexeme: kniha, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: nom.sg}]}, {surface: je, lexemes: [
+            {lexeme: byť, base: true, n: 3}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: už, lexeme: už}, {surface: prečítaná, lexemes: [{lexeme: prečítať, base: true}, {lexeme: pass}, {lexeme: fem}, {lexeme: nom.sg}]}]
       reverse: Tá kniha je už prečítaná
   translations:
     en: That book (is|has been) read already.

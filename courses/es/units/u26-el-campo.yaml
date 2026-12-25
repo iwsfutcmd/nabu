@@ -174,7 +174,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: En Matanzas visitamos el campo donde vivía Abuela de niña.
-      tokens: [{surface: En, lexeme: en, n: 1, head: 2, rel: case}, {surface: Matanzas, lexeme: matanzas, n: 2}, {surface: visitamos, lexemes: [{lexeme: visitar, base: true}, {lexeme: pret}, {lexeme: 1pl}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: campo, lexemes: [{lexeme: campo, base: true, n: 5}, {lexeme: sg}]}, {surface: donde, lexeme: donde}, {surface: vivía, lexemes: [{lexeme: vivir, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 9, head: 10, rel: case}, {surface: niña, lexemes: [{lexeme: niño, base: true, n: 10}, {lexeme: fem}, {lexeme: sg}]}]
+      tokens: [{surface: En, lexeme: en, n: 1, head: 2, rel: case}, {surface: Matanzas, lexeme: matanzas, n: 2}, {surface: visitamos, lexemes: [{lexeme: visitar, base: true, n: 3}, {lexeme: pret}, {lexeme: 1pl}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: campo, lexemes: [{lexeme: campo, base: true, n: 5, head: 3, rel: obj}, {lexeme: sg}]}, {surface: donde, lexeme: donde}, {surface: vivía, lexemes: [{lexeme: vivir, base: true, n: 7}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: Abuela, lexemes: [{lexeme: abuela, base: true, n: 8, head: 7, rel: nsubj}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 9, head: 10, rel: case}, {surface: niña, lexemes: [{lexeme: niño, base: true, n: 10}, {lexeme: fem}, {lexeme: sg}]}]
       reverse: En Matanzas [nosotros] visitamos el campo (donde|en que|en el que) (vivía Abuela|Abuela vivía|vivía la abuela|la abuela vivía) de niña
   translations:
     en: |-
@@ -200,7 +200,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: La caña se llevaba al central, donde se hacía el azúcar.
-      tokens: [{surface: La, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: caña, lexemes: [{lexeme: caña, base: true, n: 2}, {lexeme: sg}]}, {surface: se, lexeme: se.impersonal}, {surface: llevaba, lexemes: [{lexeme: llevar, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: al, lexeme: al, n: 5, head: 6, rel: case}, {surface: central, lexemes: [{lexeme: central, base: true, n: 6}, {lexeme: sg}]}, {surface: donde, lexeme: donde}, {surface: se, lexeme: se.impersonal}, {surface: hacía, lexemes: [{lexeme: hacer, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 10, head: 11, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: azúcar, lexemes: [{lexeme: azúcar, base: true, n: 11}, {lexeme: masc}, {lexeme: sg}]}]
+      tokens: [{surface: La, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: caña, lexemes: [{lexeme: caña, base: true, n: 2, head: 4, rel: nsubj}, {lexeme: sg}]}, {surface: se, lexeme: se.impersonal}, {surface: llevaba, lexemes: [{lexeme: llevar, base: true, n: 4}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: al, lexeme: al, n: 5, head: 6, rel: case}, {surface: central, lexemes: [{lexeme: central, base: true, n: 6}, {lexeme: sg}]}, {surface: donde, lexeme: donde}, {surface: se, lexeme: se.impersonal}, {surface: hacía, lexemes: [{lexeme: hacer, base: true, n: 9}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 10, head: 11, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: azúcar, lexemes: [{lexeme: azúcar, base: true, n: 11, head: 9, rel: nsubj}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: La caña se llevaba al central (donde|en (que|el que|el cual)) se hacía (el|la) azúcar
   translations:
     en: (The cane|Cane|The sugar cane|Sugar cane) was taken to the (sugar mill|mill), where (the sugar was made|sugar was made|they made the sugar|they made sugar).
@@ -209,7 +209,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Mi bisabuelo cortaba caña en un central de Matanzas.
-      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: bisabuelo, lexemes: [{lexeme: bisabuelo, base: true, n: 2}, {lexeme: sg}]}, {surface: cortaba, lexemes: [{lexeme: cortar, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: caña, lexemes: [{lexeme: caña, base: true}, {lexeme: sg}]}, {surface: en, lexeme: en, n: 5, head: 7, rel: case}, {surface: un, lexemes: [{lexeme: un, base: true, n: 6, head: 7, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: central, lexemes: [{lexeme: central, base: true, n: 7}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 8, head: 9, rel: case}, {surface: Matanzas, lexeme: matanzas, n: 9}]
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: bisabuelo, lexemes: [{lexeme: bisabuelo, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: sg}]}, {surface: cortaba, lexemes: [{lexeme: cortar, base: true, n: 3}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: caña, lexemes: [{lexeme: caña, base: true, n: 4, head: 3, rel: obj}, {lexeme: sg}]}, {surface: en, lexeme: en, n: 5, head: 7, rel: case}, {surface: un, lexemes: [{lexeme: un, base: true, n: 6, head: 7, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: central, lexemes: [{lexeme: central, base: true, n: 7}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 8, head: 9, rel: case}, {surface: Matanzas, lexeme: matanzas, n: 9}]
       reverse: Mi bisabuelo cortaba caña en un central de Matanzas
   translations:
     en: My great-grandfather (cut|used to cut) (cane|sugar cane|sugarcane) (at|for) a (sugar mill|mill) in Matanzas.
@@ -218,7 +218,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: La caña se cortaba con machete, y era mucho trabajo.
-      tokens: [{surface: La, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: caña, lexemes: [{lexeme: caña, base: true, n: 2}, {lexeme: sg}]}, {surface: se, lexeme: se.impersonal}, {surface: cortaba, lexemes: [{lexeme: cortar, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: con, lexeme: con, n: 5, head: 6, rel: case}, {surface: machete, lexemes: [{lexeme: machete, base: true, n: 6}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: era, lexemes: [{lexeme: ser, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: mucho, lexemes: [{lexeme: mucho, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: trabajo, lexemes: [{lexeme: trabajo, base: true}, {lexeme: sg}]}]
+      tokens: [{surface: La, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: caña, lexemes: [{lexeme: caña, base: true, n: 2, head: 4, rel: nsubj}, {lexeme: sg}]}, {surface: se, lexeme: se.impersonal}, {surface: cortaba, lexemes: [{lexeme: cortar, base: true, n: 4}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: con, lexeme: con, n: 5, head: 6, rel: case}, {surface: machete, lexemes: [{lexeme: machete, base: true, n: 6}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: era, lexemes: [{lexeme: ser, base: true, n: 8}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: mucho, lexemes: [{lexeme: mucho, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: trabajo, lexemes: [{lexeme: trabajo, base: true, n: 10, head: 8, rel: xcomp}, {lexeme: sg}]}]
       reverse: La caña se cortaba (con machete|con un machete|a machete) y era mucho trabajo
   translations:
     en: (The cane|Cane|The sugar cane|Sugar cane) was cut (with a machete|by machete|with machetes), and it was (a lot of|lots of|hard) work.
@@ -238,7 +238,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: El central donde trabajaba mi bisabuelo ya no hace azúcar.
-      tokens: [{surface: El, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: central, lexemes: [{lexeme: central, base: true, n: 2}, {lexeme: sg}]}, {surface: donde, lexeme: donde}, {surface: trabajaba, lexemes: [{lexeme: trabajar, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 5, head: 6, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: bisabuelo, lexemes: [{lexeme: bisabuelo, base: true, n: 6}, {lexeme: sg}]}, {surface: ya, lexeme: ya}, {surface: 'no', lexeme: 'no'}, {surface: hace, lexemes: [{lexeme: hacer, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: azúcar, lexemes: [{lexeme: azúcar, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: central, lexemes: [{lexeme: central, base: true, n: 2, head: 9, rel: nsubj}, {lexeme: sg}]}, {surface: donde, lexeme: donde}, {surface: trabajaba, lexemes: [{lexeme: trabajar, base: true, n: 4}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 5, head: 6, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: bisabuelo, lexemes: [{lexeme: bisabuelo, base: true, n: 6, head: 4, rel: nsubj}, {lexeme: sg}]}, {surface: ya, lexeme: ya}, {surface: 'no', lexeme: 'no'}, {surface: hace, lexemes: [{lexeme: hacer, base: true, n: 9}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: azúcar, lexemes: [{lexeme: azúcar, base: true, n: 10, head: 9, rel: obj}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: El central (donde|en que|en el que|en el cual) (trabajaba mi bisabuelo|mi bisabuelo trabajaba) ya no (hace|produce) azúcar
   translations:
     en: |-
@@ -321,7 +321,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: El guajiro con quien hablamos llevaba un sombrero de yarey.
-      tokens: [{surface: El, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: guajiro, lexemes: [{lexeme: guajiro, base: true, n: 2}, {lexeme: sg}]}, {surface: con, lexeme: con, n: 3, head: 4, rel: case}, {surface: quien, lexeme: quien, n: 4}, {surface: hablamos, lexemes: [{lexeme: hablar, base: true}, {lexeme: pret}, {lexeme: 1pl}]}, {surface: llevaba, lexemes: [{lexeme: llevar, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 7, head: 8, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: sombrero, lexemes: [{lexeme: sombrero, base: true, n: 8}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 9, head: 10, rel: case}, {surface: yarey, lexemes: [{lexeme: yarey, base: true, n: 10}, {lexeme: sg}]}]
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: guajiro, lexemes: [{lexeme: guajiro, base: true, n: 2, head: 6, rel: nsubj}, {lexeme: sg}]}, {surface: con, lexeme: con, n: 3, head: 4, rel: case}, {surface: quien, lexeme: quien, n: 4}, {surface: hablamos, lexemes: [{lexeme: hablar, base: true}, {lexeme: pret}, {lexeme: 1pl}]}, {surface: llevaba, lexemes: [{lexeme: llevar, base: true, n: 6}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 7, head: 8, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: sombrero, lexemes: [{lexeme: sombrero, base: true, n: 8, head: 6, rel: obj}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 9, head: 10, rel: case}, {surface: yarey, lexemes: [{lexeme: yarey, base: true, n: 10}, {lexeme: sg}]}]
       reverse: El guajiro con (quien|el que|el cual) hablamos (llevaba|tenía puesto) un sombrero de yarey
   translations:
     en: |-
@@ -341,7 +341,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: El guajiro, que tenía setenta años, trabajaba todos los días en la vega.
-      tokens: [{surface: El, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: guajiro, lexemes: [{lexeme: guajiro, base: true, n: 2}, {lexeme: sg}]}, {surface: que, lexeme: que}, {surface: tenía, lexemes: [{lexeme: tener, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: setenta, lexeme: setenta}, {surface: años, lexemes: [{lexeme: año, base: true}, {lexeme: pl}]}, {surface: trabajaba, lexemes: [{lexeme: trabajar, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: todos, lexemes: [{lexeme: todo, base: true, n: 8, head: 10, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: los, lexemes: [{lexeme: el, base: true, n: 9, head: 10, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: días, lexemes: [{lexeme: día, base: true, n: 10}, {lexeme: pl}]}, {surface: en, lexeme: en, n: 11, head: 13, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 12, head: 13, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: vega, lexemes: [{lexeme: vega, base: true, n: 13}, {lexeme: sg}]}]
+      tokens: [{surface: El, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: guajiro, lexemes: [{lexeme: guajiro, base: true, n: 2, head: 7, rel: nsubj}, {lexeme: sg}]}, {surface: que, lexeme: que}, {surface: tenía, lexemes: [{lexeme: tener, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: setenta, lexeme: setenta}, {surface: años, lexemes: [{lexeme: año, base: true}, {lexeme: pl}]}, {surface: trabajaba, lexemes: [{lexeme: trabajar, base: true, n: 7}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: todos, lexemes: [{lexeme: todo, base: true, n: 8, head: 10, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: los, lexemes: [{lexeme: el, base: true, n: 9, head: 10, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: días, lexemes: [{lexeme: día, base: true, n: 10}, {lexeme: pl}]}, {surface: en, lexeme: en, n: 11, head: 13, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 12, head: 13, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: vega, lexemes: [{lexeme: vega, base: true, n: 13}, {lexeme: sg}]}]
       reverse: El guajiro (que|quien) tenía (setenta|70) años trabajaba todos los días en la vega
   translations:
     en: |-
@@ -389,9 +389,9 @@ sentences:
   forms:
     es-Latn/standard:
       text: Mi abuelo criaba gallinas en el campo.
-      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}, {surface: criaba, lexemes: [{lexeme: criar,
-              surface: cri, base: true}, {lexeme: impf}, {lexeme: sg.verb, surface: aba}]}, {surface: gallinas, lexemes: [{lexeme: gallina, base: true}, {lexeme: pl}]}, {surface: en, lexeme: en}, {surface: el,
-          lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: campo, lexemes: [{lexeme: campo, base: true}, {lexeme: sg}]}]
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: sg}]}, {surface: criaba, lexemes: [{lexeme: criar,
+              surface: cri, base: true, n: 3}, {lexeme: impf}, {lexeme: sg.verb, surface: aba}]}, {surface: gallinas, lexemes: [{lexeme: gallina, base: true}, {lexeme: pl}]}, {surface: en, lexeme: en, n: 6, head: 8, rel: case}, {surface: el,
+          lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: campo, lexemes: [{lexeme: campo, base: true, n: 8}, {lexeme: sg}]}]
       reverse: Mi abuelo criaba gallinas en el campo
   translations:
     en: My grandfather (raised|used to raise|kept) (chickens|hens) (in|on) the (countryside|farm).
@@ -433,9 +433,9 @@ sentences:
   forms:
     es-Latn/standard:
       text: Mi abuelo vendía maní en la calle.
-      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}, {surface: vendía, lexemes: [{lexeme: vender,
-              surface: vend, base: true}, {lexeme: impf}, {lexeme: sg.verb, surface: ía}]}, {surface: maní, lexemes: [{lexeme: maní, base: true}, {lexeme: sg}]}, {surface: en, lexeme: en}, {surface: la,
-          lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: calle, lexemes: [{lexeme: calle, base: true}, {lexeme: sg}]}]
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: sg}]}, {surface: vendía, lexemes: [{lexeme: vender,
+              surface: vend, base: true, n: 3}, {lexeme: impf}, {lexeme: sg.verb, surface: ía}]}, {surface: maní, lexemes: [{lexeme: maní, base: true, n: 5, head: 3, rel: obj}, {lexeme: sg}]}, {surface: en, lexeme: en, n: 6, head: 8, rel: case}, {surface: la,
+          lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: calle, lexemes: [{lexeme: calle, base: true, n: 8}, {lexeme: sg}]}]
       reverse: Mi abuelo vendía maní en la calle
   translations:
     en: My grandfather (sold|used to sell|would sell) peanuts (in|on) the street.
@@ -828,7 +828,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Mi abuelo decía que el tocororo es el ave más cubana de todas.
-          tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true, n: 2}, {lexeme: sg}]}, {surface: decía, lexemes: [{lexeme: decir, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: que, lexeme: que}, {surface: el, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: tocororo, lexemes: [{lexeme: tocororo, base: true, n: 6}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: ave, lexemes: [{lexeme: ave, base: true, n: 9}, {lexeme: sg}]}, {surface: más, lexeme: más}, {surface: cubana, lexemes: [{lexeme: cubano, base: true, n: 11, head: 9, rel: amod}, {lexeme: fem}, {lexeme: sg}]}, {surface: de, lexeme: de}, {surface: todas, lexemes: [{lexeme: todo, base: true}, {lexeme: fem}, {lexeme: pl}]}]
+          tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: abuelo, lexemes: [{lexeme: abuelo, base: true, n: 2, head: 3, rel: nsubj}, {lexeme: sg}]}, {surface: decía, lexemes: [{lexeme: decir, base: true, n: 3}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: que, lexeme: que}, {surface: el, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: tocororo, lexemes: [{lexeme: tocororo, base: true, n: 6, head: 7, rel: nsubj}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser, base: true, n: 7}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: ave, lexemes: [{lexeme: ave, base: true, n: 9, head: 7, rel: xcomp}, {lexeme: sg}]}, {surface: más, lexeme: más}, {surface: cubana, lexemes: [{lexeme: cubano, base: true, n: 11, head: 9, rel: amod}, {lexeme: fem}, {lexeme: sg}]}, {surface: de, lexeme: de}, {surface: todas, lexemes: [{lexeme: todo, base: true}, {lexeme: fem}, {lexeme: pl}]}]
       translations:
         en: My grandfather used to say the tocororo is the most Cuban bird of all.
   - line:
@@ -857,7 +857,7 @@ stories:
       forms:
         es-Latn/standard:
           text: Mi bisabuelo también era guajiro. Cortaba caña en Matanzas.
-          tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: bisabuelo, lexemes: [{lexeme: bisabuelo, base: true, n: 2}, {lexeme: sg}]}, {surface: también, lexeme: también}, {surface: era, lexemes: [{lexeme: ser, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: guajiro, lexemes: [{lexeme: guajiro, base: true}, {lexeme: sg}]}, {surface: Cortaba, lexemes: [{lexeme: cortar, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: caña, lexemes: [{lexeme: caña, base: true}, {lexeme: sg}]}, {surface: en, lexeme: en, n: 8, head: 9, rel: case}, {surface: Matanzas, lexeme: matanzas, n: 9}]
+          tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: bisabuelo, lexemes: [{lexeme: bisabuelo, base: true, n: 2, head: 4, rel: nsubj}, {lexeme: sg}]}, {surface: también, lexeme: también}, {surface: era, lexemes: [{lexeme: ser, base: true, n: 4}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: guajiro, lexemes: [{lexeme: guajiro, base: true, n: 5, head: 4, rel: xcomp}, {lexeme: sg}]}, {surface: Cortaba, lexemes: [{lexeme: cortar, base: true, n: 6}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: caña, lexemes: [{lexeme: caña, base: true, n: 7, head: 6, rel: obj}, {lexeme: sg}]}, {surface: en, lexeme: en, n: 8, head: 9, rel: case}, {surface: Matanzas, lexeme: matanzas, n: 9}]
       translations:
         en: My great-grandfather was a guajiro too. He cut cane in Matanzas.
   - line:

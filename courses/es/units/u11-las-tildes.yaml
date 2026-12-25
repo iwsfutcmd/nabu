@@ -529,9 +529,13 @@ sentences:
   forms:
     es-Latn/standard:
       text: Cuando yo llego, yo te llamo.
-      tokens: [{surface: Cuando, lexeme: cuando}, {surface: yo, lexeme: yo}, {surface: llego, lexemes: [{lexeme: llegar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: yo, lexeme: yo}, {surface: te,
-          lexeme: te}, {surface: llamo, lexemes: [{lexeme: llamar, base: true}, {lexeme: pres}, {lexeme: 1sg}]}]
-      reverse: Cuando yo llego, yo te llamo
+      tokens: [{surface: Cuando, lexeme: cuando}, {surface: yo, lexeme: yo, n: 2, head: 3, rel: nsubj}, {surface: llego, lexemes: [{lexeme: llegar, base: true, n: 3}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: yo, lexeme: yo, n: 4, head: 6, rel: nsubj}, {surface: te,
+          lexeme: te}, {surface: llamo, lexemes: [{lexeme: llamar, base: true, n: 6}, {lexeme: pres}, {lexeme: 1sg}]}]
+      reverse: |-
+        Cuando yo llego, yo te llamo
+        Cuando yo llego, te llamo
+        Cuando llego, yo te llamo
+        Cuando llego, te llamo
   translations:
     en: When I (arrive|get there|get in), I('ll call| call| will call) you.
   provenance:

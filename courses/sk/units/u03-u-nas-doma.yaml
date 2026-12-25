@@ -507,7 +507,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Ďakujem. Tu je kuchyňa a tam je kúpeľňa.
-          tokens: [{surface: Ďakujem, lexemes: [{lexeme: ďakovať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Tu, lexeme: tu}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: kuchyňa, lexemes: [{lexeme: kuchyňa, base: true}, {lexeme: nom.sg}]}, {surface: a, lexeme: a}, {surface: tam, lexeme: tam}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: kúpeľňa, lexemes: [{lexeme: kúpeľňa, base: true}, {lexeme: nom.sg}]}]
+          tokens: [{surface: Ďakujem, lexemes: [{lexeme: ďakovať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: Tu, lexeme: tu}, {surface: je, lexemes: [{lexeme: byť, base: true, n: 3}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: kuchyňa, lexemes: [{lexeme: kuchyňa, base: true, n: 4, head: 3, rel: nsubj}, {lexeme: nom.sg}]}, {surface: a, lexeme: a}, {surface: tam, lexeme: tam}, {surface: je, lexemes: [{lexeme: byť, base: true, n: 7}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: kúpeľňa, lexemes: [{lexeme: kúpeľňa, base: true, n: 8, head: 7, rel: nsubj}, {lexeme: nom.sg}]}]
       translations:
         en: Thank you. Here's the kitchen, and there's the bathroom.
   - line:
@@ -548,7 +548,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Ahoj, Dominik! Moja izba je veľká.
-          tokens: [{surface: Ahoj, lexeme: ahoj}, {surface: Dominik, lexemes: [{lexeme: dominik, base: true}, {lexeme: nom.sg}]}, {surface: Moja, lexemes: [{lexeme: môj, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: izba, lexemes: [{lexeme: izba, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: veľká, lexemes: [{lexeme: veľký, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}]
+          tokens: [{surface: Ahoj, lexeme: ahoj}, {surface: Dominik, lexemes: [{lexeme: dominik, base: true, n: 2, head: 5, rel: vocative}, {lexeme: nom.sg}]}, {surface: Moja, lexemes: [{lexeme: môj, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: izba, lexemes: [{lexeme: izba, base: true, n: 4, head: 5, rel: nsubj}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true, n: 5}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: veľká, lexemes: [{lexeme: veľký, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}]
       translations:
         en: Hi, Dominik! My room is big.
   - line:
@@ -561,7 +561,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: To je moja posteľ. Je nová.
-          tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: moja, lexemes: [{lexeme: môj, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: posteľ, lexemes: [{lexeme: posteľ, base: true}, {lexeme: nom.sg}]}, {surface: Je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: nová, lexemes: [{lexeme: nový, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}]
+          tokens: [{surface: To, lexemes: [{lexeme: ten, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true, n: 2}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: moja, lexemes: [{lexeme: môj, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: posteľ, lexemes: [{lexeme: posteľ, base: true, n: 4, head: 2, rel: xcomp}, {lexeme: nom.sg}]}, {surface: Je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: nová, lexemes: [{lexeme: nový, base: true}, {lexeme: fem}, {lexeme: nom.sg}]}]
       translations:
         en: This is my bed. It's new.
   - choose:

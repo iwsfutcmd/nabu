@@ -768,9 +768,11 @@ sentences:
     es-Latn/standard:
       text: El amigo con quien él vive es cubano.
       tokens: [{surface: El, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: amigo, lexemes: [{lexeme: amigo, base: true}, {lexeme: sg}]}, {surface: con, lexeme: con}, {surface: quien,
-          lexeme: quien}, {surface: él, lexeme: él}, {surface: vive, lexemes: [{lexeme: vivir, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres},
+          lexeme: quien}, {surface: él, lexeme: él, n: 5, head: 6, rel: nsubj}, {surface: vive, lexemes: [{lexeme: vivir, base: true, n: 6}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres},
             {lexeme: 3sg}]}, {surface: cubano, lexemes: [{lexeme: cubano, base: true}, {lexeme: masc}, {lexeme: sg}]}]
-      reverse: El amigo con quien él vive es cubano
+      reverse: |-
+        El amigo con quien él vive es cubano
+        El amigo con quien vive es cubano
   translations:
     en: The friend he lives with is Cuban.
   provenance:

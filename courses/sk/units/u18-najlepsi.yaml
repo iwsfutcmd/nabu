@@ -16,7 +16,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Bratislava je väčšia než Žilina.
-      tokens: [{surface: Bratislava, lexemes: [{lexeme: bratislava, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: väčšia, lexemes: [{lexeme: veľký, base: true}, {lexeme: cmp}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: než, lexeme: než}, {surface: Žilina, lexemes: [{lexeme: žilina, base: true}, {lexeme: nom.sg}]}]
+      tokens: [{surface: Bratislava, lexemes: [{lexeme: bratislava, base: true, n: 1, head: 2, rel: nsubj}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true, n: 2}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: väčšia, lexemes: [{lexeme: veľký, base: true}, {lexeme: cmp}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: než, lexeme: než}, {surface: Žilina, lexemes: [{lexeme: žilina, base: true}, {lexeme: nom.sg}]}]
       reverse: (Bratislava je väčšia než Žilina|Bratislava je väčšia ako Žilina)
   translations:
     en: Bratislava is bigger than Žilina.
@@ -34,7 +34,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Liam je vyšší než Samko.
-      tokens: [{surface: Liam, lexemes: [{lexeme: liam, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: vyšší, lexemes: [{lexeme: vysoký, base: true}, {lexeme: cmp}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.sg}]}, {surface: než, lexeme: než}, {surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}]
+      tokens: [{surface: Liam, lexemes: [{lexeme: liam, base: true, n: 1, head: 2, rel: nsubj}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true, n: 2}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: vyšší, lexemes: [{lexeme: vysoký, base: true}, {lexeme: cmp}, {lexeme: masc}, {lexeme: anim}, {lexeme: nom.sg}]}, {surface: než, lexeme: než}, {surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}]
       reverse: (Liam je vyšší než Samko|Liam je vyšší ako Samko)
   translations:
     en: Liam is taller than Samko.
@@ -52,7 +52,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Vlak je lacnejší než auto.
-      tokens: [{surface: Vlak, lexemes: [{lexeme: vlak, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: lacnejší, lexemes: [{lexeme: lacný, base: true}, {lexeme: cmp}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}, {surface: než, lexeme: než}, {surface: auto, lexemes: [{lexeme: auto, base: true}, {lexeme: nom.sg}]}]
+      tokens: [{surface: Vlak, lexemes: [{lexeme: vlak, base: true, n: 1, head: 2, rel: nsubj}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true, n: 2}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: lacnejší, lexemes: [{lexeme: lacný, base: true}, {lexeme: cmp}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}, {surface: než, lexeme: než}, {surface: auto, lexemes: [{lexeme: auto, base: true}, {lexeme: nom.sg}]}]
       reverse: (Vlak je lacnejší než auto|Vlak je lacnejší ako auto)
   translations:
     en: |-
@@ -633,7 +633,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Lucka je staršia než Samko.
-      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: staršia, lexemes: [
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true, n: 1, head: 2, rel: nsubj}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true, n: 2}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: staršia, lexemes: [
             {lexeme: starý, base: true}, {lexeme: cmp}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: než, lexeme: než}, {surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}]
       reverse: Lucka je staršia než Samko
   translations:
@@ -647,7 +647,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Lucka je väčšia než Samko.
-      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: väčšia, lexemes: [
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true, n: 1, head: 2, rel: nsubj}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true, n: 2}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: väčšia, lexemes: [
             {lexeme: veľký, base: true}, {lexeme: cmp}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: než, lexeme: než}, {surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}]
       reverse: Lucka je väčšia než Samko
   translations:
@@ -661,7 +661,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Lucka je staršia než Simona.
-      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: staršia, lexemes: [
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true, n: 1, head: 2, rel: nsubj}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true, n: 2}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: staršia, lexemes: [
             {lexeme: starý, base: true}, {lexeme: cmp}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: než, lexeme: než}, {surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}]
       reverse: Lucka je staršia než Simona
   translations:
@@ -675,7 +675,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Lucka je väčšia než Simona.
-      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: väčšia, lexemes: [
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true, n: 1, head: 2, rel: nsubj}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true, n: 2}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: väčšia, lexemes: [
             {lexeme: veľký, base: true}, {lexeme: cmp}, {lexeme: fem}, {lexeme: nom.sg}]}, {surface: než, lexeme: než}, {surface: Simona, lexemes: [{lexeme: simona, base: true}, {lexeme: nom.sg}]}]
       reverse: Lucka je väčšia než Simona
   translations:
@@ -791,7 +791,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Liam, ktoré mesto je najkrajšie?
-          tokens: [{surface: Liam, lexemes: [{lexeme: liam, base: true}, {lexeme: nom.sg}]}, {surface: ktoré, lexemes: [{lexeme: ktorý, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: mesto, lexemes: [{lexeme: mesto, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: najkrajšie, lexemes: [{lexeme: pekný, base: true}, {lexeme: sup}, {lexeme: neut}, {lexeme: nom.sg}]}]
+          tokens: [{surface: Liam, lexemes: [{lexeme: liam, base: true, n: 1, head: 4, rel: vocative}, {lexeme: nom.sg}]}, {surface: ktoré, lexemes: [{lexeme: ktorý, base: true}, {lexeme: neut}, {lexeme: nom.sg}]}, {surface: mesto, lexemes: [{lexeme: mesto, base: true, n: 3, head: 4, rel: nsubj}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true, n: 4}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: najkrajšie, lexemes: [{lexeme: pekný, base: true}, {lexeme: sup}, {lexeme: neut}, {lexeme: nom.sg}]}]
       translations:
         en: Liam, which town is the prettiest?
   - line:
@@ -820,7 +820,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Košice sú tiež pekné. Sú na východe.
-          tokens: [{surface: Košice, lexemes: [{lexeme: košice, base: true}, {lexeme: nom.pl}]}, {surface: sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: tiež, lexeme: tiež}, {surface: pekné, lexemes: [{lexeme: pekný, base: true}, {lexeme: fem}, {lexeme: nom.pl}]}, {surface: Sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: na, lexeme: na}, {surface: východe, lexemes: [{lexeme: východ, base: true}, {lexeme: loc.sg}]}]
+          tokens: [{surface: Košice, lexemes: [{lexeme: košice, base: true, n: 1, head: 2, rel: nsubj}, {lexeme: nom.pl}]}, {surface: sú, lexemes: [{lexeme: byť, base: true, n: 2}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: tiež, lexeme: tiež}, {surface: pekné, lexemes: [{lexeme: pekný, base: true}, {lexeme: fem}, {lexeme: nom.pl}]}, {surface: Sú, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: na, lexeme: na}, {surface: východe, lexemes: [{lexeme: východ, base: true}, {lexeme: loc.sg}]}]
       translations:
         en: Košice is nice too. It's in the east.
   - choose:

@@ -130,7 +130,7 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Pani Tóthová býva na druhom poschodí.
-      tokens: [{surface: Pani, lexemes: [{lexeme: pani, base: true}, {lexeme: nom.sg}]}, {surface: Tóthová, lexemes: [{lexeme: tóthová, base: true}, {lexeme: nom.sg}]}, {surface: býva, lexemes: [{lexeme: bývať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: na, lexeme: na}, {surface: druhom, lexemes: [{lexeme: druhý, base: true}, {lexeme: neut}, {lexeme: loc.sg}]}, {surface: poschodí, lexemes: [{lexeme: poschodie, base: true}, {lexeme: loc.sg}]}]
+      tokens: [{surface: Pani, lexemes: [{lexeme: pani, base: true, n: 1, head: 3, rel: nsubj}, {lexeme: nom.sg}]}, {surface: Tóthová, lexemes: [{lexeme: tóthová, base: true}, {lexeme: nom.sg}]}, {surface: býva, lexemes: [{lexeme: bývať, base: true, n: 3}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: na, lexeme: na}, {surface: druhom, lexemes: [{lexeme: druhý, base: true}, {lexeme: neut}, {lexeme: loc.sg}]}, {surface: poschodí, lexemes: [{lexeme: poschodie, base: true}, {lexeme: loc.sg}]}]
       reverse: Pani Tóthová býva na druhom poschodí
   translations:
     en: Mrs Tóthová lives on the second floor.
@@ -1290,8 +1290,8 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Pani Balážová je v práci.
-      tokens: [{surface: Pani, lexemes: [{lexeme: pani, base: true}, {lexeme: nom.sg}]}, {surface: Balážová, lexemes: [{lexeme: balážová, surface: Balážov, base: true}, {lexeme: nom.sg, surface: á}]}, {
-          surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: v, lexeme: v}, {surface: práci, lexemes: [{lexeme: práca, base: true}, {lexeme: loc.sg}]}]
+      tokens: [{surface: Pani, lexemes: [{lexeme: pani, base: true, n: 1, head: 4, rel: nsubj}, {lexeme: nom.sg}]}, {surface: Balážová, lexemes: [{lexeme: balážová, surface: Balážov, base: true}, {lexeme: nom.sg, surface: á}]}, {
+          surface: je, lexemes: [{lexeme: byť, base: true, n: 4}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: v, lexeme: v}, {surface: práci, lexemes: [{lexeme: práca, base: true}, {lexeme: loc.sg}]}]
       reverse: Pani Balážová je v práci
   translations:
     en: Mrs Balážová is at work.
@@ -1408,7 +1408,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Áno, je. Na balkóne je stôl.
-          tokens: [{surface: Áno, lexeme: áno}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Na, lexeme: na}, {surface: balkóne, lexemes: [{lexeme: balkón, base: true}, {lexeme: loc.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: stôl, lexemes: [{lexeme: stôl, base: true}, {lexeme: nom.sg}]}]
+          tokens: [{surface: Áno, lexeme: áno}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: Na, lexeme: na}, {surface: balkóne, lexemes: [{lexeme: balkón, base: true}, {lexeme: loc.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true, n: 5}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: stôl, lexemes: [{lexeme: stôl, base: true, n: 6, head: 5, rel: nsubj}, {lexeme: nom.sg}]}]
       translations:
         en: Yes, there is. There's a table on the balcony.
   - line:
@@ -1438,7 +1438,7 @@ stories:
       forms:
         sk-Latn/standard:
           text: Byt v centre je dobrý. Univerzita je blízko.
-          tokens: [{surface: Byt, lexemes: [{lexeme: byt, base: true}, {lexeme: nom.sg}]}, {surface: v, lexeme: v}, {surface: centre, lexemes: [{lexeme: centrum, base: true}, {lexeme: loc.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dobrý, lexemes: [{lexeme: dobrý, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}, {surface: Univerzita, lexemes: [{lexeme: univerzita, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: blízko, lexeme: blízko}]
+          tokens: [{surface: Byt, lexemes: [{lexeme: byt, base: true, n: 1, head: 4, rel: nsubj}, {lexeme: nom.sg}]}, {surface: v, lexeme: v}, {surface: centre, lexemes: [{lexeme: centrum, base: true}, {lexeme: loc.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true, n: 4}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dobrý, lexemes: [{lexeme: dobrý, base: true}, {lexeme: masc}, {lexeme: inan}, {lexeme: nom.sg}]}, {surface: Univerzita, lexemes: [{lexeme: univerzita, base: true, n: 6, head: 7, rel: nsubj}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true, n: 7}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: blízko, lexeme: blízko}]
       translations:
         en: A flat in the centre is good. The university is near.
   - choose:
