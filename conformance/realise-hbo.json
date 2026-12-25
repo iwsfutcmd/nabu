@@ -18388,6 +18388,84 @@
         }
       },
       "note": "דִּבְשִׁי (Song 5:1): a *qiṭl stem before every suffix (#584; JM § 96Ab). REVIEW."
+    },
+    {
+      "id": "realise/hbo/apocope/hishqah",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:wayyiqtol"
+          },
+          {
+            "lexeme": "lexeme:impf-3"
+          },
+          {
+            "lexeme": "lexeme:hishqah",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:ms.verb"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "וַ+יַּ֫+שְׁק",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-wayyiqtol",
+              "branch": "double"
+            },
+            {
+              "rule": "rule:hbo-stress",
+              "branch": "stress"
+            }
+          ]
+        }
+      },
+      "note": "וַיַּשְׁקְ (Gn 29:10): a hiphil's short form with its last two radicals a cluster (JM § 79i; #612). REVIEW."
+    },
+    {
+      "id": "realise/hbo/iii-he/hishqah-impf-mp",
+      "op": "realise-token",
+      "args": {
+        "lang": "hbo",
+        "spellings": false,
+        "lexemes": [
+          {
+            "lexeme": "lexeme:impf-3"
+          },
+          {
+            "lexeme": "lexeme:hishqah",
+            "base": true
+          },
+          {
+            "lexeme": "lexeme:yiqtol"
+          },
+          {
+            "lexeme": "lexeme:mp.verb"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "value": {
+          "form": "יַ+שְׁק+וּ֫",
+          "status": "given",
+          "steps": [
+            {
+              "rule": "rule:hbo-stress",
+              "branch": "stress"
+            }
+          ]
+        }
+      },
+      "note": "יַשְׁקוּ (Gn 29:2): a III-he hiphil's he gone before a vowel ending (JM § 79; #612). REVIEW."
     }
   ]
 }

@@ -691,7 +691,7 @@ Every one REVIEW; vectors `realise/hbo/article/unwritten`, `construct-i/2ms`, `m
   change REVIEW, vectors `realise/hbo/short/*`, `numeral/*`, `adjective/*`, `gentilic/*`, `particle/*`, `suffix/*`,
   `pause/ekha-*`.
   - The III-he short forms (JM § 79i): stem templates where the second radical is yod (וַיְהִי, יְהִי) or alef
-    (וַיַּרְא; its jussive יֵרֶא is not written), and the stated class `apocope-ee` (בָּכָה: וַיֵּבְךְּ; the second
+    (וַיַּרְא; its jussive יֵרֶא is not written), and the stated class `apocope-ee` (בָּכָה: וַיֵּבְךְּ; in the hiphil הִשְׁקָה: וַיַּשְׁקְ, #612; the second
     radical cannot say which, וַיִּרֶב). 34 tokens.
   - שְׁנֵיהֶם: the numeral two takes the dual's suffixes as a noun does (`rule:hbo-plural-suffix|dual` onto NUM, its
     stressed patah the set `PATS`; class plural-only).
