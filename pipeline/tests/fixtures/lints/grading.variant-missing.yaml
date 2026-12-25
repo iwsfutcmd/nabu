@@ -591,6 +591,14 @@ own:
           en: before the dative
         n:
           en: elsewhere
+    - id: rule:chg-fleeting-y
+      name:
+        en: the stem of su
+      branches:
+        drop:
+          en: at the end and before a consonant
+        y:
+          en: before a vowel
     - id: rule:chg-fleeting-vowel
       name:
         en: a word's last syllable before an ending
@@ -612,6 +620,11 @@ own:
     - id: rule:chg-stem
       name:
         en: a verb's stem inside a word
+      branches:
+        ending:
+          en: before an ending
+        bare:
+          en: with no ending
     conditionNames:
       '{V}*':
         en: a vowel
@@ -1427,9 +1440,11 @@ own:
       find: Ă
       to: A
     - id: rule:chg-stem
+      branch: ending
       find: -+
       to: +
     - id: rule:chg-stem
+      branch: bare
       find: '-'
       at: end
       to: ''

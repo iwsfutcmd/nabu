@@ -376,4 +376,4 @@ derived words: yaghachchi is one lexeme now).
   covered) have no vector of their own.
 - Rounded stems with two consonants after the و take -up, -üp only where the course has one (-ünči: tört); -duŋ,
   -duŋlar, -l- after a vowel, the ezafe's -ye after a vowel: stated in notes, not written as allomorphs (no token).
-- Glosses for `rule:chg-stem`; a branch memory (stage 5) has nothing to key in chg until its rules have branches.
+- A branch memory (stage 5): every chg rule has its branches and their names now (2026-12-24).
