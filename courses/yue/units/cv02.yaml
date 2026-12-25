@@ -249,12 +249,12 @@ sentences:
   forms:
     yue-Hant-HK/standard:
       text: 我想食雞麵。
-      tokens: [{surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 想, lexeme: 想, readings: {jyutping: soeng2}}, {surface: 食, lexeme: 食, readings: {jyutping: sik6}}, {surface: 雞, lexeme: 雞, readings: {
-            jyutping: gai1}}, {surface: 麵, lexeme: 麵, readings: {jyutping: min6}}]
+      tokens: [{surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 想, lexeme: 想, readings: {jyutping: soeng2}}, {surface: 食, lexeme: 食, readings: {jyutping: sik6}, n: 3}, {surface: 雞, lexeme: 雞, readings: {
+            jyutping: gai1}}, {surface: 麵, lexeme: 麵, readings: {jyutping: min6}, n: 5, head: 3, rel: obj}]
       reverse: 我想食雞麵
     yue-Latn/jyutping:
       text: ngo5 soeng2 sik6 gai1 min6.
-      tokens: [{surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: soeng2, lexeme: 想, readings: {characters: 想}}, {surface: sik6, lexeme: 食, readings: {characters: 食}}, {surface: gai1, lexeme: 雞, readings: {characters: 雞}}, {surface: min6, lexeme: 麵, readings: {characters: 麵}}]
+      tokens: [{surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: soeng2, lexeme: 想, readings: {characters: 想}}, {surface: sik6, lexeme: 食, n: 3, readings: {characters: 食}}, {surface: gai1, lexeme: 雞, readings: {characters: 雞}}, {surface: min6, lexeme: 麵, n: 5, head: 3, rel: obj, readings: {characters: 麵}}]
       reverse: ngo5 soeng2 sik6 gai1 min6
   translations:
     en: |-
@@ -287,12 +287,12 @@ sentences:
   forms:
     yue-Hant-HK/standard:
       text: 你食唔食牛肉呀？
-      tokens: [{surface: 你, lexeme: 你, readings: {jyutping: nei5}}, {surface: 食, lexeme: 食, readings: {jyutping: sik6}}, {surface: 唔, lexeme: 唔, readings: {jyutping: m4}}, {surface: 食, lexeme: 食, readings: {
-            jyutping: sik6}}, {surface: 牛肉, lexeme: 牛肉, readings: {jyutping: ngau4 juk6}}, {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}]
+      tokens: [{surface: 你, lexeme: 你, readings: {jyutping: nei5}, n: 1, head: 2, rel: nsubj}, {surface: 食, lexeme: 食, readings: {jyutping: sik6}, n: 2}, {surface: 唔, lexeme: 唔, readings: {jyutping: m4}}, {surface: 食, lexeme: 食, readings: {
+            jyutping: sik6}, n: 4}, {surface: 牛肉, lexeme: 牛肉, readings: {jyutping: ngau4 juk6}, n: 5, head: 4, rel: obj}, {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}]
       reverse: 你食唔食牛肉[呀]
     yue-Latn/jyutping:
       text: nei5 sik6 m4 sik6 ngau4 juk6 aa3?
-      tokens: [{surface: nei5, lexeme: 你, readings: {characters: 你}}, {surface: sik6, lexeme: 食, readings: {characters: 食}}, {surface: m4, lexeme: 唔, readings: {characters: 唔}}, {surface: sik6, lexeme: 食, readings: {characters: 食}}, {surface: ngau4 juk6, lexeme: 牛肉, readings: {characters: 牛肉}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      tokens: [{surface: nei5, lexeme: 你, n: 1, head: 2, rel: nsubj, readings: {characters: 你}}, {surface: sik6, lexeme: 食, n: 2, readings: {characters: 食}}, {surface: m4, lexeme: 唔, readings: {characters: 唔}}, {surface: sik6, lexeme: 食, n: 4, readings: {characters: 食}}, {surface: ngau4 juk6, lexeme: 牛肉, n: 5, head: 4, rel: obj, readings: {characters: 牛肉}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
       reverse: nei5 sik6 m4 sik6 ngau4 juk6 [(aa3|aa4)]
   translations:
     en: Do you eat beef?
@@ -914,13 +914,12 @@ sentences:
   forms:
     yue-Hant-HK/standard:
       text: 我第一次食燒賣。
-      tokens: [{surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 第, lexeme: 第, readings: {jyutping: dai6}}, {surface: 一, lexeme: 一, readings: {jyutping: jat1}}, {surface: 次, lexeme: 次, readings: {
-            jyutping: ci3}}, {surface: 食, lexeme: 食, readings: {jyutping: sik6}}, {surface: 燒賣, lexeme: 燒賣, readings: {jyutping: siu1 maai2}}]
+      tokens: [{surface: 我, lexeme: 我, readings: {jyutping: ngo5}, n: 1, head: 5, rel: nsubj}, {surface: 第, lexeme: 第, readings: {jyutping: dai6}}, {surface: 一, lexeme: 一, readings: {jyutping: jat1}}, {surface: 次, lexeme: 次, readings: {
+            jyutping: ci3}}, {surface: 食, lexeme: 食, readings: {jyutping: sik6}, n: 5}, {surface: 燒賣, lexeme: 燒賣, readings: {jyutping: siu1 maai2}}]
       reverse: 我第一次食燒賣
     yue-Latn/jyutping:
       text: ngo5 dai6 jat1 ci3 sik6 siu1 maai2.
-      tokens: [{surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: dai6, lexeme: 第, readings: {characters: 第}}, {surface: jat1, lexeme: 一, readings: {characters: 一}}, {surface: ci3, lexeme: 次,
-          readings: {characters: 次}}, {surface: sik6, lexeme: 食, readings: {characters: 食}}, {surface: siu1 maai2, lexeme: 燒賣, readings: {characters: 燒賣}}]
+      tokens: [{surface: ngo5, lexeme: 我, n: 1, head: 5, rel: nsubj, readings: {characters: 我}}, {surface: dai6, lexeme: 第, readings: {characters: 第}}, {surface: jat1, lexeme: 一, readings: {characters: 一}}, {surface: ci3, lexeme: 次, readings: {characters: 次}}, {surface: sik6, lexeme: 食, n: 5, readings: {characters: 食}}, {surface: siu1 maai2, lexeme: 燒賣, readings: {characters: 燒賣}}]
       reverse: ngo5 dai6 jat1 ci3 sik6 siu1 maai2
   translations:
     en: It's my first time (eating|having) siu mai.
@@ -1221,11 +1220,11 @@ stories:
       forms:
         yue-Hant-HK/standard:
           text: 我想食雞麵。你呢？
-          tokens: [{surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 想, lexeme: 想, readings: {jyutping: soeng2}}, {surface: 食, lexeme: 食, readings: {jyutping: sik6}}, {surface: 雞, lexeme: 雞,
-              readings: {jyutping: gai1}}, {surface: 麵, lexeme: 麵, readings: {jyutping: min6}}, {surface: 你, lexeme: 你, readings: {jyutping: nei5}}, {surface: 呢, lexeme: 呢-sfp, readings: {jyutping: ne1}}]
+          tokens: [{surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 想, lexeme: 想, readings: {jyutping: soeng2}}, {surface: 食, lexeme: 食, readings: {jyutping: sik6}, n: 3}, {surface: 雞, lexeme: 雞,
+              readings: {jyutping: gai1}}, {surface: 麵, lexeme: 麵, readings: {jyutping: min6}, n: 5, head: 3, rel: obj}, {surface: 你, lexeme: 你, readings: {jyutping: nei5}}, {surface: 呢, lexeme: 呢-sfp, readings: {jyutping: ne1}}]
         yue-Latn/jyutping:
           text: ngo5 soeng2 sik6 gai1 min6. nei5 ne1?
-          tokens: [{surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: soeng2, lexeme: 想, readings: {characters: 想}}, {surface: sik6, lexeme: 食, readings: {characters: 食}}, {surface: gai1, lexeme: 雞, readings: {characters: 雞}}, {surface: min6, lexeme: 麵, readings: {characters: 麵}}, {surface: nei5, lexeme: 你, readings: {characters: 你}}, {surface: ne1, lexeme: 呢-sfp, readings: {characters: 呢}}]
+          tokens: [{surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: soeng2, lexeme: 想, readings: {characters: 想}}, {surface: sik6, lexeme: 食, n: 3, readings: {characters: 食}}, {surface: gai1, lexeme: 雞, readings: {characters: 雞}}, {surface: min6, lexeme: 麵, n: 5, head: 3, rel: obj, readings: {characters: 麵}}, {surface: nei5, lexeme: 你, readings: {characters: 你}}, {surface: ne1, lexeme: 呢-sfp, readings: {characters: 呢}}]
       translations:
         en: I'd like chicken noodles. And you?
   - line:
@@ -1233,12 +1232,12 @@ stories:
       forms:
         yue-Hant-HK/standard:
           text: 我唔食雞。我要牛肉麵。
-          tokens: [{surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 唔, lexeme: 唔, readings: {jyutping: m4}}, {surface: 食, lexeme: 食, readings: {jyutping: sik6}}, {surface: 雞, lexeme: 雞, readings: {
-                jyutping: gai1}}, {surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 要, lexeme: 要, readings: {jyutping: jiu3}}, {surface: 牛肉, lexeme: 牛肉, readings: {jyutping: ngau4 juk6}}, {
-              surface: 麵, lexeme: 麵, readings: {jyutping: min6}}]
+          tokens: [{surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 唔, lexeme: 唔, readings: {jyutping: m4}}, {surface: 食, lexeme: 食, readings: {jyutping: sik6}, n: 3}, {surface: 雞, lexeme: 雞, readings: {
+                jyutping: gai1}, n: 4, head: 3, rel: obj}, {surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 要, lexeme: 要, readings: {jyutping: jiu3}, n: 6}, {surface: 牛肉, lexeme: 牛肉, readings: {jyutping: ngau4 juk6}}, {
+              surface: 麵, lexeme: 麵, readings: {jyutping: min6}, n: 8, head: 6, rel: obj}]
         yue-Latn/jyutping:
           text: ngo5 m4 sik6 gai1. ngo5 jiu3 ngau4 juk6 min6.
-          tokens: [{surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: m4, lexeme: 唔, readings: {characters: 唔}}, {surface: sik6, lexeme: 食, readings: {characters: 食}}, {surface: gai1, lexeme: 雞, readings: {characters: 雞}}, {surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: jiu3, lexeme: 要, readings: {characters: 要}}, {surface: ngau4 juk6, lexeme: 牛肉, readings: {characters: 牛肉}}, {surface: min6, lexeme: 麵, readings: {characters: 麵}}]
+          tokens: [{surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: m4, lexeme: 唔, readings: {characters: 唔}}, {surface: sik6, lexeme: 食, n: 3, readings: {characters: 食}}, {surface: gai1, lexeme: 雞, n: 4, head: 3, rel: obj, readings: {characters: 雞}}, {surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: jiu3, lexeme: 要, n: 6, readings: {characters: 要}}, {surface: ngau4 juk6, lexeme: 牛肉, readings: {characters: 牛肉}}, {surface: min6, lexeme: 麵, n: 8, head: 6, rel: obj, readings: {characters: 麵}}]
       translations:
         en: I don't eat chicken. I'll have beef noodles.
   - choose:
@@ -1254,11 +1253,11 @@ stories:
       forms:
         yue-Hant-HK/standard:
           text: 你飲唔飲奶茶呀？
-          tokens: [{surface: 你, lexeme: 你, readings: {jyutping: nei5}}, {surface: 飲, lexeme: 飲, readings: {jyutping: jam2}}, {surface: 唔, lexeme: 唔, readings: {jyutping: m4}}, {surface: 飲, lexeme: 飲, readings: {
-                jyutping: jam2}}, {surface: 奶茶, lexeme: 奶茶, readings: {jyutping: naai5 caa4}}, {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}]
+          tokens: [{surface: 你, lexeme: 你, readings: {jyutping: nei5}, n: 1, head: 2, rel: nsubj}, {surface: 飲, lexeme: 飲, readings: {jyutping: jam2}, n: 2}, {surface: 唔, lexeme: 唔, readings: {jyutping: m4}}, {surface: 飲, lexeme: 飲, readings: {
+                jyutping: jam2}, n: 4}, {surface: 奶茶, lexeme: 奶茶, readings: {jyutping: naai5 caa4}, n: 5, head: 4, rel: obj}, {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}]
         yue-Latn/jyutping:
           text: nei5 jam2 m4 jam2 naai5 caa4 aa3?
-          tokens: [{surface: nei5, lexeme: 你, readings: {characters: 你}}, {surface: jam2, lexeme: 飲, readings: {characters: 飲}}, {surface: m4, lexeme: 唔, readings: {characters: 唔}}, {surface: jam2, lexeme: 飲, readings: {characters: 飲}}, {surface: naai5 caa4, lexeme: 奶茶, readings: {characters: 奶茶}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+          tokens: [{surface: nei5, lexeme: 你, n: 1, head: 2, rel: nsubj, readings: {characters: 你}}, {surface: jam2, lexeme: 飲, n: 2, readings: {characters: 飲}}, {surface: m4, lexeme: 唔, readings: {characters: 唔}}, {surface: jam2, lexeme: 飲, n: 4, readings: {characters: 飲}}, {surface: naai5 caa4, lexeme: 奶茶, n: 5, head: 4, rel: obj, readings: {characters: 奶茶}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
       translations:
         en: Will you have milk tea?
   - line:

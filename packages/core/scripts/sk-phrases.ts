@@ -279,7 +279,7 @@ pronoun subject is found; a demonstrative, an adjective or a preposition is not 
 that needs one states it. A subject two verbs would take (*My ideme na vandrovku; poď, budeme traja*) is stated on its
 token in the source (\`n\`, \`head\`, \`rel\`), to the first verb; so is a particle's word (*ani ja*). Of two nominatives
 on either side of byť a name is described, the subject, else the first, and the other is said of it (*Marta je Poľka*;
-language.yaml \`predication\`, ADR 0190); two joined or compared stay unsettled. A word two verbs would take is the
+language.yaml \`predication\`, ADR 0190); two joined (\`joined\`: neither is the subject alone) or compared stay unsettled. A word two verbs would take is the
 subject of its own clause's (language.yaml \`clause\`: what ale or a subordinator ends), and the search tells the other
 (\`across\`, #472). Each row is a course sentence's tokens.
 

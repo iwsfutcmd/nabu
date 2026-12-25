@@ -148,6 +148,7 @@ def parity(compiled: Compiled, diags: Diagnostics, cli: CoreCli) -> dict[str, An
     p = {
         "phrase": _mechanisms(phrase) if phrase else None,
         "unsettled": sum(len(f.unsettled) for f in heads) if heads else 0,
+        "joined": sum(len(f.joined) for f in heads) if heads else 0,
         "headErrors": sum(1 for f in heads if f.error is not None) if heads else 0,
         "vectors": phrase_vectors(lang.code),
         "variantMissing": lints["grading.variant-missing"],
@@ -214,7 +215,8 @@ def format_report(course: str, rep: Mapping[str, Any]) -> list[str]:
             )
     mechanisms = ", ".join(p["phrase"]) if p["phrase"] else "none"
     lines.append(
-        f"P  phrase: {'yes' if p['phrase'] else 'no'} ({mechanisms}); unsettled {p['unsettled']},"
+        f"P  phrase: {'yes' if p['phrase'] else 'no'} ({mechanisms});"
+        f" unsettled {p['unsettled']} (joined {p['joined']}),"
         f" head errors {p['headErrors']}; phrase vectors {p['vectors']};"
         f" variants missing {p['variantMissing']}"
     )

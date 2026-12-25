@@ -62,3 +62,12 @@ def test_a_subject_two_clauses_share_is_told(core_cli: CoreCli) -> None:
     assert compiled is not None and compiled.tokens is not None
     apc = {f.item: f for f in find(compiled.tokens, "apc-Arab/standard", core_cli)}
     assert apc["s.cv07.15"].shared
+
+
+def test_joined_words_are_told_apart(core_cli: CoreCli) -> None:
+    # Tu je stôl a stolička: together the subject, so neither has a head to state (#30).
+    _diags, compiled = compiled_course(core_cli, "sk")
+    assert compiled is not None and compiled.tokens is not None
+    sk = {f.item: f for f in find(compiled.tokens, "sk-Latn/standard", core_cli)}
+    assert not sk["s.u03.14"].unsettled
+    assert [n for n, _ in sk["s.u03.14"].joined] == [3, 5]

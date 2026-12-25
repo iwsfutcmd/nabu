@@ -1327,13 +1327,12 @@ sentences:
   forms:
     yue-Hant-HK/standard:
       text: 你自己買啦。
-      tokens: [{surface: 你, lexeme: 你, readings: {jyutping: nei5}}, {surface: 自己, lexeme: 自己, readings: {jyutping: zi6 gei2}}, {surface: 買, lexeme: 買, readings: {jyutping: maai5}}, {surface: 啦, lexeme: 啦,
+      tokens: [{surface: 你, lexeme: 你, readings: {jyutping: nei5}, n: 1, head: 3, rel: nsubj}, {surface: 自己, lexeme: 自己, readings: {jyutping: zi6 gei2}}, {surface: 買, lexeme: 買, readings: {jyutping: maai5}, n: 3}, {surface: 啦, lexeme: 啦,
           readings: {jyutping: laa1}}]
       reverse: 你自己買啦
     yue-Latn/jyutping:
       text: nei5 zi6 gei2 maai5 laa1.
-      tokens: [{surface: nei5, lexeme: 你, readings: {characters: 你}}, {surface: zi6 gei2, lexeme: 自己, readings: {characters: 自己}}, {surface: maai5, lexeme: 買, readings: {characters: 買}}, {surface: laa1,
-          lexeme: 啦, readings: {characters: 啦}}]
+      tokens: [{surface: nei5, lexeme: 你, n: 1, head: 3, rel: nsubj, readings: {characters: 你}}, {surface: zi6 gei2, lexeme: 自己, readings: {characters: 自己}}, {surface: maai5, lexeme: 買, n: 3, readings: {characters: 買}}, {surface: laa1, lexeme: 啦, readings: {characters: 啦}}]
       reverse: nei5 zi6 gei2 maai5 laa1
   translations:
     en: Buy it yourself.
@@ -1367,14 +1366,12 @@ sentences:
   forms:
     yue-Hant-HK/standard:
       text: 我哋十二點食飯。
-      tokens: [{surface: 我哋, lexemes: [{lexeme: 我, surface: 我, base: true}, {lexeme: pl, surface: 哋}], readings: {jyutping: ngo5 dei6}}, {surface: 十, lexeme: 十, readings: {jyutping: sap6}}, {surface: 二,
-          lexeme: 二, readings: {jyutping: ji6}}, {surface: 點, lexeme: 點, readings: {jyutping: dim2}}, {surface: 食, lexeme: 食, readings: {jyutping: sik6}}, {surface: 飯, lexeme: 飯, readings: {jyutping: faan6}}]
+      tokens: [{surface: 我哋, lexemes: [{lexeme: 我, surface: 我, base: true, n: 1, head: 6, rel: nsubj}, {lexeme: pl, surface: 哋}], readings: {jyutping: ngo5 dei6}}, {surface: 十, lexeme: 十, readings: {jyutping: sap6}}, {surface: 二,
+          lexeme: 二, readings: {jyutping: ji6}}, {surface: 點, lexeme: 點, readings: {jyutping: dim2}}, {surface: 食, lexeme: 食, readings: {jyutping: sik6}, n: 6}, {surface: 飯, lexeme: 飯, readings: {jyutping: faan6}}]
       reverse: 我哋十二點食飯
     yue-Latn/jyutping:
       text: ngo5 dei6 sap6 ji6 dim2 sik6 faan6.
-      tokens: [{surface: ngo5 dei6, lexemes: [{lexeme: 我, surface: 'ngo5 ', base: true}, {lexeme: pl, surface: dei6}], readings: {characters: 我哋}}, {surface: sap6, lexeme: 十, readings: {characters: 十}},
-        {surface: ji6, lexeme: 二, readings: {characters: 二}}, {surface: dim2, lexeme: 點, readings: {characters: 點}}, {surface: sik6, lexeme: 食, readings: {characters: 食}}, {surface: faan6, lexeme: 飯, readings: {
-            characters: 飯}}]
+      tokens: [{surface: ngo5 dei6, lexemes: [{lexeme: 我, surface: 'ngo5 ', base: true, n: 1, head: 6, rel: nsubj}, {lexeme: pl, surface: dei6}], readings: {characters: 我哋}}, {surface: sap6, lexeme: 十, readings: {characters: 十}}, {surface: ji6, lexeme: 二, readings: {characters: 二}}, {surface: dim2, lexeme: 點, readings: {characters: 點}}, {surface: sik6, lexeme: 食, n: 6, readings: {characters: 食}}, {surface: faan6, lexeme: 飯, readings: {characters: 飯}}]
       reverse: ngo5 dei6 sap6 ji6 dim2 sik6 faan6
   translations:
     en: We eat at twelve[ o'clock].
@@ -1390,13 +1387,12 @@ sentences:
   forms:
     yue-Hant-HK/standard:
       text: 你幫我買杯咖啡啦。
-      tokens: [{surface: 你, lexeme: 你, readings: {jyutping: nei5}}, {surface: 幫, lexeme: 幫, readings: {jyutping: bong1}}, {surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 買, lexeme: 買, readings: {
-            jyutping: maai5}}, {surface: 杯, lexeme: 杯, readings: {jyutping: bui1}}, {surface: 咖啡, lexeme: 咖啡, readings: {jyutping: gaa3 fe1}}, {surface: 啦, lexeme: 啦, readings: {jyutping: laa1}}]
+      tokens: [{surface: 你, lexeme: 你, readings: {jyutping: nei5}, n: 1, head: 4, rel: nsubj}, {surface: 幫, lexeme: 幫, readings: {jyutping: bong1}}, {surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 買, lexeme: 買, readings: {
+            jyutping: maai5}, n: 4}, {surface: 杯, lexeme: 杯, readings: {jyutping: bui1}}, {surface: 咖啡, lexeme: 咖啡, readings: {jyutping: gaa3 fe1}}, {surface: 啦, lexeme: 啦, readings: {jyutping: laa1}}]
       reverse: 你幫我買杯咖啡啦
     yue-Latn/jyutping:
       text: nei5 bong1 ngo5 maai5 bui1 gaa3 fe1 laa1.
-      tokens: [{surface: nei5, lexeme: 你, readings: {characters: 你}}, {surface: bong1, lexeme: 幫, readings: {characters: 幫}}, {surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: maai5, lexeme: 買,
-          readings: {characters: 買}}, {surface: bui1, lexeme: 杯, readings: {characters: 杯}}, {surface: gaa3 fe1, lexeme: 咖啡, readings: {characters: 咖啡}}, {surface: laa1, lexeme: 啦, readings: {characters: 啦}}]
+      tokens: [{surface: nei5, lexeme: 你, n: 1, head: 4, rel: nsubj, readings: {characters: 你}}, {surface: bong1, lexeme: 幫, readings: {characters: 幫}}, {surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: maai5, lexeme: 買, n: 4, readings: {characters: 買}}, {surface: bui1, lexeme: 杯, readings: {characters: 杯}}, {surface: gaa3 fe1, lexeme: 咖啡, readings: {characters: 咖啡}}, {surface: laa1, lexeme: 啦, readings: {characters: 啦}}]
       reverse: nei5 bong1 ngo5 maai5 bui1 gaa3 fe1 laa1
   translations:
     en: '[Please ]buy me a [cup of ]coffee.'

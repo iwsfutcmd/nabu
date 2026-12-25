@@ -116,6 +116,12 @@ phrase:
       # person and it would be taken for the subject (pero tenía un patio grande: the house had it). REVIEW (#472).
       - rel: obj
         pos: [VERB]
+      # Someone addressed (¿Quieres café, primo?), stated on the token: it marks nothing. REVIEW (#30).
+      - rel: vocative
+        pos: [VERB, AUX]
+      # A complement with a word of its own before it (en otro país; tan bien como Abuela), stated on the token. REVIEW (#30).
+      - rel: obl
+        pos: [VERB, AUX]
     realises: {Person: '3'}
     # REVIEW (#588; the owner, 2026-12-23): a singular noun needs a determiner, but for these classes. What determines
     # it: a determiner (but mucho, which only says how much: mucho café), or al and del, which hold the article. The rest that stand bare (de niño, en avión, tener

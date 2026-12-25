@@ -547,13 +547,13 @@ sentences:
   forms:
     yue-Hant-HK/standard:
       text: 嗰架係邊架巴士呀？
-      tokens: [{surface: 嗰架, lexemes: [{lexeme: 嗰, surface: 嗰}, {lexeme: 架, surface: 架, base: true}], readings: {jyutping: go2 gaa3}}, {surface: 係, lexeme: 係, readings: {jyutping: hai6}}, {surface: 邊架,
+      tokens: [{surface: 嗰架, lexemes: [{lexeme: 嗰, surface: 嗰}, {lexeme: 架, surface: 架, base: true, n: 2, head: 3, rel: nsubj}], readings: {jyutping: go2 gaa3}}, {surface: 係, lexeme: 係, readings: {jyutping: hai6}, n: 3}, {surface: 邊架,
           lexemes: [{lexeme: 邊, surface: 邊}, {lexeme: 架, surface: 架, base: true, n: 5, head: 6, rel: clf}], readings: {jyutping: bin1 gaa3}}, {surface: 巴士, lexeme: 巴士, n: 6, readings: {jyutping: baa1 si2}}, {surface: 呀, lexeme: 呀, readings: {
             jyutping: aa3}}]
       reverse: 嗰架係邊架巴士[呀]
     yue-Latn/jyutping:
       text: go2 gaa3 hai6 bin1 gaa3 baa1 si2 aa3?
-      tokens: [{surface: go2 gaa3, lexemes: [{lexeme: 嗰, surface: 'go2 '}, {lexeme: 架, surface: gaa3, base: true}], readings: {characters: 嗰架}}, {surface: hai6, lexeme: 係, readings: {characters: 係}}, {surface: bin1 gaa3, lexemes: [{lexeme: 邊, surface: 'bin1 '}, {lexeme: 架, surface: gaa3, base: true, n: 5, head: 6, rel: clf}], readings: {characters: 邊架}}, {surface: baa1 si2, lexeme: 巴士, n: 6, readings: {characters: 巴士}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      tokens: [{surface: go2 gaa3, lexemes: [{lexeme: 嗰, surface: 'go2 '}, {lexeme: 架, surface: gaa3, base: true, n: 2, head: 3, rel: nsubj}], readings: {characters: 嗰架}}, {surface: hai6, lexeme: 係, n: 3, readings: {characters: 係}}, {surface: bin1 gaa3, lexemes: [{lexeme: 邊, surface: 'bin1 '}, {lexeme: 架, surface: gaa3, base: true, n: 5, head: 6, rel: clf}], readings: {characters: 邊架}}, {surface: baa1 si2, lexeme: 巴士, n: 6, readings: {characters: 巴士}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
       reverse: go2 gaa3 hai6 bin1 gaa3 baa1 si2 [(aa3|aa4)]
   translations:
     en: |-

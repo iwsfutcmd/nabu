@@ -641,13 +641,12 @@ sentences:
   forms:
     yue-Hant-HK/standard:
       text: 我食飯嘅時候睇電視。
-      tokens: [{surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 食, lexeme: 食, readings: {jyutping: sik6}}, {surface: 飯, lexeme: 飯, readings: {jyutping: faan6}}, {surface: 嘅, lexeme: 嘅, readings: {
-            jyutping: ge3}}, {surface: 時候, lexeme: 時候, readings: {jyutping: si4 hau6}}, {surface: 睇, lexeme: 睇, readings: {jyutping: tai2}}, {surface: 電視, lexeme: 電視, readings: {jyutping: din6 si6}}]
+      tokens: [{surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 食, lexeme: 食, readings: {jyutping: sik6}, n: 2}, {surface: 飯, lexeme: 飯, readings: {jyutping: faan6}, n: 3, head: 2, rel: obj}, {surface: 嘅, lexeme: 嘅, readings: {
+            jyutping: ge3}}, {surface: 時候, lexeme: 時候, readings: {jyutping: si4 hau6}}, {surface: 睇, lexeme: 睇, readings: {jyutping: tai2}, n: 6}, {surface: 電視, lexeme: 電視, readings: {jyutping: din6 si6}, n: 7, head: 6, rel: obj}]
       reverse: 我食飯嘅時候睇電視
     yue-Latn/jyutping:
       text: ngo5 sik6 faan6 ge3 si4 hau6 tai2 din6 si6.
-      tokens: [{surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: sik6, lexeme: 食, readings: {characters: 食}}, {surface: faan6, lexeme: 飯, readings: {characters: 飯}}, {surface: ge3, lexeme: 嘅,
-          readings: {characters: 嘅}}, {surface: si4 hau6, lexeme: 時候, readings: {characters: 時候}}, {surface: tai2, lexeme: 睇, readings: {characters: 睇}}, {surface: din6 si6, lexeme: 電視, readings: {characters: 電視}}]
+      tokens: [{surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: sik6, lexeme: 食, n: 2, readings: {characters: 食}}, {surface: faan6, lexeme: 飯, n: 3, head: 2, rel: obj, readings: {characters: 飯}}, {surface: ge3, lexeme: 嘅, readings: {characters: 嘅}}, {surface: si4 hau6, lexeme: 時候, readings: {characters: 時候}}, {surface: tai2, lexeme: 睇, n: 6, readings: {characters: 睇}}, {surface: din6 si6, lexeme: 電視, n: 7, head: 6, rel: obj, readings: {characters: 電視}}]
       reverse: ngo5 sik6 faan6 ge3 si4 hau6 tai2 din6 si6
   translations:
     en: I watch (TV|television) when I eat.
@@ -679,12 +678,12 @@ sentences:
   forms:
     yue-Hant-HK/standard:
       text: 我先食飯，然後睇電視。
-      tokens: [{surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 先, lexeme: 先, readings: {jyutping: sin1}}, {surface: 食, lexeme: 食, readings: {jyutping: sik6}}, {surface: 飯, lexeme: 飯, readings: {
-            jyutping: faan6}}, {surface: 然後, lexeme: 然後, readings: {jyutping: jin4 hau6}}, {surface: 睇, lexeme: 睇, readings: {jyutping: tai2}}, {surface: 電視, lexeme: 電視, readings: {jyutping: din6 si6}}]
+      tokens: [{surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 先, lexeme: 先, readings: {jyutping: sin1}}, {surface: 食, lexeme: 食, readings: {jyutping: sik6}, n: 3}, {surface: 飯, lexeme: 飯, readings: {
+            jyutping: faan6}, n: 4, head: 3, rel: obj}, {surface: 然後, lexeme: 然後, readings: {jyutping: jin4 hau6}}, {surface: 睇, lexeme: 睇, readings: {jyutping: tai2}, n: 6}, {surface: 電視, lexeme: 電視, readings: {jyutping: din6 si6}, n: 7, head: 6, rel: obj}]
       reverse: 我先食飯然後睇電視
     yue-Latn/jyutping:
       text: ngo5 sin1 sik6 faan6, jin4 hau6 tai2 din6 si6.
-      tokens: [{surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: sin1, lexeme: 先, readings: {characters: 先}}, {surface: sik6, lexeme: 食, readings: {characters: 食}}, {surface: faan6, lexeme: 飯, readings: {characters: 飯}}, {surface: jin4 hau6, lexeme: 然後, readings: {characters: 然後}}, {surface: tai2, lexeme: 睇, readings: {characters: 睇}}, {surface: din6 si6, lexeme: 電視, readings: {characters: 電視}}]
+      tokens: [{surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: sin1, lexeme: 先, readings: {characters: 先}}, {surface: sik6, lexeme: 食, n: 3, readings: {characters: 食}}, {surface: faan6, lexeme: 飯, n: 4, head: 3, rel: obj, readings: {characters: 飯}}, {surface: jin4 hau6, lexeme: 然後, readings: {characters: 然後}}, {surface: tai2, lexeme: 睇, n: 6, readings: {characters: 睇}}, {surface: din6 si6, lexeme: 電視, n: 7, head: 6, rel: obj, readings: {characters: 電視}}]
       reverse: ngo5 sin1 sik6 faan6 jin4 hau6 tai2 din6 si6
   translations:
     en: I['ll] eat first, then (watch|I['ll] watch) (TV|television).

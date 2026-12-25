@@ -959,13 +959,12 @@ sentences:
   forms:
     yue-Hant-HK/standard:
       text: 我八點半食早餐。
-      tokens: [{surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 八, lexeme: 八, readings: {jyutping: baat3}}, {surface: 點, lexeme: 點, readings: {jyutping: dim2}}, {surface: 半, lexeme: 半, readings: {
-            jyutping: bun3}}, {surface: 食, lexeme: 食, readings: {jyutping: sik6}}, {surface: 早餐, lexeme: 早餐, readings: {jyutping: zou2 caan1}}]
+      tokens: [{surface: 我, lexeme: 我, readings: {jyutping: ngo5}, n: 1, head: 5, rel: nsubj}, {surface: 八, lexeme: 八, readings: {jyutping: baat3}}, {surface: 點, lexeme: 點, readings: {jyutping: dim2}}, {surface: 半, lexeme: 半, readings: {
+            jyutping: bun3}}, {surface: 食, lexeme: 食, readings: {jyutping: sik6}, n: 5}, {surface: 早餐, lexeme: 早餐, readings: {jyutping: zou2 caan1}}]
       reverse: 我八點半食早餐
     yue-Latn/jyutping:
       text: ngo5 baat3 dim2 bun3 sik6 zou2 caan1.
-      tokens: [{surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: baat3, lexeme: 八, readings: {characters: 八}}, {surface: dim2, lexeme: 點, readings: {characters: 點}}, {surface: bun3, lexeme: 半,
-          readings: {characters: 半}}, {surface: sik6, lexeme: 食, readings: {characters: 食}}, {surface: zou2 caan1, lexeme: 早餐, readings: {characters: 早餐}}]
+      tokens: [{surface: ngo5, lexeme: 我, n: 1, head: 5, rel: nsubj, readings: {characters: 我}}, {surface: baat3, lexeme: 八, readings: {characters: 八}}, {surface: dim2, lexeme: 點, readings: {characters: 點}}, {surface: bun3, lexeme: 半, readings: {characters: 半}}, {surface: sik6, lexeme: 食, n: 5, readings: {characters: 食}}, {surface: zou2 caan1, lexeme: 早餐, readings: {characters: 早餐}}]
       reverse: ngo5 baat3 dim2 bun3 sik6 zou2 caan1
   translations:
     en: I (have|eat) breakfast at half past eight.

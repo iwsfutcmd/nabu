@@ -283,3 +283,16 @@ were of this kind, not a matter of valency.
 Every relation this adds was read (2026-12-24): 29 in es, two of them objects taken for subjects and now stated; 33 in sk
 and 4 in chg, all right. None found before is lost. Every `clause` is REVIEW. Not reached: a clause that opens with its
 subordinator (*Ak prší, Lucka je doma*) is not told apart from the next, since the merge does not see the comma.
+
+## Amendment of 2026-12-24 (Proposed): no word left unsettled (epic #30)
+
+The owner ruled on #30 (2026-12-24) that unsettled heads go to zero, but for kinds with no single right head.
+
+- **Joined words are told apart.** Words a conjunction joins under one head (*Tu je stôl a stolička*; *Do isch Speck, Kas
+  und Brot*) are its subject together. Core `findHeads` marks them `joined`; `nabu heads` and the parity record count
+  them beside `unsettled`, not in it.
+- **A relation a head is marked for, or a slot of its frame, is one word's.** Where the source states that word, no other
+  is offered it: in *הָאָדָם מִתְהַלֵּךְ בְּתוֹךְ הַגָּן*, its subject stated, the garden is none.
+- **Relations stated on tokens, which mark nothing:** `obj` for grc's pronouns, `vocative` and `obl` for es's nouns.
+  Each is REVIEW. A noun said of the subject (bar, grc) is stated `xcomp`, the copula's own frame having the slot.
+- The compiler checks the numbers of story lines' tokens as it does sentences' (`parse.token-relation`).

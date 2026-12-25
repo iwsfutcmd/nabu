@@ -77,11 +77,11 @@ sentences:
   forms:
     yue-Hant-HK/standard:
       text: 我食雞飯。
-      tokens: [{surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 食, lexeme: 食, readings: {jyutping: sik6}}, {surface: 雞, lexeme: 雞, readings: {jyutping: gai1}}, {surface: 飯, lexeme: 飯, readings: {jyutping: faan6}}]
+      tokens: [{surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 食, lexeme: 食, readings: {jyutping: sik6}, n: 2}, {surface: 雞, lexeme: 雞, readings: {jyutping: gai1}}, {surface: 飯, lexeme: 飯, readings: {jyutping: faan6}, n: 4, head: 2, rel: obj}]
       reverse: 我(食|要)雞飯
     yue-Latn/jyutping:
       text: ngo5 sik6 gai1 faan6.
-      tokens: [{surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: sik6, lexeme: 食, readings: {characters: 食}}, {surface: gai1, lexeme: 雞, readings: {characters: 雞}}, {surface: faan6, lexeme: 飯, readings: {characters: 飯}}]
+      tokens: [{surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: sik6, lexeme: 食, n: 2, readings: {characters: 食}}, {surface: gai1, lexeme: 雞, readings: {characters: 雞}}, {surface: faan6, lexeme: 飯, n: 4, head: 2, rel: obj, readings: {characters: 飯}}]
       reverse: ngo5 (sik6|jiu3) gai1 faan6
   translations:
     en: |-
@@ -93,11 +93,11 @@ sentences:
   forms:
     yue-Hant-HK/standard:
       text: 佢食牛肉麵。
-      tokens: [{surface: 佢, lexeme: 佢, readings: {jyutping: keoi5}}, {surface: 食, lexeme: 食, readings: {jyutping: sik6}}, {surface: 牛肉, lexeme: 牛肉, readings: {jyutping: ngau4 juk6}}, {surface: 麵, lexeme: 麵, readings: {jyutping: min6}}]
+      tokens: [{surface: 佢, lexeme: 佢, readings: {jyutping: keoi5}}, {surface: 食, lexeme: 食, readings: {jyutping: sik6}, n: 2}, {surface: 牛肉, lexeme: 牛肉, readings: {jyutping: ngau4 juk6}}, {surface: 麵, lexeme: 麵, readings: {jyutping: min6}, n: 4, head: 2, rel: obj}]
       reverse: 佢(食|要)牛肉麵
     yue-Latn/jyutping:
       text: keoi5 sik6 ngau4 juk6 min6.
-      tokens: [{surface: keoi5, lexeme: 佢, readings: {characters: 佢}}, {surface: sik6, lexeme: 食, readings: {characters: 食}}, {surface: ngau4 juk6, lexeme: 牛肉, readings: {characters: 牛肉}}, {surface: min6, lexeme: 麵, readings: {characters: 麵}}]
+      tokens: [{surface: keoi5, lexeme: 佢, readings: {characters: 佢}}, {surface: sik6, lexeme: 食, n: 2, readings: {characters: 食}}, {surface: ngau4 juk6, lexeme: 牛肉, readings: {characters: 牛肉}}, {surface: min6, lexeme: 麵, n: 4, head: 2, rel: obj, readings: {characters: 麵}}]
       reverse: keoi5 (sik6|jiu3) ngau4 juk6 min6
   translations:
     en: |-
@@ -114,13 +114,13 @@ sentences:
   forms:
     yue-Hant-HK/standard:
       text: 你食唔食魚呀？
-      tokens: [{surface: 你, lexeme: 你, readings: {jyutping: nei5}}, {surface: 食, lexeme: 食, readings: {jyutping: sik6}}, {surface: 唔, lexeme: 唔, readings: {jyutping: m4}}, {surface: 食, lexeme: 食, readings: {jyutping: sik6}}, {surface: 魚, lexeme: 魚, readings: {jyutping: jyu2}}, {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}]
+      tokens: [{surface: 你, lexeme: 你, readings: {jyutping: nei5}, n: 1, head: 2, rel: nsubj}, {surface: 食, lexeme: 食, readings: {jyutping: sik6}, n: 2}, {surface: 唔, lexeme: 唔, readings: {jyutping: m4}}, {surface: 食, lexeme: 食, readings: {jyutping: sik6}, n: 4}, {surface: 魚, lexeme: 魚, readings: {jyutping: jyu2}, n: 5, head: 4, rel: obj}, {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}]
       reverse: |-
         你食唔食魚[呀]
         你食魚嗎
     yue-Latn/jyutping:
       text: nei5 sik6 m4 sik6 jyu2 aa3?
-      tokens: [{surface: nei5, lexeme: 你, readings: {characters: 你}}, {surface: sik6, lexeme: 食, readings: {characters: 食}}, {surface: m4, lexeme: 唔, readings: {characters: 唔}}, {surface: sik6, lexeme: 食, readings: {characters: 食}}, {surface: jyu2, lexeme: 魚, readings: {characters: 魚}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      tokens: [{surface: nei5, lexeme: 你, n: 1, head: 2, rel: nsubj, readings: {characters: 你}}, {surface: sik6, lexeme: 食, n: 2, readings: {characters: 食}}, {surface: m4, lexeme: 唔, readings: {characters: 唔}}, {surface: sik6, lexeme: 食, n: 4, readings: {characters: 食}}, {surface: jyu2, lexeme: 魚, n: 5, head: 4, rel: obj, readings: {characters: 魚}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
       reverse: |-
         nei5 sik6 m4 sik6 jyu2 [(aa3|aa4)]
         nei5 sik6 jyu2 maa3
@@ -591,14 +591,14 @@ sentences:
   forms:
     yue-Hant-HK/standard:
       text: 你食唔食燒賣呀？
-      tokens: [{surface: 你, lexeme: 你, readings: {jyutping: nei5}}, {surface: 食, lexeme: 食, readings: {jyutping: sik6}}, {surface: 唔, lexeme: 唔, readings: {jyutping: m4}}, {surface: 食, lexeme: 食, readings: {jyutping: sik6}}, {surface: 燒賣, lexeme: 燒賣, readings: {jyutping: siu1 maai2}}, {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}]
+      tokens: [{surface: 你, lexeme: 你, readings: {jyutping: nei5}, n: 1, head: 2, rel: nsubj}, {surface: 食, lexeme: 食, readings: {jyutping: sik6}, n: 2}, {surface: 唔, lexeme: 唔, readings: {jyutping: m4}}, {surface: 食, lexeme: 食, readings: {jyutping: sik6}, n: 4}, {surface: 燒賣, lexeme: 燒賣, readings: {jyutping: siu1 maai2}, n: 5, head: 4, rel: obj}, {surface: 呀, lexeme: 呀, readings: {jyutping: aa3}}]
       reverse: |-
         你食唔食燒賣[呀]
         你食燒賣嗎
         你要唔要燒賣[呀]
     yue-Latn/jyutping:
       text: nei5 sik6 m4 sik6 siu1 maai2 aa3?
-      tokens: [{surface: nei5, lexeme: 你, readings: {characters: 你}}, {surface: sik6, lexeme: 食, readings: {characters: 食}}, {surface: m4, lexeme: 唔, readings: {characters: 唔}}, {surface: sik6, lexeme: 食, readings: {characters: 食}}, {surface: siu1 maai2, lexeme: 燒賣, readings: {characters: 燒賣}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
+      tokens: [{surface: nei5, lexeme: 你, n: 1, head: 2, rel: nsubj, readings: {characters: 你}}, {surface: sik6, lexeme: 食, n: 2, readings: {characters: 食}}, {surface: m4, lexeme: 唔, readings: {characters: 唔}}, {surface: sik6, lexeme: 食, n: 4, readings: {characters: 食}}, {surface: siu1 maai2, lexeme: 燒賣, n: 5, head: 4, rel: obj, readings: {characters: 燒賣}}, {surface: aa3, lexeme: 呀, readings: {characters: 呀}}]
       reverse: |-
         nei5 sik6 m4 sik6 siu1 maai2 [(aa3|aa4)]
         nei5 sik6 siu1 maai2 maa3

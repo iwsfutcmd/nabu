@@ -702,13 +702,13 @@ sentences:
   forms:
     yue-Hant-HK/standard:
       text: 落雨，所以我哋搭的士。
-      tokens: [{surface: 落, lexeme: 落, readings: {jyutping: lok6}}, {surface: 雨, lexeme: 雨, readings: {jyutping: jyu5}}, {surface: 所以, lexeme: 所以, readings: {jyutping: so2 ji5}}, {surface: 我哋, lexemes: [
-            {lexeme: 我, surface: 我, base: true}, {lexeme: pl, surface: 哋}], readings: {jyutping: ngo5 dei6}}, {surface: 搭, lexeme: 搭, readings: {jyutping: daap3}}, {surface: 的士, lexeme: 的士, readings: {
-            jyutping: dik1 si2}}]
+      tokens: [{surface: 落, lexeme: 落, readings: {jyutping: lok6}, n: 1}, {surface: 雨, lexeme: 雨, readings: {jyutping: jyu5}, n: 2, head: 1, rel: obj}, {surface: 所以, lexeme: 所以, readings: {jyutping: so2 ji5}}, {surface: 我哋, lexemes: [
+            {lexeme: 我, surface: 我, base: true, n: 4, head: 6, rel: nsubj}, {lexeme: pl, surface: 哋}], readings: {jyutping: ngo5 dei6}}, {surface: 搭, lexeme: 搭, readings: {jyutping: daap3}, n: 6}, {surface: 的士, lexeme: 的士, readings: {
+            jyutping: dik1 si2}, n: 7, head: 6, rel: obj}]
       reverse: 落雨所以我哋搭的士
     yue-Latn/jyutping:
       text: lok6 jyu5, so2 ji5 ngo5 dei6 daap3 dik1 si2.
-      tokens: [{surface: lok6, lexeme: 落, readings: {characters: 落}}, {surface: jyu5, lexeme: 雨, readings: {characters: 雨}}, {surface: so2 ji5, lexeme: 所以, readings: {characters: 所以}}, {surface: ngo5 dei6, lexemes: [{lexeme: 我, surface: 'ngo5 ', base: true}, {lexeme: pl, surface: dei6}], readings: {characters: 我哋}}, {surface: daap3, lexeme: 搭, readings: {characters: 搭}}, {surface: dik1 si2, lexeme: 的士, readings: {characters: 的士}}]
+      tokens: [{surface: lok6, lexeme: 落, n: 1, readings: {characters: 落}}, {surface: jyu5, lexeme: 雨, n: 2, head: 1, rel: obj, readings: {characters: 雨}}, {surface: so2 ji5, lexeme: 所以, readings: {characters: 所以}}, {surface: ngo5 dei6, lexemes: [{lexeme: 我, surface: 'ngo5 ', base: true, n: 4, head: 6, rel: nsubj}, {lexeme: pl, surface: dei6}], readings: {characters: 我哋}}, {surface: daap3, lexeme: 搭, n: 6, readings: {characters: 搭}}, {surface: dik1 si2, lexeme: 的士, n: 7, head: 6, rel: obj, readings: {characters: 的士}}]
       reverse: lok6 jyu5 so2 ji5 ngo5 dei6 daap3 dik1 si2
   translations:
     en: It('s| is) raining, so we('re taking| take| will take| are taking) a taxi.
@@ -883,11 +883,11 @@ stories:
       forms:
         yue-Hant-HK/standard:
           text: 我去中環。我搭地鐵。
-          tokens: [{surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 去, lexeme: 去, readings: {jyutping: heoi3}}, {surface: 中環, lexeme: 中環, readings: {jyutping: zung1 waan4}}, {surface: 我, lexeme: 我,
-              readings: {jyutping: ngo5}}, {surface: 搭, lexeme: 搭, readings: {jyutping: daap3}}, {surface: 地鐵, lexeme: 地鐵, readings: {jyutping: dei6 tit3}}]
+          tokens: [{surface: 我, lexeme: 我, readings: {jyutping: ngo5}, n: 1, head: 2, rel: nsubj}, {surface: 去, lexeme: 去, readings: {jyutping: heoi3}, n: 2}, {surface: 中環, lexeme: 中環, readings: {jyutping: zung1 waan4}, n: 3, head: 2, rel: obj}, {surface: 我, lexeme: 我,
+              readings: {jyutping: ngo5}, n: 4, head: 5, rel: nsubj}, {surface: 搭, lexeme: 搭, readings: {jyutping: daap3}, n: 5}, {surface: 地鐵, lexeme: 地鐵, readings: {jyutping: dei6 tit3}}]
         yue-Latn/jyutping:
           text: ngo5 heoi3 zung1 waan4. ngo5 daap3 dei6 tit3.
-          tokens: [{surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: heoi3, lexeme: 去, readings: {characters: 去}}, {surface: zung1 waan4, lexeme: 中環, readings: {characters: 中環}}, {surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: daap3, lexeme: 搭, readings: {characters: 搭}}, {surface: dei6 tit3, lexeme: 地鐵, readings: {characters: 地鐵}}]
+          tokens: [{surface: ngo5, lexeme: 我, n: 1, head: 2, rel: nsubj, readings: {characters: 我}}, {surface: heoi3, lexeme: 去, n: 2, readings: {characters: 去}}, {surface: zung1 waan4, lexeme: 中環, n: 3, head: 2, rel: obj, readings: {characters: 中環}}, {surface: ngo5, lexeme: 我, n: 4, head: 5, rel: nsubj, readings: {characters: 我}}, {surface: daap3, lexeme: 搭, n: 5, readings: {characters: 搭}}, {surface: dei6 tit3, lexeme: 地鐵, readings: {characters: 地鐵}}]
       translations:
         en: I'm going to Central. I'm taking the MTR.
   - line:
@@ -895,12 +895,12 @@ stories:
       forms:
         yue-Hant-HK/standard:
           text: 地鐵站好遠。不如搭的士啦。
-          tokens: [{surface: 地鐵, lexeme: 地鐵, readings: {jyutping: dei6 tit3}}, {surface: 站, lexeme: 站, readings: {jyutping: zaam6}}, {surface: 好, lexeme: 好, readings: {jyutping: hou2}}, {surface: 遠, lexeme: 遠,
-              readings: {jyutping: jyun5}}, {surface: 不如, lexeme: 不如, readings: {jyutping: bat1 jyu4}}, {surface: 搭, lexeme: 搭, readings: {jyutping: daap3}}, {surface: 的士, lexeme: 的士, readings: {jyutping: dik1
-                  si2}}, {surface: 啦, lexeme: 啦, readings: {jyutping: laa1}}]
+          tokens: [{surface: 地鐵, lexeme: 地鐵, readings: {jyutping: dei6 tit3}}, {surface: 站, lexeme: 站, readings: {jyutping: zaam6}, n: 2, head: 4, rel: nsubj}, {surface: 好, lexeme: 好, readings: {jyutping: hou2}}, {surface: 遠, lexeme: 遠,
+              readings: {jyutping: jyun5}, n: 4}, {surface: 不如, lexeme: 不如, readings: {jyutping: bat1 jyu4}}, {surface: 搭, lexeme: 搭, readings: {jyutping: daap3}, n: 6}, {surface: 的士, lexeme: 的士, readings: {jyutping: dik1
+                  si2}, n: 7, head: 6, rel: obj}, {surface: 啦, lexeme: 啦, readings: {jyutping: laa1}}]
         yue-Latn/jyutping:
           text: dei6 tit3 zaam6 hou2 jyun5. bat1 jyu4 daap3 dik1 si2 laa1.
-          tokens: [{surface: dei6 tit3, lexeme: 地鐵, readings: {characters: 地鐵}}, {surface: zaam6, lexeme: 站, readings: {characters: 站}}, {surface: hou2, lexeme: 好, readings: {characters: 好}}, {surface: jyun5, lexeme: 遠, readings: {characters: 遠}}, {surface: bat1 jyu4, lexeme: 不如, readings: {characters: 不如}}, {surface: daap3, lexeme: 搭, readings: {characters: 搭}}, {surface: dik1 si2, lexeme: 的士, readings: {characters: 的士}}, {surface: laa1, lexeme: 啦, readings: {characters: 啦}}]
+          tokens: [{surface: dei6 tit3, lexeme: 地鐵, readings: {characters: 地鐵}}, {surface: zaam6, lexeme: 站, n: 2, head: 4, rel: nsubj, readings: {characters: 站}}, {surface: hou2, lexeme: 好, readings: {characters: 好}}, {surface: jyun5, lexeme: 遠, n: 4, readings: {characters: 遠}}, {surface: bat1 jyu4, lexeme: 不如, readings: {characters: 不如}}, {surface: daap3, lexeme: 搭, n: 6, readings: {characters: 搭}}, {surface: dik1 si2, lexeme: 的士, n: 7, head: 6, rel: obj, readings: {characters: 的士}}, {surface: laa1, lexeme: 啦, readings: {characters: 啦}}]
       translations:
         en: The MTR station is far. How about taking a taxi?
   - choose:
@@ -916,12 +916,12 @@ stories:
       forms:
         yue-Hant-HK/standard:
           text: 的士太貴喇。我搭小巴。
-          tokens: [{surface: 的士, lexeme: 的士, readings: {jyutping: dik1 si2}}, {surface: 太, lexeme: 太, readings: {jyutping: taai3}}, {surface: 貴, lexeme: 貴, readings: {jyutping: gwai3}}, {surface: 喇, lexeme: 喇,
-              readings: {jyutping: laa3}}, {surface: 我, lexeme: 我, readings: {jyutping: ngo5}}, {surface: 搭, lexeme: 搭, readings: {jyutping: daap3}}, {surface: 小巴, lexeme: 小巴, readings: {jyutping: siu2
+          tokens: [{surface: 的士, lexeme: 的士, readings: {jyutping: dik1 si2}, n: 1, head: 3, rel: nsubj}, {surface: 太, lexeme: 太, readings: {jyutping: taai3}}, {surface: 貴, lexeme: 貴, readings: {jyutping: gwai3}, n: 3}, {surface: 喇, lexeme: 喇,
+              readings: {jyutping: laa3}}, {surface: 我, lexeme: 我, readings: {jyutping: ngo5}, n: 5, head: 6, rel: nsubj}, {surface: 搭, lexeme: 搭, readings: {jyutping: daap3}, n: 6}, {surface: 小巴, lexeme: 小巴, readings: {jyutping: siu2
                   baa1}}]
         yue-Latn/jyutping:
           text: dik1 si2 taai3 gwai3 laa3. ngo5 daap3 siu2 baa1.
-          tokens: [{surface: dik1 si2, lexeme: 的士, readings: {characters: 的士}}, {surface: taai3, lexeme: 太, readings: {characters: 太}}, {surface: gwai3, lexeme: 貴, readings: {characters: 貴}}, {surface: laa3, lexeme: 喇, readings: {characters: 喇}}, {surface: ngo5, lexeme: 我, readings: {characters: 我}}, {surface: daap3, lexeme: 搭, readings: {characters: 搭}}, {surface: siu2 baa1, lexeme: 小巴, readings: {characters: 小巴}}]
+          tokens: [{surface: dik1 si2, lexeme: 的士, n: 1, head: 3, rel: nsubj, readings: {characters: 的士}}, {surface: taai3, lexeme: 太, readings: {characters: 太}}, {surface: gwai3, lexeme: 貴, n: 3, readings: {characters: 貴}}, {surface: laa3, lexeme: 喇, readings: {characters: 喇}}, {surface: ngo5, lexeme: 我, n: 5, head: 6, rel: nsubj, readings: {characters: 我}}, {surface: daap3, lexeme: 搭, n: 6, readings: {characters: 搭}}, {surface: siu2 baa1, lexeme: 小巴, readings: {characters: 小巴}}]
       translations:
         en: Taxis are too expensive. I'll take the minibus.
   - line:

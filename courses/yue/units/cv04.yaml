@@ -1065,12 +1065,12 @@ stories:
       forms:
         yue-Hant-HK/standard:
           text: 七點。我哋一齊食晚飯啦。
-          tokens: [{surface: 七, lexeme: 七, readings: {jyutping: cat1}}, {surface: 點, lexeme: 點, readings: {jyutping: dim2}}, {surface: 我哋, lexemes: [{lexeme: 我, surface: 我, base: true}, {lexeme: pl, surface: 哋}],
-              readings: {jyutping: ngo5 dei6}}, {surface: 一齊, lexeme: 一齊, readings: {jyutping: jat1 cai4}}, {surface: 食, lexeme: 食, readings: {jyutping: sik6}}, {surface: 晚飯, lexeme: 晚飯, readings: {jyutping: maan5
+          tokens: [{surface: 七, lexeme: 七, readings: {jyutping: cat1}}, {surface: 點, lexeme: 點, readings: {jyutping: dim2}}, {surface: 我哋, lexemes: [{lexeme: 我, surface: 我, base: true, n: 3, head: 6, rel: nsubj}, {lexeme: pl, surface: 哋}],
+              readings: {jyutping: ngo5 dei6}}, {surface: 一齊, lexeme: 一齊, readings: {jyutping: jat1 cai4}}, {surface: 食, lexeme: 食, readings: {jyutping: sik6}, n: 6}, {surface: 晚飯, lexeme: 晚飯, readings: {jyutping: maan5
                   faan6}}, {surface: 啦, lexeme: 啦, readings: {jyutping: laa1}}]
         yue-Latn/jyutping:
           text: cat1 dim2. ngo5 dei6 jat1 cai4 sik6 maan5 faan6 laa1.
-          tokens: [{surface: cat1, lexeme: 七, readings: {characters: 七}}, {surface: dim2, lexeme: 點, readings: {characters: 點}}, {surface: ngo5 dei6, lexemes: [{lexeme: 我, surface: 'ngo5 ', base: true}, {lexeme: pl, surface: dei6}], readings: {characters: 我哋}}, {surface: jat1 cai4, lexeme: 一齊, readings: {characters: 一齊}}, {surface: sik6, lexeme: 食, readings: {characters: 食}}, {surface: maan5 faan6, lexeme: 晚飯, readings: {characters: 晚飯}}, {surface: laa1, lexeme: 啦, readings: {characters: 啦}}]
+          tokens: [{surface: cat1, lexeme: 七, readings: {characters: 七}}, {surface: dim2, lexeme: 點, readings: {characters: 點}}, {surface: ngo5 dei6, lexemes: [{lexeme: 我, surface: 'ngo5 ', base: true, n: 3, head: 6, rel: nsubj}, {lexeme: pl, surface: dei6}], readings: {characters: 我哋}}, {surface: jat1 cai4, lexeme: 一齊, readings: {characters: 一齊}}, {surface: sik6, lexeme: 食, n: 6, readings: {characters: 食}}, {surface: maan5 faan6, lexeme: 晚飯, readings: {characters: 晚飯}}, {surface: laa1, lexeme: 啦, readings: {characters: 啦}}]
       translations:
         en: Seven. Let's have dinner together.
   - line:

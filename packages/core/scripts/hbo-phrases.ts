@@ -261,6 +261,11 @@ const FOUND = [
   ],
   ["s.02.32", "*ruach,sg,cons *elohim,sg *rachaf,ptc,fs", "a noun subject beside its participle"],
   ["s.01.17", "impf-3,*hayah,jus,ms.verb *or,sg", "a noun beside a finite verb: not proven"],
+  [
+    "s.03.20",
+    "ha,*adam,sg>2:nsubj *hithallekh,ptc,ms be,ha,*gan,sg",
+    "a participle whose subject is stated takes no other (#30)",
+  ],
 ] as const;
 for (const [id, spec, why] of FOUND) {
   const words = parsePhrase(spec);
