@@ -281,6 +281,13 @@ lexemes:
   classes: [pronominal]
   gloss: {en: 'other, another; (ἄλλο) something else'}
   form: ᾰ̓́λλος
+- id: lexeme:alsos
+  pos: NOUN
+  feats: {Gender: Neut}
+  classes: [contract, third-neuter]
+  gloss: {en: 'grove, a wood sacred to a god'}
+  notes: {en: 'Neuter, like ὄρος: τὸ ἄλσος. REVIEW: a third noun of its class, so that gates can ask its other forms (#634).'}
+  form: ᾰ̓́λσος
 - id: lexeme:ameleo
   pos: VERB
   classes: [contract]
@@ -404,6 +411,7 @@ lexemes:
   forms:
   - {feats: {Case: Gen, Number: Sing}, form: ᾰ̓́στεως, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
   - {feats: {Case: Dat, Number: Sing}, form: ᾰ̓́στει, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+  readings: {attic: ᾰ̓́στῠ}
 - id: lexeme:athenaios
   pos: ADJ
   gloss: {en: Athenian; an Athenian}
@@ -620,6 +628,11 @@ lexemes:
   - {none: true, base: {endsIn: '{FA}*ς'}}  # REVIEW: rule:grc-first-masculine held and gave nothing here (CGCG 4.8-4.12)
   - {form: ον, base: {endsIn: '{OS}*ν'}}  # REVIEW: rule:grc-second-neuter|sg (CGCG 4.24)
   - {form: '', after: {own: {Gender: Neut}}}  # REVIEW: the lemma where no declension takes the word (its citation form, as before)
+- id: lexeme:doron
+  pos: NOUN
+  gloss: {en: 'gift, present'}
+  notes: {en: 'Neuter: τὸ δῶρον, gifts δῶρα (CGCG 4.24; #634). REVIEW.'}
+  form: δῶρον
 - id: lexeme:dyo
   pos: NUM
   feats: {NumType: Card}
@@ -1089,6 +1102,12 @@ lexemes:
   forms:
   - {feats: {Aspect: Perf, Tense: Past}, stem: κᾰτᾰ-βη, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
   - {feats: {Tense: Fut}, stem: κᾰτᾰ-βη, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+- id: lexeme:katameno
+  pos: VERB
+  classes: [attic-future, contract, liquid-aorist]
+  gloss: {en: 'to stay behind, stay on'}
+  notes: {en: 'κατα- and μένω. REVIEW: a third compound whose prefix loses its vowel to the augment (#634).'}
+  form: κᾰτᾰ-μένω
 - id: lexeme:kato
   pos: ADV
   gloss: {en: down; downstairs}
@@ -1687,6 +1706,7 @@ lexemes:
   gloss: {en: wall; the city walls}
   notes: {en: 'A neuter noun of the third declension: τὸ τεῖχος, of the wall τοῦ τείχους.'}
   form: τεῖχος
+  readings: {attic: τεῖχος}
 - id: lexeme:teknon
   pos: NOUN
   gloss: {en: child}
@@ -1738,6 +1758,12 @@ lexemes:
   forms:
   - {feats: {Case: Dat, Number: Plur}, form: θῠγᾰτρᾰ́σῐ(ν), status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
   - {feats: {Case: Voc, Number: Sing}, form: θῠ́γᾰτερ, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+- id: lexeme:timao
+  pos: VERB
+  classes: [contract]
+  gloss: {en: 'to honour, respect'}
+  notes: {en: 'REVIEW: a verb in -άω beside βοάω and ὁράω (CGCG 12.15; #634).'}
+  form: -τῑμᾰ́ω
 - id: lexeme:tis
   pos: PRON
   feats: {Person: '3', PronType: Int}
@@ -1759,6 +1785,11 @@ lexemes:
   - {feats: {Number: Plur}, stem: τῐ̀ν, status: listed, statement: {author: 'llm:claude@grc-tis-339', status: draft}}  # REVIEW: CGCG 7.24, τινές
   - {feats: {Case: 'Acc,Nom', Gender: Neut, Number: Plur}, form: τῐνᾰ̀, status: listed, statement: {author: 'llm:claude@grc-tis-339', status: draft}}  # REVIEW: CGCG 7.24, the neuter plural τινά
   - {feats: {Case: 'Acc,Nom,Voc', Gender: Neut, Number: Sing}, form: τῐ̀, status: listed, statement: {author: 'llm:claude@grc-rules-v1', status: draft}}
+- id: lexeme:trapeza
+  pos: NOUN
+  gloss: {en: table}
+  notes: {en: 'REVIEW: a third noun in short -ᾰ beside θάλαττα and γλῶττα (CGCG 4.3-4.5; #634).'}
+  form: τρᾰ́πεζᾰ
 - id: lexeme:treis
   pos: NUM
   feats: {NumType: Card}

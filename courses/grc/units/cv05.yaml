@@ -785,6 +785,36 @@ sentences:
   provenance:
     author: llm:claude@grc-gates-v1
     status: draft
+- id: s.cv05.62
+  node: grc.cv05.we-will-wait
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: τὴν μητέρα περιμένει.
+      tokens: [{surface: τὴν, lexemes: [{lexeme: ho, base: true}, {lexeme: fem}, {lexeme: acc.sg}], readings: {attic: τὴν}}, {surface: μητέρα, lexemes: [{lexeme: meter, surface: μητέρ, base: true}, {lexeme: acc.sg,
+              surface: α}], readings: {attic: μητέρᾰ}}, {surface: περιμένει, lexemes: [{lexeme: perimeno, surface: περιμέν, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: ει}], readings: {attic: περῐμένει}}]
+      reverse: τὴν μητέρα περιμένει
+  translations:
+    en: (He|She) (is waiting|waits) for (the|his|her) mother.
+  provenance:
+    author: llm:claude@grc-gates-v5
+    status: draft
+- id: s.cv05.63
+  node: grc.cv05.we-will-wait
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: ὁ παῖς τὴν μητέρα περιμένει.
+      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: παῖς, lexemes: [{lexeme: pais, base: true}, {lexeme: masc}, {lexeme: nom.sg}],
+          readings: {attic: παῖς}}, {surface: τὴν, lexemes: [{lexeme: ho, base: true}, {lexeme: fem}, {lexeme: acc.sg}], readings: {attic: τὴν}}, {surface: μητέρα, lexemes: [{lexeme: meter, surface: μητέρ,
+              base: true}, {lexeme: acc.sg, surface: α}], readings: {attic: μητέρᾰ}}, {surface: περιμένει, lexemes: [{lexeme: perimeno, surface: περιμέν, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: ει}],
+          readings: {attic: περῐμένει}}]
+      reverse: ὁ παῖς τὴν μητέρα περιμένει
+  translations:
+    en: The (boy|child) (is waiting|waits) for (the|his) mother.
+  provenance:
+    author: llm:claude@grc-gates-v5
+    status: draft
 stories:
 - id: grc.story.cv05.wait-for-us
   node: grc.cv05.story

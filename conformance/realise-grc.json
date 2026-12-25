@@ -20778,6 +20778,314 @@
     }
    },
    "note": "The lemma keeps its grave: an oxytone accent finds no acute or circumflex and nothing to move (#339). cf05 writes τις."
+  },
+  {
+   "id": "realise/grc/second/alsous",
+   "op": "realise-token",
+   "args": {
+    "lang": "grc",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:alsos",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:gen.sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "ᾰ́̓λσ+ους",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:grc-third-stem",
+       "branch": "es"
+      },
+      {
+       "rule": "rule:grc-contraction",
+       "branch": "e-o"
+      }
+     ],
+     "feats": {
+      "Gender": "Neut",
+      "Case": "Gen",
+      "Number": "Sing"
+     },
+     "inflected": true
+    }
+   },
+   "note": "τοῦ ἄλσους: a σ-stem contracts (#634)."
+  },
+  {
+   "id": "realise/grc/second/alsei",
+   "op": "realise-token",
+   "args": {
+    "lang": "grc",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:alsos",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:dat.sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "ᾰ́̓λσ+ει",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:grc-third-stem",
+       "branch": "es"
+      },
+      {
+       "rule": "rule:grc-contraction",
+       "branch": "e-i"
+      }
+     ],
+     "feats": {
+      "Gender": "Neut",
+      "Case": "Dat",
+      "Number": "Sing"
+     },
+     "inflected": true
+    }
+   },
+   "note": "τῷ ἄλσει (#634)."
+  },
+  {
+   "id": "realise/grc/second/trapezan",
+   "op": "realise-token",
+   "args": {
+    "lang": "grc",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:trapeza",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:acc.sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "τρᾰ́πεζ+ᾰν",
+     "status": "given",
+     "steps": [],
+     "feats": {
+      "Gender": "Fem",
+      "Case": "Acc",
+      "Number": "Sing"
+     },
+     "inflected": true
+    }
+   },
+   "note": "short -ᾰ keeps its quality in the accusative (#634)."
+  },
+  {
+   "id": "realise/grc/second/timomen",
+   "op": "realise-token",
+   "args": {
+    "lang": "grc",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:timao",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:pres"
+     },
+     {
+      "lexeme": "lexeme:1pl"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "-τῑμ+ῶμεν",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:grc-contraction",
+       "branch": "a-o"
+      }
+     ],
+     "feats": {
+      "Mood": "Ind",
+      "Tense": "Pres",
+      "VerbForm": "Fin",
+      "Number": "Plur",
+      "Person": "1"
+     },
+     "inflected": true
+    }
+   },
+   "note": "α + ο gives ω (#634)."
+  },
+  {
+   "id": "realise/grc/second/etimesamen",
+   "op": "realise-token",
+   "args": {
+    "lang": "grc",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:timao",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:aor"
+     },
+     {
+      "lexeme": "lexeme:1pl"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "+ἐ-τῑμή+σ+ᾰμεν",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:grc-augment",
+       "branch": "syllabic"
+      },
+      {
+       "rule": "rule:grc-contract-length",
+       "branch": "long"
+      },
+      {
+       "rule": "rule:grc-accent",
+       "branch": "recessive"
+      }
+     ],
+     "feats": {
+      "Aspect": "Perf",
+      "Mood": "Ind",
+      "Tense": "Past",
+      "VerbForm": "Fin",
+      "Number": "Plur",
+      "Person": "1"
+     },
+     "inflected": true
+    }
+   },
+   "note": "the stem vowel lengthens before -σ- (#634)."
+  },
+  {
+   "id": "realise/grc/second/katemeina",
+   "op": "realise-token",
+   "args": {
+    "lang": "grc",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:katameno",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:aor"
+     },
+     {
+      "lexeme": "lexeme:1sg"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "κᾰτ+έ-μειν+ᾰ",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:grc-augment",
+       "branch": "syllabic"
+      },
+      {
+       "rule": "rule:grc-augment",
+       "branch": "elision"
+      },
+      {
+       "rule": "rule:grc-liquid-aorist",
+       "branch": "lengthening"
+      },
+      {
+       "rule": "rule:grc-accent",
+       "branch": "recessive"
+      }
+     ],
+     "feats": {
+      "Aspect": "Perf",
+      "Mood": "Ind",
+      "Tense": "Past",
+      "VerbForm": "Fin",
+      "Number": "Sing",
+      "Person": "1"
+     },
+     "inflected": true
+    }
+   },
+   "note": "the prefix loses its vowel to the augment; the liquid aorist lengthens (#634)."
+  },
+  {
+   "id": "realise/grc/second/katamenoumen",
+   "op": "realise-token",
+   "args": {
+    "lang": "grc",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:katameno",
+      "base": true
+     },
+     {
+      "lexeme": "lexeme:fut"
+     },
+     {
+      "lexeme": "lexeme:1pl"
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "κᾰτᾰ-μεν++οῦμεν",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:grc-accent",
+       "branch": "recessive"
+      },
+      {
+       "rule": "rule:grc-contraction",
+       "branch": "e-o"
+      }
+     ],
+     "feats": {
+      "Mood": "Ind",
+      "Tense": "Fut",
+      "VerbForm": "Fin",
+      "Number": "Plur",
+      "Person": "1"
+     },
+     "inflected": true
+    }
+   },
+   "note": "the contract future in -ε- (#634)."
   }
  ]
 }

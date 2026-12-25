@@ -44,8 +44,14 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lex
 - Pools: main 933, closed-first 931 (`llm:claude@grc-gates-v1`), from the generator and specs in the library
   (`nabu/notes/grc/gates`: gen.py over `nabu gates` measure's targets, closed.py for the closed lexemes; its note gives
   the order). An atom no lesson or story of a track writes is no gate target (#359); `gate.missing`
-  lists the written ones the pools do not cover yet (47 after #339). A new main unit line can collide with a gate
+  lists the written ones the pools do not cover yet (none since #634). A new main unit line can collide with a gate
   (`gate.seen` crosses tracks): rewrite the gate.
+- What gates alone ask (#634, `llm:claude@grc-gates-v5`): never write these in a lesson of either track. ἄλσος but in the
+  singular ἄλσος; τράπεζα but in the dative and genitive; δῶρον in the singular; τιμῶ with an ο-sound ending or in the
+  aorist; καταμένω but in the present; τεῖχος and ἄστυ as τεῖχος, ἄστυ; the singular of πολίτης; ἄδικος in the nominative
+  singular; ὦ Ἱππόκρατες; μητέρα; ἑλληνιῶ; the dative of ἀνδρωνῖτις; ὀνόματα; γείτων but in the nominative singular;
+  a present participle of λέγω (main), of βαδίζω or ἀκούω (closed-first). u10 and cv10 were edited as YAML: cv.py's
+  specs no longer give them.
 - `nabu gates build` writes the same sandhi as data (#226): the polytonic profile's `writing.beside` says which of its
   `spell` statement's `beside` variations a word takes beside its neighbours (grave, enclitic, accented, esti, ouk,
   oukh, ek, elision, nu; REVIEW), reading the lexicon's `enclitic` (τις, γε; ἐγώ's and σύ's με μοι μου, σε σοι σου; εἰμί's

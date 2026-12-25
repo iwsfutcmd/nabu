@@ -123,15 +123,6 @@ sentences:
         πορεύομαι πρὸς περίπατον
   translations:
     en: (I am|I'm) going (for|on) a walk.
-- id: s.03.11
-  node: grc.u03.i-am-going
-  forms:
-    grc-Grek/polytonic:
-      text: τὸ τεῖχος.
-      tokens: [{surface: τὸ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τὸ}}, {surface: τεῖχος, lexemes: [{lexeme: teichos, base: true, n: 2}, {lexeme: dir.sg}], readings: {attic: τεῖχος}}]
-      reverse: τὸ τεῖχος
-  translations:
-    en: The (wall|walls|city wall|city walls).
 - id: s.03.12
   node: grc.u03.i-am-going
   forms:
@@ -343,15 +334,6 @@ sentences:
       reverse: ἐν τῇ ὁδῷ
   translations:
     en: (On|In) the (road|street|way).
-- id: s.03.30
-  node: grc.u03.at-home
-  forms:
-    grc-Grek/polytonic:
-      text: ἡ ὁδὸς πρὸς τὸ τεῖχος.
-      tokens: [{surface: ἡ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: ἡ}}, {surface: ὁδὸς, lexemes: [{lexeme: hodos, base: true, n: 2}, {lexeme: nom.sg}], readings: {attic: ὁδὸς}}, {surface: πρὸς, lexeme: pros, n: 3, head: 5, rel: case, readings: {attic: πρὸς}}, {surface: τὸ, lexemes: [{lexeme: ho, base: true, n: 4, head: 5, rel: det}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τὸ}}, {surface: τεῖχος, lexemes: [{lexeme: teichos, base: true, n: 5}, {lexeme: dir.sg}], readings: {attic: τεῖχος}}]
-      reverse: ἡ ὁδὸς πρὸς τὸ τεῖχος
-  translations:
-    en: The (road|way) (to|towards) the (wall|walls|city wall|city walls).
 - id: s.03.31
   node: grc.u03.at-home
   forms:
@@ -402,17 +384,6 @@ sentences:
       reverse: παρὰ Λυσίου τοῦ Κεφάλου
   translations:
     en: From Lysias['s], (the son of Cephalus|Cephalus's son|son of Cephalus).
-- id: s.03.36
-  node: grc.u03.from-lysias
-  forms:
-    grc-Grek/polytonic:
-      text: εἰς τὸ ἄστυ πορεύομαι.
-      tokens: [{surface: εἰς, lexeme: eis, n: 1, head: 3, rel: case, readings: {attic: εἰς}}, {surface: τὸ, lexemes: [{lexeme: ho, base: true, n: 2, head: 3, rel: det}, {lexeme: neut}, {lexeme: dir.sg}], readings: {attic: τὸ}}, {surface: ἄστυ, lexemes: [{lexeme: astu, base: true, n: 3}, {lexeme: dir.sg}], readings: {attic: ᾰ̓́στῠ}}, {surface: πορεύομαι, lexemes: [{lexeme: poreuomai, base: true}, {lexeme: pres}, {lexeme: 1sg}], readings: {attic: πορεύομαι}}]
-      reverse: |-
-        εἰς τὸ ἄστυ πορεύομαι
-        πορεύομαι εἰς τὸ ἄστυ
-  translations:
-    en: (I am|I'm) going (to town|into town|into the city|to the city).
 - id: s.03.37
   node: grc.u03.from-lysias
   forms:
@@ -848,6 +819,20 @@ sentences:
     en: Why are you going at this hour?
   provenance:
     author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.03.68
+  node: grc.u03.at-home
+  forms:
+    grc-Grek/polytonic:
+      text: ἡ ὁδὸς πρὸς τὴν οἰκίαν.
+      tokens: [{surface: ἡ, lexemes: [{lexeme: ho, base: true}, {lexeme: fem}, {lexeme: nom.sg}], readings: {attic: ἡ}}, {surface: ὁδὸς, lexemes: [{lexeme: hodos, surface: ὁδ, base: true}, {lexeme: nom.sg,
+              surface: ὸς}], readings: {attic: ὁδὸς}}, {surface: πρὸς, lexeme: pros, readings: {attic: πρὸς}}, {surface: τὴν, lexemes: [{lexeme: ho, base: true}, {lexeme: fem}, {lexeme: acc.sg}], readings: {
+            attic: τὴν}}, {surface: οἰκίαν, lexemes: [{lexeme: oikia, base: true}, {lexeme: acc.sg}], readings: {attic: οἰκῐ́ᾱν}}]
+      reverse: ἡ ὁδὸς πρὸς τὴν οἰκίαν
+  translations:
+    en: The (road|way) to the house.
+  provenance:
+    author: llm:claude@grc-second-words-v2
     status: draft
 stories:
 - id: grc.story.where-to

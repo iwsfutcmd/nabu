@@ -226,19 +226,6 @@ sentences:
         ἡ γυνὴ ἐν τῇ γυναικωνίτιδί ἐστι
   translations:
     en: The (woman|wife) is in the women's (rooms|quarters).
-- id: s.cv09.20
-  node: grc.cv09.the-rooms
-  forms:
-    grc-Grek/polytonic:
-      text: οἱ φίλοι ἐν τῇ ἀνδρωνίτιδί εἰσιν.
-      tokens: [{surface: οἱ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: nom.pl}], readings: {attic: οἱ}}, {surface: φίλοι, lexemes: [{lexeme: philos, base: true, n: 2}, {lexeme: nom.pl}], readings: {attic: φῐ́λοι}}, {surface: ἐν, lexeme: en, n: 3, head: 5, rel: case, readings: {attic: ἐν}}, {surface: τῇ, lexemes: [{lexeme: ho, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: dat.sg}], readings: {attic: τῇ}}, {surface: ἀνδρωνίτιδί, lexemes: [{lexeme: andronitis, base: true, n: 5}, {lexeme: dat.sg}], readings: {attic: ᾰ̓νδρωνῑ́τῐδῐ́}}, {surface: εἰσιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3pl}], readings: {attic: εἰσῐν}}]
-      reverse: |-
-        οἱ φίλοι ἐν τῇ ἀνδρωνίτιδί εἰσιν
-        οἱ φίλοι εἰσὶν ἐν τῇ ἀνδρωνίτιδι
-        ἐν τῇ ἀνδρωνίτιδί εἰσιν οἱ φίλοι
-        οἱ φίλοι ἐν τῇ ἀνδρωνίτιδί εἰσι
-  translations:
-    en: The friends are in the men's (rooms|quarters).
 - id: s.cv09.21
   node: grc.cv09.the-baby
   forms:
@@ -1373,6 +1360,37 @@ sentences:
     en: (He|She) is waiting for the neighbour.
   provenance:
     author: llm:claude@grc-gates-v1
+    status: draft
+- id: s.cv09.103
+  node: grc.cv09.i-lived
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: ἐν τῇ ἀνδρωνίτιδι μένομεν.
+      tokens: [{surface: ἐν, lexeme: en, readings: {attic: ἐν}}, {surface: τῇ, lexemes: [{lexeme: ho, base: true}, {lexeme: fem}, {lexeme: dat.sg}], readings: {attic: τῇ}}, {surface: ἀνδρωνίτιδι, lexemes: [
+            {lexeme: andronitis, surface: ἀνδρωνίτιδ, base: true}, {lexeme: dat.sg, surface: ι}], readings: {attic: ᾰ̓νδρωνῑ́τῐδῐ}}, {surface: μένομεν, lexemes: [{lexeme: meno, surface: μέν, base: true},
+            {lexeme: pres}, {lexeme: 1pl, surface: ομεν}], readings: {attic: μένομεν}}]
+      reverse: ἐν τῇ ἀνδρωνίτιδι μένομεν
+  translations:
+    en: We (are staying|stay|are waiting|wait|remain) in the men's (rooms|quarters).
+  provenance:
+    author: llm:claude@grc-gates-v5
+    status: draft
+- id: s.cv09.104
+  node: grc.cv09.i-lived
+  gate: true
+  forms:
+    grc-Grek/polytonic:
+      text: ὁ ἀδελφὸς ἐν τῇ ἀνδρωνίτιδί ἐστιν.
+      tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true}, {lexeme: masc}, {lexeme: nom.sg}], readings: {attic: ὁ}}, {surface: ἀδελφὸς, lexemes: [{lexeme: adelphos, base: true}, {lexeme: nom.sg}],
+          readings: {attic: ᾰ̓δελφὸς}}, {surface: ἐν, lexeme: en, readings: {attic: ἐν}}, {surface: τῇ, lexemes: [{lexeme: ho, base: true}, {lexeme: fem}, {lexeme: dat.sg}], readings: {attic: τῇ}}, {surface: ἀνδρωνίτιδί,
+          lexemes: [{lexeme: andronitis, surface: ἀνδρωνίτιδ, base: true}, {lexeme: dat.sg, surface: ί}], readings: {attic: ᾰ̓νδρωνῑ́τῐδῐ́}}, {surface: ἐστιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres},
+            {lexeme: 3sg}], readings: {attic: ἐστῐν}}]
+      reverse: ὁ ἀδελφὸς ἐν τῇ ἀνδρωνίτιδί ἐστιν
+  translations:
+    en: (The|My) brother is in the men's (rooms|quarters).
+  provenance:
+    author: llm:claude@grc-gates-v5
     status: draft
 stories:
 - id: grc.story.cv09.my-little-house
