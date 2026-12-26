@@ -1,6 +1,6 @@
 # 0195. Katantra is a submodule, and its data is CC BY 4.0
 
-- Status: Proposed
+- Status: Accepted (the owner, 2026-12-26, by merging [#662](https://github.com/iwsfutcmd/nabu/pull/662), told that this accepts it)
 - Date: 2026-12-26
 - Amends: [0191](0191-katantra.md) to [0194](0194-vectors-and-notes-in-katantra.md) (how `packages/katantra` gets here);
   [0192](0192-languages-in-katantra.md), point 5 (the licence)
