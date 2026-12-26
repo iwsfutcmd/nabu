@@ -2,8 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://katantra.invalid/schemas/v1/reading-scheme.schema.json",
   "title": "ReadingScheme",
-  "description": "A reading scheme (ADR 0109): how a token's pinned reading is written, such as Jyutping, Pinyin, Baxter's Middle Chinese, sitelen Lasina, the Tiberian reading or Attic with its vowel lengths. Data in profiles/schemes/<id>.yaml: the pipeline reads it (nabu.schemes, which adds what voices do with readings) and core gets it through @nabu/schema/schemes. What a scheme can be used for follows from what it gives: shown as options or asked for (`answer`), typed (`typed`), heard as tones (`tones`).",
-  "$comment": "v0. A profile's reading layer (`annotations`, kind reading) and a course voice's `reading` and `pronounce` name a scheme by its id.",
+  "description": "A reading scheme: how a reading is written, such as Jyutping, Pinyin, Baxter's Middle Chinese, sitelen Lasina, the Tiberian reading or Attic with its vowel lengths (schemes/<id>.yaml).",
   "type": "object",
   "required": [
     "id",
@@ -64,6 +63,43 @@
           "minLength": 1
         }
       }
+    },
+    "ruby": {
+      "description": "What one ruby segment stands over where a profile shows the scheme as ruby (ADR 0129): each character (the default: a Han character's syllable, a logograph's word, a syllable of the script's own scheme) or the whole word, where the script's letters do not line up with the reading's (Schluessel's transliteration over a Chaghatay word in Arabic script, which leaves most vowels unwritten).",
+      "enum": [
+        "character",
+        "word"
+      ],
+      "default": "character"
+    },
+    "typed": {
+      "description": "What a reading in it looks like when it is typed. Text is lowercased in `locale`, what may stand `between` syllables is dropped, and what is left is syllables of this shape, end to end.",
+      "type": "object",
+      "required": [
+        "syllable",
+        "locale",
+        "between"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "syllable": {
+          "description": "One syllable, as a regular expression that JavaScript and Python's `regex` read alike (letters, character classes, quantifiers): [a-z]+[1-6].",
+          "type": "string",
+          "minLength": 1
+        },
+        "locale": {
+          "$ref": "common.schema.json#/$defs/LangTag"
+        },
+        "between": {
+          "description": "A character class of what may stand between syllables and is dropped: spaces, apostrophes, dots, hyphens.",
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "typedByProfile": {
+      "description": "Whether a reading typed in it is read as text of its `answer` orthography, by what that orthography says of its marks, variants and contrasts: a scheme whose words are not syllables of one shape (Schluessel's transliteration).",
+      "const": true
     },
     "tones": {
       "description": "Its syllables carry tones (Jyutping's numbers): what marks one, and each tone's pitch, which the tone exercises, the device's tone scoring and the IPA voices take use.",

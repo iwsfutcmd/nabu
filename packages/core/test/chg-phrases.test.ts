@@ -9,6 +9,7 @@ import { describe, expect, it } from "vitest";
 import { parse } from "yaml";
 import { realisePhrase, type PhraseWord } from "../src/lexicon/index.ts";
 import { lexiconCourse, rulesExplorer, type LexiconSource, type RulesExplorer } from "../src/lesson/index.ts";
+import { readProfile } from "../scripts/read-profile.ts";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
 const read = (path: string): unknown => parse(readFileSync(resolve(ROOT, path), "utf8")) as unknown;
@@ -17,9 +18,9 @@ const SOURCE = {
   lexemes: read("packages/katantra/languages/chg/lexemes.yaml"),
   language: read("packages/katantra/languages/chg/language.yaml"),
   profiles: {
-    "chg-Arab/standard": read("profiles/chg-Arab.standard.yaml"),
-    "chg-Latn/schluessel": read("profiles/chg-Latn.schluessel.yaml"),
-    "en-Latn/standard": read("profiles/en-Latn.standard.yaml"),
+    "chg-Arab/standard": readProfile("chg-Arab/standard"),
+    "chg-Latn/schluessel": readProfile("chg-Latn/schluessel"),
+    "en-Latn/standard": readProfile("en-Latn/standard"),
   },
 } as LexiconSource;
 

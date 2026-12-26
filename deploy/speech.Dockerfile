@@ -8,9 +8,10 @@ ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy HF_HOME=/srv/hf
 WORKDIR /srv/nabu/pipeline
 COPY pipeline/ ./
 # The reading schemes (ADR 0109): a reading's expected phones depend on its scheme's data.
-COPY profiles/schemes/ /srv/nabu/profiles/schemes/
+COPY packages/katantra/schemes/ /srv/nabu/packages/katantra/schemes/
 # The profiles' speech setups (ADR 0116): the service loads only a fine-tuned recognizer a profile names.
 COPY profiles/*.yaml /srv/nabu/profiles/
+COPY packages/katantra/languages/ /srv/nabu/packages/katantra/languages/
 # A language the recognizer or eSpeak NG has no model for is heard as its macrolanguage (CLDR's data).
 COPY packages/i18n/src/generated/macrolanguages.json /srv/nabu/packages/i18n/src/generated/
 RUN --mount=type=secret,id=ca,required=false \

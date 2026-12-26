@@ -7,7 +7,6 @@ import { allSchemas, bundle, KATANTRA_BASE, readKatantraSchemas, readSchemas, SC
 import { makeReadonly } from "../scripts/readonly.ts";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
-const PROFILES_DIR = join(ROOT, "profiles");
 const EXAMPLES_DIR = join(SCHEMAS_DIR, "examples");
 const COURSES_DIR = join(ROOT, "courses");
 const LANGUAGES_DIR = join(ROOT, "packages/katantra/languages");
@@ -53,18 +52,9 @@ describe("schemas", () => {
   });
 });
 
-describe("orthography profiles in /profiles", () => {
-  const validate = makeAjv().getSchema(ID("orthography-profile.schema.json"))!;
-  for (const path of filesIn(PROFILES_DIR)) {
-    it(`${path.slice(ROOT.length + 1)} is valid`, () => {
-      const ok = validate(load(path));
-      expect(validate.errors ?? []).toEqual([]);
-      expect(ok).toBe(true);
-    });
-  }
-});
+// Orthography profiles are two files each (ADR 0193), checked as one by core-cli's test/profiles.test.ts.
 
-// Reading schemes (profiles/schemes) are validated, held to their file names and written into
+// Reading schemes (packages/katantra/schemes) are validated, held to their file names and written into
 // src/generated/schemes.json by scripts/codegen.ts; CI's `pnpm codegen:check` runs it and diffs the output.
 
 describe("fixture courses in /courses", () => {
@@ -113,8 +103,9 @@ describe("languages in packages/katantra", () => {
   const ajv = makeAjv();
   const lexicon = ajv.getSchema(`${KATANTRA_BASE}lexicon.schema.json`)!;
   const language = ajv.getSchema(`${KATANTRA_BASE}language.schema.json`)!;
+  // A language whose spelling alone is described has orthographies and no lexicon.
   const languages = readdirSync(LANGUAGES_DIR, { withFileTypes: true })
-    .filter((d) => d.isDirectory())
+    .filter((d) => d.isDirectory() && readdirSync(join(LANGUAGES_DIR, d.name)).includes("lexemes.yaml"))
     .map((d) => d.name)
     .sort();
   it("exist", () => expect(languages).toEqual(expect.arrayContaining(["apc", "es", "yue"])));
@@ -124,6 +115,19 @@ describe("languages in packages/katantra", () => {
     expect(table.errors ?? []).toEqual([]);
     expect(ok).toBe(true);
   });
+  for (const name of readdirSync(LANGUAGES_DIR).filter((f) => !f.includes("."))) {
+    const dir = join(LANGUAGES_DIR, name, "orthographies");
+    it(`${name}'s orthographies are valid, each named by its id`, () => {
+      const orthography = ajv.getSchema(`${KATANTRA_BASE}orthography.schema.json`)!;
+      for (const path of filesIn(dir)) {
+        const data = load(path) as { readonly id: string };
+        const ok = orthography(data);
+        expect(orthography.errors ?? [], path).toEqual([]);
+        expect(ok).toBe(true);
+        expect(basename(path)).toBe(`${data.id.replace("/", ".")}.yaml`);
+      }
+    });
+  }
   for (const name of languages) {
     it(`${name}/lexemes.yaml is a valid lexicon, sorted by id`, () => {
       const data = load(join(LANGUAGES_DIR, name, "lexemes.yaml")) as { readonly language: string; readonly lexemes: readonly { readonly id: string }[] };
@@ -152,7 +156,6 @@ describe("languages in packages/katantra", () => {
 const EXAMPLES: readonly (readonly [string, string])[] = [
   ["tagged-text", ID("tagged-text.schema.json")],
   ["orthography-profile", ID("orthography-profile.schema.json")],
-  ["reading-scheme", ID("reading-scheme.schema.json")],
   ["message-catalog", ID("message-catalog.schema.json")],
   ["lexeme-pictures", ID("lexeme-pictures.schema.json")],
   ["aliases", ID("aliases.schema.json")],

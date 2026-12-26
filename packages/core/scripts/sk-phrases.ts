@@ -8,14 +8,15 @@
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
-import type { LanguageDeclaration, Lexicon, OrthographyProfile } from "@nabu/schema";
+import type { LanguageDeclaration, Lexicon } from "@nabu/schema";
 import { parse } from "yaml";
 import { compileLanguage, compileSpeller, findHeads, phraseVariants, realisePhrase, spell, swapsAt, type PhraseRealisedWord, type PhraseWord } from "../src/lexicon/index.ts";
+import { readProfile } from "./read-profile.ts";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
 const declared = parse(readFileSync(`${ROOT}/packages/katantra/languages/sk/language.yaml`, "utf8")) as LanguageDeclaration;
 const lexicon = parse(readFileSync(`${ROOT}/packages/katantra/languages/sk/lexemes.yaml`, "utf8")) as Lexicon;
-const profile = parse(readFileSync(`${ROOT}/profiles/sk-Latn.standard.yaml`, "utf8")) as OrthographyProfile;
+const profile = readProfile("sk-Latn/standard");
 const lang = compileLanguage(declared, lexicon);
 const notation = declared.notation ?? { sets: {} };
 const latn = compileSpeller(profile, notation);
@@ -103,7 +104,7 @@ const HEADS = [
 const AUX: Readonly<Record<string, string>> = { ja: "1sg", ty: "2sg", my: "1pl", vy: "2pl" };
 
 let out = `# sk phrases: agreement and government across words (generated)
-Written by packages/core/scripts/sk-phrases.ts from packages/katantra/languages/sk and profiles/sk-Latn.standard.yaml: never by hand.
+Written by packages/core/scripts/sk-phrases.ts from packages/katantra/languages/sk: never by hand.
 Merging across words: each phrase is its words joined by their relations (a token's \`head\` and \`rel\`). One merge: a word
 merges onto its head's phrase as a lexeme merges onto its word, by its part of speech's \`on\` in language.yaml's
 \`phrase\`. Every ruling here is REVIEW (drafted 2026-12-18, #85, from Mistrík 1988), for a native reviewer.

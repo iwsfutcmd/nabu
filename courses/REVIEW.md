@@ -876,7 +876,7 @@ references in the reference library (find them with `nabu refs find`; notes in n
 - The grading policies marked REVIEW in profiles/chg-Arab.standard.yaml and profiles/chg-Latn.schluessel.yaml:
   half-spaces silent, ک/گ as one letter, transliteration marks noted not failed, the contrast sets.
 - "You": siz is drafted as the polite singular and the plural, sän as familiar (Schluessel, 4.3.1); tags follow.
-- Three readings are listed in the scheme against their letters (profiles/schemes/schluessel.yaml), each as
+- Three readings are listed in the scheme against their letters (packages/katantra/schemes/schluessel.yaml), each as
   Schluessel spells and reads it at its place (checked against his text, 2026-11-22). Decide whether each stays a
   listed reading or the line is read otherwise:
   - موغالستان Moǧulistān (u16's story): the Tadhkira's scribe writes an alif. His glossary has موغولستان, which the

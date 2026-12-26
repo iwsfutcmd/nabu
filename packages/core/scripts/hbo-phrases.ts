@@ -11,7 +11,6 @@ import { resolve } from "node:path";
 import type {
   LanguageDeclaration,
   Lexicon,
-  OrthographyProfile,
 } from "@nabu/schema";
 import { parse } from "yaml";
 import {
@@ -24,6 +23,7 @@ import {
   type PhraseRealisedWord,
   type PhraseWord,
 } from "../src/lexicon/index.ts";
+import { readProfile } from "./read-profile.ts";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
 const declared = parse(
@@ -32,9 +32,7 @@ const declared = parse(
 const lexicon = parse(
   readFileSync(`${ROOT}/packages/katantra/languages/hbo/lexemes.yaml`, "utf8"),
 ) as Lexicon;
-const profile = parse(
-  readFileSync(`${ROOT}/profiles/hbo-Hebr.tiberian.yaml`, "utf8"),
-) as OrthographyProfile;
+const profile = readProfile("hbo-Hebr/tiberian");
 const lang = compileLanguage(declared, lexicon);
 const notation = declared.notation ?? { sets: {} };
 const latn = compileSpeller(profile, notation, "vocalized");
@@ -161,7 +159,7 @@ const sid = (s: string): string =>
   s.replace(/[*,]/gu, (c) => (c === "*" ? "" : "-"));
 
 let out = `# hbo phrases: agreement across words (generated)
-Written by packages/core/scripts/hbo-phrases.ts from packages/katantra/languages/hbo and profiles/hbo-Hebr.tiberian.yaml: never by hand.
+Written by packages/core/scripts/hbo-phrases.ts from packages/katantra/languages/hbo: never by hand.
 Merging across words: each phrase is its words joined by their relations (a token's \`head\` and \`rel\`). One merge: a word
 merges onto its head's phrase as a lexeme merges onto its word, by its part of speech's \`on\` in language.yaml's
 \`phrase\`. Every ruling here is REVIEW (drafted 2026-12-18, issue #64, for the owner's sign-off).

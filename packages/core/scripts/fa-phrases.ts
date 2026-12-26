@@ -8,14 +8,15 @@
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
-import type { LanguageDeclaration, Lexicon, OrthographyProfile } from "@nabu/schema";
+import type { LanguageDeclaration, Lexicon } from "@nabu/schema";
 import { parse } from "yaml";
 import { compileLanguage, compileSpeller, findHeads, phraseVariants, realisePhrase, spell, type PhraseRealisedWord, type PhraseWord } from "../src/lexicon/index.ts";
+import { readProfile } from "./read-profile.ts";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
 const declared = parse(readFileSync(`${ROOT}/packages/katantra/languages/fa/language.yaml`, "utf8")) as LanguageDeclaration;
 const lexicon = parse(readFileSync(`${ROOT}/packages/katantra/languages/fa/lexemes.yaml`, "utf8")) as Lexicon;
-const arabicProfile = parse(readFileSync(`${ROOT}/profiles/fa-Arab.standard.yaml`, "utf8")) as OrthographyProfile;
+const arabicProfile = readProfile("fa-Arab/standard");
 const lang = compileLanguage(declared, lexicon);
 const notation = declared.notation ?? { sets: {} };
 const arab = compileSpeller(arabicProfile, notation);
@@ -90,7 +91,7 @@ const HEADS = [
 const name = (s: string): string => s.replace(/^\*/u, "").replace(",pl", "-hā");
 
 let out = `# fa subjects: agreement across words (generated)
-Written by packages/core/scripts/fa-phrases.ts from packages/katantra/languages/fa and profiles/fa-Arab.standard.yaml: never by hand.
+Written by packages/core/scripts/fa-phrases.ts from packages/katantra/languages/fa: never by hand.
 Merging across words: each phrase is its words joined by their relations (a token's \`head\` and \`rel\`). One merge: a word
 merges onto its head's phrase as a lexeme merges onto its word, by its part of speech's \`on\` in language.yaml's
 \`phrase\`. A subject (\`nsubj\`) stands before its head and has its person and number marked there (\`marks\`): its head takes

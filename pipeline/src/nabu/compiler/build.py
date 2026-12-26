@@ -52,7 +52,8 @@ from nabu.paradigms import (
     silent_zeros,
     zero_cell,
 )
-from nabu.paths import COURSES, I18N_GENERATED, LANGUAGES, PROFILES
+from nabu.paths import COURSES, I18N_GENERATED, LANGUAGES
+from nabu.profiles import load_profiles
 from nabu.projections import leftovers, unaccounted
 from nabu.schema.models import (
     BundleLexicon,
@@ -81,14 +82,6 @@ I_PLUS_ONE_KINDS = ("lexeme", "feature", "rule")
 #: The main track's id (ADR 0162): the course source's `units`.
 MAIN_TRACK = "main"
 CORRECT = ("CORRECT", "CORRECT_ALT")
-
-
-def load_profiles() -> dict[str, OrthographyProfile]:
-    out: dict[str, OrthographyProfile] = {}
-    for path in sorted(PROFILES.glob("*.yaml")):
-        profile = OrthographyProfile.model_validate(yamlio.load(path.read_text(encoding="utf-8")))
-        out[profile.id] = profile
-    return out
 
 
 def load_exemplars() -> dict[str, dict[str, list[str]]]:

@@ -1,0 +1,516 @@
+{
+  "$comment": "An orthography profile of its two halves (ADR 0193): Katantra's `orthography` and Nabu's `own`. Core's joinProfile and the pipeline's nabu.profiles.join_profile are both held to these.",
+  "vectors": [
+    {
+      "id": "join-profile/every-part",
+      "op": "join-profile",
+      "args": {
+        "orthography": {
+          "id": "xx-Latn/standard",
+          "lang": "xx-Latn",
+          "exemplars": "cldr:en",
+          "case": "en",
+          "folds": [
+            {
+              "id": "apostrophes",
+              "map": {
+                "’": "'"
+              }
+            }
+          ],
+          "variants": [
+            {
+              "id": "ph-f",
+              "map": {
+                "ph": "f"
+              }
+            },
+            {
+              "id": "unused",
+              "map": {
+                "q": "k"
+              }
+            }
+          ],
+          "marks": {
+            "set": "[\u0301]",
+            "distinguishes": true
+          },
+          "zwnj": [
+            " "
+          ],
+          "joins": [
+            {
+              "id": "article",
+              "forms": [
+                "l"
+              ]
+            }
+          ],
+          "contrasts": [
+            {
+              "id": "number",
+              "members": [
+                "",
+                "s"
+              ]
+            }
+          ],
+          "signs": "[\u0302]",
+          "layers": [
+            {
+              "id": "ipa",
+              "kind": "reading",
+              "scheme": "attic"
+            }
+          ],
+          "sound": {
+            "from": "spelling"
+          }
+        },
+        "own": {
+          "id": "xx-Latn/standard",
+          "segmentation": {
+            "typing": "whitespace"
+          },
+          "normalize": [
+            "nfc",
+            {
+              "fold": "apostrophes"
+            }
+          ],
+          "match": {
+            "marks": {
+              "policy": "accept-with-note"
+            },
+            "zwnj": {
+              "policy": "accept"
+            },
+            "equivalences": [
+              {
+                "id": "ph-f",
+                "policy": "accept"
+              }
+            ],
+            "joins": [
+              {
+                "id": "article",
+                "note": "article"
+              }
+            ],
+            "typo": {
+              "maxDistance": 1,
+              "contrasts": [
+                {
+                  "id": "number",
+                  "note": "number"
+                }
+              ]
+            }
+          },
+          "annotations": [
+            {
+              "id": "ipa",
+              "toggle": true
+            }
+          ],
+          "scriptTrack": {
+            "reading": "attic"
+          },
+          "fonts": {
+            "scale": 1.1
+          }
+        }
+      },
+      "expected": {
+        "id": "xx-Latn/standard",
+        "lang": "xx-Latn",
+        "exemplars": "cldr:en",
+        "sound": {
+          "from": "spelling"
+        },
+        "segmentation": {
+          "typing": "whitespace"
+        },
+        "fonts": {
+          "scale": 1.1
+        },
+        "normalize": [
+          "nfc",
+          {
+            "map": {
+              "’": "'"
+            }
+          }
+        ],
+        "match": {
+          "case": "en",
+          "marks": {
+            "set": "[\u0301]",
+            "distinguishes": true,
+            "policy": "accept-with-note"
+          },
+          "zwnj": {
+            "equivalents": [
+              " "
+            ],
+            "policy": "accept"
+          },
+          "equivalences": [
+            {
+              "id": "ph-f",
+              "map": {
+                "ph": "f"
+              },
+              "policy": "accept"
+            }
+          ],
+          "joins": [
+            {
+              "id": "article",
+              "forms": [
+                "l"
+              ],
+              "note": "article"
+            }
+          ],
+          "typo": {
+            "maxDistance": 1,
+            "contrasts": [
+              {
+                "id": "number",
+                "members": [
+                  "",
+                  "s"
+                ],
+                "note": "number"
+              }
+            ]
+          }
+        },
+        "annotations": [
+          {
+            "id": "ipa",
+            "kind": "reading",
+            "scheme": "attic",
+            "toggle": true
+          }
+        ],
+        "scriptTrack": {
+          "marks": "[\u0302]",
+          "reading": "attic"
+        }
+      },
+      "note": "What the orthography says is filled in where Nabu names it; a variant Nabu names no policy for is not the profile's."
+    },
+    {
+      "id": "join-profile/nothing-named",
+      "op": "join-profile",
+      "args": {
+        "orthography": {
+          "id": "xx-Latn/standard",
+          "lang": "xx-Latn",
+          "exemplars": "cldr:en",
+          "case": "en",
+          "folds": [
+            {
+              "id": "apostrophes",
+              "map": {
+                "’": "'"
+              }
+            }
+          ],
+          "variants": [
+            {
+              "id": "ph-f",
+              "map": {
+                "ph": "f"
+              }
+            },
+            {
+              "id": "unused",
+              "map": {
+                "q": "k"
+              }
+            }
+          ],
+          "marks": {
+            "set": "[\u0301]",
+            "distinguishes": true
+          },
+          "zwnj": [
+            " "
+          ],
+          "joins": [
+            {
+              "id": "article",
+              "forms": [
+                "l"
+              ]
+            }
+          ],
+          "contrasts": [
+            {
+              "id": "number",
+              "members": [
+                "",
+                "s"
+              ]
+            }
+          ],
+          "signs": "[\u0302]",
+          "layers": [
+            {
+              "id": "ipa",
+              "kind": "reading",
+              "scheme": "attic"
+            }
+          ],
+          "sound": {
+            "from": "spelling"
+          }
+        },
+        "own": {
+          "id": "xx-Latn/standard",
+          "segmentation": {
+            "typing": "whitespace"
+          },
+          "normalize": [
+            "nfc"
+          ]
+        }
+      },
+      "expected": {
+        "id": "xx-Latn/standard",
+        "lang": "xx-Latn",
+        "exemplars": "cldr:en",
+        "sound": {
+          "from": "spelling"
+        },
+        "segmentation": {
+          "typing": "whitespace"
+        },
+        "normalize": [
+          "nfc"
+        ],
+        "match": {
+          "case": "en"
+        }
+      }
+    },
+    {
+      "id": "join-profile/error/said-twice",
+      "op": "join-profile",
+      "args": {
+        "orthography": {
+          "id": "xx-Latn/standard",
+          "lang": "xx-Latn",
+          "exemplars": "cldr:en",
+          "case": "en",
+          "folds": [
+            {
+              "id": "apostrophes",
+              "map": {
+                "’": "'"
+              }
+            }
+          ],
+          "variants": [
+            {
+              "id": "ph-f",
+              "map": {
+                "ph": "f"
+              }
+            },
+            {
+              "id": "unused",
+              "map": {
+                "q": "k"
+              }
+            }
+          ],
+          "marks": {
+            "set": "[\u0301]",
+            "distinguishes": true
+          },
+          "zwnj": [
+            " "
+          ],
+          "joins": [
+            {
+              "id": "article",
+              "forms": [
+                "l"
+              ]
+            }
+          ],
+          "contrasts": [
+            {
+              "id": "number",
+              "members": [
+                "",
+                "s"
+              ]
+            }
+          ],
+          "signs": "[\u0302]",
+          "layers": [
+            {
+              "id": "ipa",
+              "kind": "reading",
+              "scheme": "attic"
+            }
+          ],
+          "sound": {
+            "from": "spelling"
+          }
+        },
+        "own": {
+          "id": "xx-Latn/standard",
+          "normalize": [],
+          "sound": {
+            "from": "spelling"
+          }
+        }
+      },
+      "error": "profile: sound is Katantra's to say"
+    },
+    {
+      "id": "join-profile/error/a-set-said-twice",
+      "op": "join-profile",
+      "args": {
+        "orthography": {
+          "id": "xx-Latn/standard",
+          "lang": "xx-Latn",
+          "exemplars": "cldr:en",
+          "case": "en",
+          "folds": [
+            {
+              "id": "apostrophes",
+              "map": {
+                "’": "'"
+              }
+            }
+          ],
+          "variants": [
+            {
+              "id": "ph-f",
+              "map": {
+                "ph": "f"
+              }
+            },
+            {
+              "id": "unused",
+              "map": {
+                "q": "k"
+              }
+            }
+          ],
+          "marks": {
+            "set": "[\u0301]",
+            "distinguishes": true
+          },
+          "zwnj": [
+            " "
+          ],
+          "joins": [
+            {
+              "id": "article",
+              "forms": [
+                "l"
+              ]
+            }
+          ],
+          "contrasts": [
+            {
+              "id": "number",
+              "members": [
+                "",
+                "s"
+              ]
+            }
+          ],
+          "signs": "[\u0302]",
+          "layers": [
+            {
+              "id": "ipa",
+              "kind": "reading",
+              "scheme": "attic"
+            }
+          ],
+          "sound": {
+            "from": "spelling"
+          }
+        },
+        "own": {
+          "id": "xx-Latn/standard",
+          "normalize": [],
+          "match": {
+            "marks": {
+              "set": "[\u0301]",
+              "policy": "accept"
+            }
+          }
+        }
+      },
+      "error": "marks: set is Katantra's to say"
+    },
+    {
+      "id": "join-profile/error/no-such-fold",
+      "op": "join-profile",
+      "args": {
+        "orthography": {
+          "id": "xx-Latn/standard",
+          "lang": "xx-Latn"
+        },
+        "own": {
+          "id": "xx-Latn/standard",
+          "normalize": [
+            {
+              "fold": "kashida"
+            }
+          ]
+        }
+      },
+      "error": "the orthography has no fold kashida"
+    },
+    {
+      "id": "join-profile/error/no-such-variant",
+      "op": "join-profile",
+      "args": {
+        "orthography": {
+          "id": "xx-Latn/standard",
+          "lang": "xx-Latn"
+        },
+        "own": {
+          "id": "xx-Latn/standard",
+          "normalize": [],
+          "match": {
+            "equivalences": [
+              {
+                "id": "ph-f",
+                "policy": "accept"
+              }
+            ]
+          }
+        }
+      },
+      "error": "the orthography has no variant ph-f"
+    },
+    {
+      "id": "join-profile/error/another-orthography",
+      "op": "join-profile",
+      "args": {
+        "orthography": {
+          "id": "xx-Latn/standard",
+          "lang": "xx-Latn"
+        },
+        "own": {
+          "id": "xx-Cyrl/standard",
+          "normalize": []
+        }
+      },
+      "error": "xx-Cyrl/standard: the orthography is xx-Latn/standard"
+    }
+  ]
+}

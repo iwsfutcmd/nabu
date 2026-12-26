@@ -10,7 +10,6 @@ import { resolve } from "node:path";
 import type {
   LanguageDeclaration,
   Lexicon,
-  OrthographyProfile,
 } from "@nabu/schema";
 import { parse } from "yaml";
 import {
@@ -19,6 +18,7 @@ import {
   realiseToken,
   spell,
 } from "../src/lexicon/index.ts";
+import { readProfile } from "./read-profile.ts";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
 const declared = parse(
@@ -27,9 +27,7 @@ const declared = parse(
 const lexicon = parse(
   readFileSync(`${ROOT}/packages/katantra/languages/arb/lexemes.yaml`, "utf8"),
 ) as Lexicon;
-const profile = parse(
-  readFileSync(`${ROOT}/profiles/arb-Arab.standard.yaml`, "utf8"),
-) as OrthographyProfile;
+const profile = readProfile("arb-Arab/standard");
 const lang = compileLanguage(declared, lexicon);
 const voc = compileSpeller(
   profile,
@@ -68,7 +66,7 @@ const STATES = [
 ] as const;
 const CASES = ["nom", "acc", "gen"] as const;
 let out =
-  "# arb nouns, adjectives and names: every cell (generated)\n\nWritten by packages/core/scripts/arb-nominals.ts from packages/katantra/languages/arb and profiles/arb-Arab.standard.yaml: never by hand. Each cell\nis the word merged with its lexemes (ADR 0158), vocalized, then as written. Every form is REVIEW (docs/rules/arb.md).\n";
+  "# arb nouns, adjectives and names: every cell (generated)\n\nWritten by packages/core/scripts/arb-nominals.ts from packages/katantra/languages/arb: never by hand. Each cell\nis the word merged with its lexemes (ADR 0158), vocalized, then as written. Every form is REVIEW (docs/rules/arb.md).\n";
 for (const e of entries) {
   const id = e.id.slice("lexeme:".length);
   const own = e.feats?.["Gender"];

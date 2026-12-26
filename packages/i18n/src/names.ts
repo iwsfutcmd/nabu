@@ -1,7 +1,7 @@
 /**
  * Names that are data, not app messages (ADR 0109): a course's and its orthographies' (course.yaml
  * `names`, in the manifest and the bundles' index), a reading scheme's and its tones'
- * (profiles/schemes). Each is given by the language it is written in; no UI catalog carries one.
+ * (packages/katantra/schemes). Each is given by the language it is written in; no UI catalog carries one.
  * The name shown is, in order:
  *
  * 1. the data's, in the UI language or a CLDR parent of it (en-GB, en-001, en);
@@ -27,7 +27,7 @@ export interface Named {
   readonly names?: CourseNames | undefined;
 }
 
-/** A reading scheme's names, by language (profiles/schemes `names`). */
+/** A reading scheme's names, by language (packages/katantra/schemes `names`). */
 export type SchemeNamesByLanguage = Readonly<Record<string, SchemeNames>>;
 
 /** The languages a name is looked for in, best first: the UI language's CLDR chain, then English's. */

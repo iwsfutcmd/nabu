@@ -6,7 +6,7 @@
  *
  * Request: { id, op, ...args }. Response: { id, ok: true, result } or { id, ok: false, error }.
  */
-import { caseFold, checkTaggedText, glossLabel, segmentSpelling, type Realisation, type RealiseError, type Result, compileProfile, compileSpeller, spell, spelledAs, spellingKey, type Speller, readingProjection, readingScheme, type ReadingProjection, type SpellingProjection, compileAcceptSet, compileGlossary, glossText, glossTokens, glossUnits, gradeReading, gradeVowels, graphemes, grade, lexiconKey, parseExemplarSet, readingSyllables, type CompiledAcceptSet, type CompiledGlossary, type CompiledProfile, type GlossEntry, type LexemeForm, type WordForm } from "@nabu/core";
+import { caseFold, joinProfile, checkTaggedText, glossLabel, segmentSpelling, type Realisation, type RealiseError, type Result, compileProfile, compileSpeller, spell, spelledAs, spellingKey, type Speller, readingProjection, readingScheme, type ReadingProjection, type SpellingProjection, compileAcceptSet, compileGlossary, glossText, glossTokens, glossUnits, gradeReading, gradeVowels, graphemes, grade, lexiconKey, parseExemplarSet, readingSyllables, type CompiledAcceptSet, type CompiledGlossary, type CompiledProfile, type GlossEntry, type LexemeForm, type WordForm } from "@nabu/core";
 import { TONE_SYSTEMS } from "@nabu/core/speech";
 // The modules themselves, not the package's index: the index brings the UI catalogs into core-cli's import
 // graph, which the bundle stamp digests (packages/core-cli/scripts/inputs.ts), so a UI string edit rebuilt
@@ -217,6 +217,12 @@ const OPS: Readonly<Record<string, (args: Args) => unknown>> = {
       return parted(one);
     }
     return null;
+  },
+  /** The two halves of an orthography profile as one (ADR 0193). */
+  "join-profile": (a) => {
+    const joined = joinProfile(a["orthography"] as Parameters<typeof joinProfile>[0], a["own"] as Parameters<typeof joinProfile>[1]);
+    if (!joined.ok) throw new Error(joined.error);
+    return joined.value;
   },
   graphemes: (a) => graphemes(text(a), typeof a["locale"] === "string" ? a["locale"] : undefined),
   normalize: (a) => profile(a).normalize(text(a)),

@@ -1,20 +1,12 @@
-# Support-language profile: normalizes English translation accept sets and answers (L2→L1).
-# Phase 2. Not a target course.
+# What Nabu makes of en-Latn/standard: what a learner may write, how a slip is judged, how it is shown. What is true of the
+# orthography itself is Katantra's (packages/katantra/languages/en/orthographies/en-Latn.standard.yaml).
 id: en-Latn/standard
-lang: en-Latn
-exemplars: cldr:en
 segmentation: { content: whitespace, runtime: grapheme }
 normalize:
   - nfc
-  - map: { "’": "'", "‘": "'" }     # curly apostrophes in contractions
+  - fold: apostrophes
   - punctuation: strip
   - whitespace: collapse
 match:
-  case: { locale: en }
   typo: { model: keyboard, layout: cldr-kbd:en, maxRatio: 0.2 }
-# REVIEW (ADR 0148): no `sound`. English spelling is not stated as rules (a statement of its letters and their
-# contexts would be the larger part of a pronouncing dictionary), and the sound of an English answer is never what a
-# card asks: a translation into English is graded on its words. So the sound question is never asked here, and
-# nothing is stated as lost.
-correspondences: []
 layout: { vertical: none }

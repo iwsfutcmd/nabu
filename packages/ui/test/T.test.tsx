@@ -1,4 +1,5 @@
-import type { OrthographyProfile, SchemeId, TaggedText } from "@nabu/schema";
+import { readProfile } from "@nabu/core/read-profile";
+import type { SchemeId, TaggedText } from "@nabu/schema";
 import { describe, expect, it } from "vitest";
 import { demoExercise } from "../src/demo/fixtures.ts";
 import { AnswerInput } from "../src/player/AnswerInput.tsx";
@@ -6,8 +7,6 @@ import { T } from "../src/T.tsx";
 import { NabuUiProvider } from "../src/context.tsx";
 import { DEMO_ORTHOGRAPHIES } from "../src/demo/profiles.ts";
 import { render, translator } from "./render.tsx";
-import { parse } from "yaml";
-import chgArab from "../../../profiles/chg-Arab.standard.yaml?raw";
 import styles from "../src/T.module.css";
 
 /** A reading boxed over its word (an ink-lifted script's), as the stylesheet names its class. */
@@ -126,7 +125,7 @@ describe("<T>", () => {
   });
 
   it("sets a word-level reading over the whole word, right to left (Chaghatay, ADR 0129)", () => {
-    const chg = parse(chgArab) as OrthographyProfile;
+    const chg = readProfile("chg-Arab/standard");
     const zwnj = String.fromCodePoint(0x200c);
     const word = `میوه${zwnj}سی`;
     const text = {
@@ -147,7 +146,7 @@ describe("<T>", () => {
   });
 
   it("keeps a reading's neutral marks in place: the dot for a written letter stays first (ADR 0141)", () => {
-    const chg = parse(chgArab) as OrthographyProfile;
+    const chg = readProfile("chg-Arab/standard");
     // تاغ read with only its open letters: t is written, so "·aǧ", never "aǧ ·" (the RTL word's direction).
     const text = {
       lang: "chg-Arab",

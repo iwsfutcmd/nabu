@@ -31,9 +31,11 @@ describe("precheck: the checks a diff can break (#405)", () => {
   });
 
   it("a profile reaches the courses with that orthography", () => {
-    const checks = checksFor(["profiles/apc-Latn.arabizi.yaml"], COURSES, TESTS);
-    expect(checks).toContainEqual({ kind: "courses", courses: ["apc"] });
-    expect(checks).toContainEqual({ kind: "regen", langs: ["apc"] });
+    for (const file of ["profiles/apc-Latn.arabizi.yaml", "packages/katantra/languages/apc/orthographies/apc-Latn.arabizi.yaml"]) {
+      const checks = checksFor([file], COURSES, TESTS);
+      expect(checks).toContainEqual({ kind: "courses", courses: ["apc"] });
+      expect(checks).toContainEqual({ kind: "regen", langs: ["apc"] });
+    }
   });
 
   it("a shared lexicon file or the compiler reaches every course", () => {

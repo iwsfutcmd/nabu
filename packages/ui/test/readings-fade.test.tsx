@@ -3,12 +3,11 @@
  * words whose reading the learner has yet to show on a reading card, and leaves the others bare, in
  * a lesson or story that shows readings so. Cantonese and Chaghatay start that way.
  */
+import { readProfile } from "@nabu/core/read-profile";
 import { allSentences, type Exercise, type Outcome, type Response } from "@nabu/core/lesson";
 import type { OrthographyProfile, SchemeId, TaggedText } from "@nabu/schema";
-import { readFileSync } from "node:fs";
 import type { JSX } from "react";
 import { describe, expect, it } from "vitest";
-import { parse } from "yaml";
 import { DEMO_ORTHOGRAPHIES } from "../src/demo/profiles.ts";
 import { ChoiceWords, FadeReadings, WordStatusProvider } from "../src/marks.tsx";
 import { useDisplay } from "../src/player/Display.tsx";
@@ -24,7 +23,7 @@ const JYUTPING = "jyutping" as SchemeId;
 const ORTH = "yue-Hant-HK/standard";
 const yue = DEMO_ORTHOGRAPHIES.get(ORTH);
 const lzh = DEMO_ORTHOGRAPHIES.get("lzh-Hant/standard");
-const chg = parse(readFileSync(new URL("../../../profiles/chg-Arab.standard.yaml", import.meta.url), "utf8")) as OrthographyProfile;
+const chg = readProfile("chg-Arab/standard");
 const course = loadCourse("yue");
 
 const word = (surface: string, jyutping: string, lexeme: string): TaggedText["tokens"][number] => {

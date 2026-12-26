@@ -8,6 +8,7 @@ import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
+import { readProfile } from "@nabu/core/read-profile";
 import { describe, expect, it } from "vitest";
 import { parse } from "yaml";
 import { coursesWithLexicon, lexiconSourceMiddleware, writeLexiconSource } from "../../lexicon-source.ts";
@@ -67,7 +68,7 @@ describe("lexicon-source", () => {
         expect(answer.type).toBe("application/json");
         const { lexicon, orthographies } = yamlOf(`courses/${course}/course.yaml`) as { lexicon: string; orthographies: readonly string[] };
         // The profiles of the course's orthographies, `spell` statements and all (the rules explorer's).
-        const profiles = Object.fromEntries(orthographies.map((o) => [o, yamlOf(`profiles/${o.replace("/", ".")}.yaml`)]));
+        const profiles = Object.fromEntries(orthographies.map((o) => [o, readProfile(o)]));
         expect(JSON.parse(answer.body ?? "")).toEqual({ course, lexicon, lexemes: yamlOf(`packages/katantra/languages/${lexicon}/lexemes.yaml`), language: yamlOf(`packages/katantra/languages/${lexicon}/language.yaml`), profiles });
       }
     },

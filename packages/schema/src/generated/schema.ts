@@ -966,7 +966,7 @@ export type NoteId3 = string;
  */
 export type KeyboardRef = string;
 /**
- * Id of a data table in profiles/tables/<id>.json (schemas/data-table.schema.json).
+ * Id of a table of characters: Katantra's characters/<id>.json.
  *
  * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
  * via the `definition` "TableRef".
@@ -1041,13 +1041,37 @@ export type UnicodeSetPattern16 = string;
  */
 export type NoteId6 = string;
 /**
+ * A LangTag that carries an explicit script subtag. Every piece of language data uses one (gameplan §1 decision 3, §6.1): direction, fonts, Han glyph selection and input all key off the script.
+ */
+export type ScriptedLangTag2 = LangTag;
+/**
+ * A UnicodeSet in UTS #35 syntax, e.g. [\u064B-\u0652\u0670].
+ */
+export type UnicodeSetPattern17 = string;
+/**
+ * A UnicodeSet in UTS #35 syntax, e.g. [\u064B-\u0652\u0670].
+ */
+export type UnicodeSetPattern18 = string;
+/**
+ * A UnicodeSet in UTS #35 syntax, e.g. [\u064B-\u0652\u0670].
+ */
+export type UnicodeSetPattern19 = string;
+/**
+ * A UnicodeSet in UTS #35 syntax, e.g. [\u064B-\u0652\u0670].
+ */
+export type UnicodeSetPattern20 = string;
+/**
+ * A UnicodeSet in UTS #35 syntax, e.g. [\u064B-\u0652\u0670].
+ */
+export type UnicodeSetPattern21 = string;
+/**
  * A well-formed BCP 47 language tag in canonical case (language lowercase, Script titlecase, REGION uppercase). Extlangs and grandfathered tags are not accepted; use their canonical replacements.
  */
 export type LangTag3 = string & { readonly __brand: "LangTag" };
 /**
  * A LangTag that carries an explicit script subtag. Every piece of language data uses one (gameplan §1 decision 3, §6.1): direction, fonts, Han glyph selection and input all key off the script.
  */
-export type ScriptedLangTag2 = LangTag;
+export type ScriptedLangTag3 = LangTag;
 /**
  * Identifies an orthography profile: a ScriptedLangTag, a slash, and a lowercase slug.
  */
@@ -1130,6 +1154,7 @@ export interface NabuSchemaIndex {
   readonly BundleScenario: BundleScenario;
   readonly BundleAudioItem: BundleAudioItem;
   readonly BundleClip: BundleClip;
+  readonly DataTable: DataTable;
   readonly LangTag: LangTag1;
   readonly ScriptedLangTag: ScriptedLangTag;
   readonly OrthographyId: OrthographyId;
@@ -1206,7 +1231,6 @@ export interface NabuSchemaIndex {
   readonly ScenarioSource: ScenarioSource;
   readonly StoryCharacter: StoryCharacter;
   readonly StoryChoiceSource: StoryChoiceSource;
-  readonly DataTable: DataTable;
   readonly GlossLabels: GlossLabels;
   readonly Value: Value;
   readonly Label: Label;
@@ -1286,13 +1310,7 @@ export interface NabuSchemaIndex {
   readonly MessageKey: MessageKey;
   readonly CatalogMessage: CatalogMessage;
   readonly OrthographyProfile: OrthographyProfile;
-  readonly Writing: Writing;
-  readonly BesideWriting: BesideWriting;
-  readonly BesideWord: BesideWord;
-  readonly PunctuationWriting: PunctuationWriting;
-  readonly WordJoin: WordJoin;
   readonly Policy: Policy;
-  readonly UnicodeSetPattern: UnicodeSetPattern;
   readonly Segmentation: Segmentation;
   readonly NormalizeStep: NormalizeStep;
   readonly NfcStep: NfcStep;
@@ -1311,7 +1329,6 @@ export interface NabuSchemaIndex {
   readonly LogographsStep: LogographsStep;
   readonly MatchPolicy: MatchPolicy;
   readonly Join: Join;
-  readonly NoteId: NoteId;
   readonly KeyboardRef: KeyboardRef;
   readonly AnnotationLayer: AnnotationLayer;
   readonly InputAids: InputAids;
@@ -1328,6 +1345,14 @@ export interface NabuSchemaIndex {
   readonly Equivalence: Equivalence;
   readonly TableRef: TableRef;
   readonly Contrast: Contrast;
+  readonly Orthography: Orthography;
+  readonly Writing: Writing;
+  readonly BesideWriting: BesideWriting;
+  readonly BesideWord: BesideWord;
+  readonly PunctuationWriting: PunctuationWriting;
+  readonly WordJoin: WordJoin;
+  readonly UnicodeSetPattern: UnicodeSetPattern;
+  readonly NoteId: NoteId;
   readonly Correspondence: Correspondence;
   readonly Spell: Spell1;
   readonly SpellRule: SpellRule;
@@ -1336,6 +1361,19 @@ export interface NabuSchemaIndex {
   readonly SoundSource: SoundSource;
   readonly Stress: Stress;
   readonly FormCondition: FormCondition;
+  readonly OrthographyLayer: OrthographyLayer;
+  readonly Fold: Fold;
+  readonly LetterMap: LetterMap;
+  readonly DetachedPrefixes: DetachedPrefixes;
+  readonly UnitEnds: UnitEnds;
+  readonly ToneNumbers: ToneNumbers;
+  readonly Logographs: Logographs;
+  readonly SpellingVariant: SpellingVariant;
+  readonly OptionalBefore: OptionalBefore;
+  readonly OptionalOn: OptionalOn;
+  readonly WrittenMarks: WrittenMarks;
+  readonly JoinedWord: JoinedWord;
+  readonly ContrastSet: ContrastSet;
   readonly ReadingScheme: ReadingScheme;
   readonly SchemeNames: SchemeNames;
   readonly Tone: Tone;
@@ -2959,6 +2997,41 @@ export interface BundleClip {
    * The orthography whose tokens `timings` index: the one the voice read. Another orthography of the course gets them moved to its own tokens, word for word (ADR 0126).
    */
   readonly orthography?: string;
+}
+/**
+ * A table about characters, generated from a published source whose licence it keeps (characters/<id>.json): variant forms, readings, or the characters one script variety alone uses.
+ *
+ * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
+ * via the `definition` "DataTable".
+ */
+export interface DataTable {
+  readonly id: string;
+  readonly kind: "variants" | "readings" | "charset";
+  /**
+   * Where the data came from, with version or commit.
+   */
+  readonly source: string;
+  /**
+   * SPDX identifier of the source data.
+   */
+  readonly license: string;
+  /**
+   * variants: each group is a set of mutually acceptable forms.
+   */
+  readonly groups?: readonly string[][];
+  /**
+   * readings: character → its readings in a reading scheme.
+   */
+  readonly readings?: {
+    /**
+     * @minItems 1
+     */
+    readonly [k: string]: readonly string[];
+  };
+  /**
+   * charset: the characters, concatenated.
+   */
+  readonly chars?: string;
 }
 /**
  * How a course's placement test probes (ADR 0077). By default it checks production with word tiles, which is quick; `typed` has the learner type, which also checks spelling and accent marks: what a heritage speaker most often lacks.
@@ -5293,41 +5366,6 @@ export interface PicturesByLexeme {
   readonly [k: string]: ImageAsset;
 }
 /**
- * A generated lookup table an orthography profile refers to by id (profiles/tables/<id>.json): orthographic variant groups, character readings for the IME-homophone typo model, or a character set for script-mismatch detection.
- *
- * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
- * via the `definition` "DataTable".
- */
-export interface DataTable {
-  readonly id: string;
-  readonly kind: "variants" | "readings" | "charset";
-  /**
-   * Where the data came from, with version or commit.
-   */
-  readonly source: string;
-  /**
-   * SPDX identifier of the source data.
-   */
-  readonly license: string;
-  /**
-   * variants: each group is a set of mutually acceptable forms.
-   */
-  readonly groups?: readonly string[][];
-  /**
-   * readings: character → readings in the profile's scheme.
-   */
-  readonly readings?: {
-    /**
-     * @minItems 1
-     */
-    readonly [k: string]: readonly string[];
-  };
-  /**
-   * charset: the characters, concatenated.
-   */
-  readonly chars?: string;
-}
-/**
  * The gloss labels every language's Leipzig line takes (languages/gloss-labels.yaml; ADR 0164): for each UD value a bound lexeme brings or carries, the abbreviation the line shows, Leipzig's where it has one meaning that value, else UniMorph's, else the UD value in capitals. A language overrides a row in its language.yaml (`glossLabels`); a lexeme may state a label of its own (`label`). Core works a lexeme's label out (`glossLabel`); the compiler writes it into the bundle. Every row is content: drafted and REVIEW until signed off.
  *
  * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
@@ -5375,7 +5413,7 @@ export interface GlossLabels {
   }[];
 }
 /**
- * Key geometry for the keyboard typo model (gameplan §8.4): which keys are physically adjacent. Rows are listed top to bottom, keys left to right in the base layer; row offsets give the stagger in key widths.
+ * Where a layout's keys are, so that a slip onto a neighbouring key can be told. Rows are listed top to bottom, keys left to right in the base layer; a row's offset is its stagger, in key widths.
  *
  * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
  * via the `definition` "KeyboardLayout".
@@ -5398,7 +5436,7 @@ export interface KeyboardLayout {
     readonly keys: readonly string[];
   }[];
   /**
-   * Shift layer for touch keyboards (gameplan §6.7), row for row and key for key with `rows`. The typo model uses only the base layer.
+   * The shift layer, row for row and key for key with `rows`.
    *
    * @minItems 1
    */
@@ -6985,9 +7023,14 @@ export interface FoldWidthStep {
  * via the `definition` "MapStep".
  */
 export interface MapStep {
-  readonly map: {
-    readonly [k: string]: string;
-  };
+  readonly map: LetterMap;
+}
+/**
+ * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
+ * via the `definition` "LetterMap".
+ */
+export interface LetterMap {
+  readonly [k: string]: string;
 }
 /**
  * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
@@ -7029,80 +7072,108 @@ export interface WhitespaceStep {
   readonly whitespace: "collapse" | "remove" | "keep";
 }
 /**
- * Splits a prefix written onto the next word off from it, so the attached and the separate spellings compare alike (Arabizi elshay = el shay). A word that starts with one of the prefixes, ignoring case and by whole graphemes, and has at least minRest more graphemes, gets a space after the prefix.
+ * Splits a prefix written onto the next word off from it (Arabizi elshay = el shay).
  *
  * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
  * via the `definition` "DetachStep".
  */
 export interface DetachStep {
-  readonly detach: {
-    /**
-     * @minItems 1
-     */
-    readonly prefixes: readonly string[];
-    readonly minRest?: number;
-  };
+  readonly detach: DetachedPrefixes;
 }
 /**
- * Puts a space after any of the `after` characters when a letter follows it, so joined and spaced spellings compare alike: Jyutping's tone numbers end its syllables, so hok6saang1 = hok6 saang1 (ADR 0126).
+ * Splits a prefix written onto the next word off from it, so the attached and the separate spellings compare alike (Arabizi elshay = el shay). A word that starts with one of the prefixes, ignoring case and by whole graphemes, and has at least minRest more graphemes, gets a space after the prefix.
+ *
+ * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
+ * via the `definition` "DetachedPrefixes".
+ */
+export interface DetachedPrefixes {
+  /**
+   * @minItems 1
+   */
+  readonly prefixes: readonly string[];
+  readonly minRest?: number;
+}
+/**
+ * Puts a space where a unit ends, so joined and spaced spellings compare alike (hok6saang1 = hok6 saang1, ADR 0126).
  *
  * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
  * via the `definition` "SplitStep".
  */
 export interface SplitStep {
-  readonly split: {
-    /**
-     * The characters that end a unit, each one code point (Jyutping: 123456).
-     */
-    readonly after: string;
-  };
+  readonly split: UnitEnds;
 }
 /**
- * Words typed in a script that spells them, written as this orthography's logographs (ADR 0086): a learner can type sitelen pona as sitelen Lasina, toki for U+F196C. Each whole word (a run of letters and marks) that is a key, ignoring case, becomes its value. With `cartouche`, a name written inside one reads as the letters its logographs begin with (open, sona, olin, nasin, jan, a, close is sonja), the marks dropped, so a name typed in Latin letters compares alike. Names are read before words, so a name that spells a word (kili) becomes that word's logograph on both sides.
+ * Puts a space after any of the `after` characters when a letter follows it, so joined and spaced spellings compare alike: Jyutping's tone numbers end its syllables, so hok6saang1 = hok6 saang1 (ADR 0126).
+ *
+ * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
+ * via the `definition` "UnitEnds".
+ */
+export interface UnitEnds {
+  /**
+   * The characters that end a unit, each one code point (Jyutping: 123456).
+   */
+  readonly after: string;
+}
+/**
+ * Words typed in a script that spells them, written as this orthography's logographs (ADR 0086).
  *
  * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
  * via the `definition` "LogographsStep".
  */
 export interface LogographsStep {
-  readonly logographs: {
-    /**
-     * Each word, as it is typed, and the logograph that writes it.
-     */
-    readonly words: {
-      readonly [k: string]: string;
-    };
-    /**
-     * The marks that open and close a name written with the logographs' first letters.
-     */
-    readonly cartouche?: {
-      readonly open: string;
-      readonly close: string;
-    };
+  readonly logographs: Logographs;
+}
+/**
+ * Words typed in a script that spells them, written as this orthography's logographs (ADR 0086): a learner can type sitelen pona as sitelen Lasina, toki for U+F196C. Each whole word (a run of letters and marks) that is a key, ignoring case, becomes its value. With `cartouche`, a name written inside one reads as the letters its logographs begin with (open, sona, olin, nasin, jan, a, close is sonja), the marks dropped, so a name typed in Latin letters compares alike. Names are read before words, so a name that spells a word (kili) becomes that word's logograph on both sides.
+ *
+ * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
+ * via the `definition` "Logographs".
+ */
+export interface Logographs {
+  /**
+   * Each word, as it is typed, and the logograph that writes it.
+   */
+  readonly words: {
+    readonly [k: string]: string;
+  };
+  /**
+   * The marks that open and close a name written with the logographs' first letters.
+   */
+  readonly cartouche?: {
+    readonly open: string;
+    readonly close: string;
   };
 }
 /**
- * Syllables typed with a tone number after them, written with that tone's mark (ADR 0138): Pinyin typed as xue2 compares as xué. A syllable is the run of letters before the number. Its mark goes on the first letter of the first of `first` the syllable has (a, e, ou: hao3 is hǎo, dou1 is dōu), else on its last letter of `vowels` (liu2 is liú, gui4 is guì); letters compare ignoring case. A number whose mark is empty (the neutral tone) is dropped; a number with no mark, or a syllable with nowhere to put it, is left as it is.
+ * Syllables typed with a tone number, written with that tone's mark (ADR 0138): xue2 compares as xué.
  *
  * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
  * via the `definition` "ToneNumbersStep".
  */
 export interface ToneNumbersStep {
-  readonly toneNumbers: {
-    /**
-     * Each tone number and the combining mark it stands for (\u0301 for 2), or an empty string where the tone has none.
-     */
-    readonly marks: {
-      readonly [k: string]: string;
-    };
-    /**
-     * The letters that may carry a tone's mark, each a grapheme: aeiouü.
-     */
-    readonly vowels: string;
-    /**
-     * Where the mark goes before the last vowel: the first of these the syllable has, its first letter (a, e, ou).
-     */
-    readonly first: readonly string[];
+  readonly toneNumbers: ToneNumbers;
+}
+/**
+ * Syllables typed with a tone number after them, written with that tone's mark (ADR 0138): Pinyin typed as xue2 compares as xué. A syllable is the run of letters before the number. Its mark goes on the first letter of the first of `first` the syllable has (a, e, ou: hao3 is hǎo, dou1 is dōu), else on its last letter of `vowels` (liu2 is liú, gui4 is guì); letters compare ignoring case. A number whose mark is empty (the neutral tone) is dropped; a number with no mark, or a syllable with nowhere to put it, is left as it is.
+ *
+ * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
+ * via the `definition` "ToneNumbers".
+ */
+export interface ToneNumbers {
+  /**
+   * Each tone number and the combining mark it stands for (\u0301 for 2), or an empty string where the tone has none.
+   */
+  readonly marks: {
+    readonly [k: string]: string;
   };
+  /**
+   * The letters that may carry a tone's mark, each a grapheme: aeiouü.
+   */
+  readonly vowels: string;
+  /**
+   * Where the mark goes before the last vowel: the first of these the syllable has, its first letter (a, e, ou).
+   */
+  readonly first: readonly string[];
 }
 /**
  * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
@@ -7119,24 +7190,13 @@ export interface MatchPolicy {
      *
      * @minItems 1
      */
-    readonly optionalBefore?: readonly {
-      readonly marks: UnicodeSetPattern2;
-      readonly letters: UnicodeSetPattern3;
-      /**
-       * Only where that letter, in the expected word, carries no mark of the set: a ya or waw that writes a long vowel. One with a mark of its own (مِيِّة, هُوّ) is a consonant, and the vowel before it counts.
-       */
-      readonly bare?: boolean;
-      readonly unless?: UnicodeSetPattern4;
-    }[];
+    readonly optionalBefore?: readonly OptionalBefore[];
     /**
      * Marks a learner supplying a word's vowel marks (ADR 0054 as amended) may write or leave out on one of `letters` itself, whose letter already says them: the kasra under an alif with a hamza below (إِمّ and إمّ: the hamza below says i). The same mark on any other letter counts.
      *
      * @minItems 1
      */
-    readonly optionalOn?: readonly {
-      readonly marks: UnicodeSetPattern5;
-      readonly letters: UnicodeSetPattern6;
-    }[];
+    readonly optionalOn?: readonly OptionalOn[];
     readonly required?: UnicodeSetPattern7;
     readonly requiredNote?: NoteId1;
     readonly requiredLetters?: UnicodeSetPattern8;
@@ -7213,6 +7273,31 @@ export interface MatchPolicy {
   readonly joins?: readonly Join[];
 }
 /**
+ * Marks that may be left out on a letter, where one of `letters` follows it.
+ *
+ * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
+ * via the `definition` "OptionalBefore".
+ */
+export interface OptionalBefore {
+  readonly marks: UnicodeSetPattern2;
+  readonly letters: UnicodeSetPattern3;
+  /**
+   * Only where that letter, in the expected word, carries no mark of the set: a ya or waw that writes a long vowel. One with a mark of its own (مِيِّة, هُوّ) is a consonant, and the vowel before it counts.
+   */
+  readonly bare?: boolean;
+  readonly unless?: UnicodeSetPattern4;
+}
+/**
+ * Marks that may be left out on one of `letters`, which says them already.
+ *
+ * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
+ * via the `definition` "OptionalOn".
+ */
+export interface OptionalOn {
+  readonly marks: UnicodeSetPattern5;
+  readonly letters: UnicodeSetPattern6;
+}
+/**
  * A set of endings, prefixes (or whole words) one letter or two apart that mean different things.
  *
  * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
@@ -7274,14 +7359,15 @@ export interface FormCondition {
  */
 export interface Equivalence {
   readonly id: string;
-  /**
-   * Literal replacements, longest key first, applied to both sides.
-   */
-  readonly map: {
-    readonly [k: string]: string;
-  };
+  readonly map: LetterMap1;
   readonly policy: Policy;
   readonly note?: NoteId;
+}
+/**
+ * Literal replacements, longest key first, applied to both sides.
+ */
+export interface LetterMap1 {
+  readonly [k: string]: string;
 }
 /**
  * A joining word (`joins`). Where an accepted answer has one of its forms followed by a word W (written apart, or split off by a `detach` step), or a word that begins with one of its assimilated forms whose letter is written twice (essalame), an answer that writes any of its forms followed by a spelling that compares as W (the profile's equivalences, free correspondences or a slip; W's other-lexeme and other-form guards hold), as one word or two, is that answer: CORRECT_VARIANT with `note` where the forms differ, nothing more where only the space does. An answer's word is split only there, and never where it is a word the course writes of another lexeme. No form is empty: the word left out stays left out.
@@ -7834,7 +7920,268 @@ export interface BesideWord {
   readonly matches?: string;
 }
 /**
- * A reading scheme (ADR 0109): how a token's pinned reading is written, such as Jyutping, Pinyin, Baxter's Middle Chinese, sitelen Lasina, the Tiberian reading or Attic with its vowel lengths. Data in profiles/schemes/<id>.yaml: the pipeline reads it (nabu.schemes, which adds what voices do with readings) and core gets it through @nabu/schema/schemes. What a scheme can be used for follows from what it gives: shown as options or asked for (`answer`), typed (`typed`), heard as tones (`tones`).
+ * How one orthography writes a language: how it spells a lexical form (`spell`), what its letters say and what it does not write (`sound`, `correspondences`, `stress`), how words stand beside each other (`writing`), which texts are the same (`folds`), and which spellings differ and are still the same word (`variants`, `marks`, `joins`) or are not (`contrasts`). Whether a learner's variant is right, noted or wrong is no fact of the orthography: whoever uses these says so.
+ *
+ * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
+ * via the `definition` "Orthography".
+ */
+export interface Orthography {
+  readonly id: OrthographyId;
+  readonly lang: ScriptedLangTag;
+  /**
+   * CLDR locale whose main/auxiliary/punctuation/numbers exemplars drive the script audit (§7.5). Both CLDR (yue_Hant) and BCP 47 (yue-Hant) separators are accepted in v0.
+   */
+  readonly exemplars?: string;
+  /**
+   * Characters the orthography uses that its CLDR exemplars lack, such as the Cantonese colloquial characters 佢 哋 嘅 咗 missing from cldr:yue_Hant (CLDR 49). The script audit treats them as main exemplars, and punctuation among them (the Hebrew sof pasuq ׃, missing from cldr:he) as exemplar punctuation. Each entry is a gap to report upstream to CLDR, not a licence to widen the audit.
+   *
+   * @minItems 1
+   */
+  readonly exemplarsExtra?: readonly string[];
+  /**
+   * The alphabet as the orthography defines it, including multigraph letters (sh, ch, ng, oʻ). Typo distance and letter-level exercises use it, longest match first.
+   *
+   * @minItems 1
+   */
+  readonly letters?: readonly string[];
+  /**
+   * What this orthography writes of the sound, and what it loses (ADR 0148): the lossy correspondences only. A letter no correspondence names is written as itself and says itself, so an orthography that loses nothing states []. Read by @nabu/core (`project`): grading, spelling-choice cards and the compiler's leftovers (docs/migration-design.md, stages 5 and 6). It replaced `soundAlike` (ADR 0142).
+   */
+  readonly correspondences?: readonly Correspondence[];
+  readonly sound?: SoundSource;
+  readonly stress?: Stress;
+  readonly spell?: Spell1;
+  readonly writing?: Writing;
+  /**
+   * Letters that are another shape of a letter, each with its ordinary one: Hebrew's five final forms (ך: כ). Where an atom is named by the letter written, both shapes are the ordinary letter's, so what a scheme says of either is one thing to learn (ADR 0172, the ruling of 2026-12-22). It says that they are one letter; where each is written is `spell`'s to say, and what a learner is shown or graded on does not change. Read only by the pipeline: a bundle carries none of it.
+   */
+  readonly shapes?: {
+    readonly [k: string]: string;
+  };
+  /**
+   * Whether the script has case, and the locale whose rules fold it (Turkish and Azerbaijani have their own i).
+   */
+  readonly case?:
+    | "none"
+    | {
+        readonly locale: LangTag1;
+      };
+  /**
+   * Other texts written over the same text: a marked text (fully pointed Hebrew or Arabic) with its own `spell`, or a reading in a scheme.
+   */
+  readonly layers?: readonly OrthographyLayer[];
+  /**
+   * Texts that are the same text, each under a name: another code for a letter (an Arabic kaf for a Persian one), a sign that says nothing (tatweel), another way to type it (a tone number for its mark). A reader applies them to both of two texts before comparing them, in an order it chooses.
+   *
+   * @minItems 1
+   */
+  readonly folds?: readonly Fold[];
+  /**
+   * Spellings that differ and are the same word, letter for letter: Arabic's hamza seats, Arabizi's ch and sh. Unlike a fold, a reader may care which was written.
+   *
+   * @minItems 1
+   */
+  readonly variants?: readonly SpellingVariant[];
+  readonly marks?: WrittenMarks;
+  /**
+   * What is written for a ZWNJ where the orthography has one, itself among them: a space, or nothing.
+   *
+   * @minItems 1
+   */
+  readonly zwnj?: readonly string[];
+  /**
+   * Words written onto the word after them or apart, in forms no norm picks among (Arabizi's article: el shay, elshay, l shay, lshay, esh shay).
+   *
+   * @minItems 1
+   */
+  readonly joins?: readonly JoinedWord[];
+  /**
+   * Endings, prefixes or whole words of which one put for another changes the meaning, in sets: persons, possessors, cases, pronouns. A word that differs from another by a trade within a set is another form, however close it looks (talabasan for talabaman).
+   *
+   * @minItems 1
+   */
+  readonly contrasts?: readonly ContrastSet[];
+  readonly signs?: UnicodeSetPattern20;
+  readonly subjoins?: UnicodeSetPattern21;
+}
+/**
+ * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
+ * via the `definition` "OrthographyLayer".
+ */
+export interface OrthographyLayer {
+  readonly id: string;
+  readonly kind: "reading" | "vocalization" | "gloss";
+  readonly scheme?: SchemeId;
+  readonly lang?: ScriptedLangTag2;
+  readonly spell?: Spell2;
+}
+/**
+ * How this orthography writes a lexical form (docs/rules-design.md, section 3): the other direction of its sound statement. `rules` rewrite the form, in order, into the spelling; a rule's `alternatives` are the free spellings, each named by the variation it is. Read by @nabu/core (`compileSpeller`, `spell`) in the compiler only: a bundle never carries it. Patterns are written in the language's notation (its `order` of marks); {name} is a set of the notation's `sets` or of this statement's.
+ */
+export interface Spell2 {
+  /**
+   * What is spelled: a lexeme's lexical form, in its language's notation.
+   */
+  readonly from: "lexical";
+  /**
+   * true: a realised form's boundaries (+) stay for the rules to name, and are dropped after them: an orthography that writes where a suffix joins (chg's half-space). Without it they are dropped first.
+   */
+  readonly boundaries?: boolean;
+  /**
+   * true: the rules read the form decomposed (NFD), each letter's marks apart from it and in the notation's `order`, so a rule can find a mark that NFC composes into its letter (Greek ά: α and an acute); the spelling is NFC again.
+   */
+  readonly decompose?: boolean;
+  /**
+   * Named sets of this statement's own, beside the notation's.
+   */
+  readonly sets?: {
+    readonly [k: string]: UnicodeSetPattern;
+  };
+  /**
+   * None where the orthography writes the form as it is (its boundaries dropped).
+   */
+  readonly rules: readonly SpellRule[];
+}
+/**
+ * One way two texts are the same: a name and one of the five kinds below.
+ *
+ * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
+ * via the `definition` "Fold".
+ */
+export interface Fold {
+  readonly id: string;
+  readonly map?: LetterMap2;
+  /**
+   * Strings that say nothing.
+   *
+   * @minItems 1
+   */
+  readonly remove?: readonly string[];
+  readonly detach?: DetachedPrefixes;
+  readonly split?: UnitEnds;
+  readonly toneNumbers?: ToneNumbers;
+  readonly logographs?: Logographs;
+}
+/**
+ * Strings and what each is the same as, the longest found first.
+ */
+export interface LetterMap2 {
+  readonly [k: string]: string;
+}
+/**
+ * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
+ * via the `definition` "SpellingVariant".
+ */
+export interface SpellingVariant {
+  readonly id: string;
+  readonly map: LetterMap3;
+}
+/**
+ * Letters and what each stands for in the other spelling.
+ */
+export interface LetterMap3 {
+  readonly [k: string]: string;
+}
+/**
+ * Marks written on letters that many texts leave out or that make no letter of their own: vowel points, accents. Where a sign does a letter's work, see `signs`.
+ *
+ * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
+ * via the `definition` "WrittenMarks".
+ */
+export interface WrittenMarks {
+  readonly set: UnicodeSetPattern17;
+  readonly optional?: UnicodeSetPattern18;
+  /**
+   * Marks that a text with all its marks may still leave out before some letters: the fatha before the alif that writes its long a (مَرْحَبا and مَرْحَبَا are the same word), the kasra before a bare ya.
+   *
+   * @minItems 1
+   */
+  readonly optionalBefore?: readonly OptionalBefore[];
+  /**
+   * Marks that a text with all its marks may still leave out on some letters: the kasra under an alif with a hamza below (إِمّ and إمّ).
+   *
+   * @minItems 1
+   */
+  readonly optionalOn?: readonly OptionalOn[];
+  /**
+   * Whether the marks tell words apart: Spanish está and esta, sí and si, habló and hablo.
+   */
+  readonly distinguishes?: boolean;
+  /**
+   * Orthographies that write out the vowels these marks leave unwritten: Arabizi for Lebanese Arabic.
+   */
+  readonly spelledIn?: readonly OrthographyId[];
+}
+/**
+ * A joining word. Any of its forms, written apart or onto the word after it, stands for any other before the same word. No form is empty: the word left out is left out.
+ *
+ * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
+ * via the `definition` "JoinedWord".
+ */
+export interface JoinedWord {
+  readonly id: string;
+  /**
+   * Its forms before any word.
+   *
+   * @minItems 1
+   */
+  readonly forms: readonly string[];
+  /**
+   * Its forms before a word that begins with a letter of `before` (Arabizi's sun letters), beside `forms`: in each, {next} (only at its end) is that letter written again (e{next}: essalame, es salame).
+   */
+  readonly assimilates?: {
+    readonly before: UnicodeSetPattern19;
+    /**
+     * @minItems 1
+     */
+    readonly forms: readonly string[];
+  };
+  /**
+   * The word after it has at least this many graphemes (3 where none is stated), so elli is not el and li.
+   */
+  readonly minRest?: number;
+  /**
+   * Never before a word of one of these parts of speech: el bos, cut from elbos (I wear), is no article and noun.
+   *
+   * @minItems 1
+   */
+  readonly notBefore?: readonly PartOfSpeech[];
+}
+/**
+ * A set of endings, prefixes (or whole words) one letter or two apart that mean different things.
+ *
+ * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
+ * via the `definition` "ContrastSet".
+ */
+export interface ContrastSet {
+  readonly id: string;
+  /**
+   * The members, each a meaning. An empty spelling is the word with no such affix: the bare Lebanese imperfect (shteghel) beside b-shteghel, a masculine adjective beside its feminine.
+   *
+   * @minItems 2
+   */
+  readonly members: readonly (string | readonly string[])[];
+  /**
+   * Where the members stand: at the end of the word (endings, stacking like suffixes) or at its start (prefixes: Lebanese b-, bt-, mn- on verbs). Default end.
+   */
+  readonly at?: "end" | "start";
+  /**
+   * For prefixes: what may come before the member, a proclitic written onto the word (Arabic و 'and': وبشتغل).
+   */
+  readonly after?: readonly string[];
+  /**
+   * Only on words that are inflected: a noun's first letter is no prefix, a verb's is.
+   */
+  readonly inflected?: boolean;
+  /**
+   * Only on words in one of these forms, narrower than `inflected`: Biblical Hebrew's person prefixes are a verb's, never a noun's first letter, and its perfect endings a perfect's, never an infinitive's.
+   *
+   * @minItems 1
+   */
+  readonly forms?: readonly FormCondition[];
+}
+/**
+ * A reading scheme: how a reading is written, such as Jyutping, Pinyin, Baxter's Middle Chinese, sitelen Lasina, the Tiberian reading or Attic with its vowel lengths (schemes/<id>.yaml).
  *
  * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
  * via the `definition` "ReadingScheme".
@@ -7848,9 +8195,9 @@ export interface ReadingScheme {
     readonly [k: string]: SchemeNames;
   };
   readonly language: LangTag3;
-  readonly lang?: ScriptedLangTag2;
+  readonly lang?: ScriptedLangTag3;
   readonly answer?: OrthographyId2;
-  readonly spell?: Spell2;
+  readonly spell?: Spell3;
   readonly latin?: OrthographyId3;
   /**
    * How a reading marks a word bound to the next, where the text binds it with a mark of its own (the Tiberian reading's final hyphen where a maqaf follows, ADR 0135): a reading ends with `mark` exactly where the next token holds `before` (`reading.bound`). A bound word is compared and filled in apart from a free one: it can read otherwise (unstressed: saʿar- before a maqaf, sáʿar free).
@@ -7864,7 +8211,7 @@ export interface ReadingScheme {
    */
   readonly ruby?: "character" | "word";
   /**
-   * A learner may type a reading in it (transcribe, ADR 0054). A typed answer is lowercased in `locale`, what may stand `between` syllables is dropped, and what is left must be syllables of this shape, end to end.
+   * What a reading in it looks like when it is typed. Text is lowercased in `locale`, what may stand `between` syllables is dropped, and what is left is syllables of this shape, end to end.
    */
   readonly typed?: {
     /**
@@ -7878,7 +8225,7 @@ export interface ReadingScheme {
     readonly between: string;
   };
   /**
-   * A learner may type a reading in it as text of its `answer` orthography, graded by that orthography's profile (its marks, equivalences, typos and contrasts; ADR 0131): Schluessel's transliteration, whose words are not syllables of one shape. Asked only once the word's reading was read right by choice. A scheme with `typed` is graded by its syllables instead.
+   * Whether a reading typed in it is read as text of its `answer` orthography, by what that orthography says of its marks, variants and contrasts: a scheme whose words are not syllables of one shape (Schluessel's transliteration).
    */
   readonly typedByProfile?: true;
   /**
@@ -7941,7 +8288,7 @@ export interface Provenance6 {
 /**
  * How this orthography writes a lexical form (docs/rules-design.md, section 3): the other direction of its sound statement. `rules` rewrite the form, in order, into the spelling; a rule's `alternatives` are the free spellings, each named by the variation it is. Read by @nabu/core (`compileSpeller`, `spell`) in the compiler only: a bundle never carries it. Patterns are written in the language's notation (its `order` of marks); {name} is a set of the notation's `sets` or of this statement's.
  */
-export interface Spell2 {
+export interface Spell3 {
   /**
    * What is spelled: a lexeme's lexical form, in its language's notation.
    */

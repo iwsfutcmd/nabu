@@ -22,9 +22,10 @@ import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
+import { readProfile } from "@nabu/core/read-profile";
 import { BUNDLE_FORMAT } from "@nabu/core/lesson";
 import type { BundleManifest } from "@nabu/schema";
-import { parse } from "yaml";
+import { stringify } from "yaml";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
 const BUNDLES = join(ROOT, "apps/web/public/bundles");
@@ -129,8 +130,7 @@ for (const { id, opens, profiles } of FROZEN) {
   }
   for (const profile of profiles) {
     mkdirSync(join(OUT, "profiles"), { recursive: true });
-    parse(readFileSync(join(ROOT, "profiles", `${profile}.yaml`), "utf8"));
-    copyFileSync(join(ROOT, "profiles", `${profile}.yaml`), join(OUT, "profiles", `${profile}.yaml`));
+    writeFileSync(join(OUT, "profiles", `${profile}.yaml`), stringify(readProfile(profile.replace(".", "/"))));
   }
   console.log(`${id}: units ${units.map((u) => u.id).join(", ")}; ${String(named.size)} of ${String(lexicon.lexemes.length)} lexemes`);
 }

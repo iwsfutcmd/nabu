@@ -24,6 +24,7 @@ import {
   type RulesExplorer,
 } from "../src/lesson/index.ts";
 import { loadCourse } from "./learner-fixtures.ts";
+import { readProfile } from "../scripts/read-profile.ts";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
 const yaml = (path: string): unknown => parse(readFileSync(join(ROOT, path), "utf8")) as unknown;
@@ -31,7 +32,7 @@ const sourceOf = (lang: string, orthographies: readonly string[]): LexiconSource
   ({
     lexemes: yaml(`packages/katantra/languages/${lang}/lexemes.yaml`),
     language: yaml(`packages/katantra/languages/${lang}/language.yaml`),
-    profiles: Object.fromEntries(orthographies.map((o) => [o, yaml(`profiles/${o.replace("/", ".")}.yaml`)])),
+    profiles: Object.fromEntries(orthographies.map((o) => [o, readProfile(o)])),
   }) as LexiconSource;
 
 const chg = (): RulesExplorer => rulesExplorer(loadCourse("chg"), sourceOf("chg", ["chg-Arab/standard"]));

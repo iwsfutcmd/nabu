@@ -27,12 +27,12 @@ from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
 from typing import Any, cast
 
-from nabu import yamlio
 from nabu.corecli import CoreCli
 from nabu.forms import LAYER, TokenReport, language_args
 from nabu.lexicon import Language
-from nabu.paths import PROFILES
+from nabu.profiles import read_profile
 from nabu.schema.models import BundleLexicon, BundleUnit
+from nabu.schemes import schemes
 
 MAIN = "main"
 #: The statuses that leave an atom on fewer than two lesson words of a track.
@@ -797,25 +797,20 @@ def report(
 def letter_shapes(orthography: str) -> dict[str, str]:
     """An orthography's `shapes` (its profile's): each letter that is another shape of one, with
     its ordinary one."""
-    path = PROFILES / f"{orthography.replace('/', '.')}.yaml"
-    d = cast(dict[str, Any], yamlio.load(path.read_text(encoding="utf-8")))
+    d = read_profile(orthography)
     return {str(k): str(v) for k, v in cast(dict[str, Any], d.get("shapes") or {}).items()}
 
 
 def scheme_relations() -> tuple[dict[str, str], dict[str, str]]:
     """Each reading scheme stating `of`: the orthography it reads, and the profile its answers
     are graded by (`answer`)."""
-
-    from nabu.paths import REPO
-
     of: dict[str, str] = {}
     answer: dict[str, str] = {}
-    for f in sorted((REPO / "profiles" / "schemes").glob("*.yaml")):
-        d = yamlio.load(f.read_text(encoding="utf-8"))
-        if d.get("of"):
-            of[str(d["id"])] = str(d["of"])
-            if d.get("answer"):
-                answer[str(d["id"])] = str(d["answer"])
+    for name, scheme in schemes().items():
+        if scheme.of:
+            of[name] = str(scheme.of)
+            if scheme.answer:
+                answer[name] = str(scheme.answer)
     return of, answer
 
 

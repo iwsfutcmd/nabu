@@ -27,7 +27,7 @@ from nabu.compiler.script import latin_orthographies
 from nabu.drills.rbnf import icu_version
 from nabu.formkey import form_key
 from nabu.items import Content, iter_items, lexicon_json, unit_json
-from nabu.paths import I18N_GENERATED, PROFILES
+from nabu.paths import CHARACTERS, I18N_GENERATED, KEYBOARDS
 from nabu.schema.models import (
     BundleAudio,
     BundleManifest,
@@ -162,16 +162,16 @@ def _profile_files(profile: OrthographyProfile) -> list[tuple[str, str, str]]:
             getattr(match.scriptMismatch, "table", None),
         ):
             if table is not None:
-                out.append(("table", table, str(PROFILES / "tables" / f"{table}.json")))
+                out.append(("table", table, str(CHARACTERS / f"{table}.json")))
         layout = getattr(match.typo, "layout", None)
         if layout is not None:
             kid = layout.removeprefix("cldr-kbd:").lower()
-            out.append(("keyboard", kid, str(PROFILES / "keyboards" / f"{kid}.yaml")))
+            out.append(("keyboard", kid, str(KEYBOARDS / f"{kid}.yaml")))
     keyboard = getattr(profile.input, "keyboard", None)
     if keyboard is not None:
         kid = str(getattr(keyboard, "root", keyboard)).removeprefix("cldr-kbd:").lower()
         if not any(role == "keyboard" and ident == kid for role, ident, _ in out):
-            out.append(("keyboard", kid, str(PROFILES / "keyboards" / f"{kid}.yaml")))
+            out.append(("keyboard", kid, str(KEYBOARDS / f"{kid}.yaml")))
     return out
 
 

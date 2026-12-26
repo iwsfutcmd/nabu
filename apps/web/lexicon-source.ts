@@ -1,7 +1,7 @@
 /**
  * The lexicon's own files for the Data page's Lexicon and Language views and the rules explorer (debug
  * mode): each course's lexicon, packages/katantra/languages/<lang>/lexemes.yaml and language.yaml (the course.yaml's
- * `lexicon:` names the language), and the profiles of the course's orthographies (profiles/<id>.yaml,
+ * `lexicon:` names the language), and the profiles of the course's orthographies (Katantra's half and Nabu's, joined,
  * their `spell` statements with them: a bundle's profiles have none), parsed to JSON with nothing
  * dropped or reshaped, at lexicon-source/<course>.json. The app's bundles carry only what lessons need;
  * this is what the lexicon stores. Never part of a bundle.
@@ -16,6 +16,7 @@ import type { ServerResponse } from "node:http";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { Connect, Plugin } from "vite";
+import { hasProfile, profileIds, readProfile } from "@nabu/core/read-profile";
 import { parse } from "yaml";
 
 const ROOT = resolve(import.meta.dirname, "../..");
@@ -56,10 +57,7 @@ const profilesOf = (course: string, root: string): Readonly<Record<string, unkno
   const listed = courseFile(course, root)?.orthographies;
   const ids = Array.isArray(listed) ? listed.filter((o): o is string => typeof o === "string" && ORTHOGRAPHY.test(o)) : [];
   return Object.fromEntries(
-    ids.flatMap((id) => {
-      const file = join(root, "profiles", `${id.replace("/", ".")}.yaml`);
-      return existsSync(file) ? [[id, parse(readFileSync(file, "utf8")) as unknown]] : [];
-    }),
+    ids.filter((id) => hasProfile(id, root)).map((id) => [id, readProfile(id, root)]),
   );
 };
 
@@ -88,21 +86,19 @@ export const lexiconsWithoutCourse = (root: string = ROOT): readonly string[] =>
 };
 
 /** The support orthography a lexicon without a course is glossed in: its profile travels with the lexicon's. */
-const SUPPORT = "en-Latn.standard.yaml";
+const SUPPORT = "en-Latn/standard";
 
 /**
  * A lexicon no course uses, as the rules explorer reads it: its files, the profiles of its language's
- * orthographies (profiles/<lang>-*.yaml) and the support orthography's.
+ * orthographies and the support orthography's.
  */
 export const standaloneSourceOf = (lexicon: string, root: string = ROOT): LexiconSourceFile | undefined => {
   if (!lexiconsWithoutCourse(root).includes(lexicon)) return undefined;
   const read = (path: string): unknown => parse(readFileSync(path, "utf8")) as unknown;
   const profiles = Object.fromEntries(
-    readdirSync(join(root, "profiles"))
-      .filter((f) => f.startsWith(`${lexicon}-`) || f === SUPPORT)
-      .filter((f) => f.endsWith(".yaml"))
-      .sort()
-      .map((f) => [f.replace(/\.yaml$/u, "").replace(".", "/"), read(join(root, "profiles", f))]),
+    profileIds(root)
+      .filter((id) => id.startsWith(`${lexicon}-`) || id === SUPPORT)
+      .map((id) => [id, readProfile(id, root)]),
   );
   return { course: lexicon, lexicon, lexemes: read(join(root, LANGUAGES, lexicon, "lexemes.yaml")), language: read(join(root, LANGUAGES, lexicon, "language.yaml")), profiles };
 };

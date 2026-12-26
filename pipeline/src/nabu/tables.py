@@ -1,4 +1,4 @@
-"""Generates the data tables orthography profiles refer to (profiles/tables/*.json).
+"""Generates the data tables orthography profiles refer to (packages/katantra/characters/*.json).
 
 Sources are pinned. Each table records its source and SPDX license
 (schemas/data-table.schema.json). Run with `uv run nabu tables`; the output is checked in.
@@ -14,8 +14,8 @@ from collections.abc import Iterable
 from pathlib import Path
 from typing import Any
 
-from nabu import yamlio
-from nabu.paths import I18N_GENERATED, PROFILES
+from nabu.paths import I18N_GENERATED
+from nabu.profiles import read_profile
 
 UNICODE_VERSION = "16.0.0"  # matches CLDR 49 (packages/i18n/src/generated/cldr-meta.json)
 UNIHAN_URL = f"https://www.unicode.org/Public/{UNICODE_VERSION}/ucd/Unihan.zip"
@@ -82,7 +82,7 @@ def hk_extras() -> set[str]:
     """The yue profile's `exemplarsExtra`: characters HK Cantonese writes that CLDR does not list
     (REVIEW there)."""
 
-    profile = yamlio.load((PROFILES / "yue-Hant-HK.standard.yaml").read_text(encoding="utf-8"))
+    profile = read_profile("yue-Hant-HK/standard")
     return set("".join(profile.get("exemplarsExtra") or []))
 
 

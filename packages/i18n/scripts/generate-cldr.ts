@@ -99,11 +99,8 @@ const written = new Set([
   ...readCldr<{ availableLocales: { full: string[] } }>("cldr-core", "availableLocales.json").availableLocales.full.map(languageOf),
   ...readdirSync(join(REPO, "profiles"))
     .filter((f) => f.endsWith(".yaml"))
-    .map((f) => {
-      const lang = /^lang:\s*["']?([A-Za-z0-9-]+)/mu.exec(readFileSync(join(REPO, "profiles", f), "utf8"))?.[1];
-      if (lang === undefined) throw new Error(`profiles/${f} names no lang`);
-      return languageOf(lang);
-    }),
+    // A profile's file is named by its orthography, whose id begins with its language's tag.
+    .map(languageOf),
   ...readdirSync(join(PKG, "messages"))
     .filter((f) => f.endsWith(".json"))
     .map((f) => languageOf(f.slice(0, -".json".length))),

@@ -5,12 +5,13 @@
  */
 import { readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import type { GlossLabels, LanguageDeclaration, OrthographyProfile, TaggedText } from "@nabu/schema";
+import type { GlossLabels, LanguageDeclaration, TaggedText } from "@nabu/schema";
 import { describe, expect, it } from "vitest";
 import { parse } from "yaml";
 import { labelParts, leipzigLine } from "../src/lesson/index.ts";
 import { compileSpeller, glossLabel, segmentSpelling, type Speller } from "../src/lexicon/index.ts";
 import { loadCourse } from "./learner-fixtures.ts";
+import { readProfile } from "../scripts/read-profile.ts";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
 const read = <T>(path: string): T => parse(readFileSync(join(ROOT, path), "utf8")) as T;
@@ -104,7 +105,7 @@ describe("segmentSpelling (ADR 0164)", () => {
   const speller = (lang: string, profile: string, layer?: string): Speller => {
     const notation = read<LanguageDeclaration>(`packages/katantra/languages/${lang}/language.yaml`).notation;
     if (notation === undefined) throw new Error(`${lang} declares no notation`);
-    const made = compileSpeller(read<OrthographyProfile>(`profiles/${profile}.yaml`), notation, layer);
+    const made = compileSpeller(readProfile(profile.replace(".", "/")), notation, layer);
     if (!made.ok) throw new Error(made.error.join("; "));
     return made.value;
   };

@@ -10,6 +10,7 @@ import { describe, expect, it } from "vitest";
 import { parse } from "yaml";
 import { decodeExplore, encodeExplore, explore, EXPLORE_DEFAULTS, addable, arrange, atCell, attachable, explorerParadigm, fitCell, opening, rulesExplorer, waysOf, type ExploreRequest, type LexiconSource, type RulesExplorer } from "../src/lesson/index.ts";
 import { loadCourse } from "./learner-fixtures.ts";
+import { readProfile } from "../scripts/read-profile.ts";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
 const yaml = (path: string): unknown => parse(readFileSync(join(ROOT, path), "utf8")) as unknown;
@@ -19,7 +20,7 @@ const sourceOf = (lang: string, orthographies: readonly string[]): LexiconSource
   ({
     lexemes: yaml(`packages/katantra/languages/${lang}/lexemes.yaml`),
     language: yaml(`packages/katantra/languages/${lang}/language.yaml`),
-    profiles: Object.fromEntries(orthographies.map((o) => [o, yaml(`profiles/${o.replace("/", ".")}.yaml`)])),
+    profiles: Object.fromEntries(orthographies.map((o) => [o, readProfile(o)])),
   }) as LexiconSource;
 
 /** Each explorer built once a file: no test changes what it is given (every field is readonly). */

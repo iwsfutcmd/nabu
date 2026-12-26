@@ -1,5 +1,5 @@
 # mr phrases: agreement across words (generated)
-Written by packages/core/scripts/mr-phrases.ts from packages/katantra/languages/mr and profiles/mr-Deva.standard.yaml: never by hand.
+Written by packages/core/scripts/mr-phrases.ts from packages/katantra/languages/mr: never by hand.
 Merging across words: each phrase is its words joined by their relations (a token's `head` and `rel`). One merge: a word
 merges onto its head's phrase as a lexeme merges onto its word, by its part of speech's `on` in language.yaml's
 `phrase`. A subject in the direct case (`nsubj`) stands before its verb and marks its person and number there; a noun

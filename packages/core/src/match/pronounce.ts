@@ -7,7 +7,7 @@
  *   or not.
  * - **a reading** (`gradeReading`): an ideographic word's romanization (Jyutping), syllable by
  *   syllable, spaces optional and case ignored, in a scheme whose data gives a syllable's shape
- *   (profiles/schemes, ADR 0109).
+ *   (packages/katantra/schemes, ADR 0109).
  *
  * Both are all or nothing: a word's pronunciation is right or it is not. `off` lists what was
  * wrong (letters by grapheme index, or syllables), for feedback.

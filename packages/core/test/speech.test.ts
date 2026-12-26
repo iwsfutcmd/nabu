@@ -30,7 +30,7 @@ import {
 } from "../src/speech/index.ts";
 import { loadCourse } from "./learner-fixtures.ts";
 
-/** Cantonese in Jyutping: the tone system of the jyutping scheme's data (profiles/schemes, ADR 0109). */
+/** Cantonese in Jyutping: the tone system of the jyutping scheme's data (packages/katantra/schemes, ADR 0109). */
 const CANTONESE = TONE_SYSTEMS["jyutping"] as ToneSystem;
 
 const RATE = 16_000;

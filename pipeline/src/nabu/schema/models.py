@@ -458,6 +458,46 @@ class BundleClip(BaseModel):
     ] = None
 
 
+type GroupItem = Annotated[str, Field(min_length=1)]
+
+
+type Group = Annotated[list[GroupItem], Field(min_length=2)]
+
+
+type ReadingsAdditionalPropertyItem = Annotated[str, Field(min_length=1)]
+
+
+type ReadingsAdditionalProperty = Annotated[
+    list[ReadingsAdditionalPropertyItem], Field(min_length=1)
+]
+
+
+class DataTable(BaseModel):
+    """
+    A table about characters, generated from a published source whose licence it keeps (characters/<id>.json): variant forms, readings, or the characters one script variety alone uses.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    id: Annotated[str, Field(pattern="^[a-z0-9]+(-[a-z0-9]+)*$")]
+    kind: Literal["variants", "readings", "charset"]
+    source: Annotated[
+        str, Field(description="Where the data came from, with version or commit.", min_length=1)
+    ]
+    license: Annotated[str, Field(description="SPDX identifier of the source data.", min_length=1)]
+    groups: Annotated[
+        list[Group] | None,
+        Field(description="variants: each group is a set of mutually acceptable forms."),
+    ] = None
+    readings: Annotated[
+        dict[str, ReadingsAdditionalProperty] | None,
+        Field(description="readings: character → its readings in a reading scheme."),
+    ] = None
+    chars: Annotated[str | None, Field(description="charset: the characters, concatenated.")] = None
+
+
 type LangTag = Annotated[
     str,
     Field(
@@ -1375,7 +1415,7 @@ type PromptTag = Annotated[
 ]
 
 
-type ReadingsAdditionalProperty = Annotated[str, Field(min_length=1)]
+type ReadingsAdditionalProperty1 = Annotated[str, Field(min_length=1)]
 
 
 type Variant = Annotated[str, Field(min_length=1)]
@@ -1587,46 +1627,6 @@ class StoryChoiceSource(BaseModel):
     answer: Annotated[int, Field(description="Index of the right option.", ge=0)]
 
 
-type GroupItem = Annotated[str, Field(min_length=1)]
-
-
-type Group = Annotated[list[GroupItem], Field(min_length=2)]
-
-
-type ReadingsAdditionalProperty1Item = Annotated[str, Field(min_length=1)]
-
-
-type ReadingsAdditionalProperty1 = Annotated[
-    list[ReadingsAdditionalProperty1Item], Field(min_length=1)
-]
-
-
-class DataTable(BaseModel):
-    """
-    A generated lookup table an orthography profile refers to by id (profiles/tables/<id>.json): orthographic variant groups, character readings for the IME-homophone typo model, or a character set for script-mismatch detection.
-    """
-
-    model_config = ConfigDict(
-        extra="forbid",
-        frozen=True,
-    )
-    id: Annotated[str, Field(pattern="^[a-z0-9]+(-[a-z0-9]+)*$")]
-    kind: Literal["variants", "readings", "charset"]
-    source: Annotated[
-        str, Field(description="Where the data came from, with version or commit.", min_length=1)
-    ]
-    license: Annotated[str, Field(description="SPDX identifier of the source data.", min_length=1)]
-    groups: Annotated[
-        list[Group] | None,
-        Field(description="variants: each group is a set of mutually acceptable forms."),
-    ] = None
-    readings: Annotated[
-        dict[str, ReadingsAdditionalProperty1] | None,
-        Field(description="readings: character → readings in the profile's scheme."),
-    ] = None
-    chars: Annotated[str | None, Field(description="charset: the characters, concatenated.")] = None
-
-
 type OrderItem = Annotated[str, Field(pattern="^[A-Z][A-Za-z0-9]*$")]
 
 
@@ -1674,7 +1674,7 @@ class ShiftItem(BaseModel):
 
 class KeyboardLayout(BaseModel):
     """
-    Key geometry for the keyboard typo model (gameplan §8.4): which keys are physically adjacent. Rows are listed top to bottom, keys left to right in the base layer; row offsets give the stagger in key widths.
+    Where a layout's keys are, so that a slip onto a neighbouring key can be told. Rows are listed top to bottom, keys left to right in the base layer; a row's offset is its stagger, in key widths.
     """
 
     model_config = ConfigDict(
@@ -1690,8 +1690,7 @@ class KeyboardLayout(BaseModel):
     shift: Annotated[
         list[ShiftItem] | None,
         Field(
-            description="Shift layer for touch keyboards (gameplan §6.7), row for row and key for key with `rows`. The typo model uses only the base layer.",
-            min_length=1,
+            description="The shift layer, row for row and key for key with `rows`.", min_length=1
         ),
     ] = None
 
@@ -3204,9 +3203,6 @@ type Quirk = Annotated[str, Field(pattern="^(lexeme|rule|spell|reading):[^|]+\\|
 type SpelledItem = Annotated[str, Field(min_length=1)]
 
 
-type ReadingsAdditionalProperty2 = Annotated[str, Field(min_length=1)]
-
-
 class FunctionHead(BaseModel):
     """
     A function head's signature (ADR 0145): what it takes, what it makes, which features it sets.
@@ -3428,7 +3424,7 @@ class Allomorph(BaseModel):
         ),
     ] = None
     readings: Annotated[
-        dict[SchemeId, ReadingsAdditionalProperty2] | None,
+        dict[SchemeId, ReadingsAdditionalProperty1] | None,
         Field(
             description="Its reading in a scheme, pinned (ADR 0117) until the projection gives it."
         ),
@@ -3488,121 +3484,11 @@ type Letter1 = Annotated[str, Field(min_length=1)]
 type ShapesAdditionalProperty = Annotated[str, Field(min_length=1)]
 
 
-class NeverItem(BaseModel):
-    model_config = ConfigDict(
-        extra="forbid",
-        frozen=True,
-    )
-    word: Annotated[str, Field(min_length=1)]
-    next: Annotated[str, Field(min_length=1)]
-
-
-class BesideWord(BaseModel):
-    """
-    What stands before the word (`previous`) or after it (`next`) in its sentence, a word with no mark between or not. Every key given must hold; a key other than `word` holds only of a word.
-    """
-
-    model_config = ConfigDict(
-        extra="forbid",
-        frozen=True,
-    )
-    word: Annotated[
-        bool | None,
-        Field(
-            description="true: a word stands there with no mark between; false: a mark, or the sentence's start or end."
-        ),
-    ] = None
-    enclitic: Annotated[
-        bool | None, Field(description="Whether that word is enclitic (the lexicon's `enclitic`).")
-    ] = None
-    matches: Annotated[
-        str | None,
-        Field(
-            description="A regular expression that word's spelling (its own, before the sentence chooses its variations) matches: searched, both decomposed (NFD).",
-            min_length=1,
-        ),
-    ] = None
-
-
-class PunctuationWriting(BaseModel):
-    model_config = ConfigDict(
-        extra="forbid",
-        frozen=True,
-    )
-    marks: Annotated[
-        str,
-        Field(
-            description="The spec's marks this entry writes, each one character (`.?!`).",
-            min_length=1,
-        ),
-    ]
-    after: Annotated[
-        str | None,
-        Field(
-            description="Only after a word that ends in one of these characters (a join written after it left out).",
-            min_length=1,
-        ),
-    ] = None
-    write: Annotated[
-        str,
-        Field(
-            description="What the orthography writes for the mark: empty where it writes nothing (the word before pauses of itself)."
-        ),
-    ]
-    join: Annotated[
-        str | None,
-        Field(
-            description="Where the mark is written as nothing and a word follows: what is written at the end of the word before it.",
-            min_length=1,
-        ),
-    ] = None
-
-
-class WordJoin(BaseModel):
-    model_config = ConfigDict(
-        extra="forbid",
-        frozen=True,
-    )
-    before: Annotated[
-        str,
-        Field(
-            description="A regular expression the word before must match (searched: anchor it with $).",
-            min_length=1,
-        ),
-    ]
-    after: Annotated[
-        str,
-        Field(
-            description="A regular expression the next word must match (searched: anchor it with ^).",
-            min_length=1,
-        ),
-    ]
-    insert: Annotated[
-        str, Field(description="What is written at the end of the word before.", min_length=1)
-    ]
-    bound: Annotated[
-        bool | None,
-        Field(
-            description="The insert binds the two words into one written unit: no word mark or space follows it (hbo's maqaf). Default false: the word mark follows it (jv's ZWNJ)."
-        ),
-    ] = None
-
-
 type Policy = Annotated[
     Literal["ignore", "accept", "accept-with-note", "partial-credit", "reject-with-note", "reject"],
     Field(
         description="What the grader does when an answer differs from the accept set only in this respect.",
         title="Policy",
-    ),
-]
-
-
-type UnicodeSetPattern = Annotated[
-    str,
-    Field(
-        description="A UnicodeSet in UTS #35 syntax, e.g. [\\u064B-\\u0652\\u0670].",
-        pattern="^\\[.*\\]$",
-        title="UnicodeSetPattern",
     ),
 ]
 
@@ -3650,18 +3536,6 @@ class FoldCompatStep(BaseModel):
 
 
 type Width = Annotated[Literal["half", "full"], Field(title="Width")]
-
-
-class MapStep(BaseModel):
-    """
-    Literal string replacements, longest key first.
-    """
-
-    model_config = ConfigDict(
-        extra="forbid",
-        frozen=True,
-    )
-    map: Annotated[dict[str, str], Field(min_length=1)]
 
 
 type RemoveItem = Annotated[str, Field(min_length=1)]
@@ -3722,183 +3596,6 @@ class WhitespaceStep(BaseModel):
     whitespace: Literal["collapse", "remove", "keep"]
 
 
-type Prefix = Annotated[str, Field(min_length=1)]
-
-
-class Detach(BaseModel):
-    model_config = ConfigDict(
-        extra="forbid",
-        frozen=True,
-    )
-    prefixes: Annotated[list[Prefix], Field(min_length=1)]
-    minRest: Annotated[int, Field(ge=1)] = 2
-
-
-class DetachStep(BaseModel):
-    """
-    Splits a prefix written onto the next word off from it, so the attached and the separate spellings compare alike (Arabizi elshay = el shay). A word that starts with one of the prefixes, ignoring case and by whole graphemes, and has at least minRest more graphemes, gets a space after the prefix.
-    """
-
-    model_config = ConfigDict(
-        extra="forbid",
-        frozen=True,
-    )
-    detach: Detach
-
-
-class Split(BaseModel):
-    model_config = ConfigDict(
-        extra="forbid",
-        frozen=True,
-    )
-    after: Annotated[
-        str,
-        Field(
-            description="The characters that end a unit, each one code point (Jyutping: 123456).",
-            min_length=1,
-        ),
-    ]
-
-
-class SplitStep(BaseModel):
-    """
-    Puts a space after any of the `after` characters when a letter follows it, so joined and spaced spellings compare alike: Jyutping's tone numbers end its syllables, so hok6saang1 = hok6 saang1 (ADR 0126).
-    """
-
-    model_config = ConfigDict(
-        extra="forbid",
-        frozen=True,
-    )
-    split: Split
-
-
-type FirstItem = Annotated[str, Field(min_length=1)]
-
-
-class ToneNumbers(BaseModel):
-    model_config = ConfigDict(
-        extra="forbid",
-        frozen=True,
-    )
-    marks: Annotated[
-        dict[Annotated[str, StringConstraints(pattern=r"^[0-9]$")], str],
-        Field(
-            description="Each tone number and the combining mark it stands for (\\u0301 for 2), or an empty string where the tone has none.",
-            min_length=1,
-        ),
-    ]
-    vowels: Annotated[
-        str,
-        Field(
-            description="The letters that may carry a tone's mark, each a grapheme: aeiouü.",
-            min_length=1,
-        ),
-    ]
-    first: Annotated[
-        list[FirstItem],
-        Field(
-            description="Where the mark goes before the last vowel: the first of these the syllable has, its first letter (a, e, ou)."
-        ),
-    ]
-
-
-class ToneNumbersStep(BaseModel):
-    """
-    Syllables typed with a tone number after them, written with that tone's mark (ADR 0138): Pinyin typed as xue2 compares as xué. A syllable is the run of letters before the number. Its mark goes on the first letter of the first of `first` the syllable has (a, e, ou: hao3 is hǎo, dou1 is dōu), else on its last letter of `vowels` (liu2 is liú, gui4 is guì); letters compare ignoring case. A number whose mark is empty (the neutral tone) is dropped; a number with no mark, or a syllable with nowhere to put it, is left as it is.
-    """
-
-    model_config = ConfigDict(
-        extra="forbid",
-        frozen=True,
-    )
-    toneNumbers: ToneNumbers
-
-
-type WordsAdditionalProperty = Annotated[str, Field(min_length=1)]
-
-
-class Cartouche(BaseModel):
-    """
-    The marks that open and close a name written with the logographs' first letters.
-    """
-
-    model_config = ConfigDict(
-        extra="forbid",
-        frozen=True,
-    )
-    open: Annotated[str, Field(min_length=1)]
-    close: Annotated[str, Field(min_length=1)]
-
-
-class Logographs(BaseModel):
-    model_config = ConfigDict(
-        extra="forbid",
-        frozen=True,
-    )
-    words: Annotated[
-        dict[str, WordsAdditionalProperty],
-        Field(
-            description="Each word, as it is typed, and the logograph that writes it.", min_length=1
-        ),
-    ]
-    cartouche: Annotated[
-        Cartouche | None,
-        Field(
-            description="The marks that open and close a name written with the logographs' first letters."
-        ),
-    ] = None
-
-
-class LogographsStep(BaseModel):
-    """
-    Words typed in a script that spells them, written as this orthography's logographs (ADR 0086): a learner can type sitelen pona as sitelen Lasina, toki for U+F196C. Each whole word (a run of letters and marks) that is a key, ignoring case, becomes its value. With `cartouche`, a name written inside one reads as the letters its logographs begin with (open, sona, olin, nasin, jan, a, close is sonja), the marks dropped, so a name typed in Latin letters compares alike. Names are read before words, so a name that spells a word (kili) becomes that word's logograph on both sides.
-    """
-
-    model_config = ConfigDict(
-        extra="forbid",
-        frozen=True,
-    )
-    logographs: Logographs
-
-
-class OptionalBeforeItem(BaseModel):
-    model_config = ConfigDict(
-        extra="forbid",
-        frozen=True,
-    )
-    marks: Annotated[UnicodeSetPattern, Field(description="The marks, of the set.")]
-    letters: Annotated[
-        UnicodeSetPattern,
-        Field(
-            description="The letters before which they may be written or not: whole letters, as NFC writes them (a plain alif, never one carrying a hamza)."
-        ),
-    ]
-    bare: Annotated[
-        bool | None,
-        Field(
-            description="Only where that letter, in the expected word, carries no mark of the set: a ya or waw that writes a long vowel. One with a mark of its own (مِيِّة, هُوّ) is a consonant, and the vowel before it counts."
-        ),
-    ] = None
-    unless: Annotated[
-        UnicodeSetPattern | None,
-        Field(
-            description="Marks of the set on the letter itself, in the expected word, that keep the marks counting: a sukun says the letter after begins a syllable, so it is a consonant (فاضْيين: fāḍyīn, never fāḍiyīn)."
-        ),
-    ] = None
-
-
-class OptionalOnItem(BaseModel):
-    model_config = ConfigDict(
-        extra="forbid",
-        frozen=True,
-    )
-    marks: Annotated[UnicodeSetPattern, Field(description="The marks, of the set.")]
-    letters: Annotated[
-        UnicodeSetPattern,
-        Field(description="The letters that already say them: whole letters, as NFC writes them."),
-    ]
-
-
 class Case(BaseModel):
     model_config = ConfigDict(
         extra="forbid",
@@ -3911,31 +3608,6 @@ type Form = Annotated[str, Field(min_length=1, pattern="^[^{}\\s]+$")]
 
 
 type Form1 = Annotated[str, Field(min_length=1, pattern="^(?:[^{}\\s]+|[^{}\\s]*\\{next\\})$")]
-
-
-class Assimilates(BaseModel):
-    """
-    Its forms before a word that begins with a letter of `before` (Arabizi's sun letters), beside `forms`: in each, {next} (only at its end) is that letter written again (e{next}: essalame, es salame).
-    """
-
-    model_config = ConfigDict(
-        extra="forbid",
-        frozen=True,
-    )
-    before: Annotated[
-        UnicodeSetPattern, Field(description="The letters; {sh} for one written with two.")
-    ]
-    forms: Annotated[list[Form1], Field(min_length=1)]
-
-
-type NoteId = Annotated[
-    str,
-    Field(
-        description="Key of a feedback note in the MF2 catalogs (feedback.note.<id>).",
-        pattern="^[a-z][a-z0-9-]*$",
-        title="NoteId",
-    ),
-]
 
 
 type KeyboardRef = Annotated[
@@ -4084,56 +3756,10 @@ class Transliteration(BaseModel):
     via: Annotated[str, Field(pattern="^[a-z0-9-]+(:[A-Za-z0-9_/-]+)?$")]
 
 
-class ScriptTrack(BaseModel):
-    """
-    What an alphabet track teaching this orthography asks its letters and words as (ADR 0088, 0124, 0133): their reading in `reading`, written in that scheme's `latin` for a learner who cannot read the script yet. A word's is its lexeme's pinned reading (ADR 0117), the one its word card and clip take, through the scheme's `latin` plug-in where the scheme's own text is not Latin (Attic: χώρᾱ is chōrā); a letter, which has no reading, is the plug-in's rendering of the letter, or where the scheme has none (an abjad's letter stands for several sounds), its grapheme KC's own form in the scheme's `latin` orthography.
-    """
-
-    model_config = ConfigDict(
-        extra="forbid",
-        frozen=True,
-    )
-    reading: Annotated[
-        SchemeId,
-        Field(
-            description="The reading scheme the track asks (attic, schluessel): one the orthography's words pin, with a `latin` orthography."
-        ),
-    ]
-    marks: Annotated[
-        UnicodeSetPattern | None,
-        Field(
-            description="Signs the track reads as marks on a letter beside the profile's `match.marks`, where grading must not take them for marks: an abugida's vowel signs, virama and anusvara (mr: क का कि …, a grapheme whose first form carries one is that sign). A cluster that holds several letters once they are taken away (a conjunct, त्र) is each of them. Read only by the compiler's alphabet track."
-        ),
-    ] = None
-    subjoins: Annotated[
-        UnicodeSetPattern | None,
-        Field(
-            description="Marks after which the next letter is written in a form of its own (ADR 0174: Javanese's pangkon before a pasangan, ꦩ꧀ꦧ mb; Khmer's coeng). The track reads that letter with the mark before it as a letter of its own (꧀ꦧ, never ꦧ), so a word that has it needs it taught; the mark is no mark of the word there. A grapheme whose first form is a letter and the subjoined letter it carries (ꦏ꧀ꦧ) is that subjoined letter: its first letter only carries it, as ꦏ carries a vowel sign. Each is one of `marks` too. Read only by the compiler's alphabet track."
-        ),
-    ] = None
-
-
-class Equivalence(BaseModel):
-    model_config = ConfigDict(
-        extra="forbid",
-        frozen=True,
-    )
-    id: Annotated[str, Field(pattern="^[a-z][a-z0-9-]*$")]
-    map: Annotated[
-        dict[str, str],
-        Field(
-            description="Literal replacements, longest key first, applied to both sides.",
-            min_length=1,
-        ),
-    ]
-    policy: Policy
-    note: NoteId | None = None
-
-
 type TableRef = Annotated[
     str,
     Field(
-        description="Id of a data table in profiles/tables/<id>.json (schemas/data-table.schema.json).",
+        description="Id of a table of characters: Katantra's characters/<id>.json.",
         pattern="^[a-z0-9]+(-[a-z0-9]+)*$",
         title="TableRef",
     ),
@@ -4146,6 +3772,138 @@ type Members = Annotated[
 
 
 type AfterItem = Annotated[str, Field(min_length=1)]
+
+
+class Case1(BaseModel):
+    """
+    Whether the script has case, and the locale whose rules fold it (Turkish and Azerbaijani have their own i).
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    locale: LangTag
+
+
+class NeverItem(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    word: Annotated[str, Field(min_length=1)]
+    next: Annotated[str, Field(min_length=1)]
+
+
+class BesideWord(BaseModel):
+    """
+    What stands before the word (`previous`) or after it (`next`) in its sentence, a word with no mark between or not. Every key given must hold; a key other than `word` holds only of a word.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    word: Annotated[
+        bool | None,
+        Field(
+            description="true: a word stands there with no mark between; false: a mark, or the sentence's start or end."
+        ),
+    ] = None
+    enclitic: Annotated[
+        bool | None, Field(description="Whether that word is enclitic (the lexicon's `enclitic`).")
+    ] = None
+    matches: Annotated[
+        str | None,
+        Field(
+            description="A regular expression that word's spelling (its own, before the sentence chooses its variations) matches: searched, both decomposed (NFD).",
+            min_length=1,
+        ),
+    ] = None
+
+
+class PunctuationWriting(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    marks: Annotated[
+        str,
+        Field(
+            description="The spec's marks this entry writes, each one character (`.?!`).",
+            min_length=1,
+        ),
+    ]
+    after: Annotated[
+        str | None,
+        Field(
+            description="Only after a word that ends in one of these characters (a join written after it left out).",
+            min_length=1,
+        ),
+    ] = None
+    write: Annotated[
+        str,
+        Field(
+            description="What the orthography writes for the mark: empty where it writes nothing (the word before pauses of itself)."
+        ),
+    ]
+    join: Annotated[
+        str | None,
+        Field(
+            description="Where the mark is written as nothing and a word follows: what is written at the end of the word before it.",
+            min_length=1,
+        ),
+    ] = None
+
+
+class WordJoin(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    before: Annotated[
+        str,
+        Field(
+            description="A regular expression the word before must match (searched: anchor it with $).",
+            min_length=1,
+        ),
+    ]
+    after: Annotated[
+        str,
+        Field(
+            description="A regular expression the next word must match (searched: anchor it with ^).",
+            min_length=1,
+        ),
+    ]
+    insert: Annotated[
+        str, Field(description="What is written at the end of the word before.", min_length=1)
+    ]
+    bound: Annotated[
+        bool | None,
+        Field(
+            description="The insert binds the two words into one written unit: no word mark or space follows it (hbo's maqaf). Default false: the word mark follows it (jv's ZWNJ)."
+        ),
+    ] = None
+
+
+type UnicodeSetPattern = Annotated[
+    str,
+    Field(
+        description="A UnicodeSet in UTS #35 syntax, e.g. [\\u064B-\\u0652\\u0670].",
+        pattern="^\\[.*\\]$",
+        title="UnicodeSetPattern",
+    ),
+]
+
+
+type NoteId = Annotated[
+    str,
+    Field(
+        description="Key of a feedback note in the MF2 catalogs (feedback.note.<id>).",
+        pattern="^[a-z][a-z0-9-]*$",
+        title="NoteId",
+    ),
+]
 
 
 type RareItem = Annotated[str, Field(min_length=1)]
@@ -4345,6 +4103,315 @@ class FormCondition(BaseModel):
     ] = None
 
 
+type LetterMap = Annotated[dict[str, str], Field(min_length=1)]
+
+
+type Prefix = Annotated[str, Field(min_length=1)]
+
+
+class DetachedPrefixes(BaseModel):
+    """
+    Splits a prefix written onto the next word off from it, so the attached and the separate spellings compare alike (Arabizi elshay = el shay). A word that starts with one of the prefixes, ignoring case and by whole graphemes, and has at least minRest more graphemes, gets a space after the prefix.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    prefixes: Annotated[list[Prefix], Field(min_length=1)]
+    minRest: Annotated[int, Field(ge=1)] = 2
+
+
+class UnitEnds(BaseModel):
+    """
+    Puts a space after any of the `after` characters when a letter follows it, so joined and spaced spellings compare alike: Jyutping's tone numbers end its syllables, so hok6saang1 = hok6 saang1 (ADR 0126).
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    after: Annotated[
+        str,
+        Field(
+            description="The characters that end a unit, each one code point (Jyutping: 123456).",
+            min_length=1,
+        ),
+    ]
+
+
+type FirstItem = Annotated[str, Field(min_length=1)]
+
+
+class ToneNumbers(BaseModel):
+    """
+    Syllables typed with a tone number after them, written with that tone's mark (ADR 0138): Pinyin typed as xue2 compares as xué. A syllable is the run of letters before the number. Its mark goes on the first letter of the first of `first` the syllable has (a, e, ou: hao3 is hǎo, dou1 is dōu), else on its last letter of `vowels` (liu2 is liú, gui4 is guì); letters compare ignoring case. A number whose mark is empty (the neutral tone) is dropped; a number with no mark, or a syllable with nowhere to put it, is left as it is.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    marks: Annotated[
+        dict[Annotated[str, StringConstraints(pattern=r"^[0-9]$")], str],
+        Field(
+            description="Each tone number and the combining mark it stands for (\\u0301 for 2), or an empty string where the tone has none.",
+            min_length=1,
+        ),
+    ]
+    vowels: Annotated[
+        str,
+        Field(
+            description="The letters that may carry a tone's mark, each a grapheme: aeiouü.",
+            min_length=1,
+        ),
+    ]
+    first: Annotated[
+        list[FirstItem],
+        Field(
+            description="Where the mark goes before the last vowel: the first of these the syllable has, its first letter (a, e, ou)."
+        ),
+    ]
+
+
+type WordsAdditionalProperty = Annotated[str, Field(min_length=1)]
+
+
+class Cartouche(BaseModel):
+    """
+    The marks that open and close a name written with the logographs' first letters.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    open: Annotated[str, Field(min_length=1)]
+    close: Annotated[str, Field(min_length=1)]
+
+
+class Logographs(BaseModel):
+    """
+    Words typed in a script that spells them, written as this orthography's logographs (ADR 0086): a learner can type sitelen pona as sitelen Lasina, toki for U+F196C. Each whole word (a run of letters and marks) that is a key, ignoring case, becomes its value. With `cartouche`, a name written inside one reads as the letters its logographs begin with (open, sona, olin, nasin, jan, a, close is sonja), the marks dropped, so a name typed in Latin letters compares alike. Names are read before words, so a name that spells a word (kili) becomes that word's logograph on both sides.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    words: Annotated[
+        dict[str, WordsAdditionalProperty],
+        Field(
+            description="Each word, as it is typed, and the logograph that writes it.", min_length=1
+        ),
+    ]
+    cartouche: Annotated[
+        Cartouche | None,
+        Field(
+            description="The marks that open and close a name written with the logographs' first letters."
+        ),
+    ] = None
+
+
+class SpellingVariant(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    id: Annotated[str, Field(pattern="^[a-z][a-z0-9-]*$")]
+    map: Annotated[
+        LetterMap, Field(description="Letters and what each stands for in the other spelling.")
+    ]
+
+
+class OptionalBefore(BaseModel):
+    """
+    Marks that may be left out on a letter, where one of `letters` follows it.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    marks: Annotated[UnicodeSetPattern, Field(description="The marks, of the set.")]
+    letters: Annotated[
+        UnicodeSetPattern,
+        Field(
+            description="The letters before which they may be written or not: whole letters, as NFC writes them (a plain alif, never one carrying a hamza)."
+        ),
+    ]
+    bare: Annotated[
+        bool | None,
+        Field(
+            description="Only where that letter, in the expected word, carries no mark of the set: a ya or waw that writes a long vowel. One with a mark of its own (مِيِّة, هُوّ) is a consonant, and the vowel before it counts."
+        ),
+    ] = None
+    unless: Annotated[
+        UnicodeSetPattern | None,
+        Field(
+            description="Marks of the set on the letter itself, in the expected word, that keep the marks counting: a sukun says the letter after begins a syllable, so it is a consonant (فاضْيين: fāḍyīn, never fāḍiyīn)."
+        ),
+    ] = None
+
+
+class OptionalOn(BaseModel):
+    """
+    Marks that may be left out on one of `letters`, which says them already.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    marks: Annotated[UnicodeSetPattern, Field(description="The marks, of the set.")]
+    letters: Annotated[
+        UnicodeSetPattern,
+        Field(description="The letters that already say them: whole letters, as NFC writes them."),
+    ]
+
+
+class WrittenMarks(BaseModel):
+    """
+    Marks written on letters that many texts leave out or that make no letter of their own: vowel points, accents. Where a sign does a letter's work, see `signs`.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    set: Annotated[UnicodeSetPattern, Field(description="The marks.")]
+    optional: Annotated[
+        UnicodeSetPattern | None,
+        Field(
+            description="Marks of the set that a text with all its marks may still write or leave out: sukun, where conventions differ."
+        ),
+    ] = None
+    optionalBefore: Annotated[
+        list[OptionalBefore] | None,
+        Field(
+            description="Marks that a text with all its marks may still leave out before some letters: the fatha before the alif that writes its long a (مَرْحَبا and مَرْحَبَا are the same word), the kasra before a bare ya.",
+            min_length=1,
+        ),
+    ] = None
+    optionalOn: Annotated[
+        list[OptionalOn] | None,
+        Field(
+            description="Marks that a text with all its marks may still leave out on some letters: the kasra under an alif with a hamza below (إِمّ and إمّ).",
+            min_length=1,
+        ),
+    ] = None
+    distinguishes: Annotated[
+        bool | None,
+        Field(
+            description="Whether the marks tell words apart: Spanish está and esta, sí and si, habló and hablo."
+        ),
+    ] = None
+    spelledIn: Annotated[
+        list[OrthographyId] | None,
+        Field(
+            description="Orthographies that write out the vowels these marks leave unwritten: Arabizi for Lebanese Arabic."
+        ),
+    ] = None
+
+
+type Form2 = Annotated[str, Field(min_length=1, pattern="^[^{}\\s]+$")]
+
+
+type Form3 = Annotated[str, Field(min_length=1, pattern="^(?:[^{}\\s]+|[^{}\\s]*\\{next\\})$")]
+
+
+class Assimilates1(BaseModel):
+    """
+    Its forms before a word that begins with a letter of `before` (Arabizi's sun letters), beside `forms`: in each, {next} (only at its end) is that letter written again (e{next}: essalame, es salame).
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    before: Annotated[
+        UnicodeSetPattern, Field(description="The letters; {sh} for one written with two.")
+    ]
+    forms: Annotated[list[Form3], Field(min_length=1)]
+
+
+class JoinedWord(BaseModel):
+    """
+    A joining word. Any of its forms, written apart or onto the word after it, stands for any other before the same word. No form is empty: the word left out is left out.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    id: Annotated[str, Field(pattern="^[a-z][a-z0-9-]*$")]
+    forms: Annotated[list[Form2], Field(description="Its forms before any word.", min_length=1)]
+    assimilates: Annotated[
+        Assimilates1 | None,
+        Field(
+            description="Its forms before a word that begins with a letter of `before` (Arabizi's sun letters), beside `forms`: in each, {next} (only at its end) is that letter written again (e{next}: essalame, es salame)."
+        ),
+    ] = None
+    minRest: Annotated[
+        int | None,
+        Field(
+            description="The word after it has at least this many graphemes (3 where none is stated), so elli is not el and li.",
+            ge=1,
+        ),
+    ] = None
+    notBefore: Annotated[
+        list[PartOfSpeech] | None,
+        Field(
+            description="Never before a word of one of these parts of speech: el bos, cut from elbos (I wear), is no article and noun.",
+            min_length=1,
+        ),
+    ] = None
+
+
+class ContrastSet(BaseModel):
+    """
+    A set of endings, prefixes (or whole words) one letter or two apart that mean different things.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    id: Annotated[str, Field(pattern="^[a-z][a-z0-9-]*$")]
+    members: Annotated[
+        list[str | Members],
+        Field(
+            description="The members, each a meaning. An empty spelling is the word with no such affix: the bare Lebanese imperfect (shteghel) beside b-shteghel, a masculine adjective beside its feminine.",
+            min_length=2,
+        ),
+    ]
+    at: Annotated[
+        Literal["end", "start"] | None,
+        Field(
+            description="Where the members stand: at the end of the word (endings, stacking like suffixes) or at its start (prefixes: Lebanese b-, bt-, mn- on verbs). Default end."
+        ),
+    ] = None
+    after: Annotated[
+        list[AfterItem] | None,
+        Field(
+            description="For prefixes: what may come before the member, a proclitic written onto the word (Arabic و 'and': وبشتغل)."
+        ),
+    ] = None
+    inflected: Annotated[
+        bool | None,
+        Field(
+            description="Only on words that are inflected: a noun's first letter is no prefix, a verb's is."
+        ),
+    ] = None
+    forms: Annotated[
+        list[FormCondition] | None,
+        Field(
+            description="Only on words in one of these forms, narrower than `inflected`: Biblical Hebrew's person prefixes are a verb's, never a noun's first letter, and its perfect endings a perfect's, never an infinitive's.",
+            min_length=1,
+        ),
+    ] = None
+
+
 class Bound(BaseModel):
     """
     How a reading marks a word bound to the next, where the text binds it with a mark of its own (the Tiberian reading's final hyphen where a maqaf follows, ADR 0135): a reading ends with `mark` exactly where the next token holds `before` (`reading.bound`). A bound word is compared and filled in apart from a free one: it can read otherwise (unstressed: saʿar- before a maqaf, sáʿar free).
@@ -4360,7 +4427,7 @@ class Bound(BaseModel):
 
 class Typed(BaseModel):
     """
-    A learner may type a reading in it (transcribe, ADR 0054). A typed answer is lowercased in `locale`, what may stand `between` syllables is dropped, and what is left must be syllables of this shape, end to end.
+    What a reading in it looks like when it is typed. Text is lowercased in `locale`, what may stand `between` syllables is dropped, and what is left is syllables of this shape, end to end.
     """
 
     model_config = ConfigDict(
@@ -5475,7 +5542,7 @@ class SourceToken(BaseModel):
     rel: Annotated[
         UdRelation | None, Field(description="Its Universal Dependencies relation to `head`.")
     ] = None
-    readings: dict[SchemeId, ReadingsAdditionalProperty] | None = None
+    readings: dict[SchemeId, ReadingsAdditionalProperty1] | None = None
     variants: list[Variant] | None = None
     tile: Annotated[
         int | None,
@@ -7002,7 +7069,7 @@ class LexemeForm(BaseModel):
         ),
     ] = None
     readings: Annotated[
-        dict[SchemeId, ReadingsAdditionalProperty2] | None,
+        dict[SchemeId, ReadingsAdditionalProperty1] | None,
         Field(
             description="Its reading in a scheme, pinned (ADR 0117) until the projection gives it."
         ),
@@ -7029,58 +7096,6 @@ class MessageCatalog(BaseModel):
     messages: dict[MessageKey, CatalogMessage]
 
 
-class BesideWriting(BaseModel):
-    """
-    Where a word takes a `beside` variation of its spelling. Every key given must hold.
-    """
-
-    model_config = ConfigDict(
-        extra="forbid",
-        frozen=True,
-    )
-    take: Annotated[
-        str,
-        Field(
-            description="The variation: a `beside` alternative's id.",
-            pattern="^[a-z0-9][a-z0-9-]*$",
-        ),
-    ]
-    enclitic: Annotated[
-        bool | None,
-        Field(
-            description="Whether the word itself is enclitic (the lexicon's `enclitic`, on its lexeme or the form it takes), and has taken no `orthotone` variation."
-        ),
-    ] = None
-    orthotone: Annotated[
-        bool | None,
-        Field(
-            description="Taking it, an enclitic word stands as a word of its own: neither it nor the words beside it read it as enclitic (grc ἔστι). Such an entry reads no word's `enclitic`."
-        ),
-    ] = None
-    optional: Annotated[
-        Literal[True] | None,
-        Field(
-            description="The word written without this variation is right too: a reverse set the gate builder writes takes the line so written as well (grc's elision: ἀλλὰ ἐγώ beside ἀλλ’ ἐγώ; the owner, 2026-12-20, #339)."
-        ),
-    ] = None
-    matches: Annotated[
-        str | None,
-        Field(
-            description="A regular expression the word's own spelling matches (searched; the word and the pattern both decomposed, NFD: a mark stands apart from its letter).",
-            min_length=1,
-        ),
-    ] = None
-    context: Annotated[
-        str | None,
-        Field(
-            description="The word's token carries this `context` (a course token's, or a gate spec word's `~context`): a sense that changes how the word is written beside its neighbours (grc's existential ἔστι, there is: CGCG 24.34 n. 1, 26.10; the owner, 2026-12-20, #339).",
-            pattern="^[a-z][a-z-]*$",
-        ),
-    ] = None
-    previous: BesideWord | None = None
-    next: BesideWord | None = None
-
-
 class FoldWidth(BaseModel):
     model_config = ConfigDict(
         extra="forbid",
@@ -7104,6 +7119,66 @@ class FoldWidthStep(BaseModel):
     fold_width: Annotated[FoldWidth, Field(alias="fold-width")]
 
 
+class MapStep(BaseModel):
+    """
+    Literal string replacements, longest key first.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    map: LetterMap
+
+
+class DetachStep(BaseModel):
+    """
+    Splits a prefix written onto the next word off from it (Arabizi elshay = el shay).
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    detach: DetachedPrefixes
+
+
+class SplitStep(BaseModel):
+    """
+    Puts a space where a unit ends, so joined and spaced spellings compare alike (hok6saang1 = hok6 saang1, ADR 0126).
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    split: UnitEnds
+
+
+class ToneNumbersStep(BaseModel):
+    """
+    Syllables typed with a tone number, written with that tone's mark (ADR 0138): xue2 compares as xué.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    toneNumbers: ToneNumbers
+
+
+class LogographsStep(BaseModel):
+    """
+    Words typed in a script that spells them, written as this orthography's logographs (ADR 0086).
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    logographs: Logographs
+
+
 class Marks1(BaseModel):
     model_config = ConfigDict(
         extra="forbid",
@@ -7119,14 +7194,14 @@ class Marks1(BaseModel):
         ),
     ] = None
     optionalBefore: Annotated[
-        list[OptionalBeforeItem] | None,
+        list[OptionalBefore] | None,
         Field(
             description="Marks a learner supplying a word's vowel marks (ADR 0054 as amended) may write or leave out on a letter, where the letter after it is one of `letters`: the fatha before the alif that writes its long a (مَرْحَبا and مَرْحَبَا are the same word), the kasra before a bare ya that writes its long i (فيلِم and فِيلِم). The same mark elsewhere counts as the others do.",
             min_length=1,
         ),
     ] = None
     optionalOn: Annotated[
-        list[OptionalOnItem] | None,
+        list[OptionalOn] | None,
         Field(
             description="Marks a learner supplying a word's vowel marks (ADR 0054 as amended) may write or leave out on one of `letters` itself, whose letter already says them: the kasra under an alif with a hamza below (إِمّ and إمّ: the hamza below says i). The same mark on any other letter counts.",
             min_length=1,
@@ -7226,6 +7301,21 @@ class Apostrophe(BaseModel):
     note: NoteId | None = None
 
 
+class Assimilates(BaseModel):
+    """
+    Its forms before a word that begins with a letter of `before` (Arabizi's sun letters), beside `forms`: in each, {next} (only at its end) is that letter written again (e{next}: essalame, es salame).
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    before: Annotated[
+        UnicodeSetPattern, Field(description="The letters; {sh} for one written with two.")
+    ]
+    forms: Annotated[list[Form1], Field(min_length=1)]
+
+
 class Join(BaseModel):
     """
     A joining word (`joins`). Where an accepted answer has one of its forms followed by a word W (written apart, or split off by a `detach` step), or a word that begins with one of its assimilated forms whose letter is written twice (essalame), an answer that writes any of its forms followed by a spelling that compares as W (the profile's equivalences, free correspondences or a slip; W's other-lexeme and other-form guards hold), as one word or two, is that answer: CORRECT_VARIANT with `note` where the forms differ, nothing more where only the space does. An answer's word is split only there, and never where it is a word the course writes of another lexeme. No form is empty: the word left out stays left out.
@@ -7284,6 +7374,49 @@ class Recognizer(BaseModel):
     fineTuned: FineTunedRecognizer | None = None
 
 
+class ScriptTrack(BaseModel):
+    """
+    What an alphabet track teaching this orthography asks its letters and words as (ADR 0088, 0124, 0133): their reading in `reading`, written in that scheme's `latin` for a learner who cannot read the script yet. A word's is its lexeme's pinned reading (ADR 0117), the one its word card and clip take, through the scheme's `latin` plug-in where the scheme's own text is not Latin (Attic: χώρᾱ is chōrā); a letter, which has no reading, is the plug-in's rendering of the letter, or where the scheme has none (an abjad's letter stands for several sounds), its grapheme KC's own form in the scheme's `latin` orthography.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    reading: Annotated[
+        SchemeId,
+        Field(
+            description="The reading scheme the track asks (attic, schluessel): one the orthography's words pin, with a `latin` orthography."
+        ),
+    ]
+    marks: Annotated[
+        UnicodeSetPattern | None,
+        Field(
+            description="Signs the track reads as marks on a letter beside the profile's `match.marks`, where grading must not take them for marks: an abugida's vowel signs, virama and anusvara (mr: क का कि …, a grapheme whose first form carries one is that sign). A cluster that holds several letters once they are taken away (a conjunct, त्र) is each of them. Read only by the compiler's alphabet track."
+        ),
+    ] = None
+    subjoins: Annotated[
+        UnicodeSetPattern | None,
+        Field(
+            description="Marks after which the next letter is written in a form of its own (ADR 0174: Javanese's pangkon before a pasangan, ꦩ꧀ꦧ mb; Khmer's coeng). The track reads that letter with the mark before it as a letter of its own (꧀ꦧ, never ꦧ), so a word that has it needs it taught; the mark is no mark of the word there. A grapheme whose first form is a letter and the subjoined letter it carries (ꦏ꧀ꦧ) is that subjoined letter: its first letter only carries it, as ꦏ carries a vowel sign. Each is one of `marks` too. Read only by the compiler's alphabet track."
+        ),
+    ] = None
+
+
+class Equivalence(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    id: Annotated[str, Field(pattern="^[a-z][a-z0-9-]*$")]
+    map: Annotated[
+        LetterMap,
+        Field(description="Literal replacements, longest key first, applied to both sides."),
+    ]
+    policy: Policy
+    note: NoteId | None = None
+
+
 class Contrast(BaseModel):
     """
     A set of endings, prefixes (or whole words) one letter or two apart that mean different things.
@@ -7333,6 +7466,58 @@ class Contrast(BaseModel):
             pattern="^[a-z][a-z0-9-]*$",
         ),
     ] = None
+
+
+class BesideWriting(BaseModel):
+    """
+    Where a word takes a `beside` variation of its spelling. Every key given must hold.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    take: Annotated[
+        str,
+        Field(
+            description="The variation: a `beside` alternative's id.",
+            pattern="^[a-z0-9][a-z0-9-]*$",
+        ),
+    ]
+    enclitic: Annotated[
+        bool | None,
+        Field(
+            description="Whether the word itself is enclitic (the lexicon's `enclitic`, on its lexeme or the form it takes), and has taken no `orthotone` variation."
+        ),
+    ] = None
+    orthotone: Annotated[
+        bool | None,
+        Field(
+            description="Taking it, an enclitic word stands as a word of its own: neither it nor the words beside it read it as enclitic (grc ἔστι). Such an entry reads no word's `enclitic`."
+        ),
+    ] = None
+    optional: Annotated[
+        Literal[True] | None,
+        Field(
+            description="The word written without this variation is right too: a reverse set the gate builder writes takes the line so written as well (grc's elision: ἀλλὰ ἐγώ beside ἀλλ’ ἐγώ; the owner, 2026-12-20, #339)."
+        ),
+    ] = None
+    matches: Annotated[
+        str | None,
+        Field(
+            description="A regular expression the word's own spelling matches (searched; the word and the pattern both decomposed, NFD: a mark stands apart from its letter).",
+            min_length=1,
+        ),
+    ] = None
+    context: Annotated[
+        str | None,
+        Field(
+            description="The word's token carries this `context` (a course token's, or a gate spec word's `~context`): a sense that changes how the word is written beside its neighbours (grc's existential ἔστι, there is: CGCG 24.34 n. 1, 26.10; the owner, 2026-12-20, #339).",
+            pattern="^[a-z][a-z-]*$",
+        ),
+    ] = None
+    previous: BesideWord | None = None
+    next: BesideWord | None = None
 
 
 class CorrespondenceModel(BaseModel):
@@ -7426,6 +7611,29 @@ class SpellRule(BaseModel):
     )
 
 
+class Fold(BaseModel):
+    """
+    One way two texts are the same: a name and one of the five kinds below.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    id: Annotated[str, Field(pattern="^[a-z][a-z0-9-]*$")]
+    map: Annotated[
+        LetterMap | None,
+        Field(description="Strings and what each is the same as, the longest found first."),
+    ] = None
+    remove: Annotated[
+        list[RemoveItem] | None, Field(description="Strings that say nothing.", min_length=1)
+    ] = None
+    detach: DetachedPrefixes | None = None
+    split: UnitEnds | None = None
+    toneNumbers: ToneNumbers | None = None
+    logographs: Logographs | None = None
+
+
 class Tones(BaseModel):
     """
     Its syllables carry tones (Jyutping's numbers): what marks one, and each tone's pitch, which the tone exercises, the device's tone scoring and the IPA voices take use.
@@ -7496,7 +7704,7 @@ class TokenModel(BaseModel):
     ]
     kind: TokenKind
     readings: Annotated[
-        dict[SchemeId, ReadingsAdditionalProperty2] | None,
+        dict[SchemeId, ReadingsAdditionalProperty1] | None,
         Field(
             description='Readings per scheme, e.g. {"jyutping": "hong4"}. Pinned in content, never guessed at runtime.'
         ),
@@ -8257,61 +8465,12 @@ class Lexeme(BaseModel):
         ),
     ] = None
     readings: Annotated[
-        dict[SchemeId, ReadingsAdditionalProperty2] | None,
+        dict[SchemeId, ReadingsAdditionalProperty1] | None,
         Field(
             description="Its reading in a scheme, pinned (ADR 0117) until the projection gives it."
         ),
     ] = None
     provenance: Provenance | None = None
-
-
-class Writing(BaseModel):
-    """
-    How the orthography writes a sentence from its words, for a tool that writes new sentences from lexemes (`nabu gates build`): what each punctuation mark of a spec is written as, and what stands between two words beside the word mark or space. Words are joined by the profile's `wordMark`, else a space; a written mark is followed by a space. Read only by the pipeline: a bundle carries none of it. REVIEW.
-    """
-
-    model_config = ConfigDict(
-        extra="forbid",
-        frozen=True,
-    )
-    capitalise: Annotated[
-        bool | None,
-        Field(
-            description="Whether a sentence's first word (and each after `. ? !`) is written with a capital where the profile states a case locale: false for an orthography that writes its sentences in lower case (sitelen Lasina). Absent: true."
-        ),
-    ] = None
-    never: Annotated[
-        list[NeverItem] | None,
-        Field(
-            description="Two words the orthography never writes side by side, each a pattern found in the written word: it writes something else there (es de el is del, a el is al). The composer makes no sentence that would (ADR 0171).",
-            min_length=1,
-        ),
-    ] = None
-    space: Annotated[
-        Literal["", " "] | None,
-        Field(
-            description="What stands between two words, and after a written mark, where the profile has no `wordMark`: the empty string for a script written without spaces (Han). Absent: a space."
-        ),
-    ] = None
-    punctuation: Annotated[
-        list[PunctuationWriting] | None,
-        Field(
-            description="What a spec's marks are written as: for each mark, the first entry naming it whose `after` the word before it ends in. A mark no entry names is written as itself."
-        ),
-    ] = None
-    joins: Annotated[
-        list[WordJoin] | None,
-        Field(
-            description="What is written at the end of a word before the next where no mark stands between them: the first entry whose `before` the word matches and whose `after` the next word matches."
-        ),
-    ] = None
-    beside: Annotated[
-        list[BesideWriting] | None,
-        Field(
-            description="Which of the `spell` statement's `beside` alternatives (sandhi) a word takes in a sentence, by itself and the words beside it: every entry whose conditions hold takes its variation (`take`) where the word's spelling has it, and the word is written as the spelling that takes those variations, an earlier entry's before every later one's where no spelling takes them all, and no other (grc: a final acute grave before another word, an enclitic's accent, οὐκ before a smooth breathing). The same variations choose the word's readings in a scheme that states `spell`. A variation no entry takes is never written. REVIEW.",
-            min_length=1,
-        ),
-    ] = None
 
 
 type NormalizeStep = Annotated[
@@ -8407,6 +8566,55 @@ class SpeechSetup(BaseModel):
     phones: SpeechPhones | None = None
 
 
+class Writing(BaseModel):
+    """
+    How the orthography writes a sentence from its words, for a tool that writes new sentences from lexemes (`nabu gates build`): what each punctuation mark of a spec is written as, and what stands between two words beside the word mark or space. Words are joined by the profile's `wordMark`, else a space; a written mark is followed by a space. Read only by the pipeline: a bundle carries none of it. REVIEW.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    capitalise: Annotated[
+        bool | None,
+        Field(
+            description="Whether a sentence's first word (and each after `. ? !`) is written with a capital where the profile states a case locale: false for an orthography that writes its sentences in lower case (sitelen Lasina). Absent: true."
+        ),
+    ] = None
+    never: Annotated[
+        list[NeverItem] | None,
+        Field(
+            description="Two words the orthography never writes side by side, each a pattern found in the written word: it writes something else there (es de el is del, a el is al). The composer makes no sentence that would (ADR 0171).",
+            min_length=1,
+        ),
+    ] = None
+    space: Annotated[
+        Literal["", " "] | None,
+        Field(
+            description="What stands between two words, and after a written mark, where the profile has no `wordMark`: the empty string for a script written without spaces (Han). Absent: a space."
+        ),
+    ] = None
+    punctuation: Annotated[
+        list[PunctuationWriting] | None,
+        Field(
+            description="What a spec's marks are written as: for each mark, the first entry naming it whose `after` the word before it ends in. A mark no entry names is written as itself."
+        ),
+    ] = None
+    joins: Annotated[
+        list[WordJoin] | None,
+        Field(
+            description="What is written at the end of a word before the next where no mark stands between them: the first entry whose `before` the word matches and whose `after` the next word matches."
+        ),
+    ] = None
+    beside: Annotated[
+        list[BesideWriting] | None,
+        Field(
+            description="Which of the `spell` statement's `beside` alternatives (sandhi) a word takes in a sentence, by itself and the words beside it: every entry whose conditions hold takes its variation (`take`) where the word's spelling has it, and the word is written as the spelling that takes those variations, an earlier entry's before every later one's where no spelling takes them all, and no other (grc: a final acute grave before another word, an enclitic's accent, οὐκ before a smooth breathing). The same variations choose the word's readings in a scheme that states `spell`. A variation no entry takes is never written. REVIEW.",
+            min_length=1,
+        ),
+    ] = None
+
+
 class Spell(BaseModel):
     """
     How this orthography writes a lexical form (docs/rules-design.md, section 3): the other direction of its sound statement. `rules` rewrite the form, in order, into the spelling; a rule's `alternatives` are the free spellings, each named by the variation it is. Read by @nabu/core (`compileSpeller`, `spell`) in the compiler only: a bundle never carries it. Patterns are written in the language's notation (its `order` of marks); {name} is a set of the notation's `sets` or of this statement's.
@@ -8452,9 +8660,31 @@ class Spell(BaseModel):
     ]
 
 
+class OrthographyLayer(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    id: Annotated[str, Field(pattern="^[a-z][a-z0-9-]*$")]
+    kind: Literal["reading", "vocalization", "gloss"]
+    scheme: SchemeId | None = None
+    lang: Annotated[
+        ScriptedLangTag | None,
+        Field(
+            description="The language tag of the layer's own text (ADR 0071), so it is announced and shaped as what it is: Jyutping is yue-Latn-jyutping, Pinyin zh-Latn-pinyin, Baxter's Middle Chinese ltc-Latn-x-baxter. Without it the annotation takes the base text's tag."
+        ),
+    ] = None
+    spell: Annotated[
+        Spell | None,
+        Field(
+            description="How the layer's text is written from a lexical form (a vocalization layer: the marked text the voices read). Its `rules` run over the form as the profile's own do."
+        ),
+    ] = None
+
+
 class ReadingScheme(BaseModel):
     """
-    A reading scheme (ADR 0109): how a token's pinned reading is written, such as Jyutping, Pinyin, Baxter's Middle Chinese, sitelen Lasina, the Tiberian reading or Attic with its vowel lengths. Data in profiles/schemes/<id>.yaml: the pipeline reads it (nabu.schemes, which adds what voices do with readings) and core gets it through @nabu/schema/schemes. What a scheme can be used for follows from what it gives: shown as options or asked for (`answer`), typed (`typed`), heard as tones (`tones`).
+    A reading scheme: how a reading is written, such as Jyutping, Pinyin, Baxter's Middle Chinese, sitelen Lasina, the Tiberian reading or Attic with its vowel lengths (schemes/<id>.yaml).
     """
 
     model_config = ConfigDict(
@@ -8514,13 +8744,13 @@ class ReadingScheme(BaseModel):
     typed: Annotated[
         Typed | None,
         Field(
-            description="A learner may type a reading in it (transcribe, ADR 0054). A typed answer is lowercased in `locale`, what may stand `between` syllables is dropped, and what is left must be syllables of this shape, end to end."
+            description="What a reading in it looks like when it is typed. Text is lowercased in `locale`, what may stand `between` syllables is dropped, and what is left is syllables of this shape, end to end."
         ),
     ] = None
     typedByProfile: Annotated[
         Literal[True] | None,
         Field(
-            description="A learner may type a reading in it as text of its `answer` orthography, graded by that orthography's profile (its marks, equivalences, typos and contrasts; ADR 0131): Schluessel's transliteration, whose words are not syllables of one shape. Asked only once the word's reading was read right by choice. A scheme with `typed` is graded by its syllables instead."
+            description="Whether a reading typed in it is read as text of its `answer` orthography, by what that orthography says of its marks, variants and contrasts: a scheme whose words are not syllables of one shape (Schluessel's transliteration)."
         ),
     ] = None
     tones: Annotated[
@@ -9334,6 +9564,117 @@ class AnnotationLayer(BaseModel):
     ] = None
 
 
+class Orthography(BaseModel):
+    """
+    How one orthography writes a language: how it spells a lexical form (`spell`), what its letters say and what it does not write (`sound`, `correspondences`, `stress`), how words stand beside each other (`writing`), which texts are the same (`folds`), and which spellings differ and are still the same word (`variants`, `marks`, `joins`) or are not (`contrasts`). Whether a learner's variant is right, noted or wrong is no fact of the orthography: whoever uses these says so.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    id: OrthographyId
+    lang: ScriptedLangTag
+    exemplars: Annotated[
+        str | None,
+        Field(
+            description="CLDR locale whose main/auxiliary/punctuation/numbers exemplars drive the script audit (§7.5). Both CLDR (yue_Hant) and BCP 47 (yue-Hant) separators are accepted in v0.",
+            pattern="^cldr:[a-z]{2,3}([_-][A-Z][a-z]{3})?([_-](?:[A-Z]{2}|[0-9]{3}))?$",
+        ),
+    ] = None
+    exemplarsExtra: Annotated[
+        list[ExemplarsExtraItem] | None,
+        Field(
+            description="Characters the orthography uses that its CLDR exemplars lack, such as the Cantonese colloquial characters 佢 哋 嘅 咗 missing from cldr:yue_Hant (CLDR 49). The script audit treats them as main exemplars, and punctuation among them (the Hebrew sof pasuq ׃, missing from cldr:he) as exemplar punctuation. Each entry is a gap to report upstream to CLDR, not a licence to widen the audit.",
+            min_length=1,
+        ),
+    ] = None
+    letters: Annotated[
+        list[Letter1] | None,
+        Field(
+            description="The alphabet as the orthography defines it, including multigraph letters (sh, ch, ng, oʻ). Typo distance and letter-level exercises use it, longest match first.",
+            min_length=1,
+        ),
+    ] = None
+    correspondences: Annotated[
+        list[CorrespondenceModel] | None,
+        Field(
+            description="What this orthography writes of the sound, and what it loses (ADR 0148): the lossy correspondences only. A letter no correspondence names is written as itself and says itself, so an orthography that loses nothing states []. Read by @nabu/core (`project`): grading, spelling-choice cards and the compiler's leftovers (docs/migration-design.md, stages 5 and 6). It replaced `soundAlike` (ADR 0142)."
+        ),
+    ] = None
+    sound: SoundSource | None = None
+    stress: Stress | None = None
+    spell: Spell | None = None
+    writing: Writing | None = None
+    shapes: Annotated[
+        dict[Annotated[str, StringConstraints(min_length=1)], ShapesAdditionalProperty] | None,
+        Field(
+            description="Letters that are another shape of a letter, each with its ordinary one: Hebrew's five final forms (ך: כ). Where an atom is named by the letter written, both shapes are the ordinary letter's, so what a scheme says of either is one thing to learn (ADR 0172, the ruling of 2026-12-22). It says that they are one letter; where each is written is `spell`'s to say, and what a learner is shown or graded on does not change. Read only by the pipeline: a bundle carries none of it.",
+            min_length=1,
+        ),
+    ] = None
+    case: Annotated[
+        Literal["none"] | Case1 | None,
+        Field(
+            description="Whether the script has case, and the locale whose rules fold it (Turkish and Azerbaijani have their own i)."
+        ),
+    ] = None
+    layers: Annotated[
+        list[OrthographyLayer] | None,
+        Field(
+            description="Other texts written over the same text: a marked text (fully pointed Hebrew or Arabic) with its own `spell`, or a reading in a scheme."
+        ),
+    ] = None
+    folds: Annotated[
+        list[Fold] | None,
+        Field(
+            description="Texts that are the same text, each under a name: another code for a letter (an Arabic kaf for a Persian one), a sign that says nothing (tatweel), another way to type it (a tone number for its mark). A reader applies them to both of two texts before comparing them, in an order it chooses.",
+            min_length=1,
+        ),
+    ] = None
+    variants: Annotated[
+        list[SpellingVariant] | None,
+        Field(
+            description="Spellings that differ and are the same word, letter for letter: Arabic's hamza seats, Arabizi's ch and sh. Unlike a fold, a reader may care which was written.",
+            min_length=1,
+        ),
+    ] = None
+    marks: WrittenMarks | None = None
+    zwnj: Annotated[
+        list[str] | None,
+        Field(
+            description="What is written for a ZWNJ where the orthography has one, itself among them: a space, or nothing.",
+            min_length=1,
+        ),
+    ] = None
+    joins: Annotated[
+        list[JoinedWord] | None,
+        Field(
+            description="Words written onto the word after them or apart, in forms no norm picks among (Arabizi's article: el shay, elshay, l shay, lshay, esh shay).",
+            min_length=1,
+        ),
+    ] = None
+    contrasts: Annotated[
+        list[ContrastSet] | None,
+        Field(
+            description="Endings, prefixes or whole words of which one put for another changes the meaning, in sets: persons, possessors, cases, pronouns. A word that differs from another by a trade within a set is another form, however close it looks (talabasan for talabaman).",
+            min_length=1,
+        ),
+    ] = None
+    signs: Annotated[
+        UnicodeSetPattern | None,
+        Field(
+            description="Signs written on a letter that do a letter's work and are no marks a text leaves out: an abugida's vowel signs, virama and anusvara (क का कि). A cluster that holds several letters once they are taken away (a conjunct, त्र) is each of them."
+        ),
+    ] = None
+    subjoins: Annotated[
+        UnicodeSetPattern | None,
+        Field(
+            description="Signs after which the next letter is written in a shape of its own that a reader learns apart (Javanese pangkon: the pasangan)."
+        ),
+    ] = None
+
+
 class BundleLexicon(BaseModel):
     """
     The course's part of its language's lexicon (role lexicon): every lexeme a node of the course introduces or a token of it writes, in one list sorted by id. It is flat (the owner, 2026-11-20): no entry says which unit teaches it, and a unit's nodes point at it. With it, what a learner is shown for the feature values the course's tokens carry and for the rules its nodes and sentences name.
@@ -9810,10 +10151,10 @@ type NabuSchemaBundle = Annotated[
     | AudioIndex
     | AudioVerdicts
     | BundleManifest
+    | DataTable
     | ComposedReview
     | Corrections
     | CourseSource
-    | DataTable
     | GlossLabels
     | KeyboardLayout
     | LanguageDeclaration
@@ -9823,6 +10164,7 @@ type NabuSchemaBundle = Annotated[
     | Lexicon
     | MessageCatalog
     | OrthographyProfile
+    | Orthography
     | ReadingScheme
     | Reports
     | SignOffs

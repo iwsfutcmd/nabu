@@ -15,12 +15,13 @@ from pydantic import BaseModel, TypeAdapter, ValidationError
 from referencing import Registry, Resource
 
 from nabu import yamlio
+from nabu.paths import KATANTRA
+from nabu.profiles import profile_ids, read_profile
 from nabu.schema import LangTag, MessageCatalog, OrthographyProfile, ScriptedLangTag, TaggedText
 from nabu.schema.models import NfcStep
 
-from .conftest import EXAMPLES, PROFILES, SCHEMAS
+from .conftest import EXAMPLES, SCHEMAS
 
-BASE = "https://nabu.invalid/schemas/v0/"
 MODELS: dict[str, type[BaseModel]] = {
     "tagged-text": TaggedText,
     "orthography-profile": OrthographyProfile,
@@ -34,11 +35,10 @@ def load(path: Path) -> Any:
 
 
 def registry() -> Registry[Any]:
-    resources = [
-        (BASE + p.name, Resource.from_contents(json.loads(p.read_text(encoding="utf-8"))))
-        for p in sorted(SCHEMAS.glob("*.schema.json"))
-    ]
-    return Registry[Any]().with_resources(resources)
+    """Nabu's schemas, and Katantra's that they refer to, each by its `$id`."""
+    files = [*SCHEMAS.glob("*.schema.json"), *(KATANTRA / "schemas").glob("*.schema.json")]
+    schemas = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(files)]
+    return Registry[Any]().with_resources([(s["$id"], Resource.from_contents(s)) for s in schemas])
 
 
 def validator(kind: str) -> Draft202012Validator:
@@ -59,9 +59,9 @@ def pydantic_accepts(model: type[BaseModel], data: Any) -> bool:
     return True
 
 
-@pytest.mark.parametrize("path", sorted(PROFILES.glob("*.yaml")), ids=lambda p: p.name)
-def test_profiles_validate(path: Path) -> None:
-    data = load(path)
+@pytest.mark.parametrize("orthography", profile_ids())
+def test_profiles_validate(orthography: str) -> None:
+    data = read_profile(orthography)
     validator("orthography-profile").validate(data)
     profile = OrthographyProfile.model_validate(data)
     assert profile.id.startswith(profile.lang + "/")

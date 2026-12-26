@@ -12,7 +12,6 @@ import { resolve } from "node:path";
 import type {
   LanguageDeclaration,
   Lexicon,
-  OrthographyProfile,
 } from "@nabu/schema";
 import { parse } from "yaml";
 import {
@@ -25,6 +24,7 @@ import {
   type PhraseRealisedWord,
   type PhraseWord,
 } from "../src/lexicon/index.ts";
+import { readProfile } from "./read-profile.ts";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
 const declared = parse(
@@ -33,9 +33,7 @@ const declared = parse(
 const lexicon = parse(
   readFileSync(`${ROOT}/packages/katantra/languages/grc/lexemes.yaml`, "utf8"),
 ) as Lexicon;
-const profile = parse(
-  readFileSync(`${ROOT}/profiles/grc-Grek.polytonic.yaml`, "utf8"),
-) as OrthographyProfile;
+const profile = readProfile("grc-Grek/polytonic");
 const lang = compileLanguage(declared, lexicon);
 const notation = declared.notation ?? { sets: {} };
 const grek = compileSpeller(profile, notation);
@@ -152,7 +150,7 @@ const HEADS = [
 ] as const;
 
 let out = `# grc phrases: agreement and government across words (generated)
-Written by packages/core/scripts/grc-phrases.ts from packages/katantra/languages/grc and profiles/grc-Grek.polytonic.yaml: never by hand.
+Written by packages/core/scripts/grc-phrases.ts from packages/katantra/languages/grc: never by hand.
 Merging across words: each phrase is its words joined by their relations (a token's \`head\` and \`rel\`). One merge: a word
 merges onto its head's phrase as a lexeme merges onto its word, by its part of speech's \`on\` in language.yaml's
 \`phrase\`. Every ruling here is REVIEW (drafted 2026-12-18, #59, from the Cambridge Grammar of Classical Greek, CGCG).

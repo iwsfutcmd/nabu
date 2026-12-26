@@ -8,7 +8,7 @@
 
 `--from` is a built `dist/` folder, a release's .zip, or a checkout of Katantra, whose sources are taken as they are.
 A project that changes a language beside its own work edits its copy, then `save`s it: each file edited is merged into
-the checkout, against the file as the copy was taken. Commit it there, then `update --from` the checkout. What was chosen, the version and each file's checksum are kept
+the checkout, against the file as the copy was taken, and each file added is put there. Commit it there, then `update --from` the checkout. What was chosen, the version and each file's checksum are kept
 in `katantra.lock.json` beside the files, to be committed with them, so a project never needs Katantra to be built or
 run. Needs Python 3.10 or later and nothing else.
 """
@@ -41,11 +41,15 @@ PARTS = {
     "spec": ["spec/"],
     # The sources, at the paths they have in Katantra: what `save` can take back.
     "lexicons": ["languages/{}/language.yaml", "languages/{}/lexemes.yaml", "languages/{}/vocalizations/", "languages/gloss-labels.yaml"],
+    "orthographies": ["languages/{}/orthographies/"],
+    "schemes": ["schemes/"],
+    "keyboards": ["keyboards/"],
+    "characters": ["characters/"],
 }
 #: The parts whose files are Katantra's sources, unchanged.
-SOURCES = ("languages/",)
+SOURCES = ("languages/", "schemes/", "keyboards/", "characters/")
 #: The licences that go with each part.
-LICENCES = {"tables": ["LICENSE-DATA"], "grammar": ["LICENSE-DATA"], "lexicons": ["LICENSE-DATA"]}
+LICENCES = {"tables": ["LICENSE-DATA"], "grammar": ["LICENSE-DATA"], "lexicons": ["LICENSE-DATA"], "orthographies": ["LICENSE-DATA"], "schemes": ["LICENSE-DATA"], "keyboards": ["LICENSE-DATA"], "characters": ["LICENSE-APACHE"]}
 CODE = ["LICENSE-MIT", "LICENSE-APACHE"]
 #: This script, which goes with every copy: a project checks and updates itself with it.
 SELF = "vendor.py"
@@ -80,6 +84,11 @@ def changed(root: Path, lock: dict[str, Any]) -> list[tuple[str, str]]:
             out.append((name, "missing"))
         elif digest(path.read_bytes()) != sha:
             out.append((name, "changed"))
+    for folder in SOURCES if lock["files"] else ():
+        for path in sorted((root / folder).rglob("*")):
+            name = path.relative_to(root).as_posix()
+            if path.suffix in (".yaml", ".json") and path.is_file() and name not in lock["files"]:
+                out.append((name, "new"))
     return out
 
 
@@ -92,15 +101,28 @@ def copy(source: Path, root: Path, languages: list[str], parts: list[str], *, ov
     if unknown:
         raise SystemExit(f"no language {', '.join(unknown)}: there are {', '.join(manifest['languages'])}")
     wanted = [SELF, *CODE]
+    lacks: list[tuple[str, str]] = []
     for part in parts:
         for x in languages if any("{}" in p for p in PARTS[part]) else [""]:
             prefixes = [p.format(x) for p in PARTS[part]]
             found = [f for f in manifest["files"] if any(f == p or (p.endswith("/") and f.startswith(p)) for p in prefixes)]
             own = [f for f in found if not x or x in f.replace(".", "/").split("/")]
             if not own:
-                raise SystemExit(f"the release has no {part} of {x or 'this build'} (a language may have no lexicon; a checkout has no tables)")
+                lacks.append((part, x))
+                continue
             wanted += found
         wanted += LICENCES.get(part, CODE)
+    # A language may have an orthography and no lexicon. A part nobody has, or a language with nothing, is a mistake.
+    for part in parts:
+        if all((part, x) in lacks for x in (languages if any("{}" in p for p in PARTS[part]) else [""])):
+            raise SystemExit(f"the release has no {part} of {', '.join(languages) or 'this build'} (a checkout has no tables)")
+    of_each = [p for p in parts if any("{}" in q for q in PARTS[p])]
+    for x in languages:
+        if of_each and all((p, x) in lacks for p in of_each):
+            raise SystemExit(f"the release has no {' or '.join(of_each)} of {x}")
+        for p in of_each:
+            if (p, x) in lacks:
+                print(f"note: no {p} of {x}")
     files: dict[str, bytes] = {}
     for name in sorted(set(wanted)):
         data = read(name)
@@ -151,7 +173,17 @@ def save(root: Path, lock: dict[str, Any], checkout: Path) -> int:
     if stuck:
         raise SystemExit("\n".join([*(f"{n}: not a source `save` takes back" for n in stuck), "nothing was saved"]))
     conflicts = 0
-    for name, _ in edits:
+    for name, how in edits:
+        if how == "new":
+            theirs = safe(checkout, name)
+            if theirs.is_file() and theirs.read_bytes() != safe(root, name).read_bytes():
+                conflicts += 1
+                print(f"{name}: CONFLICT, {checkout} has another file of that name")
+                continue
+            theirs.parent.mkdir(parents=True, exist_ok=True)
+            theirs.write_bytes(safe(root, name).read_bytes())
+            print(f"{name}: saved, a new file")
+            continue
         found = subprocess.run(["git", "-C", str(checkout), "show", f"{lock['commit']}:{name}"], capture_output=True, check=False)
         if found.returncode != 0:
             raise SystemExit(f"{checkout} does not know the commit the copy is of ({lock['commit'][:10]}): git fetch there")
@@ -188,6 +220,8 @@ def main(argv: list[str] | None = None) -> int:
     add.add_argument("--languages", nargs="*", default=[])
     add.add_argument("--parts", nargs="+", choices=list(PARTS), default=["tables"])
     update = commands.add_parser("update", help="the same languages and parts from another release")
+    update.add_argument("--languages", nargs="*", default=[], help="languages to take beside those it has")
+    update.add_argument("--parts", nargs="*", choices=list(PARTS), default=[], help="parts to take beside those it has")
     update.add_argument("folder", type=Path, nargs="?", default=HERE)
     update.add_argument("--from", dest="source", type=Path, required=True)
     update.add_argument("--discard-edits", action="store_true", help="write over the files edited here")
@@ -204,7 +238,8 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     lock = json.loads((a.folder / LOCK).read_text(encoding="utf-8"))
     if a.command == "update":
-        copy(a.source, a.folder, lock["languages"], lock["parts"], over=a.discard_edits)
+        languages, parts = ({*lock[k], *getattr(a, k)} for k in ("languages", "parts"))
+        copy(a.source, a.folder, sorted(languages), sorted(parts), over=a.discard_edits)
         return 0
     if a.command == "save":
         return 1 if save(a.folder, lock, a.checkout) else 0

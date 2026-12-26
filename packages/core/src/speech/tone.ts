@@ -28,7 +28,7 @@ export interface ToneSystem {
 }
 
 /**
- * A reading scheme's tone system, where its data gives tones (ADR 0109: profiles/schemes): each
+ * A reading scheme's tone system, where its data gives tones (ADR 0109: packages/katantra/schemes): each
  * tone's template and shape, and a syllable's tone as its tone marks (Jyutping: hou2 is tone 2).
  * Cantonese is the one so far; its templates are from the standard descriptions (REVIEW: tune
  * against native recordings).

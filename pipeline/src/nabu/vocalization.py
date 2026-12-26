@@ -11,31 +11,20 @@ from functools import cache
 
 import regex
 
-from nabu import yamlio
-from nabu.paths import PROFILES
-from nabu.schema.models import OrthographyProfile
-
-
-@cache
-def _profile(orthography: str) -> OrthographyProfile | None:
-    for path in sorted(PROFILES.glob("*.yaml")):
-        data = yamlio.load(path.read_text(encoding="utf-8"))
-        if data.get("id") == orthography:
-            return OrthographyProfile.model_validate(data)
-    return None
+from nabu.profiles import load_profile
 
 
 @cache
 def word_mark(orthography: str) -> str | None:
     """The invisible mark the orthography's source puts between words (ADR 0174), if any: the app
     shows the words without it."""
-    profile = _profile(orthography)
+    profile = load_profile(orthography)
     return None if profile is None else profile.segmentation.wordMark
 
 
 @cache
 def _marks(orthography: str) -> regex.Pattern[str] | None:
-    profile = _profile(orthography)
+    profile = load_profile(orthography)
     if profile is None:
         return None
     parts: list[str] = []

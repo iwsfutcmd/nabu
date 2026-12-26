@@ -1,8 +1,8 @@
 """Reading schemes (ADR 0109): how a token's pinned reading is written, such as Jyutping, Pinyin,
 Baxter's Middle Chinese, sitelen Lasina, the Tiberian reading or Attic with its vowel lengths.
 
-What a scheme *is* is data: profiles/schemes/<id>.yaml (schemas/reading-scheme.schema.json), the
-same files core reads (@nabu/schema/schemes): its language, how its readings divide, a typed
+What a scheme *is* is data, Katantra's: packages/katantra/schemes/<id>.yaml, the same files core
+reads (@nabu/schema/schemes): its language, how its readings divide, a typed
 syllable's shape, its tones and their pitch. Shared rules are written once, against that data, and
 pinned to core's by the conformance vectors (`syllables`, `tone`: conformance/pronounce.json).
 
@@ -23,31 +23,30 @@ from functools import cache
 import regex
 
 from nabu import yamlio
-from nabu.paths import PROFILES
+from nabu.paths import SCHEMES
 from nabu.schema.models import ReadingScheme
 
-SCHEMES = PROFILES / "schemes"
 #: IPA tone letters for Chao's 1 (lowest) to 5 (highest).
 TONE_LETTERS = "˩˨˧˦˥"
 
 
 @cache
 def schemes() -> dict[str, ReadingScheme]:
-    """Every reading scheme in profiles/schemes, by id."""
+    """Every reading scheme in packages/katantra/schemes, by id."""
     out: dict[str, ReadingScheme] = {}
     for path in sorted(SCHEMES.glob("*.yaml")):
         data = ReadingScheme.model_validate(yamlio.load(path.read_text(encoding="utf-8")))
         if f"{data.id}.yaml" != path.name:
-            raise ValueError(f"profiles/schemes/{path.name}: its id is {data.id}")
+            raise ValueError(f"packages/katantra/schemes/{path.name}: its id is {data.id}")
         out[data.id] = data
     return out
 
 
 def scheme(name: str) -> ReadingScheme:
-    """A reading scheme by its id; ValueError for one profiles/schemes does not have."""
+    """A reading scheme by its id; ValueError for one packages/katantra/schemes does not have."""
     found = schemes().get(name)
     if found is None:
-        raise ValueError(f"no reading scheme {name!r} in profiles/schemes")
+        raise ValueError(f"no reading scheme {name!r} in packages/katantra/schemes")
     return found
 
 

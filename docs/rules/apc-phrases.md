@@ -1,5 +1,5 @@
 # apc phrases: agreement across words (generated)
-Written by packages/core/scripts/apc-phrases.ts from packages/katantra/languages/apc and profiles/apc-Arab.standard.yaml: never by hand.
+Written by packages/core/scripts/apc-phrases.ts from packages/katantra/languages/apc: never by hand.
 Merging across words: each phrase is its words joined by their relations (a token's `head` and `rel`). One merge: a word
 merges onto its head's phrase as a lexeme merges onto its word, by its part of speech's `on` in language.yaml's
 `phrase`. A subject (`nsubj`) has its person, gender and number marked on its verb (`marks`): the verb takes them, by
