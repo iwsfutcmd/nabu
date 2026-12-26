@@ -319,7 +319,7 @@ notation:
 # library, so no page is cited; the course's own forms where it writes them.
 # The rewrites, in order, each once over the whole form. The contexts of a stressed stem: its last vowel before one to
 # three consonants and an ending of one syllable (-o, -a, -e, -as, -es, -an, -en): Spanish stresses a word that ends
-# in a vowel, n or s on its next-to-last syllable (the RAE's rule; profiles/es-Latn.standard.yaml `stress`).
+# in a vowel, n or s on its next-to-last syllable (the RAE's rule; orthographies/es-Latn.standard.yaml `stress`).
 phonology:
 - {id: 'rule:es-reflexive', branch: apart, find: "+se+", to: "+"}  # a verb cited with se writes it as a word of its own beside its forms (me levanto; mudarme)
 - {id: 'rule:es-participle', branch: id, when: {feats: {VerbForm: Part}}, find: "[eií]r+", to: "+id+"}  # comido, vivido, oído (first: -ad- would leave esperar's er+ for it)

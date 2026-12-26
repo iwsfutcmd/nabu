@@ -2,14 +2,13 @@
  * Every Modern Standard Arabic verb of packages/katantra/languages/arb (ADR 0158) merged with its affix lexemes in each
  * person, mood and voice, spelled with arb-Arab/standard and its vocalized layer, as tables for a
  * reviewer: docs/rules/arb-verbs.md. Run from packages/core after changing the rules:
- *   node scripts/arb-verbs.ts ../../profiles/arb-Arab.standard.yaml "" ../../docs/rules/arb-verbs.md
+ *   node scripts/arb-verbs.ts arb-Arab/standard "" ../../docs/rules/arb-verbs.md
  * (the second argument picks one verb; "" all of them).
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import type {
   LanguageDeclaration,
   Lexicon,
-  OrthographyProfile,
 } from "@nabu/schema";
 import { parse } from "yaml";
 import { resolve } from "node:path";
@@ -19,6 +18,7 @@ import {
   realiseToken,
   spell,
 } from "../src/lexicon/index.ts";
+import { readProfile } from "./read-profile.ts";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
 const declared = parse(
@@ -32,11 +32,8 @@ if (!lang.ok) {
   console.error(lang.error);
   process.exit(1);
 }
-const profilePath = process.argv[2];
-const profile =
-  profilePath === undefined || profilePath === ""
-    ? undefined
-    : (parse(readFileSync(profilePath, "utf8")) as OrthographyProfile);
+const orthography = process.argv[2];
+const profile = orthography === undefined || orthography === "" ? undefined : readProfile(orthography);
 const spellers =
   profile === undefined
     ? []
@@ -113,7 +110,7 @@ const show = (verb: string, [, before, after]: Cell): string => {
 const verbs = [...lang.value.lexemes.values()].filter((l) => l.pos === "VERB");
 const only = process.argv[3];
 let out =
-  "# arb verbs: every cell (generated)\n\nWritten by packages/core/scripts/arb-verbs.ts from packages/katantra/languages/arb and profiles/arb-Arab.standard.yaml: never by hand. Each cell is the verb merged\nwith its affix lexemes (ADR 0158), vocalized, then as written. Every form is REVIEW (docs/rules/arb.md).\n";
+  "# arb verbs: every cell (generated)\n\nWritten by packages/core/scripts/arb-verbs.ts from packages/katantra/languages/arb: never by hand. Each cell is the verb merged\nwith its affix lexemes (ADR 0158), vocalized, then as written. Every form is REVIEW (docs/rules/arb.md).\n";
 for (const v of verbs) {
   const id = v.id.slice("lexeme:".length);
   if (only !== undefined && only !== "" && id !== only) continue;

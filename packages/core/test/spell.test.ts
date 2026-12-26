@@ -19,12 +19,13 @@ import { profileOf } from "../src/lesson/index.ts";
 import { compileSpeller, spell, spelledAs, spellingKey, type Speller } from "../src/lexicon/index.ts";
 import { compileAcceptSet, grade } from "../src/match/grade.ts";
 import { loadCourse } from "./learner-fixtures.ts";
+import { readProfile } from "../scripts/read-profile.ts";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
 const read = <T>(path: string): T => parse(readFileSync(join(ROOT, path), "utf8")) as T;
 const notation = read<LanguageDeclaration>("packages/katantra/languages/apc/language.yaml").notation;
-const arab = read<OrthographyProfile>("profiles/apc-Arab.standard.yaml");
-const latn = read<OrthographyProfile>("profiles/apc-Latn.arabizi.yaml");
+const arab = readProfile("apc-Arab/standard");
+const latn = readProfile("apc-Latn/arabizi");
 const forms = read<Lexicon>("packages/katantra/languages/apc/lexemes.yaml").lexemes.flatMap((l) => (typeof l.form === "string" ? [{ id: l.id, form: l.form, spelled: l.spelled ?? {} }] : []));
 
 const speller = (profile: OrthographyProfile, layer?: string): Speller => {

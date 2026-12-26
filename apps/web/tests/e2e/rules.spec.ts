@@ -7,6 +7,7 @@
  */
 import { readFileSync } from "node:fs";
 import { explore, isLexiconSource, rulesExplorer, waysOf, EXPLORE_DEFAULTS, type ExploreRequest, type LexiconSource } from "@nabu/core/lesson";
+import { readProfile } from "@nabu/core/read-profile";
 import { expect, test } from "@playwright/test";
 import { parse } from "yaml";
 import { loadCourse, logOf, seriousAxeViolations } from "./solver.ts";
@@ -21,7 +22,7 @@ const sourceOf = (course: string): LexiconSource => {
     lexicon,
     lexemes: yaml(`packages/katantra/languages/${lexicon}/lexemes.yaml`),
     language: yaml(`packages/katantra/languages/${lexicon}/language.yaml`),
-    profiles: Object.fromEntries(orthographies.map((o) => [o, yaml(`profiles/${o.replace("/", ".")}.yaml`)])),
+    profiles: Object.fromEntries(orthographies.map((o) => [o, readProfile(o)])),
   };
   if (!isLexiconSource(source)) throw new Error(`${course}: no lexicon`);
   return source;

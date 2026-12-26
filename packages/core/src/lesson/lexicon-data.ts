@@ -46,7 +46,7 @@ export interface DataField {
 export interface LexiconSource {
   readonly lexemes: { readonly lexemes: readonly Readonly<Record<string, unknown>>[]; readonly [key: string]: unknown };
   readonly language?: Readonly<Record<string, unknown>> | undefined;
-  /** The course's orthographies' profiles (profiles/<id>.yaml), parsed, `spell` statements and all: the rules explorer spells with them. */
+  /** The course's orthographies' profiles (their two halves joined, ADR 0193), `spell` statements and all: the rules explorer spells with them. */
   readonly profiles?: Readonly<Record<string, unknown>> | undefined;
 }
 

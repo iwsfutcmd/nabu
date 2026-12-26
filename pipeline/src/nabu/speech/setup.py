@@ -18,8 +18,8 @@ from dataclasses import dataclass
 from functools import cache
 from typing import Any
 
-from nabu import yamlio
-from nabu.paths import I18N_GENERATED, PROFILES
+from nabu.paths import I18N_GENERATED
+from nabu.profiles import load_profiles
 from nabu.schema.models import OrthographyProfile
 from nabu.schema.models import Recognizer as RecognizerSetup
 
@@ -91,12 +91,7 @@ def espeak_voice_of(profile: OrthographyProfile, has_voice: Callable[[str], bool
 @cache
 def profiles() -> dict[str, OrthographyProfile]:
     """Every orthography profile, by id."""
-    out: dict[str, OrthographyProfile] = {}
-    for path in sorted(PROFILES.glob("*.yaml")):
-        data = yamlio.load(path.read_text(encoding="utf-8"))
-        profile = OrthographyProfile.model_validate(data)
-        out[profile.id] = profile
-    return out
+    return load_profiles()
 
 
 @cache

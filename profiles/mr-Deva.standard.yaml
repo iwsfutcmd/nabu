@@ -1,79 +1,29 @@
-# profiles/mr-Deva.standard.yaml
-# Marathi in Devanagari as the standard spelling writes it (ADR 0169): the rules of the Maharashtra government (1962,
-# revised 2009) as schools and the press follow them. Drafted by an LLM: every policy is REVIEW.
-#  - A word is written letter by letter; a schwa the word does not say keeps its letter's inherent a (मुलगा mulgā,
-#    करतो karto), a conjunct its virama (तुम्ही, कुत्रा, घोड्याला). The eyelash ra (ऱ्य: दुसऱ्या) and the vowels of
-#    English words (ॅ ॉ: बॅग, ऑफिस) are Marathi's own.
-#  - Western punctuation (. , ? !), as Marathi prints it; the danda । is read as a full stop.
-#  - The postpositions are written joined to their noun (घराला, शाळेत, मुलाचा).
+# What Nabu makes of mr-Deva/standard: what a learner may write, how a slip is judged, how it is shown. What is true of the
+# orthography itself is Katantra's (packages/katantra/languages/mr/orthographies/mr-Deva.standard.yaml).
 id: mr-Deva/standard
-lang: mr-Deva
-exemplars: cldr:mr
 segmentation: { content: hand-pinned, runtime: grapheme }
 normalize:
   - nfc
-  # The danda as a full stop; the zero-width joiners Marathi needs for none of its letters (the eyelash ra is
-  # U+0931, ऱ, never र with a joiner) are dropped.
-  - map: { "।": ".", "॥": ".", "र्\u200D": "ऱ्", "’": "'" }
-  - remove: ["\u200C", "\u200D"]
+  - fold: letters
+  - fold: joiners
   - digits: { canonical: deva, accept: [deva, latn] }
   - punctuation: strip
   - whitespace: collapse
 match:
-  case: none
-  # REVIEW (ADR 0066): a verb's endings that carry person and gender, a letter or two apart. A slip that trades one
-  # for another at the end of a word (बोलतो he speaks, बोलते she speaks; बोललो I spoke, बोलला he spoke) is
-  # WRONG_WORD, not a typo.
   typo:
     model: keyboard
     layout: cldr-kbd:mr
     maxRatio: 0.15
     minLength: 3
     contrasts:
-      - { id: present, note: contrast-person, members: ["तो", "ते", "तोस", "तेस", "ता", "तात"] }
-      - { id: past, note: contrast-person, members: ["ला", "ली", "ले", "ल्या", "लो", "लास", "लीस", "लात"] }
-      - { id: future, note: contrast-person, members: ["ेन", "ीन", "शील", "ेल", "ील", "ू", "ाल", "तील"] }
-# REVIEW (ADR 0148): what the spelling writes of the sound. Vowel length is not contrastive in Marathi (the owner,
-# 2026-12-13): ि and ी, ु and ू say one vowel each, and the standard's rules fix which a word takes (कवी, पाणी,
-# गुरू). So a word typed with the other one has the right sound and the wrong letter: an orthographic miss, and the
-# word's spelling a leftover to learn. The vowel signs are units of their own (`splits`), so one statement names a
-# sign on whatever consonant carries it; a vowel letter (इ ई, उ ऊ) stands where a vowel begins a syllable, and is
-# stated apart (says #i), so a letter is never offered for a sign. Left out, for a reviewer: श and ष (one sound for
-# most speakers, but the owner is not sure: a retroflex ष in careful speech); the inherent a a word does not say
-# (मुलगा); च ज, which say ts dz before a back vowel and tsh dzh before a front one.
-# Names are written either way (अमित, अमीत): the standard's rules fix a common word's vowel, never a name's, so in a
-# proper noun each length is right and none is a leftover (`freeIn`; reported to the owner, 2026-12-19).
-sound: { from: spelling, splits: "[\u093E-\u094C]" }
-correspondences:
-  - { says: i, written: ["\u093F", "\u0940"], kind: fixed, freeIn: { pos: [PROPN] }, note: sound-alike }
-  - { says: u, written: ["\u0941", "\u0942"], kind: fixed, freeIn: { pos: [PROPN] }, note: sound-alike }
-  - { says: "#i", written: ["\u0907", "\u0908"], kind: fixed, freeIn: { pos: [PROPN] }, note: sound-alike }
-  - { says: "#u", written: ["\u0909", "\u090A"], kind: fixed, freeIn: { pos: [PROPN] }, note: sound-alike }
-# How the course writes a lexical form (lexicons/mr/language.yaml, `notation`; docs/rules/mr.md): its Latin letters as
-# Devanagari. A vowel at a word's start or after another vowel is its letter (आई, पाऊस); a consonant its letter, a
-# vowel after it its sign (मु, गा), an a after it nothing (its inherent a), _ a virama (त्र). A consonant before another
-# with nothing between keeps its inherent a, which the word does not say (मुलगा). REVIEW.
-spell:
-  from: lexical
-  rules:
-    # ai and au after a consonant are its sign at once (मैत्रीण), so the next rule never reads their i or u as a vowel after a.
-    - { find: "(ai|au)", after: "[kgṅcjñṭḍṇtdnpbmyrlvśṣshḷṟ]", map: { ai: "\u0948", au: "\u094C" } }
-    - { find: "(ai|au|[aāiīuūeoṛêô])", at: start, map: { a: "अ", "ā": "आ", i: "इ", "ī": "ई", u: "उ", "ū": "ऊ", e: "ए", ai: "ऐ", o: "ओ", au: "औ", "ṛ": "ऋ", "ê": "ॲ", "ô": "ऑ" } }
-    - { find: "(ai|au|[aāiīuūeoṛêô])", after: "[aāiīuūeoṛêôअ-औॲ]", map: { a: "अ", "ā": "आ", i: "इ", "ī": "ई", u: "उ", "ū": "ऊ", e: "ए", ai: "ऐ", o: "ओ", au: "औ", "ṛ": "ऋ", "ê": "ॲ", "ô": "ऑ" } }
-    - find: "(kh|gh|ch|jh|ṭh|ḍh|th|dh|ph|bh|[kgṅcjñṭḍṇtdnpbmyrlvśṣshḷṟ])"
-      map: { kh: "ख", gh: "घ", ch: "छ", jh: "झ", "ṭh": "ठ", "ḍh": "ढ", th: "थ", dh: "ध", ph: "फ", bh: "भ",
-             k: "क", g: "ग", "ṅ": "ङ", c: "च", j: "ज", "ñ": "ञ", "ṭ": "ट", "ḍ": "ड", "ṇ": "ण", t: "त", d: "द", n: "न",
-             p: "प", b: "ब", m: "म", y: "य", r: "र", l: "ल", v: "व", "ś": "श", "ṣ": "ष", s: "स", h: "ह", "ḷ": "ळ", "ṟ": "ऱ" }
-    - { find: "_", to: "्" }
-    - { find: "(ai|au|[āiīuūeoṛêô])", after: "[क-ह]", map: { "ā": "ा", i: "ि", "ī": "ी", u: "ु", "ū": "ू", e: "े", ai: "ै", o: "ो", au: "ौ", "ṛ": "ृ", "ê": "ॅ", "ô": "ॉ" } }
-    - { find: "a", after: "[क-ह]", to: "" }
-    - { find: "ṁ", to: "ं" }
-    - { find: "ḥ", to: "ः" }
+      - { id: present, note: contrast-person }
+      - { id: past, note: contrast-person }
+      - { id: future, note: contrast-person }
 annotations:
   # A Latin transcription of each word (the scheme marathi-transcription), as ruby over the whole word: off until the
   # learner turns it on, then over every word or the words still new. Its readings are pinned on the tokens from their
   # lexical forms (`nabu readings`). REVIEW.
-  - { id: transcription, kind: reading, scheme: marathi-transcription, lang: mr-Latn, toggle: true, default: "off", render: ruby, fade: by-facet }
+  - { id: transcription, toggle: true, default: "off", render: ruby, fade: by-facet }
 input:
   keyboard: cldr-kbd:mr
 layout: { vertical: none }
@@ -83,4 +33,4 @@ fonts: { stack: [Noto Sans Devanagari], lineHeight: 1.8, scale: 1.1 }
 # The alphabet track (units/abc.yaml) reads the vowel signs, the virama and the anusvara, candrabindu and visarga as
 # marks on their letters (क का कि …: the barakhadi), and a conjunct as its letters (त्र is त and र). Grading never
 # takes them for marks: a vowel sign is a vowel. REVIEW.
-scriptTrack: { reading: marathi-transcription, marks: "[\u0901-\u0903\u093E-\u094D]" }
+scriptTrack: { reading: marathi-transcription }

@@ -1,11 +1,12 @@
 /**
- * Loads /profiles from disk: YAML → JSON Schema validation (the same schemas
+ * Loads the orthography profiles from disk (Katantra's half and /profiles, joined, ADR 0193): YAML → JSON Schema validation (the same schemas
  * the Python pipeline validates with) → data tables and keyboard layouts →
  * compileProfile. Node only; the client will receive profiles in bundles.
  */
 import { readdirSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { compileProfile, type CompiledProfile, type ProfileData } from "@nabu/core";
+import { profileIds, readProfile } from "@nabu/core/read-profile";
 import numberingSystems from "@nabu/i18n/generated/numbering-systems.json" with { type: "json" };
 import type { DataTable, GlossLabels, KeyboardLayout, LanguageDeclaration, OrthographyProfile } from "@nabu/schema";
 import { Ajv2020, type ValidateFunction } from "ajv/dist/2020.js";
@@ -13,8 +14,8 @@ import { parse } from "yaml";
 
 export const REPO = resolve(import.meta.dirname, "../../..");
 /** What is known of each language: Katantra's, a copy (ADR 0192). */
-export const LANGUAGES = join(REPO, "packages/katantra/languages");
-const PROFILES = join(REPO, "profiles");
+const KATANTRA = join(REPO, "packages/katantra");
+export const LANGUAGES = join(KATANTRA, "languages");
 
 const ajv = new Ajv2020({ strict: true, allErrors: true });
 ajv.addKeyword({ keyword: "tsType", schemaType: "string" });
@@ -45,15 +46,14 @@ const files = (dir: string, ext: RegExp): string[] =>
 
 export const loadProfileData = (): ProfileData => ({
   numberingSystems,
-  tables: Object.fromEntries(files(join(PROFILES, "tables"), /\.json$/u).map((p) => load<DataTable>(p, "data-table")).map((t) => [t.id, t])),
-  keyboards: Object.fromEntries(files(join(PROFILES, "keyboards"), /\.ya?ml$/u).map((p) => load<KeyboardLayout>(p, "keyboard-layout")).map((k) => [k.id, k])),
+  tables: Object.fromEntries(files(join(KATANTRA, "characters"), /\.json$/u).map((p) => load<DataTable>(p, "character-table")).map((t) => [t.id, t])),
+  keyboards: Object.fromEntries(files(join(KATANTRA, "keyboards"), /\.ya?ml$/u).map((p) => load<KeyboardLayout>(p, "keyboard-layout")).map((k) => [k.id, k])),
 });
 
-/** Every profile in /profiles, validated but not compiled (for shipping to a browser). */
-export const loadRawProfiles = (): OrthographyProfile[] =>
-  files(PROFILES, /\.ya?ml$/u).map((path) => load<OrthographyProfile>(path, "orthography-profile"));
+/** Every profile, joined and validated but not compiled (for shipping to a browser). */
+export const loadRawProfiles = (): OrthographyProfile[] => profileIds().map((id) => checked<OrthographyProfile>(readProfile(id), "orthography-profile", id));
 
-/** Every profile in /profiles, compiled, by id. Throws with the profile's errors if any fails. */
+/** Every profile, compiled, by id. Throws with the profile's errors if any fails. */
 export const loadProfiles = (data: ProfileData = loadProfileData()): ReadonlyMap<string, CompiledProfile> => {
   const out = new Map<string, CompiledProfile>();
   for (const profile of loadRawProfiles()) {

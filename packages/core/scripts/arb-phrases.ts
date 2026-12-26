@@ -8,14 +8,15 @@
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
-import type { LanguageDeclaration, Lexicon, OrthographyProfile } from "@nabu/schema";
+import type { LanguageDeclaration, Lexicon } from "@nabu/schema";
 import { parse } from "yaml";
 import { compileLanguage, compileSpeller, realisePhrase, spell, type PhraseRealisedWord, type PhraseWord } from "../src/lexicon/index.ts";
+import { readProfile } from "./read-profile.ts";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
 const declared = parse(readFileSync(`${ROOT}/packages/katantra/languages/arb/language.yaml`, "utf8")) as LanguageDeclaration;
 const lexicon = parse(readFileSync(`${ROOT}/packages/katantra/languages/arb/lexemes.yaml`, "utf8")) as Lexicon;
-const profile = parse(readFileSync(`${ROOT}/profiles/arb-Arab.standard.yaml`, "utf8")) as OrthographyProfile;
+const profile = readProfile("arb-Arab/standard");
 const lang = compileLanguage(declared, lexicon);
 const voc = compileSpeller(profile, declared.notation ?? { sets: {} }, "vocalized");
 if (!lang.ok || !voc.ok) throw new Error(JSON.stringify([lang, voc].flatMap((r) => (r.ok ? [] : r.error))));
@@ -95,7 +96,7 @@ const pluralOf = (noun: string, gender: string | undefined): string => {
 
 let out = `# arb noun phrases: agreement across words (generated)
 
-Written by packages/core/scripts/arb-phrases.ts from packages/katantra/languages/arb and profiles/arb-Arab.standard.yaml: never by hand. A test run of
+Written by packages/core/scripts/arb-phrases.ts from packages/katantra/languages/arb: never by hand. A test run of
 merging across words: each phrase is its words joined by their relations (a token's \`head\` and \`rel\`), the head given its own
 lexemes, every dependent only its base. One merge: a word merges onto its head's phrase as a lexeme merges onto its word, by its
 part of speech's \`on\` in language.yaml's \`phrase\`, read with the word merge's own host check off the head's phrase. On that

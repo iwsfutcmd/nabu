@@ -2,8 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://katantra.invalid/schemas/v1/orthography.schema.json",
   "title": "Orthography",
-  "description": "How one orthography writes a language: how it spells a lexical form (`spell`), what its letters say and what it does not write (`sound`, `correspondences`, `stress`), and how words stand beside each other (`writing`).",
-  "$comment": "v0 (Phase 0). Shapes follow the three examples in gameplan §6.3. Step and policy vocabularies are closed enums on purpose: a new value needs an engine implementation (Phase 1) and conformance vectors before a profile may use it.",
+  "description": "How one orthography writes a language: how it spells a lexical form (`spell`), what its letters say and what it does not write (`sound`, `correspondences`, `stress`), how words stand beside each other (`writing`), which texts are the same (`folds`), and which spellings differ and are still the same word (`variants`, `marks`, `joins`) or are not (`contrasts`). Whether a learner's variant is right, noted or wrong is no fact of the orthography: whoever uses these says so.",
   "type": "object",
   "required": [
     "id",
@@ -100,6 +99,58 @@
       "items": {
         "$ref": "#/$defs/OrthographyLayer"
       }
+    },
+    "folds": {
+      "description": "Texts that are the same text, each under a name: another code for a letter (an Arabic kaf for a Persian one), a sign that says nothing (tatweel), another way to type it (a tone number for its mark). A reader applies them to both of two texts before comparing them, in an order it chooses.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/Fold"
+      }
+    },
+    "variants": {
+      "description": "Spellings that differ and are the same word, letter for letter: Arabic's hamza seats, Arabizi's ch and sh. Unlike a fold, a reader may care which was written.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/SpellingVariant"
+      }
+    },
+    "marks": {
+      "$ref": "#/$defs/WrittenMarks"
+    },
+    "zwnj": {
+      "description": "What is written for a ZWNJ where the orthography has one, itself among them: a space, or nothing.",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "joins": {
+      "description": "Words written onto the word after them or apart, in forms no norm picks among (Arabizi's article: el shay, elshay, l shay, lshay, esh shay).",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/JoinedWord"
+      }
+    },
+    "contrasts": {
+      "description": "Endings, prefixes or whole words of which one put for another changes the meaning, in sets: persons, possessors, cases, pronouns. A word that differs from another by a trade within a set is another form, however close it looks (talabasan for talabaman).",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/ContrastSet"
+      }
+    },
+    "signs": {
+      "description": "Signs written on a letter that do a letter's work and are no marks a text leaves out: an abugida's vowel signs, virama and anusvara (क का कि). A cluster that holds several letters once they are taken away (a conjunct, त्र) is each of them.",
+      "$ref": "#/$defs/UnicodeSetPattern"
+    },
+    "subjoins": {
+      "description": "Signs after which the next letter is written in a shape of its own that a reader learns apart (Javanese pangkon: the pasangan).",
+      "$ref": "#/$defs/UnicodeSetPattern"
     }
   },
   "$defs": {
@@ -723,6 +774,416 @@
         "spell": {
           "description": "How the layer's text is written from a lexical form (a vocalization layer: the marked text the voices read). Its `rules` run over the form as the profile's own do.",
           "$ref": "#/$defs/Spell"
+        }
+      }
+    },
+    "Fold": {
+      "title": "Fold",
+      "description": "One way two texts are the same: a name and one of the five kinds below.",
+      "type": "object",
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false,
+      "minProperties": 2,
+      "maxProperties": 2,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "map": {
+          "description": "Strings and what each is the same as, the longest found first.",
+          "$ref": "#/$defs/LetterMap"
+        },
+        "remove": {
+          "description": "Strings that say nothing.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "detach": {
+          "$ref": "#/$defs/DetachedPrefixes"
+        },
+        "split": {
+          "$ref": "#/$defs/UnitEnds"
+        },
+        "toneNumbers": {
+          "$ref": "#/$defs/ToneNumbers"
+        },
+        "logographs": {
+          "$ref": "#/$defs/Logographs"
+        }
+      }
+    },
+    "LetterMap": {
+      "title": "LetterMap",
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "DetachedPrefixes": {
+      "title": "DetachedPrefixes",
+      "description": "Splits a prefix written onto the next word off from it, so the attached and the separate spellings compare alike (Arabizi elshay = el shay). A word that starts with one of the prefixes, ignoring case and by whole graphemes, and has at least minRest more graphemes, gets a space after the prefix.",
+      "type": "object",
+      "required": [
+        "prefixes"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "prefixes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "minRest": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 2
+        }
+      }
+    },
+    "UnitEnds": {
+      "title": "UnitEnds",
+      "description": "Puts a space after any of the `after` characters when a letter follows it, so joined and spaced spellings compare alike: Jyutping's tone numbers end its syllables, so hok6saang1 = hok6 saang1 (ADR 0126).",
+      "type": "object",
+      "required": [
+        "after"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "after": {
+          "description": "The characters that end a unit, each one code point (Jyutping: 123456).",
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "ToneNumbers": {
+      "title": "ToneNumbers",
+      "description": "Syllables typed with a tone number after them, written with that tone's mark (ADR 0138): Pinyin typed as xue2 compares as xué. A syllable is the run of letters before the number. Its mark goes on the first letter of the first of `first` the syllable has (a, e, ou: hao3 is hǎo, dou1 is dōu), else on its last letter of `vowels` (liu2 is liú, gui4 is guì); letters compare ignoring case. A number whose mark is empty (the neutral tone) is dropped; a number with no mark, or a syllable with nowhere to put it, is left as it is.",
+      "type": "object",
+      "required": [
+        "marks",
+        "vowels",
+        "first"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "marks": {
+          "description": "Each tone number and the combining mark it stands for (\\u0301 for 2), or an empty string where the tone has none.",
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "pattern": "^[0-9]$"
+          },
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "vowels": {
+          "description": "The letters that may carry a tone's mark, each a grapheme: aeiouü.",
+          "type": "string",
+          "minLength": 1
+        },
+        "first": {
+          "description": "Where the mark goes before the last vowel: the first of these the syllable has, its first letter (a, e, ou).",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "Logographs": {
+      "title": "Logographs",
+      "description": "Words typed in a script that spells them, written as this orthography's logographs (ADR 0086): a learner can type sitelen pona as sitelen Lasina, toki for U+F196C. Each whole word (a run of letters and marks) that is a key, ignoring case, becomes its value. With `cartouche`, a name written inside one reads as the letters its logographs begin with (open, sona, olin, nasin, jan, a, close is sonja), the marks dropped, so a name typed in Latin letters compares alike. Names are read before words, so a name that spells a word (kili) becomes that word's logograph on both sides.",
+      "type": "object",
+      "required": [
+        "words"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "words": {
+          "description": "Each word, as it is typed, and the logograph that writes it.",
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "cartouche": {
+          "description": "The marks that open and close a name written with the logographs' first letters.",
+          "type": "object",
+          "required": [
+            "open",
+            "close"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "open": {
+              "type": "string",
+              "minLength": 1
+            },
+            "close": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "SpellingVariant": {
+      "title": "SpellingVariant",
+      "type": "object",
+      "required": [
+        "id",
+        "map"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "map": {
+          "description": "Letters and what each stands for in the other spelling.",
+          "$ref": "#/$defs/LetterMap"
+        }
+      }
+    },
+    "OptionalBefore": {
+      "title": "OptionalBefore",
+      "type": "object",
+      "required": [
+        "marks",
+        "letters"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "marks": {
+          "$ref": "#/$defs/UnicodeSetPattern",
+          "description": "The marks, of the set."
+        },
+        "letters": {
+          "$ref": "#/$defs/UnicodeSetPattern",
+          "description": "The letters before which they may be written or not: whole letters, as NFC writes them (a plain alif, never one carrying a hamza)."
+        },
+        "bare": {
+          "type": "boolean",
+          "description": "Only where that letter, in the expected word, carries no mark of the set: a ya or waw that writes a long vowel. One with a mark of its own (مِيِّة, هُوّ) is a consonant, and the vowel before it counts."
+        },
+        "unless": {
+          "$ref": "#/$defs/UnicodeSetPattern",
+          "description": "Marks of the set on the letter itself, in the expected word, that keep the marks counting: a sukun says the letter after begins a syllable, so it is a consonant (فاضْيين: fāḍyīn, never fāḍiyīn)."
+        }
+      },
+      "description": "Marks that may be left out on a letter, where one of `letters` follows it."
+    },
+    "OptionalOn": {
+      "title": "OptionalOn",
+      "type": "object",
+      "required": [
+        "marks",
+        "letters"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "marks": {
+          "$ref": "#/$defs/UnicodeSetPattern",
+          "description": "The marks, of the set."
+        },
+        "letters": {
+          "$ref": "#/$defs/UnicodeSetPattern",
+          "description": "The letters that already say them: whole letters, as NFC writes them."
+        }
+      },
+      "description": "Marks that may be left out on one of `letters`, which says them already."
+    },
+    "WrittenMarks": {
+      "title": "WrittenMarks",
+      "description": "Marks written on letters that many texts leave out or that make no letter of their own: vowel points, accents. Where a sign does a letter's work, see `signs`.",
+      "type": "object",
+      "required": [
+        "set"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "set": {
+          "description": "The marks.",
+          "$ref": "#/$defs/UnicodeSetPattern"
+        },
+        "optional": {
+          "description": "Marks of the set that a text with all its marks may still write or leave out: sukun, where conventions differ.",
+          "$ref": "#/$defs/UnicodeSetPattern"
+        },
+        "optionalBefore": {
+          "type": "array",
+          "minItems": 1,
+          "description": "Marks that a text with all its marks may still leave out before some letters: the fatha before the alif that writes its long a (مَرْحَبا and مَرْحَبَا are the same word), the kasra before a bare ya.",
+          "items": {
+            "$ref": "#/$defs/OptionalBefore"
+          }
+        },
+        "optionalOn": {
+          "type": "array",
+          "minItems": 1,
+          "description": "Marks that a text with all its marks may still leave out on some letters: the kasra under an alif with a hamza below (إِمّ and إمّ).",
+          "items": {
+            "$ref": "#/$defs/OptionalOn"
+          }
+        },
+        "distinguishes": {
+          "description": "Whether the marks tell words apart: Spanish está and esta, sí and si, habló and hablo.",
+          "type": "boolean"
+        },
+        "spelledIn": {
+          "description": "Orthographies that write out the vowels these marks leave unwritten: Arabizi for Lebanese Arabic.",
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/OrthographyId"
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "JoinedWord": {
+      "title": "JoinedWord",
+      "description": "A joining word. Any of its forms, written apart or onto the word after it, stands for any other before the same word. No form is empty: the word left out is left out.",
+      "type": "object",
+      "required": [
+        "id",
+        "forms"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "forms": {
+          "description": "Its forms before any word.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[^{}\\s]+$"
+          }
+        },
+        "assimilates": {
+          "description": "Its forms before a word that begins with a letter of `before` (Arabizi's sun letters), beside `forms`: in each, {next} (only at its end) is that letter written again (e{next}: essalame, es salame).",
+          "type": "object",
+          "required": [
+            "before",
+            "forms"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "before": {
+              "$ref": "#/$defs/UnicodeSetPattern",
+              "description": "The letters; {sh} for one written with two."
+            },
+            "forms": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^(?:[^{}\\s]+|[^{}\\s]*\\{next\\})$"
+              }
+            }
+          }
+        },
+        "minRest": {
+          "description": "The word after it has at least this many graphemes (3 where none is stated), so elli is not el and li.",
+          "type": "integer",
+          "minimum": 1
+        },
+        "notBefore": {
+          "description": "Never before a word of one of these parts of speech: el bos, cut from elbos (I wear), is no article and noun.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "common.schema.json#/$defs/PartOfSpeech"
+          }
+        }
+      }
+    },
+    "ContrastSet": {
+      "title": "ContrastSet",
+      "description": "A set of endings, prefixes (or whole words) one letter or two apart that mean different things.",
+      "type": "object",
+      "required": [
+        "id",
+        "members"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "members": {
+          "description": "The members, each a meaning. An empty spelling is the word with no such affix: the bare Lebanese imperfect (shteghel) beside b-shteghel, a masculine adjective beside its feminine.",
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string"
+                },
+                "description": "Spellings of one member (allomorphs)."
+              }
+            ]
+          }
+        },
+        "at": {
+          "description": "Where the members stand: at the end of the word (endings, stacking like suffixes) or at its start (prefixes: Lebanese b-, bt-, mn- on verbs). Default end.",
+          "enum": [
+            "end",
+            "start"
+          ]
+        },
+        "after": {
+          "description": "For prefixes: what may come before the member, a proclitic written onto the word (Arabic و 'and': وبشتغل).",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "inflected": {
+          "description": "Only on words that are inflected: a noun's first letter is no prefix, a verb's is.",
+          "type": "boolean"
+        },
+        "forms": {
+          "description": "Only on words in one of these forms, narrower than `inflected`: Biblical Hebrew's person prefixes are a verb's, never a noun's first letter, and its perfect endings a perfect's, never an infinitive's.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/FormCondition"
+          },
+          "minItems": 1
         }
       }
     }

@@ -9,15 +9,16 @@
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
-import type { LanguageDeclaration, Lexicon, OrthographyProfile } from "@nabu/schema";
+import type { LanguageDeclaration, Lexicon } from "@nabu/schema";
 import { parse } from "yaml";
 import { compileLanguage, compileSpeller, findHeads, phraseVariants, realisePhrase, spell, type PhraseRealisedWord, type PhraseWord } from "../src/lexicon/index.ts";
+import { readProfile } from "./read-profile.ts";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
 const declared = parse(readFileSync(`${ROOT}/packages/katantra/languages/uz/language.yaml`, "utf8")) as LanguageDeclaration;
 const lexicon = parse(readFileSync(`${ROOT}/packages/katantra/languages/uz/lexemes.yaml`, "utf8")) as Lexicon;
-const latinProfile = parse(readFileSync(`${ROOT}/profiles/uz-Latn.standard.yaml`, "utf8")) as OrthographyProfile;
-const cyrillicProfile = parse(readFileSync(`${ROOT}/profiles/uz-Cyrl.standard.yaml`, "utf8")) as OrthographyProfile;
+const latinProfile = readProfile("uz-Latn/standard");
+const cyrillicProfile = readProfile("uz-Cyrl/standard");
 const lang = compileLanguage(declared, lexicon);
 const notation = declared.notation ?? { sets: {} };
 const latn = compileSpeller(latinProfile, notation);
@@ -96,8 +97,7 @@ const HEADS = [
 ] as const;
 
 let out = `# uz subjects and possessors: agreement across words (generated)
-Written by packages/core/scripts/uz-phrases.ts from packages/katantra/languages/uz and profiles/uz-Latn.standard.yaml and
-uz-Cyrl.standard.yaml: never by hand. Merging across words: each phrase is its words joined by their relations (a token's
+Written by packages/core/scripts/uz-phrases.ts from packages/katantra/languages/uz: never by hand. Merging across words: each phrase is its words joined by their relations (a token's
 \`head\` and \`rel\`). One merge: a word merges onto its head's phrase as a lexeme merges onto its word, by its part of
 speech's \`on\` in language.yaml's \`phrase\`. A subject (\`nsubj\`, in the nominative) stands before its head and has its
 person and number marked there (\`marks\`): its head takes them, by \`mergeFor\`, in place of the person ending or copula it

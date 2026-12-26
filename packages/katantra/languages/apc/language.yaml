@@ -422,7 +422,7 @@ phonology:  # in order, each once over the whole form
 - {id: 'rule:apc-feminine-t', branch: consonant, find: "ة\u0652+", to: "ت\u0652+"}  # and -et- before one that begins with a consonant (jaretna, 3ayletkon: Kline p. 44-45)
 - {id: 'rule:apc-helping-vowel', branch: glide, find: "{GL}\u0652{K}\u0652{K}*", to: "{GL}\u0650{K}\u0652{K}"}  # REVIEW: three consonants after a diphthong's glide: 3ayelti (the course)
 # The helping vowel at a word's end (رُحِت, شْرِبِت: the owner, 2026-11-21) is not a rewrite here: the form keeps the
-# cluster (رُحْ+ت), the marks layer's `spell` writes the vowel (profiles/apc-Arab.standard.yaml, `vocalized`) and the
+# cluster (رُحْ+ت), the marks layer's `spell` writes the vowel (orthographies/apc-Arab.standard.yaml, `vocalized`) and the
 # Arabizi's leaves it out or writes e (a free alternative: re7t), as the owner ruled ("the Arabizi stays as written").
 # Inside a word it needs the boundary (سْمِعِتْني, not بْتَعْمْلي), so it stays a rewrite.
 - {id: 'rule:apc-helping-vowel', branch: inside, find: "{K}ْ+?{K}ْ+{K}*", after: ".{V}", to: "{K}ِ+?{K}ْ+{K}"}  # and before an ending that begins with a said consonant (سْمِعِتْني, ruling 7); not before a vowel (none follows the cluster then)

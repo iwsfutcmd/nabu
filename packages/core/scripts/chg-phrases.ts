@@ -8,15 +8,16 @@
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
-import type { LanguageDeclaration, Lexicon, OrthographyProfile } from "@nabu/schema";
+import type { LanguageDeclaration, Lexicon } from "@nabu/schema";
 import { parse } from "yaml";
 import { compileLanguage, compileSpeller, findHeads, phraseVariants, putsAt, realisePhrase, spell, swapsAt, type PhraseRealisedWord, type PhraseWord } from "../src/lexicon/index.ts";
+import { readProfile } from "./read-profile.ts";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
 const declared = parse(readFileSync(`${ROOT}/packages/katantra/languages/chg/language.yaml`, "utf8")) as LanguageDeclaration;
 const lexicon = parse(readFileSync(`${ROOT}/packages/katantra/languages/chg/lexemes.yaml`, "utf8")) as Lexicon;
-const arabic = parse(readFileSync(`${ROOT}/profiles/chg-Arab.standard.yaml`, "utf8")) as OrthographyProfile;
-const latin = parse(readFileSync(`${ROOT}/profiles/chg-Latn.schluessel.yaml`, "utf8")) as OrthographyProfile;
+const arabic = readProfile("chg-Arab/standard");
+const latin = readProfile("chg-Latn/schluessel");
 const lang = compileLanguage(declared, lexicon);
 const notation = declared.notation ?? { sets: {} };
 const arab = compileSpeller(arabic, notation);
@@ -96,8 +97,7 @@ const HEADS = [
 ] as const;
 
 let out = `# chg subjects: agreement across words (generated)
-Written by packages/core/scripts/chg-phrases.ts from packages/katantra/languages/chg and profiles/chg-Arab.standard.yaml and
-chg-Latn.schluessel.yaml: never by hand. Merging across words: each phrase is its words joined by their relations (a
+Written by packages/core/scripts/chg-phrases.ts from packages/katantra/languages/chg: never by hand. Merging across words: each phrase is its words joined by their relations (a
 token's \`head\` and \`rel\`). One merge: a word merges onto its head's phrase as a lexeme merges onto its word, by its part
 of speech's \`on\` in language.yaml's \`phrase\`. A subject (\`nsubj\`) stands before its head and has its person and number
 marked there (\`marks\`): its head takes them, by \`mergeFor\`, in place of the person ending or copula it was given. A value

@@ -9,15 +9,16 @@
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
-import type { LanguageDeclaration, Lexicon, OrthographyProfile } from "@nabu/schema";
+import type { LanguageDeclaration, Lexicon } from "@nabu/schema";
 import { parse } from "yaml";
 import { compileLanguage, compileSpeller, findHeads, realisePhrase, spell, type PhraseRealisedWord, type PhraseWord } from "../src/lexicon/index.ts";
+import { readProfile } from "./read-profile.ts";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
 const declared = parse(readFileSync(`${ROOT}/packages/katantra/languages/mnc/language.yaml`, "utf8")) as LanguageDeclaration;
 const lexicon = parse(readFileSync(`${ROOT}/packages/katantra/languages/mnc/lexemes.yaml`, "utf8")) as Lexicon;
-const latinProfile = parse(readFileSync(`${ROOT}/profiles/mnc-Latn.mollendorff.yaml`, "utf8")) as OrthographyProfile;
-const scriptProfile = parse(readFileSync(`${ROOT}/profiles/mnc-Mong.standard.yaml`, "utf8")) as OrthographyProfile;
+const latinProfile = readProfile("mnc-Latn/mollendorff");
+const scriptProfile = readProfile("mnc-Mong/standard");
 const lang = compileLanguage(declared, lexicon);
 const notation = declared.notation ?? { sets: {} };
 const latn = compileSpeller(latinProfile, notation);
@@ -78,8 +79,7 @@ const PRONOUNS = [
 const word = (p: string, kase: string): string => (kase === "" ? p : `*${p},${kase}`);
 
 let out = `# mnc pronouns: the case a role governs (generated)
-Written by packages/core/scripts/mnc-phrases.ts from packages/katantra/languages/mnc and profiles/mnc-Latn.mollendorff.yaml and
-mnc-Mong.standard.yaml: never by hand. Merging across words: each phrase is its words joined by their relations (a token's
+Written by packages/core/scripts/mnc-phrases.ts from packages/katantra/languages/mnc: never by hand. Merging across words: each phrase is its words joined by their relations (a token's
 \`head\` and \`rel\`). One merge: a word merges onto its head's phrase as a lexeme merges onto its word, by its part of
 speech's \`on\` in language.yaml's \`phrase\`. A Manchu verb marks no person and a noun no possessor (Gorelova pp. 216-219),
 so no head marks anything: an owner's or object's role governs its case (\`as\`). A subject (\`nsubj\`) stands before its

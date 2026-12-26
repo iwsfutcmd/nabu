@@ -16,7 +16,8 @@ import typer
 from pydantic import BaseModel, ValidationError
 
 from nabu import __version__, yamlio
-from nabu.paths import REPO
+from nabu.paths import PROFILES, REPO
+from nabu.profiles import read_profile
 from nabu.schema import OrthographyProfile, TaggedText
 
 app = typer.Typer(no_args_is_help=True, add_completion=False)
@@ -114,6 +115,8 @@ def validate(
     failed = 0
     for path in files:
         data = load_document(path)
+        if path.resolve().parent == PROFILES:  # one half of a profile (ADR 0193): checked whole
+            data = read_profile(str(data["id"]))
         model = model_for(kind, data)
         try:
             model.model_validate(data)
@@ -901,7 +904,9 @@ def import_librelingo(
 
 @app.command()
 def tables(
-    out: Annotated[Path, typer.Option(help="Output directory.")] = Path("../profiles/tables"),
+    out: Annotated[Path, typer.Option(help="Output directory.")] = Path(
+        "../packages/katantra/characters"
+    ),
 ) -> None:
     """Regenerate profile data tables from pinned Unihan and OpenCC sources."""
     from nabu.tables import generate

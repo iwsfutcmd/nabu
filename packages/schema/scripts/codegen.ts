@@ -1,5 +1,5 @@
 /**
- * schemas/*.schema.json → src/generated/schema.ts, and profiles/schemes/*.yaml →
+ * schemas/*.schema.json → src/generated/schema.ts, and packages/katantra/schemes/*.yaml →
  * src/generated/schemes.json
  *
  * json-schema-to-typescript does the translation; a post-pass then makes every
@@ -53,22 +53,22 @@ mkdirSync(resolve(OUT, ".."), { recursive: true });
 writeFileSync(OUT, escaped(BANNER + makeReadonly(generated)));
 console.log(`wrote ${OUT}`);
 
-// profiles/schemes/*.yaml → src/generated/schemes.json (ADR 0109): the reading schemes, validated
+// packages/katantra/schemes/*.yaml → src/generated/schemes.json (ADR 0109): the reading schemes, validated
 // against their schema, for core (`@nabu/schema/schemes`). The pipeline reads the YAML itself.
-const SCHEMES_DIR = resolve(import.meta.dirname, "../../../profiles/schemes");
+const SCHEMES_DIR = resolve(import.meta.dirname, "../../katantra/schemes");
 const SCHEMES_OUT = resolve(import.meta.dirname, "../src/generated/schemes.json");
 const ajv = new Ajv2020({ strict: true, allErrors: true });
 ajv.addKeyword({ keyword: "tsType", schemaType: "string" });
 for (const { schema: s } of [...readSchemas(), ...readKatantraSchemas()]) ajv.addSchema(s);
-const validate = ajv.getSchema("https://nabu.invalid/schemas/v0/reading-scheme.schema.json");
+const validate = ajv.getSchema("https://katantra.invalid/schemas/v1/reading-scheme.schema.json");
 if (validate === undefined) throw new Error("no reading-scheme schema");
 const schemes = readdirSync(SCHEMES_DIR)
   .filter((f) => /\.ya?ml$/u.test(f))
   .sort()
   .map((f) => {
     const data = parse(readFileSync(resolve(SCHEMES_DIR, f), "utf8")) as { readonly id?: unknown };
-    if (!validate(data)) throw new Error(`profiles/schemes/${f}: ${ajv.errorsText(validate.errors)}`);
-    if (`${String(data.id)}.yaml` !== f) throw new Error(`profiles/schemes/${f}: its id is ${String(data.id)}`);
+    if (!validate(data)) throw new Error(`packages/katantra/schemes/${f}: ${ajv.errorsText(validate.errors)}`);
+    if (`${String(data.id)}.yaml` !== f) throw new Error(`packages/katantra/schemes/${f}: its id is ${String(data.id)}`);
     return data;
   });
 writeFileSync(SCHEMES_OUT, escaped(`${JSON.stringify(schemes, null, 2)}\n`));

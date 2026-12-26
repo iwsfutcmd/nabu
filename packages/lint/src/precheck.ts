@@ -101,7 +101,7 @@ export const checksFor = (
       langs.add(lexicon);
       for (const c of courses) if (c.lexicon === lexicon) touched.add(c.id);
     }
-    const profile = /^profiles\/([^/]+)\.yaml$/u.exec(file)?.[1];
+    const profile = /^(?:profiles|packages\/katantra\/languages\/[^/]+\/orthographies)\/([^/]+)\.yaml$/u.exec(file)?.[1];
     if (profile !== undefined) {
       conformance = true;
       for (const c of byProfile(profile)) {
@@ -109,7 +109,7 @@ export const checksFor = (
         langs.add(c.lexicon);
       }
     }
-    if (file.startsWith("profiles/schemes/")) {
+    if (/^packages\/katantra\/(?:schemes|keyboards|characters)\//u.test(file)) {
       conformance = true;
       everyCourse = true;
     }

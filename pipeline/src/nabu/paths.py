@@ -4,8 +4,14 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[3]
 PROFILES = REPO / "profiles"
-LANGUAGES = REPO / "packages" / "katantra" / "languages"
+"""Nabu's halves of the orthography profiles: read one with nabu.profiles (ADR 0193)."""
+KATANTRA = REPO / "packages" / "katantra"
+LANGUAGES = KATANTRA / "languages"
 """What is known of each language: Katantra's, a copy (ADR 0192)."""
+SCHEMES = KATANTRA / "schemes"
+KEYBOARDS = KATANTRA / "keyboards"
+CHARACTERS = KATANTRA / "characters"
+"""Tables of characters, from Unihan and OpenCC."""
 COURSES = REPO / "courses"
 IMAGES = COURSES / "images"
 SCHEMAS = REPO / "schemas"

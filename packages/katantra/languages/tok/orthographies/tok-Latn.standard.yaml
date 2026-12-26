@@ -1,0 +1,25 @@
+# Toki Pona in sitelen Lasina, the Latin alphabet (ADR 0086): fourteen letters, words always in lowercase,
+# names (proper adjectives) capitalized: jan Sonja, ma Kanata. The tok course's default orthography; every
+# sentence is also pinned in sitelen pona (tok-Qaap/sitelen-pona), which the compiler checks against this one.
+# Policies marked REVIEW are Claude's proposals awaiting Ben's linguistic sign-off.
+id: tok-Latn/standard
+lang: tok-Latn
+# Names are capitalized and words are not, but a capital typed at the start of a sentence (Mi moku) is
+# no mistake.
+case: { locale: tok }
+exemplars: cldr:tok
+letters: [a, e, i, j, k, l, m, n, o, p, s, t, u, w]
+# Spellings that are the same text: another code for a letter, a sign that says nothing, another way to type it.
+folds:
+  - { id: apostrophes, map: { "’": "'", "‘": "'" } }
+# For a tool that writes new sentences (`nabu gates build`): sentences in lower case, as the course writes them.
+writing: { capitalise: false }
+# REVIEW (ADR 0148): sitelen Lasina writes Toki Pona's fourteen sounds with fourteen letters, one each: nothing is
+# lost, so a wrong letter is another sound (and, the words being short, often another word). j is the sound of y, as
+# it was designed; no other letter writes it. Names keep their capital, a matching policy, not a sound.
+sound: { from: spelling }
+correspondences: []
+# How sitelen Lasina writes a lexical form (docs/rules/tok.md): as it is. A form is the word as this orthography
+# spells it, so the statement has no rules; the compiler checks every lexeme's form and every token against it
+# (`form.projection`, `form.unaccounted`).
+spell: { from: lexical, rules: [] }

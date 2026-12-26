@@ -1,5 +1,5 @@
-"""Reading schemes are data (ADR 0109): profiles/schemes, read here (nabu.schemes) and by core
-(@nabu/schema/schemes, generated). The rules both apply to that data are pinned to the same
+"""Reading schemes are data (ADR 0109): packages/katantra/schemes, read here (nabu.schemes) and
+by core (@nabu/schema/schemes, generated). The rules both apply to that data are pinned to the same
 conformance vectors (conformance/pronounce.json: reading-syllables, reading-tone), which the
 core-cli harnesses run against core."""
 
@@ -58,7 +58,7 @@ def test_core_gets_the_same_data() -> None:
     )
     source = [
         yamlio.load(p.read_text(encoding="utf-8"))
-        for p in sorted((ROOT / "profiles/schemes").glob("*.yaml"))
+        for p in sorted((ROOT / "packages/katantra/schemes").glob("*.yaml"))
     ]
     assert generated == source
     assert sorted(schemes()) == [s["id"] for s in source]

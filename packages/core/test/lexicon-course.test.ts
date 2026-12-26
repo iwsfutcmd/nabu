@@ -15,6 +15,7 @@ import {
   rulesExplorer,
   type LexiconSource,
 } from "../src/lesson/index.ts";
+import { readProfile } from "../scripts/read-profile.ts";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
 const read = (path: string): unknown =>
@@ -29,8 +30,8 @@ const SOURCE = {
   lexemes: read("packages/katantra/languages/arb/lexemes.yaml"),
   language: read("packages/katantra/languages/arb/language.yaml"),
   profiles: {
-    "arb-Arab/standard": read("profiles/arb-Arab.standard.yaml"),
-    "en-Latn/standard": read("profiles/en-Latn.standard.yaml"),
+    "arb-Arab/standard": readProfile("arb-Arab/standard"),
+    "en-Latn/standard": readProfile("en-Latn/standard"),
   },
 } as LexiconSource;
 

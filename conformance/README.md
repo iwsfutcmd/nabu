@@ -13,6 +13,7 @@ it.
 | `unicode-set.json` | CLDR exemplar UnicodeSet syntax |
 | `direction.json` | Script and direction from a language tag (also cross-checked against the engine's Intl) |
 | `case-fold.json` | Locale-aware case folding: Turkish/Azerbaijani i, Greek final sigma, ẞ, Lithuanian |
+| `join-profile.json` | An orthography profile of its two halves, Katantra's and Nabu's (ADR 0193); run through the pipeline's own join too |
 | `normalize.json` | Every profile's normalization pipeline (sitelen pona: typed Latin words as logographs, cartouches read as names, joiners and long glyphs dropped, ADR 0086) |
 | `segmentation.json` | Runtime units and orthographic letters |
 | `accept.json` | Accept-set notation, expansion and errors |

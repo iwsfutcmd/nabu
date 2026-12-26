@@ -33,7 +33,7 @@ from typing import cast
 import yaml
 
 from nabu import yamlio
-from nabu.paths import IMAGES, REPO
+from nabu.paths import IMAGES, LANGUAGES, REPO
 
 STAMP = ".built-from"
 """The file in a course's bundle folder naming the digest it was built from. Not in the manifest:
@@ -45,6 +45,9 @@ _VERSION = "3"
 _SHARED_DIRS = (
     "schemas",
     "profiles",
+    "packages/katantra/schemes",
+    "packages/katantra/keyboards",
+    "packages/katantra/characters",
     "courses/images",
     # Read by the pipeline as data too (nabu.paths.I18N_GENERATED), not only through core-cli.
     "packages/i18n/src/generated",
@@ -53,6 +56,7 @@ _SHARED_DIRS = (
 _CORE_DIRS = (
     "packages/schema/src",
     "packages/core/src",
+    "packages/core/scripts/read-profile.ts",
     "packages/katantra/engine/src",
     "packages/core-cli/src",
     "packages/i18n/src",
@@ -76,7 +80,17 @@ _SHARED_FILES = (
     # The schemas of the language's files.
     *(
         f"packages/katantra/schemas/{x}.schema.json"
-        for x in ("common", "gloss-labels", "language", "lexicon", "vocalization")
+        for x in (
+            "character-table",
+            "common",
+            "gloss-labels",
+            "keyboard-layout",
+            "language",
+            "lexicon",
+            "orthography",
+            "reading-scheme",
+            "vocalization",
+        )
     ),
 )
 PICTURES = IMAGES / "lexemes"
@@ -212,6 +226,8 @@ def shared_digest() -> str:
         h.update(f"code {code}\0".encode())
         _digest_files(h, [REPO / _CORE_INPUTS])
     _digest_files(h, (REPO / name for name in _SHARED_FILES if (REPO / name).is_file()))
+    # Every profile is read, whatever the course (Katantra's halves, ADR 0193).
+    _digest_files(h, sorted(LANGUAGES.glob("*/orthographies/*.yaml")))
     return h.hexdigest()
 
 

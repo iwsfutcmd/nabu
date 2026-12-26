@@ -18,7 +18,7 @@ from functools import cache
 
 import regex
 
-from nabu.paths import PROFILES
+from nabu.paths import CHARACTERS
 from nabu.schemes import find_syllables, tone_letters
 
 SCHEME = "jyutping"
@@ -99,8 +99,8 @@ IPA_INITIALS: dict[str, str] = {
     "z": "ts", "c": "tsʰ", "s": "s", "j": "j",
 }  # fmt: skip
 IPA_SYLLABIC = {"m": "m\u0329", "ng": "ŋ\u030d"}
-# Tones as Chao contours come from the scheme's data (profiles/schemes/jyutping.yaml): a checked
-# syllable (a stop coda) takes its tone's shorter contour, 1, 3, 6 → 5, 3, 2.
+# Tones as Chao contours come from the scheme's data (packages/katantra/schemes/jyutping.yaml): a
+# checked syllable (a stop coda) takes its tone's shorter contour, 1, 3, 6 → 5, 3, 2.
 
 
 def syllable_ipa(syllable: str) -> str:
@@ -126,7 +126,7 @@ def ipa(reading: str) -> str:
 
 @cache
 def _table() -> dict[str, frozenset[str]]:
-    data = json.loads((PROFILES / "tables" / "jyutping-ime.json").read_text(encoding="utf-8"))
+    data = json.loads((CHARACTERS / "jyutping-ime.json").read_text(encoding="utf-8"))
     readings: dict[str, list[str]] = data["readings"]
     return {
         char: frozenset(r for entry in entries for r in entry.split(","))

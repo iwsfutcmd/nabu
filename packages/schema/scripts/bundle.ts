@@ -18,7 +18,7 @@ export const KATANTRA_DIR = resolve(import.meta.dirname, "../../katantra/schemas
 export const NABU_BASE = "https://nabu.invalid/schemas/v0/";
 export const KATANTRA_BASE = "https://katantra.invalid/schemas/v1/";
 /** The files of Katantra's that Nabu's types come from. Its `common` holds definitions that Nabu's holds too, alike. */
-const KATANTRA_FILES = ["common", "gloss-labels", "language", "lexicon", "vocalization"].map((name) => `${name}.schema.json`);
+const KATANTRA_FILES = ["character-table", "common", "gloss-labels", "keyboard-layout", "language", "lexicon", "orthography", "reading-scheme", "vocalization"].map((name) => `${name}.schema.json`);
 
 type Json = null | boolean | number | string | Json[] | { [key: string]: Json };
 type JsonObject = { [key: string]: Json };

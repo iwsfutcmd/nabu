@@ -1,67 +1,28 @@
-# profiles/jv-Latn.pujl.yaml
-# Javanese in Latin script as the Pedoman Umum Ejaan Bahasa Jawa Huruf Latin yang Disempurnakan writes it (Balai Bahasa
-# Daerah Istimewa Yogyakarta, 2011; PUJL), the spelling of schools, the press and Robson and Wibisono's dictionary
-# (2002), for the jv course (ADR 0174). Policies marked REVIEW are Claude's proposals awaiting Ben's linguistic sign-off.
-#  - The letters are Indonesian's, with dh and th for the apical stops beside d and t, ny and ng for the nasals.
-#  - e is three vowels: the pepet (sega), and é and è, which PUJL writes with their accents "for particular purposes"
-#    (PUJL p. 52): the course writes them, as a dictionary does, so a learner knows which vowel to say, and an answer
-#    must write them too (the owner, 2026-12-13): e for é or è, or one for the other, is another vowel.
-#  - a at a word's end is said [ɔ] (sega, lunga), as is an a before it in a syllable of its own (apa); o is [o] or [ɔ]
-#    (loro, mengko). PUJL spells each word one way: sega, not sego.
-#  - A word said twice is written with a hyphen (bocah-bocah, mlaku-mlaku); a prefix and a suffix are written joined
-#    (dipangan, omahé), and so are -ku and -mu (omahku).
+# What Nabu makes of jv-Latn/pujl: what a learner may write, how a slip is judged, how it is shown. What is true of the
+# orthography itself is Katantra's (packages/katantra/languages/jv/orthographies/jv-Latn.pujl.yaml).
 id: jv-Latn/pujl
-lang: jv-Latn
-exemplars: cldr:jv
-letters: [dh, th, ny, ng, a, b, c, d, e, "é", "è", f, g, h, i, j, k, l, m, n, o, p, q, r, s, t, u, v, w, x, y, z]
 segmentation: { content: hand-pinned, runtime: grapheme }
 normalize:
   - nfc
-  - map: { "\u2019": "'", "\u2018": "'" }
+  - fold: apostrophes
   - punctuation: strip
   - whitespace: collapse
 match:
-  case: { locale: jv }
   # The accents of é and è are required (the owner, 2026-12-13; as es's, ADR 0148): each says a vowel of its own beside
   # the pepet's e, so an answer that leaves one out, adds one or writes the other says another vowel. One that spells
   # another word of the course is that word (`distinguishes`: the grader's lexicon).
-  marks: { set: "[\u0300\u0301]", policy: accept-with-note, note: accent, distinguishes: true, wordNote: accent-word,
-           required: "[\u0300\u0301]", requiredNote: accent }
+  marks: { policy: accept-with-note, note: accent, wordNote: accent-word, required: "[\u0300\u0301]", requiredNote: accent }
   typo:
     model: keyboard
     layout: cldr-kbd:en
     maxRatio: 0.2
-    # REVIEW (ADR 0066): a possessor's -ku, -mu and -é (-né), a letter or two apart, say whose a thing is (omahku, omahmu,
-    # omahé); and the passive's dak- (tak-), kok- and di- say who did it (dakpangan, kokpangan, dipangan). A slip that
-    # trades one for another is WRONG_WORD, not a typo.
     contrasts:
-      - { id: possessor, note: contrast-possessive, members: [ku, mu, ["é", "né"]], inflected: true }
-      - { id: passive, note: contrast-person, at: start, members: [[dak, tak], kok, di], inflected: true }
-# REVIEW (ADR 0148): what the spelling writes of the sound. A letter says itself, but a at a word's end and o there say
-# one vowel, [ɔ], and PUJL spells each word with one of them (sega, loro; never sego, lora): another is the right sound
-# with the wrong letter, an orthographic miss, and a word ending so has a spelling leftover to learn. So is the a of the
-# syllable before it (apa [ɔpɔ], kanca, Jawa: the owner, 2026-12-14): opo for apa is orthographic twice over; an a
-# before a suffix (apané) or another syllable's vowel (wanita) is [a]. Its cost: PUJL's o says [o] (loro, kono), and
-# the statement reads an o there as [ɔ] as it does a last o, so lara and loro, kana and kono now say the same (149 of
-# the course's 1,871 words read otherwise; these two pairs are the only words newly alike, and being words of the
-# course, typing one for the other is still another word). Left out, for a reviewer: i and u said [ɪ] and [ʊ] in a
-# closed last syllable (pitik), which no spelling writes otherwise.
-sound: { from: spelling }
-correspondences:
-  - { says: "ɔ", written: [a, o], kind: fixed, when: { at: end }, note: sound-alike }
-  - { says: "ɔ", written: [a, o], kind: fixed, when: { rest: [{ set: "[b-d f-h j-n p-t v-z]", min: 1, max: 3 }, { set: "[a o]" }] }, note: sound-alike }
+      - { id: possessor, note: contrast-possessive }
+      - { id: passive, note: contrast-person }
 input:
   keyboard: cldr-kbd:en
   extraKeys: ["é", "è"]
 layout: { vertical: none }
-# A lexical form is written in PUJL's letters (lexicons/jv/language.yaml): this orthography writes it as it is, its
-# boundaries dropped, and the ˆ that asks aksara for a swara (Inggris, maaf) and the ː that asks for a pasangan with them.
-spell:
-  from: lexical
-  rules:
-    - { find: "ˆ", to: "" }
-    # ː: aksara write the consonant before it twice (lexicons/jv/language.yaml, rule:jv-suffix-pasangan); Latin once.
-    - { find: "\u02D0", to: "" }
 # What the speech service scores (ADR 0116). REVIEW: per-language choices, to revisit with recorded learners.
 # Nothing yet: Whisper's Javanese is too weak to grade a learner by (it failed the course's own clips, ADR 0174), and
 # eSpeak NG has no Javanese. Its Indonesian reads PUJL's letters near enough to time the clips' words by forced

@@ -9,7 +9,6 @@ import { resolve } from "node:path";
 import type {
   LanguageDeclaration,
   Lexicon,
-  OrthographyProfile,
 } from "@nabu/schema";
 import { parse } from "yaml";
 import {
@@ -18,6 +17,7 @@ import {
   realiseToken,
   spell,
 } from "../src/lexicon/index.ts";
+import { readProfile } from "./read-profile.ts";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
 const declared = parse(
@@ -26,9 +26,7 @@ const declared = parse(
 const lexicon = parse(
   readFileSync(`${ROOT}/packages/katantra/languages/arb/lexemes.yaml`, "utf8"),
 ) as Lexicon;
-const profile = parse(
-  readFileSync(`${ROOT}/profiles/arb-Arab.standard.yaml`, "utf8"),
-) as OrthographyProfile;
+const profile = readProfile("arb-Arab/standard");
 const lang = compileLanguage(declared, lexicon);
 const plain = compileSpeller(profile, declared.notation ?? { sets: {} });
 const voc = compileSpeller(

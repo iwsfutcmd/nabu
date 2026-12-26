@@ -1,6 +1,6 @@
 /**
  * Reading schemes (ADR 0109): how a token's pinned reading is written, such as Jyutping, Pinyin,
- * Baxter's Middle Chinese or sitelen Lasina. They are data (profiles/schemes, generated into
+ * Baxter's Middle Chinese or sitelen Lasina. They are data (packages/katantra/schemes, generated into
  * @nabu/schema/schemes by `pnpm codegen`), never tables in code: what a scheme can be used for
  * follows from what it gives. Asked for or offered as options where it has an `answer`
  * orthography, typed where it gives a syllable's shape (`typed`), heard as tones where it gives

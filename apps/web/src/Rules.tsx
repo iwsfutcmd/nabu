@@ -2,7 +2,7 @@
  * #/<course>/<orthography>/rules[/<request>] (debug mode): the rules explorer (@nabu/ui/data
  * RulesExplorer; @nabu/core/lesson rulesExplorer). It reads the lexicon's own files and the course's
  * profiles from lexicon-source/<course>.json beside the app (lexicon-source.ts), the dev server's
- * straight from packages/katantra/languages/ and profiles/, so an edited rule shows once the files are read again. What
+ * straight from packages/katantra/languages/ (with profiles/), so an edited rule shows once the files are read again. What
  * is explored is kept in the address (encodeExplore), so it can be linked to. A debug tool: the page is
  * its own chunk, and nothing a learner does realises or spells on the device. Nothing here is recorded.
  *

@@ -19,12 +19,16 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
 - packages/core is pure: no I/O, no Date.now(), no Math.random(). Inject the clock and a seeded RNG.
 - The grammar engine (realise, merge, phrases, spell, sound and reading projections) is Katantra's (ADR 0191):
   packages/katantra/engine is a copy, never edited here. Change it in iwsfutcmd/katantra, then
-  `pnpm katantra update --from ../katantra`. profiles/ and conformance/ are edited here (their move is to come).
-- What is known of a language is Katantra's (ADR 0192): its words, rules, gloss labels and vowel marks are
-  packages/katantra/languages/ (**languages/** below). Edit them there, in place; before the PR, with a checkout of
+  `pnpm katantra update --from ../katantra`. conformance/ is edited here (its move is to come).
+- What is known of a language is Katantra's (ADR 0192, 0193): its words, rules, gloss labels, vowel marks and orthographies are
+  packages/katantra/languages/ (**languages/** below); reading schemes, keyboards and character tables are beside it. Edit them there, in place; before the PR, with a checkout of
   iwsfutcmd/katantra (`add_repo`): `pnpm katantra save --to ../katantra`, `npm test`, commit and push there (straight to
   its main), then `pnpm katantra update --from ../katantra`. The lint package's test fails until the copy is a pushed
   commit's. Nabu's own choices never go in those files: a lexeme's picture is in courses/images/lexemes/<lang>.yaml.
+- An orthography profile is two files (ADR 0193): languages/<lang>/orthographies/<id>.yaml says what is so (`spell`, sound,
+  variants, marks, contrasts), profiles/<id>.yaml what Nabu does with it (policies, notes, typo model, fading, fonts, speech),
+  naming the first's entries by id. Read a profile with `readProfile` (@nabu/core/read-profile) or `nabu.profiles`, never one
+  file alone. "The profile's …" below means the two joined.
 - Direction comes from the script subtag (our own CLDR-built maximize plus generated script metadata; Intl.Locale#maximize
   only cross-checks, ADR 0017), never from a language name.
 - During IME composition: never submit, never normalize, never reset the input value.
@@ -56,7 +60,7 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
 - pnpm cldr                        # regenerate packages/i18n/src/generated from the pinned CLDR packages
 - pnpm conformance                 # TS + Python harnesses over conformance/ (≥300 vectors)
 - pnpm test:perf                   # grading p95 < 5 ms, 4× CPU throttling, cold caches (Chromium)
-- pnpm tables                      # regenerate profiles/tables from pinned Unihan/OpenCC
+- pnpm tables                      # regenerate packages/katantra/characters from pinned Unihan/OpenCC
 - pnpm courses                     # compile every course in courses/ (lint only; diagnostics as file:line)
 - cd pipeline && uv run nabu build ../courses/<id>   # write the bundle to dist/<id>; `uv run nabu lints` lists lints
 - pnpm bundles                     # build apps/web/public/bundles (git-ignored, ADR 0178; only courses whose inputs changed)
@@ -433,7 +437,7 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
   profile data (`match.marks.optional`, `optionalBefore`, `optionalOn`, `spelledIn`). Reading cards show `persons` tags.
 - `vocalize-build` (where `input.markBuilder` is set) puts marks on letters from buttons once shown; graded by
   `gradeVowels`. Never a text field for marks.
-- Reading schemes are data (`profiles/schemes/<id>.yaml`, plug-ins in `nabu.schemes`, `reading-*` vectors). Never
+- Reading schemes are data (`packages/katantra/schemes/<id>.yaml`, plug-ins in `nabu.schemes`, `reading-*` vectors). Never
   hard-code a scheme id.
 - Reading traditions (ADR 0138): an orthography's ruby layers with an `answer`. Cards ask the learner's (web
   `storedTradition`, passed as `reading`); with several, keys carry the scheme (`part|read-script|orth|scheme`).
@@ -661,7 +665,7 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
   else the sentence is not composed (compose.py `beside_choice`). Never guess sandhi in code (#226).
 
 ## Losses and labels (ADR 0148, 0153)
-- A profile states what its orthography writes of the sound (`sound`, `stress`, `correspondences`; profiles/README.md):
+- A profile states what its orthography writes of the sound (`sound`, `stress`, `correspondences`; Katantra's spec/sound.md):
   `kind: fixed` (another spelling is an orthographic miss) or `free`; `rare` ways are read alike, never offered. No
   `sound`: the sound question is never asked. A scheme states the reading's side (`of`, `loses`, `ignores`;
   `sound: {from: reading}`). Every statement is REVIEW.

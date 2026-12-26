@@ -31,7 +31,7 @@ const phrases: readonly Job[] = readdirSync(resolve(CORE, "scripts"))
   .map((f) => ({ lang: f.slice(0, -"-phrases.ts".length), script: f, args: [] }));
 const arb: readonly Job[] = [
   { lang: "arb", script: "arb-vectors.ts", args: [] },
-  { lang: "arb", script: "arb-verbs.ts", args: ["../../profiles/arb-Arab.standard.yaml", "", "../../docs/rules/arb-verbs.md"] },
+  { lang: "arb", script: "arb-verbs.ts", args: ["arb-Arab/standard", "", "../../docs/rules/arb-verbs.md"] },
   { lang: "arb", script: "arb-nominals.ts", args: [] },
 ];
 

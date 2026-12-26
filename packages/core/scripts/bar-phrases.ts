@@ -8,14 +8,15 @@
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
-import type { LanguageDeclaration, Lexicon, OrthographyProfile } from "@nabu/schema";
+import type { LanguageDeclaration, Lexicon } from "@nabu/schema";
 import { parse } from "yaml";
 import { compileLanguage, compileSpeller, findHeads, phraseVariants, realisePhrase, spell, type PhraseRealisedWord, type PhraseWord } from "../src/lexicon/index.ts";
+import { readProfile } from "./read-profile.ts";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
 const declared = parse(readFileSync(`${ROOT}/packages/katantra/languages/bar/language.yaml`, "utf8")) as LanguageDeclaration;
 const lexicon = parse(readFileSync(`${ROOT}/packages/katantra/languages/bar/lexemes.yaml`, "utf8")) as Lexicon;
-const profile = parse(readFileSync(`${ROOT}/profiles/bar-Latn.moser.yaml`, "utf8")) as OrthographyProfile;
+const profile = readProfile("bar-Latn/moser");
 const lang = compileLanguage(declared, lexicon);
 const notation = declared.notation ?? { sets: {} };
 const latn = compileSpeller(profile, notation);
@@ -90,7 +91,7 @@ const HEADS = [
 ] as const;
 
 let out = `# bar phrases: agreement and government across words (generated)
-Written by packages/core/scripts/bar-phrases.ts from packages/katantra/languages/bar and profiles/bar-Latn.moser.yaml: never by hand.
+Written by packages/core/scripts/bar-phrases.ts from packages/katantra/languages/bar: never by hand.
 Merging across words: each phrase is its words joined by their relations (a token's \`head\` and \`rel\`). One merge: a word
 merges onto its head's phrase as a lexeme merges onto its word, by its part of speech's \`on\` in language.yaml's
 \`phrase\`. Every ruling here is REVIEW (drafted 2026-12-17, for a native reviewer).

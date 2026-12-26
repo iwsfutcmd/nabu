@@ -1,0 +1,34 @@
+# Manchu in Möllendorff's transliteration (ADR 0168), as Norman's Comprehensive Manchu-English Dictionary (2013,
+# xv-xxv) and the Concise Manchu-English Lexicon (1978) write it, after Möllendorff, A Manchu Grammar (1892): one
+# letter, or a fixed group of letters, for each letter of the script, so a word is spelled as the script spells it.
+#  - a e i o u ū; n ng k g h b p s š t d l m c j y r f w; for words from Chinese also k' g' h' ts' dz ž sy c'y jy.
+#  - ū and u, š and s are other letters of the script, and other sounds: their marks are required (ADR 0134).
+#  - Lower case, as the dictionaries and grammars write it; names (Nurhaci, Abkai Han) capitalized; Latin punctuation.
+#  - The ASCII stand-ins of the Manchu Studies Group's keyboard are read as the letters they stand for: v for ū, x for š.
+# Policies marked REVIEW are Claude's proposals awaiting Ben's linguistic sign-off.
+id: mnc-Latn/mollendorff
+lang: mnc-Latn
+case: { locale: mnc }
+exemplars: cldr:en
+exemplarsExtra: ["ū", "š", "ž", "'"]
+letters: [ng, "c'y", "ts'", "k'", "g'", "h'", dz, sy, jy, a, e, i, o, u, ū, n, k, g, h, b, p, s, š, t, d, l, m, c, j, y, r, f, w, ž]
+# Spellings that are the same text: another code for a letter, a sign that says nothing, another way to type it.
+folds:
+  - { id: letters, map: { "\u2019": "'", "\u02BC": "'", "`": "'", "v": "ū", "V": "Ū", "x": "š", "X": "Š" } }
+# The marks that are written on letters, which many a text leaves out or writes otherwise.
+marks:
+  set: "[\u0304\u030C]"
+  distinguishes: true
+# REVIEW: as the script's (mnc-Mong): a verb's endings that trade one form for another are WRONG_WORD.
+contrasts:
+  - { id: verb-ending, members: [mbi, [ha, he, ho, ka, ke, ko], [ra, re, ro], me, fi, ci] }
+sound: { from: spelling }
+# REVIEW (ADR 0148): a transliteration writes every letter of the script and nothing else: no letter stands for
+# another's sound, so nothing is stated as lost.
+correspondences: []
+# A lexical form is written in Möllendorff's letters (languages/mnc/language.yaml): this orthography writes it as it is,
+# but the genitive i's sign of its inner shape, which only the script writes.
+spell:
+  from: lexical
+  rules:
+    - { find: "\u0331", to: "" }
