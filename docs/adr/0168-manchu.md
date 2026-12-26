@@ -52,7 +52,7 @@ the books above. Vovin et al. (2023), *The Tungusic Languages*, charts each lett
 - **Read and written, no audio** (as lzh and chg, ADR 0071): `facets: [recognize, produce, read-script,
   write-script]`. No voice model speaks Manchu, and a voice borrowed from Mongolian or Xibe would teach sounds the
   written language does not have.
-- **The lexicon** (`lexicons/mnc`, the merge model from the start, ADR 0158-0159; docs/rules/mnc.md): a lexeme's
+- **The lexicon** (`lexicons/mnc`, the merge model from the start, ADR 0158-0159; packages/katantra/languages/mnc/notes/rules.md): a lexeme's
   form is its transliteration; a verb is its stem and the one lexeme that brings its form (-mbi, -mbihe, -ha, -ra,
   -rakū, -hakū, -me, -fi, -ci, -ki, -kini, the bare stem), each an allomorph by the verb's harmony class (`e`, `o`;
   `ka`, `ke`, `ko` for the perfects in -ka); the question's -o (-n after -kū); the plural of nouns of people by
@@ -61,7 +61,7 @@ the books above. Vovin et al. (2023), *The Tungusic Languages*, charts each lett
   i, ce, suwe and bi, be end in an unstable n (sin, min: sin-i, mim-be), not written at a word's end. bi and be
   never stand alone (`requires: [Case]`): their nominative is listed and brought by a zero `nom` that merges only onto
   a pronoun storing one (`on.stored`; the owner, 2026-12-08 and 12-09: a pronoun merges its case as any word does, and
-  a citation form has no bearing on grammar). docs/rules/mnc.md has the detail. Glosses follow UD and Leipzig.
+  a citation form has no bearing on grammar). packages/katantra/languages/mnc/notes/rules.md has the detail. Glosses follow UD and Leipzig.
 - **Tracks.** The main track (u01-u10): who someone is, where, going and coming, the market, the past, learning,
   numbers and time, the weather, the hunt, and the Qing's foundation myth (Bukūri Yongšon, retold in the course's
   own sentences, facts from Kim 2020). A closed-first track (ADR 0162; docs/rules/mnc-closed.md): the pronouns, case

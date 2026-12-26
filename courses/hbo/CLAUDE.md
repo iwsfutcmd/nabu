@@ -1,6 +1,6 @@
 # Biblical Hebrew (courses/hbo)
 
-Notes for this language only; the root CLAUDE.md applies too. Its lexicon is packages/katantra/languages/hbo, its rules docs/rules/hbo*.md.
+Notes for this language only; the root CLAUDE.md applies too. Its lexicon is packages/katantra/languages/hbo, its rules in notes/ there (docs/rules/hbo-closed.md: the closed-first track).
 
 ## The course (see docs/adr/0082–0084, 0089)
 - courses/hbo is Biblical Hebrew, never Modern: no voice may read its text. Voices read the pinned `tiberian`
@@ -77,7 +77,7 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is pac
   lessons, their suffixed and plural forms asked by gates (`llm:claude@hbo-gates-v5`), as are closed-first's אַדְמָתוֹ,
   אַדְמָתִי. A lesson line that writes a gate's new host (הֶחָכָם, נְתַתִּיךְ on main, יִשְׁלַח on closed-first) costs that
   gate: diff the bundle's gate `tests` before and after, not only `gate.missing`.
-  Rule gaps of #501 (`llm:claude@hbo-rule-gaps-501`, docs/rules/hbo.md): lesson lines on both tracks host the
+  Rule gaps of #501 (`llm:claude@hbo-rule-gaps-501`, packages/katantra/languages/hbo/notes/rules.md): lesson lines on both tracks host the
   III-he apparent plurals (-hem by `rule:hbo-iii-he-noun`, #512, -ehā with yod stored: מִקְנֵיהֶם, מַרְאֶיהָ; מִקְנֶה introduced at u10 and, with מַרְאֶה, on cv08) and -hā after -û,
   whose gates (`llm:claude@hbo-gates-v6`) are יִרְאוּהָ, תִּשְׁמָעוּהָ (main) and אִכְלוּהָ, שְׁמָעוּהָ (closed-first);
   specs in the library at nabu/notes/hbo/rule-gaps-501/. A form the Codex lacks may be deduced from Joüon–Muraoka's
@@ -115,7 +115,7 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is pac
   docs/rules/hbo-closed.md lists every closed lexeme and the forms the rules do not give yet.
 
 ## Merging
-- hbo merges (2026-11-29, docs/rules/hbo.md): the conjugation is a lexeme of its own (the wayyiqtol perfective and
+- hbo merges (2026-11-29, packages/katantra/languages/hbo/notes/rules.md): the conjugation is a lexeme of its own (the wayyiqtol perfective and
   past, the weqatal imperfective and future: JM § 117-119): `qatal` ∅ or the weqatal's וְ before the perfect's endings (`perf-1cs` … `perf-3cp`),
   `yiqtol` ∅ or the wayyiqtol's וַ with the prefixes (`impf-1cs`, `impf-1cp`, `impf-2`, `impf-3`, `impf-3fs`) and the
   endings the imperfect and the imperative share (`fs.verb`, `mp.verb`, `fp.verb`, `ms.verb` ∅); `impv`, `inf`, `ptc`,
@@ -126,7 +126,7 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is pac
   yiqtol or the wayyiqtol only (`has: {Aspect: Imp, Mood: Ind}`, no tense, or Tense=Past), whose vav states `outside:
   [Person]`. `jus`, `coh` stand for whole stored forms (no person named); a pronoun's person, gender and number
   are its own (stored); demonstratives still choose values (REVIEW).
-- Phrases (issue #64, docs/rules/hbo-phrases.md from packages/core/scripts/hbo-phrases.ts, REVIEW): language.yaml
+- Phrases (issue #64, packages/katantra/languages/hbo/notes/phrases.md from Katantra's tools/notes/hbo-phrases.ts, REVIEW): language.yaml
   `phrase`. Noun subjects are not found (#249): state `n`, `head`, `rel` where two verbs could take one, and where a
   name in a construct or after אֶת would be found as a verb's subject (`nmod`, `obj`). A construct noun lists `cons`
   even where its form is the absolute (קוֹל יְהוָה), or a swap puts an absolute in its place.

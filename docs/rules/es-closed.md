@@ -2,7 +2,7 @@
 
 - Status: drafted 2026-12-01 for [ADR 0162](../adr/0162-tracks.md) (tracks); every line REVIEW.
 - Sources: none cited. The reference library holds no grammar of present-day Spanish (only Lloyd's historical one), so
-  the inventory follows the course's own lexicon and docs/rules/es.md, and the units follow the main track's
+  the inventory follows the course's own lexicon and packages/katantra/languages/es/notes/rules.md, and the units follow the main track's
   conventions (courses/es/README.md: Cuban forms canonical, pan-Hispanic ones accepted). A grammar to check it against
   (Butt & Benjamin's, for one) would be welcome. Every sentence is drafted by an LLM and awaits a native reader.
 

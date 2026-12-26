@@ -17,8 +17,8 @@ or, for a given issue:
 2. The epic, #30: what R, P, C, G and T mean, and the rules for every issue.
 3. Your issue and its parent (the course's "reach chg's architecture" issue). Read the comments too: an earlier
    agent may have left notes.
-4. The ADRs it names. chg is the model for everything: `packages/katantra/languages/chg/language.yaml`, `docs/rules/chg.md`,
-   `docs/rules/chg-phrases.md`, `courses/chg/course.yaml`.
+4. The ADRs it names. chg is the model for everything: `packages/katantra/languages/chg/language.yaml`, `packages/katantra/languages/chg/notes/rules.md`,
+   `packages/katantra/languages/chg/notes/phrases.md`, `courses/chg/course.yaml`.
 5. The course's notes in the reference library (`cd pipeline && uv run nabu refs find …`; `nabu/notes/<course>/`):
    its generator and what earlier sessions learned. The library is private: never copy its text into the repo,
    issues or commits.
@@ -137,7 +137,7 @@ commands that were missing, traps, what took longest. Later agents read it.
 - A stated `n` counts the compiled token's lexemes, after a zero folds into its base (jv's `av`): numbering the
   source's list gives `parse.token-relation` errors whose message names the lexeme each `n` is. A first clause's
   subject (*Yèn aku bisa, aku teka*) is a rival of the main clause's for one head: state both.
-- The doc and vectors: copy packages/core/scripts/chg-phrases.ts per language (uz-phrases.ts) and run it from
+- The doc and vectors: copy Katantra's tools/notes/chg-phrases.ts per language (uz-phrases.ts) and run it from
   packages/core; the conformance harnesses pick the new JSON up by its name.
 
 **C, uz (#94, 2026-12-16).** Short once P was in: set the two keys, read `nabu compose`, build.
@@ -273,7 +273,7 @@ form signatures and story distractors, 8 errors, and left a classifier question 
   a rare verb or a new word for one spelling: left for the owner.
 
 **P, fa (#53, 2026-12-16).** A subject marks its verb's person and number (`phrase`: PRON drops, NOUN and PROPN do not;
-Yousef p. 178); docs/rules/fa-phrases.md and 36 vectors from packages/core/scripts/fa-phrases.ts (a copy of uz's).
+Yousef p. 178); packages/katantra/languages/fa/notes/phrases.md and 36 vectors from Katantra's tools/notes/fa-phrases.ts (a copy of uz's).
 - Pronouns stored no Person or Number, so only او found a head: store them on the personal pronouns first.
 - fa has no singular zero on nouns, so a bare noun left Number open and the verb took 3pl. A phrase role's new `default`
   (schema; core `phraseValue`, after the word's own) makes it singular; `realises` would override -hā's plural. A
@@ -415,7 +415,7 @@ agrees with the object (`Subcat: Tran`, a lexical feature stored on 16 verbs, in
 - The builder gives hbo no readings: the session's script filled them from nabu.audio.pointing, whose stress by
   rule is often wrong (-ēhem, segolate-like -énâ, weqatal's -tî): read each one. A token copied from a maqaf-bound
   place keeps its "-" (`reading.bound` names it).
-- Read every form: the rules still give some wrong (listed in docs/rules/hbo.md); such a line is dropped, never the
+- Read every form: the rules still give some wrong (listed in packages/katantra/languages/hbo/notes/rules.md); such a line is dropped, never the
   rule bent. Most of what is left is one word by nature (מָה, הִנֵּה, אֶת's and מִן's own allomorphs, the qere, the
   pausal forms) or a suffix allomorph whose second host the course has not taught.
 

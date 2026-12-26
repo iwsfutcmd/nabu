@@ -31,7 +31,7 @@ Policies marked **REVIEW** await linguistic sign-off.
 ## Where the rest went
 
 - Reading schemes (ADR 0109): `packages/katantra/schemes/`. `pnpm codegen` copies them into `@nabu/schema/schemes`.
-- Character tables (`pnpm tables`) and keyboard layouts (ADR 0025): `packages/katantra/characters/` and `keyboards/`.
+- Character tables (Katantra's `npm run characters`) and keyboard layouts (ADR 0025): `packages/katantra/characters/` and `keyboards/`.
 - The sound statement (ADR 0148) is described in Katantra's `spec/sound.md`. Grading reads it (ADR 0148, "What a miss is";
   `grade` in `packages/core/src/match/grade.ts`), and the learner fold counts misses by correspondence
   (`<profile id>:<id>`). `spelling-choice`, `char-read`, `reading-feature` and minimal ruby take their options from it.

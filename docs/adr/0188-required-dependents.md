@@ -39,4 +39,4 @@ alternative takes the auxiliary where no subject is written (`lacks: [Person]`).
 - One story line was refused, rightly: *Ahoj, Lucka! Kde si bola cez víkend?* had Lucka found as the subject. Its
   token now says `vocative`, a role sk's nouns and names take in the nominative, marking nothing (REVIEW).
 - The conditional (*čítal by som*) is the same: som there is `aux` of the -l form too.
-- Vectors: conformance/realise-sk-phrases.json, `auxiliary/*` and `phrase-swaps/sk/*`.
+- Vectors: packages/katantra/vectors/realise-sk-phrases.json, `auxiliary/*` and `phrase-swaps/sk/*`.

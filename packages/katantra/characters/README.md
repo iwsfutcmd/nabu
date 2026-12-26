@@ -1,6 +1,6 @@
 # Tables of Chinese characters
 
-Generated from published data by `nabu tables` in [Nabu](https://github.com/iwsfutcmd/nabu); each file names its source and
+Generated from published data by `npm run characters` (`tools/characters.ts`); each file names its source and
 licence. **These are not CC0**: whoever ships one ships its notice.
 
 | File | What it says | From | Licence |

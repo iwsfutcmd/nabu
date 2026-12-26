@@ -8,7 +8,7 @@ the course's units and its language's lexicon; the compiler checks the two agree
 (`enrich.transliteration-mismatch`). Where the language declares a notation
 (languages/yue/language.yaml), each lexeme's lexical form is written too, each character followed
 by its syllable: the form both orthographies' `spell` statements write the word from
-(docs/rules/yue.md).
+(packages/katantra/languages/yue/notes/rules.md).
 
 Accept sets (`reverse`) are converted too: each character of an alternative takes the reading the
 sentence pins for it, else the one the course pins for that word everywhere, else PyCantonese's.

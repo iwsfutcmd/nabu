@@ -1,6 +1,6 @@
 # Cuban Spanish (courses/es)
 
-Notes for this language only; the root CLAUDE.md applies too. Its lexicon is packages/katantra/languages/es, its rules docs/rules/es*.md.
+Notes for this language only; the root CLAUDE.md applies too. Its lexicon is packages/katantra/languages/es, its rules in notes/ there (docs/rules/es-closed.md: the closed-first track).
 
 ## The course (see docs/adr/0076–0077)
 - courses/es: thirty units A1–B2 for heritage speakers; courses/es/README.md is the brief, syllabus and conventions.
@@ -28,7 +28,7 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is pac
   docs/rules/es-closed.md lists every closed lexeme (no grammar in the library: uncited). 2pl (vosotros) is `except`.
 
 ## Merging
-- es merges (2026-12-01, docs/rules/es.md): its twelve realisation rules are affixes' allomorphs, written from them in
+- es merges (2026-12-01, packages/katantra/languages/es/notes/rules.md): its twelve realisation rules are affixes' allomorphs, written from them in
   the rules' order. A verb takes a tense or mood, a zero (`pres`, `impf`, `pret`, `fut`, `cond`, `subj`, `subj.impf`,
   `imp`; `neg` after `imp`: no hables), then its person's ending (`1sg` … `3pl`, or `sg.verb` where the course leaves
   the person out: era, sería), by a strong past's class, then the lemma's -ar, -er or -ir (allomorph `base`), then hay's
@@ -40,7 +40,7 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is pac
   rule reads it), bringing nothing: a role their form does not show is meaning, not grammar (the owner, 2026-12-09);
   lo `Case: Acc` and le `Case: Dat` are their own. Before a finite verb, words apart.
   A new es token lists its lexemes, never `feats` on its base (but a pronoun's own values).
-- Phrases (docs/rules/es-phrases.md, REVIEW): a preposition states `case` onto its noun (#560); al and del store Masc,
+- Phrases (packages/katantra/languages/es/notes/phrases.md, REVIEW): a preposition states `case` onto its noun (#560); al and del store Masc,
   Sing. A reflexive nos, me, te or se beside its subject states `expl:pv` onto its verb, so the line is not composed
   (a swap would leave the pronoun behind: ellos me levantan). A conjunction before a subject set against the one before it states `cc` onto that pronoun (y ella
   construyó una familia), which is then never left out. `nabu compose ../courses/es` ends with the lines passed over.

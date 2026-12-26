@@ -272,9 +272,9 @@ infinitive no longer takes the ezafe and an object clitic both, which ADR 0166 m
 the old order let through (the clitic merged after it). The per-language conformance vectors pass unchanged but three
 of fa's from ADR 0166, written the same day, which pinned the old order (the plural written after a possessive, the
 object clitic before the person ending) or the indefinite's own `Definite` in its `lacks`;
-conformance/realise-merge.json's invented language pinned the old order too (an `attach` for an enclitic, a `needs`
+packages/katantra/vectors/realise-merge.json's invented language pinned the old order too (an `attach` for an enclitic, a `needs`
 suffix or an object clitic written too early, `lacks` as order) and now pins this; vectors that carry a copy of uz's
 and sk's entries carry their new `on`.
 
-**For the owner (REVIEW):** fa's na- with be- (na-be-ravam) merges as before (docs/rules/fa.md put na- outside both);
+**For the owner (REVIEW):** fa's na- with be- (na-be-ravam) merges as before (packages/katantra/languages/fa/notes/rules.md put na- outside both);
 Persian drops be- under na-, so `subj` could exclude `neg` (`lacks: [Polarity]`) if you agree.

@@ -1,0 +1,4283 @@
+{
+ "$comment": "Projections (ADR 0148; Nabu's docs/migration-design.md, 'Stages 5 and 6'): what a spelling says, read forwards off its letters by the profile's stated correspondences (sound-read), two spellings compared by sound (sound-compare: same, free, and the places they differ), a word's other spellings of its sound (sound-spellings); and a reading scheme's relation to the spelling it annotates (reading-spells, by dynamic programming), the pieces a script leaves open (reading-variants) and minimal ruby (reading-open). Profiles: es-Latn/standard (Cuban: seseo, yeísmo, b/v, silent h, stress), fa-Arab/standard (ADR 0142's sets), jv-Latn/pujl (an [ɔ] by what follows it, `rest`); schemes: schluessel (of chg-Arab/standard), tiberian (of hbo-Hebr/tiberian's consonantal text, its points ignored),pinyin and baxter (sets only).",
+ "vectors": [
+  {
+   "id": "projection/es/b-v",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "es-Latn/standard",
+    "expected": "haber",
+    "typed": "haver"
+   },
+   "expected": {
+    "same": true,
+    "free": false,
+    "differs": [
+     {
+      "expected": "b",
+      "typed": "v",
+      "rule": "b",
+      "kind": "fixed"
+     }
+    ]
+   },
+   "note": "b and v say one sound: a fixed correspondence, so which one is the word's own."
+  },
+  {
+   "id": "projection/es/h-silent",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "es-Latn/standard",
+    "expected": "hablar",
+    "typed": "ablar"
+   },
+   "expected": {
+    "same": true,
+    "free": false,
+    "differs": [
+     {
+      "expected": "h",
+      "typed": "",
+      "rule": "~h",
+      "kind": "fixed",
+      "note": "sound-alike"
+     }
+    ]
+   },
+   "note": "h says nothing: left out, it is a place with nothing on one side."
+  },
+  {
+   "id": "projection/es/h-and-c",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "es-Latn/standard",
+    "expected": "hacer",
+    "typed": "aser"
+   },
+   "expected": {
+    "same": true,
+    "free": false,
+    "differs": [
+     {
+      "expected": "h",
+      "typed": "",
+      "rule": "~h",
+      "kind": "fixed"
+     },
+     {
+      "expected": "c",
+      "typed": "s",
+      "rule": "s",
+      "kind": "fixed"
+     }
+    ]
+   },
+   "note": "Two places: the silent h and c before e (seseo)."
+  },
+  {
+   "id": "projection/es/z-s",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "es-Latn/standard",
+    "expected": "caza",
+    "typed": "casa"
+   },
+   "expected": {
+    "same": true,
+    "free": false,
+    "differs": [
+     {
+      "expected": "z",
+      "typed": "s",
+      "rule": "s",
+      "kind": "fixed"
+     }
+    ]
+   },
+   "note": "Seseo: z and s say one sound in Cuba."
+  },
+  {
+   "id": "projection/es/c-before-i",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "es-Latn/standard",
+    "expected": "cine",
+    "typed": "sine"
+   },
+   "expected": {
+    "same": true,
+    "free": false,
+    "differs": [
+     {
+      "expected": "c",
+      "typed": "s",
+      "rule": "s",
+      "kind": "fixed"
+     }
+    ]
+   },
+   "note": "c before i says s."
+  },
+  {
+   "id": "projection/es/c-before-a",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "es-Latn/standard",
+    "expected": "casa",
+    "typed": "sasa"
+   },
+   "expected": {
+    "same": false,
+    "free": false,
+    "differs": []
+   },
+   "note": "c before a says k, not s: the context decides."
+  },
+  {
+   "id": "projection/es/qu-k",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "es-Latn/standard",
+    "expected": "queso",
+    "typed": "keso"
+   },
+   "expected": {
+    "same": true,
+    "free": false,
+    "differs": [
+     {
+      "expected": "qu",
+      "typed": "k",
+      "rule": "k",
+      "kind": "fixed"
+     }
+    ]
+   },
+   "note": "qu before e and k both say k."
+  },
+  {
+   "id": "projection/es/c-k",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "es-Latn/standard",
+    "expected": "casa",
+    "typed": "kasa"
+   },
+   "expected": {
+    "same": true,
+    "free": false,
+    "differs": [
+     {
+      "expected": "c",
+      "typed": "k",
+      "rule": "k",
+      "kind": "fixed"
+     }
+    ]
+   },
+   "note": "c before a and k both say k (kilo)."
+  },
+  {
+   "id": "projection/es/qu-before-a",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "es-Latn/standard",
+    "expected": "casa",
+    "typed": "quasa"
+   },
+   "expected": {
+    "same": false,
+    "free": false,
+    "differs": []
+   },
+   "note": "qu says k only before e or i: before a, q and u are read as themselves."
+  },
+  {
+   "id": "projection/es/g-j",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "es-Latn/standard",
+    "expected": "gente",
+    "typed": "jente"
+   },
+   "expected": {
+    "same": true,
+    "free": false,
+    "differs": [
+     {
+      "expected": "g",
+      "typed": "j",
+      "rule": "h",
+      "kind": "fixed"
+     }
+    ]
+   },
+   "note": "g before e and j say one sound."
+  },
+  {
+   "id": "projection/es/g-before-a",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "es-Latn/standard",
+    "expected": "gato",
+    "typed": "jato"
+   },
+   "expected": {
+    "same": false,
+    "free": false,
+    "differs": []
+   },
+   "note": "g before a says g."
+  },
+  {
+   "id": "projection/es/gu-before-e",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "es-Latn/standard",
+    "expected": "guerra",
+    "typed": "guerra"
+   },
+   "expected": {
+    "same": true,
+    "free": false,
+    "differs": []
+   },
+   "note": "gu before e is one sound, g."
+  },
+  {
+   "id": "projection/es/gu-g-before-e",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "es-Latn/standard",
+    "expected": "guerra",
+    "typed": "gerra"
+   },
+   "expected": {
+    "same": false,
+    "free": false,
+    "differs": []
+   },
+   "note": "g before e says the sound of j, not g: the longest match and its context."
+  },
+  {
+   "id": "projection/es/gui-gui-diaeresis",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "es-Latn/standard",
+    "expected": "pingüino",
+    "typed": "pinguino"
+   },
+   "expected": {
+    "same": false,
+    "free": false,
+    "differs": []
+   },
+   "note": "gü before i says g and u; gu says g: the diaeresis carries sound."
+  },
+  {
+   "id": "projection/es/ll-y",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "es-Latn/standard",
+    "expected": "llave",
+    "typed": "yave"
+   },
+   "expected": {
+    "same": true,
+    "free": false,
+    "differs": [
+     {
+      "expected": "ll",
+      "typed": "y",
+      "rule": "ʝ",
+      "kind": "fixed"
+     }
+    ]
+   },
+   "note": "Yeísmo: ll and y say one sound."
+  },
+  {
+   "id": "projection/es/longest-ll",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "es-Latn/standard",
+    "expected": "calle",
+    "typed": "caye"
+   },
+   "expected": {
+    "same": true,
+    "free": false,
+    "differs": [
+     {
+      "expected": "ll",
+      "typed": "y",
+      "rule": "ʝ",
+      "kind": "fixed"
+     }
+    ]
+   },
+   "note": "ll is read as one place (the longest written form), not two l."
+  },
+  {
+   "id": "projection/es/ch",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "es-Latn/standard",
+    "expected": "mucho",
+    "typed": "muco"
+   },
+   "expected": {
+    "same": false,
+    "free": false,
+    "differs": []
+   },
+   "note": "ch is one sound of its own: not c and a silent h."
+  },
+  {
+   "id": "projection/es/y-final-vowel",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "es-Latn/standard",
+    "expected": "hoy",
+    "typed": "holl"
+   },
+   "expected": {
+    "same": false,
+    "free": false,
+    "differs": []
+   },
+   "note": "y at the end of a word is the vowel i, not the sound of ll."
+  },
+  {
+   "id": "projection/es/rr-r-start",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "es-Latn/standard",
+    "expected": "rosa",
+    "typed": "rrosa"
+   },
+   "expected": {
+    "same": true,
+    "free": false,
+    "differs": [
+     {
+      "expected": "r",
+      "typed": "rr",
+      "rule": "rr",
+      "kind": "fixed"
+     }
+    ]
+   },
+   "note": "r at the start of a word is the trill, as rr is."
+  },
+  {
+   "id": "projection/es/rr-r-inside",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "es-Latn/standard",
+    "expected": "perro",
+    "typed": "pero"
+   },
+   "expected": {
+    "same": false,
+    "free": false,
+    "differs": []
+   },
+   "note": "Between vowels r is the tap and rr the trill: two sounds."
+  },
+  {
+   "id": "projection/es/rr-after-n",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "es-Latn/standard",
+    "expected": "honra",
+    "typed": "honrra"
+   },
+   "expected": {
+    "same": true,
+    "free": false,
+    "differs": [
+     {
+      "expected": "r",
+      "typed": "rr",
+      "rule": "rr",
+      "kind": "fixed"
+     }
+    ]
+   },
+   "note": "After n, r is the trill."
+  },
+  {
+   "id": "projection/es/x",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "es-Latn/standard",
+    "expected": "taxi",
+    "typed": "tasi"
+   },
+   "expected": {
+    "same": false,
+    "free": false,
+    "differs": []
+   },
+   "note": "x says k and s."
+  },
+  {
+   "id": "projection/es/case",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "es-Latn/standard",
+    "expected": "Cuba",
+    "typed": "cuba"
+   },
+   "expected": {
+    "same": true,
+    "free": false,
+    "differs": []
+   },
+   "note": "Case is folded as the profile folds it."
+  },
+  {
+   "id": "projection/es/stress/esta",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "es-Latn/standard",
+    "expected": "está",
+    "typed": "esta"
+   },
+   "expected": {
+    "same": false,
+    "free": false,
+    "differs": []
+   },
+   "note": "The accent writes stress: esta is stressed on its first syllable by the default rule, está on its last."
+  },
+  {
+   "id": "projection/es/stress/tambien",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "es-Latn/standard",
+    "expected": "también",
+    "typed": "tambien"
+   },
+   "expected": {
+    "same": false,
+    "free": false,
+    "differs": []
+   },
+   "note": "tambien (ends in n) would be stressed on tam-."
+  },
+  {
+   "id": "projection/es/stress/hablo",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "es-Latn/standard",
+    "expected": "hablo",
+    "typed": "háblo"
+   },
+   "expected": {
+    "same": true,
+    "free": false,
+    "differs": [
+     {
+      "expected": "a",
+      "typed": "á",
+      "rule": "stress",
+      "kind": "fixed",
+      "note": "accent"
+     }
+    ]
+   },
+   "note": "háblo says hablo: the default already stresses ha-. The mark is a place of its own (rule stress)."
+  },
+  {
+   "id": "projection/es/stress/examen",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "es-Latn/standard",
+    "expected": "examen",
+    "typed": "exámen"
+   },
+   "expected": {
+    "same": true,
+    "free": false,
+    "differs": [
+     {
+      "expected": "a",
+      "typed": "á",
+      "rule": "stress",
+      "kind": "fixed",
+      "note": "accent"
+     }
+    ]
+   },
+   "note": "exámen says examen."
+  },
+  {
+   "id": "projection/es/stress/tu",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "es-Latn/standard",
+    "expected": "tú",
+    "typed": "tu"
+   },
+   "expected": {
+    "same": false,
+    "free": false,
+    "differs": []
+   },
+   "note": "A marked monosyllable is stressed; an unmarked one has no stress: tu and tú differ."
+  },
+  {
+   "id": "projection/es/stress/el",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "es-Latn/standard",
+    "expected": "el",
+    "typed": "el"
+   },
+   "expected": {
+    "same": true,
+    "free": false,
+    "differs": []
+   },
+   "note": "An unmarked monosyllable read as itself."
+  },
+  {
+   "id": "projection/es/stress/dia",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "es-Latn/standard",
+    "expected": "día",
+    "typed": "dia"
+   },
+   "expected": {
+    "same": false,
+    "free": false,
+    "differs": []
+   },
+   "note": "Hiatus: í is a syllable of its own (two syllables); dia would be one."
+  },
+  {
+   "id": "projection/es/stress/baul",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "es-Latn/standard",
+    "expected": "baúl",
+    "typed": "baul"
+   },
+   "expected": {
+    "same": false,
+    "free": false,
+    "differs": []
+   },
+   "note": "ú carries the mark, so it does not join a."
+  },
+  {
+   "id": "projection/es/stress/default-consonant",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "es-Latn/standard",
+    "expected": "hablar",
+    "typed": "hablár"
+   },
+   "expected": {
+    "same": true,
+    "free": false,
+    "differs": [
+     {
+      "expected": "a",
+      "typed": "á",
+      "rule": "stress",
+      "kind": "fixed",
+      "note": "accent"
+     }
+    ]
+   },
+   "note": "Ending in r: stressed on the last syllable by default, as hablár marks."
+  },
+  {
+   "id": "projection/es/stress/default-n",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "es-Latn/standard",
+    "expected": "examen",
+    "typed": "examén"
+   },
+   "expected": {
+    "same": false,
+    "free": false,
+    "differs": []
+   },
+   "note": "Ending in n: stressed on the next to last by default; examén is stressed on its last."
+  },
+  {
+   "id": "projection/es/stress/diphthong",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "es-Latn/standard",
+    "expected": "cuidado",
+    "typed": "cuidado"
+   },
+   "expected": {
+    "same": true,
+    "free": false,
+    "differs": []
+   },
+   "note": "ui is one nucleus (two weak vowels)."
+  },
+  {
+   "id": "projection/es/read/hablar",
+   "op": "sound-read",
+   "args": {
+    "orthography": "es-Latn/standard",
+    "text": "hablar"
+   },
+   "expected": {
+    "sites": [
+     {
+      "says": "",
+      "written": "h",
+      "rule": "~h",
+      "kind": "fixed"
+     },
+     {
+      "says": "a",
+      "written": "a"
+     },
+     {
+      "says": "b",
+      "written": "b",
+      "rule": "b"
+     },
+     {
+      "says": "l"
+     },
+     {
+      "says": "a"
+     },
+     {
+      "says": "r"
+     }
+    ],
+    "syllables": 2,
+    "stressed": 1
+   },
+   "note": "A silent site is kept; a letter no correspondence names says itself, with no rule."
+  },
+  {
+   "id": "projection/es/read/cuidado",
+   "op": "sound-read",
+   "args": {
+    "orthography": "es-Latn/standard",
+    "text": "cuidado"
+   },
+   "expected": {
+    "syllables": 3,
+    "stressed": 1
+   },
+   "note": "cui-da-do: ui one syllable; ends in o, so da is stressed."
+  },
+  {
+   "id": "projection/es/read/dia",
+   "op": "sound-read",
+   "args": {
+    "orthography": "es-Latn/standard",
+    "text": "día"
+   },
+   "expected": {
+    "syllables": 2,
+    "stressed": 0
+   },
+   "note": "dí-a: the marked í is a syllable and is stressed."
+  },
+  {
+   "id": "projection/es/read/guerra",
+   "op": "sound-read",
+   "args": {
+    "orthography": "es-Latn/standard",
+    "text": "guerra"
+   },
+   "expected": {
+    "sites": [
+     {
+      "says": "g",
+      "written": "gu",
+      "rule": "g"
+     },
+     {
+      "says": "e"
+     },
+     {
+      "says": "rr",
+      "written": "rr",
+      "rule": "rr"
+     },
+     {
+      "says": "a"
+     }
+    ]
+   },
+   "note": "gu before e is one site; rr one site."
+  },
+  {
+   "id": "projection/es/read/llover",
+   "op": "sound-read",
+   "args": {
+    "orthography": "es-Latn/standard",
+    "text": "llover"
+   },
+   "expected": {
+    "sites": [
+     {
+      "says": "ʝ",
+      "written": "ll"
+     },
+     {
+      "says": "o"
+     },
+     {
+      "says": "b",
+      "written": "v"
+     },
+     {
+      "says": "e"
+     },
+     {
+      "says": "r"
+     }
+    ]
+   },
+   "note": "Longest match: ll one site."
+  },
+  {
+   "id": "projection/es/spellings/hablar",
+   "op": "sound-spellings",
+   "args": {
+    "orthography": "es-Latn/standard",
+    "text": "hablar"
+   },
+   "expected": [
+    "ablar",
+    "havlar"
+   ],
+   "note": "One place traded each: the silent h dropped, b for v."
+  },
+  {
+   "id": "projection/es/spellings/casa",
+   "op": "sound-spellings",
+   "args": {
+    "orthography": "es-Latn/standard",
+    "text": "casa"
+   },
+   "expected": [
+    "caza"
+   ],
+   "note": "s traded for z (c before a is read back and refused). k, the sound's rare spelling, is never offered for c."
+  },
+  {
+   "id": "projection/es/spellings/capital",
+   "op": "sound-spellings",
+   "args": {
+    "orthography": "es-Latn/standard",
+    "text": "Cuba"
+   },
+   "expected": [
+    "Cuva"
+   ],
+   "note": "A capital stays a capital."
+  },
+  {
+   "id": "projection/es/spellings/gente",
+   "op": "sound-spellings",
+   "args": {
+    "orthography": "es-Latn/standard",
+    "text": "gente"
+   },
+   "expected": [
+    "jente"
+   ],
+   "note": "g before e for j."
+  },
+  {
+   "id": "projection/es/spellings/guerra",
+   "op": "sound-spellings",
+   "args": {
+    "orthography": "es-Latn/standard",
+    "text": "guerra"
+   },
+   "expected": [],
+   "note": "gu for g would read as the sound of j; r for rr would be the tap: none."
+  },
+  {
+   "id": "projection/es/spellings/llave",
+   "op": "sound-spellings",
+   "args": {
+    "orthography": "es-Latn/standard",
+    "text": "llave"
+   },
+   "expected": [
+    "yave",
+    "llabe"
+   ],
+   "note": "ll for y, v for b."
+  },
+  {
+   "id": "projection/es/spellings/queso",
+   "op": "sound-spellings",
+   "args": {
+    "orthography": "es-Latn/standard",
+    "text": "queso"
+   },
+   "expected": [
+    "quezo"
+   ],
+   "note": "s for z (c before o refused); k is never offered for qu."
+  },
+  {
+   "id": "projection/es/spellings/tambien",
+   "op": "sound-spellings",
+   "args": {
+    "orthography": "es-Latn/standard",
+    "text": "también"
+   },
+   "expected": [
+    "tamvién"
+   ],
+   "note": "No stress-mark variants: only b for v; the accent stays."
+  },
+  {
+   "id": "projection/es/spellings/hoy",
+   "op": "sound-spellings",
+   "args": {
+    "orthography": "es-Latn/standard",
+    "text": "hoy"
+   },
+   "expected": [
+    "oy"
+   ],
+   "note": "Final y after a vowel is the vowel: no ll for it."
+  },
+  {
+   "id": "projection/es/rare/kilo",
+   "op": "sound-spellings",
+   "args": {
+    "orthography": "es-Latn/standard",
+    "text": "kilo"
+   },
+   "expected": [
+    "quilo"
+   ],
+   "note": "A word the norm writes with the rare spelling has its leftover: the usual spelling is offered (c before i is read back as s and refused)."
+  },
+  {
+   "id": "projection/es/rare/kasa",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "es-Latn/standard",
+    "expected": "casa",
+    "typed": "kasa"
+   },
+   "expected": {
+    "same": true,
+    "sounds": true,
+    "free": false,
+    "differs": [
+     {
+      "expected": "c",
+      "typed": "k",
+      "rule": "k",
+      "kind": "fixed",
+      "note": "sound-alike"
+     }
+    ]
+   },
+   "note": "The rare spelling is read as the same sound: typed for the usual one it is the right sound with the wrong letter."
+  },
+  {
+   "id": "projection/es/spellings/casi",
+   "op": "sound-spellings",
+   "args": {
+    "orthography": "es-Latn/standard",
+    "text": "casi"
+   },
+   "expected": [
+    "caci",
+    "cazi"
+   ],
+   "note": "A final i is never traded for y: y says i only after a vowel at the end."
+  },
+  {
+   "id": "projection/es/y-after-consonant",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "es-Latn/standard",
+    "expected": "casi",
+    "typed": "casy"
+   },
+   "expected": {
+    "same": false,
+    "free": false,
+    "differs": []
+   },
+   "note": "y at the end after a consonant is not the vowel."
+  },
+  {
+   "id": "projection/fa/sin-sad",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "fa-Arab/standard",
+    "expected": "صد",
+    "typed": "سد"
+   },
+   "expected": {
+    "same": true,
+    "free": false,
+    "differs": [
+     {
+      "expected": "ص",
+      "typed": "س",
+      "rule": "s",
+      "kind": "fixed",
+      "note": "sound-alike"
+     }
+    ]
+   },
+   "note": "fa: ص and س say one sound (ADR 0142's sets, fixed)."
+  },
+  {
+   "id": "projection/fa/ze-zal",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "fa-Arab/standard",
+    "expected": "ذهن",
+    "typed": "زهن"
+   },
+   "expected": {
+    "same": true,
+    "free": false,
+    "differs": [
+     {
+      "expected": "ذ",
+      "typed": "ز",
+      "rule": "z",
+      "kind": "fixed",
+      "note": "sound-alike"
+     }
+    ]
+   },
+   "note": "ذ and ز say one sound."
+  },
+  {
+   "id": "projection/fa/te-ta",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "fa-Arab/standard",
+    "expected": "طلا",
+    "typed": "تلا"
+   },
+   "expected": {
+    "same": true,
+    "free": false,
+    "differs": [
+     {
+      "expected": "ط",
+      "typed": "ت",
+      "rule": "t",
+      "kind": "fixed",
+      "note": "sound-alike"
+     }
+    ]
+   },
+   "note": "ط and ت say one sound."
+  },
+  {
+   "id": "projection/fa/he-he",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "fa-Arab/standard",
+    "expected": "حال",
+    "typed": "هال"
+   },
+   "expected": {
+    "same": true,
+    "free": false,
+    "differs": [
+     {
+      "expected": "ح",
+      "typed": "ه",
+      "rule": "h",
+      "kind": "fixed",
+      "note": "sound-alike"
+     }
+    ]
+   },
+   "note": "ح and ه say one sound."
+  },
+  {
+   "id": "projection/fa/ain-hamza",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "fa-Arab/standard",
+    "expected": "علم",
+    "typed": "ءلم"
+   },
+   "expected": {
+    "same": true,
+    "free": false,
+    "differs": [
+     {
+      "expected": "ع",
+      "typed": "ء",
+      "rule": "ʔ",
+      "kind": "fixed",
+      "note": "sound-alike"
+     }
+    ]
+   },
+   "note": "ع and ء say one sound."
+  },
+  {
+   "id": "projection/fa/qaf-ghain",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "fa-Arab/standard",
+    "expected": "قند",
+    "typed": "غند"
+   },
+   "expected": {
+    "same": true,
+    "free": false,
+    "differs": [
+     {
+      "expected": "ق",
+      "typed": "غ",
+      "rule": "ɢ",
+      "kind": "fixed",
+      "note": "sound-alike"
+     }
+    ]
+   },
+   "note": "ق and غ say one sound in Iranian Persian."
+  },
+  {
+   "id": "projection/fa/other-letter",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "fa-Arab/standard",
+    "expected": "سد",
+    "typed": "شد"
+   },
+   "expected": {
+    "same": false,
+    "free": false,
+    "differs": []
+   },
+   "note": "س and ش are two sounds."
+  },
+  {
+   "id": "projection/fa/marks-ignored",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "fa-Arab/standard",
+    "expected": "کِتاب",
+    "typed": "کتاب"
+   },
+   "expected": {
+    "same": true,
+    "free": false,
+    "differs": []
+   },
+   "note": "Vowel marks are left aside: the unmarked spelling says what the marked one says."
+  },
+  {
+   "id": "projection/fa/spellings/sad",
+   "op": "sound-spellings",
+   "args": {
+    "orthography": "fa-Arab/standard",
+    "text": "صد"
+   },
+   "expected": [
+    "سد",
+    "ثد"
+   ],
+   "note": "Each other letter of the set."
+  },
+  {
+   "id": "projection/fa/spellings/marks-kept",
+   "op": "sound-spellings",
+   "args": {
+    "orthography": "fa-Arab/standard",
+    "text": "صَد"
+   },
+   "expected": [
+    "سَد",
+    "ثَد"
+   ],
+   "note": "A traded letter keeps its marks."
+  },
+  {
+   "id": "projection/fa/spellings/before-zwnj",
+   "op": "sound-spellings",
+   "args": {
+    "orthography": "fa-Arab/standard",
+    "text": "لباس\u200cها"
+   },
+   "expected": [
+    "لباص\u200cها",
+    "لباث\u200cها",
+    "لباس\u200cحا"
+   ],
+   "note": "A letter before a half-space is still that letter."
+  },
+  {
+   "id": "projection/apc-latn/read-e-i",
+   "op": "sound-read",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "text": "3indi"
+   },
+   "expected": {
+    "sites": [
+     {
+      "says": "3",
+      "written": "3"
+     },
+     {
+      "says": "e",
+      "written": "i",
+      "rule": "e",
+      "kind": "free"
+     },
+     {
+      "says": "n",
+      "written": "n"
+     },
+     {
+      "says": "d",
+      "written": "d"
+     },
+     {
+      "says": "e",
+      "written": "i",
+      "rule": "e",
+      "kind": "free"
+     }
+    ]
+   },
+   "note": "REVIEW (ADR 0148): Arabizi's e or i, free: i says what e says."
+  },
+  {
+   "id": "projection/apc-latn/e-i-free",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "expected": "3endi",
+    "typed": "3indi"
+   },
+   "expected": {
+    "same": true,
+    "free": true,
+    "differs": [
+     {
+      "expected": "e",
+      "typed": "i",
+      "rule": "e",
+      "kind": "free"
+     }
+    ]
+   },
+   "note": "3indi for 3endi: the same sound, an accepted variant."
+  },
+  {
+   "id": "projection/apc-latn/7-h",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "expected": "7abibi",
+    "typed": "habibi"
+   },
+   "expected": {
+    "same": false,
+    "free": false,
+    "differs": []
+   },
+   "note": "7 (ḥ) and h are two sounds: no correspondence makes them one."
+  },
+  {
+   "id": "projection/apc-latn/a-e",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "expected": "enta",
+    "typed": "inte"
+   },
+   "expected": {
+    "same": false,
+    "free": false,
+    "differs": []
+   },
+   "note": "Only e and i are one: a and e stay apart (enta, inte)."
+  },
+  {
+   "id": "projection/apc-latn/spellings-none",
+   "op": "sound-spellings",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "text": "3endi"
+   },
+   "expected": [],
+   "note": "A free correspondence leaves no spelling to learn."
+  },
+  {
+   "id": "projection/apc-latn/read-i-ee",
+   "op": "sound-read",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "text": "kbeer"
+   },
+   "expected": {
+    "sites": [
+     {
+      "says": "k",
+      "written": "k"
+     },
+     {
+      "says": "b",
+      "written": "b"
+     },
+     {
+      "says": "e",
+      "written": "ee",
+      "rule": "e",
+      "kind": "free"
+     },
+     {
+      "says": "r",
+      "written": "r"
+     }
+    ]
+   },
+   "note": "REVIEW (the owner, 2026-11-23): Arabizi's long i written i or ee, free: ee before a consonant is one site and says what e and i say."
+  },
+  {
+   "id": "projection/apc-latn/i-ee-free",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "expected": "akid",
+    "typed": "akeed"
+   },
+   "expected": {
+    "same": true,
+    "free": true,
+    "differs": [
+     {
+      "expected": "i",
+      "typed": "ee",
+      "rule": "e",
+      "kind": "free"
+     }
+    ]
+   },
+   "note": "akeed for akid: the same sound, an accepted variant (was another sound before the statement)."
+  },
+  {
+   "id": "projection/apc-latn/ee-i-free",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "expected": "meen",
+    "typed": "min"
+   },
+   "expected": {
+    "same": true,
+    "free": true,
+    "differs": [
+     {
+      "expected": "ee",
+      "typed": "i",
+      "rule": "e",
+      "kind": "free"
+     }
+    ]
+   },
+   "note": "And the other way round: the course writes meen (who). Sound alone says min is the same; whether min is another lexeme's form is the grader's question (grade/apc-latn/statement-i-ee-another-lexeme)."
+  },
+  {
+   "id": "projection/apc-latn/i-ee-short-vowel",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "expected": "bint",
+    "typed": "beent"
+   },
+   "expected": {
+    "same": true,
+    "free": true,
+    "differs": [
+     {
+      "expected": "i",
+      "typed": "ee",
+      "rule": "e",
+      "kind": "free"
+     }
+    ]
+   },
+   "note": "REVIEW: Arabizi writes no length, so the statement cannot tell a short i from a long one: beent for a short i is a variant too (its known cost)."
+  },
+  {
+   "id": "projection/apc-latn/i-ee-not-final",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "expected": "fi",
+    "typed": "fee"
+   },
+   "expected": {
+    "same": false,
+    "free": false,
+    "differs": []
+   },
+   "note": "Only before a consonant: at a word's end ee stays two e's (a final long i is i or e), another sound."
+  },
+  {
+   "id": "projection/apc-latn/i-ee-spellings-none",
+   "op": "sound-spellings",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "text": "kbir"
+   },
+   "expected": [],
+   "note": "A free correspondence leaves no spelling to learn."
+  },
+  {
+   "id": "projection/apc-latn/o-u-free",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "expected": "shukran",
+    "typed": "shokran"
+   },
+   "expected": {
+    "same": true,
+    "free": true,
+    "differs": [
+     {
+      "expected": "u",
+      "typed": "o",
+      "rule": "o",
+      "kind": "free"
+     }
+    ]
+   },
+   "note": "REVIEW (the owner, 2026-11-23): Arabizi's o or u, free: shokran for shukran is the same sound, an accepted variant."
+  },
+  {
+   "id": "projection/apc-latn/o-u-ou-free",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "expected": "mabsout",
+    "typed": "mabsot"
+   },
+   "expected": {
+    "same": true,
+    "free": true,
+    "differs": [
+     {
+      "expected": "ou",
+      "typed": "o",
+      "rule": "o",
+      "kind": "free"
+     }
+    ]
+   },
+   "note": "With ou, which the profile's french-ou fold reads as u: mabsot for mabsout is a variant too."
+  },
+  {
+   "id": "projection/apc-latn/o-u-long-vowel",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "expected": "ru7",
+    "typed": "ro7"
+   },
+   "expected": {
+    "same": true,
+    "free": true,
+    "differs": [
+     {
+      "expected": "u",
+      "typed": "o",
+      "rule": "o",
+      "kind": "free"
+     }
+    ]
+   },
+   "note": "REVIEW: Arabizi writes no length, so a long u written o is taken too (ro7 for ru7, go!), as a short u is (3umr for 3omr): the statement's known cost."
+  },
+  {
+   "id": "projection/apc-latn/o-u-not-e",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "expected": "ru7t",
+    "typed": "re7t"
+   },
+   "expected": {
+    "same": false,
+    "free": false,
+    "differs": []
+   },
+   "note": "Only o and u: e for u is another sound (re7t is not ru7t by this statement)."
+  },
+  {
+   "id": "projection/apc-latn/e-ei-free",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "expected": "bet",
+    "typed": "beit"
+   },
+   "expected": {
+    "same": true,
+    "free": true,
+    "differs": [
+     {
+      "expected": "e",
+      "typed": "ei",
+      "rule": "e",
+      "kind": "free"
+     }
+    ]
+   },
+   "note": "REVIEW (the owner, 2026-11-23): a long e written e or ei, free before a consonant: beit for bet."
+  },
+  {
+   "id": "projection/apc-latn/e-ei-short-vowel",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "expected": "bent",
+    "typed": "beint"
+   },
+   "expected": {
+    "same": true,
+    "free": true,
+    "differs": [
+     {
+      "expected": "e",
+      "typed": "ei",
+      "rule": "e",
+      "kind": "free"
+     }
+    ]
+   },
+   "note": "REVIEW: the statement cannot tell a long e from a short one: beint for bent (a short e) is a variant too, its known cost."
+  },
+  {
+   "id": "projection/apc-latn/e-ei-not-final",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "expected": "fi",
+    "typed": "fei"
+   },
+   "expected": {
+    "same": false,
+    "free": false,
+    "differs": []
+   },
+   "note": "Only before a consonant: at a word's end ei stays e and i, two sounds."
+  },
+  {
+   "id": "projection/apc-latn/read-q-initial",
+   "op": "sound-read",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "text": "abel"
+   },
+   "expected": {
+    "sites": [
+     {
+      "says": "2a",
+      "written": "a",
+      "rule": "2a",
+      "kind": "free"
+     },
+     {
+      "says": "b",
+      "written": "b"
+     },
+     {
+      "says": "e",
+      "written": "e",
+      "rule": "e",
+      "kind": "free"
+     },
+     {
+      "says": "l",
+      "written": "l"
+     }
+    ]
+   },
+   "note": "REVIEW (the owner, 2026-11-23): a ق that begins a word written 2 or not: a statement reads no sound out of nothing, so the 2 and the letter after it are one site, 2a or a at a word's start."
+  },
+  {
+   "id": "projection/apc-latn/q-initial-free",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "expected": "2abel",
+    "typed": "abel"
+   },
+   "expected": {
+    "same": true,
+    "free": true,
+    "differs": [
+     {
+      "expected": "2a",
+      "typed": "a",
+      "rule": "2a",
+      "kind": "free"
+     }
+    ]
+   },
+   "note": "abel for 2abel: the same sound, an accepted variant."
+  },
+  {
+   "id": "projection/apc-latn/q-initial-2y",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "expected": "2yes",
+    "typed": "yes"
+   },
+   "expected": {
+    "same": true,
+    "free": true,
+    "differs": [
+     {
+      "expected": "2y",
+      "typed": "y",
+      "rule": "2y",
+      "kind": "free"
+     }
+    ]
+   },
+   "note": "2y or y at a word's start (2yes, measure!): the other pair the owner's words need."
+  },
+  {
+   "id": "projection/apc-latn/q-initial-hamza",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "expected": "ana",
+    "typed": "2ana"
+   },
+   "expected": {
+    "same": true,
+    "free": true,
+    "differs": [
+     {
+      "expected": "a",
+      "typed": "2a",
+      "rule": "2a",
+      "kind": "free"
+     }
+    ]
+   },
+   "note": "REVIEW: the statement cannot tell ق from a word-initial hamza, which the course does not write: 2ana for ana is a variant too, its known cost."
+  },
+  {
+   "id": "projection/apc-latn/q-initial-not-e",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "expected": "iza",
+    "typed": "2iza"
+   },
+   "expected": {
+    "same": false,
+    "free": false,
+    "differs": []
+   },
+   "note": "Not before e, i, o or u (free spellings of their own already): 2iza for iza stays another sound."
+  },
+  {
+   "id": "projection/apc-latn/q-initial-only-at-start",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "expected": "su2al",
+    "typed": "sual"
+   },
+   "expected": {
+    "same": false,
+    "free": false,
+    "differs": []
+   },
+   "note": "Only at a word's start: a 2 inside a word is a sound of its own."
+  },
+  {
+   "id": "projection/apc-latn/read-helping-vowel",
+   "op": "sound-read",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "text": "3omer"
+   },
+   "expected": {
+    "sites": [
+     {
+      "says": "3",
+      "written": "3"
+     },
+     {
+      "says": "o",
+      "written": "o",
+      "rule": "o",
+      "kind": "free"
+     },
+     {
+      "says": "mr",
+      "written": "mer",
+      "rule": "mr",
+      "kind": "free"
+     }
+    ]
+   },
+   "note": "REVIEW (the owner, 2026-11-23): the helping vowel in a final cluster, written or not: after a vowel and at a word's end the cluster and the vowel inside it are one site (mr), said once with or without it."
+  },
+  {
+   "id": "projection/apc-latn/helping-vowel-free",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "expected": "3omr",
+    "typed": "3omor"
+   },
+   "expected": {
+    "same": true,
+    "free": true,
+    "differs": [
+     {
+      "expected": "mr",
+      "typed": "mor",
+      "rule": "mr",
+      "kind": "free"
+     }
+    ]
+   },
+   "note": "3omor and 3omer for 3omr, ahel for ahl: the same sound, an accepted variant."
+  },
+  {
+   "id": "projection/apc-latn/helping-vowel-e-i",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "expected": "ahl",
+    "typed": "ahil"
+   },
+   "expected": {
+    "same": true,
+    "free": true,
+    "differs": [
+     {
+      "expected": "hl",
+      "typed": "hil",
+      "rule": "hl",
+      "kind": "free"
+     }
+    ]
+   },
+   "note": "Its vowel written as e/i allows: ahil for ahl."
+  },
+  {
+   "id": "projection/apc-latn/helping-vowel-long-vowel",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "expected": "khamis",
+    "typed": "khams"
+   },
+   "expected": {
+    "same": true,
+    "free": true,
+    "differs": [
+     {
+      "expected": "mis",
+      "typed": "ms",
+      "rule": "ms",
+      "kind": "free"
+     }
+    ]
+   },
+   "note": "REVIEW: Arabizi writes no length, so a long vowel in that place may be left out too (khams for khamis, Thursday): the statement's known cost."
+  },
+  {
+   "id": "projection/apc-latn/helping-vowel-not-before-t",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "expected": "kent",
+    "typed": "kenet"
+   },
+   "expected": {
+    "same": false,
+    "free": false,
+    "differs": []
+   },
+   "note": "Not before a final t, which in a verb is the past's -t (I, you) beside its she, -et: kenet (she was) is not kent (I was)."
+  },
+  {
+   "id": "projection/apc-latn/helping-vowel-not-o-after-a",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "expected": "akl",
+    "typed": "akol"
+   },
+   "expected": {
+    "same": false,
+    "free": false,
+    "differs": []
+   },
+   "note": "o only where the owner's word has o (3omor, dohor): akol (I eat) is not akl (food)."
+  },
+  {
+   "id": "projection/apc-arab/marks-ignored",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "apc-Arab/standard",
+    "expected": "بيتُه",
+    "typed": "بيته"
+   },
+   "expected": {
+    "same": true,
+    "free": false,
+    "differs": []
+   },
+   "note": "REVIEW: the vowel marks are left aside."
+  },
+  {
+   "id": "projection/apc-arab/nothing-lost",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "apc-Arab/standard",
+    "expected": "بيته",
+    "typed": "بيتو"
+   },
+   "expected": {
+    "same": false,
+    "free": false,
+    "differs": []
+   },
+   "note": "REVIEW: nothing is stated lost (correspondences: []), so ـه and ـو for -o are two sounds here: accept sets carry بيتو by hand."
+  },
+  {
+   "id": "projection/apc-arab/spellings-none",
+   "op": "sound-spellings",
+   "args": {
+    "orthography": "apc-Arab/standard",
+    "text": "صحن"
+   },
+   "expected": [],
+   "note": "No spelling leftover: ص and س are not stated as one sound."
+  },
+  {
+   "id": "projection/ar-arab/marks-ignored",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "ar-Arab/standard",
+    "expected": "كِتاب",
+    "typed": "كتاب"
+   },
+   "expected": {
+    "same": true,
+    "free": false,
+    "differs": []
+   },
+   "note": "REVIEW: MSA's vowel marks are left aside."
+  },
+  {
+   "id": "projection/ar-arab/sin-sad",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "ar-Arab/standard",
+    "expected": "صيف",
+    "typed": "سيف"
+   },
+   "expected": {
+    "same": false,
+    "free": false,
+    "differs": []
+   },
+   "note": "ص and س are two sounds in the standard."
+  },
+  {
+   "id": "projection/tg-cyrl/ha-kha",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "tg-Cyrl/standard",
+    "expected": "ҳаво",
+    "typed": "хаво"
+   },
+   "expected": {
+    "same": false,
+    "free": false,
+    "differs": []
+   },
+   "note": "REVIEW: Tajik Cyrillic loses nothing: ҳ and х are two sounds."
+  },
+  {
+   "id": "projection/chg-latn/required-letter",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "chg-Latn/schluessel",
+    "expected": "kiši",
+    "typed": "kisi"
+   },
+   "expected": {
+    "same": false,
+    "free": false,
+    "differs": []
+   },
+   "note": "REVIEW: Schluessel's transliteration loses nothing: s is another sound than š."
+  },
+  {
+   "id": "projection/schluessel/spells/bardi",
+   "op": "reading-spells",
+   "args": {
+    "scheme": "schluessel",
+    "reading": "bardi",
+    "spelling": "باردی"
+   },
+   "expected": [
+    {
+     "says": "b",
+     "written": "ب"
+    },
+    {
+     "says": "a",
+     "written": "ا"
+    },
+    {
+     "says": "r",
+     "written": "ر"
+    },
+    {
+     "says": "d",
+     "written": "د"
+    },
+    {
+     "says": "i",
+     "written": "ی"
+    }
+   ],
+   "note": "Every piece written by its letter."
+  },
+  {
+   "id": "projection/schluessel/spells/unwritten",
+   "op": "reading-spells",
+   "args": {
+    "scheme": "schluessel",
+    "reading": "qulla",
+    "spelling": "قله"
+   },
+   "expected": [
+    {
+     "says": "q",
+     "written": "ق"
+    },
+    {
+     "says": "u",
+     "written": ""
+    },
+    {
+     "says": "l",
+     "written": "ل"
+    },
+    {
+     "says": "l",
+     "written": ""
+    },
+    {
+     "says": "a",
+     "written": "ه"
+    }
+   ],
+   "note": "A vowel not written; a doubled consonant written once; a final he for a."
+  },
+  {
+   "id": "projection/schluessel/spells/silent-alif",
+   "op": "reading-spells",
+   "args": {
+    "scheme": "schluessel",
+    "reading": "ottuz",
+    "spelling": "اوتوز"
+   },
+   "expected": [
+    {
+     "says": "",
+     "written": "ا"
+    },
+    {
+     "says": "o",
+     "written": "و"
+    },
+    {
+     "says": "t"
+    },
+    {
+     "says": "t",
+     "written": ""
+    },
+    {
+     "says": "u",
+     "written": "و"
+    },
+    {
+     "says": "z"
+    }
+   ],
+   "note": "An alif that starts a word before vav only carries it: it says nothing."
+  },
+  {
+   "id": "projection/schluessel/spells/zwnj",
+   "op": "reading-spells",
+   "args": {
+    "scheme": "schluessel",
+    "reading": "Andijāndur",
+    "spelling": "اندجان\u200cدور"
+   },
+   "expected": [
+    {
+     "says": "a"
+    },
+    {
+     "says": "n"
+    },
+    {
+     "says": "d"
+    },
+    {
+     "says": "i",
+     "written": ""
+    },
+    {
+     "says": "j"
+    },
+    {
+     "says": "ā"
+    },
+    {
+     "says": "n"
+    },
+    {
+     "says": "",
+     "written": "\u200c"
+    },
+    {
+     "says": "d"
+    },
+    {
+     "says": "u"
+    },
+    {
+     "says": "r"
+    }
+   ],
+   "note": "A half-space says nothing; a capital is read lowercased."
+  },
+  {
+   "id": "projection/schluessel/spells/ng",
+   "op": "reading-spells",
+   "args": {
+    "scheme": "schluessel",
+    "reading": "maŋa",
+    "spelling": "منکا"
+   },
+   "expected": [
+    {
+     "says": "m"
+    },
+    {
+     "says": "a",
+     "written": ""
+    },
+    {
+     "says": "ŋ",
+     "written": "نک"
+    },
+    {
+     "says": "a",
+     "written": "ا"
+    }
+   ],
+   "note": "Longest written form: نک for ŋ."
+  },
+  {
+   "id": "projection/schluessel/spells/none",
+   "op": "reading-spells",
+   "args": {
+    "scheme": "schluessel",
+    "reading": "yašta",
+    "spelling": "یاشدا"
+   },
+   "expected": null,
+   "note": "A د for the t of -ta is not stated as a rule (only ṣandūqta is listed, projection/schluessel/spells/listed-ta): not accounted for. (Until the listing, this vector was ṣandūqta صندوقدا; until the statement said پ for b, پز biz: projection/schluessel/spells/pe-for-be.)"
+  },
+  {
+   "id": "projection/schluessel/spells/listed",
+   "op": "reading-spells",
+   "args": {
+    "scheme": "schluessel",
+    "reading": "Moǧulistān",
+    "spelling": "موغالستان"
+   },
+   "expected": [
+    {
+     "says": "moǧulistān",
+     "written": "موغالستان",
+     "kind": "free"
+    }
+   ],
+   "note": "A scribe's spelling Schluessel reads otherwise than its letters give is listed word by word, free (the Tadhkira's alif for u); the reading's capital is read lowercased."
+  },
+  {
+   "id": "projection/schluessel/spells/listed-suffixed",
+   "op": "reading-spells",
+   "args": {
+    "scheme": "schluessel",
+    "reading": "Moǧulistānǧa",
+    "spelling": "موغالستان\u200cغه"
+   },
+   "expected": [
+    {
+     "says": "moǧulistān",
+     "written": "موغالستان"
+    },
+    {
+     "says": "",
+     "written": "\u200c"
+    },
+    {
+     "says": "ǧ",
+     "written": "غ"
+    },
+    {
+     "says": "a",
+     "written": "ه"
+    }
+   ],
+   "note": "A listed word relates before a half-space and a suffix as any word does (the dative -ǧa)."
+  },
+  {
+   "id": "projection/schluessel/spells/listed-regular",
+   "op": "reading-spells",
+   "args": {
+    "scheme": "schluessel",
+    "reading": "Moǧulistān",
+    "spelling": "موغولستان"
+   },
+   "expected": [
+    {
+     "says": "m"
+    },
+    {
+     "says": "o",
+     "written": "و"
+    },
+    {
+     "says": "ǧ"
+    },
+    {
+     "says": "u",
+     "written": "و"
+    },
+    {
+     "says": "l"
+    },
+    {
+     "says": "i",
+     "written": ""
+    },
+    {
+     "says": "s"
+    },
+    {
+     "says": "t"
+    },
+    {
+     "says": "ā",
+     "written": "ا"
+    },
+    {
+     "says": "n"
+    }
+   ],
+   "note": "The glossary's spelling is related by the letters, not the listing."
+  },
+  {
+   "id": "projection/schluessel/spells/listed-ye",
+   "op": "reading-spells",
+   "args": {
+    "scheme": "schluessel",
+    "reading": "šahargä",
+    "spelling": "شهریکه"
+   },
+   "expected": [
+    {
+     "says": "šahargä",
+     "written": "شهریکه",
+     "kind": "free"
+    }
+   ],
+   "note": "Listed: written with a ye the reading does not give, as Schluessel reads it at its place."
+  },
+  {
+   "id": "projection/schluessel/spells/listed-ta",
+   "op": "reading-spells",
+   "args": {
+    "scheme": "schluessel",
+    "reading": "ṣandūqta",
+    "spelling": "صندوقدا"
+   },
+   "expected": [
+    {
+     "says": "ṣandūqta",
+     "written": "صندوقدا",
+     "kind": "free"
+    }
+   ],
+   "note": "Listed: the locative written with د after q and read -ta, as Schluessel reads it at its place."
+  },
+  {
+   "id": "projection/schluessel/variants/listed-unspelled",
+   "op": "reading-variants",
+   "args": {
+    "scheme": "schluessel",
+    "reading": "šahargä"
+   },
+   "expected": [
+    [
+     "šähargä",
+     "šāhargä",
+     "šehargä",
+     "šihargä",
+     "šuhargä",
+     "šühargä"
+    ],
+    [
+     "šahärgä",
+     "šahārgä",
+     "šahergä",
+     "šahirgä",
+     "šahurgä",
+     "šahürgä"
+    ],
+    [
+     "šaharkä",
+     "šaharǧä"
+    ],
+    [
+     "šaharga",
+     "šahargā",
+     "šaharge",
+     "šahargi",
+     "šahargu",
+     "šahargī",
+     "šahargà",
+     "šahargē",
+     "šahargü"
+    ]
+   ],
+   "note": "Without a spelling a listed word is read as its letters, each traded within its sets: the listing (šahargä written شهریکه) holds for its one spelling."
+  },
+  {
+   "id": "projection/schluessel/variants/listed-spelled",
+   "op": "reading-variants",
+   "args": {
+    "scheme": "schluessel",
+    "reading": "šahargä",
+    "spelling": "شهریکه"
+   },
+   "expected": [],
+   "note": "With its listed spelling the word is one piece no set holds: nothing to trade."
+  },
+  {
+   "id": "projection/schluessel/spells/pe-for-be",
+   "op": "reading-spells",
+   "args": {
+    "scheme": "schluessel",
+    "reading": "biz",
+    "spelling": "پز"
+   },
+   "expected": [
+    {
+     "says": "b",
+     "written": "پ",
+     "kind": "free"
+    },
+    {
+     "says": "i",
+     "written": "",
+     "kind": "free"
+    },
+    {
+     "says": "z",
+     "written": "ز",
+     "kind": "fixed"
+    }
+   ],
+   "note": "REVIEW (ADR 0148): the course's texts write پ for b (پز biz, پله billä): free, as the scribes' پ, ب for p are."
+  },
+  {
+   "id": "projection/schluessel/spells/double-twice",
+   "op": "reading-spells",
+   "args": {
+    "scheme": "schluessel",
+    "reading": "qattiq",
+    "spelling": "قاتتیق"
+   },
+   "expected": [
+    {
+     "says": "q",
+     "written": "ق",
+     "kind": "fixed"
+    },
+    {
+     "says": "a",
+     "written": "ا",
+     "kind": "free"
+    },
+    {
+     "says": "t",
+     "written": "ت",
+     "kind": "fixed"
+    },
+    {
+     "says": "t",
+     "written": "ت",
+     "kind": "free"
+    },
+    {
+     "says": "i",
+     "written": "ی",
+     "kind": "free"
+    },
+    {
+     "says": "q",
+     "written": "ق",
+     "kind": "fixed"
+    }
+   ],
+   "note": "REVIEW: a double written twice: the second letter is the double's (free), stated before the plain letter's."
+  },
+  {
+   "id": "projection/schluessel/spells/double-once",
+   "op": "reading-spells",
+   "args": {
+    "scheme": "schluessel",
+    "reading": "qattiq",
+    "spelling": "قاتیق"
+   },
+   "expected": [
+    {
+     "says": "q",
+     "written": "ق"
+    },
+    {
+     "says": "a",
+     "written": "ا"
+    },
+    {
+     "says": "t",
+     "written": "ت"
+    },
+    {
+     "says": "t",
+     "written": "",
+     "kind": "free"
+    },
+    {
+     "says": "i",
+     "written": "ی"
+    },
+    {
+     "says": "q",
+     "written": "ق"
+    }
+   ],
+   "note": "And written once."
+  },
+  {
+   "id": "projection/schluessel/variants/pe-written",
+   "op": "reading-variants",
+   "args": {
+    "scheme": "schluessel",
+    "reading": "pādišāh",
+    "spelling": "پادشاه"
+   },
+   "expected": [
+    [
+     "bādišāh",
+     "ṗādišāh"
+    ],
+    [
+     "padišāh",
+     "pädišāh"
+    ],
+    [
+     "pādašāh",
+     "pādäšāh",
+     "pādešāh",
+     "pādušāh",
+     "pādüšāh"
+    ],
+    [
+     "pādišah",
+     "pādišäh"
+    ]
+   ],
+   "note": "REVIEW: where پ is written, a card may trade p for b (پ writes b too) and ṗ (ṗ is ف or پ)."
+  },
+  {
+   "id": "projection/schluessel/spells/at-end",
+   "op": "reading-spells",
+   "args": {
+    "scheme": "schluessel",
+    "reading": "qulla",
+    "spelling": "قلهی"
+   },
+   "expected": null,
+   "note": "A he says a only at the end of a word (or before a half-space)."
+  },
+  {
+   "id": "projection/schluessel/variants/bardi",
+   "op": "reading-variants",
+   "args": {
+    "scheme": "schluessel",
+    "reading": "bardi"
+   },
+   "expected": [
+    [
+     "pardi",
+     "ṗardi"
+    ],
+    [
+     "bärdi",
+     "bārdi",
+     "berdi",
+     "birdi",
+     "burdi",
+     "bürdi"
+    ],
+    [
+     "barda",
+     "bardä",
+     "bardā",
+     "barde",
+     "bardu",
+     "bardī",
+     "bardà",
+     "bardē",
+     "bardü"
+    ]
+   ],
+   "note": "Without a spelling: each piece traded within every set it belongs to (as the scheme's `variants` traded before ADR 0148)."
+  },
+  {
+   "id": "projection/schluessel/variants/bardi-spelled",
+   "op": "reading-variants",
+   "args": {
+    "scheme": "schluessel",
+    "reading": "bardi",
+    "spelling": "باردی"
+   },
+   "expected": [
+    [
+     "pardi",
+     "ṗardi"
+    ],
+    [
+     "bärdi",
+     "bārdi"
+    ],
+    [
+     "bardä",
+     "bardā",
+     "barde",
+     "bardī",
+     "bardà",
+     "bardē"
+    ]
+   ],
+   "note": "With its spelling: inside a word an alif writes a, ä or ā, never e, i or u; a final ye writes i, e, ī, ä, à, ē or ā (Mūsā), never a, u or ü."
+  },
+  {
+   "id": "projection/schluessel/variants/unwritten",
+   "op": "reading-variants",
+   "args": {
+    "scheme": "schluessel",
+    "reading": "qizil",
+    "spelling": "قزل"
+   },
+   "expected": [
+    [
+     "qazil",
+     "qäzil",
+     "qezil",
+     "quzil",
+     "qüzil"
+    ],
+    [
+     "qizal",
+     "qizäl",
+     "qizel",
+     "qizul",
+     "qizül"
+    ]
+   ],
+   "note": "With its spelling, a vowel the script leaves unwritten is traded for what else it leaves unwritten there (a, ä, e, u, ü), never for a vowel a letter writes (ā, ī, ē)."
+  },
+  {
+   "id": "projection/schluessel/open/unwritten",
+   "op": "reading-open",
+   "args": {
+    "scheme": "schluessel",
+    "reading": "qizil",
+    "spelling": "قزل"
+   },
+   "expected": "·i·i·",
+   "note": "Minimal ruby with the spelling: the unwritten vowels are open."
+  },
+  {
+   "id": "projection/schluessel/variants/capital",
+   "op": "reading-variants",
+   "args": {
+    "scheme": "schluessel",
+    "reading": "Oš",
+    "spelling": "اوش"
+   },
+   "expected": [
+    [
+     "Öš",
+     "Uš",
+     "Üš",
+     "Ūš"
+    ]
+   ],
+   "note": "A capital is traded for a capital; the silent alif is no place."
+  },
+  {
+   "id": "projection/schluessel/open/bardi",
+   "op": "reading-open",
+   "args": {
+    "scheme": "schluessel",
+    "reading": "bardi"
+   },
+   "expected": "ba·i",
+   "note": "Without a spelling: b, a and i are open somewhere (as openLetters read the `variants` before ADR 0148), r and d never."
+  },
+  {
+   "id": "projection/schluessel/open/spelled",
+   "op": "reading-open",
+   "args": {
+    "scheme": "schluessel",
+    "reading": "qattiq",
+    "spelling": "قاتیق"
+   },
+   "expected": "·a·i·",
+   "note": "With a spelling: q, t and its double are closed; a and i open."
+  },
+  {
+   "id": "projection/pinyin/variants",
+   "op": "reading-variants",
+   "args": {
+    "scheme": "pinyin",
+    "reading": "shàn"
+   },
+   "expected": [
+    [
+     "shān",
+     "shán",
+     "shǎn"
+    ]
+   ],
+   "note": "Pinyin states each tone of a vowel as unwritten, with the others it may be traded for."
+  },
+  {
+   "id": "projection/pinyin/open",
+   "op": "reading-open",
+   "args": {
+    "scheme": "pinyin",
+    "reading": "shàn yú"
+   },
+   "expected": "·à· ·ú",
+   "note": "Minimal ruby: the marked vowels, each run of others a dot, spaces kept."
+  },
+  {
+   "id": "projection/pinyin/open-none",
+   "op": "reading-open",
+   "args": {
+    "scheme": "pinyin",
+    "reading": "de"
+   },
+   "expected": "",
+   "note": "Nothing open: empty."
+  },
+  {
+   "id": "projection/pinyin/spells-no-of",
+   "op": "reading-spells",
+   "args": {
+    "scheme": "pinyin",
+    "reading": "shàn",
+    "spelling": "善"
+   },
+   "expected": null,
+   "note": "A scheme without `of` relates no spelling."
+  },
+  {
+   "id": "projection/baxter/variants",
+   "op": "reading-variants",
+   "args": {
+    "scheme": "baxter",
+    "reading": "xjang"
+   },
+   "expected": [
+    [
+     "hjang"
+    ]
+   ],
+   "note": "x and h trade."
+  },
+  {
+   "id": "projection/baxter/open",
+   "op": "reading-open",
+   "args": {
+    "scheme": "baxter",
+    "reading": "kenH"
+   },
+   "expected": "·H",
+   "note": "A capital tone letter stays."
+  },
+  {
+   "id": "projection/attic/variants/long",
+   "op": "reading-variants",
+   "args": {
+    "scheme": "attic",
+    "reading": "χώρᾱ"
+   },
+   "expected": [
+    [
+     "χώρᾰ"
+    ]
+   ],
+   "note": "The Greek letters do not write a vowel's length: the long α traded for the short one (attic states its lengths as sets, no `of`)."
+  },
+  {
+   "id": "projection/attic/variants/marked",
+   "op": "reading-variants",
+   "args": {
+    "scheme": "attic",
+    "reading": "ᾰ̓γορᾱ́"
+   },
+   "expected": [
+    [
+     "ᾱ̓γορᾱ́"
+    ],
+    [
+     "ᾰ̓γορᾰ́"
+    ]
+   ],
+   "note": "A length with a breathing or an accent on it is traded with them kept, one place at a time."
+  },
+  {
+   "id": "projection/attic/variants/capital",
+   "op": "reading-variants",
+   "args": {
+    "scheme": "attic",
+    "reading": "Ᾰ̓θῆναι"
+   },
+   "expected": [
+    [
+     "Ᾱ̓θῆναι"
+    ]
+   ],
+   "note": "A capital keeps its case; the circumflex's η and the diphthong are no loss."
+  },
+  {
+   "id": "projection/attic/variants/settled",
+   "op": "reading-variants",
+   "args": {
+    "scheme": "attic",
+    "reading": "λόγος"
+   },
+   "expected": [],
+   "note": "Nothing left open: ο is short by its letter."
+  },
+  {
+   "id": "projection/attic/spells-no-of",
+   "op": "reading-spells",
+   "args": {
+    "scheme": "attic",
+    "reading": "χώρᾱ",
+    "spelling": "χώρα"
+   },
+   "expected": null,
+   "note": "A scheme without `of` relates no spelling."
+  },
+  {
+   "id": "projection/jyutping/variants/none",
+   "op": "reading-variants",
+   "args": {
+    "scheme": "jyutping",
+    "reading": "hok6 saang1"
+   },
+   "expected": [],
+   "note": "Jyutping states no sets (`correspondences: []`): its tones are its `tones`, not traded here."
+  },
+  {
+   "id": "projection/lasina/variants/none",
+   "op": "reading-variants",
+   "args": {
+    "scheme": "lasina",
+    "reading": "pona"
+   },
+   "expected": [],
+   "note": "A logograph's word is listed per logograph: nothing open."
+  },
+  {
+   "id": "projection/uz-Latn/x-h",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "uz-Latn/standard",
+    "expected": "xona",
+    "typed": "hona"
+   },
+   "expected": {
+    "same": false,
+    "free": false,
+    "differs": []
+   },
+   "note": "uz-Latn loses nothing: x and h are other sounds in the standard."
+  },
+  {
+   "id": "projection/uz-Latn/spellings-none",
+   "op": "sound-spellings",
+   "args": {
+    "orthography": "uz-Latn/standard",
+    "text": "kitob"
+   },
+   "expected": [],
+   "note": "Nothing lost, so no other spelling."
+  },
+  {
+   "id": "projection/uz-Cyrl/ya-rare",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "uz-Cyrl/standard",
+    "expected": "яхши",
+    "typed": "йахши"
+   },
+   "expected": {
+    "same": true,
+    "free": false,
+    "differs": [
+     {
+      "expected": "я",
+      "typed": "йа",
+      "rule": "я",
+      "kind": "fixed"
+     }
+    ]
+   },
+   "note": "йа is я's rare spelling (`rare`): read as the same sound, a fixed place."
+  },
+  {
+   "id": "projection/uz-Cyrl/ye-start-rare",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "uz-Cyrl/standard",
+    "expected": "қаер",
+    "typed": "қайер"
+   },
+   "expected": {
+    "same": true,
+    "free": false,
+    "differs": [
+     {
+      "expected": "е",
+      "typed": "йе",
+      "rule": "е",
+      "kind": "fixed"
+     }
+    ]
+   },
+   "note": "е after a vowel says й and е; йе typed there is the same sound."
+  },
+  {
+   "id": "projection/uz-Cyrl/ye-after-consonant",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "uz-Cyrl/standard",
+    "expected": "келди",
+    "typed": "кйелди"
+   },
+   "expected": {
+    "same": false,
+    "free": false,
+    "differs": []
+   },
+   "note": "After a consonant е is е alone: йе there says another sound."
+  },
+  {
+   "id": "projection/uz-Cyrl/ts-start-rare",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "uz-Cyrl/standard",
+    "expected": "цирк",
+    "typed": "сирк"
+   },
+   "expected": {
+    "same": true,
+    "free": false,
+    "differs": [
+     {
+      "expected": "ц",
+      "typed": "с",
+      "rule": "с",
+      "kind": "fixed"
+     }
+    ]
+   },
+   "note": "ADR 0148's example: ц at a word's start says с (ц is с's rare spelling there)."
+  },
+  {
+   "id": "projection/uz-Cyrl/spellings-ya-usual",
+   "op": "sound-spellings",
+   "args": {
+    "orthography": "uz-Cyrl/standard",
+    "text": "яхши"
+   },
+   "expected": [],
+   "note": "A word written the usual way is offered no rare spelling: no йахши."
+  },
+  {
+   "id": "projection/uz-Cyrl/spellings-ts-word",
+   "op": "sound-spellings",
+   "args": {
+    "orthography": "uz-Cyrl/standard",
+    "text": "цирк"
+   },
+   "expected": [
+    "сирк"
+   ],
+   "note": "A word the norm writes with the rare ц is offered its usual spelling (no course word has ц yet)."
+  },
+  {
+   "id": "projection/uz-Cyrl/spellings-none",
+   "op": "sound-spellings",
+   "args": {
+    "orthography": "uz-Cyrl/standard",
+    "text": "Салом"
+   },
+   "expected": [],
+   "note": "No Цалом: ц is с's rare spelling at a word's start, never offered for a usual с."
+  },
+  {
+   "id": "projection/grc/accent-is-sound",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "grc-Grek/polytonic",
+    "expected": "λόγος",
+    "typed": "λογος"
+   },
+   "expected": {
+    "same": false,
+    "free": false,
+    "differs": []
+   },
+   "note": "The accent is part of the letter's sound; grading's marks policy decides a mark left out before the sound question (CORRECT_MARKS)."
+  },
+  {
+   "id": "projection/grc/spellings-none",
+   "op": "sound-spellings",
+   "args": {
+    "orthography": "grc-Grek/polytonic",
+    "text": "χώρα"
+   },
+   "expected": [],
+   "note": "The letters write no length, so none to trade on the writing side: the loss is the attic scheme's."
+  },
+  {
+   "id": "projection/tok-Latn/spellings-none",
+   "op": "sound-spellings",
+   "args": {
+    "orthography": "tok-Latn/standard",
+    "text": "pona"
+   },
+   "expected": [],
+   "note": "Fourteen letters, fourteen sounds."
+  },
+  {
+   "id": "projection/yue-Latn/spellings-none",
+   "op": "sound-spellings",
+   "args": {
+    "orthography": "yue-Latn/jyutping",
+    "text": "saang1"
+   },
+   "expected": [],
+   "note": "Jyutping writes each sound one way."
+  },
+  {
+   "id": "projection/error/no-sound-characters",
+   "op": "sound-read",
+   "args": {
+    "orthography": "yue-Hant-HK/standard",
+    "text": "學生"
+   },
+   "error": "states no sound",
+   "note": "Characters list a reading per sign: no sound statement."
+  },
+  {
+   "id": "projection/tiberian/spells/pointed",
+   "op": "reading-spells",
+   "args": {
+    "scheme": "tiberian",
+    "reading": "bərēʾšîṯ",
+    "spelling": "בְּרֵאשִׁית"
+   },
+   "expected": [
+    {
+     "says": "b",
+     "written": "ב",
+     "rule": "b",
+     "kind": "fixed"
+    },
+    {
+     "says": "ə",
+     "written": "",
+     "rule": "ə",
+     "kind": "fixed"
+    },
+    {
+     "says": "r",
+     "written": "ר",
+     "rule": "r",
+     "kind": "fixed"
+    },
+    {
+     "says": "ē",
+     "written": "",
+     "rule": "ē",
+     "kind": "free",
+     "note": "spelling-variant"
+    },
+    {
+     "says": "ʾ",
+     "written": "א",
+     "rule": "ʾ",
+     "kind": "fixed"
+    },
+    {
+     "says": "š",
+     "written": "ש",
+     "rule": "š",
+     "kind": "fixed"
+    },
+    {
+     "says": "î",
+     "written": "י",
+     "rule": "î",
+     "kind": "free",
+     "note": "spelling-variant"
+    },
+    {
+     "says": "ṯ",
+     "written": "ת",
+     "rule": "ṯ",
+     "kind": "fixed"
+    }
+   ],
+   "note": "The points are passed over (`ignores`): the relation is of the consonantal text. Each consonant its letter, shewa and tsere unwritten, î with its yod."
+  },
+  {
+   "id": "projection/tiberian/spells/unpointed",
+   "op": "reading-spells",
+   "args": {
+    "scheme": "tiberian",
+    "reading": "bərēʾšîṯ",
+    "spelling": "בראשית"
+   },
+   "expected": [
+    {
+     "says": "b",
+     "written": "ב",
+     "rule": "b",
+     "kind": "fixed"
+    },
+    {
+     "says": "ə",
+     "written": "",
+     "rule": "ə",
+     "kind": "fixed"
+    },
+    {
+     "says": "r",
+     "written": "ר",
+     "rule": "r",
+     "kind": "fixed"
+    },
+    {
+     "says": "ē",
+     "written": "",
+     "rule": "ē",
+     "kind": "free",
+     "note": "spelling-variant"
+    },
+    {
+     "says": "ʾ",
+     "written": "א",
+     "rule": "ʾ",
+     "kind": "fixed"
+    },
+    {
+     "says": "š",
+     "written": "ש",
+     "rule": "š",
+     "kind": "fixed"
+    },
+    {
+     "says": "î",
+     "written": "י",
+     "rule": "î",
+     "kind": "free",
+     "note": "spelling-variant"
+    },
+    {
+     "says": "ṯ",
+     "written": "ת",
+     "rule": "ṯ",
+     "kind": "fixed"
+    }
+   ],
+   "note": "Unpointed, the same path: a pointed and an unpointed spelling relate alike."
+  },
+  {
+   "id": "projection/tiberian/spells/doubled",
+   "op": "reading-spells",
+   "args": {
+    "scheme": "tiberian",
+    "reading": "wayyṓʾmer",
+    "spelling": "וַיֹּאמֶר"
+   },
+   "expected": [
+    {
+     "says": "w",
+     "written": "ו",
+     "rule": "w",
+     "kind": "fixed"
+    },
+    {
+     "says": "a",
+     "written": "",
+     "rule": "a",
+     "kind": "fixed"
+    },
+    {
+     "says": "yy",
+     "written": "י",
+     "rule": "yy",
+     "kind": "fixed"
+    },
+    {
+     "says": "ṓ",
+     "written": "",
+     "rule": "ṓ",
+     "kind": "free",
+     "note": "spelling-variant"
+    },
+    {
+     "says": "ʾ",
+     "written": "א",
+     "rule": "ʾ",
+     "kind": "fixed"
+    },
+    {
+     "says": "m",
+     "written": "מ",
+     "rule": "m",
+     "kind": "fixed"
+    },
+    {
+     "says": "e",
+     "written": "",
+     "rule": "e",
+     "kind": "fixed"
+    },
+    {
+     "says": "r",
+     "written": "ר",
+     "rule": "r",
+     "kind": "fixed"
+    }
+   ],
+   "note": "A doubled consonant is one letter (the dagesh is a point); the acute is part of its vowel's piece."
+  },
+  {
+   "id": "projection/tiberian/spells/final-he",
+   "op": "reading-spells",
+   "args": {
+    "scheme": "tiberian",
+    "reading": "ʾattâ",
+    "spelling": "אַתָּה"
+   },
+   "expected": [
+    {
+     "says": "ʾ",
+     "written": "א",
+     "rule": "ʾ",
+     "kind": "fixed"
+    },
+    {
+     "says": "a",
+     "written": "",
+     "rule": "a",
+     "kind": "fixed"
+    },
+    {
+     "says": "tt",
+     "written": "ת",
+     "rule": "tt",
+     "kind": "fixed"
+    },
+    {
+     "says": "â",
+     "written": "ה",
+     "rule": "â",
+     "kind": "fixed"
+    }
+   ],
+   "note": "A final â is written with he; a doubled t one tav."
+  },
+  {
+   "id": "projection/tiberian/spells/bound",
+   "op": "reading-spells",
+   "args": {
+    "scheme": "tiberian",
+    "reading": "kol-",
+    "spelling": "כָּל"
+   },
+   "expected": [
+    {
+     "says": "k",
+     "written": "כ",
+     "rule": "k",
+     "kind": "fixed"
+    },
+    {
+     "says": "o",
+     "written": "",
+     "rule": "o",
+     "kind": "fixed"
+    },
+    {
+     "says": "l",
+     "written": "ל",
+     "rule": "l",
+     "kind": "fixed"
+    },
+    {
+     "says": "-",
+     "written": "",
+     "rule": "-",
+     "kind": "fixed"
+    }
+   ],
+   "note": "A maqaf-bound word's hyphen is said and not written; a medial kaf before a letter."
+  },
+  {
+   "id": "projection/tiberian/spells/defective",
+   "op": "reading-spells",
+   "args": {
+    "scheme": "tiberian",
+    "reading": "qôl",
+    "spelling": "קל"
+   },
+   "expected": [
+    {
+     "says": "q",
+     "written": "ק",
+     "rule": "q",
+     "kind": "fixed"
+    },
+    {
+     "says": "ô",
+     "written": "",
+     "rule": "ô",
+     "kind": "free",
+     "note": "spelling-variant"
+    },
+    {
+     "says": "l",
+     "written": "ל",
+     "rule": "l",
+     "kind": "fixed"
+    }
+   ],
+   "note": "ô written without its vav (a defective spelling): free."
+  },
+  {
+   "id": "projection/tiberian/spells/plene",
+   "op": "reading-spells",
+   "args": {
+    "scheme": "tiberian",
+    "reading": "qōl",
+    "spelling": "קול"
+   },
+   "expected": [
+    {
+     "says": "q",
+     "written": "ק",
+     "rule": "q",
+     "kind": "fixed"
+    },
+    {
+     "says": "ō",
+     "written": "ו",
+     "rule": "ō",
+     "kind": "free",
+     "note": "spelling-variant"
+    },
+    {
+     "says": "l",
+     "written": "ל",
+     "rule": "l",
+     "kind": "fixed"
+    }
+   ],
+   "note": "ō written with a vav (a full spelling): free."
+  },
+  {
+   "id": "projection/tiberian/spells/medial-at-end",
+   "op": "reading-spells",
+   "args": {
+    "scheme": "tiberian",
+    "reading": "ʾĕlōhîm",
+    "spelling": "אלהימ"
+   },
+   "expected": null,
+   "note": "A medial mem at the end of a word is not this relation's: it stays a slip."
+  },
+  {
+   "id": "projection/tiberian/spells/sin-samekh",
+   "op": "reading-spells",
+   "args": {
+    "scheme": "tiberian",
+    "reading": "yiśrāʾēl",
+    "spelling": "יסראל"
+   },
+   "expected": null,
+   "note": "ś is written ש, never ס: another sound in the Tiberian reading."
+  },
+  {
+   "id": "projection/tiberian/spells/qere",
+   "op": "reading-spells",
+   "args": {
+    "scheme": "tiberian",
+    "reading": "ʾăḏōnāy",
+    "spelling": "יְהוָה"
+   },
+   "expected": [
+    {
+     "says": "ʾăḏōnāy",
+     "written": "יהוה",
+     "kind": "fixed"
+    }
+   ],
+   "note": "The divine name is read as its qere: a perpetual qere is stated word by word, the letters as one written form."
+  },
+  {
+   "id": "projection/tiberian/spells/qere-prefixed",
+   "op": "reading-spells",
+   "args": {
+    "scheme": "tiberian",
+    "reading": "laʾḏōnāy",
+    "spelling": "לַיהוָה"
+   },
+   "expected": [
+    {
+     "says": "l",
+     "written": "ל"
+    },
+    {
+     "says": "a",
+     "written": ""
+    },
+    {
+     "says": "ʾḏōnāy",
+     "written": "יהוה"
+    }
+   ],
+   "note": "After a prefix's vowel the qere loses its first vowel."
+  },
+  {
+   "id": "projection/tiberian/spells/qere-hi",
+   "op": "reading-spells",
+   "args": {
+    "scheme": "tiberian",
+    "reading": "hîʾ",
+    "spelling": "הִוא"
+   },
+   "expected": [
+    {
+     "says": "hîʾ",
+     "written": "הוא"
+    }
+   ],
+   "note": "The Pentateuch's הוא read hîʾ: the other perpetual qere of the course's texts."
+  },
+  {
+   "id": "projection/tiberian/variants/none",
+   "op": "reading-variants",
+   "args": {
+    "scheme": "tiberian",
+    "reading": "qôl",
+    "spelling": "קוֹל"
+   },
+   "expected": [],
+   "note": "No `loses`: the relation gives reading cards no options to trade."
+  },
+  {
+   "id": "projection/es/stress/ke-que",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "es-Latn/standard",
+    "expected": "qué",
+    "typed": "ke"
+   },
+   "expected": {
+    "same": false,
+    "sounds": true,
+    "free": false,
+    "differs": [
+     {
+      "expected": "qu",
+      "typed": "k",
+      "rule": "k",
+      "kind": "fixed",
+      "note": "sound-alike"
+     }
+    ]
+   },
+   "note": "The same sounds with another stress (ADR 0148: orthographic for the k, phonemic for the unstressed que): the letter place is still named, the stress is no place of the spelling."
+  },
+  {
+   "id": "projection/es/stress/sounds-only",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "es-Latn/standard",
+    "expected": "también",
+    "typed": "tambien"
+   },
+   "expected": {
+    "same": false,
+    "sounds": true,
+    "free": false,
+    "differs": []
+   },
+   "note": "Only the stress is another: no letter place."
+  },
+  {
+   "id": "projection/es/sounds/another",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "es-Latn/standard",
+    "expected": "mesa",
+    "typed": "misa"
+   },
+   "expected": {
+    "same": false,
+    "sounds": false,
+    "free": false,
+    "differs": []
+   },
+   "note": "Another sound."
+  },
+  {
+   "id": "projection/es/spellings/capital-dropped",
+   "op": "sound-spellings",
+   "args": {
+    "orthography": "es-Latn/standard",
+    "text": "Hola"
+   },
+   "expected": [
+    "Ola"
+   ],
+   "note": "A capital letter that is dropped leaves its capital to the next letter."
+  },
+  {
+   "id": "projection/sk/read/deti",
+   "op": "sound-read",
+   "args": {
+    "orthography": "sk-Latn/standard",
+    "text": "deti"
+   },
+   "expected": {
+    "sites": [
+     {
+      "says": "ď",
+      "written": "d",
+      "rule": "ď",
+      "kind": "fixed"
+     },
+     {
+      "says": "e"
+     },
+     {
+      "says": "ť",
+      "written": "t",
+      "rule": "ť",
+      "kind": "fixed"
+     },
+     {
+      "says": "i"
+     }
+    ]
+   },
+   "note": "d and t before e and i are soft: deti says ďeťi (Mistrík 14)."
+  },
+  {
+   "id": "projection/sk/read/vsetko",
+   "op": "sound-read",
+   "args": {
+    "orthography": "sk-Latn/standard",
+    "text": "všetko"
+   },
+   "expected": {
+    "sites": [
+     {
+      "says": "f",
+      "written": "v",
+      "rule": "f"
+     },
+     {
+      "says": "š"
+     },
+     {
+      "says": "e"
+     },
+     {
+      "says": "t"
+     },
+     {
+      "says": "k"
+     },
+     {
+      "says": "o"
+     }
+    ]
+   },
+   "note": "v before a voiceless consonant says f."
+  },
+  {
+   "id": "projection/sk/read/chlieb",
+   "op": "sound-read",
+   "args": {
+    "orthography": "sk-Latn/standard",
+    "text": "chlieb"
+   },
+   "expected": {
+    "sites": [
+     {
+      "says": "x",
+      "written": "ch",
+      "rule": "x"
+     },
+     {
+      "says": "ľ",
+      "written": "l"
+     },
+     {
+      "says": "i"
+     },
+     {
+      "says": "e"
+     },
+     {
+      "says": "p",
+      "written": "b",
+      "rule": "p"
+     }
+    ]
+   },
+   "note": "ch is one letter; l before i is soft; b at the end says p."
+  },
+  {
+   "id": "projection/sk/hrad",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "sk-Latn/standard",
+    "expected": "hrad",
+    "typed": "hrat"
+   },
+   "expected": {
+    "same": true,
+    "free": false,
+    "differs": [
+     {
+      "expected": "d",
+      "typed": "t",
+      "rule": "t",
+      "kind": "fixed",
+      "note": "sound-alike"
+     }
+    ]
+   },
+   "note": "Final devoicing: the word's own letter is d."
+  },
+  {
+   "id": "projection/sk/byt",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "sk-Latn/standard",
+    "expected": "byť",
+    "typed": "biť"
+   },
+   "expected": {
+    "same": true,
+    "free": false,
+    "differs": [
+     {
+      "expected": "y",
+      "typed": "i",
+      "rule": "i",
+      "kind": "fixed",
+      "note": "sound-alike"
+     }
+    ]
+   },
+   "note": "i and y after b: one sound."
+  },
+  {
+   "id": "projection/sk/kde",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "sk-Latn/standard",
+    "expected": "kde",
+    "typed": "gde"
+   },
+   "expected": {
+    "same": true,
+    "free": false,
+    "differs": [
+     {
+      "expected": "k",
+      "typed": "g",
+      "rule": "g",
+      "kind": "fixed"
+     }
+    ]
+   },
+   "note": "k before a voiced consonant says g."
+  },
+  {
+   "id": "projection/sk/ov-ou",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "sk-Latn/standard",
+    "expected": "pánov",
+    "typed": "pánou"
+   },
+   "expected": {
+    "same": true,
+    "free": false,
+    "differs": [
+     {
+      "expected": "v",
+      "typed": "u",
+      "rule": "u̯",
+      "kind": "fixed"
+     }
+    ]
+   },
+   "note": "v after a vowel at the end and u after o at the end both end the diphthong."
+  },
+  {
+   "id": "projection/sk/ae",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "sk-Latn/standard",
+    "expected": "mäso",
+    "typed": "meso"
+   },
+   "expected": {
+    "same": true,
+    "free": false,
+    "differs": [
+     {
+      "expected": "ä",
+      "typed": "e",
+      "rule": "e",
+      "kind": "fixed"
+     }
+    ]
+   },
+   "note": "ä is e after a labial."
+  },
+  {
+   "id": "projection/sk/soft-d",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "sk-Latn/standard",
+    "expected": "deti",
+    "typed": "ďeti"
+   },
+   "expected": {
+    "same": true,
+    "free": false,
+    "differs": [
+     {
+      "expected": "d",
+      "typed": "ď",
+      "rule": "ď",
+      "kind": "fixed"
+     }
+    ]
+   },
+   "note": "ď before e is the soft d's rare spelling: the same sound."
+  },
+  {
+   "id": "projection/sk/ty-ti",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "sk-Latn/standard",
+    "expected": "ty",
+    "typed": "ti"
+   },
+   "expected": {
+    "same": false,
+    "sounds": false
+   },
+   "note": "y keeps t hard, i makes it soft."
+  },
+  {
+   "id": "projection/sk/length",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "sk-Latn/standard",
+    "expected": "pás",
+    "typed": "pas"
+   },
+   "expected": {
+    "same": false,
+    "sounds": false
+   },
+   "note": "A long vowel is another sound."
+  },
+  {
+   "id": "projection/sk/caron",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "sk-Latn/standard",
+    "expected": "čas",
+    "typed": "cas"
+   },
+   "expected": {
+    "same": false,
+    "sounds": false
+   },
+   "note": "č and c are two sounds."
+  },
+  {
+   "id": "projection/sk/spellings/hrad",
+   "op": "sound-spellings",
+   "args": {
+    "orthography": "sk-Latn/standard",
+    "text": "hrad"
+   },
+   "expected": [
+    "hrat"
+   ],
+   "note": "d at the end for t."
+  },
+  {
+   "id": "projection/sk/spellings/byt",
+   "op": "sound-spellings",
+   "args": {
+    "orthography": "sk-Latn/standard",
+    "text": "byť"
+   },
+   "expected": [
+    "biť"
+   ],
+   "note": "y for i. ť at the end has no other spelling here: ď and ť are not stated with voicing, so that every d and t before e and i is not offered with a caron."
+  },
+  {
+   "id": "projection/sk/spellings/deti",
+   "op": "sound-spellings",
+   "args": {
+    "orthography": "sk-Latn/standard",
+    "text": "deti"
+   },
+   "expected": [],
+   "note": "The soft consonants' carons are rare there, never offered."
+  },
+  {
+   "id": "projection/sk/spellings/maso",
+   "op": "sound-spellings",
+   "args": {
+    "orthography": "sk-Latn/standard",
+    "text": "mäso"
+   },
+   "expected": [
+    "meso"
+   ],
+   "note": "A word written with the rare ä offers the usual e."
+  },
+  {
+   "id": "projection/sk/spellings/meno",
+   "op": "sound-spellings",
+   "args": {
+    "orthography": "sk-Latn/standard",
+    "text": "meno"
+   },
+   "expected": [],
+   "note": "e after m is the usual spelling: ä is never offered for it."
+  },
+  {
+   "id": "projection/sk/spellings/kino",
+   "op": "sound-spellings",
+   "args": {
+    "orthography": "sk-Latn/standard",
+    "text": "kino"
+   },
+   "expected": [
+    "kyno"
+   ],
+   "note": "After k, y is the rule and i rare: a word the norm writes with i offers y."
+  },
+  {
+   "id": "projection/sk/spellings/kysly",
+   "op": "sound-spellings",
+   "args": {
+    "orthography": "sk-Latn/standard",
+    "text": "kyslý"
+   },
+   "expected": [
+    "kislý"
+   ],
+   "note": "y after k for i, the rare one: kept, as kasa is for casa; ý after l is not traded (soft l)."
+  },
+  {
+   "id": "projection/sk/spellings/vsetko",
+   "op": "sound-spellings",
+   "args": {
+    "orthography": "sk-Latn/standard",
+    "text": "všetko"
+   },
+   "expected": [
+    "fšetko",
+    "všedko"
+   ],
+   "note": "One place each: v before š, t before k."
+  },
+  {
+   "id": "projection/sk/spellings/panov",
+   "op": "sound-spellings",
+   "args": {
+    "orthography": "sk-Latn/standard",
+    "text": "pánov"
+   },
+   "expected": [
+    "pánou"
+   ],
+   "note": "-ov for -ou."
+  },
+  {
+   "id": "projection/sk/spellings/pravda",
+   "op": "sound-spellings",
+   "args": {
+    "orthography": "sk-Latn/standard",
+    "text": "pravda"
+   },
+   "expected": [],
+   "note": "v after a vowel before a consonant is u̯, but u is its spelling only after o at the end."
+  },
+  {
+   "id": "projection/sk/spellings/ti",
+   "op": "sound-spellings",
+   "args": {
+    "orthography": "sk-Latn/standard",
+    "text": "ti"
+   },
+   "expected": [],
+   "note": "No ťi: the caron is rare there."
+  },
+  {
+   "id": "projection/error/no-sound",
+   "op": "sound-read",
+   "args": {
+    "orthography": "arb-Arab/standard",
+    "text": "none"
+   },
+   "error": "states no sound",
+   "note": "A profile without `sound`: the question is never asked."
+  },
+  {
+   "id": "projection/error/unknown-profile",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "xx-Latn/standard",
+    "expected": "a",
+    "typed": "b"
+   },
+   "error": "no open grammar has the orthography"
+  },
+  {
+   "id": "projection/error/unknown-scheme",
+   "op": "reading-variants",
+   "args": {
+    "scheme": "nope",
+    "reading": "a"
+   },
+   "error": "unknown scheme"
+  },
+  {
+   "id": "projection/error/no-text",
+   "op": "sound-spellings",
+   "args": {
+    "orthography": "es-Latn/standard"
+   },
+   "error": "\"text\" must be a string"
+  },
+  {
+   "id": "projection/bar/read/gessen",
+   "op": "sound-read",
+   "args": {
+    "orthography": "bar-Latn/moser",
+    "text": "gessen"
+   },
+   "expected": {
+    "sites": [
+     {
+      "says": "g",
+      "written": "g"
+     },
+     {
+      "says": "e",
+      "written": "e"
+     },
+     {
+      "says": "ss",
+      "written": "ss",
+      "rule": "ss",
+      "kind": "free"
+     },
+     {
+      "says": "n",
+      "written": "en",
+      "rule": "n",
+      "kind": "free"
+     }
+    ]
+   },
+   "note": "-en after a consonant at a word's end says the syllabic n that gessn writes; ss is free with ß."
+  },
+  {
+   "id": "projection/bar/read/griass",
+   "op": "sound-read",
+   "args": {
+    "orthography": "bar-Latn/moser",
+    "text": "Griaß"
+   },
+   "expected": {
+    "sites": [
+     {
+      "says": "g",
+      "written": "g"
+     },
+     {
+      "says": "r",
+      "written": "r"
+     },
+     {
+      "says": "ia",
+      "written": "ia",
+      "rule": "ia",
+      "kind": "free"
+     },
+     {
+      "says": "ss",
+      "written": "ß",
+      "rule": "ss",
+      "kind": "free"
+     }
+    ]
+   },
+   "note": "The falling diphthong ia, and ß: both free spellings."
+  },
+  {
+   "id": "projection/bar/read/bischt",
+   "op": "sound-read",
+   "args": {
+    "orthography": "bar-Latn/moser",
+    "text": "bischt"
+   },
+   "expected": {
+    "sites": [
+     {
+      "says": "b",
+      "written": "b"
+     },
+     {
+      "says": "i",
+      "written": "i"
+     },
+     {
+      "says": "sch",
+      "written": "scht",
+      "rule": "sch",
+      "kind": "free"
+     }
+    ]
+   },
+   "note": "The 2nd person's -scht at a word's end says what -sch does (Moser has both)."
+  },
+  {
+   "id": "projection/bar/read/wie",
+   "op": "sound-read",
+   "args": {
+    "orthography": "bar-Latn/moser",
+    "text": "wie"
+   },
+   "expected": {
+    "sites": [
+     {
+      "says": "w",
+      "written": "w"
+     },
+     {
+      "says": "ia",
+      "written": "ie",
+      "rule": "ia",
+      "kind": "free"
+     }
+    ]
+   },
+   "note": "ie is a free spelling of the diphthong ia: wie for wia."
+  },
+  {
+   "id": "projection/mr/vowel-length",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "mr-Deva/standard",
+    "expected": "पाणी",
+    "typed": "पाणि"
+   },
+   "expected": {
+    "same": true,
+    "free": false,
+    "differs": [
+     {
+      "expected": "ी",
+      "typed": "ि",
+      "rule": "i",
+      "kind": "fixed"
+     }
+    ]
+   },
+   "note": "Marathi does not tell i from ī (the owner, 2026-12-13): the vowel signs are units of their own (sound.splits), so one fixed correspondence names the sign on any consonant."
+  },
+  {
+   "id": "projection/mr/vowel-length-u",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "mr-Deva/standard",
+    "expected": "गुरू",
+    "typed": "गूरु"
+   },
+   "expected": {
+    "same": true,
+    "free": false,
+    "differs": [
+     {
+      "expected": "ु",
+      "typed": "ू",
+      "rule": "u",
+      "kind": "fixed"
+     },
+     {
+      "expected": "ू",
+      "typed": "ु",
+      "rule": "u",
+      "kind": "fixed"
+     }
+    ]
+   },
+   "note": "Both places listed, each against the u statement."
+  },
+  {
+   "id": "projection/mr/name-free",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "mr-Deva/standard",
+    "expected": "अमित",
+    "typed": "अमीत",
+    "forms": [
+     {
+      "pos": "PROPN",
+      "feats": {}
+     }
+    ]
+   },
+   "expected": {
+    "same": true,
+    "free": true,
+    "differs": [
+     {
+      "expected": "ि",
+      "typed": "ी",
+      "rule": "i",
+      "kind": "free",
+      "note": "sound-alike"
+     }
+    ]
+   },
+   "note": "A name's spelling is not fixed by the standard (freeIn: {pos: [PROPN]}): अमीत for अमित is a free variant, no orthographic miss."
+  },
+  {
+   "id": "projection/mr/noun-not-free",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "mr-Deva/standard",
+    "expected": "पाणी",
+    "typed": "पाणि",
+    "forms": [
+     {
+      "pos": "NOUN",
+      "feats": {}
+     }
+    ]
+   },
+   "expected": {
+    "same": true,
+    "free": false,
+    "differs": [
+     {
+      "expected": "ी",
+      "typed": "ि",
+      "rule": "i",
+      "kind": "fixed",
+      "note": "sound-alike"
+     }
+    ]
+   },
+   "note": "A common noun's vowel length stays fixed: freeIn names only proper nouns."
+  },
+  {
+   "id": "projection/mr/spellings/name",
+   "op": "sound-spellings",
+   "args": {
+    "orthography": "mr-Deva/standard",
+    "text": "अमित",
+    "forms": [
+     {
+      "pos": "PROPN",
+      "feats": {}
+     }
+    ]
+   },
+   "expected": [],
+   "note": "A name has no other spelling to offer: each length is right, so no spelling card asks it."
+  },
+  {
+   "id": "projection/mr/spellings/no-forms",
+   "op": "sound-spellings",
+   "args": {
+    "orthography": "mr-Deva/standard",
+    "text": "अमित"
+   },
+   "expected": [
+    "अमीत"
+   ],
+   "note": "Without the word's forms the correspondence is fixed as stated."
+  },
+  {
+   "id": "projection/mr/vowel-letter",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "mr-Deva/standard",
+    "expected": "उद्या",
+    "typed": "ऊद्या"
+   },
+   "expected": {
+    "same": true,
+    "free": false,
+    "differs": [
+     {
+      "expected": "उ",
+      "typed": "ऊ",
+      "rule": "#u",
+      "kind": "fixed"
+     }
+    ]
+   },
+   "note": "A vowel letter at a syllable's start is stated apart from the signs."
+  },
+  {
+   "id": "projection/mr/other-vowel",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "mr-Deva/standard",
+    "expected": "पाणी",
+    "typed": "पाणे"
+   },
+   "expected": {
+    "same": false,
+    "free": false,
+    "differs": []
+   },
+   "note": "Another vowel is another sound."
+  },
+  {
+   "id": "projection/mr/spellings/pani",
+   "op": "sound-spellings",
+   "args": {
+    "orthography": "mr-Deva/standard",
+    "text": "पाणी"
+   },
+   "expected": [
+    "पाणि"
+   ],
+   "note": "The sign traded on its consonant; a vowel letter is never offered for a sign."
+  },
+  {
+   "id": "projection/mr/read/kin",
+   "op": "sound-read",
+   "args": {
+    "orthography": "mr-Deva/standard",
+    "text": "कीं"
+   },
+   "expected": {
+    "sites": [
+     {
+      "says": "क"
+     },
+     {
+      "says": "i",
+      "written": "ी",
+      "rule": "i",
+      "kind": "fixed",
+      "note": "sound-alike"
+     },
+     {
+      "says": "ं"
+     }
+    ]
+   },
+   "note": "A split sign is a unit alone; what follows it in its cluster (the anusvara) is a unit after it."
+  },
+  {
+   "id": "projection/jv/penult/apa-opo",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "jv-Latn/pujl",
+    "expected": "apa",
+    "typed": "opo"
+   },
+   "expected": {
+    "same": true,
+    "sounds": true,
+    "free": false,
+    "differs": [
+     {
+      "expected": "a",
+      "typed": "o",
+      "rule": "ɔ",
+      "kind": "fixed",
+      "note": "sound-alike"
+     },
+     {
+      "expected": "a",
+      "typed": "o",
+      "rule": "ɔ",
+      "kind": "fixed",
+      "note": "sound-alike"
+     }
+    ]
+   },
+   "note": "apa is [ɔpɔ]: the a before a last syllable said [ɔ] is [ɔ] too (the `rest` context), so opo is the right sound with the wrong letter twice over: orthographic."
+  },
+  {
+   "id": "projection/jv/penult/kanca-konco",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "jv-Latn/pujl",
+    "expected": "kanca",
+    "typed": "konco"
+   },
+   "expected": {
+    "same": true,
+    "sounds": true,
+    "free": false,
+    "differs": [
+     {
+      "expected": "a",
+      "typed": "o",
+      "rule": "ɔ",
+      "kind": "fixed",
+      "note": "sound-alike"
+     },
+     {
+      "expected": "a",
+      "typed": "o",
+      "rule": "ɔ",
+      "kind": "fixed",
+      "note": "sound-alike"
+     }
+    ]
+   },
+   "note": "A closed syllable before the last: kanca [kɔɲcɔ], two consonants in `rest`."
+  },
+  {
+   "id": "projection/jv/penult/apane-opane",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "jv-Latn/pujl",
+    "expected": "apané",
+    "typed": "opané"
+   },
+   "expected": {
+    "same": false,
+    "sounds": false,
+    "free": false,
+    "differs": []
+   },
+   "note": "Before a suffix the a is [a] again: no [ɔ] after it, so opané is another sound."
+  },
+  {
+   "id": "projection/jv/penult/sega-sego",
+   "op": "sound-compare",
+   "args": {
+    "orthography": "jv-Latn/pujl",
+    "expected": "sega",
+    "typed": "sego"
+   },
+   "expected": {
+    "same": true,
+    "sounds": true,
+    "free": false,
+    "differs": [
+     {
+      "expected": "a",
+      "typed": "o",
+      "rule": "ɔ",
+      "kind": "fixed",
+      "note": "sound-alike"
+     }
+    ]
+   },
+   "note": "The last a alone: sega's e is no a."
+  },
+  {
+   "id": "projection/jv/read/wanita",
+   "op": "sound-read",
+   "args": {
+    "orthography": "jv-Latn/pujl",
+    "text": "wanita"
+   },
+   "expected": {
+    "sites": [
+     {
+      "says": "w",
+      "written": "w"
+     },
+     {
+      "says": "a",
+      "written": "a"
+     },
+     {
+      "says": "n",
+      "written": "n"
+     },
+     {
+      "says": "i",
+      "written": "i"
+     },
+     {
+      "says": "t",
+      "written": "t"
+     },
+     {
+      "says": "ɔ",
+      "written": "a",
+      "rule": "ɔ",
+      "kind": "fixed",
+      "note": "sound-alike"
+     }
+    ]
+   },
+   "note": "Only the syllable right before the last: wanita's first a is [a] (a vowel stands between)."
+  },
+  {
+   "id": "projection/jv/read/segara",
+   "op": "sound-read",
+   "args": {
+    "orthography": "jv-Latn/pujl",
+    "text": "segara"
+   },
+   "expected": {
+    "sites": [
+     {
+      "says": "s",
+      "written": "s"
+     },
+     {
+      "says": "e",
+      "written": "e"
+     },
+     {
+      "says": "g",
+      "written": "g"
+     },
+     {
+      "says": "ɔ",
+      "written": "a",
+      "rule": "ɔ",
+      "kind": "fixed",
+      "note": "sound-alike"
+     },
+     {
+      "says": "r",
+      "written": "r"
+     },
+     {
+      "says": "ɔ",
+      "written": "a",
+      "rule": "ɔ",
+      "kind": "fixed",
+      "note": "sound-alike"
+     }
+    ]
+   },
+   "note": "segara [səgɔrɔ]: the penult and the last."
+  },
+  {
+   "id": "projection/jv/spellings/apa",
+   "op": "sound-spellings",
+   "args": {
+    "orthography": "jv-Latn/pujl",
+    "text": "apa"
+   },
+   "expected": [
+    "opa",
+    "apo"
+   ],
+   "note": "One place at a time: opa and apo, never opo (a spelling card offers a letter traded, not two)."
+  }
+ ]
+}

@@ -50,11 +50,11 @@ bare:
 # The closed classes (ADR 0162), which the closed-first track teaches before its vocabulary: these parts of speech,
 # every bound lexeme (the endings), and the words counted with them as the other courses' are: mať and the modals
 # (chcieť, môcť, musieť, vedieť), treba, the pronominal adverbs (where, when, how, why, here, there, so) and the words
-# of time, degree and focus. docs/rules/sk-closed.md lists them with the unit that teaches each. REVIEW.
+# of time, degree and focus. Nabu's docs/rules/sk-closed.md lists them with the unit that teaches each. REVIEW.
 closed:
   pos: [ADP, AUX, CCONJ, DET, NUM, PART, PRON, SCONJ]
   also: ['lexeme:ako', 'lexeme:chcieť', 'lexeme:dnes', 'lexeme:ešte', 'lexeme:kam', 'lexeme:kde', 'lexeme:kedy', 'lexeme:koľko', 'lexeme:mať', 'lexeme:možno', 'lexeme:musieť', 'lexeme:málo', 'lexeme:môcť', 'lexeme:niekedy', 'lexeme:nikde', 'lexeme:nikdy', 'lexeme:odkiaľ', 'lexeme:potom', 'lexeme:preto', 'lexeme:prečo', 'lexeme:sem', 'lexeme:tak', 'lexeme:tam', 'lexeme:teraz', 'lexeme:tiež', 'lexeme:treba', 'lexeme:trochu', 'lexeme:tu', 'lexeme:už', 'lexeme:vedieť', 'lexeme:veľa', 'lexeme:veľmi', 'lexeme:viac', 'lexeme:včera', 'lexeme:všade', 'lexeme:vždy', 'lexeme:zajtra']
-# What a word requires before it is whole (ADR 0158; docs/rules/sk.md): a noun, a name, an adjective or a determiner
+# What a word requires before it is whole (ADR 0158; notes/rules.md): a noun, a name, an adjective or a determiner
 # a case and a number, which one ending brings (an agreeing word's gender, and a masculine's animacy, come before it);
 # a verb or an auxiliary a form (a tense or mood, the command, the -l form, the passive participle, the infinitive),
 # and a tense then a person. A pronoun and a numeral require nothing: the pronouns still choose their values, and
@@ -69,7 +69,7 @@ requires:
   AUX: [VerbForm]
 # The values the course uses from its first unit and never introduces as parts: the marked ones (the plural, the
 # feminine, the cases, the past …) are taught against them. Read as taught where the compiler lists a paradigm's
-# cells (docs/rules-design.md, stage 4), so the present, the masculine and the inanimate are listed too. REVIEW.
+# cells (Nabu's docs/rules-design.md, stage 4), so the present, the masculine and the inanimate are listed too. REVIEW.
 unmarked: {Animacy: [Inan], Case: [Nom], Gender: [Masc], Mood: [Ind], Number: [Sing], Tense: [Pres]}
 features:
   Animacy: [Anim, Inan]
@@ -222,11 +222,11 @@ classes:
 - {id: no-imperative, pos: VERB, gloss: {en: 'a verb with no imperative: musieť, môcť; pršať, snežiť'}, notes: {en: 'REVIEW: modal verbs and verbs of the weather give no command (Mistrík p. 77, 91 lists none for them).'}}
 - {id: future, pos: VERB, gloss: {en: 'a future of its own: budem, pôjdem'}, notes: {en: 'REVIEW: Mistrík p. 88 (byť: budem; ísť: pôjdem). Every other imperfective verb makes its future with budem, and a perfective''s present says it.'}}
 - {id: passive-ny, pos: VERB, gloss: {en: 'the passive participle in -ný (napísaný)'}, notes: {en: 'REVIEW: Mistrík p. 94 (-ný for the chytať, česať … paradigms). Only verbs whose passive the course writes carry it: no transitivity is stored.'}}
-# Shown after a verb's lemma (docs/rules-design.md, stage 4): the first person singular and the third plural of the
+# Shown after a verb's lemma (Nabu's docs/rules-design.md, stage 4): the first person singular and the third plural of the
 # present, as Slovak dictionaries cite a verb (KSSJ: robiť, -í, -ia). REVIEW.
 principalParts:
   VERB: [{Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}, {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}]
-# How sk writes a lexical form (docs/rules-design.md, section 3): its spelling, with a boundary (+) before the ending
+# How sk writes a lexical form (spec/rules.md): its spelling, with a boundary (+) before the ending
 # its lemma is cited in (žen+a, pekn+ý, mest+o, vysvedčen+ie) and, in a verb, before the infinitive's theme and its -ť
 # (vol+a+ť, rob+i+ť, vid+ie+ť, nies+ť); a soft ď ť ň ľ written so where the spelling leaves its caron out before e, i
 # (choď+i+ť, viď+ie+ť, treť+í; the profile's `spell` writes them d t n l there). Sets: V a vowel, SV a short one, LV a
@@ -259,7 +259,7 @@ roles:
 # Which of two nominatives on either side of byť is described, its subject (ADR 0190): the one that refers more plainly,
 # a name, else the first. Slovak has no article to say which noun is definite. REVIEW.
 predication: {across: true, subject: [{pos: [PROPN]}, {before: true}]}
-# Merging across words (ADR 0158 carried to phrases; docs/rules/sk-phrases.md): what a word of each part of speech
+# Merging across words (ADR 0158 carried to phrases; notes/phrases.md): what a word of each part of speech
 # does in its phrase. Every ruling REVIEW (drafted 2026-12-18, #85), from Mistrík (1988).
 phrase:
   PRON:
@@ -458,7 +458,7 @@ rules:
 - id: 'rule:sk-present-chytat'
   name: {en: "the present of verbs like chytať"}
   branches: {soft: {en: "á is ia after a soft consonant (vracať, vraciam)"}}
-# Rules in a lexicon (docs/rules-design.md; docs/rules/sk.md): sk's rewrite rules. sk merges lexemes (ADR 0158,
+# Rules in a lexicon (spec/rules.md; notes/rules.md): sk's rewrite rules. sk merges lexemes (ADR 0158,
 # 2026-11-29): what its realisation rules added by feature value, one rule a paradigm of Mistrík's, is the affix lexemes'
 # own forms now (lexemes.yaml: a case and number's ending, by declension; the present's person endings, by paradigm; the
 # command's; the -l form's; the comparative's -š- and the superlative's naj- … -š-; the passive's -n-; the negative's

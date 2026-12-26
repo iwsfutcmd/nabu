@@ -24,7 +24,7 @@
 
 A course teaches lexemes and the rules that merge them (ADR 0158, 0159), but every sentence a learner meets was
 written by hand. A learner who knows bar- "go", the past and every person ending has met only the persons the
-authored sentences happen to use. The phrase merge (docs/rules/chg-phrases.md: a subject merges onto its verb or
+authored sentences happen to use. The phrase merge (packages/katantra/languages/chg/notes/phrases.md: a subject merges onto its verb or
 predicate, the head marking its person) can make the others: swap the subject, and core makes the verb or the copula
 again. `nabu compose` (nabu/compose.py, core `swapsAt` and `phraseVariants`) has listed those sentences since
 2026-12-07, with what each needs untaught at its sentence's place.
@@ -68,7 +68,7 @@ again. `nabu compose` (nabu/compose.py, core `swapsAt` and `phraseVariants`) has
 chg's question -mu stands after the copula's first person and before its second (-män-mu, -miz-mu; -mu-sän, -mu-siz,
 -mu-sizlär: S 4.3.4, p. 21), and takes the place of -dur (u mullāmu, never mullā·durmu: S 4.2); on a verb it comes
 last, after the person and -lar (köräsizmu, yediŋlarmu: S 5.2.3, 6.3.3, 15.3). This is the lexemes' `on.outside` and
-`dur`'s `on.lacks`, which may now name a lexeme as `outside` does (conformance/realise-merge.json
+`dur`'s `on.lacks`, which may now name a lexeme as `outside` does (packages/katantra/vectors/realise-merge.json
 `realise/merge/lacks-lexeme`); the composer needs them where it makes a word the course does not write. The check
 corrected three authored sentences: kätämusän and külämusiz (cf04) are kätäsänmu and küläsizmu, and siz kimmusiz
 (cf02) is siz kimsiz, since a question with a question word has no -mu (S 5.7).
@@ -90,7 +90,7 @@ may list parts of speech whose words the composer also gives another lexeme (`le
 course.yaml; chg lists `NOUN`, one each): män pičaqni ačamän "I open the knife" becomes män inini ačamän, the -ni kept
 and made again by the merge on the new stem.
 
-- Core decides what may stand there (`putsAt`, core-cli `phrase-puts`; conformance/realise-chg-phrases.json
+- Core decides what may stand there (`putsAt`, core-cli `phrase-puts`; packages/katantra/vectors/realise-chg-phrases.json
   `phrase-puts/…`): a lexeme of the same part of speech, the same values of its own (a noun's stored gender, a pronoun's
   person), another gloss, which the one merge accepts with the word's merged lexemes kept. Nothing in Python realises.
 - The pipeline chooses which lexemes a word tries (`nabu.compose.candidates`): those of the part of speech the
@@ -108,7 +108,7 @@ and made again by the merge on the new stem.
   goes to the last word; a token of a phrase is realised as its word in a phrase (`realisePhrase`), so a sentence with
   one is composed. A bound lexeme whose hosts the rules cannot yet tell apart is listed in `lexicalSwaps.attested`
   (chg: the ezafe): a word carrying it takes only a lexeme the course writes with it. The productive ezafe (ḥażrat-i +
-  a name) stays free (docs/rules/chg.md).
+  a name) stays free (packages/katantra/languages/chg/notes/rules.md).
 - The composer now also leaves out a sentence that says what a gate sentence says (ADR 0173 `gate.seen`, the same
   comparison: `nabu.compiler.gates.gate_texts`, `says`); with nouns swapped, some would.
 - The transformation card marks the word to change at a place the composed sentence changed, where its lexeme
@@ -145,7 +145,7 @@ and made again by the merge on the new stem.
   clauses, a pronoun of another clause that no head marks also counts (one chg sentence lost, *män munda, ammā män
   anda·män*). In chg's `nabu compose`, 31 noun swaps that repeated a noun took another noun, and 9 subject swaps were
   dropped (8 bindings, every one beside its subject: the course has none apart, which a vector pins; and the one
-  across clauses); jv unchanged (conformance/realise-chg-phrases.json).
+  across clauses); jv unchanged (packages/katantra/vectors/realise-chg-phrases.json).
 
 ## Amendment: clauses and binding in the phrase statement (2026-12-17, Proposed; issue #118)
 
@@ -171,7 +171,7 @@ core):
 
 A phrase with a reflexive anywhere is still not swapped: a Turkic reflexive may take its antecedent from a clause
 above (long-distance *öz*), which the merge does not join. chg states both (REVIEW): *män munda, ammā män anda·män*
-composes again, the eight bindings beside their subjects stay refused (conformance/realise-chg-phrases.json, a
+composes again, the eight bindings beside their subjects stay refused (packages/katantra/vectors/realise-chg-phrases.json, a
 vector across clauses and one with the pronoun in the second clause).
 
 Note (2026-12-20, issue #442; the owner's way 1, an implementation note that changes no statement above): a conjunction
@@ -257,7 +257,7 @@ café*), a language (*hablo español*), a day (*hoy es lunes*).
   Familie*) and states nothing yet.
 
 Every class and mark is REVIEW. No Spanish grammar is in the reference library, so no page is cited: the marks rest on
-the course's own lines. Vectors: conformance/realise-es-phrases.json `phrase-puts/…`.
+the course's own lines. Vectors: packages/katantra/vectors/realise-es-phrases.json `phrase-puts/…`.
 
 ## Amendment of 2026-12-24 (Proposed): clauses settle heads, and guard what may be left out (issue #472, epic #30)
 

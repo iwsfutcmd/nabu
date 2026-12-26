@@ -1,5 +1,5 @@
 /**
- * The writing side of a profile's statement (ADR 0148; docs/migration-design.md, "Stages 5 and 6"):
+ * The writing side of a profile's statement (ADR 0148; Nabu's docs/migration-design.md, "Stages 5 and 6"):
  * what a spelling says, read forwards off its letters by the profile's correspondences, so two
  * spellings can be compared by sound and a word's other spellings of its sound listed.
  *

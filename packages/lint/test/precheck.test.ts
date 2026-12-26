@@ -24,7 +24,6 @@ describe("precheck: the checks a diff can break (#405)", () => {
       { kind: "courses", courses: ["yue-Hant-HK"] },
       { kind: "placement" },
       { kind: "goldens" },
-      { kind: "regen", langs: ["yue"] },
       { kind: "conformance" },
       { kind: "lint-fixtures" },
     ]);
@@ -34,7 +33,7 @@ describe("precheck: the checks a diff can break (#405)", () => {
     for (const file of ["profiles/apc-Latn.arabizi.yaml", "packages/katantra/languages/apc/orthographies/apc-Latn.arabizi.yaml"]) {
       const checks = checksFor([file], COURSES, TESTS);
       expect(checks).toContainEqual({ kind: "courses", courses: ["apc"] });
-      expect(checks).toContainEqual({ kind: "regen", langs: ["apc"] });
+      expect(checks).toContainEqual({ kind: "conformance" });
     }
   });
 
@@ -67,14 +66,13 @@ describe("precheck: the checks a diff can break (#405)", () => {
     expect(kinds(["packages/i18n/messages/en.json"])).toEqual(["catalogs"]);
     expect(kinds(["conformance/grade.json"])).toEqual(["conformance"]);
     expect(kinds(["packages/core/src/match/join.ts"])).toEqual(["conformance", "eslint"]);
-    expect(kinds(["packages/core/scripts/chg-phrases.ts"])).toEqual(["regen", "conformance", "eslint"]);
+    expect(kinds(["packages/katantra/vectors/realise-chg.json"])).toEqual(["conformance"]);
   });
 
   it("a new Katantra reaches every course and every language's rules, and is not linted here (ADR 0191)", () => {
     const checks = checksFor(["packages/katantra/engine/src/lexicon/realise.ts"], COURSES, TESTS);
-    expect(checks.map((c) => c.kind)).toEqual(["bundles", "courses", "placement", "goldens", "regen", "conformance"]);
+    expect(checks.map((c) => c.kind)).toEqual(["bundles", "courses", "placement", "goldens", "conformance"]);
     expect(checks.find((c) => c.kind === "courses")).toMatchObject({ courses: COURSES.map((c) => c.id).sort() });
-    expect(checks.find((c) => c.kind === "regen")).toMatchObject({ langs: [...new Set(["arb", ...COURSES.map((c) => c.lexicon)])].sort() });
   });
 
   it("runs ESLint on the changed scripts of packages and apps, and on nothing else (#566)", () => {
@@ -98,7 +96,7 @@ describe("precheck: the checks a diff can break (#405)", () => {
 
   it("lists each kind once, bundles before what reads them", () => {
     const checks = checksFor(["courses/es/a.yaml", "courses/apc/b.yaml", "packages/katantra/languages/es/lexemes.yaml"], COURSES, TESTS);
-    expect(checks.map((c) => c.kind)).toEqual(["bundles", "courses", "placement", "goldens", "regen", "conformance", "lint-fixtures"]);
+    expect(checks.map((c) => c.kind)).toEqual(["bundles", "courses", "placement", "goldens", "conformance", "lint-fixtures"]);
     expect(checks[1]).toEqual({ kind: "courses", courses: ["apc", "es"] });
   });
 });

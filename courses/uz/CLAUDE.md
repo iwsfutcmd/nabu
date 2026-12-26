@@ -1,6 +1,6 @@
 # Uzbek (courses/uz)
 
-Notes for this language only; the root CLAUDE.md applies too. Its lexicon is packages/katantra/languages/uz, its rules docs/rules/uz*.md.
+Notes for this language only; the root CLAUDE.md applies too. Its lexicon is packages/katantra/languages/uz, its rules in notes/ there (docs/rules/uz-closed.md: the closed-first track).
 
 ## Audio
 - uz's voice (ADR 0059): Navoiy (CosyVoice2) runs in its own uv project, pipeline/runtimes/cosyvoice (older torch and
@@ -13,7 +13,7 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is pac
   -moq alone is its lemma (the citation cell its lexemes bring), which `lexeme.inflected-form` passes over.
 
 ## Merging
-- uz merges (2026-11-28, docs/rules/uz.md): as chg, its suffixes say what they merge onto (stem + plural + possessive +
+- uz merges (2026-11-28, packages/katantra/languages/uz/notes/rules.md): as chg, its suffixes say what they merge onto (stem + plural + possessive +
   case; a verb's negative, one tense or mood, then its person), a noun, name or pronoun requires a case, a verb a form,
   a finite tense a person; the zeros are `nom`, `p3` (keldi) and `imp.sg` (ich!), the infinitive -moq is `inf`. Its
   realisation rules are gone (the rewrites stay). One set of person endings on verbs and predicates (Sjoberg's set 1).

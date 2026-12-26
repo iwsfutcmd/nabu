@@ -1066,7 +1066,7 @@ accept or overrule.
 - **Core runs it** (`packages/core/src/project/`): a spelling read forwards into what it says, two spellings
   compared by sound, a word's other spellings of its sound; a reading related to a spelling, and the places
   the script leaves open. core-cli: `sound-read`, `sound-compare`, `sound-spellings`, `reading-spells`,
-  `reading-variants`, `reading-open`, `batch`. Vectors: conformance/projection.json, both harnesses.
+  `reading-variants`, `reading-open`, `batch`. Vectors: packages/katantra/vectors/projection.json, both harnesses.
 - **A miss is labelled** (`packages/core/src/match/grade.ts`), in the order of the design above. The grade
   and the answer event carry `labels` and `correspondences`; each pair of the alignment carries its own.
   ADR 0148's examples as the vectors pin them (conformance/grade.json, `grade/labels/*`):

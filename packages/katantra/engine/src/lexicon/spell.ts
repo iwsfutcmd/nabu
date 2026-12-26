@@ -1,5 +1,5 @@
 /**
- * Spelling a lexical form (docs/rules-design.md, sections 3 and 4; ADR 0145, 0148): an orthography's
+ * Spelling a lexical form (spec/rules.md; ADR 0145, 0148): an orthography's
  * `spell` statement, read as data, run over a lexeme's form in its language's notation.
  *
  * A statement is a list of rewrites, run in order over the whole form. A rule's pattern is matched

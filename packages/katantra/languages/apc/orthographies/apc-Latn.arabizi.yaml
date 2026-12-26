@@ -24,7 +24,7 @@ variants:
 # REVIEW: the article, el, il or l, written onto its noun or apart; before a sun letter (t d r z s sh l n, and j as
 # the course's vocalizations mark it) assimilated or not, its l written or not, the letter after it doubled or single:
 # el salame, elsalame, essalame, es salame, ssalame, lssalame, esalame. Stated free by the owner (2026-11-23,
-# docs/rules-design.md, question 6). A statement of sounds compares a word with a word and cannot say it: the course
+# Nabu's docs/rules-design.md, question 6). A statement of sounds compares a word with a word and cannot say it: the course
 # writes the article as a word (el shay: 213 tokens) and the detach step above splits a joined el or il off, so
 # l7amdella is one word against el 7amdella's two, and essalame one against el salame's two. A join is read only where
 # the accepted answer has the article: el, il or l followed by a word, or a word that begins with e, i or nothing and
@@ -68,7 +68,7 @@ correspondences:
   # teaches such a pair keeps it apart by its lexicon (the guard), not by this rule.
   - { says: e, written: [e, i], kind: free }
   # REVIEW: a long i written i or ee (kbir, kbeer; akid, akeed), stated free by the owner (2026-11-23,
-  # docs/rules-design.md, question 6). No norm picks one: the course writes ee in two words (meen, servees) and i
+  # Nabu's docs/rules-design.md, question 6). No norm picks one: the course writes ee in two words (meen, servees) and i
   # elsewhere, apc.md calls both right, and the accept sets carried ee by hand (160 words in 122 sentences; kept).
   # Arabizi writes no length, so the statement cannot tell a long i from a short one: ee before a consonant says what
   # e and i say, so a short front vowel written ee is accepted too (beent for bint; beent for bent already was, by
@@ -152,10 +152,10 @@ correspondences:
   #  - ay/ai (hayda/haida, shway/shwei, wayn/wen): a diphthong or its monophthong by speaker; no context safe.
   #  - 7 (ḥ) and h (h), 3 (ʿ) and a, 2 (ʔ) and nothing, q and 2 or k: different sounds, or a sound said otherwise
   #    by word; a slip at most, as the typo model says.
-# How Arabizi spells a lexical form (docs/lexical-forms/apc.md, the projections' table and "Free and fixed";
-# docs/rules-design.md, section 3). `to` is the spelling the course mostly writes; each rule's `alternatives` are
+# How Arabizi spells a lexical form (Nabu's docs/lexical-forms/apc.md, the projections' table and "Free and fixed";
+# spec/rules.md). `to` is the spelling the course mostly writes; each rule's `alternatives` are
 # the spellings apc.md calls free, named by variation: read only by the compiler, which takes the course's spelling
-# where it is one of them (`form.projection`). The owner stated them free in `correspondences` above (docs/rules-design.md,
+# where it is one of them (`form.projection`). The owner stated them free in `correspondences` above (spec/rules.md,
 # question 6), the article as a join (`joins`), all but the helping vowel before a final t or in ba3d. Not alternatives here: ch, 5, 8 and ou are
 # matching policies (`equivalences`). REVIEW.
 spell:

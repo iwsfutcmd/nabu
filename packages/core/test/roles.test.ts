@@ -1,7 +1,7 @@
 /**
  * Theta roles (ADR 0190): the part each argument plays, worked out from its head's frame by the language's `roles` and
  * overridden by a slot's own; and which of two nouns beside a copula is its subject, by the language's `predication`. The languages' own data is pinned
- * by the `find-heads` and `frame-roles` vectors of conformance/realise-*-phrases.json.
+ * by the `find-heads` and `frame-roles` vectors of packages/katantra/vectors/realise-*-phrases.json.
  */
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";

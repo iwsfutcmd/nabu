@@ -1,29 +1,32 @@
 """Python conformance harness (gameplan §15).
 
-Runs every vector in /conformance through a long-lived core-cli subprocess over JSON lines, exactly
-as the compiler will. The TypeScript harness (packages/core-cli/test/conformance.test.ts) runs the
-same files in-process; both must pass. Matching rules: objects match on the keys the vector lists,
-arrays element by element, everything else by equality; `error` expects a failure containing it.
+Runs every vector in /conformance and packages/katantra/vectors (ADR 0194) through a long-lived
+core-cli subprocess over JSON lines, exactly as the compiler will. The TypeScript harness
+(packages/core-cli/test/conformance.test.ts) runs the same files in-process; both must pass.
+Matching rules: objects match on the keys the vector lists, arrays element by element, everything
+else by equality; `error` expects a failure containing it.
 """
 
 from __future__ import annotations
 
 import json
-from pathlib import Path
 from typing import Any, cast
 
 import pytest
 
+from nabu.paths import KATANTRA
+
 from .conftest import CORE_CLI, ROOT, CoreCli
 
-CONFORMANCE = ROOT / "conformance"
+DIRECTORIES = (ROOT / "conformance", KATANTRA / "vectors")
 
 
 def load_vectors() -> list[tuple[str, dict[str, Any]]]:
     out: list[tuple[str, dict[str, Any]]] = []
-    for path in sorted(CONFORMANCE.glob("*.json")):
-        for vector in json.loads(path.read_text(encoding="utf-8"))["vectors"]:
-            out.append((path.name, vector))
+    for directory in DIRECTORIES:
+        for path in sorted(directory.glob("*.json")):
+            for vector in json.loads(path.read_text(encoding="utf-8"))["vectors"]:
+                out.append((path.name, vector))
     return out
 
 
@@ -84,4 +87,4 @@ def test_round_trip_preserves_code_points(core_cli: CoreCli) -> None:
 
 
 def test_paths_are_files() -> None:
-    assert CORE_CLI.is_file() and Path(CONFORMANCE).is_dir()
+    assert CORE_CLI.is_file() and all(d.is_dir() for d in DIRECTORIES)

@@ -77,7 +77,7 @@ sound: { from: reading, scheme: tiberian }
 # its vocalize and vocalize-build cards, not correspondences. No stress: the reading carries it (its acute), and no
 # written mark does that a rule places otherwise.
 correspondences: []
-# REVIEW (docs/rules/hbo.md): how the orthography writes a lexical form (languages/hbo/language.yaml, `notation`), read by
+# REVIEW (notes/rules.md): how the orthography writes a lexical form (languages/hbo/language.yaml, `notation`), read by
 # the engine's `spell` in the compiler only (never shipped): its letters, the points left out, as grading keys a typed
 # answer; the pointed text is its vocalized layer's (below).
 spell:
@@ -99,7 +99,7 @@ spell:
     - {find: "[כמנפצ]", after: "[א-ת][\u05B0-\u05C2]*", before: "[\u05B0-\u05C2]*$", map: {כ: ך, מ: ם, נ: ן, פ: ף, צ: ץ}}
 # Its other layers over the same text: a marked text, or a reading in a scheme (schemes/).
 layers:
-  # REVIEW (docs/rules/hbo.md): the pointed text, as the course writes it (the Westminster Leningrad Codex: no
+  # REVIEW (notes/rules.md): the pointed text, as the course writes it (the Westminster Leningrad Codex: no
   # accents, no meteg). The notation leaves to it a word's final letter forms, the shewa under a final kaf and under the
   # last letter of a final cluster, the furtive patah (JM § 21c), and the dagesh lene of a begadkefat that begins a
   # word (JM § 19): left out after a word that ends in a vowel and is joined to it, which the text says and the word

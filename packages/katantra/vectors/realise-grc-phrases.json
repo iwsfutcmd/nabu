@@ -1,0 +1,6419 @@
+{
+ "$comment": "Attic Greek subjects marking their person and number on their verb, the article, possessives and adjectives agreeing with their noun, prepositions governing its case, owners in the genitive (merging across words: `marks`, `agrees`, `as`), heads found by the merge (`find-heads`), and the first and second persons' pronouns left out and a neuter plural's verb left singular (`phrase-variants`, `drop`, `unmarked`); languages/grc/notes/phrases.md, written with these by tools/notes/grc-phrases.ts. Every form is REVIEW.",
+ "vectors": [
+  {
+   "id": "realise/grc/phrase/eimi/ego-nom",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ego",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:eimi",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "ἐγώ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "εἰμῐ́"
+      }
+     }
+    ]
+   },
+   "note": "*ego,nom>2:nsubj *eimi,pres,1sg."
+  },
+  {
+   "id": "realise/grc/phrase/eimi/sy-nom",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:sy",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:eimi",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "σῠ́"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:2sg"
+      ],
+      "removed": [
+       "lexeme:1sg"
+      ],
+      "realisation": {
+       "form": "εἶ"
+      }
+     }
+    ]
+   },
+   "note": "*sy,nom>2:nsubj *eimi,pres,1sg."
+  },
+  {
+   "id": "realise/grc/phrase/eimi/autos-masc-nom.sg",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:autos",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:masc"
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:eimi",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "αὐτ+ός"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:3sg"
+      ],
+      "removed": [
+       "lexeme:1sg"
+      ],
+      "realisation": {
+       "form": "ἐστῐ́(ν)"
+      }
+     }
+    ]
+   },
+   "note": "*autos,masc,nom.sg>2:nsubj *eimi,pres,1sg."
+  },
+  {
+   "id": "realise/grc/phrase/eimi/houtos-masc-nom.sg",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:houtos",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:masc"
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:eimi",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "οὗτ+ος"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:3sg"
+      ],
+      "removed": [
+       "lexeme:1sg"
+      ],
+      "realisation": {
+       "form": "ἐστῐ́(ν)"
+      }
+     }
+    ]
+   },
+   "note": "*houtos,masc,nom.sg>2:nsubj *eimi,pres,1sg."
+  },
+  {
+   "id": "realise/grc/phrase/eimi/hemeis-nom",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:hemeis",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:eimi",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "ἡμεῖς"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:1pl"
+      ],
+      "removed": [
+       "lexeme:1sg"
+      ],
+      "realisation": {
+       "form": "ἐσμέν"
+      }
+     }
+    ]
+   },
+   "note": "*hemeis,nom>2:nsubj *eimi,pres,1sg."
+  },
+  {
+   "id": "realise/grc/phrase/eimi/hymeis-nom",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:hymeis",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:eimi",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "ῡ̔μεῖς"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:2pl"
+      ],
+      "removed": [
+       "lexeme:1sg"
+      ],
+      "realisation": {
+       "form": "ἐστέ"
+      }
+     }
+    ]
+   },
+   "note": "*hymeis,nom>2:nsubj *eimi,pres,1sg."
+  },
+  {
+   "id": "realise/grc/phrase/eimi/houtos-masc-nom.pl",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:houtos",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:masc"
+       },
+       {
+        "lexeme": "lexeme:nom.pl"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:eimi",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "οὗτοι"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:3pl"
+      ],
+      "removed": [
+       "lexeme:1sg"
+      ],
+      "realisation": {
+       "form": "εἰσῐ́(ν)"
+      }
+     }
+    ]
+   },
+   "note": "*houtos,masc,nom.pl>2:nsubj *eimi,pres,1sg."
+  },
+  {
+   "id": "realise/grc/phrase/eimi/pater-nom.sg",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:pater",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:eimi",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "πᾰτήρ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:3sg"
+      ],
+      "removed": [
+       "lexeme:1sg"
+      ],
+      "realisation": {
+       "form": "ἐστῐ́(ν)"
+      }
+     }
+    ]
+   },
+   "note": "*pater,nom.sg>2:nsubj *eimi,pres,1sg."
+  },
+  {
+   "id": "realise/grc/phrase/eimi/pais-masc-nom.pl",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:pais",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:masc"
+       },
+       {
+        "lexeme": "lexeme:nom.pl"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:eimi",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "παῖδ+ες"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:3pl"
+      ],
+      "removed": [
+       "lexeme:1sg"
+      ],
+      "realisation": {
+       "form": "εἰσῐ́(ν)"
+      }
+     }
+    ]
+   },
+   "note": "*pais,masc,nom.pl>2:nsubj *eimi,pres,1sg."
+  },
+  {
+   "id": "realise/grc/phrase/eimi/paidion-dir.sg",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:paidion",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dir.sg"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:eimi",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "παιδῐ́+ον"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:3sg"
+      ],
+      "removed": [
+       "lexeme:1sg"
+      ],
+      "realisation": {
+       "form": "ἐστῐ́(ν)"
+      }
+     }
+    ]
+   },
+   "note": "*paidion,dir.sg>2:nsubj *eimi,pres,1sg."
+  },
+  {
+   "id": "realise/grc/phrase/lego/ego-nom",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ego",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:lego",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "ἐγώ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "-λέγ+ω"
+      }
+     }
+    ]
+   },
+   "note": "*ego,nom>2:nsubj *lego,pres,1sg."
+  },
+  {
+   "id": "realise/grc/phrase/lego/sy-nom",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:sy",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:lego",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "σῠ́"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:2sg"
+      ],
+      "removed": [
+       "lexeme:1sg"
+      ],
+      "realisation": {
+       "form": "-λέγ+εις"
+      }
+     }
+    ]
+   },
+   "note": "*sy,nom>2:nsubj *lego,pres,1sg."
+  },
+  {
+   "id": "realise/grc/phrase/lego/autos-masc-nom.sg",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:autos",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:masc"
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:lego",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "αὐτ+ός"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:3sg"
+      ],
+      "removed": [
+       "lexeme:1sg"
+      ],
+      "realisation": {
+       "form": "-λέγ+ει"
+      }
+     }
+    ]
+   },
+   "note": "*autos,masc,nom.sg>2:nsubj *lego,pres,1sg."
+  },
+  {
+   "id": "realise/grc/phrase/lego/houtos-masc-nom.sg",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:houtos",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:masc"
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:lego",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "οὗτ+ος"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:3sg"
+      ],
+      "removed": [
+       "lexeme:1sg"
+      ],
+      "realisation": {
+       "form": "-λέγ+ει"
+      }
+     }
+    ]
+   },
+   "note": "*houtos,masc,nom.sg>2:nsubj *lego,pres,1sg."
+  },
+  {
+   "id": "realise/grc/phrase/lego/hemeis-nom",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:hemeis",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:lego",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "ἡμεῖς"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:1pl"
+      ],
+      "removed": [
+       "lexeme:1sg"
+      ],
+      "realisation": {
+       "form": "-λέγ+ομεν"
+      }
+     }
+    ]
+   },
+   "note": "*hemeis,nom>2:nsubj *lego,pres,1sg."
+  },
+  {
+   "id": "realise/grc/phrase/lego/hymeis-nom",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:hymeis",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:lego",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "ῡ̔μεῖς"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:2pl"
+      ],
+      "removed": [
+       "lexeme:1sg"
+      ],
+      "realisation": {
+       "form": "-λέγ+ετε"
+      }
+     }
+    ]
+   },
+   "note": "*hymeis,nom>2:nsubj *lego,pres,1sg."
+  },
+  {
+   "id": "realise/grc/phrase/lego/houtos-masc-nom.pl",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:houtos",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:masc"
+       },
+       {
+        "lexeme": "lexeme:nom.pl"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:lego",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "οὗτοι"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:3pl"
+      ],
+      "removed": [
+       "lexeme:1sg"
+      ],
+      "realisation": {
+       "form": "-λέγ+ουσῐ(ν)"
+      }
+     }
+    ]
+   },
+   "note": "*houtos,masc,nom.pl>2:nsubj *lego,pres,1sg."
+  },
+  {
+   "id": "realise/grc/phrase/lego/pater-nom.sg",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:pater",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:lego",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "πᾰτήρ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:3sg"
+      ],
+      "removed": [
+       "lexeme:1sg"
+      ],
+      "realisation": {
+       "form": "-λέγ+ει"
+      }
+     }
+    ]
+   },
+   "note": "*pater,nom.sg>2:nsubj *lego,pres,1sg."
+  },
+  {
+   "id": "realise/grc/phrase/lego/pais-masc-nom.pl",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:pais",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:masc"
+       },
+       {
+        "lexeme": "lexeme:nom.pl"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:lego",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "παῖδ+ες"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:3pl"
+      ],
+      "removed": [
+       "lexeme:1sg"
+      ],
+      "realisation": {
+       "form": "-λέγ+ουσῐ(ν)"
+      }
+     }
+    ]
+   },
+   "note": "*pais,masc,nom.pl>2:nsubj *lego,pres,1sg."
+  },
+  {
+   "id": "realise/grc/phrase/lego/paidion-dir.sg",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:paidion",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dir.sg"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:lego",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "παιδῐ́+ον"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:3sg"
+      ],
+      "removed": [
+       "lexeme:1sg"
+      ],
+      "realisation": {
+       "form": "-λέγ+ει"
+      }
+     }
+    ]
+   },
+   "note": "*paidion,dir.sg>2:nsubj *lego,pres,1sg."
+  },
+  {
+   "id": "realise/grc/phrase/horao/ego-nom",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ego",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:horao",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "ἐγώ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "-ὁρ+ῶ"
+      }
+     }
+    ]
+   },
+   "note": "*ego,nom>2:nsubj *horao,pres,1sg."
+  },
+  {
+   "id": "realise/grc/phrase/horao/sy-nom",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:sy",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:horao",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "σῠ́"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:2sg"
+      ],
+      "removed": [
+       "lexeme:1sg"
+      ],
+      "realisation": {
+       "form": "-ὁρ+ᾷς"
+      }
+     }
+    ]
+   },
+   "note": "*sy,nom>2:nsubj *horao,pres,1sg."
+  },
+  {
+   "id": "realise/grc/phrase/horao/autos-masc-nom.sg",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:autos",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:masc"
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:horao",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "αὐτ+ός"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:3sg"
+      ],
+      "removed": [
+       "lexeme:1sg"
+      ],
+      "realisation": {
+       "form": "-ὁρ+ᾷ"
+      }
+     }
+    ]
+   },
+   "note": "*autos,masc,nom.sg>2:nsubj *horao,pres,1sg."
+  },
+  {
+   "id": "realise/grc/phrase/horao/houtos-masc-nom.sg",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:houtos",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:masc"
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:horao",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "οὗτ+ος"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:3sg"
+      ],
+      "removed": [
+       "lexeme:1sg"
+      ],
+      "realisation": {
+       "form": "-ὁρ+ᾷ"
+      }
+     }
+    ]
+   },
+   "note": "*houtos,masc,nom.sg>2:nsubj *horao,pres,1sg."
+  },
+  {
+   "id": "realise/grc/phrase/horao/hemeis-nom",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:hemeis",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:horao",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "ἡμεῖς"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:1pl"
+      ],
+      "removed": [
+       "lexeme:1sg"
+      ],
+      "realisation": {
+       "form": "-ὁρ+ῶμεν"
+      }
+     }
+    ]
+   },
+   "note": "*hemeis,nom>2:nsubj *horao,pres,1sg."
+  },
+  {
+   "id": "realise/grc/phrase/horao/hymeis-nom",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:hymeis",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:horao",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "ῡ̔μεῖς"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:2pl"
+      ],
+      "removed": [
+       "lexeme:1sg"
+      ],
+      "realisation": {
+       "form": "-ὁρ+ᾶτε"
+      }
+     }
+    ]
+   },
+   "note": "*hymeis,nom>2:nsubj *horao,pres,1sg."
+  },
+  {
+   "id": "realise/grc/phrase/horao/houtos-masc-nom.pl",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:houtos",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:masc"
+       },
+       {
+        "lexeme": "lexeme:nom.pl"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:horao",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "οὗτοι"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:3pl"
+      ],
+      "removed": [
+       "lexeme:1sg"
+      ],
+      "realisation": {
+       "form": "-ὁρ+ῶσῐ(ν)"
+      }
+     }
+    ]
+   },
+   "note": "*houtos,masc,nom.pl>2:nsubj *horao,pres,1sg."
+  },
+  {
+   "id": "realise/grc/phrase/horao/pater-nom.sg",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:pater",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:horao",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "πᾰτήρ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:3sg"
+      ],
+      "removed": [
+       "lexeme:1sg"
+      ],
+      "realisation": {
+       "form": "-ὁρ+ᾷ"
+      }
+     }
+    ]
+   },
+   "note": "*pater,nom.sg>2:nsubj *horao,pres,1sg."
+  },
+  {
+   "id": "realise/grc/phrase/horao/pais-masc-nom.pl",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:pais",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:masc"
+       },
+       {
+        "lexeme": "lexeme:nom.pl"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:horao",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "παῖδ+ες"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:3pl"
+      ],
+      "removed": [
+       "lexeme:1sg"
+      ],
+      "realisation": {
+       "form": "-ὁρ+ῶσῐ(ν)"
+      }
+     }
+    ]
+   },
+   "note": "*pais,masc,nom.pl>2:nsubj *horao,pres,1sg."
+  },
+  {
+   "id": "realise/grc/phrase/horao/paidion-dir.sg",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:paidion",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dir.sg"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:horao",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "παιδῐ́+ον"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:3sg"
+      ],
+      "removed": [
+       "lexeme:1sg"
+      ],
+      "realisation": {
+       "form": "-ὁρ+ᾷ"
+      }
+     }
+    ]
+   },
+   "note": "*paidion,dir.sg>2:nsubj *horao,pres,1sg."
+  },
+  {
+   "id": "realise/grc/phrase/impf/ego-nom",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ego",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:lego",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:impf"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "ἐγώ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "+ἔ-λεγ+ον"
+      }
+     }
+    ]
+   },
+   "note": "*ego,nom>2:nsubj *lego,impf,1sg."
+  },
+  {
+   "id": "realise/grc/phrase/impf/sy-nom",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:sy",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:lego",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:impf"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "σῠ́"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:2sg"
+      ],
+      "removed": [
+       "lexeme:1sg"
+      ],
+      "realisation": {
+       "form": "+ἔ-λεγ+ες"
+      }
+     }
+    ]
+   },
+   "note": "*sy,nom>2:nsubj *lego,impf,1sg."
+  },
+  {
+   "id": "realise/grc/phrase/impf/autos-masc-nom.sg",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:autos",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:masc"
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:lego",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:impf"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "αὐτ+ός"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:3sg"
+      ],
+      "removed": [
+       "lexeme:1sg"
+      ],
+      "realisation": {
+       "form": "+ἔ-λεγ+ε(ν)"
+      }
+     }
+    ]
+   },
+   "note": "*autos,masc,nom.sg>2:nsubj *lego,impf,1sg."
+  },
+  {
+   "id": "realise/grc/phrase/impf/houtos-masc-nom.sg",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:houtos",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:masc"
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:lego",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:impf"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "οὗτ+ος"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:3sg"
+      ],
+      "removed": [
+       "lexeme:1sg"
+      ],
+      "realisation": {
+       "form": "+ἔ-λεγ+ε(ν)"
+      }
+     }
+    ]
+   },
+   "note": "*houtos,masc,nom.sg>2:nsubj *lego,impf,1sg."
+  },
+  {
+   "id": "realise/grc/phrase/impf/hemeis-nom",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:hemeis",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:lego",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:impf"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "ἡμεῖς"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:1pl"
+      ],
+      "removed": [
+       "lexeme:1sg"
+      ],
+      "realisation": {
+       "form": "+ἐ-λέγ+ομεν"
+      }
+     }
+    ]
+   },
+   "note": "*hemeis,nom>2:nsubj *lego,impf,1sg."
+  },
+  {
+   "id": "realise/grc/phrase/impf/hymeis-nom",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:hymeis",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:lego",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:impf"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "ῡ̔μεῖς"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:2pl"
+      ],
+      "removed": [
+       "lexeme:1sg"
+      ],
+      "realisation": {
+       "form": "+ἐ-λέγ+ετε"
+      }
+     }
+    ]
+   },
+   "note": "*hymeis,nom>2:nsubj *lego,impf,1sg."
+  },
+  {
+   "id": "realise/grc/phrase/impf/houtos-masc-nom.pl",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:houtos",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:masc"
+       },
+       {
+        "lexeme": "lexeme:nom.pl"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:lego",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:impf"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "οὗτοι"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:3pl"
+      ],
+      "removed": [
+       "lexeme:1sg"
+      ],
+      "realisation": {
+       "form": "+ἔ-λεγ+ον"
+      }
+     }
+    ]
+   },
+   "note": "*houtos,masc,nom.pl>2:nsubj *lego,impf,1sg."
+  },
+  {
+   "id": "realise/grc/phrase/impf/pater-nom.sg",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:pater",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:lego",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:impf"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "πᾰτήρ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:3sg"
+      ],
+      "removed": [
+       "lexeme:1sg"
+      ],
+      "realisation": {
+       "form": "+ἔ-λεγ+ε(ν)"
+      }
+     }
+    ]
+   },
+   "note": "*pater,nom.sg>2:nsubj *lego,impf,1sg."
+  },
+  {
+   "id": "realise/grc/phrase/impf/pais-masc-nom.pl",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:pais",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:masc"
+       },
+       {
+        "lexeme": "lexeme:nom.pl"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:lego",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:impf"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "παῖδ+ες"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:3pl"
+      ],
+      "removed": [
+       "lexeme:1sg"
+      ],
+      "realisation": {
+       "form": "+ἔ-λεγ+ον"
+      }
+     }
+    ]
+   },
+   "note": "*pais,masc,nom.pl>2:nsubj *lego,impf,1sg."
+  },
+  {
+   "id": "realise/grc/phrase/impf/paidion-dir.sg",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:paidion",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dir.sg"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:lego",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:impf"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "παιδῐ́+ον"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:3sg"
+      ],
+      "removed": [
+       "lexeme:1sg"
+      ],
+      "realisation": {
+       "form": "+ἔ-λεγ+ε(ν)"
+      }
+     }
+    ]
+   },
+   "note": "*paidion,dir.sg>2:nsubj *lego,impf,1sg."
+  },
+  {
+   "id": "realise/grc/phrase/np/ho/pater/nom.sg",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ho"
+       }
+      ],
+      "head": 2,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:pater",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [
+       "lexeme:masc",
+       "lexeme:nom.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "ὁ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "πᾰτήρ"
+      }
+     }
+    ]
+   },
+   "note": "ho>2:det *pater,nom.sg."
+  },
+  {
+   "id": "realise/grc/phrase/np/ho/pater/gen.sg",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ho"
+       }
+      ],
+      "head": 2,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:pater",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:gen.sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [
+       "lexeme:masc",
+       "lexeme:gen.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "τ+οῦ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "πᾰτρ+ός"
+      }
+     }
+    ]
+   },
+   "note": "ho>2:det *pater,gen.sg."
+  },
+  {
+   "id": "realise/grc/phrase/np/ho/pater/dat.sg",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ho"
+       }
+      ],
+      "head": 2,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:pater",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dat.sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [
+       "lexeme:masc",
+       "lexeme:dat.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "τ+ῷ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "πᾰτρ+ῐ́"
+      }
+     }
+    ]
+   },
+   "note": "ho>2:det *pater,dat.sg."
+  },
+  {
+   "id": "realise/grc/phrase/np/ho/pater/acc.sg",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ho"
+       }
+      ],
+      "head": 2,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:pater",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:acc.sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [
+       "lexeme:masc",
+       "lexeme:acc.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "τ+όν"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "πᾰτέρ+ᾰ"
+      }
+     }
+    ]
+   },
+   "note": "ho>2:det *pater,acc.sg."
+  },
+  {
+   "id": "realise/grc/phrase/np/ho/pater/nom.pl",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ho"
+       }
+      ],
+      "head": 2,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:pater",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.pl"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [
+       "lexeme:masc",
+       "lexeme:nom.pl"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "οἱ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "πᾰτέρ+ες"
+      }
+     }
+    ]
+   },
+   "note": "ho>2:det *pater,nom.pl."
+  },
+  {
+   "id": "realise/grc/phrase/np/ho/meter/nom.sg",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ho"
+       }
+      ],
+      "head": 2,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:meter",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [
+       "lexeme:fem",
+       "lexeme:nom.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "ἣ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "μήτηρ"
+      }
+     }
+    ]
+   },
+   "note": "ho>2:det *meter,nom.sg."
+  },
+  {
+   "id": "realise/grc/phrase/np/ho/meter/gen.sg",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ho"
+       }
+      ],
+      "head": 2,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:meter",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:gen.sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [
+       "lexeme:fem",
+       "lexeme:gen.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "τ+ῆς"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "μητρ+ός"
+      }
+     }
+    ]
+   },
+   "note": "ho>2:det *meter,gen.sg."
+  },
+  {
+   "id": "realise/grc/phrase/np/ho/meter/acc.sg",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ho"
+       }
+      ],
+      "head": 2,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:meter",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:acc.sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [
+       "lexeme:fem",
+       "lexeme:acc.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "τ+ήν"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "μητέρ+ᾰ"
+      }
+     }
+    ]
+   },
+   "note": "ho>2:det *meter,acc.sg."
+  },
+  {
+   "id": "realise/grc/phrase/np/ho/hodos/nom.sg",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ho"
+       }
+      ],
+      "head": 2,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:hodos",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [
+       "lexeme:fem",
+       "lexeme:nom.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "ἣ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "ὁδ+ός"
+      }
+     }
+    ]
+   },
+   "note": "ho>2:det *hodos,nom.sg."
+  },
+  {
+   "id": "realise/grc/phrase/np/ho/hodos/acc.sg",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ho"
+       }
+      ],
+      "head": 2,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:hodos",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:acc.sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [
+       "lexeme:fem",
+       "lexeme:acc.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "τ+ήν"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "ὁδ+όν"
+      }
+     }
+    ]
+   },
+   "note": "ho>2:det *hodos,acc.sg."
+  },
+  {
+   "id": "realise/grc/phrase/np/ho/teknon/dir.sg",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ho"
+       }
+      ],
+      "head": 2,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:teknon",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dir.sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [
+       "lexeme:neut",
+       "lexeme:dir.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "τ+ό"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "τέκν+ον"
+      }
+     }
+    ]
+   },
+   "note": "ho>2:det *teknon,dir.sg."
+  },
+  {
+   "id": "realise/grc/phrase/np/ho/teknon/gen.sg",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ho"
+       }
+      ],
+      "head": 2,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:teknon",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:gen.sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [
+       "lexeme:neut",
+       "lexeme:gen.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "τ+οῦ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "τέκν+ου"
+      }
+     }
+    ]
+   },
+   "note": "ho>2:det *teknon,gen.sg."
+  },
+  {
+   "id": "realise/grc/phrase/np/ho/teknon/dat.sg",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ho"
+       }
+      ],
+      "head": 2,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:teknon",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dat.sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [
+       "lexeme:neut",
+       "lexeme:dat.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "τ+ῷ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "τέκν+ῳ"
+      }
+     }
+    ]
+   },
+   "note": "ho>2:det *teknon,dat.sg."
+  },
+  {
+   "id": "realise/grc/phrase/np/ho/teknon/dir.pl",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ho"
+       }
+      ],
+      "head": 2,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:teknon",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dir.pl"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [
+       "lexeme:neut",
+       "lexeme:dir.pl"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "τ+ᾰ́"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "τέκν+ᾰ"
+      }
+     }
+    ]
+   },
+   "note": "ho>2:det *teknon,dir.pl."
+  },
+  {
+   "id": "realise/grc/phrase/np/ho/thalatta/nom.sg",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ho"
+       }
+      ],
+      "head": 2,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:thalatta",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [
+       "lexeme:fem",
+       "lexeme:nom.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "ἣ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "θᾰ́λᾰττ+ᾰ"
+      }
+     }
+    ]
+   },
+   "note": "ho>2:det *thalatta,nom.sg."
+  },
+  {
+   "id": "realise/grc/phrase/np/ho/thalatta/gen.sg",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ho"
+       }
+      ],
+      "head": 2,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:thalatta",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:gen.sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [
+       "lexeme:fem",
+       "lexeme:gen.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "τ+ῆς"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "θᾰλᾰ́ττ+ης"
+      }
+     }
+    ]
+   },
+   "note": "ho>2:det *thalatta,gen.sg."
+  },
+  {
+   "id": "realise/grc/phrase/np/ho/thalatta/acc.sg",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ho"
+       }
+      ],
+      "head": 2,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:thalatta",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:acc.sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [
+       "lexeme:fem",
+       "lexeme:acc.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "τ+ήν"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "θᾰ́λᾰττ+ᾰν"
+      }
+     }
+    ]
+   },
+   "note": "ho>2:det *thalatta,acc.sg."
+  },
+  {
+   "id": "realise/grc/phrase/np/sophos-aner",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ho"
+       }
+      ],
+      "head": 3,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:sophos"
+       }
+      ],
+      "head": 3,
+      "rel": "amod"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:aner",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [
+       "lexeme:masc",
+       "lexeme:nom.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "ὁ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:masc",
+       "lexeme:nom.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "σοφ+ός"
+      }
+     },
+     {
+      "n": 3,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "ᾰ̓νήρ"
+      }
+     }
+    ]
+   },
+   "note": "ho>3:det sophos>3:amod *aner,nom.sg."
+  },
+  {
+   "id": "realise/grc/phrase/np/sophos-gyne",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ho"
+       }
+      ],
+      "head": 3,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:sophos"
+       }
+      ],
+      "head": 3,
+      "rel": "amod"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:gyne",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:acc.sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [
+       "lexeme:fem",
+       "lexeme:acc.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "τ+ήν"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:fem",
+       "lexeme:acc.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "σοφ+ήν"
+      }
+     },
+     {
+      "n": 3,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "γῠναῖκ+ᾰ"
+      }
+     }
+    ]
+   },
+   "note": "ho>3:det sophos>3:amod *gyne,acc.sg."
+  },
+  {
+   "id": "realise/grc/phrase/np/emos-pater",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ho"
+       }
+      ],
+      "head": 3,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:emos"
+       }
+      ],
+      "head": 3,
+      "rel": "det"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:pater",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [
+       "lexeme:masc",
+       "lexeme:nom.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "ὁ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:masc",
+       "lexeme:nom.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "ἐμ+ός"
+      }
+     },
+     {
+      "n": 3,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "πᾰτήρ"
+      }
+     }
+    ]
+   },
+   "note": "ho>3:det emos>3:det *pater,nom.sg."
+  },
+  {
+   "id": "realise/grc/phrase/np/emos-meter",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ho"
+       }
+      ],
+      "head": 3,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:emos"
+       }
+      ],
+      "head": 3,
+      "rel": "det"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:meter",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:gen.sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [
+       "lexeme:fem",
+       "lexeme:gen.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "τ+ῆς"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:fem",
+       "lexeme:gen.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "ἐμ+ῆς"
+      }
+     },
+     {
+      "n": 3,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "μητρ+ός"
+      }
+     }
+    ]
+   },
+   "note": "ho>3:det emos>3:det *meter,gen.sg."
+  },
+  {
+   "id": "realise/grc/phrase/np/houtos-aner",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:houtos"
+       }
+      ],
+      "head": 3,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ho"
+       }
+      ],
+      "head": 3,
+      "rel": "det"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:aner",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [
+       "lexeme:masc",
+       "lexeme:nom.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "οὗτ+ος"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:masc",
+       "lexeme:nom.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "ὁ"
+      }
+     },
+     {
+      "n": 3,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "ᾰ̓νήρ"
+      }
+     }
+    ]
+   },
+   "note": "houtos>3:det ho>3:det *aner,nom.sg."
+  },
+  {
+   "id": "realise/grc/phrase/case/eis/acc.sg",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:eis"
+       }
+      ],
+      "head": 3,
+      "rel": "case"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ho"
+       }
+      ],
+      "head": 3,
+      "rel": "det"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:oikia",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:acc.sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "εἰς"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:fem",
+       "lexeme:acc.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "τ+ήν"
+      }
+     },
+     {
+      "n": 3,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "οἰκῐ́+ᾱν"
+      }
+     }
+    ]
+   },
+   "note": "eis>3:case ho>3:det *oikia,acc.sg."
+  },
+  {
+   "id": "realise/grc/phrase/case/pros/acc.sg",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:pros"
+       }
+      ],
+      "head": 3,
+      "rel": "case"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ho"
+       }
+      ],
+      "head": 3,
+      "rel": "det"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:thalatta",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:acc.sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "πρός"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:fem",
+       "lexeme:acc.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "τ+ήν"
+      }
+     },
+     {
+      "n": 3,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "θᾰ́λᾰττ+ᾰν"
+      }
+     }
+    ]
+   },
+   "note": "pros>3:case ho>3:det *thalatta,acc.sg."
+  },
+  {
+   "id": "realise/grc/phrase/case/ek/gen.sg",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ek"
+       }
+      ],
+      "head": 3,
+      "rel": "case"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ho"
+       }
+      ],
+      "head": 3,
+      "rel": "det"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:oikia",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:gen.sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "ἐκ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:fem",
+       "lexeme:gen.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "τ+ῆς"
+      }
+     },
+     {
+      "n": 3,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "οἰκῐ́+ᾱς"
+      }
+     }
+    ]
+   },
+   "note": "ek>3:case ho>3:det *oikia,gen.sg."
+  },
+  {
+   "id": "realise/grc/phrase/case/meta/gen.sg",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:meta"
+       }
+      ],
+      "head": 3,
+      "rel": "case"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ho"
+       }
+      ],
+      "head": 3,
+      "rel": "det"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:meter",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:gen.sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "μετᾰ́"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:fem",
+       "lexeme:gen.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "τ+ῆς"
+      }
+     },
+     {
+      "n": 3,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "μητρ+ός"
+      }
+     }
+    ]
+   },
+   "note": "meta>3:case ho>3:det *meter,gen.sg."
+  },
+  {
+   "id": "realise/grc/phrase/case/en/dat.sg",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:en"
+       }
+      ],
+      "head": 3,
+      "rel": "case"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ho"
+       }
+      ],
+      "head": 3,
+      "rel": "det"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:oikia",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dat.sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "ἐν"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:fem",
+       "lexeme:dat.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "τ+ῇ"
+      }
+     },
+     {
+      "n": 3,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "οἰκῐ́+ᾳ"
+      }
+     }
+    ]
+   },
+   "note": "en>3:case ho>3:det *oikia,dat.sg."
+  },
+  {
+   "id": "realise/grc/phrase/case/epi/acc.sg",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:epi"
+       }
+      ],
+      "head": 3,
+      "rel": "case"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ho"
+       }
+      ],
+      "head": 3,
+      "rel": "det"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:hodos",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:acc.sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "ἐπῐ́"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:fem",
+       "lexeme:acc.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "τ+ήν"
+      }
+     },
+     {
+      "n": 3,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "ὁδ+όν"
+      }
+     }
+    ]
+   },
+   "note": "epi>3:case ho>3:det *hodos,acc.sg."
+  },
+  {
+   "id": "realise/grc/phrase/case/epi/gen.sg",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:epi"
+       }
+      ],
+      "head": 3,
+      "rel": "case"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ho"
+       }
+      ],
+      "head": 3,
+      "rel": "det"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:hodos",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:gen.sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "ἐπῐ́"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:fem",
+       "lexeme:gen.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "τ+ῆς"
+      }
+     },
+     {
+      "n": 3,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "ὁδ+οῦ"
+      }
+     }
+    ]
+   },
+   "note": "epi>3:case ho>3:det *hodos,gen.sg."
+  },
+  {
+   "id": "realise/grc/phrase/case/para/gen.sg",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:para"
+       }
+      ],
+      "head": 3,
+      "rel": "case"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ho"
+       }
+      ],
+      "head": 3,
+      "rel": "det"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:pater",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:gen.sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "πᾰρᾰ́"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:masc",
+       "lexeme:gen.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "τ+οῦ"
+      }
+     },
+     {
+      "n": 3,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "πᾰτρ+ός"
+      }
+     }
+    ]
+   },
+   "note": "para>3:case ho>3:det *pater,gen.sg."
+  },
+  {
+   "id": "realise/grc/phrase/case/para/acc.sg",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:para"
+       }
+      ],
+      "head": 3,
+      "rel": "case"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ho"
+       }
+      ],
+      "head": 3,
+      "rel": "det"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:pater",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:acc.sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "πᾰρᾰ́"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:masc",
+       "lexeme:acc.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "τ+όν"
+      }
+     },
+     {
+      "n": 3,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "πᾰτέρ+ᾰ"
+      }
+     }
+    ]
+   },
+   "note": "para>3:case ho>3:det *pater,acc.sg."
+  },
+  {
+   "id": "realise/grc/phrase/poss/kyros-meter",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ho"
+       }
+      ],
+      "head": 3,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kyros",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:gen.sg"
+       }
+      ],
+      "head": 3,
+      "rel": "nmod:poss"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:meter",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [
+       "lexeme:fem",
+       "lexeme:nom.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "ἣ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "Κῡ́ρ+ου"
+      }
+     },
+     {
+      "n": 3,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "μήτηρ"
+      }
+     }
+    ]
+   },
+   "note": "ho>3:det *kyros,gen.sg>3:nmod:poss *meter,nom.sg."
+  },
+  {
+   "id": "realise/grc/phrase/poss/pais-pater",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ho"
+       }
+      ],
+      "head": 4,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ho"
+       }
+      ],
+      "head": 3,
+      "rel": "det"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:pais",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:masc"
+       },
+       {
+        "lexeme": "lexeme:gen.sg"
+       }
+      ],
+      "head": 4,
+      "rel": "nmod:poss"
+     },
+     {
+      "n": 4,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:pater",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "n": 1,
+      "added": [
+       "lexeme:masc",
+       "lexeme:nom.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "ὁ"
+      }
+     },
+     {
+      "n": 2,
+      "added": [
+       "lexeme:masc",
+       "lexeme:gen.sg"
+      ],
+      "removed": [],
+      "realisation": {
+       "form": "τ+οῦ"
+      }
+     },
+     {
+      "n": 3,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "παιδ+ός"
+      }
+     },
+     {
+      "n": 4,
+      "added": [],
+      "removed": [],
+      "realisation": {
+       "form": "πᾰτήρ"
+      }
+     }
+    ]
+   },
+   "note": "ho>4:det ho>3:det *pais,masc,gen.sg>4:nmod:poss *pater,nom.sg."
+  },
+  {
+   "id": "realise/grc/phrase/refused/en-acc",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:en"
+       }
+      ],
+      "head": 3,
+      "rel": "case"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ho"
+       }
+      ],
+      "head": 3,
+      "rel": "det"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:oikia",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:acc.sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": false,
+    "error": {
+     "kind": "word",
+     "n": 1,
+     "error": {
+      "kind": "twice",
+      "feature": "Case",
+      "lexemes": [
+       "lexeme:en",
+       "lexeme:oikia"
+      ]
+     }
+    }
+   },
+   "note": "en>3:case ho>3:det *oikia,acc.sg: word."
+  },
+  {
+   "id": "realise/grc/phrase/refused/eis-gen",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:eis"
+       }
+      ],
+      "head": 3,
+      "rel": "case"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ho"
+       }
+      ],
+      "head": 3,
+      "rel": "det"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:oikia",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:gen.sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": false,
+    "error": {
+     "kind": "word",
+     "n": 1,
+     "error": {
+      "kind": "twice",
+      "feature": "Case",
+      "lexemes": [
+       "lexeme:eis",
+       "lexeme:oikia"
+      ]
+     }
+    }
+   },
+   "note": "eis>3:case ho>3:det *oikia,gen.sg: word."
+  },
+  {
+   "id": "realise/grc/phrase/refused/gender",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ho",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:fem"
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ],
+      "head": 2,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:pater",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": false,
+    "error": {
+     "kind": "word",
+     "n": 1,
+     "error": {
+      "kind": "twice",
+      "feature": "Gender",
+      "lexemes": [
+       "lexeme:fem",
+       "lexeme:pater"
+      ]
+     }
+    }
+   },
+   "note": "*ho,fem,nom.sg>2:det *pater,nom.sg: word."
+  },
+  {
+   "id": "realise/grc/phrase/refused/number",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ho",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:masc"
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ],
+      "head": 2,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:pater",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.pl"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": false,
+    "error": {
+     "kind": "word",
+     "n": 1,
+     "error": {
+      "kind": "twice",
+      "feature": "Number",
+      "lexemes": [
+       "lexeme:nom.sg",
+       "lexeme:pater"
+      ]
+     }
+    }
+   },
+   "note": "*ho,masc,nom.sg>2:det *pater,nom.pl: word."
+  },
+  {
+   "id": "realise/grc/phrase/refused/case",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ho",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:masc"
+       },
+       {
+        "lexeme": "lexeme:acc.sg"
+       }
+      ],
+      "head": 2,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:pater",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": false,
+    "error": {
+     "kind": "word",
+     "n": 1,
+     "error": {
+      "kind": "twice",
+      "feature": "Case",
+      "lexemes": [
+       "lexeme:acc.sg",
+       "lexeme:pater"
+      ]
+     }
+    }
+   },
+   "note": "*ho,masc,acc.sg>2:det *pater,nom.sg: word."
+  },
+  {
+   "id": "realise/grc/phrase/refused/subject-case",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:pater",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:acc.sg"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:lego",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:3sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": false,
+    "error": {
+     "kind": "word",
+     "n": 1,
+     "error": {
+      "kind": "twice",
+      "feature": "Case",
+      "lexemes": [
+       "lexeme:acc.sg",
+       "lexeme:lego"
+      ]
+     }
+    }
+   },
+   "note": "*pater,acc.sg>2:nsubj *lego,pres,3sg: word."
+  },
+  {
+   "id": "realise/grc/phrase/refused/owner-case",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:kyros",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:acc.sg"
+       }
+      ],
+      "head": 2,
+      "rel": "nmod:poss"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:meter",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": false,
+    "error": {
+     "kind": "word",
+     "n": 1,
+     "error": {
+      "kind": "twice",
+      "feature": "Case",
+      "lexemes": [
+       "lexeme:acc.sg",
+       "lexeme:meter"
+      ]
+     }
+    }
+   },
+   "note": "*kyros,acc.sg>2:nmod:poss *meter,nom.sg: word."
+  },
+  {
+   "id": "realise/grc/phrase/refused/two-subjects",
+   "op": "realise-phrase",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ego",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 3,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:sy",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 3,
+      "rel": "nsubj"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:lego",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "ok": false,
+    "error": {
+     "kind": "word",
+     "n": 3,
+     "error": {
+      "kind": "twice",
+      "feature": "Person",
+      "lexemes": [
+       "1",
+       "2"
+      ]
+     }
+    }
+   },
+   "note": "*ego,nom>3:nsubj *sy,nom>3:nsubj *lego,pres,1sg: word."
+  },
+  {
+   "id": "find-heads/grc/s.01.16",
+   "op": "find-heads",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:tis"
+       },
+       {
+        "lexeme": "lexeme:masc"
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:eimi",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:2sg"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:sy",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "found": [
+      {
+       "n": 3,
+       "head": 2,
+       "rel": "nsubj"
+      }
+     ],
+     "unsettled": []
+    }
+   },
+   "note": "s.01.16: the verb's ending marks its subject."
+  },
+  {
+   "id": "find-heads/grc/s.01.22",
+   "op": "find-heads",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ego",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:eimi",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "found": [
+      {
+       "n": 1,
+       "head": 2,
+       "rel": "nsubj"
+      }
+     ],
+     "unsettled": []
+    }
+   },
+   "note": "s.01.22: a pronoun subject before its verb."
+  },
+  {
+   "id": "find-heads/grc/s.10.27",
+   "op": "find-heads",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ego",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:de"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:hosper"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:oun"
+       }
+      ]
+     },
+     {
+      "n": 5,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ou"
+       }
+      ]
+     },
+     {
+      "n": 6,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:oida",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:perf"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     },
+     {
+      "n": 7,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:oude"
+       }
+      ]
+     },
+     {
+      "n": 8,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:oiomai",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "found": [],
+     "unsettled": [
+      {
+       "n": 1,
+       "heads": [
+        {
+         "head": 6,
+         "rel": "nsubj"
+        },
+        {
+         "head": 8,
+         "rel": "nsubj"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "note": "s.10.27: a subject two verbs would take: unsettled."
+  },
+  {
+   "id": "find-heads/grc/s.02.20",
+   "op": "find-heads",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ho"
+       },
+       {
+        "lexeme": "lexeme:masc"
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:pater",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:hyios",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:acc.sg"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:echo",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:3sg"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "found": [
+      {
+       "n": 2,
+       "head": 4,
+       "rel": "nsubj"
+      }
+     ],
+     "unsettled": []
+    }
+   },
+   "note": "s.02.20: a noun subject, its case and number in one lexeme."
+  },
+  {
+   "id": "find-heads/grc/s.08.28",
+   "op": "find-heads",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ho"
+       },
+       {
+        "lexeme": "lexeme:masc"
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:asklepios",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:theos",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:eimi",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:3sg"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "found": [
+      {
+       "n": 2,
+       "head": 4,
+       "rel": "nsubj"
+      },
+      {
+       "n": 3,
+       "head": 4,
+       "rel": "xcomp"
+      }
+     ],
+     "unsettled": []
+    }
+   },
+   "note": "s.08.28: two nominatives beside εἰμί: the one with the article is described."
+  },
+  {
+   "id": "find-heads/grc/s.02.11",
+   "op": "find-heads",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:xanthippe",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:meter",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:eimi",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:3sg"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "found": [
+      {
+       "n": 1,
+       "head": 3,
+       "rel": "nsubj"
+      },
+      {
+       "n": 2,
+       "head": 3,
+       "rel": "xcomp"
+      }
+     ],
+     "unsettled": []
+    }
+   },
+   "note": "s.02.11: two nominatives with no article: the name is described."
+  },
+  {
+   "id": "find-heads/grc/s.01.44",
+   "op": "find-heads",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:hemera",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:eimi",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:3sg"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:e"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:nyx",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "found": [],
+     "unsettled": [
+      {
+       "n": 1,
+       "heads": [
+        {
+         "head": 2,
+         "rel": "nsubj"
+        }
+       ],
+       "joined": true
+      },
+      {
+       "n": 4,
+       "heads": [
+        {
+         "head": 2,
+         "rel": "nsubj"
+        }
+       ],
+       "joined": true
+      }
+     ]
+    }
+   },
+   "note": "s.01.44: two joined by a conjunction: unsettled."
+  },
+  {
+   "id": "find-heads/grc/s.10.285",
+   "op": "find-heads",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ho"
+       },
+       {
+        "lexeme": "lexeme:neut"
+       },
+       {
+        "lexeme": "lexeme:dir.pl"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:oikidion",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dir.pl"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:entautha"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:eimi",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:3sg"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "found": [],
+     "unsettled": []
+    }
+   },
+   "note": "s.10.285: a neuter plural fits both slots of εἰμί and agrees in neither: no predicate."
+  },
+  {
+   "id": "find-heads/grc/s.10.43",
+   "op": "find-heads",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ho"
+       },
+       {
+        "lexeme": "lexeme:fem"
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:meter",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ho"
+       },
+       {
+        "lexeme": "lexeme:neut"
+       },
+       {
+        "lexeme": "lexeme:dir.sg"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:paidion",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dir.sg"
+       }
+      ]
+     },
+     {
+      "n": 5,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:thelazo",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:aor"
+       },
+       {
+        "lexeme": "lexeme:3sg"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "found": [
+      {
+       "n": 2,
+       "head": 5,
+       "rel": "nsubj"
+      }
+     ],
+     "unsettled": []
+    }
+   },
+   "note": "s.10.43: a nominative beside a neuter's Acc,Nom,Voc: the nominative alone is the subject."
+  },
+  {
+   "id": "phrase-variants/grc/ego",
+   "op": "phrase-variants",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ego",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:lego",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "dropped": [
+       1
+      ],
+      "left": [],
+      "alike": [],
+      "words": [
+       {
+        "n": 2,
+        "realisation": {
+         "form": "-λέγ+ω"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "note": "*ego,nom>2:nsubj *lego,pres,1sg: ἐγώ: left out."
+  },
+  {
+   "id": "phrase-variants/grc/sy",
+   "op": "phrase-variants",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:sy",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:eimi",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:2sg"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "dropped": [
+       1
+      ],
+      "left": [],
+      "alike": [],
+      "words": [
+       {
+        "n": 2,
+        "realisation": {
+         "form": "εἶ"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "note": "*sy,nom>2:nsubj *eimi,pres,2sg: σύ: left out."
+  },
+  {
+   "id": "phrase-variants/grc/hemeis",
+   "op": "phrase-variants",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:hemeis",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:horao",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1pl"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "dropped": [
+       1
+      ],
+      "left": [],
+      "alike": [],
+      "words": [
+       {
+        "n": 2,
+        "realisation": {
+         "form": "-ὁρ+ῶμεν"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "note": "*hemeis,nom>2:nsubj *horao,pres,1pl: ἡμεῖς: left out."
+  },
+  {
+   "id": "phrase-variants/grc/houtos",
+   "op": "phrase-variants",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:houtos",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:masc"
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:lego",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:3sg"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": []
+   },
+   "note": "*houtos,masc,nom.sg>2:nsubj *lego,pres,3sg: οὗτος: stays."
+  },
+  {
+   "id": "phrase-variants/grc/ego-men",
+   "op": "phrase-variants",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ego",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom"
+       }
+      ],
+      "head": 4,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:men"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ano"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:eimi",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:1sg"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": []
+   },
+   "note": "*ego,nom>4:nsubj men ano *eimi,pres,1sg: ἐγὼ μὲν: stays, since μέν leans on it (postpositive)."
+  },
+  {
+   "id": "phrase-variants/grc/pater",
+   "op": "phrase-variants",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:pater",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:nom.sg"
+       }
+      ],
+      "head": 2,
+      "rel": "nsubj"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:lego",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:3sg"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": []
+   },
+   "note": "*pater,nom.sg>2:nsubj *lego,pres,3sg: a noun: stays."
+  },
+  {
+   "id": "phrase-variants/grc/neuter-plural",
+   "op": "phrase-variants",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ho",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:neut"
+       },
+       {
+        "lexeme": "lexeme:dir.pl"
+       }
+      ],
+      "head": 2,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:oros",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:dir.pl"
+       }
+      ],
+      "head": 3,
+      "rel": "nsubj"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:eimi",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:3pl"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": [
+     {
+      "dropped": [],
+      "left": [
+       {
+        "n": 2,
+        "features": [
+         "Number"
+        ]
+       }
+      ],
+      "alike": [],
+      "words": [
+       {
+        "n": 1,
+        "realisation": {
+         "form": "τ+ᾰ́"
+        }
+       },
+       {
+        "n": 2,
+        "realisation": {
+         "form": "ὄρ+η"
+        }
+       },
+       {
+        "n": 3,
+        "realisation": {
+         "form": "ἐστῐ́(ν)"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "note": "*ho,neut,dir.pl>2:det *oros,dir.pl>3:nsubj *eimi,pres,3pl: a neuter plural: the singular verb too."
+  },
+  {
+   "id": "phrase-variants/grc/masculine-plural",
+   "op": "phrase-variants",
+   "args": {
+    "lang": "grc",
+    "words": [
+     {
+      "n": 1,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:ho",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:masc"
+       },
+       {
+        "lexeme": "lexeme:nom.pl"
+       }
+      ],
+      "head": 2,
+      "rel": "det"
+     },
+     {
+      "n": 2,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:pais",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:masc"
+       },
+       {
+        "lexeme": "lexeme:nom.pl"
+       }
+      ],
+      "head": 3,
+      "rel": "nsubj"
+     },
+     {
+      "n": 3,
+      "lexemes": [
+       {
+        "lexeme": "lexeme:lego",
+        "base": true
+       },
+       {
+        "lexeme": "lexeme:pres"
+       },
+       {
+        "lexeme": "lexeme:3pl"
+       }
+      ]
+     }
+    ],
+    "spellings": false
+   },
+   "expected": {
+    "ok": true,
+    "value": []
+   },
+   "note": "*ho,masc,nom.pl>2:det *pais,masc,nom.pl>3:nsubj *lego,pres,3pl: a masculine plural: plural only."
+  }
+ ]
+}

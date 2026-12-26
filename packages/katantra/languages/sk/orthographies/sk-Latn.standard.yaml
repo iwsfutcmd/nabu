@@ -111,7 +111,7 @@ writing:
     - { take: vo, next: { matches: "^([vVfF]|[sS]\u030Ctvrt|mne$)" } }
     - { take: ku, next: { matches: "^([kKgG]|mne$)" } }
     - { take: o, next: { matches: "^mn(\u030Ca|ou)$" } }
-# How a lexical form is written (docs/rules-design.md, section 3; languages/sk/language.yaml `notation`): as it is, its
+# How a lexical form is written (spec/rules.md; languages/sk/language.yaml `notation`): as it is, its
 # boundaries dropped, but for the caron of ď ť ň ľ, which the spelling leaves out before e, i and í, and so before ia, ie
 # and iu (Mistrík 14): choď+i+ť is written chodiť, treť+í tretí, učiteľ+ia učitelia. REVIEW.
 spell:

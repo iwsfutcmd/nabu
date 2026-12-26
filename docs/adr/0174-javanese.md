@@ -85,15 +85,15 @@ speakers, in two orthographies, aksara first.**
   shows the answer with its words run together (core `unitJoiner`), a report's key and the judge's tokens read the
   same mode, and the grader's lexicon of the course's words (a typo that spells another word is that word) is its
   tokens' (core `buildSpellings`).
-- **The lexicon** (`lexicons/jv`, the merge model from the start, ADR 0158-0159; docs/rules/jv.md): a lexeme's form
+- **The lexicon** (`lexicons/jv`, the merge model from the start, ADR 0158-0159; packages/katantra/languages/jv/notes/rules.md): a lexeme's form
   is the word in PUJL's letters, `+` where a prefix or suffix joins, `-` between a doubled word's halves; each
-  profile's `spell` writes it (conformance/spell-jv.json, 64 vectors). A verb is stored as its base (pangan) and
+  profile's `spell` writes it (packages/katantra/vectors/spell-jv.json, 64 vectors). A verb is stored as its base (pangan) and
   cited in the active (mangan, `citation: {Voice: Act}`); it requires a voice: the active's nasal prefix (`av`: a
   rewrite with a branch per initial, `rule:jv-nasal`), the passive's di- (ngoko) or dipun- (krama), dak- and kok-
   (done by me, by you); a noun takes -é/-né (ngoko) or -ipun/-nipun (krama), -ku and -mu (clitics, ADR 0166).
   Verbs fall in three classes: most take the nasal prefix; a bare-active verb's active is its base (tuku, masak,
   dhahar: `bare-active`); a verb with no voice takes none (lunga, turu: `no-voice`, `requires: []`)
-  (conformance/realise-jv.json, 34 vectors, two of them errors: av on lunga, di- on turu).
+  (packages/katantra/vectors/realise-jv.json, 34 vectors, two of them errors: av on lunga, di- on turu).
 - **An engine change: a prefix reads its base.** An allomorph's `before` condition now reads the base lexeme's
   part of speech, class and own values (`TokenBase.ahead` in core's realiser), as a suffix's `after` always has:
   the active prefix has no form before a bare-active verb, none at all before a no-voice one. Every other course's
@@ -132,7 +132,7 @@ speakers, in two orthographies, aksara first.**
   ꦠꦺꦃ tèh the taling tarung. A sign is now found on a letter that carries all of its marks, unless a sign of more
   marks taught by then takes them there: wong has the taling tarung alone, tèh the taling alone. No other course's
   track has a sign of two marks, and no other bundle changes.
-- **The suffixes: derived words, and commands** (docs/rules/jv.md). A word made with -i (the locative: nunggoni,
+- **The suffixes: derived words, and commands** (packages/katantra/languages/jv/notes/rules.md). A word made with -i (the locative: nunggoni,
   ngirimi), -aké and its krama -aken (the causative and benefactive: nukokaké, numbasaken) or -an (a noun: tulisan,
   dolanan) is a lexeme of its own (the owner's ruling for derived words, ADR 0170): a composite of its base and a head
   that `makes` its part of speech, its form what core makes of them, a level and a concept of its own (mènèhi,
@@ -217,7 +217,7 @@ speakers, in two orthographies, aksara first.**
    "swara isn't 'traditional', it's a normal part of spelling and should be accounted for"): the question lumped the
    swara with the murda and mahaprana, but KAJ's Simplified writes them too, for loans and names. Built: a lexical
    form marks such a vowel with ˆ (as the owner's transforms do), jv-Java/simplified writes its swara, the course
-   teaches six such words (u15) and the alphabet track a node of the five swara (docs/rules/jv.md).
+   teaches six such words (u15) and the alphabet track a node of the five swara (packages/katantra/languages/jv/notes/rules.md).
 2. é and è: "yes, they should be required". Built: jv-Latn/pujl's marks policy requires them (an accent left out,
    added or traded is another vowel, as es's, ADR 0148).
 3. A voice: "let's try both, and see what sounds better". The bench is made (2026-12-13; the reference library's
@@ -279,12 +279,12 @@ And: "You should model the suffixes. That's important." Built the same day (abov
 1. The lexicon's gap for honour (answer 6's last caution): "fix that". Built: the krama inggil the references give
    (midhanget, ndangu, ngasta, mundhut, kondur) are taught, so the composer makes sentences that honour the one
    spoken to in the alus levels (panjenengan pundhut, dhahar, midhanget): 12 composed sentences, 4 of them so.
-2. Grammar: "fix it", every affix the course lacked (docs/rules/jv.md, "The rules"). Built: krama's passive by a
+2. Grammar: "fix it", every affix the course lacked (packages/katantra/languages/jv/notes/rules.md, "The rules"). Built: krama's passive by a
    person (`pass.kr`: kula waos); ke- (PASS.POT, `Mood=Pot`), ka- (PASS.FORM, `Style=Form`) and the infix -in-
    (PASS.ARCH, `Style=Arch`, `rule:jv-infix`); the irrealis -a beyond the command (`irr`, `Mood=Irr`, ngoko); the
    doubled verb with changed vowels (`dwi`, `Aspect=Iter`: mloka-mlaku), by a new allomorph key, `copy` (the schema's
    reduplication: the word as made inside the lexeme written again on its side, its form between; vectors in
-   conformance/realise-merge.json), on the verbs of class `salin-swara` alone, with `rule:jv-salin-swara`; and -i,
+   packages/katantra/vectors/realise-merge.json), on the verbs of class `salin-swara` alone, with `rule:jv-salin-swara`; and -i,
    -aké and -aken as heads that merge onto any verb, so a learner applies them as rules (gates ask them on verbs the
    lessons never wrote with them), a word whose meaning is not its parts' still a lexeme of its own. The nasal prefix
    writes nothing before a stem already nasal (`rule:jv-nasal|m`: mireng, mlaku). A unit more on each track (u15,

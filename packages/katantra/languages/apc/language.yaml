@@ -43,7 +43,7 @@ requires:
 # The closed classes (ADR 0162), which the closed-first track teaches before its vocabulary: these parts of speech,
 # every bound lexeme, and the words counted with them as fa's are (2026-11-29): have, want, can, must; ken and its
 # sisters; the pronominal and place adverbs and aktar; every numeral and the ordinals; yes and no.
-# docs/rules/apc-closed.md lists them with Kline's (2022) pages. REVIEW.
+# Nabu's docs/rules/apc-closed.md lists them with Kline's (2022) pages. REVIEW.
 closed:
   pos: [ADP, AUX, CCONJ, DET, NUM, PART, PRON, SCONJ]
   also: ['lexeme:2addesh', 'lexeme:3asher', 'lexeme:abadan', 'lexeme:aktar', 'lexeme:awwal', 'lexeme:ba3d.still', 'lexeme:ba3dein', 'lexeme:badd', 'lexeme:barra', 'lexeme:dall', 'lexeme:dayman', 'lexeme:eh', 'lexeme:emta', 'lexeme:fi', 'lexeme:fi.can', 'lexeme:fo2', 'lexeme:hala2', 'lexeme:hek', 'lexeme:hon', 'lexeme:honik', 'lexeme:jouwwa', 'lexeme:kamen', 'lexeme:kan', 'lexeme:khames', 'lexeme:kif', 'lexeme:ktir', 'lexeme:la2', 'lexeme:la7al', 'lexeme:lesh', 'lexeme:lezem', 'lexeme:ma-3ad', 'lexeme:mumken', 'lexeme:rabe3', 'lexeme:sar', 'lexeme:sawa', 'lexeme:sebe3', 'lexeme:sedes', 'lexeme:shway', 'lexeme:ta7t', 'lexeme:telet', 'lexeme:temen', 'lexeme:tene', 'lexeme:tese3', 'lexeme:wen']
@@ -77,7 +77,7 @@ defaults:
 # no person. REVIEW, the class and every entry: 3ayle, a family, is left out, a group and no person.
 semanticClasses:
   person: {gloss: {en: 'people: by name of kin, work or age (wlad, jiren, m3allem)'}}
-# Merging across words (ADR 0158 carried to phrases; docs/rules/apc-phrases.md). Drafted 2026-12-18 (#37), every
+# Merging across words (ADR 0158 carried to phrases; notes/phrases.md). Drafted 2026-12-18 (#37), every
 # ruling REVIEW: a subject marks its verb's person, gender and number and its predicate's gender and number; a subject
 # pronoun may be left out, since the verb says its person (Kline p. 26, 60); an adjective agrees with its noun; an
 # owner follows the noun it owns (the construct, Kline p. 44), a pronoun owner is a suffix (Person[psor]).
@@ -262,7 +262,7 @@ rules:
 - id: 'rule:apc-wasl'
   name: {en: "a stem's silent alef after a prefix"}
   branches: {prefix: {en: "after a person prefix (stanna, yestanna)"}}
-# How apc writes a lexical form (docs/lexical-forms/apc.md, "The notation"; docs/rules-design.md, section 3),
+# How apc writes a lexical form (Nabu's docs/lexical-forms/apc.md, "The notation"; spec/rules.md),
 # read by @nabu/core `compileSpeller` for each profile's `spell`; never shipped. U+065C is e, U+065D o, U+06DF a
 # letter written and not said (the owner, 2026-11-20). `order`: a letter's marks as the notation names them,
 # shadda first (spaced, so the set itself stays NFC). Sets: L a letter, C a consonant (not a length letter's alef or alef maqsura, not ta marbuta), N a
@@ -299,11 +299,11 @@ notation:
     A: "[\u064E {\u064E\u0651}]"
     GL: "[وي]"
     FEMI: "[رص]"
-# Rules in a lexicon, stage 2 (docs/rules-design.md): apc's root classes, stem
+# Rules in a lexicon, stage 2 (spec/rules.md): apc's root classes, stem
 # templates, its verbs' realisation rules and its rewrite rules. Nothing reads them in the compiler yet: core's
 # `realise` does (core-cli realise, conformance/realise.json). Every branch is REVIEW until the owner signs it off.
 # Sources: Kline (2022), by page; the course where Kline is silent (said so); the owner's rulings in
-# docs/lexical-forms/apc.md. A verb's radicals, Form and vowels are its lexeme's (stage 1 stores them).
+# Nabu's docs/lexical-forms/apc.md. A verb's radicals, Form and vowels are its lexeme's (stage 1 stores them).
 vowelDefaults:  # ADR 0167: a Form I verb's past vowel where it writes none, from its present (u or i: a; a: i). REVIEW: the lexicon's 42 Form I verbs with both vowels, 29 by default; the rest write theirs (a-a 2ata3 b3at fata7 mana3 dall, lebes, 3emel 3eref, the hollow verbs in e)
 - {form: I, slot: past, from: present, map: {u: a, i: a, a: i}}
 rootClasses:  # the first that holds; never stored (apc.md, 'A verb's form')

@@ -1,5 +1,5 @@
 /**
- * bar's order follows from what each of its affixes merges onto (ADR 0158 §2; docs/rules/bar.md): after a verb's stem
+ * bar's order follows from what each of its affixes merges onto (ADR 0158 §2; packages/katantra/languages/bar/notes/rules.md): after a verb's stem
  * its tense or mood (a zero), then the person; after a noun its number, then its case; after an adjective or an article
  * its gender and number, then its case. Every bar token that writes a base and two lexemes or more, the lexemes that
  * merge picked in any order, is put back by `mergeOrder` into the order the token writes them, and every token is

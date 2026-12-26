@@ -58,7 +58,7 @@ The composer (pipeline/src/nabu/compose.py) carries the mark into the composed s
 (ADR 0184) rejects only an ungrammatical one.
 
 Data: yue states its classes and frames first (the issue's examples; REVIEW), with vectors in
-conformance/realise-yue-phrases.json. The other courses with `lexicalSwaps` (chg, bar, fa, jv, lzh, mnc, tok, uz, es,
+packages/katantra/vectors/realise-yue-phrases.json. The other courses with `lexicalSwaps` (chg, bar, fa, jv, lzh, mnc, tok, uz, es,
 grc, hbo, mr, sk, apc) are drafted course by course (issue filed); until a course states them its swaps are as before.
 mr's `Subcat: Tran` becomes a frame (an `obj` slot) when mr's are drafted, its `phrase` conditions reading the frame.
 

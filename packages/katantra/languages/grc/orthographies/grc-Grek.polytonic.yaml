@@ -13,7 +13,7 @@ case: { locale: grc }
 exemplars: cldr:el
 # REVIEW: what CLDR 49's Modern Greek exemplars (polytonic letters are its auxiliary set) lack for Attic prose:
 # the ano teleia (U+0387, NFC U+00B7) and the elision apostrophe, and the letters filled in by the course build; ῳ, ὠ,
-# ᾠ, ᾤ, ῄ and ὡ, which the rules' forms write (ἀνθρώπῳ, ὠφείλησα, ᾠήθην: docs/rules/grc.md).
+# ᾠ, ᾤ, ῄ and ὡ, which the rules' forms write (ἀνθρώπῳ, ὠφείλησα, ᾠήθην: notes/rules.md).
 exemplarsExtra: ["\u00b7", "\u2019", "ὀ", "ὁ", "ὅ", "ὡ", "ᾳ", "ᾷ", "ῃ", "ῇ", "ῲ", "ῴ", "ῷ", "ῳ", "ὠ", "ᾠ", "ᾤ", "ῄ"]
 # Spellings that are the same text: another code for a letter, a sign that says nothing, another way to type it.
 folds:
@@ -93,7 +93,7 @@ writing:
 # second spelling of one sound).
 sound: { from: spelling }
 correspondences: []
-# How this orthography writes a lexical form (docs/rules-design.md, section 3; docs/rules/grc.md), read by the compiler
+# How this orthography writes a lexical form (spec/rules.md; notes/rules.md), read by the compiler
 # only. The form is read decomposed: each letter and its marks apart (ά is α and an acute), in the notation's order. The
 # spelling drops the notation's own signs (the augment's "-", a vowel's length) and writes the movable ν; the free
 # spellings (`alternatives`) are what a word becomes beside the next one in a sentence, which a token writes and a

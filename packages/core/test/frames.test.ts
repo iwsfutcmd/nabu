@@ -2,7 +2,7 @@
  * Valency frames (ADR 0186): a head's `frame` names what it takes by each relation. Its grammatical side (`required`,
  * `has`, `lacks`) blocks a swap that breaks it; its semantic side (`expects`, against a noun's `semantic` classes) only
  * marks the swap absurd. yue's lexicon with a few frames added here (yue states no grammatical valency of its own), so
- * each kind of finding is seen; the course's own frames are pinned by conformance/realise-yue-phrases.json.
+ * each kind of finding is seen; the course's own frames are pinned by packages/katantra/vectors/realise-yue-phrases.json.
  */
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";

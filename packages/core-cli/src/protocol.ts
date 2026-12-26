@@ -28,8 +28,10 @@ let labels: GlossLabels | undefined;
 const glossLabels = (): GlossLabels => (labels ??= loadGlossLabels());
 const profile = (args: Args): CompiledProfile => {
   profiles ??= loadProfiles();
-  const p = profiles.get(String(args["profile"]));
-  if (p === undefined) throw new Error(`unknown profile "${String(args["profile"])}"`);
+  const id = args["profile"];
+  const orthography = args["orthography"];
+  const p = profiles.get(String(id ?? orthography));
+  if (p === undefined) throw new Error(id === undefined && typeof orthography === "string" ? `no open grammar has the orthography ${orthography}` : `unknown profile "${String(id)}"`);
   return p;
 };
 
@@ -123,7 +125,7 @@ const schemeProjection = (args: Args): ReadingProjection => {
 /**
  * A profile's `spell` statement (docs/rules-design.md, section 4), compiled with its language's
  * notation (packages/katantra/languages/<language>/language.yaml): `profile` an id, or a profile object of the vector's
- * own; `notation` the vector's own in place of the language's; `layer` an annotation's statement.
+ * own (`orthography`, as Katantra's vectors name it, is the same); `notation` the vector's own in place of the language's; `layer` an annotation's statement.
  * With `scheme` (an id) in place of `profile`: a reading scheme's own `spell` (attic: the spelling
  * with its vowel lengths), its readings compared exactly.
  */
@@ -135,9 +137,16 @@ const schemeSource = (id: string): OrthographyProfile => {
   if (scheme.spell === undefined) throw new Error(`the scheme ${id} states no spell`);
   return { id: `scheme:${id}`, lang: scheme.lang ?? scheme.language, spell: scheme.spell } as unknown as OrthographyProfile;
 };
+/** An orthography of a vector's own as a profile: the half that is Katantra's, with nothing of Nabu's (ADR 0193). */
+const ownOrthography = (given: unknown): unknown => {
+  if (typeof given !== "object" || given === null) return given;
+  const joined = joinProfile(given as Parameters<typeof joinProfile>[0], { id: (given as { id: string }).id });
+  if (!joined.ok) throw new Error(joined.error);
+  return joined.value;
+};
 const spellerFor = (args: Args): { readonly speller: Speller; readonly key: (text: string) => string } => {
   const scheme = optionalText(args, "scheme");
-  const given = scheme === undefined ? args["profile"] : schemeSource(scheme);
+  const given = scheme === undefined ? (args["profile"] ?? ownOrthography(args["orthography"])) : schemeSource(scheme);
   const layer = optionalText(args, "layer");
   const cacheKey = JSON.stringify([scheme ?? given, args["notation"] ?? null, layer ?? null]);
   let found = spellers.get(cacheKey);

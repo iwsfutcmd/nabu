@@ -313,9 +313,9 @@ comes first (question 8).
   NumType from its parts; the unit stands in a stem stored for what follows it, tleta- before -3sh). A teen's token
   lists -3sh (`{lexeme: tleta3sh, base: true}, {lexeme: ta3sh}`), so -3shar is one atom, `lexeme:ta3sh|form=عْشَر`,
   written on the nine teens of each track. Built 2026-12-17: core composes a base before its affix head in the form it
-  stores for what follows (`forms` with `before`, conformance/compose.json `compose/stem-before-affix`), and a token
+  stores for what follows (`forms` with `before`, packages/katantra/vectors/compose.json `compose/stem-before-affix`), and a token
   that lists all of a composite's parts but one realises that part merged with them (`realiseToken`,
-  conformance/realise.json `realise/token/composite-part-listed*`). The teens' forms, readings and clips are
+  packages/katantra/vectors/realise.json `realise/token/composite-part-listed*`). The teens' forms, readings and clips are
   unchanged. Where the -ta- goes (stem or ending: 7da3sh and tna3sh have none) is REVIEW.
 
 ## Amendment of 2026-12-22 (Proposed; issue #242)

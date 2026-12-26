@@ -6,7 +6,7 @@
 - Date: 2026-12-02
 - Builds on [0158](0158-morphology-is-merging-lexemes.md) (morphology is merging lexemes; the citation form is a
   named merge) and [0159](0159-learning-merged-lexemes.md) (lexemes only, each by contrast; a zero credited only
-  beside an audible competitor). Amends, once accepted: docs/rules/es.md, arb.md and hbo.md (what each language's
+  beside an audible competitor). Amends, once accepted: packages/katantra/languages/es/notes/rules.md, arb.md and hbo.md (what each language's
   affixes are), and the lexicons they describe. Built: apc (2026-12-02, 271faa99, with the engine's `vowelDefaults`)
   and chg (2026-12-03: its fleeting vowel, n and y, no dative or genitive chosen by the word before, its plural
   person endings split; §8, "chg built"); the decisions for es, arb, hbo and uz are recorded in §8 and not built.
@@ -165,7 +165,7 @@ differ, and ADR 0159's comparison (`lexemeSwaps`) can name each with its form.
   `pl.cons` -ê, `du.abs` -ayim, `du.cons` -ê, `sg.cons` ∅ or -aṯ); the pronoun is its own lexeme after the
   construct, singular or plural; `pl.cons+1cs` -ay, `+2fs` -ayiḵ and `+3ms` -āyw are combos; the ê after -ôṯ falls
   off at the end of a word (phonology). This needs Tiberian reduction rules the engine doesn't have.
-- **apc** (2026-12-02; built the same day, docs/rules/apc.md): the first person's alef is the seat of a word's
+- **apc** (2026-12-02; built the same day, packages/katantra/languages/apc/notes/rules.md): the first person's alef is the seat of a word's
   first vowel, unwritten after b- by a sound rule (`rule:apc-prefix-vowel|b`), so `impf-1sg` has one allomorph. The
   perfect's stems follow the ending's first sound (a consonant: the short stem), the verb's class giving their shape;
   the course's split in the weak verbs (mshit beside mashayna, Kline's) is still chosen by `selects`, for the owner to

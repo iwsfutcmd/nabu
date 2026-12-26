@@ -35,7 +35,7 @@ writes an adjective after der yet, so the track never introduces `def` (`track.c
 | Conjunctions and particles | und, ober, oder; nit | nit [nịt] p. 275 |
 | AUX and modals | sein, hobm, derfn, kinnen, miassn, megn, welln; tian | hobm [hobm] p. 184 (and han, hasch, hatt); derfn [dẹrfn] p. 71; megn [megn] p. 254; kinnen under kunn [gach, dasig]; miassn under muaß [akrat]; welln under will [ochn]; sein under bisch [bisch], war [Tschach]; tian under tetn [Fetz] |
 | Adverbs counted with them | do, dert, wo, wia, wiaviel, iatz, nor, schun, nou, lei, a, sehr, gearn, liaber | do² [do] p. 75; iatz [íatz] p. 193; nor under nåcher [nạ̊cher] p. 270; lei [lei] p. 237; a (also) [a] p. 14 |
-| Bound lexemes | 1sg, 2sg, 3sg, 1pl, 2pl, 3pl; pres, past, sub; inf, ptcp; imp.sg, imp.pl; sg, pl; ms, fs, ns; nom, acc, dat | docs/rules/bar.md (the rules); ge- [ge-] for the participle; kemmts [umma] for the plural command; Weiß pp. 44–48 for the case on the article, pp. 50–54 for the substitute infinitive |
+| Bound lexemes | 1sg, 2sg, 3sg, 1pl, 2pl, 3pl; pres, past, sub; inf, ptcp; imp.sg, imp.pl; sg, pl; ms, fs, ns; nom, acc, dat | packages/katantra/languages/bar/notes/rules.md (the rules); ge- [ge-] for the participle; kemmts [umma] for the plural command; Weiß pp. 44–48 for the case on the article, pp. 50–54 for the substitute infinitive |
 
 ## The track
 

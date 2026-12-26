@@ -1,6 +1,6 @@
 # Attic Greek (courses/grc)
 
-Notes for this language only; the root CLAUDE.md applies too. Its lexicon is packages/katantra/languages/grc, its rules docs/rules/grc*.md.
+Notes for this language only; the root CLAUDE.md applies too. Its lexicon is packages/katantra/languages/grc, its rules in notes/ there (docs/rules/grc-closed.md: the closed-first track).
 
 ## The course (see docs/adr/0087)
 - courses/grc is Attic, never Modern Greek: no voice may read its text. Every word token pins `readings: {attic: …}`,
@@ -69,7 +69,7 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is pac
   acute shows elsewhere is marked beside it (Κῡ͂ρος, Κῡ́ρου; -ῑ͂τῐς; νύξ's stem νῠ́κτ: #337).
 
 ## Merging
-- grc merges (2026-11-29, docs/rules/grc.md): its 35 realisation rules are affixes' allomorphs, written from them in
+- grc merges (2026-11-29, packages/katantra/languages/grc/notes/rules.md): its 35 realisation rules are affixes' allomorphs, written from them in
   the rules' order; the rules left only take a lemma's cited ending off (`strip`). An allomorph's `base` reads its
   token's base lexeme's own form, the lemma (`ends`, `endsIn`), with blocking off too (it is no class): the middle
   endings after a verb cited in -ομαι, a declension by -ος, -η/-ᾱ, -ᾰ, -ης, -ον. A verb takes `pres`, `impf`, `aor`,
@@ -79,7 +79,7 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is pac
   declension is a word's with a gender of its own, before the adjective's (else ὁδός declines as ὁδή). The personal
   pronouns ἐγώ, σύ, ἡμεῖς, ὑμεῖς merge their case (`nom`, `dat`, `acc`: case alone), their number their own (the owner,
   2026-12-08; REVIEW). A new grc token lists its lexemes, never `feats` on its base.
-- Phrases (#59, docs/rules/grc-phrases.md, `node scripts/grc-phrases.ts` in packages/core): a subject marks its verb's
+- Phrases (#59, packages/katantra/languages/grc/notes/phrases.md, written by Katantra's `npm run notes grc`): a subject marks its verb's
   person and number; the article, possessives and adjectives agree; a preposition stores the case it governs (class
   `preposition`, which keeps the stem rules off it); an owner is genitive. ἐγώ, σύ, ἡμεῖς, ὑμεῖς store their person and
   may be left out, never before a `postpositive` (μέν, δέ, οὖν, γε, δή). Noun subjects are not found by `nabu heads`

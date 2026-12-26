@@ -1,4 +1,4 @@
-"""The generated character tables (`pnpm tables`, nabu.tables): what the grader and the
+"""The generated character tables (Katantra's `npm run characters`): what the grader and the
 reading cards rely on."""
 
 import json

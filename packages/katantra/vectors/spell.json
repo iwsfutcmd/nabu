@@ -1,0 +1,2172 @@
+{
+ "$comment": "Spelling a lexical form (Nabu's docs/rules-design.md, stage 1): a profile's `spell` statement (and its vocalization layer's) run by @nabu/core over a lexeme's form in its language's notation (lexicons/apc/language.yaml). `spelling` is every rule's `to`; `alternatives` the free spellings, each with the variations (`by`) it took. With `expected`, whether that is the spelling, an alternative or neither (null), as the profile keys a word (a layer exactly). One vector or more per rule of apc's three statements, from the course's lexemes or, where no lemma has it, a word of the course as the prototype drafts it (Nabu's docs/lexical-forms/apc.yaml); a few constructed forms where the course has no word for a rule (said in the note); a realised form, whose boundaries (+) are dropped first (stage 2); a statement and notation of a vector's own for the pattern language; and the errors.",
+ "vectors": [
+  {
+   "id": "spell/apc-arab/rule-01/ma2khud",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Arab/standard",
+    "form": "مَءْخُود"
+   },
+   "expected": {
+    "spelling": "مأخود",
+    "alternatives": []
+   },
+   "note": "Rule 1 (ء after a fatha, before a sukun → أ: a hamza with no vowel after a sits on alef; the owner, 2026-12-20, #345): lexeme:akhad's passive participle."
+  },
+  {
+   "id": "spell/apc-arab/rule-01/ma2kule",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Arab/standard",
+    "form": "مَءْكُول+ة"
+   },
+   "expected": {
+    "spelling": "مأكولة",
+    "alternatives": []
+   },
+   "note": "Rule 1 (ء after a fatha, before a sukun → أ: a hamza with no vowel after a sits on alef; the owner, 2026-12-20, #345): lexeme:akal's passive participle, feminine, a realised form."
+  },
+  {
+   "id": "spell/apc-arab/rule-02/3a",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Arab/standard",
+    "form": "عَ"
+   },
+   "expected": {
+    "spelling": "ع",
+    "alternatives": []
+   },
+   "note": "Rule 2 ([U+064B-U+0652U+065CU+065DU+06DF] → nothing): lexeme:3a."
+  },
+  {
+   "id": "spell/apc-arab/rule-03/englize",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Arab/standard",
+    "form": "إِنْگْلِيزِي"
+   },
+   "expected": {
+    "spelling": "إنكليزي",
+    "alternatives": []
+   },
+   "note": "Rule 3 ([گپڤ] mapped): lexeme:englize."
+  },
+  {
+   "id": "spell/apc-arab/rule-04/ahla-w-sahla",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Arab/standard",
+    "form": "أَهْلَا و سَهْلَا"
+   },
+   "expected": {
+    "spelling": "أهلا وسهلا",
+    "alternatives": []
+   },
+   "note": "Rule 4 (a space after a lone و → nothing: the conjunction is written onto the word after it): lexeme:ahla-w-sahla."
+  },
+  {
+   "id": "spell/apc-marked/rule-01/ma2khud",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Arab/standard",
+    "form": "مَءْخُود",
+    "layer": "vocalized"
+   },
+   "expected": {
+    "spelling": "مَأْخود",
+    "alternatives": []
+   },
+   "note": "Rule 1 (ء after a fatha, before a sukun → أ: a hamza with no vowel after a sits on alef; the owner, 2026-12-20, #345): lexeme:akhad's passive participle, its marks kept."
+  },
+  {
+   "id": "spell/apc-marked/rule-02/walla",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Arab/standard",
+    "form": "وَالْلَه۟",
+    "layer": "vocalized"
+   },
+   "expected": {
+    "spelling": "والله",
+    "alternatives": []
+   },
+   "note": "Rule 2 (لْلَه + U+06DF at a word's end → لله, no marks): lexeme:walla."
+  },
+  {
+   "id": "spell/apc-marked/rule-03/huwwe",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Arab/standard",
+    "form": "هُوِّ",
+    "layer": "vocalized"
+   },
+   "expected": {
+    "spelling": "هُوّ",
+    "alternatives": []
+   },
+   "note": "Rule 3 (a final kasra after a shadda → nothing): lexeme:huwwe."
+  },
+  {
+   "id": "spell/apc-marked/rule-04/allah",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Arab/standard",
+    "form": "اَلْلَه",
+    "layer": "vocalized"
+   },
+   "expected": {
+    "spelling": "الله",
+    "alternatives": []
+   },
+   "note": "Rule 4 (the name of God, alone, with no marks): the first word of lexeme:allah-ybarek."
+  },
+  {
+   "id": "spell/apc-marked/rule-05/eljabal",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Arab/standard",
+    "form": "ا۟ل۟+جَّبَل",
+    "layer": "vocalized"
+   },
+   "expected": {
+    "spelling": "الجَّبَل",
+    "alternatives": [
+     {
+      "spelling": "الجَبَل",
+      "by": [
+       "jim-moon"
+      ]
+     }
+    ]
+   },
+   "note": "Rule 5 (ج after the article doubled, or not: alternative jim-moon): the course marks it both ways."
+  },
+  {
+   "id": "spell/apc-marked/rule-06/3omr",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Arab/standard",
+    "form": "عُمْر",
+    "layer": "vocalized"
+   },
+   "expected": {
+    "spelling": "عُمُر",
+    "alternatives": []
+   },
+   "note": "Rule 6 (U+0652 → U+064F): lexeme:3omr."
+  },
+  {
+   "id": "spell/apc-marked/rule-07/3end",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Arab/standard",
+    "form": "عِنْد",
+    "layer": "vocalized"
+   },
+   "expected": {
+    "spelling": "عِنِد",
+    "alternatives": []
+   },
+   "note": "Rule 7 (U+0652 → U+0650): lexeme:3end."
+  },
+  {
+   "id": "spell/apc-marked/rule-08/beton",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Arab/standard",
+    "form": "بٜيتُه۟ن",
+    "layer": "vocalized"
+   },
+   "expected": {
+    "spelling": "بيتْهُن",
+    "alternatives": []
+   },
+   "note": "Rule 8 ([U+064FU+065D]هU+06DF → U+0652هU+064F): word|u11-people:s.ppl.31."
+  },
+  {
+   "id": "spell/apc-marked/rule-09/el7amdella",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Arab/standard",
+    "form": "ا۟لْحَمْدِلْلَه۟",
+    "layer": "vocalized"
+   },
+   "expected": {
+    "spelling": "الحَمْدِلله",
+    "alternatives": []
+   },
+   "note": "Rule 9 (U+0652 → nothing): lexeme:el7amdella."
+  },
+  {
+   "id": "spell/apc-marked/rule-10/akal-form",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Arab/standard",
+    "form": "آٜكُل",
+    "layer": "vocalized"
+   },
+   "expected": {
+    "spelling": "آكُل",
+    "alternatives": []
+   },
+   "note": "Rule 10 (آU+065C → آ): lexeme:akal|Aspect=Imp;Mood=Sub;Number=Sing;Person=1."
+  },
+  {
+   "id": "spell/apc-marked/rule-11/abadan",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Arab/standard",
+    "form": "أَبَدًا",
+    "layer": "vocalized"
+   },
+   "expected": {
+    "spelling": "أَبَداً",
+    "alternatives": []
+   },
+   "note": "Rule 11 (U+064Bا → اU+064B): lexeme:abadan."
+  },
+  {
+   "id": "spell/apc-marked/rule-12/ma",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Arab/standard",
+    "form": "مَا",
+    "layer": "vocalized"
+   },
+   "expected": {
+    "spelling": "ما",
+    "alternatives": []
+   },
+   "note": "Rule 12 ([U+064EU+065C] → nothing): lexeme:ma."
+  },
+  {
+   "id": "spell/apc-marked/rule-12/3al",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Arab/standard",
+    "form": "عَ+ا۟ل+بٜيت",
+    "layer": "vocalized"
+   },
+   "expected": {
+    "spelling": "عَالبيت",
+    "alternatives": []
+   },
+   "note": "Rule 12 ([U+064E U+065C] → nothing before a length letter, not before the article's silent alef): 3a + el + bet."
+  },
+  {
+   "id": "spell/apc-marked/rule-13/a7la",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Arab/standard",
+    "form": "أَحْلَى",
+    "layer": "vocalized"
+   },
+   "expected": {
+    "spelling": "أَحْلى",
+    "alternatives": []
+   },
+   "note": "Rule 13 (U+064E → nothing): lexeme:a7la."
+  },
+  {
+   "id": "spell/apc-marked/rule-14/fi",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Arab/standard",
+    "form": "فِي",
+    "layer": "vocalized"
+   },
+   "expected": {
+    "spelling": "في",
+    "alternatives": []
+   },
+   "note": "Rule 14 ([U+0650U+065C] → nothing): lexeme:fi."
+  },
+  {
+   "id": "spell/apc-marked/rule-15/shu",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Arab/standard",
+    "form": "شُو",
+    "layer": "vocalized"
+   },
+   "expected": {
+    "spelling": "شو",
+    "alternatives": []
+   },
+   "note": "Rule 15 ([U+064FU+065D] → nothing): lexeme:shu."
+  },
+  {
+   "id": "spell/apc-marked/rule-16/mit",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Arab/standard",
+    "form": "مِيةْ",
+    "layer": "vocalized"
+   },
+   "expected": {
+    "spelling": "مية",
+    "alternatives": []
+   },
+   "note": "Rule 16 (ةU+0652 → ة): word|u05-numbers:s.num.18."
+  },
+  {
+   "id": "spell/apc-marked/rule-17/sene",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Arab/standard",
+    "form": "سِنٜة",
+    "layer": "vocalized"
+   },
+   "expected": {
+    "spelling": "سِنِة",
+    "alternatives": []
+   },
+   "note": "Rule 17 (U+065C → U+0650): lexeme:sene."
+  },
+  {
+   "id": "spell/apc-marked/rule-18/enno",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Arab/standard",
+    "form": "إِنُّه۟",
+    "layer": "vocalized"
+   },
+   "expected": {
+    "spelling": "إِنُّه",
+    "alternatives": []
+   },
+   "note": "Rule 18 (U+06DF → nothing): lexeme:enno."
+  },
+  {
+   "id": "spell/apc-marked/rule-19/englize",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Arab/standard",
+    "form": "إِنْگْلِيزِي",
+    "layer": "vocalized"
+   },
+   "expected": {
+    "spelling": "إِنْكْليزي",
+    "alternatives": []
+   },
+   "note": "Rule 19 ([گپڤ] mapped): lexeme:englize."
+  },
+  {
+   "id": "spell/apc-marked/rule-20/kell-sene",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Arab/standard",
+    "form": "كِلّ سِنٜة و إِنْتَ سَالِم",
+    "layer": "vocalized"
+   },
+   "expected": {
+    "spelling": "كِلّ سِنِة وإِنْتَ سالِم",
+    "alternatives": []
+   },
+   "note": "Rule 20 (a space after a lone و → nothing): lexeme:kell-sene, a phrase spelled word by word."
+  },
+  {
+   "id": "spell/apc-arabizi/rule-01/bus",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "form": "بَاص"
+   },
+   "expected": {
+    "spelling": "bus",
+    "alternatives": []
+   },
+   "note": "Rule 1 (the whole word, as the norm spells it): lexeme:bus."
+  },
+  {
+   "id": "spell/apc-arabizi/rule-02/football",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "form": "فُوتْبُول"
+   },
+   "expected": {
+    "spelling": "football",
+    "alternatives": []
+   },
+   "note": "Rule 2 (the whole word, as the norm spells it): lexeme:football."
+  },
+  {
+   "id": "spell/apc-arabizi/rule-03/merci",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "form": "مٜيرْسِي"
+   },
+   "expected": {
+    "spelling": "merci",
+    "alternatives": []
+   },
+   "note": "Rule 3 (the whole word, as the norm spells it): lexeme:merci."
+  },
+  {
+   "id": "spell/apc-arabizi/rule-04/servees",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "form": "سِرْفِيس"
+   },
+   "expected": {
+    "spelling": "servees",
+    "alternatives": []
+   },
+   "note": "Rule 4 (the whole word, as the norm spells it): lexeme:servees."
+  },
+  {
+   "id": "spell/apc-arabizi/rule-05/taxi",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "form": "تَاكْسِي"
+   },
+   "expected": {
+    "spelling": "taxi",
+    "alternatives": []
+   },
+   "note": "Rule 5 (the whole word, as the norm spells it): lexeme:taxi."
+  },
+  {
+   "id": "spell/apc-arabizi/rule-06/dollar",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "form": "دٝولَار"
+   },
+   "expected": {
+    "spelling": "dollar",
+    "alternatives": []
+   },
+   "note": "Rule 6 (the whole word, as the norm spells it): lexeme:dollar."
+  },
+  {
+   "id": "spell/apc-arabizi/rule-07/adar",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "form": "آذَار"
+   },
+   "expected": {
+    "spelling": "adar",
+    "alternatives": []
+   },
+   "note": "Rule 7 (the whole word, as the norm spells it): lexeme:adar."
+  },
+  {
+   "id": "spell/apc-arabizi/rule-08/bas",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "form": "بَسّ"
+   },
+   "expected": {
+    "spelling": "bas",
+    "alternatives": []
+   },
+   "note": "Rule 8 (the whole word, as the norm spells it): lexeme:bas."
+  },
+  {
+   "id": "spell/apc-arabizi/rule-09/hala2",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "form": "هَلَّق"
+   },
+   "expected": {
+    "spelling": "hala2",
+    "alternatives": []
+   },
+   "note": "Rule 9 (the whole word, as the norm spells it): lexeme:hala2."
+  },
+  {
+   "id": "spell/apc-arabizi/rule-10/nos",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "form": "نُصّ"
+   },
+   "expected": {
+    "spelling": "nos",
+    "alternatives": []
+   },
+   "note": "Rule 10 (the whole word, as the norm spells it): lexeme:nos."
+  },
+  {
+   "id": "spell/apc-arabizi/rule-11/sa77tein",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "form": "صَحْتٜين"
+   },
+   "expected": {
+    "spelling": "sa77tein",
+    "alternatives": []
+   },
+   "note": "Rule 11 (the whole word, as the norm spells it): lexeme:sa77tein."
+  },
+  {
+   "id": "spell/apc-arabizi/rule-12/inshalla",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "form": "إِن شَاء ا۟لْلَه۟"
+   },
+   "expected": {
+    "spelling": "inshalla",
+    "alternatives": []
+   },
+   "note": "Rule 12 (the whole phrase, one word in Arabizi): lexeme:inshalla."
+  },
+  {
+   "id": "spell/apc-arabizi/rule-13/3omr",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "form": "عُمْر"
+   },
+   "expected": {
+    "spelling": "3omr",
+    "alternatives": [
+     {
+      "spelling": "3umr",
+      "by": [
+       "o-u"
+      ]
+     },
+     {
+      "spelling": "3omor",
+      "by": [
+       "helping-vowel"
+      ]
+     },
+     {
+      "spelling": "3umor",
+      "by": [
+       "helping-vowel",
+       "o-u"
+      ]
+     },
+     {
+      "spelling": "3omer",
+      "by": [
+       "helping-vowel"
+      ]
+     },
+     {
+      "spelling": "3umer",
+      "by": [
+       "helping-vowel",
+       "o-u"
+      ]
+     }
+    ]
+   },
+   "note": "Rule 13 (U+0652 → nothing; alternatives helping-vowel): lexeme:3omr."
+  },
+  {
+   "id": "spell/apc-arabizi/rule-14/ahl",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "form": "أَهْل"
+   },
+   "expected": {
+    "spelling": "ahl",
+    "alternatives": [
+     {
+      "spelling": "ahel",
+      "by": [
+       "helping-vowel"
+      ]
+     }
+    ]
+   },
+   "note": "Rule 14 (U+0652 → nothing; alternatives helping-vowel): lexeme:ahl."
+  },
+  {
+   "id": "spell/apc-arabizi/rule-15/sme3tni",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "form": "سْمِعِتْنِي"
+   },
+   "expected": {
+    "spelling": "sme3etni",
+    "alternatives": [
+     {
+      "spelling": "smi3etni",
+      "by": [
+       "e-i"
+      ]
+     },
+     {
+      "spelling": "sme3etne",
+      "by": [
+       "final-e-i"
+      ]
+     },
+     {
+      "spelling": "smi3etne",
+      "by": [
+       "e-i",
+       "final-e-i"
+      ]
+     },
+     {
+      "spelling": "sme3itni",
+      "by": [
+       "e-i"
+      ]
+     },
+     {
+      "spelling": "smi3itni",
+      "by": [
+       "e-i"
+      ]
+     },
+     {
+      "spelling": "sme3itne",
+      "by": [
+       "e-i",
+       "final-e-i"
+      ]
+     },
+     {
+      "spelling": "smi3itne",
+      "by": [
+       "e-i",
+       "final-e-i"
+      ]
+     },
+     {
+      "spelling": "sme3tni",
+      "by": [
+       "helping-vowel"
+      ]
+     },
+     {
+      "spelling": "smi3tni",
+      "by": [
+       "e-i",
+       "helping-vowel"
+      ]
+     },
+     {
+      "spelling": "sme3tne",
+      "by": [
+       "final-e-i",
+       "helping-vowel"
+      ]
+     },
+     {
+      "spelling": "smi3tne",
+      "by": [
+       "e-i",
+       "final-e-i",
+       "helping-vowel"
+      ]
+     }
+    ]
+   },
+   "note": "Rule 15 (U+0650 → e; alternatives e-i, helping-vowel): the helping vowel the rules write inside a word, before an ending that begins with a said consonant (rule:apc-helping-vowel|inside), written e or left out: lexeme:sama3|Aspect=Perf;Gender=Masc;Number=Sing;Person=2 + lexeme:obj-1sg, s.phone.11 writes sme3tni (an alternative)."
+  },
+  {
+   "id": "spell/apc-arabizi/rule-16/aw",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "form": "أَو"
+   },
+   "expected": {
+    "spelling": "aw",
+    "alternatives": []
+   },
+   "note": "Rule 16 ({H} → nothing): lexeme:aw."
+  },
+  {
+   "id": "spell/apc-arabizi/rule-17/kanoun-awwal",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "form": "كَانُون ا۟لْأَوَّل"
+   },
+   "expected": {
+    "spelling": "kanun elawwal"
+   },
+   "note": "Rule 17 ({H} → nothing): lexeme:kanoun-awwal."
+  },
+  {
+   "id": "spell/apc-arabizi/rule-18/2yes",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "form": "قْيٜاس"
+   },
+   "expected": {
+    "spelling": "2yes",
+    "alternatives": [
+     {
+      "spelling": "yes",
+      "by": [
+       "q-initial"
+      ]
+     }
+    ]
+   },
+   "note": "Rule 18 (ق → 2; alternatives q-initial): lexeme:2yes."
+  },
+  {
+   "id": "spell/apc-arabizi/rule-19/elahwe",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "form": "ا۟لْقَهْوٜة"
+   },
+   "expected": {
+    "spelling": "el2ahwe",
+    "alternatives": [
+     {
+      "spelling": "l2ahwe",
+      "by": [
+       "article"
+      ]
+     },
+     {
+      "spelling": "il2ahwe",
+      "by": [
+       "e-i"
+      ]
+     },
+     {
+      "spelling": "elahwe",
+      "by": [
+       "q-initial"
+      ]
+     },
+     {
+      "spelling": "lahwe",
+      "by": [
+       "article",
+       "q-initial"
+      ]
+     },
+     {
+      "spelling": "ilahwe",
+      "by": [
+       "e-i",
+       "q-initial"
+      ]
+     }
+    ]
+   },
+   "note": "Rule 19 (ق → 2; alternatives q-initial): word|u05-numbers:s.num.14."
+  },
+  {
+   "id": "spell/apc-arabizi/rule-20/el7amdella",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "form": "ا۟لْحَمْدِلْلَه۟"
+   },
+   "expected": {
+    "spelling": "el7amdella",
+    "alternatives": [
+     {
+      "spelling": "el7amdilla",
+      "by": [
+       "e-i"
+      ]
+     },
+     {
+      "spelling": "l7amdella",
+      "by": [
+       "article"
+      ]
+     },
+     {
+      "spelling": "l7amdilla",
+      "by": [
+       "article",
+       "e-i"
+      ]
+     },
+     {
+      "spelling": "il7amdella",
+      "by": [
+       "e-i"
+      ]
+     },
+     {
+      "spelling": "il7amdilla",
+      "by": [
+       "e-i"
+      ]
+     }
+    ]
+   },
+   "note": "Rule 20 (اU+06DF → e; alternatives article, e-i): lexeme:el7amdella."
+  },
+  {
+   "id": "spell/apc-arabizi/rule-21/ma3-essalame",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "form": "مَع ا۟ل۟سَّلَامٜة"
+   },
+   "expected": {
+    "spelling": "ma3 essalame",
+    "alternatives": [
+     {
+      "spelling": "ma3 elssalame",
+      "by": [
+       "article"
+      ]
+     },
+     {
+      "spelling": "ma3 esalame",
+      "by": [
+       "article"
+      ]
+     },
+     {
+      "spelling": "ma3 elsalame",
+      "by": [
+       "article"
+      ]
+     },
+     {
+      "spelling": "ma3 ssalame",
+      "by": [
+       "article"
+      ]
+     },
+     {
+      "spelling": "ma3 lssalame",
+      "by": [
+       "article"
+      ]
+     },
+     {
+      "spelling": "ma3 salame",
+      "by": [
+       "article"
+      ]
+     },
+     {
+      "spelling": "ma3 lsalame",
+      "by": [
+       "article"
+      ]
+     },
+     {
+      "spelling": "ma3 issalame",
+      "by": [
+       "e-i"
+      ]
+     },
+     {
+      "spelling": "ma3 ilssalame",
+      "by": [
+       "article",
+       "e-i"
+      ]
+     },
+     {
+      "spelling": "ma3 isalame",
+      "by": [
+       "article",
+       "e-i"
+      ]
+     },
+     {
+      "spelling": "ma3 ilsalame",
+      "by": [
+       "article",
+       "e-i"
+      ]
+     }
+    ]
+   },
+   "note": "Rule 21 (U+0651 → U+0651; alternatives article): lexeme:ma3-essalame."
+  },
+  {
+   "id": "spell/apc-arabizi/rule-22/ma3-essalame",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "form": "مَع ا۟ل۟سَّلَامٜة"
+   },
+   "expected": {
+    "spelling": "ma3 essalame",
+    "alternatives": [
+     {
+      "spelling": "ma3 elssalame",
+      "by": [
+       "article"
+      ]
+     },
+     {
+      "spelling": "ma3 esalame",
+      "by": [
+       "article"
+      ]
+     },
+     {
+      "spelling": "ma3 elsalame",
+      "by": [
+       "article"
+      ]
+     },
+     {
+      "spelling": "ma3 ssalame",
+      "by": [
+       "article"
+      ]
+     },
+     {
+      "spelling": "ma3 lssalame",
+      "by": [
+       "article"
+      ]
+     },
+     {
+      "spelling": "ma3 salame",
+      "by": [
+       "article"
+      ]
+     },
+     {
+      "spelling": "ma3 lsalame",
+      "by": [
+       "article"
+      ]
+     },
+     {
+      "spelling": "ma3 issalame",
+      "by": [
+       "e-i"
+      ]
+     },
+     {
+      "spelling": "ma3 ilssalame",
+      "by": [
+       "article",
+       "e-i"
+      ]
+     },
+     {
+      "spelling": "ma3 isalame",
+      "by": [
+       "article",
+       "e-i"
+      ]
+     },
+     {
+      "spelling": "ma3 ilsalame",
+      "by": [
+       "article",
+       "e-i"
+      ]
+     }
+    ]
+   },
+   "note": "Rule 22 (لU+06DF → nothing; alternatives article): lexeme:ma3-essalame."
+  },
+  {
+   "id": "spell/apc-arabizi/rule-23/esm",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "form": "اِسْم"
+   },
+   "expected": {
+    "spelling": "esm",
+    "alternatives": [
+     {
+      "spelling": "ism",
+      "by": [
+       "e-i"
+      ]
+     },
+     {
+      "spelling": "esem",
+      "by": [
+       "helping-vowel"
+      ]
+     },
+     {
+      "spelling": "isem",
+      "by": [
+       "e-i",
+       "helping-vowel"
+      ]
+     }
+    ]
+   },
+   "note": "Rule 23 (ا → nothing): lexeme:esm."
+  },
+  {
+   "id": "spell/apc-arabizi/rule-24/abadan",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "form": "أَبَدًا"
+   },
+   "expected": {
+    "spelling": "abadan",
+    "alternatives": []
+   },
+   "note": "Rule 24 (U+064Bا → an): lexeme:abadan."
+  },
+  {
+   "id": "spell/apc-arabizi/rule-25/akal-form",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "form": "آٜكُل"
+   },
+   "expected": {
+    "spelling": "ekol",
+    "alternatives": [
+     {
+      "spelling": "ekul",
+      "by": [
+       "o-u"
+      ]
+     }
+    ]
+   },
+   "note": "Rule 25 (آU+065C → e): lexeme:akal|Aspect=Imp;Mood=Sub;Number=Sing;Person=1."
+  },
+  {
+   "id": "spell/apc-arabizi/rule-27/ab",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "form": "آب"
+   },
+   "expected": {
+    "spelling": "ab",
+    "alternatives": []
+   },
+   "note": "Rule 27 (آ → a): lexeme:ab."
+  },
+  {
+   "id": "spell/apc-arabizi/rule-29/ma",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "form": "مَا"
+   },
+   "expected": {
+    "spelling": "ma",
+    "alternatives": []
+   },
+   "note": "Rule 29 (U+064E({L}U+06DF)*[اى] → a): lexeme:ma."
+  },
+  {
+   "id": "spell/apc-arabizi/rule-29/shefta",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "form": "شِفْتَه۟ا"
+   },
+   "expected": {
+    "spelling": "shefta",
+    "alternatives": [
+     {
+      "spelling": "shifta",
+      "by": [
+       "e-i"
+      ]
+     }
+    ]
+   },
+   "note": "Rule 29 (U+064E({L}U+06DF)*[اى] → a): -a, her, a fatha, a silent ه and its alef: lexeme:shef|Aspect=Perf;Number=Sing;Person=1 + lexeme:obj-3fs, s.phone.20 (shefta)."
+  },
+  {
+   "id": "spell/apc-arabizi/rule-29/3al",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "form": "عَ+ا۟ل"
+   },
+   "expected": {
+    "spelling": "3al",
+    "alternatives": []
+   },
+   "note": "Rule 29 (U+064E, then a silent letter or none, then a long a's letter and its silent sign or none → a): 3a + el."
+  },
+  {
+   "id": "spell/apc-arabizi/rule-30/jeye",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "form": "جٜاي"
+   },
+   "expected": {
+    "spelling": "jey",
+    "alternatives": []
+   },
+   "note": "Rule 30 (U+065Cا → e): lexeme:jeye."
+  },
+  {
+   "id": "spell/apc-arabizi/rule-31/fi",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "form": "فِي"
+   },
+   "expected": {
+    "spelling": "fi",
+    "alternatives": [
+     {
+      "spelling": "fe",
+      "by": [
+       "final-e-i"
+      ]
+     }
+    ]
+   },
+   "note": "Rule 31 (U+0650ي → i; alternatives final-e-i): lexeme:fi."
+  },
+  {
+   "id": "spell/apc-arabizi/rule-32/kif",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "form": "كِيف"
+   },
+   "expected": {
+    "spelling": "kif",
+    "alternatives": [
+     {
+      "spelling": "keef",
+      "by": [
+       "i-ee"
+      ]
+     }
+    ]
+   },
+   "note": "Rule 32 (U+0650ي → i; alternatives i-ee): lexeme:kif."
+  },
+  {
+   "id": "spell/apc-arabizi/rule-34/bet",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "form": "بٜيت"
+   },
+   "expected": {
+    "spelling": "bet",
+    "alternatives": [
+     {
+      "spelling": "beit",
+      "by": [
+       "e-ei"
+      ]
+     }
+    ]
+   },
+   "note": "Rule 34 (U+065Cي → e; alternatives e-ei): lexeme:bet."
+  },
+  {
+   "id": "spell/apc-arabizi/rule-35/shu",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "form": "شُو"
+   },
+   "expected": {
+    "spelling": "sho",
+    "alternatives": [
+     {
+      "spelling": "shu",
+      "by": [
+       "o-u"
+      ]
+     }
+    ]
+   },
+   "note": "Rule 35 (U+064Fو → o; alternatives o-u): lexeme:shu."
+  },
+  {
+   "id": "spell/apc-arabizi/rule-36/sou2",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "form": "سُوق"
+   },
+   "expected": {
+    "spelling": "su2",
+    "alternatives": [
+     {
+      "spelling": "sou2",
+      "by": [
+       "u-ou"
+      ]
+     }
+    ]
+   },
+   "note": "Rule 36 (U+064Fو → u; alternatives u-ou): lexeme:sou2."
+  },
+  {
+   "id": "spell/apc-arabizi/rule-37/fo2",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "form": "فٝوق"
+   },
+   "expected": {
+    "spelling": "fo2",
+    "alternatives": []
+   },
+   "note": "Rule 37 (U+065Dو → o): lexeme:fo2."
+  },
+  {
+   "id": "spell/apc-arabizi/rule-38/mit",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "form": "مِيةْ"
+   },
+   "expected": {
+    "spelling": "mit",
+    "alternatives": [
+     {
+      "spelling": "meet",
+      "by": [
+       "i-ee"
+      ]
+     }
+    ]
+   },
+   "note": "Rule 38 (ةU+0652 → t): word|u05-numbers:s.num.18."
+  },
+  {
+   "id": "spell/apc-arabizi/rule-39/mara",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "form": "مَرَة"
+   },
+   "expected": {
+    "spelling": "mara",
+    "alternatives": []
+   },
+   "note": "Rule 39 (ة → nothing): lexeme:mara."
+  },
+  {
+   "id": "spell/apc-arabizi/rule-40/3a",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "form": "عَ"
+   },
+   "expected": {
+    "spelling": "3a",
+    "alternatives": []
+   },
+   "note": "Rule 40 (U+064E → a): lexeme:3a."
+  },
+  {
+   "id": "spell/apc-arabizi/rule-41/men",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "form": "مِن"
+   },
+   "expected": {
+    "spelling": "men",
+    "alternatives": [
+     {
+      "spelling": "min",
+      "by": [
+       "e-i"
+      ]
+     }
+    ]
+   },
+   "note": "Rule 41 (U+0650 → e; alternatives e-i): lexeme:men."
+  },
+  {
+   "id": "spell/apc-arabizi/rule-42/dohr",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "form": "ضُهْر"
+   },
+   "expected": {
+    "spelling": "dohr",
+    "alternatives": [
+     {
+      "spelling": "duhr",
+      "by": [
+       "o-u"
+      ]
+     },
+     {
+      "spelling": "dohor",
+      "by": [
+       "helping-vowel"
+      ]
+     },
+     {
+      "spelling": "duhor",
+      "by": [
+       "helping-vowel",
+       "o-u"
+      ]
+     },
+     {
+      "spelling": "doher",
+      "by": [
+       "helping-vowel"
+      ]
+     },
+     {
+      "spelling": "duher",
+      "by": [
+       "helping-vowel",
+       "o-u"
+      ]
+     }
+    ]
+   },
+   "note": "Rule 42 (U+064F → o; alternatives o-u): lexeme:dohr."
+  },
+  {
+   "id": "spell/apc-arabizi/rule-43/3ayle",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "form": "عَيْلٜة"
+   },
+   "expected": {
+    "spelling": "3ayle",
+    "alternatives": []
+   },
+   "note": "Rule 43 (U+065C → e): lexeme:3ayle."
+  },
+  {
+   "id": "spell/apc-arabizi/rule-44/shway",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "form": "شْوَي"
+   },
+   "expected": {
+    "spelling": "shway",
+    "alternatives": []
+   },
+   "note": "Rule 44 (U+0652 → nothing): lexeme:shway."
+  },
+  {
+   "id": "spell/apc-arabizi/rule-45/walla",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "form": "وَالْلَه۟"
+   },
+   "expected": {
+    "spelling": "walla",
+    "alternatives": []
+   },
+   "note": "Rule 45 ({L}U+06DF → nothing): lexeme:walla."
+  },
+  {
+   "id": "spell/apc-arabizi/rule-46/7a22",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "form": "حَقّ"
+   },
+   "expected": {
+    "spelling": "7a22",
+    "alternatives": []
+   },
+   "note": "Rule 46 ({C}U+0651 → {C}{C}): lexeme:7a22."
+  },
+  {
+   "id": "spell/apc-arabizi/rule-47/3a",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "form": "عَ"
+   },
+   "expected": {
+    "spelling": "3a",
+    "alternatives": []
+   },
+   "note": "Rule 47 ({C} mapped): lexeme:3a."
+  },
+  {
+   "id": "spell/apc-arabizi/rule-48/ak",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "form": "ـَك"
+   },
+   "expected": {
+    "spelling": "ak",
+    "alternatives": []
+   },
+   "note": "Rule 48 (U+0640 → nothing): a carrier, an affix whose vowel goes onto the letter it joins, alone: lexeme:obj-2ms, -ak."
+  },
+  {
+   "id": "spell/apc-arabizi/constructed/madda-inside",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "form": "قُرْآن"
+   },
+   "expected": {
+    "spelling": "2or2an",
+    "alternatives": [
+     {
+      "spelling": "2ur2an",
+      "by": [
+       "o-u"
+      ]
+     },
+     {
+      "spelling": "or2an",
+      "by": [
+       "q-initial"
+      ]
+     },
+     {
+      "spelling": "ur2an",
+      "by": [
+       "o-u",
+       "q-initial"
+      ]
+     }
+    ]
+   },
+   "note": "Constructed (the course has no word with آ inside it): a hamza inside a word is 2, so آ there is 2a; ق that begins the word is 2 or nothing; the back vowel o or u."
+  },
+  {
+   "id": "spell/apc-arabizi/constructed/madda-e-inside",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "form": "تْآٜكُل"
+   },
+   "expected": {
+    "spelling": "t2ekol",
+    "alternatives": [
+     {
+      "spelling": "t2ekul",
+      "by": [
+       "o-u"
+      ]
+     }
+    ]
+   },
+   "note": "Constructed (the course has آ with U+065C only where it begins the word: ekol): inside a word it is 2e."
+  },
+  {
+   "id": "spell/apc-arabizi/constructed/long-e-ya-final",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "form": "كِرْسٜي"
+   },
+   "expected": {
+    "spelling": "kerse",
+    "alternatives": [
+     {
+      "spelling": "kirse",
+      "by": [
+       "e-i"
+      ]
+     }
+    ]
+   },
+   "note": "Constructed (no word of the course ends in a long e spelled with ya): it is e, with no ei at the end."
+  },
+  {
+   "id": "spell/fixture/marks-in-notation-order",
+   "op": "spell",
+   "args": {
+    "orthography": {
+     "id": "und-Latn/fixture",
+     "lang": "und-Latn",
+     "spell": {
+      "from": "lexical",
+      "rules": [
+       {
+        "find": "x̣́",
+        "to": "X"
+       }
+      ]
+     }
+    },
+    "notation": {
+     "vowels": {
+      "a": "a",
+      "e": "e",
+      "o": "o"
+     },
+     "order": "[́ ̣]",
+     "sets": {
+      "C": "[bcdfgklmnpqrstw]",
+      "V": "[aeiou]"
+     }
+    },
+    "form": "bx̣́"
+   },
+   "expected": {
+    "spelling": "bX",
+    "alternatives": []
+   },
+   "note": "NFC puts the dot below (class 220) before the acute (230); the notation's `order` names the acute first, and a pattern is written in that order. (x: a letter NFC composes with neither mark.)"
+  },
+  {
+   "id": "spell/fixture/capture-reused",
+   "op": "spell",
+   "args": {
+    "orthography": {
+     "id": "und-Latn/fixture",
+     "lang": "und-Latn",
+     "spell": {
+      "from": "lexical",
+      "rules": [
+       {
+        "find": "{C}:",
+        "to": "{C}{C}"
+       }
+      ]
+     }
+    },
+    "notation": {
+     "vowels": {
+      "a": "a",
+      "e": "e",
+      "o": "o"
+     },
+     "order": "[́ ̣]",
+     "sets": {
+      "C": "[bcdfgklmnpqrstw]",
+      "V": "[aeiou]"
+     }
+    },
+    "form": "b:a t:o"
+   },
+   "expected": {
+    "spelling": "bba tto",
+    "alternatives": []
+   },
+   "note": "A {name} the replacement names more often than the find is the find's last."
+  },
+  {
+   "id": "spell/fixture/word-edges",
+   "op": "spell",
+   "args": {
+    "orthography": {
+     "id": "und-Latn/fixture",
+     "lang": "und-Latn",
+     "spell": {
+      "from": "lexical",
+      "rules": [
+       {
+        "find": "^q",
+        "to": "k"
+       },
+       {
+        "find": "q$",
+        "to": "g"
+       },
+       {
+        "find": "s",
+        "at": "end",
+        "before": "a",
+        "to": "z"
+       }
+      ]
+     }
+    },
+    "notation": {
+     "vowels": {
+      "a": "a",
+      "e": "e",
+      "o": "o"
+     },
+     "order": "[́ ̣]",
+     "sets": {
+      "C": "[bcdfgklmnpqrstw]",
+      "V": "[aeiou]"
+     }
+    },
+    "form": "qaq qsa"
+   },
+   "expected": {
+    "spelling": "kag kza",
+    "alternatives": []
+   },
+   "note": "^ and $ are a word's edges (a word is a run between spaces); `at: end` holds where `before` ends the word."
+  },
+  {
+   "id": "spell/fixture/groups",
+   "op": "spell",
+   "args": {
+    "orthography": {
+     "id": "und-Latn/fixture",
+     "lang": "und-Latn",
+     "spell": {
+      "from": "lexical",
+      "rules": [
+       {
+        "find": "o(u|w)?",
+        "after": "{C}",
+        "before": "{C}*$",
+        "to": "o"
+       }
+      ]
+     }
+    },
+    "notation": {
+     "vowels": {
+      "a": "a",
+      "e": "e",
+      "o": "o"
+     },
+     "order": "[́ ̣]",
+     "sets": {
+      "C": "[bcdfgklmnpqrstw]",
+      "V": "[aeiou]"
+     }
+    },
+    "form": "bout tow mo"
+   },
+   "expected": {
+    "spelling": "bot to mo",
+    "alternatives": []
+   },
+   "note": "( | ) to choose, ? and * after a piece, sets in the context."
+  },
+  {
+   "id": "spell/fixture/alternatives",
+   "op": "spell",
+   "args": {
+    "orthography": {
+     "id": "und-Latn/fixture",
+     "lang": "und-Latn",
+     "spell": {
+      "from": "lexical",
+      "rules": [
+       {
+        "find": "e",
+        "to": "e",
+        "alternatives": [
+         {
+          "id": "e-i",
+          "to": "i"
+         }
+        ]
+       },
+       {
+        "find": "o",
+        "to": "o",
+        "alternatives": [
+         {
+          "id": "o-u",
+          "to": "u"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    "notation": {
+     "vowels": {
+      "a": "a",
+      "e": "e",
+      "o": "o"
+     },
+     "order": "[́ ̣]",
+     "sets": {
+      "C": "[bcdfgklmnpqrstw]",
+      "V": "[aeiou]"
+     }
+    },
+    "form": "beto"
+   },
+   "expected": {
+    "spelling": "beto",
+    "alternatives": [
+     {
+      "spelling": "betu",
+      "by": [
+       "o-u"
+      ]
+     },
+     {
+      "spelling": "bito",
+      "by": [
+       "e-i"
+      ]
+     },
+     {
+      "spelling": "bitu",
+      "by": [
+       "e-i",
+       "o-u"
+      ]
+     }
+    ]
+   },
+   "note": "Each place a rule applies takes its `to` or an alternative; an alternative lists the variations it took."
+  },
+  {
+   "id": "spell/fixture/map",
+   "op": "spell",
+   "args": {
+    "orthography": {
+     "id": "und-Latn/fixture",
+     "lang": "und-Latn",
+     "spell": {
+      "from": "lexical",
+      "rules": [
+       {
+        "find": "{C}",
+        "map": {
+         "b": "p",
+         "t": "th"
+        }
+       }
+      ]
+     }
+    },
+    "notation": {
+     "vowels": {
+      "a": "a",
+      "e": "e",
+      "o": "o"
+     },
+     "order": "[́ ̣]",
+     "sets": {
+      "C": "[bcdfgklmnpqrstw]",
+      "V": "[aeiou]"
+     }
+    },
+    "form": "bat d"
+   },
+   "expected": {
+    "spelling": "path d",
+    "alternatives": []
+   },
+   "note": "`map` replaces a match by its entry; a match with none stays."
+  },
+  {
+   "id": "spell/fixture/expected-alternative",
+   "op": "spell",
+   "args": {
+    "orthography": {
+     "id": "und-Latn/fixture",
+     "lang": "und-Latn",
+     "spell": {
+      "from": "lexical",
+      "rules": [
+       {
+        "find": "e",
+        "to": "e",
+        "alternatives": [
+         {
+          "id": "e-i",
+          "to": "i"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    "notation": {
+     "vowels": {
+      "a": "a",
+      "e": "e",
+      "o": "o"
+     },
+     "order": "[́ ̣]",
+     "sets": {
+      "C": "[bcdfgklmnpqrstw]",
+      "V": "[aeiou]"
+     }
+    },
+    "form": "bet"
+   },
+   "expected": {
+    "spelling": "bet"
+   },
+   "note": "With `expected`: an alternative."
+  },
+  {
+   "id": "spell/fixture/expected-neither",
+   "op": "spell",
+   "args": {
+    "orthography": {
+     "id": "und-Latn/fixture",
+     "lang": "und-Latn",
+     "spell": {
+      "from": "lexical",
+      "rules": [
+       {
+        "find": "e",
+        "to": "e",
+        "alternatives": [
+         {
+          "id": "e-i",
+          "to": "i"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    "notation": {
+     "vowels": {
+      "a": "a",
+      "e": "e",
+      "o": "o"
+     },
+     "order": "[́ ̣]",
+     "sets": {
+      "C": "[bcdfgklmnpqrstw]",
+      "V": "[aeiou]"
+     }
+    },
+    "form": "bet"
+   },
+   "expected": {
+    "spelling": "bet"
+   },
+   "note": "With `expected`: neither the spelling nor an alternative."
+  },
+  {
+   "id": "spell/error/no-notation",
+   "op": "spell",
+   "args": {
+    "orthography": "tr-Latn/standard",
+    "form": "casa"
+   },
+   "error": "declares no notation",
+   "note": "en states no notation (it has no lexicon): nothing to spell from."
+  },
+  {
+   "id": "spell/error/no-statement",
+   "op": "spell",
+   "args": {
+    "orthography": "tr-Latn/standard",
+    "notation": {
+     "vowels": {
+      "a": "a",
+      "e": "e",
+      "o": "o"
+     },
+     "order": "[́ ̣]",
+     "sets": {
+      "C": "[bcdfgklmnpqrstw]",
+      "V": "[aeiou]"
+     }
+    },
+    "form": "casa"
+   },
+   "error": "states no spell",
+   "note": "A profile with no `spell`."
+  },
+  {
+   "id": "spell/error/no-layer",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Arab/standard",
+    "layer": "nope",
+    "form": "بَس"
+   },
+   "error": "has no layer nope",
+   "note": "A layer the profile does not have."
+  },
+  {
+   "id": "spell/error/unknown-set",
+   "op": "spell",
+   "args": {
+    "orthography": {
+     "id": "und-Latn/fixture",
+     "lang": "und-Latn",
+     "spell": {
+      "from": "lexical",
+      "rules": [
+       {
+        "find": "{X}",
+        "to": ""
+       }
+      ]
+     }
+    },
+    "notation": {
+     "vowels": {
+      "a": "a",
+      "e": "e",
+      "o": "o"
+     },
+     "order": "[́ ̣]",
+     "sets": {
+      "C": "[bcdfgklmnpqrstw]",
+      "V": "[aeiou]"
+     }
+    },
+    "form": "a"
+   },
+   "error": "no set named X",
+   "note": "A pattern names a set neither the notation nor the statement has."
+  },
+  {
+   "id": "spell/error/to-and-map",
+   "op": "spell",
+   "args": {
+    "orthography": {
+     "id": "und-Latn/fixture",
+     "lang": "und-Latn",
+     "spell": {
+      "from": "lexical",
+      "rules": [
+       {
+        "find": "a",
+        "to": "b",
+        "map": {
+         "a": "b"
+        }
+       }
+      ]
+     }
+    },
+    "notation": {
+     "vowels": {
+      "a": "a",
+      "e": "e",
+      "o": "o"
+     },
+     "order": "[́ ̣]",
+     "sets": {
+      "C": "[bcdfgklmnpqrstw]",
+      "V": "[aeiou]"
+     }
+    },
+    "form": "a"
+   },
+   "error": "one of the two",
+   "note": "A rule has `to` or `map`, not both."
+  },
+  {
+   "id": "spell/error/unclosed-group",
+   "op": "spell",
+   "args": {
+    "orthography": {
+     "id": "und-Latn/fixture",
+     "lang": "und-Latn",
+     "spell": {
+      "from": "lexical",
+      "rules": [
+       {
+        "find": "(a",
+        "to": "b"
+       }
+      ]
+     }
+    },
+    "notation": {
+     "vowels": {
+      "a": "a",
+      "e": "e",
+      "o": "o"
+     },
+     "order": "[́ ̣]",
+     "sets": {
+      "C": "[bcdfgklmnpqrstw]",
+      "V": "[aeiou]"
+     }
+    },
+    "form": "a"
+   },
+   "error": "an unclosed (",
+   "note": "A pattern that does not close its group."
+  },
+  {
+   "id": "spell/apc-arabizi/boundaries",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "form": "رِحْ+ت"
+   },
+   "expected": {
+    "spelling": "re7t",
+    "alternatives": [
+     {
+      "spelling": "ri7t",
+      "by": [
+       "e-i"
+      ]
+     },
+     {
+      "spelling": "re7et",
+      "by": [
+       "helping-vowel"
+      ]
+     },
+     {
+      "spelling": "ri7et",
+      "by": [
+       "e-i",
+       "helping-vowel"
+      ]
+     }
+    ]
+   },
+   "note": "A realised form's boundaries (+) are no orthography's: they are dropped before the rules run. lexeme:ra7|Aspect=Perf;Number=Sing;Person=1 as the rules give it (re7t; the course writes ru7t)."
+  },
+  {
+   "id": "spell/apc-marked/boundaries",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Arab/standard",
+    "layer": "vocalized",
+    "form": "رِحْ+ت"
+   },
+   "expected": {
+    "spelling": "رِحِت",
+    "alternatives": []
+   },
+   "note": "A realised form's boundaries dropped, then the helping vowel at the end (rule 2): رِحِت."
+  },
+  {
+   "id": "spell/apc-marked/after-long-a/ghadao",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Arab/standard",
+    "layer": "vocalized",
+    "form": "غَدَاُ+ه۟"
+   },
+   "expected": {
+    "spelling": "غَداه",
+    "alternatives": []
+   },
+   "note": "#313: -o after a final long a (ghada + -o, as the rules give it): the alif keeps no damma and the fatha before it goes: غَداه, not غَدَاُه."
+  },
+  {
+   "id": "spell/apc-marked/after-long-a/masay",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Arab/standard",
+    "layer": "vocalized",
+    "form": "مَسَاِ+ي"
+   },
+   "expected": {
+    "spelling": "مَساي",
+    "alternatives": []
+   },
+   "note": "#313: -i after a final long a (masa + -i): مَساي, not مَسَاي."
+  },
+  {
+   "id": "spell/apc-marked/after-long-a/initial-alif",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Arab/standard",
+    "layer": "vocalized",
+    "form": "اِسْم+ِي"
+   },
+   "expected": {
+    "spelling": "اِسْمي",
+    "alternatives": []
+   },
+   "note": "#313: a word-initial alif's own vowel stays (no long a before it): اِسْمي."
+  },
+  {
+   "id": "spell/apc-arabizi/whole-word-only",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "form": "بَاصَات"
+   },
+   "expected": {
+    "spelling": "basat",
+    "alternatives": []
+   },
+   "note": "Constructed: a whole-word spelling holds of the word alone; with an ending the letters are spelled (bas-at)."
+  },
+  {
+   "id": "spell/apc-arabizi/part",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "form": "كَانُون ا۟ل۟تّٜانِي"
+   },
+   "expected": {
+    "spelling": "kanun etteni"
+   },
+   "note": "`part`: a token of a phrase written over several tokens is one word of the spelled phrase, as the profile keys it (the article detached): kanoun el tene's tene."
+  },
+  {
+   "id": "spell/apc-arabizi/part-article",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "form": "كَانُون ا۟ل۟تّٜانِي"
+   },
+   "expected": {
+    "spelling": "kanun etteni"
+   },
+   "note": "`part`: the phrase's article, a token of its own in Arabizi."
+  },
+  {
+   "id": "spell/apc-arabizi/part-not-whole",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "form": "كَانُون ا۟ل۟تّٜانِي"
+   },
+   "expected": {
+    "spelling": "kanun etteni"
+   },
+   "note": "Without `part`, a word of the phrase is not its spelling."
+  },
+  {
+   "id": "spell/apc-latn/stanna-past-1sg",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "form": "ا۟سْتَنَّيْ+ت"
+   },
+   "expected": {
+    "spelling": "stannayt",
+    "alternatives": []
+   },
+   "note": "stanna's past 1sg as the rules now give it (rule:apc-defective|ay): stannayt."
+  },
+  {
+   "id": "spell/apc-latn/stanna-subjunctive-1sg",
+   "op": "spell",
+   "args": {
+    "orthography": "apc-Latn/arabizi",
+    "form": "اِ+سْتَنَّى"
+   },
+   "expected": {
+    "spelling": "estanna",
+    "alternatives": [
+     {
+      "spelling": "istanna",
+      "by": [
+       "e-i"
+      ]
+     }
+    ]
+   },
+   "note": "stanna's 1sg subjunctive from its command stem (rule:apc-wasl|prefix): estanna, Latin letters only (it was اstanna)."
+  }
+ ]
+}

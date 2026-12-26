@@ -10,7 +10,7 @@
   what its form spells (`form.reading`); the readings stay pinned
 - 2026-11-28 (the owner): a chg lexeme's lexical form is Schluessel's reading, with signs for what only the Arabic
   writes; chg-Arab/standard and the reading's chg-Latn/schluessel are both spelled from it, and the compiler checks
-  each token's pinned reading against its form (`form.reading`; docs/rules/chg.md). The readings stay pinned: the
+  each token's pinned reading against its form (`form.reading`; packages/katantra/languages/chg/notes/rules.md). The readings stay pinned: the
   step before 0145's projection. Still one orthography: chg-Latn/schluessel is the scheme's Latin, not the course's.
 
 ## Context

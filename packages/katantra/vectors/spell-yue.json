@@ -1,0 +1,471 @@
+{
+ "$comment": "Spelling a lexical form (spec/rules.md; languages/yue/notes/rules.md). spell/ranges: a set's members matched as ranges of code points, on an invented statement. spell/yue-hant and spell/yue-latn: yue's two orthographies spelled from one form in its notation (lexicons/yue/language.yaml: each character followed by its Jyutping), each statement's rules over the course's own words and tokens (one constructed, said in its note); with `expected`, whether the course's spelling is the spelling or neither, as the profile keys a word.",
+ "vectors": [
+  {
+   "id": "spell/ranges/set",
+   "op": "spell",
+   "args": {
+    "orthography": {
+     "id": "und-Latn/fixture",
+     "lang": "und-Latn",
+     "spell": {
+      "from": "lexical",
+      "rules": [
+       {
+        "find": "{W}",
+        "to": "X"
+       }
+      ]
+     }
+    },
+    "notation": {
+     "sets": {
+      "W": "[a-ceg-h\\U00020000-\\U00020002]"
+     }
+    },
+    "form": "abcdefgh𠀀𠀂𠀃i"
+   },
+   "expected": {
+    "spelling": "XXXdXfXXXX𠀃i",
+    "alternatives": []
+   },
+   "note": "A set is matched as ranges of consecutive code points (a range, a single, a pair, a range beyond the BMP): the members and only they, as one escape each would match them. d, f, U+20003 and i are outside the set."
+  },
+  {
+   "id": "spell/ranges/context",
+   "op": "spell",
+   "args": {
+    "orthography": {
+     "id": "und-Latn/fixture",
+     "lang": "und-Latn",
+     "spell": {
+      "from": "lexical",
+      "rules": [
+       {
+        "find": "{T}",
+        "before": "{H}",
+        "to": "{T} "
+       },
+       {
+        "find": "{H}",
+        "to": ""
+       }
+      ]
+     }
+    },
+    "notation": {
+     "sets": {
+      "H": "[\\u4e00-\\u9fff\\U00020000-\\U0002a6df]",
+      "T": "[1-6]"
+     }
+    },
+    "form": "一a1𠀁b2鿿c3"
+   },
+   "expected": {
+    "spelling": "a1 b2 c3",
+    "alternatives": []
+   },
+   "note": "A large set (two whole blocks of ideographs, one beyond the BMP) in a rule's context and its find: U+4E00, U+20001 and U+9FFF, a range's first, inner and last members, are all matched."
+  },
+  {
+   "id": "spell/yue-hant/ngo5",
+   "op": "spell",
+   "args": {
+    "orthography": "yue-Hant-HK/standard",
+    "form": "我ngo5"
+   },
+   "expected": {
+    "spelling": "我",
+    "alternatives": []
+   },
+   "note": "Rule 1 (each syllable's reading, {R}*{T}, left out): lexeme:我, one syllable."
+  },
+  {
+   "id": "spell/yue-latn/ngo5",
+   "op": "spell",
+   "args": {
+    "orthography": "yue-Latn/jyutping",
+    "form": "我ngo5"
+   },
+   "expected": {
+    "spelling": "ngo5",
+    "alternatives": []
+   },
+   "note": "Rule 1 (a space after a tone before a character), rule 2 (each character left out): lexeme:我, one syllable."
+  },
+  {
+   "id": "spell/yue-hant/hok6-saang1",
+   "op": "spell",
+   "args": {
+    "orthography": "yue-Hant-HK/standard",
+    "form": "學hok6生saang1"
+   },
+   "expected": {
+    "spelling": "學生",
+    "alternatives": []
+   },
+   "note": "Rule 1 (each syllable's reading, {R}*{T}, left out): lexeme:學生, two syllables."
+  },
+  {
+   "id": "spell/yue-latn/hok6-saang1",
+   "op": "spell",
+   "args": {
+    "orthography": "yue-Latn/jyutping",
+    "form": "學hok6生saang1"
+   },
+   "expected": {
+    "spelling": "hok6 saang1",
+    "alternatives": []
+   },
+   "note": "Rule 1 (a space after a tone before a character), rule 2 (each character left out): lexeme:學生, two syllables."
+  },
+  {
+   "id": "spell/yue-hant/jat1-zan6",
+   "op": "spell",
+   "args": {
+    "orthography": "yue-Hant-HK/standard",
+    "form": "一jat1陣zan6"
+   },
+   "expected": {
+    "spelling": "一陣",
+    "alternatives": []
+   },
+   "note": "Rule 1 (each syllable's reading, {R}*{T}, left out): lexeme:一陣."
+  },
+  {
+   "id": "spell/yue-latn/jat1-zan6",
+   "op": "spell",
+   "args": {
+    "orthography": "yue-Latn/jyutping",
+    "form": "一jat1陣zan6"
+   },
+   "expected": {
+    "spelling": "jat1 zan6",
+    "alternatives": []
+   },
+   "note": "Rule 1 (a space after a tone before a character), rule 2 (each character left out): lexeme:一陣."
+  },
+  {
+   "id": "spell/yue-hant/m4",
+   "op": "spell",
+   "args": {
+    "orthography": "yue-Hant-HK/standard",
+    "form": "唔m4"
+   },
+   "expected": {
+    "spelling": "唔",
+    "alternatives": []
+   },
+   "note": "Rule 1 (each syllable's reading, {R}*{T}, left out): lexeme:唔, a syllabic nasal: a syllable of one letter."
+  },
+  {
+   "id": "spell/yue-latn/m4",
+   "op": "spell",
+   "args": {
+    "orthography": "yue-Latn/jyutping",
+    "form": "唔m4"
+   },
+   "expected": {
+    "spelling": "m4",
+    "alternatives": []
+   },
+   "note": "Rule 1 (a space after a tone before a character), rule 2 (each character left out): lexeme:唔, a syllabic nasal: a syllable of one letter."
+  },
+  {
+   "id": "spell/yue-hant/ng5",
+   "op": "spell",
+   "args": {
+    "orthography": "yue-Hant-HK/standard",
+    "form": "五ng5"
+   },
+   "expected": {
+    "spelling": "五",
+    "alternatives": []
+   },
+   "note": "Rule 1 (each syllable's reading, {R}*{T}, left out): lexeme:五, a syllabic ng."
+  },
+  {
+   "id": "spell/yue-latn/ng5",
+   "op": "spell",
+   "args": {
+    "orthography": "yue-Latn/jyutping",
+    "form": "五ng5"
+   },
+   "expected": {
+    "spelling": "ng5",
+    "alternatives": []
+   },
+   "note": "Rule 1 (a space after a tone before a character), rule 2 (each character left out): lexeme:五, a syllabic ng."
+  },
+  {
+   "id": "spell/yue-hant/aa3",
+   "op": "spell",
+   "args": {
+    "orthography": "yue-Hant-HK/standard",
+    "form": "呀aa3"
+   },
+   "expected": {
+    "spelling": "呀",
+    "alternatives": []
+   },
+   "note": "Rule 1 (each syllable's reading, {R}*{T}, left out): lexeme:呀, a syllable with no initial."
+  },
+  {
+   "id": "spell/yue-latn/aa3",
+   "op": "spell",
+   "args": {
+    "orthography": "yue-Latn/jyutping",
+    "form": "呀aa3"
+   },
+   "expected": {
+    "spelling": "aa3",
+    "alternatives": []
+   },
+   "note": "Rule 1 (a space after a tone before a character), rule 2 (each character left out): lexeme:呀, a syllable with no initial."
+  },
+  {
+   "id": "spell/yue-hant/zung1-man2",
+   "op": "spell",
+   "args": {
+    "orthography": "yue-Hant-HK/standard",
+    "form": "中zung1文man2"
+   },
+   "expected": {
+    "spelling": "中文",
+    "alternatives": []
+   },
+   "note": "Rule 1 (each syllable's reading, {R}*{T}, left out): lexeme:中文 (s.u09.33), a changed tone (文 man4 said man2): the form is the reading the course pins, changed tone and all."
+  },
+  {
+   "id": "spell/yue-latn/zung1-man2",
+   "op": "spell",
+   "args": {
+    "orthography": "yue-Latn/jyutping",
+    "form": "中zung1文man2"
+   },
+   "expected": {
+    "spelling": "zung1 man2",
+    "alternatives": []
+   },
+   "note": "Rule 1 (a space after a tone before a character), rule 2 (each character left out): lexeme:中文 (s.u09.33), a changed tone (文 man4 said man2): the form is the reading the course pins, changed tone and all."
+  },
+  {
+   "id": "spell/yue-hant/jing1-man2",
+   "op": "spell",
+   "args": {
+    "orthography": "yue-Hant-HK/standard",
+    "form": "英jing1文man2"
+   },
+   "expected": {
+    "spelling": "英文",
+    "alternatives": []
+   },
+   "note": "Rule 1 (each syllable's reading, {R}*{T}, left out): lexeme:英文 (s.u09.30), the same changed tone."
+  },
+  {
+   "id": "spell/yue-latn/jing1-man2",
+   "op": "spell",
+   "args": {
+    "orthography": "yue-Latn/jyutping",
+    "form": "英jing1文man2"
+   },
+   "expected": {
+    "spelling": "jing1 man2",
+    "alternatives": []
+   },
+   "note": "Rule 1 (a space after a tone before a character), rule 2 (each character left out): lexeme:英文 (s.u09.30), the same changed tone."
+  },
+  {
+   "id": "spell/yue-hant/baai1-baai3",
+   "op": "spell",
+   "args": {
+    "orthography": "yue-Hant-HK/standard",
+    "form": "拜baai1拜baai3"
+   },
+   "expected": {
+    "spelling": "拜拜",
+    "alternatives": []
+   },
+   "note": "Rule 1 (each syllable's reading, {R}*{T}, left out): lexeme:拜拜, one character read two ways in one word (bye-bye)."
+  },
+  {
+   "id": "spell/yue-latn/baai1-baai3",
+   "op": "spell",
+   "args": {
+    "orthography": "yue-Latn/jyutping",
+    "form": "拜baai1拜baai3"
+   },
+   "expected": {
+    "spelling": "baai1 baai3",
+    "alternatives": []
+   },
+   "note": "Rule 1 (a space after a tone before a character), rule 2 (each character left out): lexeme:拜拜, one character read two ways in one word (bye-bye)."
+  },
+  {
+   "id": "spell/yue-hant/ngo5-dei6",
+   "op": "spell",
+   "args": {
+    "orthography": "yue-Hant-HK/standard",
+    "form": "我ngo5+哋dei6"
+   },
+   "expected": {
+    "spelling": "我哋",
+    "alternatives": []
+   },
+   "note": "Rule 1 (each syllable's reading, {R}*{T}, left out): a token's lexemes, joined (我 + the plural 哋, s.17): the boundary is dropped first; Jyutping spaces the syllables across it, as it writes one word."
+  },
+  {
+   "id": "spell/yue-latn/ngo5-dei6",
+   "op": "spell",
+   "args": {
+    "orthography": "yue-Latn/jyutping",
+    "form": "我ngo5+哋dei6"
+   },
+   "expected": {
+    "spelling": "ngo5 dei6",
+    "alternatives": []
+   },
+   "note": "Rule 1 (a space after a tone before a character), rule 2 (each character left out): a token's lexemes, joined (我 + the plural 哋, s.17): the boundary is dropped first; Jyutping spaces the syllables across it, as it writes one word."
+  },
+  {
+   "id": "spell/yue-hant/ni1-bun2",
+   "op": "spell",
+   "args": {
+    "orthography": "yue-Hant-HK/standard",
+    "form": "呢ni1+本bun2"
+   },
+   "expected": {
+    "spelling": "呢本",
+    "alternatives": []
+   },
+   "note": "Rule 1 (each syllable's reading, {R}*{T}, left out): a demonstrative and its classifier in one token (呢本, s.u03.15)."
+  },
+  {
+   "id": "spell/yue-latn/ni1-bun2",
+   "op": "spell",
+   "args": {
+    "orthography": "yue-Latn/jyutping",
+    "form": "呢ni1+本bun2"
+   },
+   "expected": {
+    "spelling": "ni1 bun2",
+    "alternatives": []
+   },
+   "note": "Rule 1 (a space after a tone before a character), rule 2 (each character left out): a demonstrative and its classifier in one token (呢本, s.u03.15)."
+  },
+  {
+   "id": "spell/yue-hant/ho2-m4-ho2-ji5",
+   "op": "spell",
+   "args": {
+    "orthography": "yue-Hant-HK/standard",
+    "form": "可ho2+唔m4+可ho2以ji5"
+   },
+   "expected": {
+    "spelling": "可唔可以",
+    "alternatives": []
+   },
+   "note": "Rule 1 (each syllable's reading, {R}*{T}, left out): an A-not-A token: 可以's allomorph 可 before 唔, then 可以 (s.u08.20)."
+  },
+  {
+   "id": "spell/yue-latn/ho2-m4-ho2-ji5",
+   "op": "spell",
+   "args": {
+    "orthography": "yue-Latn/jyutping",
+    "form": "可ho2+唔m4+可ho2以ji5"
+   },
+   "expected": {
+    "spelling": "ho2 m4 ho2 ji5",
+    "alternatives": []
+   },
+   "note": "Rule 1 (a space after a tone before a character), rule 2 (each character left out): an A-not-A token: 可以's allomorph 可 before 唔, then 可以 (s.u08.20)."
+  },
+  {
+   "id": "spell/yue-hant/sei3-sap6",
+   "op": "spell",
+   "args": {
+    "orthography": "yue-Hant-HK/standard",
+    "form": "四sei3+十sap6"
+   },
+   "expected": {
+    "spelling": "四十",
+    "alternatives": []
+   },
+   "note": "Rule 1 (each syllable's reading, {R}*{T}, left out): a token of equals, 四 + 十 (s.u03.37)."
+  },
+  {
+   "id": "spell/yue-latn/sei3-sap6",
+   "op": "spell",
+   "args": {
+    "orthography": "yue-Latn/jyutping",
+    "form": "四sei3+十sap6"
+   },
+   "expected": {
+    "spelling": "sei3 sap6",
+    "alternatives": []
+   },
+   "note": "Rule 1 (a space after a tone before a character), rule 2 (each character left out): a token of equals, 四 + 十 (s.u03.37)."
+  },
+  {
+   "id": "spell/yue-hant/lip1",
+   "op": "spell",
+   "args": {
+    "orthography": "yue-Hant-HK/standard",
+    "form": "𨋢lip1"
+   },
+   "expected": {
+    "spelling": "𨋢",
+    "alternatives": []
+   },
+   "note": "Rule 1 (each syllable's reading, {R}*{T}, left out): constructed (the course has no character beyond the BMP): 𨋢 lip1 'lift', in plane 2, is a character of the notation's set H."
+  },
+  {
+   "id": "spell/yue-latn/lip1",
+   "op": "spell",
+   "args": {
+    "orthography": "yue-Latn/jyutping",
+    "form": "𨋢lip1"
+   },
+   "expected": {
+    "spelling": "lip1",
+    "alternatives": []
+   },
+   "note": "Rule 1 (a space after a tone before a character), rule 2 (each character left out): constructed (the course has no character beyond the BMP): 𨋢 lip1 'lift', in plane 2, is a character of the notation's set H."
+  },
+  {
+   "id": "spell/yue-latn/expected-joined",
+   "op": "spell",
+   "args": {
+    "orthography": "yue-Latn/jyutping",
+    "form": "學hok6生saang1"
+   },
+   "expected": {
+    "spelling": "hok6 saang1"
+   },
+   "note": "With `expected`: the syllables written together are the same word, as the profile keys a typed answer (split after each tone number)."
+  },
+  {
+   "id": "spell/yue-latn/expected-other-tone",
+   "op": "spell",
+   "args": {
+    "orthography": "yue-Latn/jyutping",
+    "form": "中zung1文man2"
+   },
+   "expected": {
+    "spelling": "zung1 man2"
+   },
+   "note": "With `expected`: zung1 man4, the careful reading the lexicon's note gives, is not the form's spelling (the course writes man2, and a tone is never free)."
+  },
+  {
+   "id": "spell/yue-hant/expected-spaced",
+   "op": "spell",
+   "args": {
+    "orthography": "yue-Hant-HK/standard",
+    "form": "學hok6生saang1"
+   },
+   "expected": {
+    "spelling": "學生"
+   },
+   "note": "With `expected`: a space between characters carries nothing, as the profile keys a typed answer (whitespace removed)."
+  }
+ ]
+}

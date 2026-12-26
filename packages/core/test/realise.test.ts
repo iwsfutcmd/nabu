@@ -1,6 +1,6 @@
 /**
  * Realisation (docs/rules-design.md, sections 2 and 4): the engine's own semantics, beside the
- * vectors of conformance/realise.json (which run in both harnesses). Patterns match letters with
+ * vectors of packages/katantra/vectors/realise.json (which run in both harnesses). Patterns match letters with
  * their sets of marks and name every boundary; an affix's carrier gives its vowel to the letter it
  * joins; realisation is deterministic, and a rewrite that matches nothing changes nothing.
  */

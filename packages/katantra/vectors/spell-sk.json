@@ -1,0 +1,185 @@
+{
+ "$comment": "Spelling a Slovak lexical form (languages/sk/notes/rules.md; lexicons/sk/language.yaml `notation`): sk-Latn/standard's `spell` writes a form as it is, its boundaries dropped, but for the caron of ď ť ň ľ, which the spelling leaves out before e, i, í (Mistrík p. 14). From the course's own lexical forms.",
+ "vectors": [
+  {
+   "id": "spell/sk/caron-d",
+   "op": "spell",
+   "args": {
+    "orthography": "sk-Latn/standard",
+    "form": "choď+i+ť"
+   },
+   "expected": {
+    "spelling": "chodiť",
+    "alternatives": []
+   },
+   "note": "ď before i is written d: chodiť (lexeme:chodiť's form)."
+  },
+  {
+   "id": "spell/sk/caron-t",
+   "op": "spell",
+   "args": {
+    "orthography": "sk-Latn/standard",
+    "form": "treť+í"
+   },
+   "expected": {
+    "spelling": "tretí",
+    "alternatives": []
+   },
+   "note": "ť before í: tretí (lexeme:tretí)."
+  },
+  {
+   "id": "spell/sk/caron-l-ia",
+   "op": "spell",
+   "args": {
+    "orthography": "sk-Latn/standard",
+    "form": "učiteľ+ia"
+   },
+   "expected": {
+    "spelling": "učitelia",
+    "alternatives": []
+   },
+   "note": "ľ before ia (its i): učitelia, a cell of lexeme:učiteľ the course writes (s.u04)."
+  },
+  {
+   "id": "spell/sk/caron-n-e",
+   "op": "spell",
+   "args": {
+    "orthography": "sk-Latn/standard",
+    "form": "kaviarň+e"
+   },
+   "expected": {
+    "spelling": "kaviarne",
+    "alternatives": []
+   },
+   "note": "ň before e: kaviarne, lexeme:kaviareň's genitive the course writes."
+  },
+  {
+   "id": "spell/sk/caron-d-ie",
+   "op": "spell",
+   "args": {
+    "orthography": "sk-Latn/standard",
+    "form": "viď+ie+ť"
+   },
+   "expected": {
+    "spelling": "vidieť",
+    "alternatives": []
+   },
+   "note": "ď before ie: vidieť (lexeme:vidieť)."
+  },
+  {
+   "id": "spell/sk/caron-kept-end",
+   "op": "spell",
+   "args": {
+    "orthography": "sk-Latn/standard",
+    "form": "choď"
+   },
+   "expected": {
+    "spelling": "choď",
+    "alternatives": []
+   },
+   "note": "ď at a word's end keeps its caron: choď, ísť's command the course writes."
+  },
+  {
+   "id": "spell/sk/caron-kept-a",
+   "op": "spell",
+   "args": {
+    "orthography": "sk-Latn/standard",
+    "form": "ďakov+a+ť"
+   },
+   "expected": {
+    "spelling": "ďakovať",
+    "alternatives": []
+   },
+   "note": "ď before a keeps it: ďakovať."
+  },
+  {
+   "id": "spell/sk/caron-kept-o",
+   "op": "spell",
+   "args": {
+    "orthography": "sk-Latn/standard",
+    "form": "treť+om"
+   },
+   "expected": {
+    "spelling": "treťom",
+    "alternatives": []
+   },
+   "note": "ť before o keeps it: treťom, the course's locative of tretí."
+  },
+  {
+   "id": "spell/sk/caron-kept-u",
+   "op": "spell",
+   "args": {
+    "orthography": "sk-Latn/standard",
+    "form": "kuchyň+u"
+   },
+   "expected": {
+    "spelling": "kuchyňu",
+    "alternatives": []
+   },
+   "note": "ň before u keeps it: kuchyňu."
+  },
+  {
+   "id": "spell/sk/identity",
+   "op": "spell",
+   "args": {
+    "orthography": "sk-Latn/standard",
+    "form": "žen+y"
+   },
+   "expected": {
+    "spelling": "ženy",
+    "alternatives": []
+   },
+   "note": "Every other letter is written as it is, boundaries dropped."
+  },
+  {
+   "id": "spell/sk/identity-capital",
+   "op": "spell",
+   "args": {
+    "orthography": "sk-Latn/standard",
+    "form": "Bratislav+e"
+   },
+   "expected": {
+    "spelling": "Bratislave",
+    "alternatives": []
+   },
+   "note": "A name keeps its capital: Bratislave, the course's locative."
+  },
+  {
+   "id": "spell/sk/identity-phrase",
+   "op": "spell",
+   "args": {
+    "orthography": "sk-Latn/standard",
+    "form": "vol+a+ť sa"
+   },
+   "expected": {
+    "spelling": "volať sa",
+    "alternatives": []
+   },
+   "note": "A phrase, its space kept: volať sa (lexeme:volať-sa)."
+  },
+  {
+   "id": "spell/sk/expected-case",
+   "op": "spell",
+   "args": {
+    "orthography": "sk-Latn/standard",
+    "form": "vol+á+m"
+   },
+   "expected": {
+    "spelling": "volám"
+   },
+   "note": "Compared as the profile keys a word, case folded: a sentence's first word, Volám."
+  },
+  {
+   "id": "spell/sk/expected-caron",
+   "op": "spell",
+   "args": {
+    "orthography": "sk-Latn/standard",
+    "form": "choď+i+ť"
+   },
+   "expected": {
+    "spelling": "chodiť"
+   },
+   "note": "The caron the spelling leaves out is no alternative: choďiť is not chodiť's spelling."
+  }
+ ]
+}

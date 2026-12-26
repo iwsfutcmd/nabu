@@ -36,7 +36,7 @@
 | AUX and have | εἰμί; ἔχω | εἰμί §12.36 p. 141, its accent §24.34 p. 290; ἔχω's aorist §13.31 p. 157 |
 | Adverbs counted with them | ποῦ, ποῖ, πόθεν, πηνίκα, ἐνταῦθα, ἔνθα, δεῦρο, τηνικάδε, νῦν; ἄνω, κάτω; χθές, πάνυ, σφόδρα; μάλιστα; ἤδη, ἔτι, τάχα | §8.2 p. 100; ἄνω, κάτω §6.10 p. 86; χθές, πάνυ §6.6 p. 85; σφόδρα §6.1 p. 83; μάλιστα §6.13 p. 87; ἤδη §52.37 p. 627; ἔτι, τάχα none |
 | Others | ἄλλος; ναί; ὦ | ἄλλος §29.48 p. 359; ὦ with a vocative §30.55 p. 380; ναί none |
-| Bound lexemes | 1sg … 3pl; pres, impf, aor, aor.stem, aor.sub, fut, perf; imp.2sg, imp.2pl, inf, ptcp, mid; nom.sg … dat.pl, voc.sg, dir.sg, dir.pl; nom, acc, gen, dat, voc (the personal pronouns'); masc, fem, neut; cmp | docs/rules/grc.md (the rules) |
+| Bound lexemes | 1sg … 3pl; pres, impf, aor, aor.stem, aor.sub, fut, perf; imp.2sg, imp.2pl, inf, ptcp, mid; nom.sg … dat.pl, voc.sg, dir.sg, dir.pl; nom, acc, gen, dat, voc (the personal pronouns'); masc, fem, neut; cmp | packages/katantra/languages/grc/notes/rules.md (the rules) |
 
 The track writes ἐγώ's and σύ's genitive (μου, σου) and ὑμεῖς's dative (ὑμῖν), which the main track never needed:
 they are now listed forms in the lexicon (§7.1). σύ called (`sy+voc`) is the nominative's form (§7.1: "also voc.").

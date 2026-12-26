@@ -39,7 +39,6 @@ const courses: readonly PrecheckCourse[] = readdirSync(join(ROOT, "courses"), { 
     return { id: course.id, lexicon: course.lexicon, orthographies: course.orthographies };
   });
 const pipelineTests = readdirSync(join(ROOT, "pipeline/tests")).map((f) => `tests/${f}`);
-const scriptLangs = new Set(readdirSync(join(ROOT, "packages/core/scripts")).flatMap((f) => /^([a-z]+)-(?:phrases|vectors|verbs|nominals)\.ts$/u.exec(f)?.[1] ?? []));
 
 /** The modules `nabu build` runs, as the bundle digest reads them (#422); asked only when pipeline code changed. */
 const compilerCode = changed.some((f) => f.startsWith("pipeline/src/"))
@@ -112,18 +111,6 @@ const commandsOf = (check: Check): readonly (readonly [string, string, readonly 
       return [["core goldens as committed (bundle digests; pnpm regen rewrites)", "pnpm", ["--filter", "@nabu/core", "exec", "vitest", "run", "test/learner.test.ts"], ROOT]];
     case "conformance":
       return [["conformance (TS and Python)", "pnpm", ["conformance"], ROOT]];
-    case "regen": {
-      const langs = check.langs.filter((l) => scriptLangs.has(l));
-      if (langs.length === 0) return [];
-      const regen = `pnpm regen ${langs.join(" ")}`;
-      const label = `vectors and rules tables as committed (${regen})`;
-      if (sameIcuAsCi()) return [[label, "sh", ["-c", `${regen} && git diff --exit-code -- conformance docs/rules packages/core/test/golden`], ROOT]];
-      // Off CI's ICU the goldens regen rewrites carry a digest CI never builds: put back the goldens as they were
-      // (uncommitted edits too), and compare the rest.
-      const kept = join(LOGS, "golden-kept");
-      const golden = "packages/core/test/golden";
-      return [[label, "sh", ["-c", `rm -rf "${kept}" && cp -R ${golden} "${kept}" && ${regen}; s=$?; rm -rf ${golden} && cp -R "${kept}" ${golden} && [ $s -eq 0 ] && git diff --exit-code -- conformance docs/rules`], ROOT]];
-    }
     case "codegen":
       return [["codegen is current", "sh", ["-c", "pnpm codegen && git diff --exit-code -- packages/schema pipeline/src/nabu/schema"], ROOT]];
     case "catalogs":

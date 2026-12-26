@@ -75,7 +75,7 @@ Turkīčä (the Arabic, a final ه, is the same). qančä stays a lexeme of its 
 
 A composite that stores a form its parts do not give (näččä) is never unpacked into its parts where a token lists one
 of them beside it (issue #263): core merged the paradigm's equative of näččä as ne + -čä, losing its form, as it
-rightly unpacks an apc teen, which stores none (`realiseToken`; conformance/realise.json
+rightly unpacks an apc teen, which stores none (`realiseToken`; packages/katantra/vectors/realise.json
 realise/chg/composite/stored-form).
 
 Not broken down: `paytakht` (pāy "foot" + taḫt "throne", a Persian compound borrowed whole, neither part a word of the

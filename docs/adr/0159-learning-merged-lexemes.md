@@ -49,38 +49,38 @@ answer could have held one of them.**
 ### 3. What this needs (the order of work)
 
 1. **arb's open questions that touch the model**, first the possessive suffix bringing `Definite=Cons` itself
-   (docs/rules/arb.md, question 7), which also refuses al- with a possessive (`twice`). Done 2026-11-28: `on.complete`
+   (packages/katantra/languages/arb/notes/rules.md, question 7), which also refuses al- with a possessive (`twice`). Done 2026-11-28: `on.complete`
    counts what the lexeme brings itself, so the suffix merges onto kitābu, which it completes.
 2. **apc's tokens list lexemes** (ADR 0158 E): a converter from today's chosen values to the lexemes that bring them,
    each token proven by `realiseToken` to give the same form; the compiler derives values; the bundle format rises.
-   Done 2026-11-28 (docs/rules/apc.md), with the owner's four rulings on apc's cuts: the compiler folds the merged
+   Done 2026-11-28 (packages/katantra/languages/apc/notes/rules.md), with the owner's four rulings on apc's cuts: the compiler folds the merged
    lexemes back into the base's values, so bundles stayed byte-identical; the format rises with step 3, when what a
    learner is credited for becomes the lexemes.
    An old event's `feature:` parts map, through aliases.yaml, to the lexemes its own token wrote where that is known;
-   the rest is re-learned. chg followed the same day (docs/rules/chg.md): its suffixes were lexemes already; they
+   the rest is re-learned. chg followed the same day (packages/katantra/languages/chg/notes/rules.md): its suffixes were lexemes already; they
    now say what they merge onto, its words what they require, and its unmarked cells are zeros (the nominative, the
    third person, the bare imperative), so every base has all its cells; its bundle gained paradigms and labels.
-   uz followed (docs/rules/uz.md), as chg: its suffixes merge, its realisation rules are gone, its zeros are the
+   uz followed (packages/katantra/languages/uz/notes/rules.md), as chg: its suffixes merge, its realisation rules are gone, its zeros are the
    nominative, the past's third person and the bare imperative, and its paradigms gained labels.
-   fa followed (docs/rules/fa.md): its tokens' chosen tense became zero lexemes that choose the stem, the copula's
+   fa followed (packages/katantra/languages/fa/notes/rules.md): its tokens' chosen tense became zero lexemes that choose the stem, the copula's
    negative and independent version lexemes, and its paradigms gained labels.
-   hbo followed on 2026-11-29 (docs/rules/hbo.md): its realisation rules became lexemes (the conjugation, with the
+   hbo followed on 2026-11-29 (packages/katantra/languages/hbo/notes/rules.md): its realisation rules became lexemes (the conjugation, with the
    wayyiqtol's and weqatal's vavs; the person affixes; agreement; a noun's number and state), its stems name the
    values they hold of, and its bundle is as it was but for four wrong construct singulars no longer shipped.
-   bar followed (docs/rules/bar.md, 2026-11-29): its realisation rules became affixes' allomorphs (a tense's or mood's
+   bar followed (packages/katantra/languages/bar/notes/rules.md, 2026-11-29): its realisation rules became affixes' allomorphs (a tense's or mood's
    zero and the person endings, a noun's number and a case zero, an adjective's and an article's gender and number);
    its participle is a circumfix (an allomorph's `prefix`), a defective cell an allomorph that is `none`; its units
    stayed byte-identical, and its nouns' paradigms are their number (a case zero says nothing).
-   sk followed (docs/rules/sk.md, 2026-11-29): its realisation rules became affixes' allomorphs in their order (a case
+   sk followed (packages/katantra/languages/sk/notes/rules.md, 2026-11-29): its realisation rules became affixes' allomorphs in their order (a case
    and number one ending by declension, an agreeing word's gender and animacy zeros, a tense's zero and the person by
    paradigm, the superlative a circumfix, the defective classes `none`); its units stayed byte-identical, and its
    pronouns still choose their values.
-   grc followed (docs/rules/grc.md, 2026-11-29): its realisation rules became affixes' allomorphs in their order (a
+   grc followed (packages/katantra/languages/grc/notes/rules.md, 2026-11-29): its realisation rules became affixes' allomorphs in their order (a
    tense and mood, then the person; a case and number one ending by declension, an agreeing word's gender a zero before
    it; the comparative), chosen by the stem's class and by the ending its lemma is cited with (an allomorph's `base`,
    new: the stem a rule's `strip` leaves does not show it); the rules left take that ending off. Its units stayed
    byte-identical but for format 6's `merged`; its personal pronouns still choose their case, their number their own.
-   es followed on 2026-12-01 (docs/rules/es.md), the last course language that inflects: its realisation rules became
+   es followed on 2026-12-01 (packages/katantra/languages/es/notes/rules.md), the last course language that inflects: its realisation rules became
    affixes' allomorphs in their order (a tense's or mood's zero, then the person's ending by a strong past's class and
    the lemma's -ar, -er or -ir; an agreeing word's gender, then its number), the tokens' every check as before; its
    lessons introduce the lexemes in place of the feature values, and its pronouns but lo and le still choose theirs.
@@ -123,7 +123,7 @@ answer could have held one of them.**
      every cell the tokens make (no cell waits for a value to be taught). aliases.yaml maps each old id that had
      become feature values to the lexemes that bring them in its own item. A log's `feature:` parts from before are
      left as they are: nothing plans or schedules them again.
-   yue, lzh and tok merge too (2026-12-01; docs/rules/yue.md, lzh.md, tok.md): none inflects, so each states
+   yue, lzh and tok merge too (2026-12-01; packages/katantra/languages/yue/notes/rules.md, lzh.md, tok.md): none inflects, so each states
    `requires: {}` (no category requires anything), and yue's 哋 says it merges onto a pronoun; their bundles stayed
    byte-identical. With es (step 2), every course language now merges.
 4. **Cards from competitors**: a gap-fill asks which lexeme goes in a place, its distractors that place's

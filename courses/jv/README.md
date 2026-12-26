@@ -81,7 +81,7 @@ Friends, family and neighbours who come back from unit to unit; no stand-in for 
 - **Lexicon:** packages/katantra/languages/jv/lexemes.yaml (flat, sorted by id), packages/katantra/languages/jv/language.yaml (the levels and their scopes,
   the voice rules, labels, `closed`). A lexeme's `form` is its PUJL spelling with `+` where an affix joins; a lexeme
   that has a counterpart in another level stores its `Polite` and a `concept` they share (concept:eat: mangan, nedha,
-  dhahar). docs/rules/jv.md says how the rules were built.
+  dhahar). packages/katantra/languages/jv/notes/rules.md says how the rules were built.
 - **Tokens list the lexemes they write** (the merge model, ADR 0158): mangan is `{lexeme: av}, {lexeme: mangan, base:
   true}`; dipunwaos `{lexeme: dipun}, {lexeme: maos, base: true}`; bukuné `{lexeme: buku, base: true}, {lexeme: e}`;
   bukuku `buku` + `ku`. Never `feats` on a token.

@@ -1,7 +1,7 @@
-"""A category whose lexical forms are stems (language.yaml `stemmed`; docs/rules/bar.md): the lemma
-check (`form.projection`, nabu.forms.check) realises a stem's citation cell through @nabu/core, as
-it does a radical form's, where a string form is otherwise spelled as it is. On bar's own lexicon:
-its verbs are stems."""
+"""A category whose lexical forms are stems (language.yaml `stemmed`;
+languages/bar/notes/rules.md): the lemma check (`form.projection`, nabu.forms.check) realises a
+stem's citation cell through @nabu/core, as it does a radical form's, where a string form is
+otherwise spelled as it is. On bar's own lexicon: its verbs are stems."""
 
 from __future__ import annotations
 

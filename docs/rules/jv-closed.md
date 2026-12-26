@@ -65,7 +65,7 @@ teka, rawuh; mangan, nedha, dhahar; turu, tilem, saré; maca, maos; tuku, tumbas
 ## Not taught yet
 
 - **The irrealis -a** beyond the command, and the suffixes as rules a learner applies to a word never met with them
-  (each derived word is a lexeme, taught where a lesson writes it; docs/rules/jv.md).
+  (each derived word is a lexeme, taught where a lesson writes it; packages/katantra/languages/jv/notes/rules.md).
 - **ka- and -in-**, the literary passive, and the passive with its agent named by déning (dipun- … déning).
 - **The reflexive and reciprocal** (dhéwé, piyambak; -an … -an), and the doubled verb with its changed vowel.
 - **Krama inggil's pronouns of the third person beside a name** (panjenenganipun Pak Lurah) and the address words

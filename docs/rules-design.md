@@ -318,10 +318,10 @@ type RealiseError = { kind: "no-rule"; cell } | { kind: "tie"; forms } | { kind:
   the maps lazily per lexeme if it is too slow.
 - **core-cli ops:** `realise`, `realise-token`, `spell`, `paradigm`, each also in `batch`. As `statement`
   does for projection vectors, a vector may pass a `language` object, so blocking is tested on a fixture.
-- **Vectors**, in both harnesses: `conformance/realise.json` (`realise/blocking/*` on a fixture: a full
+- **Vectors**, in both harnesses: `packages/katantra/vectors/realise.json` (`realise/blocking/*` on a fixture: a full
   form wins, a stem continues, a tie errs, a free tie does not, blocking off skips listed and keeps pinned,
   an unset value; `realise/apc/*`, one per branch of every apc rule, from the course's own forms);
-  `conformance/spell.json` (apc's Arabic, marks and Arabizi with alternatives; es's identity); and
+  `packages/katantra/vectors/spell.json` (apc's Arabic, marks and Arabizi with alternatives; es's identity); and
   `grade/labels/regularised/*` in `grade.json`. Defaults are matched in Python today (`lexicon.py`
   `default_for`); a default is a rule (ADR 0148), so stage 2 moves it into core (`lexical-features`).
 
@@ -404,13 +404,13 @@ Each stage lands whole on main with `pnpm lint`, `typecheck`, `test`, `conforman
 `bundles` green and the fixture courses green. Each is one agent session.
 
 1. **Lexical forms and their projections (can start now).** The notation; `spell` in apc's two profiles and
-   the `vocalized` layer; `spell` in core and core-cli with `conformance/spell.json`; apc's forms into
+   the `vocalized` layer; `spell` in core and core-cli with `packages/katantra/vectors/spell.json`; apc's forms into
    `lexemes.yaml` (a one-off script from `apc.yaml` and `authored.yaml`, then edited directly);
    `form.projection` over every lemma and allomorph; `nabu forms`; the two files frozen. Bundles unchanged.
    It needs only rulings already made (the three signs, the helping vowel, long a said e per word); Arabizi's
    free spellings are `alternatives`, which grading does not read until question 6 is answered.
 2. **The engine and apc's verbs, report only.** `realise`, `realise-token`, `paradigm`; the perfect,
-   imperfect, command and participle; `conformance/realise.json`; defaults into core; `form.unaccounted` as a
+   imperfect, command and participle; `packages/katantra/vectors/realise.json`; defaults into core; `form.unaccounted` as a
    warning. Nothing removed. **The owner reviews** apc's rules and the mismatch list before stage 3.
 3. **apc's nouns and suffixes; pinned forms go.** The nominal rules and allomorphs; mismatches settled as
    ruled (rule changed, form pinned, or the course corrected and its clips regenerated); `nabu forms prune`;
@@ -497,7 +497,7 @@ Each stage lands whole on main with `pnpm lint`, `typecheck`, `test`, `conforman
 Every apc lexeme's lexical form is in `lexicons/apc/lexemes.yaml`; the notation in `language.yaml`; `spell` in
 `profiles/apc-Arab.standard.yaml` (2 rules), its `vocalized` layer (14) and `profiles/apc-Latn.arabizi.yaml`
 (34); `@nabu/core/lexicon` `compileSpeller`, `spell`, `spelledAs`, `spellingKey`; core-cli `spell`;
-`conformance/spell.json` (64 vectors); the lint `form.projection` and `nabu forms`. Bundles are byte for byte
+`packages/katantra/vectors/spell.json` (64 vectors); the lint `form.projection` and `nabu forms`. Bundles are byte for byte
 what they were (the compiler strips `spell` from a shipped profile).
 
 - **Counts.** 346 forms: 303 strings, 43 radical forms (40 verbs and the participle-shaped 2a3ed, seken,
@@ -526,7 +526,7 @@ Built beside stage 1 in a second checkout and merged by hand (one `notation`: st
 kept, the rules' own sets added as K, W, IU, P, NUN, T, AYN, BACK, FEMA).
 
 - **The engine** (`packages/katantra/engine/src/lexicon/realise.ts`, `realise-pattern.ts`): `compileLanguage`, `realise`,
-  `realiseToken`, `paradigm`; core-cli `realise`, `realise-token`, `paradigm`; `conformance/realise.json` (84
+  `realiseToken`, `paradigm`; core-cli `realise`, `realise-token`, `paradigm`; `packages/katantra/vectors/realise.json` (84
   vectors: 37 on an invented language, 47 `realise/apc/*`, one per branch the course writes). Order: blocking
   (a whole form ends realisation, a stem continues, a tie errs unless both are free), the first rule whose
   `when` holds, the stem template (the one with the most conditions that fits), the blocks, allomorphs, the
@@ -792,7 +792,7 @@ are not words (stage 6 must decide before the label `regularised` is produced).
 ## apc's units 21 to 30 (2026-11-25)
 
 Units 21–30 (ADR 0080's amendment) were written through the rules, and three gaps were filled where a unit needed a
-form the rules did not give (every branch REVIEW, each with a vector in conformance/realise.json):
+form the rules did not give (every branch REVIEW, each with a vector in packages/katantra/vectors/realise.json):
 - `rule:apc-feminine-t` **doubled**: ة is t before a vowel-initial ending after a doubled letter, the doubling kept
   (مَرّة, مَرّْتين marrten; Kline p. 134 writes marten).
 - `imperfect` **doubled-a**: a doubled verb whose present is in a keeps it (ضَلّ, yDall, nDall: Kline p. 71); dall is
