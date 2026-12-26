@@ -1,7 +1,7 @@
 # Gloss labels: a draft for ADR 0164
 
 The table as the owner settled it on 2026-12-01 ([ADR 0164](../adr/0164-gloss-labels-and-unimorph.md), Accepted).
-The data is [lexicons/gloss-labels.yaml](../../lexicons/gloss-labels.yaml) (schemas/gloss-labels.schema.json), with
+The data is [packages/katantra/languages/gloss-labels.yaml](../../packages/katantra/languages/gloss-labels.yaml) (schemas/gloss-labels.schema.json), with
 each language's overrides in its language.yaml (`glossLabels`: grc's perfect) and a lexeme's own label in its entry
 (`label`). Core works each bound lexeme's label out (`glossLabel`), and the compiler writes it into the bundle. This
 page records the lexicons as they stood on that day: every row is REVIEW.

@@ -19,8 +19,8 @@ const sourceOf = (course: string): LexiconSource => {
   const source = {
     course,
     lexicon,
-    lexemes: yaml(`lexicons/${lexicon}/lexemes.yaml`),
-    language: yaml(`lexicons/${lexicon}/language.yaml`),
+    lexemes: yaml(`packages/katantra/languages/${lexicon}/lexemes.yaml`),
+    language: yaml(`packages/katantra/languages/${lexicon}/language.yaml`),
     profiles: Object.fromEntries(orthographies.map((o) => [o, yaml(`profiles/${o.replace("/", ".")}.yaml`)])),
   };
   if (!isLexiconSource(source)) throw new Error(`${course}: no lexicon`);

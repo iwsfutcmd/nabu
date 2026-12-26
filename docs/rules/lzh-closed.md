@@ -12,7 +12,7 @@
 
 ## What counts as closed
 
-`lexicons/lzh/language.yaml`'s `closed` (read by the compiler's `Language.is_closed`):
+`packages/katantra/languages/lzh/language.yaml`'s `closed` (read by the compiler's `Language.is_closed`):
 
 - every lexeme of the parts of speech ADP, AUX, CCONJ, DET, NUM, PART, PRON and SCONJ;
 - what Pulleyblank treats as closed sets beside them (`also`): the negatives (XI: 不 弗 毋 勿 未 莫 非 微), the

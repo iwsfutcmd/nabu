@@ -1,6 +1,6 @@
 # Uzbek (courses/uz)
 
-Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lexicons/uz, its rules docs/rules/uz*.md.
+Notes for this language only; the root CLAUDE.md applies too. Its lexicon is packages/katantra/languages/uz, its rules docs/rules/uz*.md.
 
 ## Audio
 - uz's voice (ADR 0059): Navoiy (CosyVoice2) runs in its own uv project, pipeline/runtimes/cosyvoice (older torch and

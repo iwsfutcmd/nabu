@@ -1,6 +1,6 @@
 # Toki Pona (courses/tok)
 
-Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lexicons/tok, its rules docs/rules/tok*.md.
+Notes for this language only; the root CLAUDE.md applies too. Its lexicon is packages/katantra/languages/tok, its rules docs/rules/tok*.md.
 
 ## The course (see docs/adr/0086)
 - courses/tok is in two orthographies, every sentence pinned in both: tok-Latn/standard (sitelen Lasina) and

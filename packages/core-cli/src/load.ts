@@ -12,23 +12,29 @@ import { Ajv2020, type ValidateFunction } from "ajv/dist/2020.js";
 import { parse } from "yaml";
 
 export const REPO = resolve(import.meta.dirname, "../../..");
-const SCHEMAS = join(REPO, "schemas");
+/** What is known of each language: Katantra's, a copy (ADR 0192). */
+export const LANGUAGES = join(REPO, "packages/katantra/languages");
 const PROFILES = join(REPO, "profiles");
-const LEXICONS = join(REPO, "lexicons");
 
 const ajv = new Ajv2020({ strict: true, allErrors: true });
 ajv.addKeyword({ keyword: "tsType", schemaType: "string" });
-for (const f of readdirSync(SCHEMAS).filter((f) => f.endsWith(".schema.json"))) {
-  ajv.addSchema(JSON.parse(readFileSync(join(SCHEMAS, f), "utf8")) as object);
+for (const dir of ["schemas", "packages/katantra/schemas"].map((d) => join(REPO, d))) {
+  for (const f of readdirSync(dir).filter((f) => f.endsWith(".schema.json"))) ajv.addSchema(JSON.parse(readFileSync(join(dir, f), "utf8")) as object);
 }
-const validator = (name: string): ValidateFunction => ajv.getSchema(`https://nabu.invalid/schemas/v0/${name}.schema.json`)!;
+/** A document's schema: Nabu's own, or Katantra's of a language's files (which Nabu has none of). */
+const validator = (name: string): ValidateFunction =>
+  (ajv.getSchema(`https://nabu.invalid/schemas/v0/${name}.schema.json`) ?? ajv.getSchema(`https://katantra.invalid/schemas/v1/${name}.schema.json`))!;
+
+/** What a document given to core-cli holds, checked against its schema. */
+export const checked = <T>(data: unknown, schema: string, what: string): T => {
+  const validate = validator(schema);
+  if (!validate(data)) throw new Error(`${what}: ${ajv.errorsText(validate.errors)}`);
+  return data as T;
+};
 
 const load = <T>(path: string, schema: string): T => {
   const text = readFileSync(path, "utf8");
-  const data = (path.endsWith(".json") ? JSON.parse(text) : parse(text)) as unknown;
-  const validate = validator(schema);
-  if (!validate(data)) throw new Error(`${path}: ${ajv.errorsText(validate.errors)}`);
-  return data as T;
+  return checked<T>(path.endsWith(".json") ? JSON.parse(text) : parse(text), schema, path);
 };
 
 const files = (dir: string, ext: RegExp): string[] =>
@@ -58,10 +64,10 @@ export const loadProfiles = (data: ProfileData = loadProfileData()): ReadonlyMap
   return out;
 };
 
-/** A language's declaration (lexicons/<code>/language.yaml), validated; undefined where it has none. */
+/** A language's declaration (packages/katantra/languages/<code>/language.yaml), validated; undefined where it has none. */
 export const loadLanguage = (code: string): LanguageDeclaration | undefined => {
   if (!/^[a-z]{2,3}$/u.test(code)) return undefined;
-  const path = join(LEXICONS, code, "language.yaml");
+  const path = join(LANGUAGES, code, "language.yaml");
   try {
     readFileSync(path);
   } catch {
@@ -70,5 +76,5 @@ export const loadLanguage = (code: string): LanguageDeclaration | undefined => {
   return load<LanguageDeclaration>(path, "language");
 };
 
-/** The gloss labels every language's Leipzig line takes (lexicons/gloss-labels.yaml, ADR 0164), validated. */
-export const loadGlossLabels = (): GlossLabels => load<GlossLabels>(join(LEXICONS, "gloss-labels.yaml"), "gloss-labels");
+/** The gloss labels every language's Leipzig line takes (packages/katantra/languages/gloss-labels.yaml, ADR 0164), validated. */
+export const loadGlossLabels = (): GlossLabels => load<GlossLabels>(join(LANGUAGES, "gloss-labels.yaml"), "gloss-labels");

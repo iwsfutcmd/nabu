@@ -1,5 +1,5 @@
 /**
- * Every Modern Standard Arabic verb of lexicons/arb (ADR 0158) merged with its affix lexemes in each
+ * Every Modern Standard Arabic verb of packages/katantra/languages/arb (ADR 0158) merged with its affix lexemes in each
  * person, mood and voice, spelled with arb-Arab/standard and its vocalized layer, as tables for a
  * reviewer: docs/rules/arb-verbs.md. Run from packages/core after changing the rules:
  *   node scripts/arb-verbs.ts ../../profiles/arb-Arab.standard.yaml "" ../../docs/rules/arb-verbs.md
@@ -22,10 +22,10 @@ import {
 
 const ROOT = resolve(import.meta.dirname, "../../..");
 const declared = parse(
-  readFileSync(`${ROOT}/lexicons/arb/language.yaml`, "utf8"),
+  readFileSync(`${ROOT}/packages/katantra/languages/arb/language.yaml`, "utf8"),
 ) as LanguageDeclaration;
 const lexicon = parse(
-  readFileSync(`${ROOT}/lexicons/arb/lexemes.yaml`, "utf8"),
+  readFileSync(`${ROOT}/packages/katantra/languages/arb/lexemes.yaml`, "utf8"),
 ) as Lexicon;
 const lang = compileLanguage(declared, lexicon);
 if (!lang.ok) {
@@ -113,7 +113,7 @@ const show = (verb: string, [, before, after]: Cell): string => {
 const verbs = [...lang.value.lexemes.values()].filter((l) => l.pos === "VERB");
 const only = process.argv[3];
 let out =
-  "# arb verbs: every cell (generated)\n\nWritten by packages/core/scripts/arb-verbs.ts from lexicons/arb and profiles/arb-Arab.standard.yaml: never by hand. Each cell is the verb merged\nwith its affix lexemes (ADR 0158), vocalized, then as written. Every form is REVIEW (docs/rules/arb.md).\n";
+  "# arb verbs: every cell (generated)\n\nWritten by packages/core/scripts/arb-verbs.ts from packages/katantra/languages/arb and profiles/arb-Arab.standard.yaml: never by hand. Each cell is the verb merged\nwith its affix lexemes (ADR 0158), vocalized, then as written. Every form is REVIEW (docs/rules/arb.md).\n";
 for (const v of verbs) {
   const id = v.id.slice("lexeme:".length);
   if (only !== undefined && only !== "" && id !== only) continue;

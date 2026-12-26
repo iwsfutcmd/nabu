@@ -24,9 +24,9 @@ runs:
       id: key
       shell: bash
       run: >-
-        echo "key=bundles-v1-${{ runner.os }}-${{ hashFiles('courses/**', 'lexicons/**', 'profiles/**',
+        echo "key=bundles-v1-${{ runner.os }}-${{ hashFiles('courses/**', 'profiles/**',
         'schemas/**', 'pipeline/src/**', 'pipeline/pyproject.toml', 'pipeline/uv.lock', 'pnpm-lock.yaml',
-        '.node-version', 'packages/schema/src/**', 'packages/core/src/**', 'packages/katantra/engine/src/**', 'packages/core-cli/src/**',
+        '.node-version', 'packages/schema/src/**', 'packages/core/src/**', 'packages/katantra/**', 'packages/core-cli/src/**',
         'packages/i18n/src/**', 'packages/*/package.json') }}" >> "$GITHUB_OUTPUT"
     # Only main's runs (pushes, the nightly run, runs by hand) save a build (#325): a pull request's
     # cache would be its own alone, and 150 MiB a run filled the repository's 10 GB, evicting

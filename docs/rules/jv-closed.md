@@ -10,7 +10,7 @@
 
 ## What counts as closed
 
-`lexicons/jv/language.yaml`'s `closed` (read by the compiler's `Language.is_closed`):
+`packages/katantra/languages/jv/language.yaml`'s `closed` (read by the compiler's `Language.is_closed`):
 
 - every lexeme of the parts of speech ADP, AUX, CCONJ, DET, NUM, PART, PRON and SCONJ: the personal pronouns in every
   level (aku, kula; kowé, sampéyan, panjenengan; dhèwèké, piyambakipun, panjenenganipun), the question words (apa,

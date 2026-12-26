@@ -101,7 +101,7 @@ test("a right-to-left course's data keeps each text in its own direction", { tag
 const lexiconSourceOf = (course: string): LexiconSource => {
   const root = new URL("../../../../", import.meta.url);
   const lexicon = (parse(readFileSync(new URL(`courses/${course}/course.yaml`, root), "utf8")) as { lexicon: string }).lexicon;
-  const read = (file: string): unknown => parse(readFileSync(new URL(`lexicons/${lexicon}/${file}`, root), "utf8"));
+  const read = (file: string): unknown => parse(readFileSync(new URL(`packages/katantra/languages/${lexicon}/${file}`, root), "utf8"));
   const source: unknown = { lexemes: read("lexemes.yaml"), language: read("language.yaml") };
   if (!isLexiconSource(source)) throw new Error(`${course}: no lexicon`);
   return source;

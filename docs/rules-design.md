@@ -1,5 +1,7 @@
 # Rules in a lexicon: the design (apc first, then Spanish's verbs)
 
+Since [ADR 0192](adr/0192-languages-in-katantra.md) `lexicons/` is `packages/katantra/languages/`, a copy of Katantra's.
+
 - Status: a draft for the owner, 2026-11-22. Nothing here is built. The owner chose rules in a lexicon, apc
   first, as the next piece of work that day; this is the design it would be built against. What is stated as
   decided below is the builder's reading of ADRs 0145, 0146, 0148, 0152, 0153 and 0154; what is the owner's is

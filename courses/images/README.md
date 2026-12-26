@@ -1,8 +1,8 @@
 # Course images
 
-Pictures for `select-image` (gameplan §8.2), shared by the fixture courses through the `image` of a
-lexeme in `lexicons/<lang>/lexemes.yaml` (its `file` relative to the lexicon:
-`../../courses/images/sunrise.svg`).
+Pictures for `select-image` (gameplan §8.2), shared by the fixture courses: `lexemes/<lang>.yaml` gives a
+language's lexemes their pictures by id (`file` relative to this folder: `sunrise.svg`). The words themselves are
+Katantra's (ADR 0192).
 Simple SVGs drawn for Nabu by an LLM (`llm:` provenance, status draft), released under CC0-1.0.
 No text inside any image: the word under the picture is language data and comes from the course.
 
@@ -16,7 +16,7 @@ opens or closes a sense says how or where a word is said, not what it means (sun
   (Persian)"); the compiler's `image.meanings` stops the build otherwise.
 - Across courses, every lexeme that uses a picture has its meaning as a sense (tok suno "sun; light;
   shine, bright" on sun.svg, never hbo אוֹר "light"); the compiler's `image.meanings-across` warns
-  otherwise, reading every lexicon's pictures, and `pipeline/tests/test_pictures.py` checks the
+  otherwise, reading every language's pictures, and `pipeline/tests/test_pictures.py` checks the
   whole folder.
 
 Where a meaning cannot be drawn, the lexeme has no picture. A new picture is drawn as these are: a

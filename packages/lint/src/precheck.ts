@@ -59,7 +59,7 @@ const COMPILER_CODE = /^pipeline\/src\/nabu\/(?:compiler|forms|paradigms|parity)
  * What make_lint_fixtures.py reads or writes. Any lexicon, not only those it reads today (apc, chg): it takes about
  * two seconds, and a list of languages here would go stale when a fixture copies from another.
  */
-const LINT_FIXTURE_INPUT = /^(?:lexicons\/[^/]+\/|pipeline\/tests\/fixtures\/(?:clean\.yaml$|make_lint_fixtures\.py$|lints\/)|pipeline\/src\/nabu\/yamlio\.py$)/u;
+const LINT_FIXTURE_INPUT = /^(?:packages\/katantra\/languages\/[^/]+\/|pipeline\/tests\/fixtures\/(?:clean\.yaml$|make_lint_fixtures\.py$|lints\/)|pipeline\/src\/nabu\/yamlio\.py$)/u;
 
 /** What `pnpm lint` gives ESLint: every package's and app's scripts (the config's own ignores apply on top). */
 const ESLINT_FILE = /^(?:packages|apps)\/(?!katantra\/)[^/]+\/.+\.[cm]?[jt]sx?$/u;
@@ -94,9 +94,9 @@ export const checksFor = (
   for (const file of changed) {
     const course = /^courses\/([^/]+)\//u.exec(file)?.[1];
     if (course !== undefined && courses.some((c) => c.id === course)) touched.add(course);
-    // gloss-labels.yaml and other shared files sit directly in lexicons/: every language's.
-    if (/^lexicons\/[^/]+$/u.test(file)) everyCourse = true;
-    const lexicon = /^lexicons\/([^/]+)\//u.exec(file)?.[1];
+    // gloss-labels.yaml and other shared files sit directly in languages/: every language's.
+    if (/^packages\/katantra\/languages\/[^/]+$/u.test(file)) everyCourse = true;
+    const lexicon = /^(?:packages\/katantra\/languages\/([^/]+)\/.+(?<!\.md)|courses\/images\/lexemes\/([^/]+)\.yaml)$/u.exec(file)?.slice(1).find((l) => l !== undefined);
     if (lexicon !== undefined) {
       langs.add(lexicon);
       for (const c of courses) if (c.lexicon === lexicon) touched.add(c.id);
@@ -121,7 +121,7 @@ export const checksFor = (
     }
     const lang = scriptLang(file);
     if (lang !== undefined) langs.add(lang);
-    if (file.startsWith("schemas/")) codegen = true;
+    if (file.startsWith("schemas/") || file.startsWith("packages/katantra/schemas/")) codegen = true;
     if (file.startsWith("packages/i18n/messages/")) catalogs = true;
     if (LINT_FIXTURE_INPUT.test(file)) lintFixtures = true;
     if (ESLINT_FILE.test(file)) eslint.add(file);

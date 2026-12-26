@@ -1,6 +1,6 @@
 # South Tyrolean (courses/bar)
 
-Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lexicons/bar, its rules docs/rules/bar*.md.
+Notes for this language only; the root CLAUDE.md applies too. Its lexicon is packages/katantra/languages/bar, its rules docs/rules/bar*.md.
 
 ## The course (see docs/adr/0156)
 - courses/bar is the South Tyrolean dialect (bar-Latn-IT), never Standard German, for English speakers, A1 to early A2

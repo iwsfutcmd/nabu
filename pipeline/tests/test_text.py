@@ -81,6 +81,7 @@ def compile_text(
         LanguageDeclaration.model_validate({"id": code, "dimensions": {}, **draft}),
         Doc("lexemes.yaml", {}, {(): 1}),
         Doc("language.yaml", {}, {(): 1}),
+        lx.Pictures({}, Path()),
     )
     ctx = Ctx(Diagnostics(), cli, {orth: profile}, {}, {}, language)
     tagged = compile_form(

@@ -6,7 +6,7 @@ lexical token's pinned Jyutping becomes the word, its characters the word's ruby
 the text joins the words with spaces and Latin punctuation. `nabu jyutping <course>` writes it into
 the course's units and its language's lexicon; the compiler checks the two agree
 (`enrich.transliteration-mismatch`). Where the language declares a notation
-(lexicons/yue/language.yaml), each lexeme's lexical form is written too, each character followed
+(languages/yue/language.yaml), each lexeme's lexical form is written too, each character followed
 by its syllable: the form both orthographies' `spell` statements write the word from
 (docs/rules/yue.md).
 
@@ -527,7 +527,7 @@ def _strings(node: yaml.Node | None) -> list[str] | None:
 
 
 def lexical_form(spelling: str, reading: str) -> str | None:
-    """A spelling's lexical form in yue's notation (lexicons/yue/language.yaml, `notation`): each
+    """A spelling's lexical form in yue's notation (languages/yue/language.yaml, `notation`): each
     character followed by its syllable (學hok6生saang1), from which each orthography's `spell`
     writes its word; None where the reading does not line up with the characters."""
     parts = syllables(reading)
@@ -638,7 +638,7 @@ def _lexicon_file(course_file: Path, data: dict[str, Any]) -> tuple[Path, tuple[
 
 
 def _declares_notation(path: Path, at: tuple[str, ...]) -> bool:
-    """Whether the language of a lexicon file (lexicons/<lang>/lexemes.yaml) declares a notation
+    """Whether the language of a lexicon file (languages/<lang>/lexemes.yaml) declares a notation
     (its language.yaml): then its lexemes' forms are written too."""
     declared = path.parent / "language.yaml"
     if at != ("lexemes",) or not declared.is_file():

@@ -20,8 +20,9 @@ from nabu.compiler.build import load_profiles
 from nabu.forms import derive_spellings
 from nabu.items import unit_json
 from nabu.lexicon import load_language
+from nabu.paths import LANGUAGES
 
-from .conftest import ROOT, CoreCli, compiled_course
+from .conftest import CoreCli, compiled_course
 from .fixtures.make_lint_fixtures import (
     CLEAN,
     ES,
@@ -417,7 +418,7 @@ def test_the_vocalized_apc_story_glosses_against_unvocalized_keys(
 ) -> None:
     compiled = courses["apc"]
     orth = "apc-Arab/standard"
-    lang, _ = load_language(ROOT / "lexicons", "apc")
+    lang, _ = load_language(LANGUAGES, "apc")
     assert lang is not None
     # The language's whole glossary, as its lexicon spells it (spellings its forms give too).
     derive_spellings(lang, [orth], load_profiles(), core_cli)

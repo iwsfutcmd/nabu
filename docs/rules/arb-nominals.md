@@ -1,6 +1,6 @@
 # arb nouns, adjectives and names: every cell (generated)
 
-Written by packages/core/scripts/arb-nominals.ts from lexicons/arb and profiles/arb-Arab.standard.yaml: never by hand. Each cell
+Written by packages/core/scripts/arb-nominals.ts from packages/katantra/languages/arb and profiles/arb-Arab.standard.yaml: never by hand. Each cell
 is the word merged with its lexemes (ADR 0158), vocalized, then as written. Every form is REVIEW (docs/rules/arb.md).
 
 ## ahmad (PROPN, diptote): Ahmad

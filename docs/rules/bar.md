@@ -1,7 +1,7 @@
 # Rules in a lexicon: South Tyrolean (bar), stages 1 to 4 as built (2026-11-25)
 
 bar went through the four stages of [rules-design.md](../rules-design.md) in one session. Every rule, class, listed
-form and branch is REVIEW, with its source beside it in `lexicons/bar/language.yaml` and `lexemes.yaml`: Moser (2015) by
+form and branch is REVIEW, with its source beside it in `packages/katantra/languages/bar/language.yaml` and `lexemes.yaml`: Moser (2015) by
 headword or appendix section, or by the library notes' section (`nabu/notes/bar/survey.md`) where the notes give a form
 without its headword; Weiß (1998) by page, only where he states it for Bavarian as a whole; the course's own forms
 (said so); or Claude's. No token text, spelling, lemma, accept set or clip changed.
@@ -76,7 +76,7 @@ rules give *törggeln*.
 mitn: Moser's aufn, mitn); `es.it` an allomorph *'s* (geat's, gip's, isch's, regnet's, schneibt's). The allomorph is
 chosen by what it follows; the article's cell is not read there (the engine chooses allomorphs by context only).
 
-**Prune.** `nabu forms prune ../lexicons/bar` removed 260 of the 263 pinned spelling-only copies. It kept three: der's
+**Prune.** `nabu forms prune ../packages/katantra/languages/bar` removed 260 of the 263 pinned spelling-only copies. It kept three: der's
 accusative and dative masculine (`[in, n]`), whose *in* the listed form gives and whose *n* is the allomorph (a cell's
 realisation cannot see a token's join), removed by hand; and hoaßn's 2sg, merged into its pinned form. lexemes.yaml went
 from 69.6 to 53.2 KB.

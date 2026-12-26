@@ -8,7 +8,7 @@
 
 ## Counts
 
-- 353 lexemes (lexicons/mnc/lexemes.yaml): 84 verbs, 103 nouns, 41 adjectives, 19 names, 30 adverbs, 17
+- 353 lexemes (packages/katantra/languages/mnc/lexemes.yaml): 84 verbs, 103 nouns, 41 adjectives, 19 names, 30 adverbs, 17
   pronouns, 17 numerals, 14 adpositions, 6 particles and the rest; 13 bound lexemes (the verb's forms and the
   plural), and the four case words that merge onto a pronoun; 10 entries list forms the rules do not give
   (`status: listed`; 27 before the case words merged, the plural's n and bi, 2026-12-06).

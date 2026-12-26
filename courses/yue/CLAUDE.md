@@ -1,6 +1,6 @@
 # Cantonese (courses/yue)
 
-Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lexicons/yue, its rules docs/rules/yue*.md.
+Notes for this language only; the root CLAUDE.md applies too. Its lexicon is packages/katantra/languages/yue, its rules docs/rules/yue*.md.
 
 ## The course (see docs/adr/0092)
 - courses/yue is checked against Matthews & Yip, *Cantonese: A Comprehensive Grammar* (2011); notes in `nabu/notes/yue/`.

@@ -19,6 +19,7 @@ from nabu.gates import (
     _settle,  # pyright: ignore[reportPrivateUsage]
     _unmatched,  # pyright: ignore[reportPrivateUsage]
 )
+from nabu.paths import LANGUAGES
 
 from .conftest import FIXTURES, CoreCli, compiled_course
 
@@ -138,7 +139,7 @@ def test_a_gate_sentence_tests_what_is_new_in_it(core_cli: CoreCli, tmp_path: Pa
     repo = Path(__file__).resolve().parents[2]
     course = tmp_path / "courses" / "uz"
     shutil.copytree(repo / "courses" / "uz", course, ignore=shutil.ignore_patterns("audio"))
-    (tmp_path / "lexicons").symlink_to(repo / "lexicons")
+    (tmp_path / "lexicons").symlink_to(LANGUAGES)
     # The course's own pool (#95) out, so this gate is the only one.
     for path in sorted((course / "units").glob("*.yaml")):
         source = cast(dict[str, Any], yamlio.load(path.read_text(encoding="utf-8")))

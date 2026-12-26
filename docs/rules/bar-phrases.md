@@ -1,5 +1,5 @@
 # bar phrases: agreement and government across words (generated)
-Written by packages/core/scripts/bar-phrases.ts from lexicons/bar and profiles/bar-Latn.moser.yaml: never by hand.
+Written by packages/core/scripts/bar-phrases.ts from packages/katantra/languages/bar and profiles/bar-Latn.moser.yaml: never by hand.
 Merging across words: each phrase is its words joined by their relations (a token's `head` and `rel`). One merge: a word
 merges onto its head's phrase as a lexeme merges onto its word, by its part of speech's `on` in language.yaml's
 `phrase`. Every ruling here is REVIEW (drafted 2026-12-17, for a native reviewer).

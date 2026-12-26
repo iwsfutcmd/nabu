@@ -1,5 +1,5 @@
 /**
- * South Tyrolean phrases (merging across words: lexicons/bar's `phrase`, one merge, ADR 0158 carried to phrases): a
+ * South Tyrolean phrases (merging across words: packages/katantra/languages/bar's `phrase`, one merge, ADR 0158 carried to phrases): a
  * subject marks its person and number on its verb; an article and an adjective take their noun's gender, number and
  * case; a preposition governs its noun's case. Writes the tables a reviewer reads, docs/rules/bar-phrases.md, and the
  * vectors that pin them, conformance/realise-bar-phrases.json. Run from packages/core after changing the rules (and
@@ -13,8 +13,8 @@ import { parse } from "yaml";
 import { compileLanguage, compileSpeller, findHeads, phraseVariants, realisePhrase, spell, type PhraseRealisedWord, type PhraseWord } from "../src/lexicon/index.ts";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
-const declared = parse(readFileSync(`${ROOT}/lexicons/bar/language.yaml`, "utf8")) as LanguageDeclaration;
-const lexicon = parse(readFileSync(`${ROOT}/lexicons/bar/lexemes.yaml`, "utf8")) as Lexicon;
+const declared = parse(readFileSync(`${ROOT}/packages/katantra/languages/bar/language.yaml`, "utf8")) as LanguageDeclaration;
+const lexicon = parse(readFileSync(`${ROOT}/packages/katantra/languages/bar/lexemes.yaml`, "utf8")) as Lexicon;
 const profile = parse(readFileSync(`${ROOT}/profiles/bar-Latn.moser.yaml`, "utf8")) as OrthographyProfile;
 const lang = compileLanguage(declared, lexicon);
 const notation = declared.notation ?? { sets: {} };
@@ -90,7 +90,7 @@ const HEADS = [
 ] as const;
 
 let out = `# bar phrases: agreement and government across words (generated)
-Written by packages/core/scripts/bar-phrases.ts from lexicons/bar and profiles/bar-Latn.moser.yaml: never by hand.
+Written by packages/core/scripts/bar-phrases.ts from packages/katantra/languages/bar and profiles/bar-Latn.moser.yaml: never by hand.
 Merging across words: each phrase is its words joined by their relations (a token's \`head\` and \`rel\`). One merge: a word
 merges onto its head's phrase as a lexeme merges onto its word, by its part of speech's \`on\` in language.yaml's
 \`phrase\`. Every ruling here is REVIEW (drafted 2026-12-17, for a native reviewer).

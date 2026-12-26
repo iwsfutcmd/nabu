@@ -1,6 +1,6 @@
 # Attic Greek (courses/grc)
 
-Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lexicons/grc, its rules docs/rules/grc*.md.
+Notes for this language only; the root CLAUDE.md applies too. Its lexicon is packages/katantra/languages/grc, its rules docs/rules/grc*.md.
 
 ## The course (see docs/adr/0087)
 - courses/grc is Attic, never Modern Greek: no voice may read its text. Every word token pins `readings: {attic: …}`,

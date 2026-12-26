@@ -17,6 +17,7 @@ from pathlib import Path
 from typing import Any
 
 from nabu import yamlio
+from nabu.paths import LANGUAGES
 
 HERE = Path(__file__).parent
 CLEAN: dict[str, Any] = yamlio.load((HERE / "clean.yaml").read_text(encoding="utf-8"))
@@ -371,10 +372,10 @@ APC: dict[str, Any] = {
                 "form": BET,
             }
         ],
-        # The notation apc's profiles spell from (lexicons/apc/language.yaml).
-        notation=yamlio.load(
-            (HERE.parents[2] / "lexicons" / "apc" / "language.yaml").read_text(encoding="utf-8")
-        )["notation"],
+        # The notation apc's profiles spell from (packages/katantra/languages/apc/language.yaml).
+        notation=yamlio.load((LANGUAGES / "apc" / "language.yaml").read_text(encoding="utf-8"))[
+            "notation"
+        ],
     ),
     "units": [
         {
@@ -891,7 +892,7 @@ def _chg_unaccounted(c: Course) -> None:
 def _chg_misread(c: Course) -> None:
     """qizil (its form, which spells قزل) read qizel: a reading Schluessel's statement
     relates to the letters, which the form does not spell in his Latin."""
-    chg = yamlio.load((HERE.parents[2] / "lexicons" / "chg" / "language.yaml").read_text("utf-8"))
+    chg = yamlio.load((LANGUAGES / "chg" / "language.yaml").read_text("utf-8"))
     c["own"]["language"]["notation"] = chg["notation"]
     c["own"]["lexicon"]["lexemes"][0]["form"] = "qizil"
     unit(c)["sentences"][0]["forms"][CHG_ORTH]["tokens"][0]["readings"] = {"schluessel": "qizel"}
@@ -901,7 +902,7 @@ def _chg_variant_missing(c: Course) -> None:
     """من کتتیم (män kättim, I left) with chg's own language and the five lexemes it writes: its
     reverse set takes only the sentence, never کتتیم, its subject left out (chg is pro-drop:
     language.yaml's `drop`)."""
-    root = HERE.parents[2] / "lexicons" / "chg"
+    root = LANGUAGES / "chg"
     declared = yamlio.load((root / "language.yaml").read_text("utf-8"))
     entries = yamlio.load((root / "lexemes.yaml").read_text("utf-8"))["lexemes"]
     keep = {"lexeme:man", "lexeme:nom", "lexeme:kat", "lexeme:past", "lexeme:pp1s"}
@@ -947,18 +948,18 @@ def _apc_form_otherwise(c: Course) -> None:
 
 
 APC_LANGUAGE: dict[str, Any] = yamlio.load(
-    (HERE.parents[2] / "lexicons" / "apc" / "language.yaml").read_text(encoding="utf-8")
+    (LANGUAGES / "apc" / "language.yaml").read_text(encoding="utf-8")
 )
 APC_LEXEMES: dict[str, Any] = {
     str(e["id"]): e
-    for e in yamlio.load(
-        (HERE.parents[2] / "lexicons" / "apc" / "lexemes.yaml").read_text(encoding="utf-8")
-    )["lexemes"]
+    for e in yamlio.load((LANGUAGES / "apc" / "lexemes.yaml").read_text(encoding="utf-8"))[
+        "lexemes"
+    ]
 }
 
 
 def _apc_shereb(c: Course, writes: str, form: dict[str, Any] | None = None) -> None:
-    """apc's rules (lexicons/apc/language.yaml) and a verb, shereb (ش ر ب, past i, present a),
+    """apc's rules (languages/apc/language.yaml) and a verb, shereb (ش ر ب, past i, present a),
     whose past 1sg the rules give shrebt (shereb merged with perf-1sg, ADR 0158); a sentence
     writes it `writes`, and shereb keeps `form` (a pinned form of that cell), if given."""
     # apc's own limit: a verb and the ending it is first met with are two new things.
@@ -1217,23 +1218,19 @@ def _translit(c: Course) -> None:
     entry(c, "lexeme:salom")["spelled"] = {"uz-Latn/standard": ["oʻzbek"]}
 
 
+def picture(file: str) -> dict[str, Any]:
+    return {"file": file, "license": "CC0-1.0", "provenance": dict(DRAFT)}
+
+
 def _one_picture_two_meanings(c: Course) -> None:
     # The fixture's folder is pipeline/tests/fixtures/lints: the picture is the repo's own.
-    for ident in ("lexeme:salom", "lexeme:talaba"):
-        entry(c, ident)["image"] = {
-            "file": "../../../../courses/images/wave.svg",
-            "license": "CC0-1.0",
-            "provenance": dict(DRAFT),
-        }
+    wave = "../../../../courses/images/wave.svg"
+    c["own"]["pictures"] = {i: picture(wave) for i in ("lexeme:salom", "lexeme:talaba")}
 
 
 def _picture_of_another_course(c: Course) -> None:
     # The sun of every other course that uses the folder's sun.svg stands for a student here.
-    entry(c, "lexeme:talaba")["image"] = {
-        "file": "../../../../courses/images/sun.svg",
-        "license": "CC0-1.0",
-        "provenance": dict(DRAFT),
-    }
+    c["own"]["pictures"] = {"lexeme:talaba": picture("../../../../courses/images/sun.svg")}
 
 
 def _no_license(c: Course) -> None:
@@ -1429,12 +1426,8 @@ FIXTURES: dict[str, tuple[str, Callable[[], Course]]] = {
         "A lexeme's picture whose file does not exist.",
         m(
             set_(
-                ["own", "lexicon", "lexemes", 0, "image"],
-                {
-                    "file": "images/no-such-picture.svg",
-                    "license": "CC0-1.0",
-                    "provenance": {"author": "human:fixture", "status": "draft"},
-                },
+                ["own", "pictures"],
+                {"lexeme:men": picture("images/no-such-picture.svg")},
             )
         ),
     ),

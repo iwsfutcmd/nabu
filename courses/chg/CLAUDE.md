@@ -1,6 +1,6 @@
 # Chaghatay (courses/chg)
 
-Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lexicons/chg, its rules docs/rules/chg*.md.
+Notes for this language only; the root CLAUDE.md applies too. Its lexicon is packages/katantra/languages/chg, its rules docs/rules/chg*.md.
 
 ## The course (see docs/adr/0128-0129)
 - courses/chg is Chaghatay (literary Turki), read and written only (no audio; the script facets are its alphabet track's). One

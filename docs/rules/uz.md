@@ -26,7 +26,7 @@ spelling, lemma, accept set or clip changed; the bundle changed by its lexicon a
 
 ## The notation and the spellings
 
-- **Notation** (lexicons/uz/language.yaml): the 1995 Latin alphabet as the course writes it; oʻ, gʻ (U+02BB) and
+- **Notation** (packages/katantra/languages/uz/language.yaml): the 1995 Latin alphabet as the course writes it; oʻ, gʻ (U+02BB) and
   the tutuq belgisi (U+02BC) letters of their own (two units each, as digraphs are). Sets: V vowel letters, C
   consonant letters with U+02BB and U+02BC. Lemmas keep their capitals (Toshkent).
 - **uz-Latn/standard:** `spell: {from: lexical, rules: []}`, the identity.

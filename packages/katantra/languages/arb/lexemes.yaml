@@ -1,0 +1,2445 @@
+# The lexicon of arb (../../schemas/lexicon.schema.json): every lexeme, sorted by id. Affixes are lexemes
+# (ADR 0158): each brings its values (`realises`), says what it merges onto (`on`) and what the word then
+# requires (`requires`).
+language: arb
+license: CC0-1.0
+provenance: &id001
+  author: llm:claude@arb-rules
+  status: draft
+lexemes:
+- id: lexeme:acc
+  realises:
+    Case: Acc
+  'on':
+    at: after
+    needs:
+    - Number
+    pos: &id002
+    - NOUN
+    - ADJ
+    - PROPN
+    or:  # a verb only as its participle
+    - pos:
+      - VERB
+      has:
+        VerbForm: Part
+      needs:
+      - Number
+  gloss:
+    en: '-a: accusative'
+  allomorphs:
+  - form: ''
+    after: &id003
+      with:
+      - lexeme:dual
+  - form: ''
+    after: &id004
+      with:
+      - lexeme:mpl-sound
+  - form: ''
+    after:
+      with:
+      - lexeme:poss-1sg
+  - form: ـِ
+    after:
+      with:
+      - lexeme:fpl-sound
+  - form: ـِ
+    after:
+      class: plural-at
+      feats:
+        Number: Plur
+  - form: ـَ
+- id: lexeme:ahmad
+  pos: PROPN
+  feats:
+    Gender: Masc
+    Number: Sing
+  classes:
+  - diptote
+  gloss:
+    en: Ahmad
+  form: ءَحْمَد
+- id: lexeme:ahmar
+  pos: ADJ
+  classes:
+  - diptote
+  gloss:
+    en: red
+  form: ءَحْمَر
+  forms:
+  - feats:
+      Gender: Masc
+      Number: Plur
+    form: حُمْر
+    status: listed
+    statement: *id001
+  - feats:
+      Gender: Fem
+    form: حَمْرَاء
+    status: listed
+    statement: *id001
+  - feats:
+      Gender: Fem
+      Number: Plur
+    form: حُمْر
+    status: listed
+    statement: *id001
+- id: lexeme:akala
+  gloss:
+    en: eat
+  lexemes: [lexeme:√ءكل, lexeme:فعل, lexeme:فعل.past-a.present-u]
+  forms:
+  - feats:
+      Mood: Imp
+    stem: كُلْ
+    status: listed
+    statement: *id001
+- id: lexeme:akbar
+  pos: ADJ
+  classes:
+  - diptote
+  gloss:
+    en: bigger, biggest
+  form: ءَكْبَر
+  forms:
+  - feats:
+      Gender: Fem
+    form: كُبْرَي
+    status: listed
+    statement: *id001
+- id: lexeme:al
+  realises:
+    Definite: Def
+  'on':
+    at: before
+    pos:
+    - NOUN
+    - ADJ
+    or:  # a verb only as its participle
+    - pos:
+      - VERB
+      has:
+        VerbForm: Part
+  gloss:
+    en: 'al-: the'
+  notes:
+    en: Its l is the next letter doubled before a sun letter (ash-shamsu).
+  allomorphs:
+  - form: اَلْ
+- id: lexeme:ala
+  pos: ADP
+  gloss:
+    en: 'on'
+  form: عَلَي
+- id: lexeme:alladhi
+  pos: PRON
+  gloss:
+    en: who, which (masculine)
+  form: اَلَّذِي
+- id: lexeme:allama
+  gloss:
+    en: teach
+  lexemes: [lexeme:√علم, lexeme:فعّل]
+- id: lexeme:allati
+  pos: PRON
+  gloss:
+    en: who, which (feminine)
+  form: اَلَّتِي
+- id: lexeme:an
+  pos: ADP
+  gloss:
+    en: about
+  form: عَنْ
+- id: lexeme:ana
+  pos: PRON
+  gloss:
+    en: I
+  form: ءَنَا
+- id: lexeme:anta
+  pos: PRON
+  gloss:
+    en: you (a man)
+  form: ءَنْتَ
+- id: lexeme:anti
+  pos: PRON
+  gloss:
+    en: you (a woman)
+  form: ءَنْتِ
+- id: lexeme:antum
+  pos: PRON
+  gloss:
+    en: you (men)
+  form: ءَنْتُمْ
+- id: lexeme:antuma
+  pos: PRON
+  gloss:
+    en: you (two)
+  form: ءَنْتُمَا
+- id: lexeme:antunna
+  pos: PRON
+  gloss:
+    en: you (women)
+  form: ءَنْتُنَّ
+- id: lexeme:aqama
+  gloss:
+    en: reside; hold (an event)
+  lexemes: [lexeme:√قوم, lexeme:أفعل]
+- id: lexeme:arabi
+  pos: ADJ
+  gloss:
+    en: Arab, Arabic
+  form: عَرَبِيّ
+- id: lexeme:arsala
+  gloss:
+    en: send
+  lexemes: [lexeme:√رسل, lexeme:أفعل]
+- id: lexeme:ata
+  gloss:
+    en: give
+  lexemes: [lexeme:√عطو, lexeme:أفعل]
+- id: lexeme:baa
+  gloss:
+    en: sell
+  lexemes: [lexeme:√بيع, lexeme:فعل, lexeme:فعل.past-a.present-i]
+- id: lexeme:bayt
+  pos: NOUN
+  feats:
+    Gender: Masc
+  gloss:
+    en: house
+  form: بَيْت
+  forms:
+  - feats:
+      Number: Plur
+    form: بُيُوت
+    status: listed
+    statement: *id001
+- id: lexeme:bi
+  pos: ADP
+  'on':
+    at: before
+    complete: true
+    has:
+      Case: Gen
+  gloss:
+    en: 'bi-: with, by'
+  form: بِ
+- id: lexeme:bint
+  pos: NOUN
+  feats:
+    Animacy: Hum
+    Gender: Fem
+  classes:
+  - plural-at
+  gloss:
+    en: girl, daughter
+  form: بِنْت
+  forms:
+  - feats:
+      Number: Plur
+    form: بَنَات
+    status: listed
+    statement: *id001
+- id: lexeme:cons
+  realises:
+    Definite: Cons
+  'on':
+    at: after
+    needs:
+    - Case
+    pos:
+    - NOUN
+    - ADJ
+    or:  # a verb only as its participle
+    - pos:
+      - VERB
+      has:
+        VerbForm: Part
+      needs:
+      - Case
+  gloss:
+    en: construct state (zero)
+  notes:
+    en: 'The word owned by the next one (kitābu l-waladi): no article, no tanwīn, and the dual''s and plural''s n gone. A possessive suffix brings it itself.'
+  allomorphs:
+  - form: ''
+- id: lexeme:daa
+  gloss:
+    en: call
+  lexemes: [lexeme:√دعو, lexeme:فعل, lexeme:فعل.past-a.present-u]
+- id: lexeme:darrasa
+  gloss:
+    en: teach (a subject)
+  lexemes: [lexeme:√درس, lexeme:فعّل]
+- id: lexeme:dhalika
+  pos: PRON
+  gloss:
+    en: that
+  form: ذَٰلِكَ
+- id: lexeme:du
+  realises:
+    Number: Dual
+  'on':
+    at: after
+    has:
+      Person: 2,3
+      VerbForm: Fin
+  gloss:
+    en: '-ā: two'
+  allomorphs:
+  - form: ـَا
+- id: lexeme:dual
+  realises:
+    Number: Dual
+  'on':
+    at: after
+    needs:
+    - Gender
+    pos:
+    - ADJ
+    - NOUN
+    or:  # a verb only as its participle
+    - pos:
+      - VERB
+      has:
+        VerbForm: Part
+      needs:
+      - Gender
+  gloss:
+    en: '-āni, -ayni: two'
+  notes:
+    en: Its case is in it (-āni with the nominative, -ayni otherwise); its n goes in the construct state.
+  allomorphs:
+  - form: ـَا
+    after:
+      feats:
+        Case: Nom
+        Definite: Cons
+  - form: ـَيْ
+    after:
+      feats:
+        Definite: Cons
+  - form: ـَانِ
+    after:
+      feats:
+        Case: Nom
+  - form: ـَيْنِ
+- id: lexeme:fa
+  pos: CCONJ
+  'on':
+    at: before
+    complete: true
+  gloss:
+    en: 'fa-: so, and then'
+  form: فَ
+- id: lexeme:farra
+  gloss:
+    en: flee
+  lexemes: [lexeme:√فرر, lexeme:فعل, lexeme:فعل.past-a.present-i]
+- id: lexeme:fataha
+  gloss:
+    en: open
+  lexemes: [lexeme:√فتح, lexeme:فعل, lexeme:فعل.past-a.present-a]
+- id: lexeme:fatima
+  pos: PROPN
+  feats:
+    Gender: Fem
+    Number: Sing
+  classes:
+  - diptote
+  gloss:
+    en: Fatima
+  form: فَاطِمَة
+- id: lexeme:fem
+  realises:
+    Gender: Fem
+  'on':
+    at: after
+    pos:
+    - ADJ
+    - NOUN
+    or:  # a verb only as its participle
+    - pos:
+      - VERB
+      has:
+        VerbForm: Part
+  gloss:
+    en: '-a(t): feminine'
+  notes:
+    en: Written ة; t before another ending (kabīratun, kabīratāni).
+  allomorphs:
+  - form: ـَة
+- id: lexeme:fi
+  pos: ADP
+  gloss:
+    en: in
+  form: فِي
+- id: lexeme:fpl
+  realises:
+    Gender: Fem
+    Number: Plur
+  'on':
+    at: after
+    has:
+      Person: 2,3
+      VerbForm: Fin
+  selects: &id012
+  - short
+  - stem
+  - command
+  gloss:
+    en: '-na: women, several'
+  allomorphs:
+  - form: نَ
+- id: lexeme:fpl-sound
+  realises:
+    Number: Plur
+  'on':
+    stored: false
+    at: after
+    pos:
+    - ADJ
+    - NOUN
+    has:
+      Gender: Fem
+    or:  # a verb only as its participle
+    - pos:
+      - VERB
+      has:
+        VerbForm: Part
+        Gender: Fem
+  gloss:
+    en: '-āt: the sound feminine plural'
+  notes:
+    en: Its accusative is its genitive (-ātin).
+  allomorphs:
+  - form: ـَات
+- id: lexeme:fs
+  realises:
+    Gender: Fem
+    Number: Sing
+  'on':
+    at: after
+    has:
+      Person: '2'
+      VerbForm: Fin
+  gloss:
+    en: '-ī: you, a woman'
+  allomorphs:
+  - form: ـِي
+- id: lexeme:gen
+  realises:
+    Case: Gen
+  'on':
+    at: after
+    needs:
+    - Number
+    pos: *id002
+    or:  # a verb only as its participle
+    - pos:
+      - VERB
+      has:
+        VerbForm: Part
+      needs:
+      - Number
+  gloss:
+    en: '-i: genitive'
+  allomorphs:
+  - form: ''
+    after: *id003
+  - form: ''
+    after: *id004
+  - form: ''
+    after:
+      with:
+      - lexeme:poss-1sg
+  - form: ـَ
+    after:
+      class: diptote
+      feats:
+        Number: Sing
+        Definite: Ind
+  - form: ـَ
+    after:
+      class: diptote-plural
+      feats:
+        Number: Plur
+        Definite: Ind
+  - form: ـِ
+- id: lexeme:hadha
+  pos: PRON
+  gloss:
+    en: this (a man, a thing)
+  form: هَٰذَا
+- id: lexeme:hadhihi
+  pos: PRON
+  gloss:
+    en: this (a woman, a thing)
+  form: هَٰذِهِ
+- id: lexeme:haulai
+  pos: PRON
+  gloss:
+    en: these (people)
+  form: هَٰءُلَاءِ
+- id: lexeme:hiya
+  pos: PRON
+  gloss:
+    en: she
+  form: هِيَ
+- id: lexeme:hum
+  pos: PRON
+  gloss:
+    en: they (men)
+  form: هُمْ
+- id: lexeme:huma
+  pos: PRON
+  gloss:
+    en: they (two)
+  form: هُمَا
+- id: lexeme:hunna
+  pos: PRON
+  gloss:
+    en: they (women)
+  form: هُنَّ
+- id: lexeme:huwa
+  pos: PRON
+  gloss:
+    en: he
+  form: هُوَ
+- id: lexeme:ijtamaa
+  gloss:
+    en: meet, gather
+  lexemes: [lexeme:√جمع, lexeme:افتعل]
+- id: lexeme:ikhtara
+  gloss:
+    en: choose
+  lexemes: [lexeme:√خير, lexeme:افتعل]
+- id: lexeme:ila
+  pos: ADP
+  gloss:
+    en: to
+  form: ءِلَي
+- id: lexeme:imp
+  realises:
+    VerbForm: Fin
+    Mood: Imp
+    Person: '2'
+  'on':
+    at: after
+    pos: &id011
+    - VERB
+    lacks:  # no passive imperative
+    - Voice
+  requires:
+  - Number
+  selects: command
+  gloss:
+    en: imperative
+  notes:
+    en: 'The verb''s one null lexeme: no person prefix where the imperfect has one, on the command stem (the jussive without its prefix).'
+  allomorphs:
+  - form: ''
+- id: lexeme:impf-1pl
+  realises:
+    VerbForm: Fin
+    Aspect: Imp
+    Person: '1'
+    Number: Plur
+  'on':
+    at: before
+    pos:
+    - VERB
+  requires:
+  - Mood
+  selects: stem
+  gloss:
+    en: 'na-: we (present)'
+  notes:
+    en: 'The imperfect: its person, then the imperfect stem; a mood after it, and a number ending where the prefix brings no number.'
+  allomorphs:
+  - form: ن
+- id: lexeme:impf-1sg
+  realises:
+    VerbForm: Fin
+    Aspect: Imp
+    Person: '1'
+    Number: Sing
+  'on':
+    at: before
+    pos:
+    - VERB
+  requires:
+  - Mood
+  selects: stem
+  gloss:
+    en: 'ʾa-: I (present)'
+  notes:
+    en: 'The imperfect: its person, then the imperfect stem; a mood after it, and a number ending where the prefix brings no number.'
+  allomorphs:
+  - form: ء
+- id: lexeme:impf-2
+  realises:
+    VerbForm: Fin
+    Aspect: Imp
+    Person: '2'
+  'on':
+    at: before
+    pos:
+    - VERB
+  requires:
+  - Number
+  - Mood
+  selects: stem
+  gloss:
+    en: 'ta-: you (present)'
+  notes:
+    en: 'The imperfect: its person, then the imperfect stem; a mood after it, and a number ending where the prefix brings no number.'
+  allomorphs:
+  - form: ت
+- id: lexeme:impf-3
+  realises:
+    VerbForm: Fin
+    Aspect: Imp
+    Person: '3'
+  'on':
+    at: before
+    pos:
+    - VERB
+  requires:
+  - Number
+  - Mood
+  selects: stem
+  gloss:
+    en: 'ya-: he, they (present)'
+  notes:
+    en: 'The imperfect: its person, then the imperfect stem; a mood after it, and a number ending where the prefix brings no number.'
+  allomorphs:
+  - form: ي
+- id: lexeme:impf-3f
+  realises:
+    VerbForm: Fin
+    Aspect: Imp
+    Person: '3'
+    Gender: Fem
+  'on':
+    at: before
+    pos:
+    - VERB
+  requires:
+  - Number
+  - Mood
+  selects: stem
+  gloss:
+    en: 'ta-: she, they two women (present)'
+  notes:
+    en: 'The imperfect: its person, then the imperfect stem; a mood after it, and a number ending where the prefix brings no number.'
+  allomorphs:
+  - form: ت
+- id: lexeme:imraa
+  pos: NOUN
+  feats:
+    Animacy: Hum
+    Gender: Fem
+  gloss:
+    en: woman
+  form: اِمْرَءَة
+  forms:
+  - feats:
+      Number: Plur
+    form: نِسَاء
+    status: listed
+    statement: *id001
+- id: lexeme:ind
+  realises:
+    Mood: Ind
+  'on':
+    at: after
+    needs:
+    - Number
+    has: &id005
+      Aspect: Imp
+  gloss:
+    en: indicative
+  allomorphs:
+  - form: نِ
+    after:
+      feats:
+        Number: Dual
+  - form: نَ
+    after:
+      feats:
+        Gender: Masc
+        Number: Plur
+  - form: نَ
+    after:
+      feats:
+        Person: '2'
+        Gender: Fem
+        Number: Sing
+  - form: ''
+    after:
+      feats:
+        Gender: Fem
+        Number: Plur
+  - form: ـُ
+- id: lexeme:inda
+  pos: ADP
+  gloss:
+    en: at, have
+  form: عِنْدَ
+- id: lexeme:indef
+  realises:
+    Definite: Ind
+  'on':
+    at: after
+    needs:
+    - Case
+    pos: *id002
+    or:  # a verb only as its participle
+    - pos:
+      - VERB
+      has:
+        VerbForm: Part
+      needs:
+      - Case
+  gloss:
+    en: 'indefinite: -n (tanwīn)'
+  notes:
+    en: 'The case vowel doubled: -un, -an (written with an alif but after a ة or ءا), -in; none on a diptote, the dual or the sound masculine plural.'
+  allomorphs:
+  - form: ''
+    after: *id003
+  - form: ''
+    after: *id004
+  - form: ''
+    after:
+      class: diptote
+      feats:
+        Number: Sing
+  - form: ''
+    after:
+      class: diptote-plural
+      feats:
+        Number: Plur
+  - form: ـٍ
+    after:
+      with:
+      - lexeme:fpl-sound
+      feats:
+        Case: Acc
+  - form: ـٍ
+    after:
+      class: plural-at
+      feats:
+        Number: Plur
+        Case: Acc
+  - form: ـً
+    after:
+      endsIn: ة*
+      feats:
+        Case: Acc
+  - form: ـً
+    after:
+      endsIn: اء*
+      feats:
+        Case: Acc
+  - form: ـًا
+    after:
+      feats:
+        Case: Acc
+  - form: ـٌ
+    after:
+      feats:
+        Case: Nom
+  - form: ـٍ
+- id: lexeme:inkasara
+  gloss:
+    en: break (intransitive)
+  lexemes: [lexeme:√كسر, lexeme:انفعل]
+- id: lexeme:ishtara
+  gloss:
+    en: buy
+  lexemes: [lexeme:√شري, lexeme:افتعل]
+- id: lexeme:istabara
+  gloss:
+    en: be patient
+  lexemes: [lexeme:√صبر, lexeme:افتعل]
+- id: lexeme:istafada
+  gloss:
+    en: benefit
+  lexemes: [lexeme:√فيد, lexeme:استفعل]
+- id: lexeme:istaqbala
+  gloss:
+    en: receive
+  lexemes: [lexeme:√قبل, lexeme:استفعل]
+- id: lexeme:ittasala
+  gloss:
+    en: get in touch
+  lexemes: [lexeme:√وصل, lexeme:افتعل]
+- id: lexeme:izdahara
+  gloss:
+    en: flourish
+  lexemes: [lexeme:√زهر, lexeme:افتعل]
+- id: lexeme:jadid
+  pos: ADJ
+  gloss:
+    en: new
+  form: جَدِيد
+  forms:
+  - feats:
+      Gender: Masc
+      Number: Plur
+    form: جُدُد
+    status: listed
+    statement: *id001
+- id: lexeme:jalasa
+  gloss:
+    en: sit
+  lexemes: [lexeme:√جلس, lexeme:فعل, lexeme:فعل.past-a.present-i]
+- id: lexeme:jamil
+  pos: ADJ
+  gloss:
+    en: beautiful
+  form: جَمِيل
+- id: lexeme:jus
+  realises:
+    Mood: Jus
+  'on':
+    at: after
+    needs:
+    - Number
+    has: *id005
+  gloss:
+    en: jussive
+  allomorphs:
+  - form: ''
+    after:
+      feats:
+        Number: Dual
+  - form: "ا\u06df"
+    after:
+      feats:
+        Gender: Masc
+        Number: Plur
+  - form: ''
+    after:
+      feats:
+        Person: '2'
+        Gender: Fem
+        Number: Sing
+  - form: ''
+    after:
+      feats:
+        Gender: Fem
+        Number: Plur
+  - form: ـْ
+- id: lexeme:ka
+  pos: ADP
+  'on':
+    at: before
+    complete: true
+    has:
+      Case: Gen
+  gloss:
+    en: 'ka-: like'
+  form: كَ
+- id: lexeme:kabir
+  pos: ADJ
+  gloss:
+    en: big
+  form: كَبِير
+  forms:
+  - feats:
+      Gender: Masc
+      Number: Plur
+    form: كِبَار
+    status: listed
+    statement: *id001
+- id: lexeme:kabura
+  gloss:
+    en: grow big
+  lexemes: [lexeme:√كبر, lexeme:فعل, lexeme:فعل.past-u.present-u]
+- id: lexeme:kataba
+  gloss:
+    en: write
+  lexemes: [lexeme:√كتب, lexeme:فعل, lexeme:فعل.past-a.present-u]
+- id: lexeme:kataba-iii
+  gloss:
+    en: correspond with
+  lexemes: [lexeme:√كتب, lexeme:فاعل]
+- id: lexeme:khafa
+  gloss:
+    en: fear
+  lexemes: [lexeme:√خوف, lexeme:فعل, lexeme:فعل.past-i.present-a]
+- id: lexeme:kitab
+  pos: NOUN
+  feats:
+    Gender: Masc
+  gloss:
+    en: book
+  form: كِتَاب
+  forms:
+  - feats:
+      Number: Plur
+    form: كُتُب
+    status: listed
+    statement: *id001
+- id: lexeme:la
+  pos: PART
+  gloss:
+    en: no, not
+  form: لَا
+- id: lexeme:lam
+  pos: PART
+  gloss:
+    en: did not (with the jussive)
+  form: لَمْ
+- id: lexeme:lan
+  pos: PART
+  gloss:
+    en: will not (with the subjunctive)
+  form: لَنْ
+- id: lexeme:laqiya
+  gloss:
+    en: meet
+  lexemes: [lexeme:√لقي, lexeme:فعل, lexeme:فعل.past-i.present-a]
+- id: lexeme:li
+  pos: ADP
+  'on':
+    at: before
+    complete: true
+    has:
+      Case: Gen
+  gloss:
+    en: 'li-: for, to'
+  form: لِ
+- id: lexeme:lugha
+  pos: NOUN
+  feats:
+    Gender: Fem
+  gloss:
+    en: language
+  form: لُغَة
+- id: lexeme:maa
+  pos: ADP
+  gloss:
+    en: with
+  form: مَعَ
+- id: lexeme:madda
+  gloss:
+    en: extend
+  lexemes: [lexeme:√مدد, lexeme:فعل, lexeme:فعل.past-a.present-u]
+- id: lexeme:madrasa
+  pos: NOUN
+  feats:
+    Gender: Fem
+  classes:
+  - diptote-plural
+  gloss:
+    en: school
+  form: مَدْرَسَة
+  forms:
+  - feats:
+      Number: Plur
+    form: مَدَارِس
+    status: listed
+    statement: *id001
+- id: lexeme:mana
+  pos: NOUN
+  feats:
+    Gender: Masc
+  gloss:
+    en: meaning
+  form: مَعْنَي
+- id: lexeme:masc
+  realises:
+    Gender: Masc
+  'on':
+    at: after
+    pos:
+    - ADJ
+    - NOUN
+    or:  # a verb only as its participle
+    - pos:
+      - VERB
+      has:
+        VerbForm: Part
+  gloss:
+    en: masculine (zero)
+  allomorphs:
+  - form: ''
+- id: lexeme:masha
+  gloss:
+    en: walk
+  lexemes: [lexeme:√مشي, lexeme:فعل, lexeme:فعل.past-a.present-i]
+- id: lexeme:mashghul
+  pos: ADJ
+  gloss:
+    en: busy
+  form: مَشْغُول
+- id: lexeme:min
+  pos: ADP
+  gloss:
+    en: from
+  form: مِنْ
+- id: lexeme:misr
+  pos: PROPN
+  feats:
+    Gender: Fem
+    Number: Sing
+  classes:
+  - diptote
+  gloss:
+    en: Egypt
+  form: مِصْر
+- id: lexeme:mpl
+  realises:
+    Gender: Masc
+    Number: Plur
+  'on':
+    at: after
+    has:
+      Person: 2,3
+      VerbForm: Fin
+  gloss:
+    en: '-ū: men, several'
+  allomorphs:
+  - form: "ـُوا\u06df"
+    after:
+      feats:
+        Mood: Imp
+  - form: ـُو
+- id: lexeme:mpl-sound
+  realises:
+    Number: Plur
+  'on':
+    stored: false
+    at: after
+    pos:
+    - ADJ
+    - NOUN
+    has:
+      Gender: Masc
+    or:  # a verb only as its participle
+    - pos:
+      - VERB
+      has:
+        VerbForm: Part
+        Gender: Masc
+  gloss:
+    en: '-ūna, -īna: the sound masculine plural'
+  allomorphs:
+  - form: ـُو
+    after:
+      feats:
+        Case: Nom
+        Definite: Cons
+  - form: ـِي
+    after:
+      feats:
+        Definite: Cons
+  - form: ـُونَ
+    after:
+      feats:
+        Case: Nom
+  - form: ـِينَ
+- id: lexeme:ms
+  realises:
+    Gender: Masc
+    Number: Sing
+  'on':
+    at: after
+    has:
+      Person: 2,3
+      VerbForm: Fin
+  gloss:
+    en: a man (zero)
+  allomorphs:
+  - form: ''
+- id: lexeme:muallim
+  pos: NOUN
+  feats:
+    Animacy: Hum
+  chooses:
+  - Gender
+  gloss:
+    en: teacher
+  form: مُعَلِّم
+- id: lexeme:muhammad
+  pos: PROPN
+  feats:
+    Gender: Masc
+    Number: Sing
+  gloss:
+    en: Muhammad
+  form: مُحَمَّد
+- id: lexeme:nahnu
+  pos: PRON
+  gloss:
+    en: we
+  form: نَحْنُ
+- id: lexeme:nama
+  gloss:
+    en: sleep
+  lexemes: [lexeme:√نوم, lexeme:فعل, lexeme:فعل.past-i.present-a]
+- id: lexeme:nasiya
+  gloss:
+    en: forget
+  lexemes: [lexeme:√نسي, lexeme:فعل, lexeme:فعل.past-i.present-a]
+- id: lexeme:nom
+  realises:
+    Case: Nom
+  'on':
+    at: after
+    needs:
+    - Number
+    pos: *id002
+    or:  # a verb only as its participle
+    - pos:
+      - VERB
+      has:
+        VerbForm: Part
+      needs:
+      - Number
+  gloss:
+    en: '-u: nominative'
+  allomorphs:
+  - form: ''
+    after: *id003
+  - form: ''
+    after: *id004
+  - form: ''
+    after:
+      with:
+      - lexeme:poss-1sg
+  - form: ـُ
+- id: lexeme:obj-1pl
+  realises:
+    Person[obj]: '1'
+    Number[obj]: Plur
+  'on': &id006
+    at: after
+    complete: true
+    pos:
+    - VERB
+    has:
+      VerbForm: Fin
+  gloss:
+    en: our, us
+  allomorphs:
+  - form: نَا
+- id: lexeme:obj-1sg
+  realises:
+    Person[obj]: '1'
+    Number[obj]: Sing
+  'on': *id006
+  gloss:
+    en: me
+  allomorphs:
+  - form: نِي
+- id: lexeme:obj-2du
+  realises:
+    Person[obj]: '2'
+    Number[obj]: Dual
+  'on': *id006
+  gloss:
+    en: your, you (two)
+  allomorphs:
+  - form: كُمَا
+- id: lexeme:obj-2fpl
+  realises:
+    Person[obj]: '2'
+    Number[obj]: Plur
+    Gender[obj]: Fem
+  'on': *id006
+  gloss:
+    en: your, you (women)
+  allomorphs:
+  - form: كُنَّ
+- id: lexeme:obj-2fs
+  realises:
+    Person[obj]: '2'
+    Number[obj]: Sing
+    Gender[obj]: Fem
+  'on': *id006
+  gloss:
+    en: your, you (a woman)
+  allomorphs:
+  - form: كِ
+- id: lexeme:obj-2mpl
+  realises:
+    Person[obj]: '2'
+    Number[obj]: Plur
+    Gender[obj]: Masc
+  'on': *id006
+  gloss:
+    en: your, you (men)
+  allomorphs:
+  - form: كُمْ
+- id: lexeme:obj-2ms
+  realises:
+    Person[obj]: '2'
+    Number[obj]: Sing
+    Gender[obj]: Masc
+  'on': *id006
+  gloss:
+    en: your, you (a man)
+  allomorphs:
+  - form: كَ
+- id: lexeme:obj-3du
+  realises:
+    Person[obj]: '3'
+    Number[obj]: Dual
+  'on': *id006
+  gloss:
+    en: their, them (two)
+  allomorphs:
+  - form: هُمَا
+    after:
+      pos: ADP
+      with:
+      - lexeme:li
+  - form: هِمَا
+    after: &id007
+      endsIn: '{C}{I}'
+  - form: هِمَا
+    after: &id008
+      endsIn: '{C}{I}ي'
+  - form: هِمَا
+    after: &id009
+      endsIn: '{C}{I}ي{UI}'
+  - form: هِمَا
+    after: &id010
+      endsIn: '{C}{A}ي'
+  - form: هِمَا
+    after:
+      endsIn: '{C}{A}+?يْ'
+  - form: هُمَا
+- id: lexeme:obj-3fpl
+  realises:
+    Person[obj]: '3'
+    Number[obj]: Plur
+    Gender[obj]: Fem
+  'on': *id006
+  gloss:
+    en: their, them (women)
+  allomorphs:
+  - form: هُنَّ
+    after:
+      pos: ADP
+      with:
+      - lexeme:li
+  - form: هِنَّ
+    after: *id007
+  - form: هِنَّ
+    after: *id008
+  - form: هِنَّ
+    after: *id009
+  - form: هِنَّ
+    after: *id010
+  - form: هِنَّ
+    after:
+      endsIn: '{C}{A}+?يْ'
+  - form: هُنَّ
+- id: lexeme:obj-3fs
+  realises:
+    Person[obj]: '3'
+    Number[obj]: Sing
+    Gender[obj]: Fem
+  'on': *id006
+  gloss:
+    en: her
+  allomorphs:
+  - form: هَا
+- id: lexeme:obj-3mpl
+  realises:
+    Person[obj]: '3'
+    Number[obj]: Plur
+    Gender[obj]: Masc
+  'on': *id006
+  gloss:
+    en: their, them (men)
+  allomorphs:
+  - form: هُمْ
+    after:
+      pos: ADP
+      with:
+      - lexeme:li
+  - form: هِمْ
+    after: *id007
+  - form: هِمْ
+    after: *id008
+  - form: هِمْ
+    after: *id009
+  - form: هِمْ
+    after: *id010
+  - form: هِمْ
+    after:
+      endsIn: '{C}{A}+?يْ'
+  - form: هُمْ
+- id: lexeme:obj-3ms
+  realises:
+    Person[obj]: '3'
+    Number[obj]: Sing
+    Gender[obj]: Masc
+  'on': *id006
+  gloss:
+    en: his, him
+  allomorphs:
+  - form: هُ
+    after:
+      pos: ADP
+      with:
+      - lexeme:li
+  - form: هِ
+    after: *id007
+  - form: هِ
+    after: *id008
+  - form: هِ
+    after: *id009
+  - form: هِ
+    after: *id010
+  - form: هِ
+    after:
+      endsIn: '{C}{A}+?يْ'
+  - form: هُ
+- id: lexeme:pass
+  realises:
+    Voice: Pass
+  'on':
+    at: after
+    pos: *id011
+  gloss:
+    en: passive
+  notes:
+    en: 'A zero morpheme: the passive stem of the aspect or participle the word has (kutiba, yuktabu, maktūb).'
+  allomorphs:
+  - form: ''
+- id: lexeme:perf-1pl
+  realises:
+    VerbForm: Fin
+    Aspect: Perf
+    Person: '1'
+    Number: Plur
+  'on':
+    at: after
+    pos:
+    - VERB
+  selects: *id012
+  gloss:
+    en: '-nā: we (past)'
+  notes:
+    en: 'The perfect: its person and number at once, on the perfect stem.'
+  allomorphs:
+  - form: نَا
+- id: lexeme:perf-1sg
+  realises:
+    VerbForm: Fin
+    Aspect: Perf
+    Person: '1'
+    Number: Sing
+  'on':
+    at: after
+    pos:
+    - VERB
+  selects: *id012
+  gloss:
+    en: '-tu: I (past)'
+  notes:
+    en: 'The perfect: its person and number at once, on the perfect stem.'
+  allomorphs:
+  - form: تُ
+- id: lexeme:perf-2du
+  realises:
+    VerbForm: Fin
+    Aspect: Perf
+    Person: '2'
+    Number: Dual
+  'on':
+    at: after
+    pos:
+    - VERB
+  selects: *id012
+  gloss:
+    en: '-tumā: you two (past)'
+  notes:
+    en: 'The perfect: its person and number at once, on the perfect stem.'
+  allomorphs:
+  - form: تُمَا
+- id: lexeme:perf-2fpl
+  realises:
+    VerbForm: Fin
+    Aspect: Perf
+    Person: '2'
+    Gender: Fem
+    Number: Plur
+  'on':
+    at: after
+    pos:
+    - VERB
+  selects: *id012
+  gloss:
+    en: '-tunna: you, women (past)'
+  notes:
+    en: 'The perfect: its person and number at once, on the perfect stem.'
+  allomorphs:
+  - form: تُنَّ
+- id: lexeme:perf-2fs
+  realises:
+    VerbForm: Fin
+    Aspect: Perf
+    Person: '2'
+    Gender: Fem
+    Number: Sing
+  'on':
+    at: after
+    pos:
+    - VERB
+  selects: *id012
+  gloss:
+    en: '-ti: you, a woman (past)'
+  notes:
+    en: 'The perfect: its person and number at once, on the perfect stem.'
+  allomorphs:
+  - form: تِ
+- id: lexeme:perf-2mpl
+  realises:
+    VerbForm: Fin
+    Aspect: Perf
+    Person: '2'
+    Gender: Masc
+    Number: Plur
+  'on':
+    at: after
+    pos:
+    - VERB
+  selects: *id012
+  gloss:
+    en: '-tum: you, men (past)'
+  notes:
+    en: 'The perfect: its person and number at once, on the perfect stem.'
+  allomorphs:
+  - form: تُمْ
+- id: lexeme:perf-2ms
+  realises:
+    VerbForm: Fin
+    Aspect: Perf
+    Person: '2'
+    Gender: Masc
+    Number: Sing
+  'on':
+    at: after
+    pos:
+    - VERB
+  selects: *id012
+  gloss:
+    en: '-ta: you, a man (past)'
+  notes:
+    en: 'The perfect: its person and number at once, on the perfect stem.'
+  allomorphs:
+  - form: تَ
+- id: lexeme:perf-3fdu
+  realises:
+    VerbForm: Fin
+    Aspect: Perf
+    Person: '3'
+    Gender: Fem
+    Number: Dual
+  'on':
+    at: after
+    pos:
+    - VERB
+  selects: stem
+  gloss:
+    en: '-atā: they two, women (past)'
+  notes:
+    en: 'The perfect: its person and number at once, on the perfect stem.'
+  allomorphs:
+  - form: ـَتَا
+- id: lexeme:perf-3fpl
+  realises:
+    VerbForm: Fin
+    Aspect: Perf
+    Person: '3'
+    Gender: Fem
+    Number: Plur
+  'on':
+    at: after
+    pos:
+    - VERB
+  selects: *id012
+  gloss:
+    en: '-na: they, women (past)'
+  notes:
+    en: 'The perfect: its person and number at once, on the perfect stem.'
+  allomorphs:
+  - form: نَ
+- id: lexeme:perf-3fs
+  realises:
+    VerbForm: Fin
+    Aspect: Perf
+    Person: '3'
+    Gender: Fem
+    Number: Sing
+  'on':
+    at: after
+    pos:
+    - VERB
+  selects: stem
+  gloss:
+    en: '-at: she (past)'
+  notes:
+    en: 'The perfect: its person and number at once, on the perfect stem.'
+  allomorphs:
+  - form: ـَتْ
+- id: lexeme:perf-3mdu
+  realises:
+    VerbForm: Fin
+    Aspect: Perf
+    Person: '3'
+    Gender: Masc
+    Number: Dual
+  'on':
+    at: after
+    pos:
+    - VERB
+  selects: stem
+  gloss:
+    en: '-ā: they two, men (past)'
+  notes:
+    en: 'The perfect: its person and number at once, on the perfect stem.'
+  allomorphs:
+  - form: ـَا
+- id: lexeme:perf-3mpl
+  realises:
+    VerbForm: Fin
+    Aspect: Perf
+    Person: '3'
+    Gender: Masc
+    Number: Plur
+  'on':
+    at: after
+    pos:
+    - VERB
+  selects: stem
+  gloss:
+    en: '-ū: they, men (past)'
+  notes:
+    en: 'The perfect: its person and number at once, on the perfect stem.'
+  allomorphs:
+  - form: "ـُوا\u06df"
+- id: lexeme:perf-3ms
+  realises:
+    VerbForm: Fin
+    Aspect: Perf
+    Person: '3'
+    Gender: Masc
+    Number: Sing
+  'on':
+    at: after
+    pos:
+    - VERB
+  selects: stem
+  gloss:
+    en: '-a: he (past)'
+  notes:
+    en: 'The perfect: its person and number at once, on the perfect stem.'
+  allomorphs:
+  - form: ـَ
+- id: lexeme:pl
+  realises:
+    Number: Plur
+  'on':
+    stored: true
+    at: after
+    needs:
+    - Gender
+    pos:
+    - ADJ
+    - NOUN
+  gloss:
+    en: plural (a broken plural)
+  notes:
+    en: 'A zero morpheme: the word''s listed plural stands for it (kutub, madāris).'
+  allomorphs:
+  - form: ''
+- id: lexeme:poss-1pl
+  realises:
+    Person[psor]: '1'
+    Number[psor]: Plur
+    Definite: Cons
+  feats:
+    Definite: Def
+  'on':
+    brings:
+    - Definite
+    at: after
+    complete: true
+    pos:
+    - NOUN
+    - ADJ
+    - ADP
+    or:
+    - pos:
+      - VERB
+      has:
+        VerbForm: Part
+      complete: true
+  gloss:
+    en: our, us
+  notes:
+    en: 'Its host is owned by it: the construct state (no article, no tanwīn, the dual''s and plural''s n gone) comes with it.'
+  allomorphs:
+  - form: نَا
+- id: lexeme:poss-1sg
+  realises:
+    Person[psor]: '1'
+    Number[psor]: Sing
+    Definite: Cons
+  feats:
+    Definite: Def
+  'on':
+    brings:
+    - Definite
+    at: after
+    complete: true
+    pos:
+    - NOUN
+    - ADJ
+    - ADP
+    or:
+    - pos:
+      - VERB
+      has:
+        VerbForm: Part
+      complete: true
+  gloss:
+    en: my, me
+  notes:
+    en: 'Its host is owned by it: the construct state (no article, no tanwīn, the dual''s and plural''s n gone) comes with it.'
+  allomorphs:
+  - form: نِي
+    after:
+      endsIn: نْ
+  - form: ـِي
+- id: lexeme:poss-2du
+  realises:
+    Person[psor]: '2'
+    Number[psor]: Dual
+    Definite: Cons
+  feats:
+    Definite: Def
+  'on':
+    brings:
+    - Definite
+    at: after
+    complete: true
+    pos:
+    - NOUN
+    - ADJ
+    - ADP
+    or:
+    - pos:
+      - VERB
+      has:
+        VerbForm: Part
+      complete: true
+  gloss:
+    en: your, you (two)
+  notes:
+    en: 'Its host is owned by it: the construct state (no article, no tanwīn, the dual''s and plural''s n gone) comes with it.'
+  allomorphs:
+  - form: كُمَا
+- id: lexeme:poss-2fpl
+  realises:
+    Person[psor]: '2'
+    Number[psor]: Plur
+    Gender[psor]: Fem
+    Definite: Cons
+  feats:
+    Definite: Def
+  'on':
+    brings:
+    - Definite
+    at: after
+    complete: true
+    pos:
+    - NOUN
+    - ADJ
+    - ADP
+    or:
+    - pos:
+      - VERB
+      has:
+        VerbForm: Part
+      complete: true
+  gloss:
+    en: your, you (women)
+  notes:
+    en: 'Its host is owned by it: the construct state (no article, no tanwīn, the dual''s and plural''s n gone) comes with it.'
+  allomorphs:
+  - form: كُنَّ
+- id: lexeme:poss-2fs
+  realises:
+    Person[psor]: '2'
+    Number[psor]: Sing
+    Gender[psor]: Fem
+    Definite: Cons
+  feats:
+    Definite: Def
+  'on':
+    brings:
+    - Definite
+    at: after
+    complete: true
+    pos:
+    - NOUN
+    - ADJ
+    - ADP
+    or:
+    - pos:
+      - VERB
+      has:
+        VerbForm: Part
+      complete: true
+  gloss:
+    en: your, you (a woman)
+  notes:
+    en: 'Its host is owned by it: the construct state (no article, no tanwīn, the dual''s and plural''s n gone) comes with it.'
+  allomorphs:
+  - form: كِ
+- id: lexeme:poss-2mpl
+  realises:
+    Person[psor]: '2'
+    Number[psor]: Plur
+    Gender[psor]: Masc
+    Definite: Cons
+  feats:
+    Definite: Def
+  'on':
+    brings:
+    - Definite
+    at: after
+    complete: true
+    pos:
+    - NOUN
+    - ADJ
+    - ADP
+    or:
+    - pos:
+      - VERB
+      has:
+        VerbForm: Part
+      complete: true
+  gloss:
+    en: your, you (men)
+  notes:
+    en: 'Its host is owned by it: the construct state (no article, no tanwīn, the dual''s and plural''s n gone) comes with it.'
+  allomorphs:
+  - form: كُمْ
+- id: lexeme:poss-2ms
+  realises:
+    Person[psor]: '2'
+    Number[psor]: Sing
+    Gender[psor]: Masc
+    Definite: Cons
+  feats:
+    Definite: Def
+  'on':
+    brings:
+    - Definite
+    at: after
+    complete: true
+    pos:
+    - NOUN
+    - ADJ
+    - ADP
+    or:
+    - pos:
+      - VERB
+      has:
+        VerbForm: Part
+      complete: true
+  gloss:
+    en: your, you (a man)
+  notes:
+    en: 'Its host is owned by it: the construct state (no article, no tanwīn, the dual''s and plural''s n gone) comes with it.'
+  allomorphs:
+  - form: كَ
+- id: lexeme:poss-3du
+  realises:
+    Person[psor]: '3'
+    Number[psor]: Dual
+    Definite: Cons
+  feats:
+    Definite: Def
+  'on':
+    brings:
+    - Definite
+    at: after
+    complete: true
+    pos:
+    - NOUN
+    - ADJ
+    - ADP
+    or:
+    - pos:
+      - VERB
+      has:
+        VerbForm: Part
+      complete: true
+  gloss:
+    en: their, them (two)
+  notes:
+    en: 'Its host is owned by it: the construct state (no article, no tanwīn, the dual''s and plural''s n gone) comes with it.'
+  allomorphs:
+  - form: هُمَا
+    after:
+      pos: ADP
+      with:
+      - lexeme:li
+  - form: هِمَا
+    after: *id007
+  - form: هِمَا
+    after: *id008
+  - form: هِمَا
+    after: *id009
+  - form: هِمَا
+    after: *id010
+  - form: هِمَا
+    after:
+      endsIn: '{C}{A}+?يْ'
+  - form: هُمَا
+- id: lexeme:poss-3fpl
+  realises:
+    Person[psor]: '3'
+    Number[psor]: Plur
+    Gender[psor]: Fem
+    Definite: Cons
+  feats:
+    Definite: Def
+  'on':
+    brings:
+    - Definite
+    at: after
+    complete: true
+    pos:
+    - NOUN
+    - ADJ
+    - ADP
+    or:
+    - pos:
+      - VERB
+      has:
+        VerbForm: Part
+      complete: true
+  gloss:
+    en: their, them (women)
+  notes:
+    en: 'Its host is owned by it: the construct state (no article, no tanwīn, the dual''s and plural''s n gone) comes with it.'
+  allomorphs:
+  - form: هُنَّ
+    after:
+      pos: ADP
+      with:
+      - lexeme:li
+  - form: هِنَّ
+    after: *id007
+  - form: هِنَّ
+    after: *id008
+  - form: هِنَّ
+    after: *id009
+  - form: هِنَّ
+    after: *id010
+  - form: هِنَّ
+    after:
+      endsIn: '{C}{A}+?يْ'
+  - form: هُنَّ
+- id: lexeme:poss-3fs
+  realises:
+    Person[psor]: '3'
+    Number[psor]: Sing
+    Gender[psor]: Fem
+    Definite: Cons
+  feats:
+    Definite: Def
+  'on':
+    brings:
+    - Definite
+    at: after
+    complete: true
+    pos:
+    - NOUN
+    - ADJ
+    - ADP
+    or:
+    - pos:
+      - VERB
+      has:
+        VerbForm: Part
+      complete: true
+  gloss:
+    en: her
+  notes:
+    en: 'Its host is owned by it: the construct state (no article, no tanwīn, the dual''s and plural''s n gone) comes with it.'
+  allomorphs:
+  - form: هَا
+- id: lexeme:poss-3mpl
+  realises:
+    Person[psor]: '3'
+    Number[psor]: Plur
+    Gender[psor]: Masc
+    Definite: Cons
+  feats:
+    Definite: Def
+  'on':
+    brings:
+    - Definite
+    at: after
+    complete: true
+    pos:
+    - NOUN
+    - ADJ
+    - ADP
+    or:
+    - pos:
+      - VERB
+      has:
+        VerbForm: Part
+      complete: true
+  gloss:
+    en: their, them (men)
+  notes:
+    en: 'Its host is owned by it: the construct state (no article, no tanwīn, the dual''s and plural''s n gone) comes with it.'
+  allomorphs:
+  - form: هُمْ
+    after:
+      pos: ADP
+      with:
+      - lexeme:li
+  - form: هِمْ
+    after: *id007
+  - form: هِمْ
+    after: *id008
+  - form: هِمْ
+    after: *id009
+  - form: هِمْ
+    after: *id010
+  - form: هِمْ
+    after:
+      endsIn: '{C}{A}+?يْ'
+  - form: هُمْ
+- id: lexeme:poss-3ms
+  realises:
+    Person[psor]: '3'
+    Number[psor]: Sing
+    Gender[psor]: Masc
+    Definite: Cons
+  feats:
+    Definite: Def
+  'on':
+    brings:
+    - Definite
+    at: after
+    complete: true
+    pos:
+    - NOUN
+    - ADJ
+    - ADP
+    or:
+    - pos:
+      - VERB
+      has:
+        VerbForm: Part
+      complete: true
+  gloss:
+    en: his, him
+  notes:
+    en: 'Its host is owned by it: the construct state (no article, no tanwīn, the dual''s and plural''s n gone) comes with it.'
+  allomorphs:
+  - form: هُ
+    after:
+      pos: ADP
+      with:
+      - lexeme:li
+  - form: هِ
+    after: *id007
+  - form: هِ
+    after: *id008
+  - form: هِ
+    after: *id009
+  - form: هِ
+    after: *id010
+  - form: هِ
+    after:
+      endsIn: '{C}{A}+?يْ'
+  - form: هُ
+- id: lexeme:ptcp
+  realises:
+    VerbForm: Part
+  'on':
+    at: after
+    pos: *id011
+  requires:
+  - Gender
+  - Number
+  - Case
+  - Definite
+  selects: participle
+  gloss:
+    en: participle
+  notes:
+    en: 'A zero morpheme: the participle''s stem (fāʿil, mufʿil …); with the passive, the passive participle (mafʿūl, mufʿal …).'
+  allomorphs:
+  - form: ''
+- id: lexeme:qad
+  pos: PART
+  gloss:
+    en: already, may
+  form: قَدْ
+- id: lexeme:qadi
+  pos: NOUN
+  feats:
+    Animacy: Hum
+    Gender: Masc
+  gloss:
+    en: judge
+  form: قَاضِي
+  forms:
+  - feats:
+      Number: Plur
+    form: قُضَاة
+    status: listed
+    statement: *id001
+- id: lexeme:qala
+  gloss:
+    en: say
+  lexemes: [lexeme:√قول, lexeme:فعل, lexeme:فعل.past-a.present-u]
+- id: lexeme:qalb
+  pos: NOUN
+  feats:
+    Gender: Masc
+  gloss:
+    en: heart
+  form: قَلْب
+  forms:
+  - feats:
+      Number: Plur
+    form: قُلُوب
+    status: listed
+    statement: *id001
+- id: lexeme:qamar
+  pos: NOUN
+  feats:
+    Gender: Masc
+  gloss:
+    en: moon
+  form: قَمَر
+- id: lexeme:qaraa
+  gloss:
+    en: read
+  lexemes: [lexeme:√قرء, lexeme:فعل, lexeme:فعل.past-a.present-a]
+- id: lexeme:rajul
+  pos: NOUN
+  feats:
+    Animacy: Hum
+    Gender: Masc
+  gloss:
+    en: man
+  form: رَجُل
+  forms:
+  - feats:
+      Number: Plur
+    form: رِجَال
+    status: listed
+    statement: *id001
+- id: lexeme:rama
+  gloss:
+    en: throw
+  lexemes: [lexeme:√رمي, lexeme:فعل, lexeme:فعل.past-a.present-i]
+- id: lexeme:sa
+  label: FUT
+  pos: PART
+  'on':
+    at: before
+    complete: true
+    has:
+      Aspect: Imp
+      Mood: Ind
+  gloss:
+    en: 'sa-: will'
+  form: سَ
+- id: lexeme:saada
+  gloss:
+    en: help
+  lexemes: [lexeme:√سعد, lexeme:فاعل]
+- id: lexeme:saala
+  gloss:
+    en: ask
+  lexemes: [lexeme:√سءل, lexeme:فعل, lexeme:فعل.past-a.present-a]
+- id: lexeme:saghir
+  pos: ADJ
+  gloss:
+    en: small
+  form: صَغِير
+  forms:
+  - feats:
+      Gender: Masc
+      Number: Plur
+    form: صِغَار
+    status: listed
+    statement: *id001
+- id: lexeme:sahra
+  pos: NOUN
+  feats:
+    Gender: Fem
+  classes:
+  - diptote
+  gloss:
+    en: desert
+  form: صَحْرَاء
+- id: lexeme:sama
+  pos: NOUN
+  feats:
+    Gender: Fem
+  gloss:
+    en: sky
+  form: سَمَاء
+- id: lexeme:samma
+  gloss:
+    en: name
+  lexemes: [lexeme:√سمو, lexeme:فعّل]
+- id: lexeme:sara
+  gloss:
+    en: walk, go
+  lexemes: [lexeme:√سير, lexeme:فعل, lexeme:فعل.past-a.present-i]
+- id: lexeme:sayyara
+  pos: NOUN
+  feats:
+    Gender: Fem
+  gloss:
+    en: car
+  form: سَيَّارَة
+- id: lexeme:sg
+  realises:
+    Number: Sing
+  'on':
+    at: after
+    has:
+      Person: '3'
+      Gender: Fem
+      VerbForm: Fin
+  gloss:
+    en: one (zero)
+  allomorphs:
+  - form: ''
+- id: lexeme:shams
+  pos: NOUN
+  feats:
+    Gender: Fem
+  gloss:
+    en: sun
+  form: شَمْس
+  forms:
+  - feats:
+      Number: Plur
+    form: شُمُوس
+    status: listed
+    statement: *id001
+- id: lexeme:shariba
+  gloss:
+    en: drink
+  lexemes: [lexeme:√شرب, lexeme:فعل, lexeme:فعل.past-i.present-a]
+- id: lexeme:sing
+  realises:
+    Number: Sing
+  'on':
+    at: after
+    needs:
+    - Gender
+    pos:
+    - ADJ
+    - NOUN
+    or:  # a verb only as its participle
+    - pos:
+      - VERB
+      has:
+        VerbForm: Part
+      needs:
+      - Gender
+  gloss:
+    en: one (zero)
+  allomorphs:
+  - form: ''
+- id: lexeme:sub
+  realises:
+    Mood: Sub
+  'on':
+    at: after
+    needs:
+    - Number
+    has: *id005
+  gloss:
+    en: subjunctive
+  allomorphs:
+  - form: ''
+    after:
+      feats:
+        Number: Dual
+  - form: "ا\u06df"
+    after:
+      feats:
+        Gender: Masc
+        Number: Plur
+  - form: ''
+    after:
+      feats:
+        Person: '2'
+        Gender: Fem
+        Number: Sing
+  - form: ''
+    after:
+      feats:
+        Gender: Fem
+        Number: Plur
+  - form: ـَ
+- id: lexeme:taallama
+  gloss:
+    en: learn
+  lexemes: [lexeme:√علم, lexeme:تفعّل]
+- id: lexeme:takataba
+  gloss:
+    en: write to each other
+  lexemes: [lexeme:√كتب, lexeme:تفاعل]
+- id: lexeme:talib
+  pos: NOUN
+  feats:
+    Animacy: Hum
+  chooses:
+  - Gender
+  gloss:
+    en: student
+  form: طَالِب
+  forms:
+  - feats:
+      Gender: Masc
+      Number: Plur
+    form: طُلَّاب
+    status: listed
+    statement: *id001
+- id: lexeme:tilka
+  pos: PRON
+  gloss:
+    en: that (feminine)
+  form: تِلْكَ
+- id: lexeme:wa
+  pos: CCONJ
+  'on':
+    at: before
+    complete: true
+  gloss:
+    en: 'wa-: and'
+  form: وَ
+- id: lexeme:wajada
+  gloss:
+    en: find
+  lexemes: [lexeme:√وجد, lexeme:فعل, lexeme:فعل.past-a.present-i]
+- id: lexeme:walad
+  pos: NOUN
+  feats:
+    Animacy: Hum
+    Gender: Masc
+  gloss:
+    en: boy, child
+  form: وَلَد
+  forms:
+  - feats:
+      Number: Plur
+    form: ءَوْلَاد
+    status: listed
+    statement: *id001
+- id: lexeme:wasala
+  gloss:
+    en: arrive
+  lexemes: [lexeme:√وصل, lexeme:فعل, lexeme:فعل.past-a.present-i]
+- id: lexeme:yawm
+  pos: NOUN
+  feats:
+    Gender: Masc
+  gloss:
+    en: day
+  form: يَوْم
+  forms:
+  - feats:
+      Number: Plur
+    form: ءَيَّام
+    status: listed
+    statement: *id001
+- id: lexeme:zanna
+  gloss:
+    en: think, suppose
+  lexemes: [lexeme:√ظنن, lexeme:فعل, lexeme:فعل.past-a.present-u]
+- id: lexeme:zara
+  gloss:
+    en: visit
+  lexemes: [lexeme:√زور, lexeme:فعل, lexeme:فعل.past-a.present-u]
+- id: lexeme:أفعل
+  head: {makes: VERB, stems: IV, takes: [root]}
+  gloss: {en: 'Form IV: causative of Form I'}
+- id: lexeme:استفعل
+  head: {makes: VERB, stems: X, takes: [root]}
+  gloss: {en: 'Form X: asking for, or deeming, what Form I says'}
+- id: lexeme:افتعل
+  head: {makes: VERB, stems: VIII, takes: [root]}
+  gloss: {en: 'Form VIII: reflexive, middle or reciprocal of Form I'}
+- id: lexeme:انفعل
+  head: {makes: VERB, stems: VII, takes: [root]}
+  gloss: {en: 'Form VII: passive or middle of Form I'}
+- id: lexeme:تفاعل
+  head: {makes: VERB, stems: VI, takes: [root]}
+  gloss: {en: 'Form VI: reciprocal of Form III'}
+- id: lexeme:تفعّل
+  head: {makes: VERB, stems: V, takes: [root]}
+  gloss: {en: 'Form V: reflexive of Form II'}
+- id: lexeme:فاعل
+  head: {makes: VERB, stems: III, takes: [root]}
+  gloss: {en: 'Form III: doing to or with someone'}
+- id: lexeme:فعل
+  head: {makes: VERB, stems: I, takes: [root]}
+  gloss: {en: 'Form I: the basic stem'}
+- id: lexeme:فعل.past-a.present-a
+  gloss: {en: 'Form I vowels: past a, present a'}
+  form: {form: I, vowels: {past: a, present: a}}
+- id: lexeme:فعل.past-a.present-i
+  gloss: {en: 'Form I vowels: past a, present i'}
+  form: {form: I, vowels: {past: a, present: i}}
+- id: lexeme:فعل.past-a.present-u
+  gloss: {en: 'Form I vowels: past a, present u'}
+  form: {form: I, vowels: {past: a, present: u}}
+- id: lexeme:فعل.past-i.present-a
+  gloss: {en: 'Form I vowels: past i, present a'}
+  form: {form: I, vowels: {past: i, present: a}}
+- id: lexeme:فعل.past-u.present-u
+  gloss: {en: 'Form I vowels: past u, present u'}
+  form: {form: I, vowels: {past: u, present: u}}
+- id: lexeme:فعّل
+  head: {makes: VERB, stems: II, takes: [root]}
+  gloss: {en: 'Form II: causative or intensive of Form I'}
+- id: lexeme:√ءكل
+  gloss: {en: 'eating'}
+  form: {radicals: [ء, ك, ل], source: ryding 2005}
+- id: lexeme:√بيع
+  gloss: {en: 'selling'}
+  form: {radicals: [ب, ي, ع], source: ryding 2005}
+- id: lexeme:√جلس
+  gloss: {en: 'sitting'}
+  form: {radicals: [ج, ل, س], source: ryding 2005}
+- id: lexeme:√جمع
+  gloss: {en: 'gathering, bringing together'}
+  form: {radicals: [ج, م, ع], source: ryding 2005}
+- id: lexeme:√خوف
+  gloss: {en: 'fear'}
+  form: {radicals: [خ, و, ف], source: ryding 2005}
+- id: lexeme:√خير
+  gloss: {en: 'good, choice'}
+  form: {radicals: [خ, ي, ر], source: ryding 2005}
+- id: lexeme:√درس
+  gloss: {en: 'studying'}
+  form: {radicals: [د, ر, س], source: ryding 2005}
+- id: lexeme:√دعو
+  gloss: {en: 'calling'}
+  form: {radicals: [د, ع, و], source: ryding 2005}
+- id: lexeme:√رسل
+  gloss: {en: 'sending'}
+  form: {radicals: [ر, س, ل], source: ryding 2005}
+- id: lexeme:√رمي
+  gloss: {en: 'throwing'}
+  form: {radicals: [ر, م, ي], source: ryding 2005}
+- id: lexeme:√زهر
+  gloss: {en: 'flowers, flourishing'}
+  form: {radicals: [ز, ه, ر], source: ryding 2005}
+- id: lexeme:√زور
+  gloss: {en: 'visiting'}
+  form: {radicals: [ز, و, ر], source: ryding 2005}
+- id: lexeme:√سءل
+  gloss: {en: 'asking'}
+  form: {radicals: [س, ء, ل], source: ryding 2005}
+- id: lexeme:√سعد
+  gloss: {en: 'good fortune; helping'}
+  form: {radicals: [س, ع, د], source: ryding 2005}
+- id: lexeme:√سمو
+  gloss: {en: 'height; naming'}
+  form: {radicals: [س, م, و], source: ryding 2005}
+- id: lexeme:√سير
+  gloss: {en: 'going, travelling'}
+  form: {radicals: [س, ي, ر], source: ryding 2005}
+- id: lexeme:√شرب
+  gloss: {en: 'drinking'}
+  form: {radicals: [ش, ر, ب], source: ryding 2005}
+- id: lexeme:√شري
+  gloss: {en: 'buying'}
+  form: {radicals: [ش, ر, ي], source: ryding 2005}
+- id: lexeme:√صبر
+  gloss: {en: 'patience'}
+  form: {radicals: [ص, ب, ر], source: ryding 2005}
+- id: lexeme:√ظنن
+  gloss: {en: 'thinking, supposing'}
+  form: {radicals: [ظ, ن, ن], source: ryding 2005}
+- id: lexeme:√عطو
+  gloss: {en: 'giving'}
+  form: {radicals: [ع, ط, و], source: ryding 2005}
+- id: lexeme:√علم
+  gloss: {en: 'knowing, knowledge'}
+  form: {radicals: [ع, ل, م], source: ryding 2005}
+- id: lexeme:√فتح
+  gloss: {en: 'opening'}
+  form: {radicals: [ف, ت, ح], source: ryding 2005}
+- id: lexeme:√فرر
+  gloss: {en: 'fleeing'}
+  form: {radicals: [ف, ر, ر], source: ryding 2005}
+- id: lexeme:√فيد
+  gloss: {en: 'benefit, use'}
+  form: {radicals: [ف, ي, د], source: ryding 2005}
+- id: lexeme:√قبل
+  gloss: {en: 'facing, receiving'}
+  form: {radicals: [ق, ب, ل], source: ryding 2005}
+- id: lexeme:√قرء
+  gloss: {en: 'reading'}
+  form: {radicals: [ق, ر, ء], source: ryding 2005}
+- id: lexeme:√قول
+  gloss: {en: 'saying'}
+  form: {radicals: [ق, و, ل], source: ryding 2005}
+- id: lexeme:√قوم
+  gloss: {en: 'standing, rising'}
+  form: {radicals: [ق, و, م], source: ryding 2005}
+- id: lexeme:√كبر
+  gloss: {en: 'being big, greatness'}
+  form: {radicals: [ك, ب, ر], source: ryding 2005}
+- id: lexeme:√كتب
+  gloss: {en: 'writing'}
+  form: {radicals: [ك, ت, ب], source: ryding 2005}
+- id: lexeme:√كسر
+  gloss: {en: 'breaking'}
+  form: {radicals: [ك, س, ر], source: ryding 2005}
+- id: lexeme:√لقي
+  gloss: {en: 'meeting'}
+  form: {radicals: [ل, ق, ي], source: ryding 2005}
+- id: lexeme:√مدد
+  gloss: {en: 'stretching, extending'}
+  form: {radicals: [م, د, د], source: ryding 2005}
+- id: lexeme:√مشي
+  gloss: {en: 'walking'}
+  form: {radicals: [م, ش, ي], source: ryding 2005}
+- id: lexeme:√نسي
+  gloss: {en: 'forgetting'}
+  form: {radicals: [ن, س, ي], source: ryding 2005}
+- id: lexeme:√نوم
+  gloss: {en: 'sleep'}
+  form: {radicals: [ن, و, م], source: ryding 2005}
+- id: lexeme:√وجد
+  gloss: {en: 'finding'}
+  form: {radicals: [و, ج, د], source: ryding 2005}
+- id: lexeme:√وصل
+  gloss: {en: 'joining, reaching'}
+  form: {radicals: [و, ص, ل], source: ryding 2005}

@@ -10,6 +10,7 @@
     "codegen": {
       "inputs": [
         "$TURBO_ROOT$/schemas/**",
+        "$TURBO_ROOT$/packages/katantra/schemas/**",
         "$TURBO_ROOT$/profiles/schemes/**",
         "scripts/**",
         "src/**/*.module.css",
@@ -53,7 +54,7 @@
         "$TURBO_ROOT$/conformance/**",
         "$TURBO_ROOT$/eslint.config.js",
         "$TURBO_ROOT$/stylelint.config.js",
-        "$TURBO_ROOT$/lexicons/**",
+        "$TURBO_ROOT$/packages/katantra/**",
         "$TURBO_ROOT$/pipeline/src/**"
       ],
       "dependsOn": [
@@ -78,7 +79,7 @@
         "$TURBO_DEFAULT$",
         "$TURBO_ROOT$/profiles/**",
         "$TURBO_ROOT$/courses/**",
-        "$TURBO_ROOT$/lexicons/**",
+        "$TURBO_ROOT$/packages/katantra/**",
         "$TURBO_ROOT$/schemas/**",
         "$TURBO_ROOT$/pipeline/src/**"
       ],
@@ -132,7 +133,6 @@
         "$TURBO_ROOT$/packages/katantra/**",
         "$TURBO_ROOT$/packages/core-cli/src/**",
         "$TURBO_ROOT$/packages/i18n/src/**",
-        "$TURBO_ROOT$/lexicons/**",
         "$TURBO_ROOT$/pipeline/src/**"
       ],
       "env": [
@@ -164,7 +164,6 @@
         "$TURBO_ROOT$/packages/katantra/**",
         "$TURBO_ROOT$/packages/i18n/src/generated/**",
         "$TURBO_ROOT$/courses/**",
-        "$TURBO_ROOT$/lexicons/**",
         "$TURBO_ROOT$/profiles/**",
         "$TURBO_ROOT$/schemas/**",
         "$TURBO_ROOT$/pipeline/src/**"

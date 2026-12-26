@@ -9,7 +9,7 @@
 
 ## What counts as closed
 
-`lexicons/hbo/language.yaml`'s `closed` (read by the compiler's `Language.is_closed`):
+`packages/katantra/languages/hbo/language.yaml`'s `closed` (read by the compiler's `Language.is_closed`):
 
 - every lexeme of the parts of speech ADP, AUX, CCONJ, DET, NUM, PART, PRON and SCONJ (the suffixed pronouns are
   PRON);

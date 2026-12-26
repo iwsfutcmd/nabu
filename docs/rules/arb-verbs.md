@@ -1,6 +1,6 @@
 # arb verbs: every cell (generated)
 
-Written by packages/core/scripts/arb-verbs.ts from lexicons/arb and profiles/arb-Arab.standard.yaml: never by hand. Each cell is the verb merged
+Written by packages/core/scripts/arb-verbs.ts from packages/katantra/languages/arb and profiles/arb-Arab.standard.yaml: never by hand. Each cell is the verb merged
 with its affix lexemes (ADR 0158), vocalized, then as written. Every form is REVIEW (docs/rules/arb.md).
 
 ## akala (I): eat

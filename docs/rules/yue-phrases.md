@@ -1,5 +1,5 @@
 # yue classifiers: government by lexeme (generated)
-Written by packages/core/scripts/yue-phrases.ts from lexicons/yue and profiles/yue-Hant-HK.standard.yaml and
+Written by packages/core/scripts/yue-phrases.ts from packages/katantra/languages/yue and profiles/yue-Hant-HK.standard.yaml and
 yue-Latn.jyutping.yaml: never by hand. Merging across words: each phrase is its words joined by their relations (a
 token's `head` and `rel`). One merge: a word merges onto its head's phrase as a lexeme merges onto its word, by its part
 of speech's `on` in language.yaml's `phrase`. Cantonese agrees in nothing, but a noun selects its classifier or measure

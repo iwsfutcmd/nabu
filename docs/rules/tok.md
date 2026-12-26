@@ -4,7 +4,7 @@ Toki Pona does not inflect (language.yaml `dimensions: {}`): no word changes its
 feature value. So tok gets stage 1 of docs/rules-design.md and the token check, and no realisation rules.
 
 - **Forms.** Every lexeme (126) has a `form`: the word as sitelen Lasina spells it, a name with its capital
-  (`Kanata`, `Sonja`). The notation (lexicons/tok/language.yaml) has sets and no vowel signs: Toki Pona's vowels
+  (`Kanata`, `Sonja`). The notation (packages/katantra/languages/tok/language.yaml) has sets and no vowel signs: Toki Pona's vowels
   are letters, and a notation's vowel signs are marks (apc's harakat), so the schema no longer requires them.
 - **Spelling.** tok-Latn/standard states `spell: {from: lexical, rules: []}`: the form as it is (the schema now
   allows a statement with no rules). tok-Qaap/sitelen-pona states none. A logograph writes a word, not a sound or a

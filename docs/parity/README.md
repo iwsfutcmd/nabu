@@ -17,7 +17,7 @@ or, for a given issue:
 2. The epic, #30: what R, P, C, G and T mean, and the rules for every issue.
 3. Your issue and its parent (the course's "reach chg's architecture" issue). Read the comments too: an earlier
    agent may have left notes.
-4. The ADRs it names. chg is the model for everything: `lexicons/chg/language.yaml`, `docs/rules/chg.md`,
+4. The ADRs it names. chg is the model for everything: `packages/katantra/languages/chg/language.yaml`, `docs/rules/chg.md`,
    `docs/rules/chg-phrases.md`, `courses/chg/course.yaml`.
 5. The course's notes in the reference library (`cd pipeline && uv run nabu refs find …`; `nabu/notes/<course>/`):
    its generator and what earlier sessions learned. The library is private: never copy its text into the repo,

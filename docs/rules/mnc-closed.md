@@ -8,7 +8,7 @@
 
 ## What counts as closed
 
-`lexicons/mnc/language.yaml`'s `closed` (read by the compiler's `Language.is_closed`):
+`packages/katantra/languages/mnc/language.yaml`'s `closed` (read by the compiler's `Language.is_closed`):
 
 - every lexeme of the parts of speech ADP, AUX, CCONJ, DET, NUM, PART, PRON and SCONJ: the pronouns, which write
   their cases as one word with them (mini, mimbe, minde, minci: Gorelova pp. 214-217), the demonstratives, the case

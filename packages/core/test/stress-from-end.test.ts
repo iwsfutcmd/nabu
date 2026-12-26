@@ -13,7 +13,7 @@ const ROOT = resolve(import.meta.dirname, "../../..");
 const read = (path: string): unknown => parse(readFileSync(resolve(ROOT, path), "utf8")) as unknown;
 
 describe("stressFromEnd", () => {
-  const made = compileLanguage(read("lexicons/hbo/language.yaml") as LanguageDeclaration, read("lexicons/hbo/lexemes.yaml") as Lexicon);
+  const made = compileLanguage(read("packages/katantra/languages/hbo/language.yaml") as LanguageDeclaration, read("packages/katantra/languages/hbo/lexemes.yaml") as Lexicon);
   if (!made.ok) throw new Error(made.error.join("; "));
   const hbo = made.value;
   const OLE = "\u05AB";

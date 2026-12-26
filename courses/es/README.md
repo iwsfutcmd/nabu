@@ -50,9 +50,9 @@ Further back: Daniel's great-grandfather cut cane at a *central* in Matanzas (u2
 - **Course:** `id: es`, target `es-Latn-CU`, one orthography `es-Latn/standard`, support `en`.
 - **Unit files:** `units/uNN-<slug>.yaml`, unit ids `uNN`, node ids `es.uNN.<slug>`, sentence ids
   `s.uNN.<n>`, story ids `es.story.uNN` on a story node `es.uNN.story`, the last node of the unit.
-- **Lexicon:** the course's words are lexemes in `lexicons/es/lexemes.yaml` (`lexicon: es` in
+- **Lexicon:** the course's words are lexemes in `packages/katantra/languages/es/lexemes.yaml` (`lexicon: es` in
   `course.yaml`), one flat list sorted by id that names no unit; the language's features,
-  defaults, labels and registers are in `lexicons/es/language.yaml`.
+  defaults, labels and registers are in `packages/katantra/languages/es/language.yaml`.
 - **Lexemes.**
   - An entry has an `id`, its UD `pos`, its `gloss` and its spelling (`spelled`, the first shown):
 
@@ -185,7 +185,7 @@ Further back: Daniel's great-grandfather cut cane at a *central* in Matanzas (u2
   space, `#`, brackets or braces, and any accept set that starts with `[`. Use `|-` blocks for
   multi-line accept sets.
 - **Tokens:** every word of `text`, in order, exactly as written (capitals, accents); punctuation
-  is not a token. Each names a `lexeme` that `lexicons/es/lexemes.yaml` has and a node up to this
+  is not a token. Each names a `lexeme` that `packages/katantra/languages/es/lexemes.yaml` has and a node up to this
   one introduces (`curriculum.unknown`, `curriculum.introduced-late`), with its `feats` on every
   verb and noun and on each adjective, determiner and pronoun that agrees (on a multi-word
   lexeme's tokens, only where it inflects).

@@ -15,8 +15,9 @@ from nabu.compiler import compile_course, load_profiles
 from nabu.forms import Site
 from nabu.lexicon import load_language
 from nabu.paradigms import Refused, cell_key, cells_of, in_script, token_cell, written_affixes
+from nabu.paths import LANGUAGES
 
-from .conftest import FIXTURES, ROOT, CoreCli
+from .conftest import FIXTURES, CoreCli
 
 PROFILES = load_profiles()
 ANALYZERS = analyzers_by_tool()
@@ -168,8 +169,8 @@ def test_a_token_s_affix_lexemes_give_its_cell() -> None:
     I, with the finite form the past brings; a predicate's -man brings its person to the noun
     (uydaman), which no NOUN cell keeps (a noun's dimensions hold no Person, and no lexeme brings
     its Number alone); apc's shereb + perf-3fs is the she-past."""
-    uz, _ = load_language(ROOT / "lexicons", "uz")
-    apc, _ = load_language(ROOT / "lexicons", "apc")
+    uz, _ = load_language(LANGUAGES, "uz")
+    apc, _ = load_language(LANGUAGES, "apc")
     assert uz is not None and apc is not None
     affixes = written_affixes(uz)
     assert affixes["VERB"]["lexeme:past"] == {"Tense": "Past", "VerbForm": "Fin"}
@@ -210,7 +211,7 @@ def test_an_unmarked_value_is_taught() -> None:
     """A cell is listed only where each of its values is taught. A language's `unmarked` values (es
     Mood Ind), used from the start and never introduced as a part, count as taught: without them
     a course that introduces only the marked moods (Sub, Imp) lists no indicative cell."""
-    apc, _ = load_language(ROOT / "lexicons", "apc")
+    apc, _ = load_language(LANGUAGES, "apc")
     assert apc is not None
     present = {"Aspect": "Imp", "Mood": "Ind", "Person": "1", "Number": "Sing"}
     site = Site(

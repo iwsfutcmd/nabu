@@ -1,1 +1,0 @@
-@../../courses/tok/CLAUDE.md

@@ -1,5 +1,5 @@
 /**
- * Chaghatay subjects and what they mark (merging across words: lexicons/chg's `phrase`, one merge, ADR 0158 carried to
+ * Chaghatay subjects and what they mark (merging across words: packages/katantra/languages/chg's `phrase`, one merge, ADR 0158 carried to
  * phrases): a subject marks its person and number on its head (`marks`, head-marking agreement), a finite verb's
  * person ending or a predicate's copula, each found by `mergeFor` in place of the one the head was given. Writes the
  * tables a reviewer reads, docs/rules/chg-phrases.md, and the vectors that pin them, conformance/realise-chg-phrases.json.
@@ -13,8 +13,8 @@ import { parse } from "yaml";
 import { compileLanguage, compileSpeller, findHeads, phraseVariants, putsAt, realisePhrase, spell, swapsAt, type PhraseRealisedWord, type PhraseWord } from "../src/lexicon/index.ts";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
-const declared = parse(readFileSync(`${ROOT}/lexicons/chg/language.yaml`, "utf8")) as LanguageDeclaration;
-const lexicon = parse(readFileSync(`${ROOT}/lexicons/chg/lexemes.yaml`, "utf8")) as Lexicon;
+const declared = parse(readFileSync(`${ROOT}/packages/katantra/languages/chg/language.yaml`, "utf8")) as LanguageDeclaration;
+const lexicon = parse(readFileSync(`${ROOT}/packages/katantra/languages/chg/lexemes.yaml`, "utf8")) as Lexicon;
 const arabic = parse(readFileSync(`${ROOT}/profiles/chg-Arab.standard.yaml`, "utf8")) as OrthographyProfile;
 const latin = parse(readFileSync(`${ROOT}/profiles/chg-Latn.schluessel.yaml`, "utf8")) as OrthographyProfile;
 const lang = compileLanguage(declared, lexicon);
@@ -96,7 +96,7 @@ const HEADS = [
 ] as const;
 
 let out = `# chg subjects: agreement across words (generated)
-Written by packages/core/scripts/chg-phrases.ts from lexicons/chg and profiles/chg-Arab.standard.yaml and
+Written by packages/core/scripts/chg-phrases.ts from packages/katantra/languages/chg and profiles/chg-Arab.standard.yaml and
 chg-Latn.schluessel.yaml: never by hand. Merging across words: each phrase is its words joined by their relations (a
 token's \`head\` and \`rel\`). One merge: a word merges onto its head's phrase as a lexeme merges onto its word, by its part
 of speech's \`on\` in language.yaml's \`phrase\`. A subject (\`nsubj\`) stands before its head and has its person and number

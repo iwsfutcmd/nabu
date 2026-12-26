@@ -24,7 +24,7 @@ const ordersOf = (ids: readonly string[]): readonly (readonly string[])[] => {
 };
 
 it("puts every uz token's lexemes, picked in any order, back as the token writes them", () => {
-  const uz = compileLanguage(read("lexicons/uz/language.yaml") as never, read("lexicons/uz/lexemes.yaml") as never);
+  const uz = compileLanguage(read("packages/katantra/languages/uz/language.yaml") as never, read("packages/katantra/languages/uz/lexemes.yaml") as never);
   if (!uz.ok) throw new Error(String(uz.error));
   const tokens = new Map<string, readonly WrittenLexeme[]>();
   const visit = (node: unknown): void => {

@@ -8,7 +8,7 @@
 
 ## What counts as closed
 
-`lexicons/mr/language.yaml`'s `closed` (read by the compiler's `Language.is_closed`):
+`packages/katantra/languages/mr/language.yaml`'s `closed` (read by the compiler's `Language.is_closed`):
 
 - every lexeme of the parts of speech ADP, AUX, CCONJ, DET, NUM, PART, PRON and SCONJ: the personal pronouns and
   the demonstratives (which list their case forms: मला, त्याला, तिला), the possessives (माझा, तुझा, आमचा, आपला,

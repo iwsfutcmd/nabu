@@ -91,7 +91,7 @@ _LINTS = [
         "error",
         1,
         "A feature value, a class, a variety or a register is named that the language does not "
-        "declare (lexicons/<lang>/language.yaml).",
+        "declare (packages/katantra/languages/<lang>/language.yaml).",
     ),
     Lint(
         "course.situation",

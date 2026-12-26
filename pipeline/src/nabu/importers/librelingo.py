@@ -7,7 +7,7 @@ used.
 
 Output is Nabu course source in draft status, kept in one file: course.yaml with its units and
 its own lexicon and language declaration (`own`), since an imported course's words are not yet
-any language's lexicon (lexicons/<lang>/). Each phrase becomes a sentence with whitespace tokens;
+any language's lexicon (languages/<lang>/). Each phrase becomes a sentence with whitespace tokens;
 new words become lexemes, introduced by one lesson node per skill. LibreLingo gives no part of
 speech, so each lexeme is drafted as X for a person to settle (REVIEW), and the language declares
 nothing but itself. Readings cannot be recovered and are left for the compiler's

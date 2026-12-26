@@ -2,9 +2,9 @@
  * A course's lexicon laid out for browsing (the Data page's Lexicon and Language views, debug mode):
  * every lexeme of the lexicon, free and bound alike (a stem, a clitic, an affix, a morpheme no
  * orthography writes), each with everything stored on it, in three parts: its entry as the lexicon
- * file has it (lexicons/<lang>/lexemes.yaml, where the app has the file beside it), what the bundle
+ * file has it (packages/katantra/languages/<lang>/lexemes.yaml, where the app has the file beside it), what the bundle
  * carries of it (`BundleLexeme`), and what the course does with it. And the language file
- * (lexicons/<lang>/language.yaml), whose defaults a lexeme's features cannot be read without.
+ * (packages/katantra/languages/<lang>/language.yaml), whose defaults a lexeme's features cannot be read without.
  *
  * Each record is a small tree (`DataNode`) the page renders without knowing a field: every key a
  * record has comes out, known or not. The known ones are read by name for what their strings are
@@ -96,8 +96,9 @@ export interface LexemeRow {
  * - `course`: `taught` (a node introduces it), `untaught` (in the bundle, introduced by none), or
  *   `file` (only the lexicon's file has it).
  * - `feature`: the feature values it has of itself or realises (Gender=Fem, Tense=Past).
- * - `has`, `lacks`: the keys its entry stores (forms, allomorphs, notes, image): the lexicon file's
- *   entry where the file is at hand, the bundle lexeme's otherwise.
+ * - `has`, `lacks`: the keys its entry stores (forms, allomorphs, notes): the lexicon file's entry
+ *   where the file is at hand, the bundle lexeme's otherwise; and `image`, which is Nabu's and so
+ *   the bundle's alone (ADR 0192).
  */
 export type LexiconFacet = "pos" | "class" | "kind" | "course" | "dimension" | "feature" | "has" | "lacks";
 
@@ -612,7 +613,8 @@ export const lexiconData = (course: CourseView, source?: LexiconSource, aliases?
     };
     const pos = lexeme === undefined ? entry?.["pos"] : lexeme.pos;
     const realises = lexeme === undefined ? isObject(entry?.["realises"]) : lexeme.realises !== undefined;
-    const stored = Object.keys((source === undefined ? lexeme : entry) ?? {}).filter((key) => key !== "id");
+    const stored = Object.keys((source === undefined ? lexeme : entry) ?? {}).filter((key) => key !== "id" && key !== "image");
+    if (lexeme?.image !== undefined) stored.push("image");
     const facets: LexemeFacets = {
       pos: typeof pos === "string" ? [pos] : realises ? ["realises"] : [],
       class: classesOf(entry, lexeme),

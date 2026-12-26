@@ -29,8 +29,8 @@ const ROOT = resolve(import.meta.dirname, "../../..");
 const yaml = (path: string): unknown => parse(readFileSync(join(ROOT, path), "utf8")) as unknown;
 const sourceOf = (lang: string, orthographies: readonly string[]): LexiconSource =>
   ({
-    lexemes: yaml(`lexicons/${lang}/lexemes.yaml`),
-    language: yaml(`lexicons/${lang}/language.yaml`),
+    lexemes: yaml(`packages/katantra/languages/${lang}/lexemes.yaml`),
+    language: yaml(`packages/katantra/languages/${lang}/language.yaml`),
     profiles: Object.fromEntries(orthographies.map((o) => [o, yaml(`profiles/${o.replace("/", ".")}.yaml`)])),
   }) as LexiconSource;
 

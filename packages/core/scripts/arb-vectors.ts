@@ -21,10 +21,10 @@ import {
 
 const ROOT = resolve(import.meta.dirname, "../../..");
 const declared = parse(
-  readFileSync(`${ROOT}/lexicons/arb/language.yaml`, "utf8"),
+  readFileSync(`${ROOT}/packages/katantra/languages/arb/language.yaml`, "utf8"),
 ) as LanguageDeclaration;
 const lexicon = parse(
-  readFileSync(`${ROOT}/lexicons/arb/lexemes.yaml`, "utf8"),
+  readFileSync(`${ROOT}/packages/katantra/languages/arb/lexemes.yaml`, "utf8"),
 ) as Lexicon;
 const profile = parse(
   readFileSync(`${ROOT}/profiles/arb-Arab.standard.yaml`, "utf8"),
@@ -358,7 +358,7 @@ for (const [name, ids] of Object.entries(REFUSED)) {
 }
 writeFileSync(
   `${ROOT}/conformance/realise-arb.json`,
-  `${JSON.stringify({ $comment: "Modern Standard Arabic in the merge model (ADR 0158; docs/rules/arb.md): lexicons/arb merged with its affix lexemes, one vector per verb class and cell the owner can check (every cell of kataba; the weak classes where their rules fire). Every form is REVIEW.", vectors: realise }, null, 1)}\n`,
+  `${JSON.stringify({ $comment: "Modern Standard Arabic in the merge model (ADR 0158; docs/rules/arb.md): packages/katantra/languages/arb merged with its affix lexemes, one vector per verb class and cell the owner can check (every cell of kataba; the weak classes where their rules fire). Every form is REVIEW.", vectors: realise }, null, 1)}\n`,
 );
 writeFileSync(
   `${ROOT}/conformance/spell-arb.json`,

@@ -1,5 +1,5 @@
 /**
- * The Leipzig line (ADR 0164): a bound lexeme's gloss label from the shared table (lexicons/gloss-labels.yaml), a
+ * The Leipzig line (ADR 0164): a bound lexeme's gloss label from the shared table (packages/katantra/languages/gloss-labels.yaml), a
  * language's overrides and its own label (`glossLabel`); a realised word parted as its orthography spells it
  * (`segmentSpelling`, the realiser's `morphs`); and the line a tapped word shows (`leipzigLine`) from a bundle.
  */
@@ -14,8 +14,8 @@ import { loadCourse } from "./learner-fixtures.ts";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
 const read = <T>(path: string): T => parse(readFileSync(join(ROOT, path), "utf8")) as T;
-const table = read<GlossLabels>("lexicons/gloss-labels.yaml");
-const grc = read<LanguageDeclaration>("lexicons/grc/language.yaml");
+const table = read<GlossLabels>("packages/katantra/languages/gloss-labels.yaml");
+const grc = read<LanguageDeclaration>("packages/katantra/languages/grc/language.yaml");
 
 const label = (lexeme: Parameters<typeof glossLabel>[1], overrides?: Parameters<typeof glossLabel>[2]): string | undefined => {
   const made = glossLabel(table, lexeme, overrides);
@@ -102,7 +102,7 @@ describe("glossLabel (ADR 0164)", () => {
 
 describe("segmentSpelling (ADR 0164)", () => {
   const speller = (lang: string, profile: string, layer?: string): Speller => {
-    const notation = read<LanguageDeclaration>(`lexicons/${lang}/language.yaml`).notation;
+    const notation = read<LanguageDeclaration>(`packages/katantra/languages/${lang}/language.yaml`).notation;
     if (notation === undefined) throw new Error(`${lang} declares no notation`);
     const made = compileSpeller(read<OrthographyProfile>(`profiles/${profile}.yaml`), notation, layer);
     if (!made.ok) throw new Error(made.error.join("; "));

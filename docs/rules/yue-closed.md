@@ -7,7 +7,7 @@
 
 ## What counts as closed
 
-`lexicons/yue/language.yaml`'s `closed` (read by the compiler's `Language.is_closed`):
+`packages/katantra/languages/yue/language.yaml`'s `closed` (read by the compiler's `Language.is_closed`):
 
 - every lexeme of the parts of speech ADP, AUX, CCONJ, DET, NUM, PART, PRON and SCONJ, and the bound plural -哋;
 - what M&Y treat as closed sets beside them: the classifiers (6.1.4, pp. 113–125: 個 隻 本 杯 張 件 條 對 碗 架 間 位,

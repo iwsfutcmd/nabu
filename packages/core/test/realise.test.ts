@@ -174,7 +174,7 @@ describe("a stem that is a gap (none, #445)", () => {
 
 describe("apc's rules", () => {
   it("compile, with the notation and every pattern", () => {
-    const declared = parse(readFileSync(resolve(ROOT, "lexicons/apc/language.yaml"), "utf8")) as LanguageDeclaration;
+    const declared = parse(readFileSync(resolve(ROOT, "packages/katantra/languages/apc/language.yaml"), "utf8")) as LanguageDeclaration;
     const made = compileLanguage(declared, { ...LEXICON, language: "apc", lexemes: [] });
     expect(made.ok ? [] : made.error).toEqual([]);
   });
@@ -182,8 +182,8 @@ describe("apc's rules", () => {
 
 describe("merging lexemes (ADR 0158): a stem chosen by the lexeme that joins", () => {
   const read = (path: string): unknown => parse(readFileSync(resolve(ROOT, path), "utf8")) as unknown;
-  const declared = read("lexicons/apc/language.yaml") as LanguageDeclaration;
-  const lexicon = read("lexicons/apc/lexemes.yaml") as Lexicon;
+  const declared = read("packages/katantra/languages/apc/language.yaml") as LanguageDeclaration;
+  const lexicon = read("packages/katantra/languages/apc/lexemes.yaml") as Lexicon;
   const rules = compileLanguage(declared, lexicon);
   // apc's perfect as lexemes: the perfect (a zero morpheme that takes the perfect stem) and its 1sg and
   // 3fs endings, the 1sg taking the short stem where the verb has one, as rule:apc-perfect's branches do.

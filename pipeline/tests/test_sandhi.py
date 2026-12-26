@@ -13,9 +13,9 @@ from .conftest import ROOT, CoreCli
 
 PROFILES = load_profiles()
 GRC = PROFILES["grc-Grek/polytonic"]
-NOTATION = yamlio.load((ROOT / "lexicons/grc/language.yaml").read_text(encoding="utf-8"))[
-    "notation"
-]
+NOTATION = yamlio.load(
+    (ROOT / "packages/katantra/languages/grc/language.yaml").read_text(encoding="utf-8")
+)["notation"]
 
 
 def written(cli: CoreCli, words: list[tuple[str, bool]]) -> list[sandhi.Written | None]:

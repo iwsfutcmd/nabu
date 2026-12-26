@@ -14,7 +14,7 @@ comments and formatting stay:
   the change touches only plain text (`(Hello|Hi), Maryam!` keeps its alternatives); otherwise
   the line is replaced and the variants it accepted are flagged. A story line's, replaced.
 - **Words** (ADR 0057): a lexeme's first spelling in an orthography (what word exercises show)
-  and its gloss, in its language's lexicon (lexicons/<lang>/lexemes.yaml, or a one-file course's
+  and its gloss, in its language's lexicon (languages/<lang>/lexemes.yaml, or a one-file course's
   `own` lexicon). The item is the lexeme's id; an older correction names the id the word had
   before the lexical model, which the course's aliases.yaml turns into the lexeme's. Sentences
   and stories that write the word are listed to check, not changed. A word's reading comes from

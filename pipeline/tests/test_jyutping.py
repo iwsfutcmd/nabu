@@ -15,6 +15,7 @@ import pytest
 
 from nabu import jyutping
 from nabu.compiler import compile_course
+from nabu.paths import LANGUAGES
 
 from .conftest import ROOT, CoreCli
 from .test_courses import build, sentences
@@ -122,7 +123,7 @@ def test_the_course_is_up_to_date() -> None:
     """`nabu jyutping ../courses/yue --check`: every unit and the lexicon as the characters
     write them."""
     files = jyutping.rewrite_course(ROOT / "courses" / "yue")
-    assert ROOT / "lexicons" / "yue" / "lexemes.yaml" in [f.path for f in files]
+    assert LANGUAGES / "yue" / "lexemes.yaml" in [f.path for f in files]
     for f in files:
         assert f.new == f.old, f"run `nabu jyutping`: {f.path}"
 
@@ -160,7 +161,7 @@ def test_a_lexicon_spelling_is_written_as_the_tokens_of_its_lexeme_read_it() -> 
 
 
 def test_a_lexical_form_is_written_beside_the_spelling_where_the_language_has_a_notation() -> None:
-    """With `forms` (lexicons/yue/language.yaml declares a notation): each entry's and allomorph's
+    """With `forms` (languages/yue/language.yaml declares a notation): each entry's and allomorph's
     form, each character followed by its syllable, from the reading of its Jyutping spelling;
     added before `spelled`, mended where it says otherwise, left where it is right. Without:
     none."""
@@ -216,9 +217,8 @@ def intro(tmp_path: Path) -> Path:
     assert n == 1
     head, _, _ = data.partition("\naudio:")
     path.write_text(head + "\nunits: [units/intro.yaml]\n", encoding="utf-8")
-    (tmp_path / "images").symlink_to(ROOT / "courses" / "images")
     # The language's lexicon, read where the compiler looks for it: beside the course.
-    (tmp_path / "lexicons").symlink_to(ROOT / "lexicons")
+    (tmp_path / "lexicons").symlink_to(LANGUAGES)
     return course
 
 

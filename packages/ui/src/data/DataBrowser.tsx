@@ -71,7 +71,7 @@ export interface DataBrowserProps {
   /** Told the view and the lexeme opened last, as they change: the page keeps them in its address. */
   readonly onNavigate?: ((view: DataView, opened: string | undefined) => void) | undefined;
   /**
-   * The lexicon's own files (lexicons/<lang>/lexemes.yaml, language.yaml), or how to fetch them:
+   * The lexicon's own files (packages/katantra/languages/<lang>/lexemes.yaml, language.yaml), or how to fetch them:
    * asked for only once the Lexicon or Language view is shown. null: they are not beside the app.
    */
   readonly lexicon?: LexiconSource | null | (() => Promise<LexiconSource | null>) | undefined;

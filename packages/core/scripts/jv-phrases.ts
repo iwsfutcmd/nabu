@@ -1,5 +1,5 @@
 /**
- * Javanese subjects and the honour their heads mark (merging across words: lexicons/jv's `phrase`, one merge, ADR 0158
+ * Javanese subjects and the honour their heads mark (merging across words: packages/katantra/languages/jv's `phrase`, one merge, ADR 0158
  * carried to phrases; ADR 0174, answer 6): a subject pronoun stands before its verb or adjective, which takes its
  * counterpart with Polite=Elev where the subject is honoured (`marksOnly`: the head's base swapped by `concept`), and
  * gives one up where it is not. Writes the tables a reviewer reads, docs/rules/jv-phrases.md, and the vectors that pin
@@ -14,8 +14,8 @@ import { parse } from "yaml";
 import { compileLanguage, compileSpeller, findHeads, phraseVariants, realisePhrase, spell, type PhraseRealisedWord, type PhraseWord } from "../src/lexicon/index.ts";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
-const declared = parse(readFileSync(`${ROOT}/lexicons/jv/language.yaml`, "utf8")) as LanguageDeclaration;
-const lexicon = parse(readFileSync(`${ROOT}/lexicons/jv/lexemes.yaml`, "utf8")) as Lexicon;
+const declared = parse(readFileSync(`${ROOT}/packages/katantra/languages/jv/language.yaml`, "utf8")) as LanguageDeclaration;
+const lexicon = parse(readFileSync(`${ROOT}/packages/katantra/languages/jv/lexemes.yaml`, "utf8")) as Lexicon;
 const latinProfile = parse(readFileSync(`${ROOT}/profiles/jv-Latn.pujl.yaml`, "utf8")) as OrthographyProfile;
 const javaneseProfile = parse(readFileSync(`${ROOT}/profiles/jv-Java.simplified.yaml`, "utf8")) as OrthographyProfile;
 const lang = compileLanguage(declared, lexicon);
@@ -97,7 +97,7 @@ const HEADS = [
 ] as const;
 
 let out = `# jv subjects and the honour their heads mark (generated)
-Written by packages/core/scripts/jv-phrases.ts from lexicons/jv and profiles/jv-Latn.pujl.yaml and
+Written by packages/core/scripts/jv-phrases.ts from packages/katantra/languages/jv and profiles/jv-Latn.pujl.yaml and
 jv-Java.simplified.yaml: never by hand. Merging across words: each phrase is its words joined by their relations (a
 token's \`head\` and \`rel\`). One merge: a word merges onto its head's phrase as a lexeme merges onto its word, by its part
 of speech's \`on\` in language.yaml's \`phrase\`. A subject pronoun (\`nsubj\`) stands before its verb or adjective and has

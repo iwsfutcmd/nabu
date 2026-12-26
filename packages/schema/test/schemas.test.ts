@@ -1,22 +1,22 @@
 import { readdirSync, readFileSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { basename, join, resolve } from "node:path";
 import { Ajv2020 } from "ajv/dist/2020.js";
 import { describe, expect, it } from "vitest";
 import { parse } from "yaml";
-import { bundle, readSchemas, SCHEMAS_DIR } from "../scripts/bundle.ts";
+import { allSchemas, bundle, KATANTRA_BASE, readKatantraSchemas, readSchemas, SCHEMAS_DIR } from "../scripts/bundle.ts";
 import { makeReadonly } from "../scripts/readonly.ts";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
 const PROFILES_DIR = join(ROOT, "profiles");
 const EXAMPLES_DIR = join(SCHEMAS_DIR, "examples");
 const COURSES_DIR = join(ROOT, "courses");
-const LEXICONS_DIR = join(ROOT, "lexicons");
+const LANGUAGES_DIR = join(ROOT, "packages/katantra/languages");
 
 const makeAjv = (): Ajv2020 => {
   const ajv = new Ajv2020({ strict: true, allErrors: true });
   // Annotation keyword read by json-schema-to-typescript; meaningless to validators.
   ajv.addKeyword({ keyword: "tsType", schemaType: "string" });
-  for (const { schema } of readSchemas()) ajv.addSchema(schema);
+  for (const { schema } of [...readSchemas(), ...readKatantraSchemas()]) ajv.addSchema(schema);
   return ajv;
 };
 
@@ -38,7 +38,7 @@ describe("schemas", () => {
   });
 
   it("bundle into one namespace", () => {
-    const b = bundle(readSchemas()) as { $defs: Record<string, unknown> };
+    const b = bundle(allSchemas()) as { $defs: Record<string, unknown> };
     expect(Object.keys(b.$defs)).toEqual(expect.arrayContaining(["TaggedText", "Token", "RubySegment", "OrthographyProfile", "LangTag"]));
     // The bundle is self-contained: no cross-file refs survive.
     expect(JSON.stringify(b)).not.toMatch(/"\$ref":"[^#]/);
@@ -109,24 +109,24 @@ describe("fixture courses in /courses", () => {
   }
 });
 
-describe("lexicons in /lexicons", () => {
+describe("languages in packages/katantra", () => {
   const ajv = makeAjv();
-  const lexicon = ajv.getSchema(ID("lexicon.schema.json"))!;
-  const language = ajv.getSchema(ID("language.schema.json"))!;
-  const languages = readdirSync(LEXICONS_DIR, { withFileTypes: true })
+  const lexicon = ajv.getSchema(`${KATANTRA_BASE}lexicon.schema.json`)!;
+  const language = ajv.getSchema(`${KATANTRA_BASE}language.schema.json`)!;
+  const languages = readdirSync(LANGUAGES_DIR, { withFileTypes: true })
     .filter((d) => d.isDirectory())
     .map((d) => d.name)
     .sort();
   it("exist", () => expect(languages).toEqual(expect.arrayContaining(["apc", "es", "yue"])));
   it("gloss-labels.yaml is a valid table of gloss labels (ADR 0164)", () => {
-    const table = ajv.getSchema(ID("gloss-labels.schema.json"))!;
-    const ok = table(load(join(LEXICONS_DIR, "gloss-labels.yaml")));
+    const table = ajv.getSchema(`${KATANTRA_BASE}gloss-labels.schema.json`)!;
+    const ok = table(load(join(LANGUAGES_DIR, "gloss-labels.yaml")));
     expect(table.errors ?? []).toEqual([]);
     expect(ok).toBe(true);
   });
   for (const name of languages) {
     it(`${name}/lexemes.yaml is a valid lexicon, sorted by id`, () => {
-      const data = load(join(LEXICONS_DIR, name, "lexemes.yaml")) as { readonly language: string; readonly lexemes: readonly { readonly id: string }[] };
+      const data = load(join(LANGUAGES_DIR, name, "lexemes.yaml")) as { readonly language: string; readonly lexemes: readonly { readonly id: string }[] };
       const ok = lexicon(data);
       expect(lexicon.errors ?? []).toEqual([]);
       expect(ok).toBe(true);
@@ -136,7 +136,7 @@ describe("lexicons in /lexicons", () => {
       expect(new Set(ids).size).toBe(ids.length);
     });
     it(`${name}/language.yaml is a valid declaration`, () => {
-      const data = load(join(LEXICONS_DIR, name, "language.yaml")) as { readonly id: string };
+      const data = load(join(LANGUAGES_DIR, name, "language.yaml")) as { readonly id: string };
       const ok = language(data);
       expect(language.errors ?? []).toEqual([]);
       expect(ok).toBe(true);
@@ -146,7 +146,7 @@ describe("lexicons in /lexicons", () => {
 });
 
 // Each directory of examples and the schema it is checked against: a file's root, or one of its
-// definitions. Those from `language` on are the lexical model's (docs/migration-design.md): the
+// definitions. Those from `aliases` on are the lexical model's (docs/migration-design.md): the
 // sources and events of deliverable 1 (and the events before it, which `upgrade` reads), then the
 // bundle of deliverable 3.
 const EXAMPLES: readonly (readonly [string, string])[] = [
@@ -154,11 +154,9 @@ const EXAMPLES: readonly (readonly [string, string])[] = [
   ["orthography-profile", ID("orthography-profile.schema.json")],
   ["reading-scheme", ID("reading-scheme.schema.json")],
   ["message-catalog", ID("message-catalog.schema.json")],
-  ["language", ID("language.schema.json")],
-  ["lexicon", ID("lexicon.schema.json")],
+  ["lexeme-pictures", ID("lexeme-pictures.schema.json")],
   ["aliases", ID("aliases.schema.json")],
   ["composed-review", ID("composed-review.schema.json")],
-  ["gloss-labels", ID("gloss-labels.schema.json")],
   ["course", ID("course-source.schema.json")],
   ["unit", `${ID("course-source.schema.json")}#/$defs/UnitSource`],
   ["learner-event", ID("learner-event.schema.json")],
@@ -168,6 +166,25 @@ const EXAMPLES: readonly (readonly [string, string])[] = [
   ["bundle-unit", `${ID("bundle.schema.json")}#/$defs/BundleUnit`],
   ["report", `${ID("report.schema.json")}#/$defs/ReportSubmission`],
 ];
+
+describe("pictures of lexemes in /courses/images", () => {
+  const validate = makeAjv().getSchema(ID("lexeme-pictures.schema.json"))!;
+  for (const path of filesIn(join(COURSES_DIR, "images/lexemes"))) {
+    const lang = basename(path, ".yaml");
+    it(`${lang}.yaml is valid, sorted, and of lexemes the lexicon has`, () => {
+      const data = load(path) as { readonly language: string; readonly pictures: Readonly<Record<string, unknown>> };
+      const ok = validate(data);
+      expect(validate.errors ?? []).toEqual([]);
+      expect(ok).toBe(true);
+      expect(data.language).toBe(lang);
+      const ids = Object.keys(data.pictures);
+      expect(ids).toEqual([...ids].sort((a, b) => (a < b ? -1 : 1)));
+      const { lexemes } = load(join(LANGUAGES_DIR, lang, "lexemes.yaml")) as { readonly lexemes: readonly { readonly id: string }[] };
+      const known = new Set(lexemes.map((l) => l.id));
+      expect(ids.filter((id) => !known.has(id))).toEqual([]);
+    });
+  }
+});
 
 describe("examples", () => {
   const ajv = makeAjv();

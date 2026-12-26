@@ -1,5 +1,5 @@
 /**
- * Modern Standard Arabic's nouns, adjectives and names of lexicons/arb (ADR 0158) merged with their
+ * Modern Standard Arabic's nouns, adjectives and names of packages/katantra/languages/arb (ADR 0158) merged with their
  * number, gender, case and state lexemes; the pronoun suffixes on a noun, the prepositions and a verb;
  * the proclitics with the article. Spelled with arb-Arab/standard and its vocalized layer, as tables for
  * a reviewer: docs/rules/arb-nominals.md. Run from packages/core after changing the rules:
@@ -22,10 +22,10 @@ import {
 
 const ROOT = resolve(import.meta.dirname, "../../..");
 const declared = parse(
-  readFileSync(`${ROOT}/lexicons/arb/language.yaml`, "utf8"),
+  readFileSync(`${ROOT}/packages/katantra/languages/arb/language.yaml`, "utf8"),
 ) as LanguageDeclaration;
 const lexicon = parse(
-  readFileSync(`${ROOT}/lexicons/arb/lexemes.yaml`, "utf8"),
+  readFileSync(`${ROOT}/packages/katantra/languages/arb/lexemes.yaml`, "utf8"),
 ) as Lexicon;
 const profile = parse(
   readFileSync(`${ROOT}/profiles/arb-Arab.standard.yaml`, "utf8"),
@@ -68,7 +68,7 @@ const STATES = [
 ] as const;
 const CASES = ["nom", "acc", "gen"] as const;
 let out =
-  "# arb nouns, adjectives and names: every cell (generated)\n\nWritten by packages/core/scripts/arb-nominals.ts from lexicons/arb and profiles/arb-Arab.standard.yaml: never by hand. Each cell\nis the word merged with its lexemes (ADR 0158), vocalized, then as written. Every form is REVIEW (docs/rules/arb.md).\n";
+  "# arb nouns, adjectives and names: every cell (generated)\n\nWritten by packages/core/scripts/arb-nominals.ts from packages/katantra/languages/arb and profiles/arb-Arab.standard.yaml: never by hand. Each cell\nis the word merged with its lexemes (ADR 0158), vocalized, then as written. Every form is REVIEW (docs/rules/arb.md).\n";
 for (const e of entries) {
   const id = e.id.slice("lexeme:".length);
   const own = e.feats?.["Gender"];

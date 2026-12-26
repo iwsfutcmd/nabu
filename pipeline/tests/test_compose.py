@@ -24,6 +24,7 @@ from nabu.compose import (
 )
 from nabu.heads import find
 from nabu.lexicon import load_language
+from nabu.paths import LANGUAGES
 from nabu.schema.models import LexicalSwaps
 
 from .conftest import ROOT, CoreCli, compiled_course
@@ -184,7 +185,9 @@ def test_a_swap_its_verbs_frame_finds_absurd_ships_marked(core_cli: CoreCli) -> 
     composed = [c for unit in compiled.units for c in unit.composed or []]
     absurd = [c for c in composed if c.swap.absurd]
     assert absurd and all(c.swap.kind == "lexical" for c in absurd)
-    source = yamlio.load((ROOT / "lexicons/yue/lexemes.yaml").read_text(encoding="utf-8"))
+    source = yamlio.load(
+        (ROOT / "packages/katantra/languages/yue/lexemes.yaml").read_text(encoding="utf-8")
+    )
     classes = {x["id"]: x.get("semantic") for x in source["lexemes"]}
     for c in absurd:
         assert classes[str(c.swap.lexeme)], c.id
@@ -214,7 +217,9 @@ def test_a_name_and_a_noun_standing_as_one_take_each_other_s_place(core_cli: Cor
     name gives it back; and a name is only ever swapped within its class."""
     _diags, compiled = compiled_course(core_cli, "es")
     assert compiled is not None
-    source = yamlio.load((ROOT / "lexicons/es/lexemes.yaml").read_text(encoding="utf-8"))
+    source = yamlio.load(
+        (ROOT / "packages/katantra/languages/es/lexemes.yaml").read_text(encoding="utf-8")
+    )
     entries = {x["id"]: x for x in source["lexemes"]}
 
     def named(ident: object) -> bool:
@@ -261,7 +266,7 @@ def test_an_ezafe_takes_only_a_noun_the_course_writes_with_it(core_cli: CoreCli)
     units = Path(__file__).parents[2] / "courses" / "chg" / "units"
     for path in sorted(units.glob("*.yaml")):
         visit(yamlio.load(path.read_text(encoding="utf-8")))
-    lang, errors = load_language(Path(__file__).parents[2] / "lexicons", "chg")
+    lang, errors = load_language(LANGUAGES, "chg")
     assert lang is not None, errors
     phrases = {k for k, c in lang.composites.items() if "phrase" in c}
     assert "lexeme:shukr-qil" in phrases and "lexeme:dargah-haqq" in phrases

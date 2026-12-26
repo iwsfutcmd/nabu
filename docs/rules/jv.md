@@ -13,7 +13,7 @@
 
 ## Counts
 
-- 441 lexemes (lexicons/jv/lexemes.yaml): 116 nouns, 107 verbs, 40 adjectives, 34 adverbs, 20 names, 20 numerals, 16
+- 441 lexemes (packages/katantra/languages/jv/lexemes.yaml): 116 nouns, 107 verbs, 40 adjectives, 34 adverbs, 20 names, 20 numerals, 16
   pronouns, 9 auxiliaries, 9 prepositions, 8 particles, 7 determiners, 5 interjections, 4 subordinators and 4
   coordinators. 20 bound lexemes: the voices `av`, `di`, `dipun`, `dak`, `kok`, `pass.kr`, `ke`, `ka` and `in`, the
   definite `e` and `ipun`, the possessors `ku` and `mu`, the commands `imp` and `imp.pass`, the irrealis `irr`, the

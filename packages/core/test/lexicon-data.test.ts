@@ -20,7 +20,7 @@ const ROOT = resolve(import.meta.dirname, "../../..");
 /** A course's lexicon files as lexicon-source.ts serves them: lexemes.yaml and language.yaml, parsed. */
 const sourceOf = (course: string): LexiconSource => {
   const lexicon = (parse(readFileSync(join(ROOT, "courses", course, "course.yaml"), "utf8")) as { lexicon: string }).lexicon;
-  const read = (file: string): unknown => parse(readFileSync(join(ROOT, "lexicons", lexicon, file), "utf8"));
+  const read = (file: string): unknown => parse(readFileSync(join(ROOT, "packages/katantra/languages", lexicon, file), "utf8"));
   const source = { lexemes: read("lexemes.yaml"), language: read("language.yaml") };
   if (!isLexiconSource(source)) throw new Error(`${course}: no lexicon`);
   return source;
@@ -148,6 +148,8 @@ describe.each(COURSES)("the lexicon of %s (%s)", (id, orthography) => {
 
   it("gives each lexeme its values on every facet, read off its entry", () => {
     const keys = new Set(source.lexemes.lexemes.flatMap((e) => Object.keys(e).filter((k) => k !== "id")));
+    // A picture is Nabu's, not the entry's (ADR 0192): the bundle's lexeme has it.
+    if (data.lexemes.some((row) => row.lexeme?.image !== undefined)) keys.add("image");
     for (const row of data.lexemes) {
       const entry = entries.get(row.id.id) ?? {};
       const pos = row.lexeme?.pos ?? entry["pos"];
@@ -158,7 +160,7 @@ describe.each(COURSES)("the lexicon of %s (%s)", (id, orthography) => {
       expect(row.facets.feature, row.id.id).toEqual(row.tags.filter((t) => t.includes("=")));
       expect(new Set(row.facets.dimension), row.id.id).toEqual(new Set(row.facets.feature.map((t) => t.split("=")[0])));
       // What it stores and what it lacks are every key some entry stores, between them.
-      expect(new Set(row.facets.has), row.id.id).toEqual(new Set(Object.keys(entry).filter((k) => k !== "id")));
+      expect(new Set(row.facets.has), row.id.id).toEqual(new Set([...Object.keys(entry).filter((k) => k !== "id"), ...(row.lexeme?.image === undefined ? [] : ["image"])]));
       expect(new Set([...row.facets.has, ...row.facets.lacks]), row.id.id).toEqual(keys);
       expect(row.facets.lacks.filter((k) => row.facets.has.includes(k)), row.id.id).toEqual([]);
     }

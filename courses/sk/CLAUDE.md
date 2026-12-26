@@ -1,6 +1,6 @@
 # Slovak (courses/sk)
 
-Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lexicons/sk, its rules docs/rules/sk*.md.
+Notes for this language only; the root CLAUDE.md applies too. Its lexicon is packages/katantra/languages/sk, its rules docs/rules/sk*.md.
 
 ## The course (see docs/adr/0155)
 - courses/sk is standard Slovak for English speakers, A1 to early B1 in twenty units: forms from Mistrík (1988), the

@@ -10,7 +10,7 @@ clip; the bundle is byte for byte what it was (07a650ec…).
 
 - **A syllable is its character followed by its Jyutping**, a word its syllables in a row, a token's lexemes
   joined at a boundary: 學hok6生saang1, 中zung1文man2, 我ngo5+哋dei6, 可ho2+唔m4+可ho2以ji5.
-  `lexicons/yue/language.yaml` declares it (`notation`, sets only: H a Han character, R a letter of a Jyutping
+  `packages/katantra/languages/yue/language.yaml` declares it (`notation`, sets only: H a Han character, R a letter of a Jyutping
   syllable, T its tone number). `profiles/yue-Hant-HK.standard.yaml` spells the characters (one rule: each
   reading, `{R}*{T}`, left out); `profiles/yue-Latn.jyutping.yaml` the syllables (two: a space after a tone
   before a character, then each character left out). Both REVIEW.

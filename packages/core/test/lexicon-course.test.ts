@@ -1,5 +1,5 @@
 /**
- * A lexicon no course uses (lexicons/arb, Modern Standard Arabic, ADR 0158) opened as a course view with
+ * A lexicon no course uses (packages/katantra/languages/arb, Modern Standard Arabic, ADR 0158) opened as a course view with
  * no units, so the rules explorer can realise and spell with it (debug mode).
  */
 import { readFileSync } from "node:fs";
@@ -26,8 +26,8 @@ const numberingSystems = JSON.parse(
   ),
 ) as Record<string, string>;
 const SOURCE = {
-  lexemes: read("lexicons/arb/lexemes.yaml"),
-  language: read("lexicons/arb/language.yaml"),
+  lexemes: read("packages/katantra/languages/arb/lexemes.yaml"),
+  language: read("packages/katantra/languages/arb/language.yaml"),
   profiles: {
     "arb-Arab/standard": read("profiles/arb-Arab.standard.yaml"),
     "en-Latn/standard": read("profiles/en-Latn.standard.yaml"),

@@ -29,7 +29,7 @@ status draft) until the owner signs it off.
   as before (tienes: tener-que + pres + 2sg; que: tener-que alone): core's `realiseToken` takes the word's part in
   the phrase's place, merged with the token's other lexemes where it is the part that inflects
   (conformance/realise-es.json, `tener-que/*`). hay que and darse cuenta can follow it.
-- **Pruned: 813** of the 835 pinned forms (`nabu forms prune ../lexicons/es`); 4 became listed (el's three, don's
+- **Pruned: 813** of the 835 pinned forms (`nabu forms prune ../packages/katantra/languages/es`); 4 became listed (el's three, don's
   doña; el's three are rules since 2026-12-03, below); 7 were given a `form` (the phrases); 11 were removed by hand with the course change below (each pinned,
   as a cell's spelling, what a token wrote with its pronoun: cómelos as comer's tú command, écha as echar's).
 - **Classes: 11** (`classes` in language.yaml, 71 memberships): e-ie 11, o-ue 16, u-ue 1, e-i 4, hiatus 1, go 10,

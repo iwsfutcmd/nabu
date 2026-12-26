@@ -8,7 +8,7 @@
 
 ## What counts as closed
 
-`lexicons/fa/language.yaml`'s `closed` (read by the compiler's `Language.is_closed`):
+`packages/katantra/languages/fa/language.yaml`'s `closed` (read by the compiler's `Language.is_closed`):
 
 - every lexeme of the parts of speech ADP, AUX, CCONJ, DET, NUM, PART, PRON and SCONJ;
 - every bound lexeme (the endings, prefixes, zeros and clitics: `realises`);

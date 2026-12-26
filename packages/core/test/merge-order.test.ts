@@ -13,7 +13,7 @@ import { compileLanguage, mergeOrder, realiseToken, type WrittenLexeme } from ".
 
 const ROOT = resolve(import.meta.dirname, "../../..");
 const read = (path: string): unknown => parse(readFileSync(resolve(ROOT, path), "utf8")) as unknown;
-const compiled = compileLanguage(read("lexicons/arb/language.yaml") as never, read("lexicons/arb/lexemes.yaml") as never);
+const compiled = compileLanguage(read("packages/katantra/languages/arb/language.yaml") as never, read("packages/katantra/languages/arb/lexemes.yaml") as never);
 if (!compiled.ok) throw new Error(String(compiled.error));
 const lang = compiled.value;
 
@@ -62,7 +62,7 @@ describe("mergeOrder", () => {
   });
 
   it("puts every chg token's lexemes, picked in any order, back as the token writes them (S 3.4: stem + plural + possessive + case)", () => {
-    const chg = compileLanguage(read("lexicons/chg/language.yaml") as never, read("lexicons/chg/lexemes.yaml") as never);
+    const chg = compileLanguage(read("packages/katantra/languages/chg/language.yaml") as never, read("packages/katantra/languages/chg/lexemes.yaml") as never);
     if (!chg.ok) throw new Error(String(chg.error));
     // Every token of chg's units that writes a base and two lexemes or more, once; -mu stands before or after a
     // person (mullāmusiz, yigitmänmu), so a token with it has two right orders and is left out.

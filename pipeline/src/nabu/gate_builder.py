@@ -498,6 +498,8 @@ class Course:
     #: but zeros beside it), and for each it writes before its token's base.
     alone: set[tuple[str, str]] = field(default_factory=lambda: set())
     before: set[tuple[str, str]] = field(default_factory=lambda: set())
+    #: Whether the course names a vocalization, which marks its words (fa, apc; ADR 0053).
+    vocalized: bool = False
 
 
 def _introduced(path: Path) -> dict[str, str]:
@@ -585,7 +587,24 @@ def read_course(
                     following.setdefault((orth, key), []).append(after)
     support = profiles[compiled.support[0]].lang.split("-")[0] if compiled.support else "en"
     keeps = {o for o, c in marks.items() if c[True] > c[False]}
-    return Course(path, files, tracks, orths, support, known, keeps, following, alone, before)
+    return Course(
+        path,
+        files,
+        tracks,
+        orths,
+        support,
+        known,
+        keeps,
+        following,
+        alone,
+        before,
+        _vocalized(path),
+    )
+
+
+def _vocalized(path: Path) -> bool:
+    doc = cast(dict[str, Any], yamlio.load((path / "course.yaml").read_text(encoding="utf-8")))
+    return bool(doc.get("vocalization"))
 
 
 def _zero(compiled: Compiled, lexeme: str) -> bool:
@@ -724,9 +743,9 @@ class Words:
 
     def marks_written(self, orth: str) -> str | None:
         """The vocalization layer a course writes in its text, where it does: a layer that
-        spells (`spell`) in a course with no vocalization file (hbo writes its points; fa and apc
-        keep a vocalization file and write the plain spelling)."""
-        if (self.course.path / "vocalization.yaml").is_file():
+        spells (`spell`) in a course that names no vocalization (hbo writes its points; fa and apc
+        name one and write the plain spelling)."""
+        if self.course.vocalized:
             return None
         for layer in self.profiles[orth].annotations or []:
             if layer.kind == "vocalization" and layer.spell is not None:
@@ -738,8 +757,8 @@ class Words:
         form, where that differs from the plain spelling: a built token pins it (`vocalized`),
         since the course's vocalization marks the word as its lessons write it (fa's ezafe on
         a word no lesson gives one: عَلیِ, never عَلی). A course whose text carries its marks
-        (hbo: no vocalization file) spells them in the word itself."""
-        if not (self.course.path / "vocalization.yaml").is_file():
+        (hbo: it names no vocalization) spells them in the word itself."""
+        if not self.course.vocalized:
             return None
         for layer in self.profiles[orth].annotations or []:
             if layer.kind == "vocalization" and layer.spell is not None:

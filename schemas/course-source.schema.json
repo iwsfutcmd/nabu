@@ -91,25 +91,26 @@
     },
     "audio": { "$ref": "#/$defs/CourseAudio" },
     "vocalization": {
-      "description": "Vowel marks for the course's words, by orthography (ADR 0053): a file next to course.yaml, or given inline. The compiler marks every word of sentences, stories and word forms with them, so the vowel-marks toggle has something to show.",
+      "description": "Vowel marks for the course's words, by orthography (ADR 0053): the orthography's id, for the marks Katantra keeps of its words (packages/katantra/languages/<lang>/vocalizations/), or the marks given inline. The compiler marks every word of sentences, stories and word forms with them, so the vowel-marks toggle has something to show.",
       "type": "array",
       "items": {
-        "oneOf": [{ "type": "string", "pattern": "^[A-Za-z0-9_./-]+\\.yaml$" }, { "$ref": "#/$defs/VocalizationSource" }]
+        "oneOf": [{ "$ref": "common.schema.json#/$defs/OrthographyId" }, { "$ref": "https://katantra.invalid/schemas/v1/vocalization.schema.json" }]
       }
     },
     "lexicon": {
-      "description": "The language whose lexicon the course draws on (lexicons/<lang>/).",
+      "description": "The language whose lexicon the course draws on (packages/katantra/languages/<lang>/).",
       "$ref": "common.schema.json#/$defs/LanguageCode"
     },
     "own": {
       "title": "OwnLexicon",
-      "description": "The lexicon of a course kept in one file (a test's fixture, an imported course, a draft): its language's lexicon and declaration written here, which the compiler then reads instead of lexicons/<lang>/. A course of the repo has none: a language's lexicon is its courses' together, never one course's.",
+      "description": "The lexicon of a course kept in one file (a test's fixture, an imported course, a draft): its language's lexicon and declaration written here, and its lexemes' pictures, which the compiler then reads instead of Katantra's (packages/katantra/languages/<lang>/) and courses/images/lexemes/<lang>.yaml. A course of the repo has none: a language's lexicon is its courses' together, never one course's.",
       "type": "object",
       "required": ["lexicon", "language"],
       "additionalProperties": false,
       "properties": {
-        "lexicon": { "$ref": "lexicon.schema.json" },
-        "language": { "$ref": "language.schema.json" }
+        "lexicon": { "$ref": "https://katantra.invalid/schemas/v1/lexicon.schema.json" },
+        "language": { "$ref": "https://katantra.invalid/schemas/v1/language.schema.json" },
+        "pictures": { "$ref": "lexeme-pictures.schema.json#/$defs/PicturesByLexeme" }
       }
     },
     "variety": {
@@ -798,39 +799,6 @@
           }
         },
         "answer": { "description": "Index of the right option.", "type": "integer", "minimum": 0 }
-      }
-    },
-    "VocalizationSource": {
-      "title": "VocalizationSource",
-      "description": "A course's vowel marks for one orthography (ADR 0053): each word's vocalized form. A surface with several pronunciations is ambiguous: each of its tokens names its own (SourceToken.vocalized).",
-      "type": "object",
-      "required": ["orthography", "license", "provenance", "words"],
-      "additionalProperties": false,
-      "properties": {
-        "orthography": { "$ref": "common.schema.json#/$defs/OrthographyId" },
-        "license": { "$ref": "common.schema.json#/$defs/Spdx" },
-        "provenance": { "$ref": "common.schema.json#/$defs/Provenance" },
-        "words": {
-          "description": "Surface → vocalized form (its marks removed, it is the surface).",
-          "type": "object",
-          "additionalProperties": { "type": "string", "minLength": 1 }
-        },
-        "lexemes": {
-          "description": "A lexeme's first spelling, vocalized, where `words` marks the same letters for another word (the verb daras دَرَس beside the noun dars دَرِس): what its word card shows and its clip says. Its marks removed, it is that spelling.",
-          "type": "object",
-          "propertyNames": { "$ref": "common.schema.json#/$defs/LexemeId" },
-          "additionalProperties": { "type": "string", "minLength": 1 }
-        },
-        "ambiguous": {
-          "description": "Surfaces with more than one vocalization in the course: each token chooses.",
-          "type": "object",
-          "additionalProperties": { "type": "array", "minItems": 2, "items": { "type": "string", "minLength": 1 } }
-        },
-        "uncertain": {
-          "description": "Surfaces the drafter was unsure of: a reviewer checks these first.",
-          "type": "array",
-          "items": { "type": "string", "minLength": 1 }
-        }
       }
     }
   }

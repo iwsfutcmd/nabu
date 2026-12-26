@@ -13,7 +13,7 @@ import pytest
 
 from nabu import yamlio
 from nabu.lexicon import load_language
-from nabu.paths import REPO
+from nabu.paths import LANGUAGES, REPO
 from nabu.schema.models import AliasTable
 
 COURSES = sorted(p.parent.name for p in (REPO / "courses").glob("*/course.yaml"))
@@ -58,7 +58,7 @@ def test_a_table_fits_its_schema_and_names_what_its_course_has(course: str) -> N
     AliasTable.model_validate(table)
     assert table["course"] == course
     code = str(_doc(folder / "course.yaml")["lexicon"])
-    language, errors = load_language(REPO / "lexicons", code)
+    language, errors = load_language(LANGUAGES, code)
     assert language is not None and errors == []
     letters = {
         str(grapheme["id"])

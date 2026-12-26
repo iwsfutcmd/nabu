@@ -40,6 +40,7 @@ from nabu.audio.providers import (
     seed_of,
 )
 from nabu.compiler import compile_course
+from nabu.paths import LANGUAGES
 from nabu.schema.models import AudioVoice, Provenance
 
 from .conftest import REQUIRE_TOOLS, ROOT, CoreCli
@@ -182,8 +183,7 @@ def test_clips_without_timings_get_them_by_forced_alignment(
 ) -> None:
     course = tmp_path / "uz"
     shutil.copytree(ROOT / "courses" / "uz", course, ignore=shutil.ignore_patterns("audio"))
-    (tmp_path / "images").symlink_to(ROOT / "courses" / "images")
-    (tmp_path / "lexicons").symlink_to(ROOT / "lexicons")
+    (tmp_path / "lexicons").symlink_to(LANGUAGES)
     source = tmp_path / "cosyvoice"
     (source / "asset").mkdir(parents=True)
     (source / "asset" / "zero_shot_prompt.wav").write_bytes(b"prompt")

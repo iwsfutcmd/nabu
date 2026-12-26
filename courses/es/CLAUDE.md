@@ -1,15 +1,15 @@
 # Cuban Spanish (courses/es)
 
-Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lexicons/es, its rules docs/rules/es*.md.
+Notes for this language only; the root CLAUDE.md applies too. Its lexicon is packages/katantra/languages/es, its rules docs/rules/es*.md.
 
 ## The course (see docs/adr/0076–0077)
 - courses/es: thirty units A1–B2 for heritage speakers; courses/es/README.md is the brief, syllabus and conventions.
   Cuban forms are canonical (guagua, ¿Qué tú quieres?); pan-Hispanic ones are accepted, never the reverse.
 - A verb's tense or mood and its person are lexemes merged with it (Merging lexemes notes: tengo is `{lexeme: tener,
   base: true}, {lexeme: pres}, {lexeme: 1sg}`), never `feats` on the verb; `iPlusOne: 2`. The node that first teaches a
-  tense introduces its lexeme (`lexeme:pret`), and lexicons/es/language.yaml's `labels` name the forms ("past tense
+  tense introduces its lexeme (`lexeme:pret`), and packages/katantra/languages/es/language.yaml's `labels` name the forms ("past tense
   (preterite): I (yo)").
-- A noun's gender is its lexeme's (ADR 0132 amendment): stored in lexicons/es/lexemes.yaml (`feats: {Gender: Fem}`)
+- A noun's gender is its lexeme's (ADR 0132 amendment): stored in packages/katantra/languages/es/lexemes.yaml (`feats: {Gender: Fem}`)
   only where language.yaml's `defaults` do not give it (mano, Cuba, Marisol; casa and agua are feminine by their -a), or
   brought on its tokens by `masc` or `fem` where its entry says `chooses: [Gender]` (tío, tía). A noun's token lists its
   number's lexeme (casa + `sg`); every agreeing adjective, determiner and numeral lists a gender and a number by its

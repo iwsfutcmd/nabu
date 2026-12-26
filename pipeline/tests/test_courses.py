@@ -16,6 +16,7 @@ from nabu.compiler import Diagnostics, load_profiles, write_bundle
 from nabu.compiler.build import Compiled
 from nabu.drills.rbnf import icu_version
 from nabu.items import lexicon_json, unit_json
+from nabu.paths import LANGUAGES
 
 from .conftest import REQUIRE_TOOLS, ROOT, CoreCli, compiled_course
 
@@ -373,7 +374,9 @@ def test_every_word_the_vocalization_knows_is_marked(core_cli: CoreCli, course: 
     assert profile.match and profile.match.marks
     marks = regex.compile(profile.match.marks.set)
     root = COURSES / course
-    source = yamlio.load((root / "vocalization.yaml").read_text(encoding="utf-8"))
+    source = yamlio.load(
+        (LANGUAGES / course / "vocalizations" / f"{orth.replace('/', '.')}.yaml").read_text("utf-8")
+    )
     words = {
         marks.sub("", unicodedata.normalize("NFC", k)): unicodedata.normalize("NFC", v)
         for k, v in source["words"].items()

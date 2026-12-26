@@ -70,7 +70,7 @@ innkeeper and strangers.
   Moser's å, which the voice reads as o, ADR 0156); ia, ua, oa, ea diphthongs (wia, Bua, koan, geasch); unrounded
   umlauts (Hittn, Heiser, Briader); -scht-, -schp- inside a word, St-, Sp- at its start; ss after a short vowel and
   after au, ei, ß after a long one (Griaß, Goaß); nouns capitalized; clitics with an apostrophe ('s, geat's, gip's).
-- **Lexemes** (lexicons/bar): UD tags. Nouns store their gender (no defaults: the dialect drops the endings that tell
+- **Lexemes** (packages/katantra/languages/bar): UD tags. Nouns store their gender (no defaults: the dialect drops the endings that tell
   it in German); a noun's token chooses case and number, its case its phrase's (the article shows it: der, in; di,
   der; 's, in). Articles, possessives and attributive adjectives choose case, gender and number; a predicative
   adjective carries nothing (des isch guat). Pronouns are a lexeme each (i: mi, mir; du: di, dir; er: eam; sie: iar; mir: ins; es: enk;
