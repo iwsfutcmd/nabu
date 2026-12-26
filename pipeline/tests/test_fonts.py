@@ -9,6 +9,7 @@ import urllib.error
 from dataclasses import replace
 from email.message import Message
 from pathlib import Path
+from urllib.parse import urlsplit
 
 import pytest
 from fontTools.fontBuilder import FontBuilder
@@ -171,3 +172,37 @@ def test_a_wrong_url_or_a_wrong_sha256_is_never_tried_again(
         fonts.fetch(Pinned("https://x.test/f.ttf", "0" * 64), tmp_path)
     assert len(asked) == 2, "once each"
     assert waited == []
+
+
+def test_a_mirror_is_asked_at_once_where_the_host_is_busy(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    asked, waited = _failing(monkeypatch, [_http(503)])
+    pinned = Pinned(
+        "https://x.test/f.ttf", hashlib.sha256(b"font").hexdigest(), ("https://y.test/f.ttf",)
+    )
+    assert fonts.fetch(pinned, tmp_path).read_bytes() == b"font"
+    assert asked == ["https://x.test/f.ttf", "https://y.test/f.ttf"]
+    assert waited == []
+
+
+def test_only_hosts_whose_failure_may_pass_are_asked_again(monkeypatch: pytest.MonkeyPatch) -> None:
+    asked, waited = _failing(monkeypatch, [_http(503), _http(404)])
+    assert fonts.download("https://x.test/f.ttf", "https://y.test/f.ttf") == b"font"
+    assert asked == ["https://x.test/f.ttf", "https://y.test/f.ttf", "https://x.test/f.ttf"]
+    assert waited == [fonts.RETRY_WAITS[0]]
+
+
+def test_a_404_in_the_last_round_still_ends_in_the_failure(monkeypatch: pytest.MonkeyPatch) -> None:
+    rounds = len(fonts.RETRY_WAITS)
+    asked, _ = _failing(monkeypatch, [*(_http(503) for _ in range(2 * rounds + 1)), _http(404)])
+    with pytest.raises(urllib.error.HTTPError):
+        fonts.download("https://x.test/f.ttf", "https://y.test/f.ttf")
+    assert len(asked) == 2 * (rounds + 1)
+
+
+def test_every_pinned_file_has_a_mirror_on_another_host() -> None:
+    for font in fonts.load_manifest():
+        for pinned in (font.source, font.license):
+            hosts = {urlsplit(url).hostname for url in (pinned.url, *pinned.mirrors)}
+            assert len(hosts) > 1, f"{font.id}: {pinned.name} is on one host only"
