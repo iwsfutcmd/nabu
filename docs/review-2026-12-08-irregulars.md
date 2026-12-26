@@ -23,7 +23,7 @@ What to check first:
 3. **es: what a pronoun joined to a verb says.** Answered (2026-12-09): me, te, nos and se are one form whether the
    object, the indirect object or a reflexive, so the role is meaning, not grammar. They merge onto the verb bringing
    nothing; lo and le, whose forms differ, keep their case as their own (lo `Case: Acc`, le `Case: Dat`). ADR 0166's
-   amendment, docs/rules/es.md. Found on the way: the compiler marked every written word that also merges (es's
+   amendment, packages/katantra/languages/es/notes/rules.md. Found on the way: the compiler marked every written word that also merges (es's
    clitics, apc's b-, hal, la, w-, hbo's ha-, she-, we-, mr's postpositions) as a zero, so the app never asked or
    scheduled them; fixed. yo and tú now store their number (Sing), so the plural no longer merges onto them (the
    bundle had shipped yos, túes as paradigm cells).

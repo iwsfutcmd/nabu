@@ -1,6 +1,6 @@
 # Levantine Arabic (Lebanese) (courses/apc)
 
-Notes for this language only; the root CLAUDE.md applies too. Its lexicon is packages/katantra/languages/apc, its rules docs/rules/apc*.md.
+Notes for this language only; the root CLAUDE.md applies too. Its lexicon is packages/katantra/languages/apc, its rules in notes/ there (docs/rules/apc-closed.md: the closed-first track).
 
 ## The course (see docs/adr/0080)
 - apc has thirty units, checked against Kline (2022); units 21–30 (B1) were put through the rules by a generator kept
@@ -49,7 +49,7 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is pac
 - docs/lexical-forms/apc.yaml and apc-review.md are a frozen record.
 
 ## Merging
-- apc merges (2026-11-28, ADR 0159 step 2; docs/rules/apc.md): its tokens list the lexemes that bring a verb's,
+- apc merges (2026-11-28, ADR 0159 step 2; packages/katantra/languages/apc/notes/rules.md): its tokens list the lexemes that bring a verb's,
   adjective's or noun's values (`{lexeme: ind}, {lexeme: impf-3}, {lexeme: shereb, base: true}, {lexeme: pl.verb}`);
   one merged into its base has no `surface`, nor has a base that writes the whole token. The compiler folds them into
   the base's values (`_fold_merged`: the lexicon's `realises`, no realising in Python) for every step but the token
@@ -63,7 +63,7 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is pac
   onto its part of speech, and `form.incomplete` (error) a token whose words still lack what they require (a phrase as a whole: one of its words brings what its category requires; a phrase whose
   category requires nothing, a formula such as por favor, is not checked; #106), in every merging language; demonstratives (`PronType=Dem`) and phrase lexemes are let through, and a pronoun
   merges its case like any word (the owner, 2026-12-08: its own values stored or in `chooses`).
-- apc's phrase (#37, docs/rules/apc-phrases.md, REVIEW): a subject marks its verb's person, gender and number and a
+- apc's phrase (#37, packages/katantra/languages/apc/notes/phrases.md, REVIEW): a subject marks its verb's person, gender and number and a
   participle's or predicate's gender and number; a subject pronoun drops only before a finite verb; an adjective
   follows its noun and agrees (its number alone after a plural). Personal pronouns store Person, Gender, Number; the
   possessive and object suffixes bring `Person[psor]`/`Person[obj]` and the rest.

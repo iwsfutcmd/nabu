@@ -1,6 +1,6 @@
 # Classical Chinese (courses/lzh)
 
-Notes for this language only; the root CLAUDE.md applies too. Its lexicon is packages/katantra/languages/lzh, its rules docs/rules/lzh*.md.
+Notes for this language only; the root CLAUDE.md applies too. Its lexicon is packages/katantra/languages/lzh, its rules in notes/ there (docs/rules/lzh-closed.md: the closed-first track).
 
 ## The course (see docs/adr/0071)
 - Three reading traditions (Pinyin, Jyutping, Baxter): a card names its `tradition`. Pinyin is typed with marks or tone
@@ -25,7 +25,7 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is pac
   2026-12-16), only its function words closed.
 
 ## Merging
-- yue, lzh and tok merge (2026-12-01, docs/rules/yue.md, lzh.md, tok.md): none inflects, so each states `requires: {}`
+- yue, lzh and tok merge (2026-12-01, packages/katantra/languages/yue/notes/rules.md; lzh's and tok's beside it): none inflects, so each states `requires: {}`
   (the schema allows it for this; a category it names still requires something) and every token stands in its
   citation cell as before. yue's 哋 (`pl`) says it merges onto a pronoun (`on: {at: after, pos: [PRON]}`) and is
   written, never a zero; a singular pronoun is the pronoun alone (no zero `sg`); its other tokens of several lexemes

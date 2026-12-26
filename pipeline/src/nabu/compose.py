@@ -1,5 +1,5 @@
-"""Sentences composed from a course's own (step 2 of recombination: docs/rules/chg.md, "Composed
-sentences"; the owner's rulings of 2026-12-07 and 2026-12-08).
+"""Sentences composed from a course's own (step 2 of recombination: languages/chg/notes/rules.md,
+"Composed sentences"; the owner's rulings of 2026-12-07 and 2026-12-08).
 
 A composed sentence is a course sentence with one word put in another's place, its head made again
 by the one merge across words: a subject swapped (män kättim → ular kättilär), or, where the

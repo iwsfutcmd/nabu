@@ -13,7 +13,7 @@ dimensions:
   ADJ: [Gender, Case, Number, Degree]
   DET: [Gender, Case, Number]
   PRON: [Gender, Case, Number]
-# The closed classes (ADR 0162; docs/rules/grc-closed.md): the article, the pronouns, prepositions, numerals,
+# The closed classes (ADR 0162; Nabu's docs/rules/grc-closed.md): the article, the pronouns, prepositions, numerals,
 # conjunctions, particles and εἰμί, every bound lexeme, and the words counted with them: the pronominal and
 # correlative adverbs (ποῦ, ποῖ, πόθεν, πηνίκα; ἐνταῦθα, ἔνθα, δεῦρο, τηνικάδε: CGCG 8.1-8.2), the local adverbs
 # ἄνω, κάτω, ὄπισθεν (6.9-6.13), the adverbs of time and degree (νῦν, ἤδη, ἔτι, χθές, τάχα; πάνυ, σφόδρα,
@@ -45,7 +45,7 @@ bare:
 # lexeme brings it (pres, impf, aor, fut …), its person and number; a noun, a name or a pronoun its case and number;
 # an adjective and a determiner their gender too, which a zero brings (masc, fem, neut). τί is τίς's neuter (CGCG
 # 7.24: one pronoun of two endings), so its tokens are τίς + neut + dir.sg, as the indefinite τι is. Every token lists
-# the lexemes that bring its values (docs/rules/grc.md); the personal pronouns (ἐγώ, σύ, ἡμεῖς, ὑμεῖς) merge their
+# the lexemes that bring its values (notes/rules.md); the personal pronouns (ἐγώ, σύ, ἡμεῖς, ὑμεῖς) merge their
 # case alone, their number their own (the owner, 2026-12-08). REVIEW.
 requires:
   VERB: [VerbForm]
@@ -56,7 +56,7 @@ requires:
   DET: [Gender, Case, Number]
   PRON: [Case, Number]
 # A verb is shown with its aorist and future after its present, the first of the principal parts CGCG lists (22.1:
-# λέγω, εἶπον, ἐρῶ); the rules give them for every verb with a stem of each (docs/rules/grc.md). The aorist is
+# λέγω, εἶπον, ἐρῶ); the rules give them for every verb with a stem of each (notes/rules.md). The aorist is
 # Aspect=Perf, Tense=Past (UD's PROIEL treebank; the owner, 2026-12-04), the imperfect Aspect=Imp, Tense=Past, the
 # perfect Aspect=Perf with no Tense (a departure: PROIEL tags it as the aorist). The passives are not taught. REVIEW.
 principalParts:
@@ -152,7 +152,7 @@ roles:
 # (Ξανθίππη ἡ Σωκράτους γυνή ἐστιν), else the noun with the article (ὁ παῖς Ἕλλην ἐστίν). Order says nothing, since a
 # predicate may stand first. REVIEW.
 predication: {subject: [{pos: [PROPN]}, {with: {rel: det}}]}
-# Merging across words (ADR 0158 carried to phrases; docs/rules/grc-phrases.md): a word merges onto its head's phrase
+# Merging across words (ADR 0158 carried to phrases; notes/phrases.md): a word merges onto its head's phrase
 # by its part of speech's `on`. Drafted 2026-12-18 (#59) from CGCG chapters 26-27 and 31; every ruling REVIEW.
 phrase:
   PRON:
@@ -268,7 +268,7 @@ rules:
   name: {en: "a third-declension noun's lemma"}
 - id: 'rule:grc-third-neuter'
   name: {en: "a third-declension neuter's lemma"}
-# Rules in a lexicon (docs/rules-design.md; docs/rules/grc.md): what grc's lexical forms are, and the rules that realise
+# Rules in a lexicon (spec/rules.md; notes/rules.md): what grc's lexical forms are, and the rules that realise
 # them, read by @nabu/core (`realise`, `spell`), never shipped. Every branch is REVIEW until the owner signs it off.
 # Sources: van Emde Boas et al., The Cambridge Grammar of Classical Greek (2019), by section (CGCG 4.3 is chapter 4,
 # section 3); the course where it writes a form the rules do not give (said so).

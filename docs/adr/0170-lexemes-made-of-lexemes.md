@@ -22,7 +22,7 @@ A lexeme stores its lexical form (ADR 0145). Three things already reach past tha
   parts (core `phraseOfParts`). This is the idea, but between words: the parts come out as words joined by spaces.
 - **What a derived word is made of** (`base`, `pattern`, ADR 0163): chg's 20 derivatives (qoychi: `qoy` + `ci`) and
   fa's derivatives and compounds (31). A record only: the word still stores its `form` and its `pos`. chg's generator
-  checked once that the stored form is what the rules give for base and pattern (docs/rules/chg.md), and nothing
+  checked once that the stored form is what the rules give for base and pattern (packages/katantra/languages/chg/notes/rules.md), and nothing
   checks it since. A pattern's `head: {takes, makes, sets}` is stored on 16 entries and read by nothing.
 - **A pattern lexeme** (`PatternForm`, a template per root class) and a stem choice that fills one
   (`selects: {pattern: …}`, core `stemOf`): in the schema and the engine, used by no lexicon.
@@ -121,7 +121,7 @@ vowels, and many a Form VIII or X verb has no Form I in use: there the root is w
 2. Core: composites derived in `compileLanguage`, part of speech and features from the head; conformance vectors in
    both harnesses.
 3. arb first (no course uses it): 43 verbs become 39 roots, Form lexemes for I to X, and 43 composites.
-   conformance/realise-arb.json and docs/rules/arb-verbs.md must come out unchanged: that is the proof.
+   packages/katantra/vectors/realise-arb.json and packages/katantra/languages/arb/notes/verbs.md must come out unchanged: that is the proof.
 4. chg and fa: their derivatives drop `form` and `pos` where the parts give them; every bundle byte-identical.
 5. The lints, then `lexeme.derivable` run over every lexicon for other stored fields a rule already gives.
 6. apc and hbo (courses with clips): roots and Forms (binyanim) the same way; their bundles byte-identical too.
@@ -156,7 +156,7 @@ left as they are (4).
 - Core: `compileLanguage` derives every composite once (`CompiledLanguage.composites`; the lexemes it holds have them
   filled in): a root and a Form give the radical form, a word of radicals and a stems head the same (apc's مفتح from
   فتح), a pattern's templates its stem, a base and an affix head the two joined. core-cli `composites` answers the
-  resolved lexicon and the findings; conformance/compose.json pins them (both harnesses).
+  resolved lexicon and the findings; packages/katantra/vectors/compose.json pins them (both harnesses).
 - Pipeline: `load_language` (and a one-file course's own lexicon) takes the derived fields from core; the four lints
   are registered with fixtures.
 - arb: 39 roots, 9 Forms, 43 composites; realise-arb.json, arb-verbs.md and arb-nominals.md unchanged.
@@ -190,7 +190,7 @@ This settles open question 1 and replaces decisions 1 and 5:
    A composite's `source`, `basis` and `note` stay with it (they vouch for its Form and vowels).
 
 Built the same day: the schema (`lexemes`, `VowelForm`; `base`, `pattern` and `vowels` gone from entries), core's
-composer, `made_of`, `lexicon.part`, the lint fixtures and conformance/compose.json (two new vectors: another Form's
+composer, `made_of`, `lexicon.part`, the lint fixtures and packages/katantra/vectors/compose.json (two new vectors: another Form's
 vowels, two sets of vowels). Vowel lexemes: arb 5 (the classes but ḥasiba), apc 10, hbo 17 (14 qal, 3 piel).
 realise-arb.json, arb-verbs.md and arb-nominals.md are unchanged; the apc and hbo bundles change only by the vowel
 lexemes and the `madeOf` that now lists them (paradigms and tokens byte-identical); every other bundle is unchanged.

@@ -24,10 +24,8 @@ export type Check =
    * which any rebuilt fa bundle moves, whatever moved it (#422).
    */
   | { readonly kind: "goldens" }
-  /** `pnpm conformance`: the TS and Python harnesses over conformance/. */
+  /** `pnpm conformance`: the TS and Python harnesses over conformance/ and Katantra's vectors, which pin every language's rules. */
   | { readonly kind: "conformance" }
-  /** `pnpm regen <langs>` leaves nothing moved: the vectors and rules tables written from these lexicons. */
-  | { readonly kind: "regen"; readonly langs: readonly string[] }
   /** `pnpm codegen` leaves packages/schema and the Pydantic models as committed. */
   | { readonly kind: "codegen" }
   /**
@@ -45,9 +43,6 @@ export type Check =
   | { readonly kind: "vitest"; readonly files: readonly string[] }
   /** `pnpm check:catalogs`. */
   | { readonly kind: "catalogs" };
-
-/** The phrase and vector scripts in packages/core/scripts, by the language each writes for. */
-const scriptLang = (file: string): string | undefined => /^packages\/core\/scripts\/([a-z]+)-(?:phrases|vectors|verbs|nominals)\.ts$/u.exec(file)?.[1];
 
 /** Core's code whose behaviour the conformance vectors pin (CLAUDE.md: grading, normalization, rules). */
 const CONFORMANCE_CODE = /^packages\/(?:katantra\/engine|core\/src\/(?:accept|match|normalize|profile|lexicon|text|grade|project))\//u;
@@ -78,7 +73,6 @@ export const checksFor = (
 ): readonly Check[] => {
   const compiler = new Set(compilerCode);
   const touched = new Set<string>();
-  const langs = new Set<string>();
   let everyCourse = false;
   let conformance = false;
   let codegen = false;
@@ -98,29 +92,21 @@ export const checksFor = (
     if (/^packages\/katantra\/languages\/[^/]+$/u.test(file)) everyCourse = true;
     const lexicon = /^(?:packages\/katantra\/languages\/([^/]+)\/.+(?<!\.md)|courses\/images\/lexemes\/([^/]+)\.yaml)$/u.exec(file)?.slice(1).find((l) => l !== undefined);
     if (lexicon !== undefined) {
-      langs.add(lexicon);
+      conformance = true;
       for (const c of courses) if (c.lexicon === lexicon) touched.add(c.id);
     }
     const profile = /^(?:profiles|packages\/katantra\/languages\/[^/]+\/orthographies)\/([^/]+)\.yaml$/u.exec(file)?.[1];
     if (profile !== undefined) {
       conformance = true;
-      for (const c of byProfile(profile)) {
-        touched.add(c.id);
-        langs.add(c.lexicon);
-      }
+      for (const c of byProfile(profile)) touched.add(c.id);
     }
     if (/^packages\/katantra\/(?:schemes|keyboards|characters)\//u.test(file)) {
       conformance = true;
       everyCourse = true;
     }
-    if (file.startsWith("conformance/") || CONFORMANCE_CODE.test(file)) conformance = true;
-    // The engine: every language's rules, so every course, and arb's, which no course uses.
-    if (file.startsWith("packages/katantra/engine/")) {
-      everyCourse = true;
-      langs.add("arb");
-    }
-    const lang = scriptLang(file);
-    if (lang !== undefined) langs.add(lang);
+    if (/^(?:conformance|packages\/katantra\/vectors)\//u.test(file) || CONFORMANCE_CODE.test(file)) conformance = true;
+    // The engine: every language's rules, so every course.
+    if (file.startsWith("packages/katantra/engine/")) everyCourse = true;
     if (file.startsWith("schemas/") || file.startsWith("packages/katantra/schemas/")) codegen = true;
     if (file.startsWith("packages/i18n/messages/")) catalogs = true;
     if (LINT_FIXTURE_INPUT.test(file)) lintFixtures = true;
@@ -138,11 +124,7 @@ export const checksFor = (
   const checks: Check[] = [];
   if (listed.length > 0) {
     checks.push({ kind: "bundles" }, { kind: "courses", courses: [...listed].sort() }, { kind: "placement" }, { kind: "goldens" });
-    if (everyCourse) for (const c of courses) langs.add(c.lexicon);
-  }
-  if (langs.size > 0) {
-    checks.push({ kind: "regen", langs: [...langs].sort() });
-    conformance = true;
+    if (everyCourse) conformance = true;
   }
   if (conformance) checks.push({ kind: "conformance" });
   if (codegen) checks.push({ kind: "codegen" });

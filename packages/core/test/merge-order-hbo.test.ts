@@ -1,12 +1,12 @@
 /**
- * hbo's order follows from what each of its lexemes merges onto (ADR 0158 §2; docs/rules/hbo.md): after the stem the
+ * hbo's order follows from what each of its lexemes merges onto (ADR 0158 §2; packages/katantra/languages/hbo/notes/rules.md): after the stem the
  * verb form (qatal's zero, the imperative's, the infinitives', the participle's), then the person (the perfect's
  * endings, onto the perfect) or the gender and number (the endings the imperfect and the imperative share); before it
  * the person prefix, and the wayyiqtol's or the weqatal's vav outside it; the passive after the agreement ending,
  * whose stem it chooses; a noun's number, then its state. Every hbo token that writes a base and two lexemes or more,
  * the lexemes that merge picked in any order, is put back by `mergeOrder` into the order the token writes them; the
  * clitics and suffixed pronouns, which merge onto a complete word, stay outside them. Every token is complete but
- * the one whose infinitive the course leaves unnamed (שְׂחוֹק: docs/rules/hbo.md).
+ * the one whose infinitive the course leaves unnamed (שְׂחוֹק: packages/katantra/languages/hbo/notes/rules.md).
  */
 import { readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";

@@ -101,7 +101,7 @@ is known on both.
    - `track.closed-untaught` (warning): a closed lexeme of the lexicon that the closed phase never introduces. The
      inventory is the lexicon, and the lexicon grows to the language's inventory (8).
 8. **fa first.** fa's closed inventory is written from Yousef, *Persian: A Comprehensive Grammar* (2018), as its rules
-   are (docs/rules/fa.md), in the standard written register (formal first, decision 15). A list in
+   are (packages/katantra/languages/fa/notes/rules.md), in the standard written register (formal first, decision 15). A list in
    docs/rules/fa-closed.md gives each lexeme its class and its page. New lexemes get lexical forms and pass the token
    check like the others (Rules notes). Every unit, sentence and story is an LLM draft for the owner (`llm:`
    provenance, status draft). In about this order:

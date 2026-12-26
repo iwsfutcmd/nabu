@@ -37,7 +37,7 @@ spellings are Claude's knowledge of the standard language, checked against the g
   token from the token's lexical form (`nabu readings`), off until the learner turns it on, then over every word or
   the words still new (ADR 0131). Shown, never asked or graded: no `answer`, no Latin orthography in the course.
   The alphabet track reads its letters and words in it (ADR 0133).
-- **The lexicon** (`lexicons/mr`, the merge model from the start, ADR 0158-0159; docs/rules/mr.md): a lexeme's form is
+- **The lexicon** (`lexicons/mr`, the merge model from the start, ADR 0158-0159; packages/katantra/languages/mr/notes/rules.md): a lexeme's form is
   the same phonemic Latin, `_` marking a conjunct, which the profile's `spell` writes in Devanagari. A noun is its
   stem and the lexeme that brings its case and number (dir.sg, dir.pl, obl.sg, obl.pl), by its gender and its cited
   ending; an agreeing word takes a gender zero first; a verb its form (-त-, -ल-, the future, -णे, -त, -ऊन, -आयला, the

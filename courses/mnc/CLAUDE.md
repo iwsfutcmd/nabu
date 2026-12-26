@@ -1,10 +1,10 @@
 # Manchu (courses/mnc)
 
-Notes for this language only; the root CLAUDE.md applies too. Its lexicon is packages/katantra/languages/mnc, its rules docs/rules/mnc*.md.
+Notes for this language only; the root CLAUDE.md applies too. Its lexicon is packages/katantra/languages/mnc, its rules in notes/ there (docs/rules/mnc-closed.md: the closed-first track).
 
 ## The course (see docs/adr/0168)
 - courses/mnc is written Manchu of the Qing for English speakers, A1 to A2, read and written (no audio; `facets` as
-  chg's); the brief is courses/mnc/README.md, the rules docs/rules/mnc.md. Facts from Gorelova (2002; printed page = PDF
+  chg's); the brief is courses/mnc/README.md, the rules packages/katantra/languages/mnc/notes/rules.md. Facts from Gorelova (2002; printed page = PDF
   page - 25) and Norman (1978); notes in `nabu/notes/mnc/`. Every sentence is an LLM's draft (REVIEW).
 - Two orthographies, every sentence pinned in both: mnc-Mong/standard, the Manchu script in the Mongolian block, always
   vertical (vertical-lr), in Noto Sans Mongolian, with Möllendorff's transliteration pinned on every word as word ruby
@@ -21,7 +21,7 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is pac
   words are words of their own; bi and be are min-, men- (unstable n, as si; `requires: [Case]`), their nominative listed and brought by a zero `nom` that merges only onto a pronoun storing one (`on.stored`, as es `prep`). A new verb needs its classes.
 - English "we" takes be and muse alike unless the English says which ("let's", "you and I": muse); si and suwe are
   tagged `addressee: sg|pl`.
-- Every unit, the lexicon and conformance/realise-mnc.json, spell-mnc.json are the generator's (library:
+- Every unit, the lexicon and packages/katantra/vectors/realise-mnc.json, spell-mnc.json are the generator's (library:
   `nabu/notes/mnc/generator`, its README gives the order: build_lex, gen main, cvspecs, gen closed-first, abc, vectors).
   Edit the specs and run it, or edit the YAML directly (then the specs are stale: say so in the library).
 

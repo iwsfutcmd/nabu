@@ -38,7 +38,7 @@ stands: a phrase with a reflexive is not swapped; a clitic is no free word's sta
 
 ## Consequences
 
-- chg's vectors (conformance/realise-chg-phrases.json, packages/core/scripts/chg-phrases.ts; docs/rules/chg-phrases.md)
+- chg's vectors (packages/katantra/vectors/realise-chg-phrases.json, Katantra's tools/notes/chg-phrases.ts; packages/katantra/languages/chg/notes/phrases.md)
   gain the second-person swaps (*sän sän učun käläsän*, *sän alma saŋa bärdiŋ*) and lose the first-person singular
   beside a first-person plural (*män bizgä kälämän*) and the plural beside a singular (*biz alma maŋa bärduq*).
 - Composing courses' shipped counts move (chg, mr and any whose sentences have a first- or second-person object): their

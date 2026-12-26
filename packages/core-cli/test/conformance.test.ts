@@ -1,6 +1,6 @@
 /**
- * TypeScript conformance harness (gameplan §15): every vector in /conformance,
- * through the core-cli protocol in-process. pipeline/tests/test_conformance.py
+ * TypeScript conformance harness (gameplan §15): every vector in /conformance and
+ * packages/katantra/vectors, through the core-cli protocol in-process. pipeline/tests/test_conformance.py
  * runs the same files through the core-cli subprocess. Matching rules (both
  * harnesses): objects match on the keys the vector lists, arrays element by
  * element, everything else by equality; `error` expects a failure containing it.
@@ -18,9 +18,14 @@ interface Vector {
   readonly error?: string;
 }
 
-const DIR = resolve(import.meta.dirname, "../../../conformance");
-const files = readdirSync(DIR).filter((f) => f.endsWith(".json")).sort();
-const suites = files.map((f) => ({ file: f, vectors: (JSON.parse(readFileSync(join(DIR, f), "utf8")) as { vectors: Vector[] }).vectors }));
+/** Nabu's own vectors, and the grammar's, which are Katantra's (ADR 0194): the engine they pin is reached through core here. */
+const DIRS = ["conformance", "packages/katantra/vectors"].map((d) => resolve(import.meta.dirname, "../../..", d));
+const suites = DIRS.flatMap((dir) =>
+  readdirSync(dir)
+    .filter((f) => f.endsWith(".json"))
+    .sort()
+    .map((f) => ({ file: f, vectors: (JSON.parse(readFileSync(join(dir, f), "utf8")) as { vectors: Vector[] }).vectors })),
+);
 
 /** Projects `actual` onto the shape of `expected`, so a failing diff shows only what the vector pins. */
 const project = (actual: unknown, expected: unknown): unknown => {

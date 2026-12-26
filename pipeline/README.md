@@ -15,7 +15,7 @@ Contents:
   GPU paths in `kaggle/` and `modal/` and the voices that need their own Python in `runtimes/`.
 - `nabu reports`, `corrections`, `review` (reports, learners' corrections and sign-offs into the
   sources), `nabu author` (LLM drafts), `nabu refs` (the reference library), `nabu speech serve`,
-  `nabu calibration` (with `notebooks/calibration.py`), `nabu tables`, `nabu fonts`,
+  `nabu calibration` (with `notebooks/calibration.py`), `nabu fonts`,
   `nabu import-librelingo`.
 
 `uv run nabu --help` lists every command.

@@ -19,10 +19,12 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
 - packages/core is pure: no I/O, no Date.now(), no Math.random(). Inject the clock and a seeded RNG.
 - The grammar engine (realise, merge, phrases, spell, sound and reading projections) is Katantra's (ADR 0191):
   packages/katantra/engine is a copy, never edited here. Change it in iwsfutcmd/katantra, then
-  `pnpm katantra update --from ../katantra`. conformance/ is edited here (its move is to come).
+  `pnpm katantra update --from ../katantra`. Its vectors (realisation, merging, phrases, spelling, projections) are
+  packages/katantra/vectors/ (ADR 0194), run by `pnpm conformance` beside conformance/, which is the app's own.
 - What is known of a language is Katantra's (ADR 0192, 0193): its words, rules, gloss labels, vowel marks and orthographies are
-  packages/katantra/languages/ (**languages/** below); reading schemes, keyboards and character tables are beside it. Edit them there, in place; before the PR, with a checkout of
-  iwsfutcmd/katantra (`add_repo`): `pnpm katantra save --to ../katantra`, `npm test`, commit and push there (straight to
+  packages/katantra/languages/ (**languages/** below), with how its rules were settled (languages/<lang>/notes/rules.md) and
+  their tables (phrases.md, ...); reading schemes, keyboards and character tables are beside it. Edit them there, in place; before the PR, with a checkout of
+  iwsfutcmd/katantra (`add_repo`): `pnpm katantra save --to ../katantra`, after a rule changed `npm run notes <lang>`, `npm test`, commit and push there (straight to
   its main), then `pnpm katantra update --from ../katantra`. The lint package's test fails until the copy is a pushed
   commit's. Nabu's own choices never go in those files: a lexeme's picture is in courses/images/lexemes/<lang>.yaml.
 - An orthography profile is two files (ADR 0193): languages/<lang>/orthographies/<id>.yaml says what is so (`spell`, sound,
@@ -32,7 +34,7 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
 - Direction comes from the script subtag (our own CLDR-built maximize plus generated script metadata; Intl.Locale#maximize
   only cross-checks, ADR 0017), never from a language name.
 - During IME composition: never submit, never normalize, never reset the input value.
-- Every new normalization, matching or grading behavior needs vectors in conformance/ that pass in BOTH the TS and Python harnesses.
+- Every new normalization, matching or grading behavior needs vectors in conformance/ (the engine's: Katantra's vectors/) that pass in BOTH the TS and Python harnesses.
 - Every content item and asset needs provenance and an SPDX license.
 - What the prompt does not decide, the learner may choose (ADR 0085): accept sets take every order, word choice,
   optional word and form whose translation would be the prompt, in both directions; never one that would translate
@@ -58,9 +60,8 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
 - pnpm katantra save|update|check  # packages/katantra: edits to a language → a Katantra checkout, and its commit → here (ADR 0192)
 - pnpm codegen                     # schemas/ and Katantra's → packages/schema (TS) + pipeline (Pydantic); CSS module types
 - pnpm cldr                        # regenerate packages/i18n/src/generated from the pinned CLDR packages
-- pnpm conformance                 # TS + Python harnesses over conformance/ (≥300 vectors)
+- pnpm conformance                 # TS + Python harnesses over conformance/ and Katantra's vectors
 - pnpm test:perf                   # grading p95 < 5 ms, 4× CPU throttling, cold caches (Chromium)
-- pnpm tables                      # regenerate packages/katantra/characters from pinned Unihan/OpenCC
 - pnpm courses                     # compile every course in courses/ (lint only; diagnostics as file:line)
 - cd pipeline && uv run nabu build ../courses/<id>   # write the bundle to dist/<id>; `uv run nabu lints` lists lints
 - pnpm bundles                     # build apps/web/public/bundles (git-ignored, ADR 0178; only courses whose inputs changed)
@@ -69,7 +70,7 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
 - pnpm fonts                       # build derived fonts from packages/ui/src/fonts/manifest.json (ADR 0151; never committed)
 - pnpm check:catalogs              # every UI catalog in packages/i18n/messages passes the catalog check (ADR 0070)
 - pnpm precheck                    # the fast checks the changes since the upstream can break (#405); the pre-PR step
-- pnpm regen [lang…]               # rewrite content-derived vectors, rules tables and core goldens (#404); review the diff
+- pnpm regen                       # rewrite the lint fixtures and core goldens content moves (#404); review the diff
 
 ## Working in this repo
 - Changes land through pull requests: push a branch, open a PR on top of the open stack (below), leave merging to the
@@ -104,11 +105,11 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
   personal Claude account) is an issue too, saying exactly what to run (the owner, 2026-12-17).
 - Before a PR the one step is `pnpm precheck` (#405): it maps the changed paths to the fast checks they can break (the
   course's compile (every course's when code `nabu build` runs changed), course and parity tests, placement bounds,
-  core goldens, conformance, vectors as `pnpm regen` writes them, codegen, catalogs, the tests you touched) and runs
+  core goldens, conformance, codegen, catalogs, the tests you touched) and runs
   only those. A Claude Code hook (.claude/settings.json) runs it
   before `git push` and blocks the push while one fails (`NABU_PRECHECK=off git push` skips it; say why in the PR).
   Leave full suites, planner walks, simulation, e2e and the visual matrix to CI. A pin your change moves: `pnpm regen`
-  (vectors, rules tables, core goldens), `nabu parity --write`. Write long output to a file; read its tail.
+  (lint fixtures, core goldens), Katantra's `npm run notes` (vectors, tables), `nabu parity --write`. Write long output to a file; read its tail.
 - Heavy compute (a course's clips, voice benches, GPU or hours-long jobs) runs on Kaggle, never on a session's CPU.
   Cloud sessions have the Kaggle API (the proxy adds credentials; `uvx --with six kaggle` with placeholders
   `KAGGLE_USERNAME=iwsfutcmd` and a 32-hex `KAGGLE_KEY`). pipeline/kaggle/audio_gpu.py makes a course's clips on a T4
@@ -525,12 +526,12 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
   schemas/examples/<dir>/{valid,invalid}, listed in `EXAMPLES`: a new schema gets both kinds.
 - Languages and units are sources, edited directly. docs/migration/ and docs/lexical-forms/ are frozen records.
 
-## Rules (docs/rules-design.md, docs/rules/<lang>.md)
+## Rules (docs/rules-design.md, languages/<lang>/notes/rules.md)
 - A lexeme's lexical form is its `form`: a string in the language's notation (language.yaml `notation`; signs as escapes)
   or a verb's radicals (`RadicalForm`). Each profile's `spell` (and its vocalized layer's) writes it; core runs it
-  (`compileSpeller`, `spell`; conformance/spell.json).
+  (`compileSpeller`, `spell`; packages/katantra/vectors/spell.json).
 - Rules are data in language.yaml (`rootClasses`, `stems`, `realisation`, `phonology`); core `realise`, `realiseToken`,
-  `paradigm` give each `{rule, branch}` taken (conformance/realise.json). Patterns name every boundary (`+`, `+?`, `#`).
+  `paradigm` give each `{rule, branch}` taken (packages/katantra/vectors/realise.json). Patterns name every boundary (`+`, `+?`, `#`).
   Branch names are lower-case ASCII and stable (they enter card keys).
 - Bundles carry no rule, notation, form or `spell`; they carry what the compiler works out (nabu/paradigms.py via
   core-cli): `cells`, `principalParts`, each inflecting lexeme's `paradigm`, `regularised`, `mixed`. A form spelled
@@ -602,7 +603,7 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
   whose meaning is not its parts' is a lexeme of its own listing its `lexemes`; the bundle's `madeOf` (one level) lists
   them in the gloss dialog (`PartsList`). Synchronic formations only; REVIEW.
 - Core derives composites once (`compileLanguage`); Python takes them from core-cli `composites`. Read `lang.lexemes`.
-  Lints: `lexeme.derivable`, `lexeme.override`, `lexeme.head-takes`, `lexeme.underivable`; vectors conformance/compose.json.
+  Lints: `lexeme.derivable`, `lexeme.override`, `lexeme.head-takes`, `lexeme.underivable`; vectors packages/katantra/vectors/compose.json.
 
 ## Gates (ADR 0172–0173)
 - A gate credits a target only where the answer writes it on its tested words (`testedTokens`, `gateWrites`); an
@@ -680,7 +681,7 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
   Never tell a learner "another word" and then "right".
 - Credit follows the labels (learner/credit.ts): right sound, wrong letter misses `write-script` where the word has a
   spelling leftover; another form misses the form. The fold counts misses per correspondence (`state.letters`).
-- A new correspondence needs vectors in conformance/projection.json and grade.json, its courses' bundles rebuilt and their
+- A new correspondence needs vectors in packages/katantra/vectors/projection.json and grade.json, its courses' bundles rebuilt and their
   lessons looked at.
 
 ## Gloss labels (ADR 0164)

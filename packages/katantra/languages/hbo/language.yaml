@@ -28,12 +28,12 @@ bare:
 # The closed classes (ADR 0162), which the closed-first track teaches before its vocabulary: these parts of speech,
 # every bound lexeme, and the words counted with them as the other courses' are: הָיָה, יֵשׁ and אַיִן, כֹּל, הִנֵּה and
 # בִּי, the pronominal adverbs (where, when, how, why, here, there, thus) and the words of degree and focus (גַּם, עוֹד,
-# מְאֹד, רַק, אַךְ, עַתָּה, יַחַד). docs/rules/hbo-closed.md lists them with the unit that teaches each. REVIEW.
+# מְאֹד, רַק, אַךְ, עַתָּה, יַחַד). Nabu's docs/rules/hbo-closed.md lists them with the unit that teaches each. REVIEW.
 closed:
   pos: [ADP, AUX, CCONJ, DET, NUM, PART, PRON, SCONJ]
   also: ['lexeme:akh', 'lexeme:attah', 'lexeme:ay', 'lexeme:ayin.whence', 'lexeme:ayyeh', 'lexeme:bi', 'lexeme:eifoh', 'lexeme:ekh', 'lexeme:eyn', 'lexeme:gam', 'lexeme:halom', 'lexeme:hayah', 'lexeme:hinneh', 'lexeme:ken', 'lexeme:koh', 'lexeme:kol', 'lexeme:lammah', 'lexeme:maddua', 'lexeme:matay', 'lexeme:meod', 'lexeme:od', 'lexeme:po', 'lexeme:raq', 'lexeme:sham', 'lexeme:yahdav', 'lexeme:yesh']
   except: ['lexeme:impv.long', 'lexeme:energic', 'lexeme:par']  # the lengthened imperative (לְכָה), the energic nun (אֵינֶנּוּ) and the paragogic nun (יַאֲרִכוּן): until a closed-first sentence writes one
-# What a word needs before it is one (ADR 0158; docs/rules/hbo.md): a verb is no word until its form is set (a
+# What a word needs before it is one (ADR 0158; notes/rules.md): a verb is no word until its form is set (a
 # conjugation or mood, the imperative, an infinitive, a participle), by the lexemes merged with it (lexemes.yaml: the
 # perfect's endings with qatal's zero or the weqatal's vav, the prefixes with yiqtol's zero or the wayyiqtol's vav,
 # and their endings); a noun until its number is (a zero: its plural is its own stored form), an adjective its gender
@@ -110,7 +110,7 @@ labels:
 - {feats: {Aspect: Perf, Gender: Fem, Mood: Ind, Number: Plur, Person: '3', Tense: Past, VerbForm: Fin}, gloss: {en: 'and they (f.) did: the narrative past, they (women)'}, was: 'form:wayyiqtol-3fp'}
 - {feats: {Gender: Fem, Number: Sing, VerbForm: Part, Voice: Pass}, gloss: {en: 'passive participle, feminine singular: done, -ed, of a woman (בְּרוּכָה ''blessed'')'}, was: 'form:ptc-pass-fs'}
 - {feats: {Definite: Cons}, gloss: {en: 'construct state: ''X of …'', the noun bound to the next (בְּתוֹךְ הַגָּן ''in the middle of the garden''; דְּבַר יְהוָה ''the word of the LORD'')'}, was: 'form:cstr'}
-# Merging across words (ADR 0158; docs/rules/hbo-phrases.md; issue #64). Every role and note is REVIEW, drafted
+# Merging across words (ADR 0158; notes/phrases.md; issue #64). Every role and note is REVIEW, drafted
 # 2026-12-18 from JM §§ 148-154 (the subject and the verb's agreement), 148a (adjectives), 129 (the construct).
 phrase:
   PRON:
@@ -274,7 +274,7 @@ rules:
 - id: 'rule:hbo-wayyiqtol'
   name: {en: "the narrative past wayyiqtol"}
   branches: {double: {en: "after its wa-"}, alef: {en: "before the prefix for 'I'"}}
-# Rules in a lexicon (docs/rules/hbo.md; docs/rules-design.md): hbo's notation, root classes, stem templates,
+# Rules in a lexicon (notes/rules.md; spec/rules.md): hbo's notation, root classes, stem templates,
 # realisation rules and rewrites, read by @nabu/core (`compileLanguage`, `realise`; core-cli realise, realise-token,
 # paradigm; conformance/realise-hbo.json); never shipped. Every rule and branch is REVIEW: drafted from Joüon and
 # Muraoka (2011, the second edition's sections: JM § n, page) and the course's own words (the Westminster Leningrad
@@ -397,7 +397,7 @@ classes:
 - {id: construct-same, pos: NOUN, notes: {en: 'REVIEW: a noun whose construct singular is its absolute: a monosyllable whose vowel does not reduce, or a segolate (קוֹל, שֵׁם, אֶרֶץ: JM § 92): stated per noun.'}}
 - {id: construct-i, pos: NOUN, notes: {en: 'Father and brother (אָב, אָח; JM § 98, nos. 1-2, and חָם): -î- before the singular suffixes (אָבִיךָ, אָחִיו, אָבִינוּ), the old genitive vowel: the suffixes'' own forms after the class.'}}
 - {id: qere-adonay, pos: PROPN, notes: {en: 'REVIEW: יְהוָה, read ʾădōnāy (its qere): a prefix takes the vowel it would before אֲדֹנָי and the yod no shewa (לַיהוָה, בַּיהוָה, וַיהוָה; ADR 0084).'}}
-# A verb's root class: the first that holds, never stored (docs/lexical-forms/apc.md, 'A verb's form'; JM §§ 68-82).
+# A verb's root class: the first that holds, never stored (Nabu's docs/lexical-forms/apc.md, 'A verb's form'; JM §§ 68-82).
 rootClasses:
 - {id: iii-he, radical: 3, in: "[ה]"}
 - {id: hollow, radical: 2, in: "{WY}"}
@@ -738,7 +738,7 @@ realisation:
   blocks:
   - suffix:
     - {branch: same, add: ""}  # the stem alone: the token's cons and sg are its own lexemes
-# Rewrites, in order, each once over the whole token (docs/rules-design.md, section 2).
+# Rewrites, in order, each once over the whole token (spec/rules.md).
 phonology:
 # The prefix conjugation's 1st person singular: א with segol where the others have hiriq, with hataf patah where they
 # have shewa (JM § 44, p. 124; P2 p. 620; § 52 for the piel).

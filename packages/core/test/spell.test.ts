@@ -1,6 +1,6 @@
 /**
  * Spelling a lexical form (docs/rules-design.md, stage 1): an orthography's `spell` statement run over
- * a lexeme's form (`compileSpeller`, `spell`). conformance/spell.json pins each rule of apc's three
+ * a lexeme's form (`compileSpeller`, `spell`). packages/katantra/vectors/spell.json pins each rule of apc's three
  * statements on a word; these tests hold the statements against apc's whole lexicon, and tie the
  * Arabizi statement's free alternatives to the profile's sound statement: an alternative either
  * compares as the same word under the stated free correspondences (e/i, i/ee, o/u, e/ei, an initial

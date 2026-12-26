@@ -1,7 +1,7 @@
 /**
  * The order a token's lexemes are written in follows from what each merges onto (ADR 0158 §2, amended 2026-12-01:
  * derived, never the order they were added in): on each side a lexeme stands outside those that bring a value its
- * conditions mention. Every arb token pinned in conformance/realise-arb.json, its lexemes given in any order, is put
+ * conditions mention. Every arb token pinned in packages/katantra/vectors/realise-arb.json, its lexemes given in any order, is put
  * back by `mergeOrder` into an order that realises the same form; written in another order, it is written so all the
  * same.
  */
@@ -22,7 +22,7 @@ interface Vector {
   readonly args: { readonly lexemes: readonly WrittenLexeme[] };
   readonly expected: { readonly ok: boolean; readonly value?: { readonly form: string } };
 }
-const vectors = (JSON.parse(readFileSync(resolve(ROOT, "conformance/realise-arb.json"), "utf8")) as { vectors: readonly Vector[] }).vectors.filter(
+const vectors = (JSON.parse(readFileSync(resolve(ROOT, "packages/katantra/vectors/realise-arb.json"), "utf8")) as { vectors: readonly Vector[] }).vectors.filter(
   (v) => v.expected.ok && v.args.lexemes.length > 2,
 );
 

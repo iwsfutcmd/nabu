@@ -1,5 +1,5 @@
 /**
- * Realisation (ADR 0145; docs/rules-design.md, sections 2 and 4): a lexeme in a cell made into its
+ * Realisation (ADR 0145; spec/rules.md): a lexeme in a cell made into its
  * lexical form, boundaries kept, in this order: blocking (the most specific listed or pinned form
  * of the lexeme for the cell), the stem (a base through its language's stem templates by root
  * class), the affix blocks of the first realisation rule that holds, the allomorphs of the token's
@@ -157,7 +157,7 @@ export interface RealiseOptions {
   /**
    * false: pass over forms that pin spellings only (no `form`, no `stem`), as if they were not
    * stored: what the rules and the lexical forms give. The compiler's check of the course's tokens
-   * asks this (docs/rules-design.md, stage 2): a spelling pinned before the rules were written is a
+   * asks this (Nabu's docs/rules-design.md, stage 2): a spelling pinned before the rules were written is a
    * copy of what the course writes, not an account of it.
    */
   readonly spellings?: boolean;
@@ -192,7 +192,7 @@ export interface RealiseOptions {
    */
   readonly variant?: number;
   /**
-   * true: as a paradigm's cells are listed (docs/rules-design.md, stage 4), a rule says something of
+   * true: as a paradigm's cells are listed (Nabu's docs/rules-design.md, stage 4), a rule says something of
    * the cell or nothing is given. A rule with blocks of which no exponent names the cell (a noun's
    * plural, where the rule has only a feminine) is `no-rule`, not the bare stem; a phrase (a lexical
    * form with a space: its words are not one word's cells) is `form` in every cell. A rule with no blocks (an adjective that does

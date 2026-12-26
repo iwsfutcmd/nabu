@@ -1,5 +1,5 @@
 /**
- * Accent rules (a rewrite's `accent`; docs/rules/grc.md): a word's pitch accent placed by counting
+ * Accent rules (a rewrite's `accent`; languages/grc/notes/rules.md): a word's pitch accent placed by counting
  * its syllables from the end, as the language's notation (`prosody`) says what a syllable's nucleus
  * is, which are long and what the accent marks are. Each letter is read as its canonical
  * decomposition, a base letter and marks, so a mark NFC composes into its letter is seen.

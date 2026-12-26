@@ -825,7 +825,7 @@ CHG_AR = "chg-Arab/standard"
 CHG_LA = "chg-Latn/schluessel"
 # Schluessel's letters (2018, xii-xxxii), decomposed: a reading of the Arabic, one letter a sound.
 # A hyphen joins the Persian ezafe (tārīḫ-i) to its word; a middle dot is where the Arabic has a
-# half-space (širin·dur, bē·iḫtiyār: docs/rules/chg.md).
+# half-space (širin·dur, bē·iḫtiyār: packages/katantra/languages/chg/notes/rules.md).
 _LETTER = r"[a-zŋʿʾ\u0300\u0301\u0304\u0307\u0308\u030c\u0323\u032e\u0331]"
 SCHLUESSEL = regex.compile(rf"{_LETTER}+(?:[-\u00b7]{_LETTER}+)*", regex.IGNORECASE)
 

@@ -81,7 +81,7 @@
       }
     },
     "lexical": {
-      "description": "For each category, the features a member has of itself, the same in all its forms (ADR 0145: a lexical feature; a Spanish noun's gender). A lexeme stores one only where no default gives it, and it is then a part to learn (ADR 0146). A lexeme whose forms name the feature chooses it on its tokens instead (hermano, hermana), which the converter's reports list (docs/migration).",
+      "description": "For each category, the features a member has of itself, the same in all its forms (ADR 0145: a lexical feature; a Spanish noun's gender). A lexeme stores one only where no default gives it, and it is then a part to learn (ADR 0146). A lexeme whose forms name the feature chooses it on its tokens instead (hermano, hermana), which the converter's reports list (Nabu's docs/migration).",
       "type": "object",
       "propertyNames": {
         "$ref": "common.schema.json#/$defs/PartOfSpeech"
@@ -132,7 +132,7 @@
       }
     },
     "unmarked": {
-      "description": "Each feature's unmarked values, which the course uses from the start and never introduces as a part (es: Mood Ind, VerbForm Fin, Number Sing): taught, where the compiler lists a paradigm's cells (docs/rules-design.md, stage 4), as a citation or bare cell's values are. Never a learner's part.",
+      "description": "Each feature's unmarked values, which the course uses from the start and never introduces as a part (es: Mood Ind, VerbForm Fin, Number Sing): taught, where the compiler lists a paradigm's cells (Nabu's docs/rules-design.md, stage 4), as a citation or bare cell's values are. Never a learner's part.",
       "type": "object",
       "minProperties": 1,
       "propertyNames": {
@@ -245,7 +245,7 @@
       }
     },
     "principalParts": {
-      "description": "For each category, the cells shown after its lemma wherever a word is presented as itself, in order (docs/rules-design.md, stage 4; the owner's answer 1: an apc verb is cited by its he-past, the he-present beside it). The compiler lists each among the category's cells and spells it from the rules; a lexeme the rules give no form for there shows none.",
+      "description": "For each category, the cells shown after its lemma wherever a word is presented as itself, in order (Nabu's docs/rules-design.md, stage 4; the owner's answer 1: an apc verb is cited by its he-past, the he-present beside it). The compiler lists each among the category's cells and spells it from the rules; a lexeme the rules give no form for there shows none.",
       "type": "object",
       "propertyNames": {
         "$ref": "common.schema.json#/$defs/PartOfSpeech"
@@ -320,7 +320,7 @@
       }
     },
     "rules": {
-      "description": "The rules the language names and has not written yet (docs/migration-design.md: rules come after the switch, one at a time, each a file of its own with its vectors). A rule named here is its name and what a learner is shown for it: what a `construction:` KC was. A sentence names the ones it is an example of (`uses`), and a node the ones it introduces.",
+      "description": "The rules the language names and has not written yet (Nabu's docs/migration-design.md: rules come after the switch, one at a time, each a file of its own with its vectors). A rule named here is its name and what a learner is shown for it: what a `construction:` KC was. A sentence names the ones it is an example of (`uses`), and a node the ones it introduces.",
       "type": "array",
       "items": {
         "$ref": "#/$defs/NamedRule"
@@ -330,14 +330,14 @@
       "$ref": "#/$defs/Notation"
     },
     "rootClasses": {
-      "description": "The root classes of its bases (docs/rules-design.md, section 3): computed from a base's radicals, never stored. The first whose condition holds is the base's class; one with no condition is the elsewhere class.",
+      "description": "The root classes of its bases (spec/rules.md): computed from a base's radicals, never stored. The first whose condition holds is the base's class; one with no condition is the elsewhere class.",
       "type": "array",
       "items": {
         "$ref": "#/$defs/RootClass"
       }
     },
     "stems": {
-      "description": "Its stem templates (docs/rules-design.md, section 2): a base's stem for a stem id, by its Form and root class. Where several fit, the one with the most conditions wins; a stem with no class fits every class its Form has no stem of its own for.",
+      "description": "Its stem templates (spec/rules.md): a base's stem for a stem id, by its Form and root class. Where several fit, the one with the most conditions wins; a stem with no class fits every class its Form has no stem of its own for.",
       "type": "array",
       "items": {
         "$ref": "#/$defs/Stem"
@@ -351,14 +351,14 @@
       }
     },
     "realisation": {
-      "description": "Its realisation rules (ADR 0145; docs/rules-design.md, section 2), in order: the first whose `when` holds of a lexeme and a cell realises it. Each has a rule id, a stem and affix blocks whose exponents are the rule's branches (ADR 0146: a rule's parts).",
+      "description": "Its realisation rules (ADR 0145; spec/rules.md), in order: the first whose `when` holds of a lexeme and a cell realises it. Each has a rule id, a stem and affix blocks whose exponents are the rule's branches (ADR 0146: a rule's parts).",
       "type": "array",
       "items": {
         "$ref": "#/$defs/RealisationRule"
       }
     },
     "phonology": {
-      "description": "Its ordered rewrite rules over the whole lexical form, boundaries kept (docs/rules-design.md, section 2): each applied once, in order, at every place it matches.",
+      "description": "Its ordered rewrite rules over the whole lexical form, boundaries kept (spec/rules.md): each applied once, in order, at every place it matches.",
       "type": "array",
       "items": {
         "$ref": "#/$defs/Rewrite"
@@ -480,7 +480,7 @@
     },
     "Notation": {
       "title": "Notation",
-      "description": "How the language writes a lexical form (ADR 0145; docs/lexical-forms/<lang>.md): the signs for its vowels, its long vowels and no vowel, the marks a letter carries in the order the notation names them, and the named sets a profile's `spell` refers to as {name}. Read by @nabu/core (`compileSpeller`); never shipped in a bundle.",
+      "description": "How the language writes a lexical form (ADR 0145; Nabu's docs/lexical-forms/<lang>.md): the signs for its vowels, its long vowels and no vowel, the marks a letter carries in the order the notation names them, and the named sets a profile's `spell` refers to as {name}. Read by @nabu/core (`compileSpeller`); never shipped in a bundle.",
       "type": "object",
       "required": [
         "sets"
@@ -993,7 +993,7 @@
     },
     "Rewrite": {
       "title": "Rewrite",
-      "description": "One rewrite rule over the whole lexical form (docs/rules-design.md, section 2). Patterns match letters with their sets of marks, never code points in a row: a letter, {set} or [set] of letters, or . (any letter), then its marks exactly (none written: no marks; {set} or [set] of marks: one of them; *: any; in `to` alone, ∅ after a copied letter: its vowel sign taken off, its other marks kept); + a boundary, +? one or none, # the form's edge (only in `after` and `before`). `to` writes the matched span again: the n-th {set}, [set], ., +? or set of marks of `to` copies the n-th of `find`, and marks written on a copied letter replace its vowel sign. `map` (in place of `to`) maps the letter `find` matches. `after` and `before` are what must stand before and after the span (several: any of them); `at` ties it to the form's start or end.",
+      "description": "One rewrite rule over the whole lexical form (spec/rules.md). Patterns match letters with their sets of marks, never code points in a row: a letter, {set} or [set] of letters, or . (any letter), then its marks exactly (none written: no marks; {set} or [set] of marks: one of them; *: any; in `to` alone, ∅ after a copied letter: its vowel sign taken off, its other marks kept); + a boundary, +? one or none, # the form's edge (only in `after` and `before`). `to` writes the matched span again: the n-th {set}, [set], ., +? or set of marks of `to` copies the n-th of `find`, and marks written on a copied letter replace its vowel sign. `map` (in place of `to`) maps the letter `find` matches. `after` and `before` are what must stand before and after the span (several: any of them); `at` ties it to the form's start or end.",
       "type": "object",
       "required": [
         "id"
@@ -1227,7 +1227,7 @@
           }
         },
         "was": {
-          "description": "The KC whose gloss and notes these were (docs/migration-design.md): kept so a reviewer can trace it. It goes with the switch.",
+          "description": "The KC whose gloss and notes these were (Nabu's docs/migration-design.md): kept so a reviewer can trace it. It goes with the switch.",
           "$ref": "common.schema.json#/$defs/KcId"
         }
       }
@@ -1288,7 +1288,7 @@
           }
         },
         "was": {
-          "description": "The KC whose gloss and notes these were (docs/migration-design.md): kept so a reviewer can trace it. It goes with the switch.",
+          "description": "The KC whose gloss and notes these were (Nabu's docs/migration-design.md): kept so a reviewer can trace it. It goes with the switch.",
           "$ref": "common.schema.json#/$defs/KcId"
         }
       }

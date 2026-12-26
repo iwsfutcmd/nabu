@@ -1,5 +1,5 @@
 /**
- * grc's order follows from what each of its affixes merges onto (ADR 0158 §2; docs/rules/grc.md): after a verb's stem
+ * grc's order follows from what each of its affixes merges onto (ADR 0158 §2; packages/katantra/languages/grc/notes/rules.md): after a verb's stem
  * its tense and mood (a zero, or the aorist's and the future's -σ-), the middle-passive's zero where there is one, then
  * the person; after an adjective its degree, then (with a determiner's and a pronoun's) its gender, then its case and
  * number. Every grc token that writes a base and two lexemes or more, the lexemes picked in any order, is put back by

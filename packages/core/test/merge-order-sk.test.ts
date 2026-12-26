@@ -1,5 +1,5 @@
 /**
- * sk's order follows from what each of its affixes merges onto (ADR 0158 §2; docs/rules/sk.md): after a verb's stem
+ * sk's order follows from what each of its affixes merges onto (ADR 0158 §2; packages/katantra/languages/sk/notes/rules.md): after a verb's stem
  * its tense (a zero), then the person; ne- before it; after an adjective its degree, then (with a determiner's and a
  * numeral's) its gender and a masculine's animacy, then its case and number. Every sk token that writes a base and two
  * lexemes or more, the lexemes picked in any order, is put back by `mergeOrder` into the order the token writes them,

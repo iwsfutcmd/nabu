@@ -178,7 +178,7 @@ describe("a form written more than one way", () => {
 
   it("is one spelling where the profile reads both alike: chg's scribes' letters (ʿāliminizlar, written with and without ی)", () => {
     const chg = loadCourse("chg");
-    // -iŋizlar is the possessive "your, of several" (poss2 -iŋiz + poss.pl -lar), the word in the nominative (docs/rules/chg.md).
+    // -iŋizlar is the possessive "your, of several" (poss2 -iŋiz + poss.pl -lar), the word in the nominative (packages/katantra/languages/chg/notes/rules.md).
     const cell = "Case=Nom;Number[psor]=Plur;Person[psor]=2;Polite=Form";
     // The course writes it both ways, with one reading.
     const written = writing(chg, "lexeme:alim").filter(({ text, at }) => formCellAt(chg, text, at, "lexeme:alim") === cell);

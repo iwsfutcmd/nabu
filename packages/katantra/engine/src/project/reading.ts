@@ -1,5 +1,5 @@
 /**
- * The reading side of a scheme's statement (ADR 0148; docs/migration-design.md, "Stages 5 and 6"):
+ * The reading side of a scheme's statement (ADR 0148; Nabu's docs/migration-design.md, "Stages 5 and 6"):
  * how a reading in the scheme relates to a spelling of the orthography it annotates (`of`), and
  * which of its pieces the script leaves open, for reading cards and minimal ruby (ADR 0131, 0141).
  *

@@ -53,7 +53,7 @@ verbs bar-, bär-, käl-, al-, kör-, bil-, ye-.
 
 ## Changes to the lexicon it needed
 
-- 31 new lexemes from Schluessel's glossary, each with a form in the notation (docs/rules/chg.md) that spells his
+- 31 new lexemes from Schluessel's glossary, each with a form in the notation (packages/katantra/languages/chg/notes/rules.md) that spells his
   Arabic and his reading: učun, ägär, lekin, čūnke, āri, yaq, qačan, qaysi, qäni, qandaǧ, qančä, nečük, ušbu, hämmä,
   barčä, biräw, säksän, munčä, lāzim, tilä-; the hosts above.
 - ul takes an- before the locative and the ablative (anda, andin; S 10.13, p. 85-86).

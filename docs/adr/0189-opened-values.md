@@ -38,7 +38,7 @@ or on yaǧač (a league).
   refs") left it to the references. Eckmann's rule (§54, p. 106) makes no exception for time, though his own examples of
   durations after a numeral are all singular; Schluessel 2018 has a plural of "year" in a reading, after "several", not
   after a numeral. Neither book was found to show the very form, so it is REVIEW; it is one `lacks` away.
-- Vectors: conformance/realise-chg-phrases.json, `phrase-variants/chg/numeral*`.
+- Vectors: packages/katantra/vectors/realise-chg-phrases.json, `phrase-variants/chg/numeral*`.
 
 ## Amendment (#474): other values in place of the plural (`unmarked`'s `as`)
 
@@ -57,4 +57,4 @@ instead (`as`), and a semantic class the word must have or not (`semantic`, `not
 - apc's nouns of people have the class `person`; a noun with none names no person (REVIEW). No new feature: arb and fa
   store `Animacy`, but in apc a value of its own would also keep a lexical swap from putting a thing in a person's place,
   which the owner allows (#161).
-- Vectors: conformance/realise-apc-phrases.json, `phrase-variants/apc/things*`, `people*`.
+- Vectors: packages/katantra/vectors/realise-apc-phrases.json, `phrase-variants/apc/things*`, `people*`.

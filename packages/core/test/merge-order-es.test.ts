@@ -1,5 +1,5 @@
 /**
- * es's order follows from what each of its affixes merges onto (ADR 0158 §2; docs/rules/es.md): after a verb's stem
+ * es's order follows from what each of its affixes merges onto (ADR 0158 §2; packages/katantra/languages/es/notes/rules.md): after a verb's stem
  * its tense or mood (a zero), the negative command's zero, then the person; after an adjective, a determiner, a
  * numeral, a participle or lo its gender, then its number. Every es token that writes a base and two lexemes or more,
  * the lexemes picked in any order, is put back by `mergeOrder` into the order the token writes them, and every token

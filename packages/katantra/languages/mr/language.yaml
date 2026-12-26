@@ -11,7 +11,7 @@
 # genitive's -चा agrees with the noun it qualifies, not the one it is written on: its token chooses that gender,
 # number and case (-चा, -ची, -चे, -च्या), as a pronoun chooses its own.
 #
-# Marathi merges (ADR 0158; docs/rules/mr.md): a noun is its stem and the lexeme that brings its case and number
+# Marathi merges (ADR 0158; notes/rules.md): a noun is its stem and the lexeme that brings its case and number
 # (dir.sg, dir.pl, obl.sg, obl.pl: one ending, by gender and by the ending its lemma is cited in); an adjective or a
 # possessive takes a gender zero (m, f, n) first; a verb takes its form (prs -त-, pst -ल-, fut, the infinitive -णे,
 # the participle -त, the converb -ऊन, the supine -आयला, the command) and, if finite, its person (1sg … 3pl), whose
@@ -70,7 +70,7 @@ unmarked: {Case: [Nom], Gender: [Masc], Number: [Sing]}
 # The closed classes (ADR 0162), which the closed-first track teaches before its vocabulary: these parts of speech,
 # every bound lexeme (the endings and the postpositions), and the words counted with them as the other courses' are:
 # असणे and its negative, the verbs of wanting and needing (पाहिजे, नको, हवा), होणे, the pronominal adverbs (here,
-# there, where, when, how, why, now), the words of time and degree. docs/rules/mr-closed.md lists them. REVIEW.
+# there, where, when, how, why, now), the words of time and degree. Nabu's docs/rules/mr-closed.md lists them. REVIEW.
 closed:
   pos: [ADP, AUX, CCONJ, DET, NUM, PART, PRON, SCONJ]
   also: ['lexeme:aj', 'lexeme:ajun', 'lexeme:ase', 'lexeme:ata', 'lexeme:hava', 'lexeme:ho', 'lexeme:ithe', 'lexeme:jara', 'lexeme:ka.why', 'lexeme:kadhi', 'lexeme:kal', 'lexeme:khup', 'lexeme:kiti', 'lexeme:kuthe', 'lexeme:lagec', 'lexeme:nako', 'lexeme:nantar', 'lexeme:nehmi', 'lexeme:pahije', 'lexeme:tithe', 'lexeme:udya']
@@ -109,10 +109,10 @@ classes:
 - {id: past-a, pos: VERB, gloss: {en: 'a verb whose past takes -आ- before -ल- (निघणे, निघाला; मिळणे, मिळाला)'}, notes: {en: 'Dhongade & Wali (2009) p. 81: nigh, miḷ, pәḷ, uḍ.'}}
 - {id: past-i, pos: VERB, gloss: {en: 'a verb whose past takes -इ- before -ल- (पाहणे, पाहिला; राहणे, राहिला)'}, notes: {en: 'Dhongade & Wali (2009) p. 81, where the -i- is optional (moh, toš, rah, pah); the course writes it.'}}
 - {id: helping-i, pos: VERB, gloss: {en: 'a verb whose stem takes i before an ending in a consonant (लिहिणे, लिहितो, लिहिला; लिहीन)'}, notes: {en: 'Its imperative लिही and participle लिहीत are listed.'}}
-# Shown after a verb's lemma (docs/rules-design.md, stage 4): the past, he (गेला, केला), where the stem changes.
+# Shown after a verb's lemma (Nabu's docs/rules-design.md, stage 4): the past, he (गेला, केला), where the stem changes.
 principalParts:
   VERB: [{Gender: Masc, Number: Sing, Person: '3', Tense: Past, VerbForm: Fin}]
-# Merging across words (ADR 0158 carried to phrases; docs/rules/mr-phrases.md). A subject in the direct case marks its
+# Merging across words (ADR 0158 carried to phrases; notes/phrases.md). A subject in the direct case marks its
 # person, number and gender on its finite verb (मी जातो, ती गेली, ते आले); a verb that takes an object (`Subcat: Tran`,
 # stored on the verb) agrees in the past with its object in the direct case instead, whatever its subject (मी आंबा
 # खाल्ला, तिने पोळी खाल्ली: Dhongade & Wali 2009, pp. 91-93; Pandharipande 2007), and with neither where the object
@@ -365,7 +365,7 @@ labels:
 - {feats: {Number: Plur, Person: '1', Tense: Fut, VerbForm: Fin}, gloss: {en: 'future: we (आम्ही, आपण)'}}
 - {feats: {Number: Plur, Person: '2', Tense: Fut, VerbForm: Fin}, gloss: {en: 'future: you all, or you politely (तुम्ही)'}}
 - {feats: {Number: Plur, Person: '3', Tense: Fut, VerbForm: Fin}, gloss: {en: 'future: they (ते, त्या, ती)'}}
-# How mr writes a lexical form (docs/rules/mr.md): a phonemic Latin in the letters of ISO 15919, written as the word is
+# How mr writes a lexical form (notes/rules.md): a phonemic Latin in the letters of ISO 15919, written as the word is
 # said, so that a schwa the spelling writes and the word does not say is left out (mulgā, karto, bollā) and one it says
 # is written (kamaḷ, putra). A consonant before another with no vowel between is written with its inherent a by the
 # Devanagari (मुलगा); a conjunct is marked _ (tum_hī तुम्ही, kut_rā कुत्रा, ghoḍ_yā घोड्या). ṁ is the anusvara (ं), ṟ

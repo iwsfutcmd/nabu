@@ -1,6 +1,6 @@
 # South Tyrolean (courses/bar)
 
-Notes for this language only; the root CLAUDE.md applies too. Its lexicon is packages/katantra/languages/bar, its rules docs/rules/bar*.md.
+Notes for this language only; the root CLAUDE.md applies too. Its lexicon is packages/katantra/languages/bar, its rules in notes/ there (docs/rules/bar-closed.md: the closed-first track).
 
 ## The course (see docs/adr/0156)
 - courses/bar is the South Tyrolean dialect (bar-Latn-IT), never Standard German, for English speakers, A1 to early A2
@@ -21,7 +21,7 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is pac
 - The units and lexicon were first written by a generator (library: `nabu/notes/bar/generator`); edit the YAML now.
 
 ## Merging
-- bar merges (2026-11-29, docs/rules/bar.md): its realisation rules are affixes' allomorphs now. A verb's tense or mood
+- bar merges (2026-11-29, packages/katantra/languages/bar/notes/rules.md): its realisation rules are affixes' allomorphs now. A verb's tense or mood
   is a zero (`pres`; `past` and `sub` only after their classes' verbs) and the person an ending (`1sg` … `3pl`; 3sg ∅
   after a past and in the modals); the command is `imp.sg`/`imp.pl`; `ptcp` is a circumfix (g- … -t, an allomorph's
   `prefix`). A noun takes `sg`/`pl` (by class), then a case zero (`nom`, `acc`, `dat`: the noun marks none); an
@@ -52,7 +52,7 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is pac
   the specs are the source. Build through the library's build.py, which writes new words whole and base first
   (#190). Every line is REVIEW.
 - Every target is gated on both tracks. Twelve had no host the lessons leave to a gate until #188 gave them one
-  (docs/rules/bar.md, "Gate hosts"): plural classes on Buach, Gortn, Stube; new verbs betn, segnen, schwimmen (and
+  (packages/katantra/languages/bar/notes/rules.md, "Gate hosts"): plural classes on Buach, Gortn, Stube; new verbs betn, segnen, schwimmen (and
   wischn, lossn on closed-first); Meis and nimp left to closed-first's gates as on main; main's lessons write Briader
   and Stubn (two of three words), its ua gates ask Biacher. Their gates are the library's
   `gates/hosts.txt`. A lesson writing a host's gated form (Biacher, er betet, du wisch …) takes its gates' host away.

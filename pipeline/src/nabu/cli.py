@@ -902,19 +902,6 @@ def import_librelingo(
     typer.echo(f"wrote {out} ({len(imported.units)} units)")
 
 
-@app.command()
-def tables(
-    out: Annotated[Path, typer.Option(help="Output directory.")] = Path(
-        "../packages/katantra/characters"
-    ),
-) -> None:
-    """Regenerate profile data tables from pinned Unihan and OpenCC sources."""
-    from nabu.tables import generate
-
-    for path in generate(out):
-        typer.echo(f"wrote {path}")
-
-
 fonts_app = typer.Typer(
     no_args_is_help=True, help="Derived fonts (ADR 0151): built from the font manifest."
 )

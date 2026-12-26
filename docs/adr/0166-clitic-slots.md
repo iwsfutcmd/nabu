@@ -8,7 +8,7 @@
   [0159](0159-learning-merged-lexemes.md) (feature values only say what merges with what) and
   [0160](0160-persian-transcription.md) (fa's clitics, `clitic`, the `=` join). Amends, once accepted:
   [0145](0145-lexical-model.md)'s "an entry is one of the three" (a lexeme with a part of speech that merges onto a
-  host may also say what it brings), and docs/rules/fa.md's "the ezafe and the possessives are words of their own
+  host may also say what it brings), and packages/katantra/languages/fa/notes/rules.md's "the ezafe and the possessives are words of their own
   written onto their host: no `on`".
 - The owner, 2026-12-01: the fa rules explorer builds پدرمت (پدر + poss-1sg + poss-2sg), "which is ungrammatical. A
   Persian noun phrase takes one possessive"; wanted: "a way for a clitic to say what it excludes or must follow,
@@ -24,7 +24,7 @@ only: its `on` fails on the word as it stands (`attach`: `pos`, `has`, `needs`, 
 value the word already has (`twice`). A lexeme with no `on` is never refused, and one that brings no value is never
 refused twice. The explorer's add box (`addable`, through `mergeable`) offers whatever the engine would take.
 
-fa's ezafe and its six possessives are `clitic` with neither `on` nor `realises` (docs/rules/fa.md: "words of their
+fa's ezafe and its six possessives are `clitic` with neither `on` nor `realises` (packages/katantra/languages/fa/notes/rules.md: "words of their
 own"). A possessive's person and number are its own `feats` (poss-1sg: PRON, Person=1, Number=Sing, Poss=Yes), which
 never merge into its host; nothing else it has could refuse a second one. So the explorer offers any of them onto any
 word, any number of times: two possessives (پدرمت), the ezafe and a possessive in either order, two ezafes, a
@@ -141,9 +141,9 @@ token.
 
 ### 6. Vectors
 
-- **conformance/realise-merge.json** (the fixture language): a layered value beside the base's own value of the same
+- **packages/katantra/vectors/realise-merge.json** (the fixture language): a layered value beside the base's own value of the same
   feature, which merges; the same layered value twice, which is `twice`.
-- **conformance/realise-fa.json**:
+- **packages/katantra/vectors/realise-fa.json**:
   - پدرم merges, with its values;
   - poss-1sg + poss-2sg is `twice` (Person[psor]);
   - the ezafe after a possessive, and a possessive after the ezafe, are `attach` (lacks);

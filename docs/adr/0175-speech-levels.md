@@ -47,7 +47,7 @@ its own, linked to its counterparts by a concept (`concept:eat`), and the level 
   never ulamé, and has no -ku or -mu: krama says ulam kula, a word apart. maos is dipunwaos in the passive, never
   diwaos, and dak- and kok- make none of its cells: krama says kula waos. Krama inggil, said in ngoko too, takes
   the ngoko affixes there (socané, didhahar). A lexeme said everywhere constrains nothing. Vectors:
-  conformance/realise-jv.json (`noun/e/krama-noun`, `verb/dak/krama-verb` and the like).
+  packages/katantra/vectors/realise-jv.json (`noun/e/krama-noun`, `verb/dak/krama-verb` and the like).
 
 **2. Every sentence is in the levels it is said in.**
 
@@ -106,7 +106,7 @@ word, so no "another sound" is said of it.
 - A bundle lexeme ships its `concept` (bundle format 16); `createGrader` passes the course's concepts to `grade`
   (`GradeOptions.concepts`); a course whose lexicon links none grades as before. Vectors: conformance/grade.json
   `grade/labels/jv-*` (`jv-scope-affix`, `jv-scope-prefix`: a form made with a counterpart; `jv-scope-mixed`,
-  `jv-scope-mixed-prefix`: one said in no level, known from `mixed`), conformance/realise-jv.json `realise/jv/unsaid/*`.
+  `jv-scope-mixed-prefix`: one said in no level, known from `mixed`), packages/katantra/vectors/realise-jv.json `realise/jv/unsaid/*`.
 
 ## Consequences
 

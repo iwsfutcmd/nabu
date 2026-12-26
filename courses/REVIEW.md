@@ -169,7 +169,7 @@ With an account on a server, corrections also reach the review queue at `/admin/
     accept sets drop the تو forms. Should colloquial شماها also be accepted? The singular stays
     untagged: شما is also the polite singular, so a "to one person" tag would rule nothing out until
     register (T–V) is modelled.
-13. **The transcription** ([ADR 0160](../docs/adr/0160-persian-transcription.md), accepted 2026-11-29; docs/rules/fa.md, "The
+13. **The transcription** ([ADR 0160](../docs/adr/0160-persian-transcription.md), accepted 2026-11-29; packages/katantra/languages/fa/notes/rules.md, "The
     transcription"). A Latin ruby, off until chosen, written from the lexical forms. Check:
     - the stress (its rules checked against Yousef 2018, 2.1.4): ámmā, lótfan, máʿmulan, which he leaves unmarked, and
       the days of the week left final;
@@ -1011,7 +1011,7 @@ scenario is an LLM draft, its endings checked against Deshpande & Salpekar's *Te
 no Marathi dictionary in the library, so the words, spellings and glosses are Claude's. No one who speaks Marathi has
 read it yet. Check first:
 
-1. **Every token's form.** A generator chose each word's ending from the rules (docs/rules/mr.md): a noun's plural and
+1. **Every token's form.** A generator chose each word's ending from the rules (packages/katantra/languages/mr/notes/rules.md): a noun's plural and
    oblique by its gender and ending, an adjective's agreement, a verb's person and gender. The Data page (debug mode,
    `#/mr/mr-Deva.standard/data`) lists every token with its lexemes. Look first at the listed past stems (गेलो, आली,
    केले, प्यायले, खाल्ला, म्हटले, सांगितले, पाहिला, निघालो, मिळाली, लिहिले), the obliques (पावसात, भावाचे,
@@ -1072,7 +1072,7 @@ and lexeme is an LLM draft, each word's level checked against Robson & Wibisono'
    panjenengan for "you"), never of oneself; krama andhap (matur, sowan, nyuwun) only of one's own act toward someone
    honoured. Krama inggil said of the speaker's own child or of oneself is the commonest learner error: make sure no
    sentence teaches it.
-4. **The voices** (unit 8, cf10; docs/rules/jv.md): the nasal prefix by the stem's first sound (maca, nulis, nyuwun,
+4. **The voices** (unit 8, cf10; packages/katantra/languages/jv/notes/rules.md): the nasal prefix by the stem's first sound (maca, nulis, nyuwun,
    ngirim, mbukak, njupuk, nggawa, ngombé); the verbs whose active is bare (tuku, masak, tumbas, dhahar) and those that
    take no voice (lunga, turu, adus); di- and dipun-, dak- and kok- and the order around them (bukuné dakwaca). Check
    each verb's class, and didol beside adol.
@@ -1098,7 +1098,7 @@ and lexeme is an LLM draft, each word's level checked against Robson & Wibisono'
    pasangan's note (where it stands: beside the letter for ha, sa, pa and pa cerek, under it for the rest, as the
    course's font draws them). The last lesson's pasangan (nga, nya, ya, tha, pa cerek's, nga lelet's) are written only
    where two words meet, so its words are review. Pengkal is not taught: the course writes no word with it.
-10. **Left out** for a later pass (docs/rules/jv.md, docs/rules/jv-closed.md): the suffixes -i, -aké, -an and -a; ka-
+10. **Left out** for a later pass (packages/katantra/languages/jv/notes/rules.md, docs/rules/jv-closed.md): the suffixes -i, -aké, -an and -a; ka-
     and -in-; krama madya; dialects (ADR 0174, question 4); Tradisional (question 1).
 11. **No audio.** No voice reads the course; there are no listening or speaking cards (ADR 0174, question 3).
 12. **The gate sentences** (817, ADR 0173; jv/README.md, "Gate sentences"): sentences no lesson shows, which a learner

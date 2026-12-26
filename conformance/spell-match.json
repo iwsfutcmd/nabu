@@ -1,0 +1,1751 @@
+{
+ "$comment": "How a course's spelling is compared with the one a lexical form gives (`expected`: the spelling itself, one of its free alternatives, or neither), as the profile keys a word: its normalization, case and ignored marks, or exactly in a layer. What each form's spelling is, Katantra's vectors pin (packages/katantra/vectors/spell*.json).",
+ "vectors": [
+  {
+   "id": "spell-match/bar/capital",
+   "op": "spell",
+   "args": {
+    "profile": "bar-Latn/moser",
+    "notation": {
+     "sets": {
+      "L": "[a-zA-ZäöüÄÖÜß]"
+     }
+    },
+    "form": "kimm+sch",
+    "expected": "Kimmsch"
+   },
+   "expected": {
+    "spelling": "kimmsch",
+    "alternatives": [],
+    "expected": "spelling"
+   },
+   "note": "Compared as the profile keys a word: case folded (the course: Kimmsch du …?)."
+  },
+  {
+   "id": "spell-match/bar/apostrophe-keyed",
+   "op": "spell",
+   "args": {
+    "profile": "bar-Latn/moser",
+    "notation": {
+     "sets": {
+      "L": "[a-zA-ZäöüÄÖÜß]"
+     }
+    },
+    "form": "gea+t+'s",
+    "expected": "geats"
+   },
+   "expected": {
+    "spelling": "geat's",
+    "alternatives": [],
+    "expected": "spelling"
+   },
+   "note": "The profile strips punctuation, so geats and geat's compare alike (profiles/bar-Latn.moser.yaml)."
+  },
+  {
+   "id": "spell-match/bar/no-alternatives",
+   "op": "spell",
+   "args": {
+    "profile": "bar-Latn/moser",
+    "notation": {
+     "sets": {
+      "L": "[a-zA-ZäöüÄÖÜß]"
+     }
+    },
+    "form": "gess+n",
+    "expected": "gessen"
+   },
+   "expected": {
+    "spelling": "gessn",
+    "alternatives": [],
+    "expected": null
+   },
+   "note": "No free spellings: -n beside -en is the profile's correspondence, which grading reads; `spell` names none (gessen is not the spelling)."
+  },
+  {
+   "id": "spell-match/bar/o-for-a",
+   "op": "spell",
+   "args": {
+    "profile": "bar-Latn/moser",
+    "notation": {
+     "sets": {
+      "L": "[a-zA-ZäöüÄÖÜß]"
+     }
+    },
+    "form": "Wosser",
+    "expected": "Wåsser"
+   },
+   "expected": {
+    "spelling": "Wosser",
+    "alternatives": [],
+    "expected": "spelling"
+   },
+   "note": "Moser's å is read as o by the profile's normalization, and so in the key (the course: Wosser)."
+  },
+  {
+   "id": "spell-match/chg/arab/rule-34",
+   "op": "spell",
+   "args": {
+    "profile": "chg-Arab/standard",
+    "form": "šahaͤri̸+ĞA",
+    "expected": "شهریکه"
+   },
+   "expected": {
+    "spelling": "شهریغه",
+    "alternatives": [
+     {
+      "spelling": "شهریکه",
+      "by": [
+       "g-kaf"
+      ]
+     },
+     {
+      "spelling": "شهریقه",
+      "by": [
+       "g-qaf"
+      ]
+     }
+    ],
+    "atoms": [
+     "spell:chg-Arab/standard|find=A;after=\\+{NS}*",
+     "spell:chg-Arab/standard|find=[ͤͣ]",
+     "spell:chg-Arab/standard|find={SV}{FS}?;at=end",
+     "spell:chg-Arab/standard|find=[aäeiï]",
+     "spell:chg-Arab/standard|find=[aäeiï]"
+    ],
+    "expected": "alternative"
+   },
+   "note": "Rule 34 (letters written and not said, the twins, a shadda and a damma written): šahargä شهریکه (cv07.yaml)."
+  },
+  {
+   "id": "spell-match/chg/arab/rule-36",
+   "op": "spell",
+   "args": {
+    "profile": "chg-Arab/standard",
+    "form": "sü͛y+i",
+    "expected": "سُوی"
+   },
+   "expected": {
+    "spelling": "سُویی",
+    "alternatives": [
+     {
+      "spelling": "سُوی",
+      "by": [
+       "double-once"
+      ]
+     }
+    ],
+    "atoms": [
+     "spell:chg-Arab/standard|find={SV}{FS}?;at=end"
+    ],
+    "expected": "alternative"
+   },
+   "note": "Rule 36 (letters written and not said, the twins, a shadda and a damma written): süyi سُوی (u11-the-pavilion-at-osh.yaml)."
+  },
+  {
+   "id": "spell-match/es/boundary/expected-case",
+   "op": "spell",
+   "args": {
+    "profile": "es-Latn/standard",
+    "form": "llam+o",
+    "expected": "Llamo"
+   },
+   "expected": {
+    "spelling": "llamo",
+    "alternatives": [],
+    "expected": "spelling"
+   },
+   "note": "Compared as the profile keys a word: case folded (a sentence-initial token)."
+  },
+  {
+   "id": "spell-match/es/clipped/agromercado",
+   "op": "spell",
+   "args": {
+    "profile": "es-Latn/standard",
+    "form": "agromercado",
+    "expected": "agro"
+   },
+   "expected": {
+    "spelling": "agromercado",
+    "alternatives": [
+     {
+      "spelling": "agro",
+      "by": [
+       "clipped"
+      ]
+     }
+    ],
+    "expected": "alternative"
+   },
+   "note": "lexeme:agromercado: the course writes agro, a free spelling of it (REVIEW)."
+  },
+  {
+   "id": "spell-match/es/clipped/televisión",
+   "op": "spell",
+   "args": {
+    "profile": "es-Latn/standard",
+    "form": "televisión",
+    "expected": "tele"
+   },
+   "expected": {
+    "spelling": "televisión",
+    "alternatives": [
+     {
+      "spelling": "tele",
+      "by": [
+       "clipped"
+      ]
+     }
+    ],
+    "expected": "alternative"
+   },
+   "note": "lexeme:televisión: the course writes tele, a free spelling of it (REVIEW)."
+  },
+  {
+   "id": "spell-match/grc/rule-02/ouk",
+   "op": "spell",
+   "args": {
+    "profile": "grc-Grek/polytonic",
+    "form": "οὒ",
+    "expected": "οὐκ"
+   },
+   "expected": {
+    "spelling": "οὐ",
+    "alternatives": [
+     {
+      "spelling": "οὔ",
+      "by": [
+       "accented"
+      ]
+     },
+     {
+      "spelling": "οὒ",
+      "by": [
+       "accented",
+       "grave"
+      ]
+     },
+     {
+      "spelling": "οὐκ",
+      "by": [
+       "ouk"
+      ]
+     },
+     {
+      "spelling": "οὔκ",
+      "by": [
+       "accented",
+       "ouk"
+      ]
+     },
+     {
+      "spelling": "οὒκ",
+      "by": [
+       "accented",
+       "grave",
+       "ouk"
+      ]
+     },
+     {
+      "spelling": "οὐχ",
+      "by": [
+       "oukh"
+      ]
+     },
+     {
+      "spelling": "οὔχ",
+      "by": [
+       "accented",
+       "oukh"
+      ]
+     },
+     {
+      "spelling": "οὒχ",
+      "by": [
+       "accented",
+       "grave",
+       "oukh"
+      ]
+     }
+    ],
+    "expected": "alternative"
+   },
+   "note": "Rule 2's alternative ouk: s.01.28 writes οὐκ before a smooth breathing."
+  },
+  {
+   "id": "spell-match/grc/rule-02/oukh",
+   "op": "spell",
+   "args": {
+    "profile": "grc-Grek/polytonic",
+    "form": "οὒ",
+    "expected": "οὐχ"
+   },
+   "expected": {
+    "spelling": "οὐ",
+    "alternatives": [
+     {
+      "spelling": "οὔ",
+      "by": [
+       "accented"
+      ]
+     },
+     {
+      "spelling": "οὒ",
+      "by": [
+       "accented",
+       "grave"
+      ]
+     },
+     {
+      "spelling": "οὐκ",
+      "by": [
+       "ouk"
+      ]
+     },
+     {
+      "spelling": "οὔκ",
+      "by": [
+       "accented",
+       "ouk"
+      ]
+     },
+     {
+      "spelling": "οὒκ",
+      "by": [
+       "accented",
+       "grave",
+       "ouk"
+      ]
+     },
+     {
+      "spelling": "οὐχ",
+      "by": [
+       "oukh"
+      ]
+     },
+     {
+      "spelling": "οὔχ",
+      "by": [
+       "accented",
+       "oukh"
+      ]
+     },
+     {
+      "spelling": "οὒχ",
+      "by": [
+       "accented",
+       "grave",
+       "oukh"
+      ]
+     }
+    ],
+    "expected": "alternative"
+   },
+   "note": "Rule 2's alternative oukh: s.01.29 writes οὐχ before a rough breathing."
+  },
+  {
+   "id": "spell-match/grc/rule-02/ouk-accented",
+   "op": "spell",
+   "args": {
+    "profile": "grc-Grek/polytonic",
+    "form": "οὒ",
+    "expected": "οὔκ"
+   },
+   "expected": {
+    "spelling": "οὐ",
+    "alternatives": [
+     {
+      "spelling": "οὔ",
+      "by": [
+       "accented"
+      ]
+     },
+     {
+      "spelling": "οὒ",
+      "by": [
+       "accented",
+       "grave"
+      ]
+     },
+     {
+      "spelling": "οὐκ",
+      "by": [
+       "ouk"
+      ]
+     },
+     {
+      "spelling": "οὔκ",
+      "by": [
+       "accented",
+       "ouk"
+      ]
+     },
+     {
+      "spelling": "οὒκ",
+      "by": [
+       "accented",
+       "grave",
+       "ouk"
+      ]
+     },
+     {
+      "spelling": "οὐχ",
+      "by": [
+       "oukh"
+      ]
+     },
+     {
+      "spelling": "οὔχ",
+      "by": [
+       "accented",
+       "oukh"
+      ]
+     },
+     {
+      "spelling": "οὒχ",
+      "by": [
+       "accented",
+       "grave",
+       "oukh"
+      ]
+     }
+    ],
+    "expected": "alternative"
+   },
+   "note": "Rule 2's alternative ouk keeps the grave for rule 6, which writes it as an acute before an enclitic: οὔκ εἰμι (CGCG 24.39, #355)."
+  },
+  {
+   "id": "spell-match/grc/rule-03/ek",
+   "op": "spell",
+   "args": {
+    "profile": "grc-Grek/polytonic",
+    "form": "ἐκ",
+    "expected": "ἐξ"
+   },
+   "expected": {
+    "spelling": "ἐκ",
+    "alternatives": [
+     {
+      "spelling": "ἐξ",
+      "by": [
+       "ek"
+      ]
+     }
+    ],
+    "expected": "alternative"
+   },
+   "note": "Rule 3's alternative ek: s.03.20 writes ἐξ before a vowel."
+  },
+  {
+   "id": "spell-match/grc/rule-04/esti",
+   "op": "spell",
+   "args": {
+    "profile": "grc-Grek/polytonic",
+    "form": "ἐστῐ̀(ν)",
+    "expected": "ἔστιν"
+   },
+   "expected": {
+    "spelling": "ἐστιν",
+    "alternatives": [
+     {
+      "spelling": "ἐστι",
+      "by": [
+       "nu"
+      ]
+     },
+     {
+      "spelling": "ἐστίν",
+      "by": [
+       "accented"
+      ]
+     },
+     {
+      "spelling": "ἐστὶν",
+      "by": [
+       "accented",
+       "grave"
+      ]
+     },
+     {
+      "spelling": "ἐστί",
+      "by": [
+       "accented",
+       "nu"
+      ]
+     },
+     {
+      "spelling": "ἐστὶ",
+      "by": [
+       "accented",
+       "grave",
+       "nu"
+      ]
+     },
+     {
+      "spelling": "ἔστιν",
+      "by": [
+       "esti"
+      ]
+     },
+     {
+      "spelling": "ἔστι",
+      "by": [
+       "esti",
+       "nu"
+      ]
+     }
+    ],
+    "expected": "alternative"
+   },
+   "note": "Rule 4's alternative esti: s.01.28 writes ἔστιν after οὐκ (CGCG 24.34 n.1)."
+  },
+  {
+   "id": "spell-match/grc/rule-05/entauthoi",
+   "op": "spell",
+   "args": {
+    "profile": "grc-Grek/polytonic",
+    "form": "ἐνταῦθᾰ",
+    "expected": "ἐνταυθοῖ"
+   },
+   "expected": {
+    "spelling": "ἐνταῦθα",
+    "alternatives": [
+     {
+      "spelling": "ἐνταῦθά",
+      "by": [
+       "enclitic"
+      ]
+     },
+     {
+      "spelling": "ἐνταῦθὰ",
+      "by": [
+       "enclitic",
+       "grave"
+      ]
+     },
+     {
+      "spelling": "ἐνταῦθ’",
+      "by": [
+       "elision"
+      ]
+     },
+     {
+      "spelling": "ἐνταυθοῖ",
+      "by": [
+       "entauthoi"
+      ]
+     }
+    ],
+    "expected": "alternative"
+   },
+   "note": "Rule 5's alternative entauthoi: the story not-one-woman writes ἐνταυθοῖ (REVIEW: one lexeme of the course, two words)."
+  },
+  {
+   "id": "spell-match/grc/rule-06/accented",
+   "op": "spell",
+   "args": {
+    "profile": "grc-Grek/polytonic",
+    "form": "ἐστῐ̀(ν)",
+    "expected": "ἐστίν"
+   },
+   "expected": {
+    "spelling": "ἐστιν",
+    "alternatives": [
+     {
+      "spelling": "ἐστι",
+      "by": [
+       "nu"
+      ]
+     },
+     {
+      "spelling": "ἐστίν",
+      "by": [
+       "accented"
+      ]
+     },
+     {
+      "spelling": "ἐστὶν",
+      "by": [
+       "accented",
+       "grave"
+      ]
+     },
+     {
+      "spelling": "ἐστί",
+      "by": [
+       "accented",
+       "nu"
+      ]
+     },
+     {
+      "spelling": "ἐστὶ",
+      "by": [
+       "accented",
+       "grave",
+       "nu"
+      ]
+     },
+     {
+      "spelling": "ἔστιν",
+      "by": [
+       "esti"
+      ]
+     },
+     {
+      "spelling": "ἔστι",
+      "by": [
+       "esti",
+       "nu"
+      ]
+     }
+    ],
+    "expected": "alternative"
+   },
+   "note": "Rule 6's alternative accented: s.01.20 writes ἐστίν, the enclitic accented before another."
+  },
+  {
+   "id": "spell-match/grc/rule-07/elision-e",
+   "op": "spell",
+   "args": {
+    "profile": "grc-Grek/polytonic",
+    "form": "δέ",
+    "expected": "δ’"
+   },
+   "expected": {
+    "spelling": "δέ",
+    "alternatives": [
+     {
+      "spelling": "δὲ",
+      "by": [
+       "grave"
+      ]
+     },
+     {
+      "spelling": "δ’",
+      "by": [
+       "elision"
+      ]
+     }
+    ],
+    "expected": "alternative"
+   },
+   "note": "Rule 7's alternative elision: s.05.34 writes δ’ (lexeme:de)."
+  },
+  {
+   "id": "spell-match/grc/rule-07/elision-e-verb",
+   "op": "spell",
+   "args": {
+    "profile": "grc-Grek/polytonic",
+    "form": "χαῖρε",
+    "expected": "χαῖρ’"
+   },
+   "expected": {
+    "spelling": "χαῖρε",
+    "alternatives": [
+     {
+      "spelling": "χαῖρέ",
+      "by": [
+       "enclitic"
+      ]
+     },
+     {
+      "spelling": "χαῖρὲ",
+      "by": [
+       "enclitic",
+       "grave"
+      ]
+     },
+     {
+      "spelling": "χαῖρ’",
+      "by": [
+       "elision"
+      ]
+     }
+    ],
+    "expected": "alternative"
+   },
+   "note": "Rule 7's alternative elision: the story not-one-woman writes χαῖρ’ (χαίρω's imperative, realised -χαῖρ+ε)."
+  },
+  {
+   "id": "spell-match/grc/rule-07/elision-pronoun",
+   "op": "spell",
+   "args": {
+    "profile": "grc-Grek/polytonic",
+    "form": "ἥδε",
+    "expected": "ἥδ’"
+   },
+   "expected": {
+    "spelling": "ἥδε",
+    "alternatives": [
+     {
+      "spelling": "ἥδ’",
+      "by": [
+       "elision"
+      ]
+     }
+    ],
+    "expected": "alternative"
+   },
+   "note": "Rule 7's alternative elision: the story not-one-woman writes ἥδ’ (ὅδε, Nom Fem Sing, as realised)."
+  },
+  {
+   "id": "spell-match/grc/rule-08/elision-a",
+   "op": "spell",
+   "args": {
+    "profile": "grc-Grek/polytonic",
+    "form": "ᾰ̓λλᾰ́",
+    "expected": "ἀλλ’"
+   },
+   "expected": {
+    "spelling": "ἀλλά",
+    "alternatives": [
+     {
+      "spelling": "ἀλλὰ",
+      "by": [
+       "grave"
+      ]
+     },
+     {
+      "spelling": "ἀλλ’",
+      "by": [
+       "elision"
+      ]
+     }
+    ],
+    "expected": "alternative"
+   },
+   "note": "Rule 8's alternative elision: the story a-rooster writes ἀλλ’ (lexeme:alla, its short α marked)."
+  },
+  {
+   "id": "spell-match/grc/rule-09/no-nu",
+   "op": "spell",
+   "args": {
+    "profile": "grc-Grek/polytonic",
+    "form": "ἐστῐ̀(ν)",
+    "expected": "ἐστι"
+   },
+   "expected": {
+    "spelling": "ἐστιν",
+    "alternatives": [
+     {
+      "spelling": "ἐστι",
+      "by": [
+       "nu"
+      ]
+     },
+     {
+      "spelling": "ἐστίν",
+      "by": [
+       "accented"
+      ]
+     },
+     {
+      "spelling": "ἐστὶν",
+      "by": [
+       "accented",
+       "grave"
+      ]
+     },
+     {
+      "spelling": "ἐστί",
+      "by": [
+       "accented",
+       "nu"
+      ]
+     },
+     {
+      "spelling": "ἐστὶ",
+      "by": [
+       "accented",
+       "grave",
+       "nu"
+      ]
+     },
+     {
+      "spelling": "ἔστιν",
+      "by": [
+       "esti"
+      ]
+     },
+     {
+      "spelling": "ἔστι",
+      "by": [
+       "esti",
+       "nu"
+      ]
+     }
+    ],
+    "expected": "alternative"
+   },
+   "note": "Rule 9's alternative nu (not written): s.02.12 writes ἐστι."
+  },
+  {
+   "id": "spell-match/grc/rule-11/enclitic-circumflex",
+   "op": "spell",
+   "args": {
+    "profile": "grc-Grek/polytonic",
+    "form": "Ᾰ̓θηναῖος",
+    "expected": "Ἀθηναῖός"
+   },
+   "expected": {
+    "spelling": "Ἀθηναῖος",
+    "alternatives": [
+     {
+      "spelling": "Ἀθηναῖός",
+      "by": [
+       "enclitic"
+      ]
+     },
+     {
+      "spelling": "Ἀθηναῖὸς",
+      "by": [
+       "enclitic",
+       "grave"
+      ]
+     }
+    ],
+    "expected": "alternative"
+   },
+   "note": "Rule 11's alternative enclitic: a circumflex on the second syllable from the end takes an acute on the last before an enclitic; the course writes Ἀθηναῖός."
+  },
+  {
+   "id": "spell-match/grc/rule-11/enclitic-antepenult",
+   "op": "spell",
+   "args": {
+    "profile": "grc-Grek/polytonic",
+    "form": "οἴεται",
+    "expected": "οἴεταί"
+   },
+   "expected": {
+    "spelling": "οἴεται",
+    "alternatives": [
+     {
+      "spelling": "οἴεταί",
+      "by": [
+       "enclitic"
+      ]
+     },
+     {
+      "spelling": "οἴεταὶ",
+      "by": [
+       "enclitic",
+       "grave"
+      ]
+     }
+    ],
+    "expected": "alternative"
+   },
+   "note": "Rule 11's alternative enclitic: an acute on the third syllable from the end; s.10.13 writes οἴεταί (οἴομαι's 3sg, realised -οἴ+εται)."
+  },
+  {
+   "id": "spell-match/grc/rule-11/enclitic-hiatus",
+   "op": "spell",
+   "args": {
+    "profile": "grc-Grek/polytonic",
+    "form": "οἰκῐ́δῐον",
+    "expected": "οἰκίδιόν"
+   },
+   "expected": {
+    "spelling": "οἰκίδιον",
+    "alternatives": [
+     {
+      "spelling": "οἰκίδιόν",
+      "by": [
+       "enclitic"
+      ]
+     },
+     {
+      "spelling": "οἰκίδιὸν",
+      "by": [
+       "enclitic",
+       "grave"
+      ]
+     }
+    ],
+    "expected": "alternative"
+   },
+   "note": "Rule 11's alternative enclitic where the last two syllables meet with no consonant between (ι before ο): οἰκίδιόν ἐστιν (CGCG 24.38, #355)."
+  },
+  {
+   "id": "spell-match/grc/rule-12/grave",
+   "op": "spell",
+   "args": {
+    "profile": "grc-Grek/polytonic",
+    "form": "ᾰ̓δελφόν",
+    "expected": "ἀδελφὸν"
+   },
+   "expected": {
+    "spelling": "ἀδελφόν",
+    "alternatives": [
+     {
+      "spelling": "ἀδελφὸν",
+      "by": [
+       "grave"
+      ]
+     }
+    ],
+    "expected": "alternative"
+   },
+   "note": "Rule 12's alternative grave: s.02.14 writes ἀδελφὸν before another word."
+  },
+  {
+   "id": "spell-match/grc/none/accent-moved",
+   "op": "spell",
+   "args": {
+    "profile": "grc-Grek/polytonic",
+    "form": "σοφός",
+    "expected": "σόφος"
+   },
+   "expected": {
+    "spelling": "σοφός",
+    "alternatives": [
+     {
+      "spelling": "σοφὸς",
+      "by": [
+       "grave"
+      ]
+     }
+    ],
+    "expected": null
+   },
+   "note": "No rule moves an accent: σόφος is neither the spelling of σοφός nor an alternative (null)."
+  },
+  {
+   "id": "spell-match/grc/scheme-attic/length-kept",
+   "op": "spell",
+   "args": {
+    "scheme": "attic",
+    "form": "ὄνομᾰ",
+    "expected": "ὄνομᾰ́"
+   },
+   "expected": {
+    "spelling": "ὄνομᾰ",
+    "alternatives": [
+     {
+      "spelling": "ὄνομᾰ́",
+      "by": [
+       "enclitic"
+      ]
+     },
+     {
+      "spelling": "ὄνομᾰ̀",
+      "by": [
+       "enclitic",
+       "grave"
+      ]
+     },
+     {
+      "spelling": "ὄνομ’",
+      "by": [
+       "elision"
+      ]
+     }
+    ],
+    "expected": "alternative"
+   },
+   "note": "The attic scheme's own `spell` (core-cli `spell` with `scheme`): a reading keeps the form's vowel lengths, the enclitic's second acute after the breve (ὄνομᾰ́ ἐστι, CGCG 24.38)."
+  },
+  {
+   "id": "spell-match/grc/scheme-attic/esti",
+   "op": "spell",
+   "args": {
+    "scheme": "attic",
+    "form": "ἐστῐ̀(ν)",
+    "expected": "ἔστῐν"
+   },
+   "expected": {
+    "spelling": "ἐστῐν",
+    "alternatives": [
+     {
+      "spelling": "ἐστῐ",
+      "by": [
+       "nu"
+      ]
+     },
+     {
+      "spelling": "ἐστῐ́ν",
+      "by": [
+       "accented"
+      ]
+     },
+     {
+      "spelling": "ἐστῐ̀ν",
+      "by": [
+       "accented",
+       "grave"
+      ]
+     },
+     {
+      "spelling": "ἐστῐ́",
+      "by": [
+       "accented",
+       "nu"
+      ]
+     },
+     {
+      "spelling": "ἐστῐ̀",
+      "by": [
+       "accented",
+       "grave",
+       "nu"
+      ]
+     },
+     {
+      "spelling": "ἔστῐν",
+      "by": [
+       "esti"
+      ]
+     },
+     {
+      "spelling": "ἔστῐ",
+      "by": [
+       "esti",
+       "nu"
+      ]
+     }
+    ],
+    "expected": "alternative"
+   },
+   "note": "The attic reading takes the polytonic spelling's `beside` variations under the same ids (esti: ἔστῐν), so `writing.beside` chooses both alike."
+  },
+  {
+   "id": "spell-match/hbo/consonants/points",
+   "op": "spell",
+   "args": {
+    "profile": "hbo-Hebr/tiberian",
+    "form": "אָדָם",
+    "expected": "אָדָם"
+   },
+   "expected": {
+    "spelling": "אדם",
+    "expected": "spelling"
+   },
+   "note": "The points go: lexeme:adam."
+  },
+  {
+   "id": "spell-match/hbo/consonants/final-medial",
+   "op": "spell",
+   "args": {
+    "profile": "hbo-Hebr/tiberian",
+    "form": "שֵׁםִ+י",
+    "expected": "שְׁמִי"
+   },
+   "expected": {
+    "spelling": "שמי",
+    "expected": "spelling"
+   },
+   "note": "A final letter a suffix follows is medial; the letters only are compared (constructed: shem + -î)."
+  },
+  {
+   "id": "spell-match/hbo/consonants/medial-final",
+   "op": "spell",
+   "args": {
+    "profile": "hbo-Hebr/tiberian",
+    "form": "הָלַכ",
+    "expected": "הָלַךְ"
+   },
+   "expected": {
+    "spelling": "הלך",
+    "expected": "spelling"
+   },
+   "note": "A word's last letter takes its final form: lexeme:halakh, its radicals' medial כ."
+  },
+  {
+   "id": "spell-match/hbo/consonants/defective",
+   "op": "spell",
+   "args": {
+    "profile": "hbo-Hebr/tiberian",
+    "form": "גָדוֹל",
+    "expected": "גָּדֹל"
+   },
+   "expected": {
+    "spelling": "גדול",
+    "expected": "alternative"
+   },
+   "note": "Holem written with or without vav (free): lexeme:gadol, the course's defective גָּדֹל."
+  },
+  {
+   "id": "spell-match/hbo/consonants/plene",
+   "op": "spell",
+   "args": {
+    "profile": "hbo-Hebr/tiberian",
+    "form": "לֹא",
+    "expected": "לוֹא"
+   },
+   "expected": {
+    "spelling": "לא",
+    "expected": "alternative"
+   },
+   "note": "And plene where the form is defective: lexeme:lo, the course's לוֹא."
+  },
+  {
+   "id": "spell-match/hbo/consonants/plene-ta",
+   "op": "spell",
+   "args": {
+    "profile": "hbo-Hebr/tiberian",
+    "form": "נָתַתָּ",
+    "expected": "נָתַתָּה"
+   },
+   "expected": {
+    "spelling": "נתת",
+    "expected": "alternative"
+   },
+   "note": "The 2ms -tā also written -tâ (JM § 42f): s.04.24."
+  },
+  {
+   "id": "spell-match/hbo/vocalized/spirant",
+   "op": "spell",
+   "args": {
+    "profile": "hbo-Hebr/tiberian",
+    "form": "בֹקֶר",
+    "expected": "בֹקֶר",
+    "layer": "vocalized"
+   },
+   "expected": {
+    "spelling": "בֹּקֶר",
+    "expected": "alternative"
+   },
+   "note": "Or none, after a word that ends in a vowel (JM § 19; free, `spirant`): s.01.11 וָבֹקֶר's word."
+  },
+  {
+   "id": "spell-match/hbo/vocalized/dagesh-conjunctive",
+   "op": "spell",
+   "args": {
+    "profile": "hbo-Hebr/tiberian",
+    "form": "זֶה",
+    "expected": "זֶּה",
+    "layer": "vocalized"
+   },
+   "expected": {
+    "spelling": "זֶה",
+    "expected": "alternative"
+   },
+   "note": "A first letter doubled after a word joined to it (JM § 18i; free, `dagesh-conjunctive`): מַה־זֶּה."
+  },
+  {
+   "id": "spell-match/hbo/vocalized/waw-before-stress",
+   "op": "spell",
+   "args": {
+    "profile": "hbo-Hebr/tiberian",
+    "form": "וְ+לַיְלָה",
+    "expected": "וָלַיְלָה",
+    "layer": "vocalized"
+   },
+   "expected": {
+    "spelling": "וְלַיְלָה",
+    "expected": "alternative"
+   },
+   "note": "וָ before a stressed syllable (JM § 104c-d; free): s.01.4 יוֹם וָלַיְלָה."
+  },
+  {
+   "id": "spell-match/hbo/vocalized/waw-before-stress-shureq",
+   "op": "spell",
+   "args": {
+    "profile": "hbo-Hebr/tiberian",
+    "form": "וּ+בֹקֶר",
+    "expected": "וָבֹקֶר",
+    "layer": "vocalized"
+   },
+   "expected": {
+    "spelling": "וּבֹקֶר",
+    "expected": "alternative"
+   },
+   "note": "Where the rules give וּ too: s.01.11 עֶרֶב וָבֹקֶר."
+  },
+  {
+   "id": "spell-match/hbo/vocalized/defective-o",
+   "op": "spell",
+   "args": {
+    "profile": "hbo-Hebr/tiberian",
+    "form": "גָדוֹל",
+    "expected": "גָּדֹל",
+    "layer": "vocalized"
+   },
+   "expected": {
+    "spelling": "גָּדוֹל",
+    "expected": "alternative"
+   },
+   "note": "Holem written with or without vav (free): lexeme:gadol."
+  },
+  {
+   "id": "spell-match/hbo/vocalized/plene-o",
+   "op": "spell",
+   "args": {
+    "profile": "hbo-Hebr/tiberian",
+    "form": "עֹמֵד",
+    "expected": "עוֹמֵד",
+    "layer": "vocalized"
+   },
+   "expected": {
+    "spelling": "עֹמֵד",
+    "expected": "alternative"
+   },
+   "note": "And plene: s.10.33 עוֹמֵד (the rules give עֹמֵד)."
+  },
+  {
+   "id": "spell-match/hbo/vocalized/defective-u",
+   "op": "spell",
+   "args": {
+    "profile": "hbo-Hebr/tiberian",
+    "form": "תְמִיתוּהוּ",
+    "expected": "תְמִיתֻהוּ",
+    "layer": "vocalized"
+   },
+   "expected": {
+    "spelling": "תְּמִיתוּהוּ",
+    "expected": "alternative"
+   },
+   "note": "Shureq or qibbuts (free): the course's תְמִיתֻהוּ."
+  },
+  {
+   "id": "spell-match/hbo/vocalized/plene-u",
+   "op": "spell",
+   "args": {
+    "profile": "hbo-Hebr/tiberian",
+    "form": "יְנַחֲמֻנִי",
+    "expected": "יְנַחֲמוּנִי",
+    "layer": "vocalized"
+   },
+   "expected": {
+    "spelling": "יְנַחֲמֻנִי",
+    "expected": "alternative"
+   },
+   "note": "And shureq for qibbuts (constructed)."
+  },
+  {
+   "id": "spell-match/hbo/vocalized/defective-i",
+   "op": "spell",
+   "args": {
+    "profile": "hbo-Hebr/tiberian",
+    "form": "וַיָּבִיאוּ",
+    "expected": "וַיָּבִאוּ",
+    "layer": "vocalized"
+   },
+   "expected": {
+    "spelling": "וַיָּבִיאוּ",
+    "expected": "alternative"
+   },
+   "note": "Hiriq with or without yod (free): s.16.17 וַיָּבִאוּ."
+  },
+  {
+   "id": "spell-match/hbo/vocalized/plene-i",
+   "op": "spell",
+   "args": {
+    "profile": "hbo-Hebr/tiberian",
+    "form": "דָוִד",
+    "expected": "דָּוִיד",
+    "layer": "vocalized"
+   },
+   "expected": {
+    "spelling": "דָּוִד",
+    "expected": "alternative"
+   },
+   "note": "And with yod (constructed: Chronicles' spelling)."
+  },
+  {
+   "id": "spell-match/hbo/vocalized/plene-ta",
+   "op": "spell",
+   "args": {
+    "profile": "hbo-Hebr/tiberian",
+    "form": "נָתַתָּ",
+    "expected": "נָתַתָּה",
+    "layer": "vocalized"
+   },
+   "expected": {
+    "spelling": "נָתַתָּ",
+    "expected": "alternative"
+   },
+   "note": "The 2ms -tā also written -tâ (JM § 42f): s.04.24."
+  },
+  {
+   "id": "spell-match/lzh-hant/another-character",
+   "op": "spell",
+   "args": {
+    "profile": "lzh-Hant/standard",
+    "form": "說",
+    "expected": "悅"
+   },
+   "expected": {
+    "spelling": "說",
+    "alternatives": [],
+    "expected": null
+   },
+   "note": "Another character is another spelling (說 for 悅, read alike in the Analects, is a lexical choice)."
+  },
+  {
+   "id": "spell-match/sk/expected-case",
+   "op": "spell",
+   "args": {
+    "profile": "sk-Latn/standard",
+    "form": "vol+á+m",
+    "expected": "Volám"
+   },
+   "expected": {
+    "spelling": "volám",
+    "expected": "spelling"
+   },
+   "note": "Compared as the profile keys a word, case folded: a sentence's first word, Volám."
+  },
+  {
+   "id": "spell-match/sk/expected-caron",
+   "op": "spell",
+   "args": {
+    "profile": "sk-Latn/standard",
+    "form": "choď+i+ť",
+    "expected": "choďiť"
+   },
+   "expected": {
+    "spelling": "chodiť",
+    "expected": null
+   },
+   "note": "The caron the spelling leaves out is no alternative: choďiť is not chodiť's spelling."
+  },
+  {
+   "id": "spell-match/tok-latn/capital-at-start",
+   "op": "spell",
+   "args": {
+    "profile": "tok-Latn/standard",
+    "form": "mi",
+    "expected": "Mi"
+   },
+   "expected": {
+    "spelling": "mi",
+    "alternatives": [],
+    "expected": "spelling"
+   },
+   "note": "A capital at a sentence's start is no other spelling (match.case)."
+  },
+  {
+   "id": "spell-match/tok-latn/another-word",
+   "op": "spell",
+   "args": {
+    "profile": "tok-Latn/standard",
+    "form": "pona",
+    "expected": "pana"
+   },
+   "expected": {
+    "spelling": "pona",
+    "alternatives": [],
+    "expected": null
+   },
+   "note": "A letter apart is another word: neither the spelling nor an alternative."
+  },
+  {
+   "id": "spell-match/yue-latn/expected-joined",
+   "op": "spell",
+   "args": {
+    "profile": "yue-Latn/jyutping",
+    "form": "學hok6生saang1",
+    "expected": "hok6saang1"
+   },
+   "expected": {
+    "spelling": "hok6 saang1",
+    "expected": "spelling"
+   },
+   "note": "With `expected`: the syllables written together are the same word, as the profile keys a typed answer (split after each tone number)."
+  },
+  {
+   "id": "spell-match/yue-latn/expected-other-tone",
+   "op": "spell",
+   "args": {
+    "profile": "yue-Latn/jyutping",
+    "form": "中zung1文man2",
+    "expected": "zung1 man4"
+   },
+   "expected": {
+    "spelling": "zung1 man2",
+    "expected": null
+   },
+   "note": "With `expected`: zung1 man4, the careful reading the lexicon's note gives, is not the form's spelling (the course writes man2, and a tone is never free)."
+  },
+  {
+   "id": "spell-match/yue-hant/expected-spaced",
+   "op": "spell",
+   "args": {
+    "profile": "yue-Hant-HK/standard",
+    "form": "學hok6生saang1",
+    "expected": "學 生"
+   },
+   "expected": {
+    "spelling": "學生",
+    "expected": "spelling"
+   },
+   "note": "With `expected`: a space between characters carries nothing, as the profile keys a typed answer (whitespace removed)."
+  },
+  {
+   "id": "spell-match/apc-marked/rule-05/eljabal",
+   "op": "spell",
+   "args": {
+    "profile": "apc-Arab/standard",
+    "form": "ا۟ل۟+جَّبَل",
+    "layer": "vocalized",
+    "expected": "الجَبَل"
+   },
+   "expected": {
+    "spelling": "الجَّبَل",
+    "alternatives": [
+     {
+      "spelling": "الجَبَل",
+      "by": [
+       "jim-moon"
+      ]
+     }
+    ],
+    "expected": "alternative"
+   },
+   "note": "Rule 5 (ج after the article doubled, or not: alternative jim-moon): the course marks it both ways."
+  },
+  {
+   "id": "spell-match/apc-marked/rule-16/mit",
+   "op": "spell",
+   "args": {
+    "profile": "apc-Arab/standard",
+    "form": "مِيةْ",
+    "layer": "vocalized",
+    "expected": "مِية"
+   },
+   "expected": {
+    "spelling": "مية",
+    "alternatives": [],
+    "expected": null
+   },
+   "note": "Rule 16 (ةU+0652 → ة): word|u05-numbers:s.num.18."
+  },
+  {
+   "id": "spell-match/apc-arabizi/rule-15/sme3tni",
+   "op": "spell",
+   "args": {
+    "profile": "apc-Latn/arabizi",
+    "form": "سْمِعِتْنِي",
+    "expected": "sme3tni"
+   },
+   "expected": {
+    "spelling": "sme3etni",
+    "alternatives": [
+     {
+      "spelling": "smi3etni",
+      "by": [
+       "e-i"
+      ]
+     },
+     {
+      "spelling": "sme3etne",
+      "by": [
+       "final-e-i"
+      ]
+     },
+     {
+      "spelling": "smi3etne",
+      "by": [
+       "e-i",
+       "final-e-i"
+      ]
+     },
+     {
+      "spelling": "sme3itni",
+      "by": [
+       "e-i"
+      ]
+     },
+     {
+      "spelling": "smi3itni",
+      "by": [
+       "e-i"
+      ]
+     },
+     {
+      "spelling": "sme3itne",
+      "by": [
+       "e-i",
+       "final-e-i"
+      ]
+     },
+     {
+      "spelling": "smi3itne",
+      "by": [
+       "e-i",
+       "final-e-i"
+      ]
+     },
+     {
+      "spelling": "sme3tni",
+      "by": [
+       "helping-vowel"
+      ]
+     },
+     {
+      "spelling": "smi3tni",
+      "by": [
+       "e-i",
+       "helping-vowel"
+      ]
+     },
+     {
+      "spelling": "sme3tne",
+      "by": [
+       "final-e-i",
+       "helping-vowel"
+      ]
+     },
+     {
+      "spelling": "smi3tne",
+      "by": [
+       "e-i",
+       "final-e-i",
+       "helping-vowel"
+      ]
+     }
+    ],
+    "expected": "alternative"
+   },
+   "note": "Rule 15 (U+0650 → e; alternatives e-i, helping-vowel): the helping vowel the rules write inside a word, before an ending that begins with a said consonant (rule:apc-helping-vowel|inside), written e or left out: lexeme:sama3|Aspect=Perf;Gender=Masc;Number=Sing;Person=2 + lexeme:obj-1sg, s.phone.11 writes sme3tni (an alternative)."
+  },
+  {
+   "id": "spell-match/apc-arabizi/rule-17/kanoun-awwal",
+   "op": "spell",
+   "args": {
+    "profile": "apc-Latn/arabizi",
+    "form": "كَانُون ا۟لْأَوَّل",
+    "expected": "kanoun el awwal"
+   },
+   "expected": {
+    "spelling": "kanun elawwal",
+    "expected": "alternative"
+   },
+   "note": "Rule 17 ({H} → nothing): lexeme:kanoun-awwal."
+  },
+  {
+   "id": "spell-match/apc-arabizi/rule-19/elahwe",
+   "op": "spell",
+   "args": {
+    "profile": "apc-Latn/arabizi",
+    "form": "ا۟لْقَهْوٜة",
+    "expected": "el ahwe"
+   },
+   "expected": {
+    "spelling": "el2ahwe",
+    "alternatives": [
+     {
+      "spelling": "l2ahwe",
+      "by": [
+       "article"
+      ]
+     },
+     {
+      "spelling": "il2ahwe",
+      "by": [
+       "e-i"
+      ]
+     },
+     {
+      "spelling": "elahwe",
+      "by": [
+       "q-initial"
+      ]
+     },
+     {
+      "spelling": "lahwe",
+      "by": [
+       "article",
+       "q-initial"
+      ]
+     },
+     {
+      "spelling": "ilahwe",
+      "by": [
+       "e-i",
+       "q-initial"
+      ]
+     }
+    ],
+    "expected": "alternative"
+   },
+   "note": "Rule 19 (ق → 2; alternatives q-initial): word|u05-numbers:s.num.14."
+  },
+  {
+   "id": "spell-match/apc-arabizi/rule-35/shu",
+   "op": "spell",
+   "args": {
+    "profile": "apc-Latn/arabizi",
+    "form": "شُو",
+    "expected": "shu"
+   },
+   "expected": {
+    "spelling": "sho",
+    "alternatives": [
+     {
+      "spelling": "shu",
+      "by": [
+       "o-u"
+      ]
+     }
+    ],
+    "expected": "alternative"
+   },
+   "note": "Rule 35 (U+064Fو → o; alternatives o-u): lexeme:shu."
+  },
+  {
+   "id": "spell-match/apc-arabizi/rule-36/sou2",
+   "op": "spell",
+   "args": {
+    "profile": "apc-Latn/arabizi",
+    "form": "سُوق",
+    "expected": "sou2"
+   },
+   "expected": {
+    "spelling": "su2",
+    "alternatives": [
+     {
+      "spelling": "sou2",
+      "by": [
+       "u-ou"
+      ]
+     }
+    ],
+    "expected": "alternative"
+   },
+   "note": "Rule 36 (U+064Fو → u; alternatives u-ou): lexeme:sou2."
+  },
+  {
+   "id": "spell-match/fixture/expected-alternative",
+   "op": "spell",
+   "args": {
+    "profile": {
+     "id": "und-Latn/fixture",
+     "lang": "und-Latn",
+     "segmentation": {
+      "content": "hand-pinned",
+      "runtime": "grapheme"
+     },
+     "normalize": [],
+     "spell": {
+      "from": "lexical",
+      "rules": [
+       {
+        "find": "e",
+        "to": "e",
+        "alternatives": [
+         {
+          "id": "e-i",
+          "to": "i"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    "notation": {
+     "vowels": {
+      "a": "a",
+      "e": "e",
+      "o": "o"
+     },
+     "order": "[́ ̣]",
+     "sets": {
+      "C": "[bcdfgklmnpqrstw]",
+      "V": "[aeiou]"
+     }
+    },
+    "form": "bet",
+    "expected": "bit"
+   },
+   "expected": {
+    "spelling": "bet",
+    "expected": "alternative"
+   },
+   "note": "With `expected`: an alternative."
+  },
+  {
+   "id": "spell-match/fixture/expected-neither",
+   "op": "spell",
+   "args": {
+    "profile": {
+     "id": "und-Latn/fixture",
+     "lang": "und-Latn",
+     "segmentation": {
+      "content": "hand-pinned",
+      "runtime": "grapheme"
+     },
+     "normalize": [],
+     "spell": {
+      "from": "lexical",
+      "rules": [
+       {
+        "find": "e",
+        "to": "e",
+        "alternatives": [
+         {
+          "id": "e-i",
+          "to": "i"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    "notation": {
+     "vowels": {
+      "a": "a",
+      "e": "e",
+      "o": "o"
+     },
+     "order": "[́ ̣]",
+     "sets": {
+      "C": "[bcdfgklmnpqrstw]",
+      "V": "[aeiou]"
+     }
+    },
+    "form": "bet",
+    "expected": "bat"
+   },
+   "expected": {
+    "spelling": "bet",
+    "expected": null
+   },
+   "note": "With `expected`: neither the spelling nor an alternative."
+  },
+  {
+   "id": "spell-match/apc-arabizi/part",
+   "op": "spell",
+   "args": {
+    "profile": "apc-Latn/arabizi",
+    "form": "كَانُون ا۟ل۟تّٜانِي",
+    "expected": "tene",
+    "part": true
+   },
+   "expected": {
+    "spelling": "kanun etteni",
+    "expected": "alternative"
+   },
+   "note": "`part`: a token of a phrase written over several tokens is one word of the spelled phrase, as the profile keys it (the article detached): kanoun el tene's tene."
+  },
+  {
+   "id": "spell-match/apc-arabizi/part-article",
+   "op": "spell",
+   "args": {
+    "profile": "apc-Latn/arabizi",
+    "form": "كَانُون ا۟ل۟تّٜانِي",
+    "expected": "el",
+    "part": true
+   },
+   "expected": {
+    "spelling": "kanun etteni",
+    "expected": "alternative"
+   },
+   "note": "`part`: the phrase's article, a token of its own in Arabizi."
+  },
+  {
+   "id": "spell-match/apc-arabizi/part-not-whole",
+   "op": "spell",
+   "args": {
+    "profile": "apc-Latn/arabizi",
+    "form": "كَانُون ا۟ل۟تّٜانِي",
+    "expected": "tene"
+   },
+   "expected": {
+    "spelling": "kanun etteni",
+    "expected": null
+   },
+   "note": "Without `part`, a word of the phrase is not its spelling."
+  }
+ ]
+}

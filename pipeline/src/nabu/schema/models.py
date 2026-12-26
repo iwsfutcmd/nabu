@@ -2226,7 +2226,7 @@ class FeatureLabel(BaseModel):
     was: Annotated[
         KcId | None,
         Field(
-            description="The KC whose gloss and notes these were (docs/migration-design.md): kept so a reviewer can trace it. It goes with the switch."
+            description="The KC whose gloss and notes these were (Nabu's docs/migration-design.md): kept so a reviewer can trace it. It goes with the switch."
         ),
     ] = None
 
@@ -2278,7 +2278,7 @@ class NamedRule(BaseModel):
     was: Annotated[
         KcId | None,
         Field(
-            description="The KC whose gloss and notes these were (docs/migration-design.md): kept so a reviewer can trace it. It goes with the switch."
+            description="The KC whose gloss and notes these were (Nabu's docs/migration-design.md): kept so a reviewer can trace it. It goes with the switch."
         ),
     ] = None
 
@@ -3244,7 +3244,7 @@ class FunctionHead(BaseModel):
 type LexicalForm1 = Annotated[
     str,
     Field(
-        description="A lexeme's one lexical form (ADR 0145): in its own script, fully specified, every spelling and the phonemes projected from it. Its shape depends on the kind of lexeme: a string in the language's notation (docs/lexical-forms/<lang>.md); a base's radicals, Form and vowels; a pattern's templates; a listed item's parts; a logograph with what picks its reading.",
+        description="A lexeme's one lexical form (ADR 0145): in its own script, fully specified, every spelling and the phonemes projected from it. Its shape depends on the kind of lexeme: a string in the language's notation (Nabu's docs/lexical-forms/<lang>.md); a base's radicals, Form and vowels; a pattern's templates; a listed item's parts; a logograph with what picks its reading.",
         min_length=1,
         title="LexicalForm",
     ),
@@ -5744,7 +5744,7 @@ class Predication(BaseModel):
 
 class Notation(BaseModel):
     """
-    How the language writes a lexical form (ADR 0145; docs/lexical-forms/<lang>.md): the signs for its vowels, its long vowels and no vowel, the marks a letter carries in the order the notation names them, and the named sets a profile's `spell` refers to as {name}. Read by @nabu/core (`compileSpeller`); never shipped in a bundle.
+    How the language writes a lexical form (ADR 0145; Nabu's docs/lexical-forms/<lang>.md): the signs for its vowels, its long vowels and no vowel, the marks a letter carries in the order the notation names them, and the named sets a profile's `spell` refers to as {name}. Read by @nabu/core (`compileSpeller`); never shipped in a bundle.
     """
 
     model_config = ConfigDict(
@@ -5877,7 +5877,7 @@ type AffixBlock = Annotated[
 
 class Rewrite(BaseModel):
     """
-    One rewrite rule over the whole lexical form (docs/rules-design.md, section 2). Patterns match letters with their sets of marks, never code points in a row: a letter, {set} or [set] of letters, or . (any letter), then its marks exactly (none written: no marks; {set} or [set] of marks: one of them; *: any; in `to` alone, ∅ after a copied letter: its vowel sign taken off, its other marks kept); + a boundary, +? one or none, # the form's edge (only in `after` and `before`). `to` writes the matched span again: the n-th {set}, [set], ., +? or set of marks of `to` copies the n-th of `find`, and marks written on a copied letter replace its vowel sign. `map` (in place of `to`) maps the letter `find` matches. `after` and `before` are what must stand before and after the span (several: any of them); `at` ties it to the form's start or end.
+    One rewrite rule over the whole lexical form (spec/rules.md). Patterns match letters with their sets of marks, never code points in a row: a letter, {set} or [set] of letters, or . (any letter), then its marks exactly (none written: no marks; {set} or [set] of marks: one of them; *: any; in `to` alone, ∅ after a copied letter: its vowel sign taken off, its other marks kept); + a boundary, +? one or none, # the form's edge (only in `after` and `before`). `to` writes the matched span again: the n-th {set}, [set], ., +? or set of marks of `to` copies the n-th of `find`, and marks written on a copied letter replace its vowel sign. `map` (in place of `to`) maps the letter `find` matches. `after` and `before` are what must stand before and after the span (several: any of them); `at` ties it to the form's start or end.
     """
 
     model_config = ConfigDict(
@@ -7003,7 +7003,7 @@ class LexemePictures(BaseModel):
 type LexicalForm = Annotated[
     LexicalForm1 | RadicalForm | VowelForm | PatternForm | Logograph,
     Field(
-        description="A lexeme's one lexical form (ADR 0145): in its own script, fully specified, every spelling and the phonemes projected from it. Its shape depends on the kind of lexeme: a string in the language's notation (docs/lexical-forms/<lang>.md); a base's radicals, Form and vowels; a pattern's templates; a listed item's parts; a logograph with what picks its reading.",
+        description="A lexeme's one lexical form (ADR 0145): in its own script, fully specified, every spelling and the phonemes projected from it. Its shape depends on the kind of lexeme: a string in the language's notation (Nabu's docs/lexical-forms/<lang>.md); a base's radicals, Form and vowels; a pattern's templates; a listed item's parts; a logograph with what picks its reading.",
         title="LexicalForm",
     ),
 ]
@@ -7602,7 +7602,7 @@ class SpellRule(BaseModel):
     alternatives: Annotated[
         list[SpellAlternative] | None,
         Field(
-            description="Free spellings: at each place the rule applies, one of these may stand in place of `to`. Each is named by its variation, so what a variation would accept can be counted (the owner's question 6, docs/rules-design.md).",
+            description="Free spellings: at each place the rule applies, one of these may stand in place of `to`. Each is named by its variation, so what a variation would accept can be counted (the owner's question 6, spec/rules.md).",
             min_length=1,
         ),
     ] = None
@@ -8617,7 +8617,7 @@ class Writing(BaseModel):
 
 class Spell(BaseModel):
     """
-    How this orthography writes a lexical form (docs/rules-design.md, section 3): the other direction of its sound statement. `rules` rewrite the form, in order, into the spelling; a rule's `alternatives` are the free spellings, each named by the variation it is. Read by @nabu/core (`compileSpeller`, `spell`) in the compiler only: a bundle never carries it. Patterns are written in the language's notation (its `order` of marks); {name} is a set of the notation's `sets` or of this statement's.
+    How this orthography writes a lexical form (spec/rules.md): the other direction of its sound statement. `rules` rewrite the form, in order, into the spelling; a rule's `alternatives` are the free spellings, each named by the variation it is. Read by @nabu/core (`compileSpeller`, `spell`) in the compiler only: a bundle never carries it. Patterns are written in the language's notation (its `order` of marks); {name} is a set of the notation's `sets` or of this statement's.
     """
 
     model_config = ConfigDict(
@@ -8775,7 +8775,7 @@ class ReadingScheme(BaseModel):
     correspondences: Annotated[
         list[CorrespondenceModel] | None,
         Field(
-            description="What the orthography `of` writes of this scheme's readings, and what it loses (ADR 0148): `says` a piece of the reading, `written` how the orthography writes it (\"\": not written), `loses` the pieces a reading card may trade it for. Nothing is implied: a piece no correspondence names is not accounted for. Read by @nabu/core (`project`): reading cards' options, minimal ruby and the compiler's leftovers (docs/migration-design.md, stages 5 and 6). It replaced `variants` (ADR 0131)."
+            description="What the orthography `of` writes of this scheme's readings, and what it loses (ADR 0148): `says` a piece of the reading, `written` how the orthography writes it (\"\": not written), `loses` the pieces a reading card may trade it for. Nothing is implied: a piece no correspondence names is not accounted for. Read by @nabu/core (`project`): reading cards' options, minimal ruby and the compiler's leftovers (Nabu's docs/migration-design.md, stages 5 and 6). It replaced `variants` (ADR 0131)."
         ),
     ] = None
 
@@ -9358,7 +9358,7 @@ class LanguageDeclaration(BaseModel):
     lexical: Annotated[
         dict[PartOfSpeech, LexicalAdditionalProperty] | None,
         Field(
-            description="For each category, the features a member has of itself, the same in all its forms (ADR 0145: a lexical feature; a Spanish noun's gender). A lexeme stores one only where no default gives it, and it is then a part to learn (ADR 0146). A lexeme whose forms name the feature chooses it on its tokens instead (hermano, hermana), which the converter's reports list (docs/migration)."
+            description="For each category, the features a member has of itself, the same in all its forms (ADR 0145: a lexical feature; a Spanish noun's gender). A lexeme stores one only where no default gives it, and it is then a part to learn (ADR 0146). A lexeme whose forms name the feature chooses it on its tokens instead (hermano, hermana), which the converter's reports list (Nabu's docs/migration)."
         ),
     ] = None
     citation: Annotated[
@@ -9387,7 +9387,7 @@ class LanguageDeclaration(BaseModel):
         ]
         | None,
         Field(
-            description="Each feature's unmarked values, which the course uses from the start and never introduces as a part (es: Mood Ind, VerbForm Fin, Number Sing): taught, where the compiler lists a paradigm's cells (docs/rules-design.md, stage 4), as a citation or bare cell's values are. Never a learner's part.",
+            description="Each feature's unmarked values, which the course uses from the start and never introduces as a part (es: Mood Ind, VerbForm Fin, Number Sing): taught, where the compiler lists a paradigm's cells (Nabu's docs/rules-design.md, stage 4), as a citation or bare cell's values are. Never a learner's part.",
             min_length=1,
         ),
     ] = None
@@ -9432,7 +9432,7 @@ class LanguageDeclaration(BaseModel):
     principalParts: Annotated[
         dict[PartOfSpeech, PrincipalPartsAdditionalProperty1] | None,
         Field(
-            description="For each category, the cells shown after its lemma wherever a word is presented as itself, in order (docs/rules-design.md, stage 4; the owner's answer 1: an apc verb is cited by its he-past, the he-present beside it). The compiler lists each among the category's cells and spells it from the rules; a lexeme the rules give no form for there shows none."
+            description="For each category, the cells shown after its lemma wherever a word is presented as itself, in order (Nabu's docs/rules-design.md, stage 4; the owner's answer 1: an apc verb is cited by its he-past, the he-present beside it). The compiler lists each among the category's cells and spells it from the rules; a lexeme the rules give no form for there shows none."
         ),
     ] = None
     bare: Annotated[
@@ -9479,20 +9479,20 @@ class LanguageDeclaration(BaseModel):
     rules: Annotated[
         list[NamedRule] | None,
         Field(
-            description="The rules the language names and has not written yet (docs/migration-design.md: rules come after the switch, one at a time, each a file of its own with its vectors). A rule named here is its name and what a learner is shown for it: what a `construction:` KC was. A sentence names the ones it is an example of (`uses`), and a node the ones it introduces."
+            description="The rules the language names and has not written yet (Nabu's docs/migration-design.md: rules come after the switch, one at a time, each a file of its own with its vectors). A rule named here is its name and what a learner is shown for it: what a `construction:` KC was. A sentence names the ones it is an example of (`uses`), and a node the ones it introduces."
         ),
     ] = None
     notation: Notation | None = None
     rootClasses: Annotated[
         list[RootClass] | None,
         Field(
-            description="The root classes of its bases (docs/rules-design.md, section 3): computed from a base's radicals, never stored. The first whose condition holds is the base's class; one with no condition is the elsewhere class."
+            description="The root classes of its bases (spec/rules.md): computed from a base's radicals, never stored. The first whose condition holds is the base's class; one with no condition is the elsewhere class."
         ),
     ] = None
     stems: Annotated[
         list[Stem] | None,
         Field(
-            description="Its stem templates (docs/rules-design.md, section 2): a base's stem for a stem id, by its Form and root class. Where several fit, the one with the most conditions wins; a stem with no class fits every class its Form has no stem of its own for."
+            description="Its stem templates (spec/rules.md): a base's stem for a stem id, by its Form and root class. Where several fit, the one with the most conditions wins; a stem with no class fits every class its Form has no stem of its own for."
         ),
     ] = None
     vowelDefaults: Annotated[
@@ -9504,13 +9504,13 @@ class LanguageDeclaration(BaseModel):
     realisation: Annotated[
         list[RealisationRule] | None,
         Field(
-            description="Its realisation rules (ADR 0145; docs/rules-design.md, section 2), in order: the first whose `when` holds of a lexeme and a cell realises it. Each has a rule id, a stem and affix blocks whose exponents are the rule's branches (ADR 0146: a rule's parts)."
+            description="Its realisation rules (ADR 0145; spec/rules.md), in order: the first whose `when` holds of a lexeme and a cell realises it. Each has a rule id, a stem and affix blocks whose exponents are the rule's branches (ADR 0146: a rule's parts)."
         ),
     ] = None
     phonology: Annotated[
         list[Rewrite] | None,
         Field(
-            description="Its ordered rewrite rules over the whole lexical form, boundaries kept (docs/rules-design.md, section 2): each applied once, in order, at every place it matches."
+            description="Its ordered rewrite rules over the whole lexical form, boundaries kept (spec/rules.md): each applied once, in order, at every place it matches."
         ),
     ] = None
     phrase: Annotated[
@@ -9599,7 +9599,7 @@ class Orthography(BaseModel):
     correspondences: Annotated[
         list[CorrespondenceModel] | None,
         Field(
-            description="What this orthography writes of the sound, and what it loses (ADR 0148): the lossy correspondences only. A letter no correspondence names is written as itself and says itself, so an orthography that loses nothing states []. Read by @nabu/core (`project`): grading, spelling-choice cards and the compiler's leftovers (docs/migration-design.md, stages 5 and 6). It replaced `soundAlike` (ADR 0142)."
+            description="What this orthography writes of the sound, and what it loses (ADR 0148): the lossy correspondences only. A letter no correspondence names is written as itself and says itself, so an orthography that loses nothing states []. Read by @nabu/core (`project`): grading, spelling-choice cards and the compiler's leftovers (Nabu's docs/migration-design.md, stages 5 and 6). It replaced `soundAlike` (ADR 0142)."
         ),
     ] = None
     sound: SoundSource | None = None

@@ -1,5 +1,5 @@
 /**
- * uz's order follows from what each of its affixes merges onto (ADR 0158 §2; docs/rules/uz.md): stem + plural +
+ * uz's order follows from what each of its affixes merges onto (ADR 0158 §2; packages/katantra/languages/uz/notes/rules.md): stem + plural +
  * possessive + case, then a predicate's person; a verb's negative, one tense or mood, then its person. Every uz token
  * that writes a base and two lexemes or more, its lexemes picked in any order, is put back by `mergeOrder` into the
  * order the token writes them. -mi stands before or after a person (yaxshimisiz, borasizmi), so a token with it has

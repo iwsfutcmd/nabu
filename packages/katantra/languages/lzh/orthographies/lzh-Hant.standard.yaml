@@ -8,7 +8,7 @@ lang: lzh-Hant
 exemplars: cldr:zh_Hant
 # REVIEW: classical function words and the classics' vocabulary that CLDR 49's zh_Hant sets lack.
 # These are gaps to report upstream (docs/gameplan-errata.md), not a wider audit. From 曷 on: the closed-first track
-# (its function words and passages, docs/rules/lzh-closed.md).
+# (its function words and passages, Nabu's docs/rules/lzh-closed.md).
 exemplarsExtra: [焉, 歟, 孰, 奚, 罔, 慍, 誨, 殆, 踰, 矩, 濠, 鯈, 遽, 墜, 耕, 株, 冀, 耒, 鬻, 叟, 啼, 曷, 盍, 遂, 苟, 咸, 丞, 刃, 喻, 寡, 履, 恕, 悖, 揠, 昔, 栩, 槁, 畏, 笠, 蓑, 蘧, 閔]
 # How a new sentence is written from its words (`nabu gates build`): no space, full-width marks. REVIEW.
 writing:
@@ -25,7 +25,7 @@ writing:
 # the characters leave out of them), never a rule of the script. Character variants stay the matching policy above.
 # Nothing is stated as lost.
 correspondences: []
-# How the characters write a lexical form (docs/rules/lzh.md): as it is. A form is the word in its characters, so the
+# How the characters write a lexical form (notes/rules.md): as it is. A form is the word in its characters, so the
 # statement has no rules; the compiler checks every lexeme's form and every token against it (`form.projection`,
 # `form.unaccounted`).
 spell: { from: lexical, rules: [] }

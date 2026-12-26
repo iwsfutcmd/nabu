@@ -36,12 +36,12 @@ bare:
 # that take an infinitive (ir a, poder, querer, saber, deber, tener que), hay, gustar's pattern, hacer, the
 # pronominal adverbs (where, when, how, here, there, so) and the words of time, degree and focus.
 # Not 2pl: Spain's vosotros ending (habláis), which a Cuban course does not teach (ustedes hablan).
-# docs/rules/es-closed.md lists them with the unit that teaches each. REVIEW.
+# Nabu's docs/rules/es-closed.md lists them with the unit that teaches each. REVIEW.
 closed:
   pos: [ADP, AUX, CCONJ, DET, NUM, PART, PRON, SCONJ]
   also: ['lexeme:ahora', 'lexeme:ahí', 'lexeme:allá', 'lexeme:anoche', 'lexeme:antes', 'lexeme:aquí', 'lexeme:así', 'lexeme:ayer', 'lexeme:bien', 'lexeme:cerca', 'lexeme:cuándo', 'lexeme:cuánto.adv', 'lexeme:cómo', 'lexeme:deber', 'lexeme:después', 'lexeme:donde', 'lexeme:dónde', 'lexeme:entonces', 'lexeme:gustar', 'lexeme:hacer', 'lexeme:hay', 'lexeme:hoy', 'lexeme:ir', 'lexeme:lejos', 'lexeme:mal', 'lexeme:mañana', 'lexeme:menos', 'lexeme:muy', 'lexeme:más', 'lexeme:mucho.adv', 'lexeme:no', 'lexeme:nunca', 'lexeme:poder', 'lexeme:pronto', 'lexeme:querer', 'lexeme:saber', 'lexeme:siempre', 'lexeme:también', 'lexeme:tampoco', 'lexeme:tan', 'lexeme:tarde', 'lexeme:temprano', 'lexeme:tener', 'lexeme:tener-que', 'lexeme:todavía', 'lexeme:ya']
   except: ['lexeme:2pl', 'lexeme:bolá', 'lexeme:lo.art', 'lexeme:tanto']  # bolá, lo (the article) and tanto: said only in qué bolá, lo que and por lo tanto (phrases, ADR 0170)
-# What a word requires before it is whole (ADR 0158; docs/rules/es.md): a verb or an auxiliary its form (a tense or
+# What a word requires before it is whole (ADR 0158; notes/rules.md): a verb or an auxiliary its form (a tense or
 # mood, the command, the participle, the gerund, the infinitive), a tense or mood then a number, and in the present,
 # the preterite and the future a person (the imperfect, the conditional and the subjunctive leave it out where I and
 # he or she are said alike: era, sería); a noun its number; an adjective and a determiner their gender and number. A
@@ -54,7 +54,7 @@ requires:
   VERB: [VerbForm]
   AUX: [VerbForm]
 # The values the course uses from its first sentence and never introduces as a part (the indicative, a finite verb, the
-# singular): taught, where the compiler lists a paradigm's cells (docs/rules/es.md, stage 4).
+# singular): taught, where the compiler lists a paradigm's cells (notes/rules.md, stage 4).
 unmarked: {Mood: [Ind], VerbForm: [Fin], Number: [Sing]}
 features:
   Case: [Acc, Com, Dat, Nom]
@@ -83,7 +83,7 @@ defaults:
 - {id: gender-or, when: {pos: NOUN, ends: or}, gives: {Gender: Masc}}
 # What a learner is shown for each rewrite (core gateNames), as chg's. Drafted 2026-12-18 (#47), every one REVIEW.
 # Merging across words (ADR 0158): a word merges onto its head's phrase by its part of speech's `on`, as chg's
-# (docs/rules/es-phrases.md, written by packages/core/scripts/es-phrases.ts). Drafted 2026-12-18 (#48), every ruling REVIEW.
+# (notes/phrases.md, written by packages/core/scripts/es-phrases.ts). Drafted 2026-12-18 (#48), every ruling REVIEW.
 phrase:
   PRON:
     'on':
@@ -295,7 +295,7 @@ classes:
 - {id: article, pos: DET, gloss: {en: 'el and un: the masculine form before a feminine noun that begins with a stressed a (el agua, un alma)'}, notes: {en: 'REVIEW: the Ortografía and the NGLE (el alma, un ave; but la a, la árabe, and esta agua, mucha hambre). Only right before the noun, and only in the singular: las almas, la misma alma.'}}
 - {id: stressed-a, pos: NOUN, gloss: {en: 'a feminine noun that begins with a stressed a or ha (agua, alma, ave, hambre): el agua, un alma'}, notes: {en: 'REVIEW: the stress is not written in the lemma (agua), so the class says it.'}}
 - {id: comparative, pos: ADJ, gloss: {en: 'mayor, mejor, peor: the same for a feminine noun'}, notes: {en: 'REVIEW: an adjective in -or takes -a in the feminine (trabajadora, doctora), but not the comparatives.'}}
-# How es writes a lexical form (docs/rules-design.md, section 3). Spanish's lexical form is its spelling, as the RAE
+# How es writes a lexical form (spec/rules.md). Spanish's lexical form is its spelling, as the RAE
 # and ASALE write the lemma (so an alphabet's notation names no vowel signs: its vowels are letters, its accents part
 # of them in NFC), with + a boundary the form stores: a reflexive verb's se (levantar+se), its citation's clitic,
 # written as a word of its own beside a finite form. es-Latn/standard's `spell` is the identity. Sets: C a consonant
@@ -308,7 +308,7 @@ notation:
     V: "[aeo]"
     U: "[aeiou]"
     AV: "[aeiouáéíóúü]"
-# Rules in a lexicon (docs/rules-design.md; docs/rules/es.md): es's words are made by merging lexemes (ADR 0158): a
+# Rules in a lexicon (spec/rules.md; notes/rules.md): es's words are made by merging lexemes (ADR 0158): a
 # verb's tense or mood (a zero: pres, impf, pret, fut, cond, subj, subj.impf, imp), then its person's ending (1sg …
 # 3pl, or sg.verb where the course leaves the person out: hablaba, hablaría), each allomorph chosen by the tense the
 # word has, the lemma's -ar, -er or -ir, and a strong past's class; ger, part, inf; a noun's number (sg, pl), an

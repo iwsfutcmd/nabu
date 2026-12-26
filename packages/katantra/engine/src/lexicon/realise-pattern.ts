@@ -1,5 +1,5 @@
 /**
- * Lexical forms as rules read them (docs/rules-design.md, section 2): letters with their sets of
+ * Lexical forms as rules read them (spec/rules.md): letters with their sets of
  * marks, never code points in a row, and `+` boundaries kept until projection. The patterns a
  * rewrite rule, a root class or an allomorph's condition is written in, compiled once, and the one
  * matcher every rule runs. Nothing here knows a language: what a vowel sign is, which marks are

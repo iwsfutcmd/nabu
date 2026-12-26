@@ -50,7 +50,7 @@ sk (REVIEW, Claude's call for sk by the owner's instruction of 2026-12-08):
 ## Consequences
 
 - One key, read by core alone (`realisePhrase`, `phraseVariants`, `swapsAt`, `findHeads` through them); vectors in
-  conformance/realise-sk-phrases.json pin it in both harnesses.
+  packages/katantra/vectors/realise-sk-phrases.json pin it in both harnesses.
 - A subject left out by `drop` still takes part in the merge (it is only not written), so *Ste brat?* is a variant of
   *Vy ste brat?* as *Ste bratia?* is of *Vy ste bratia?*. A predicate whose head has no subject at all reads the head
   (*ste bratia*, and *ste brat* refused): byť's values do not say Polite.

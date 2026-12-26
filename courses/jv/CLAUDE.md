@@ -1,10 +1,10 @@
 # Javanese (courses/jv)
 
-Notes for this language only; the root CLAUDE.md applies too. Its lexicon is packages/katantra/languages/jv, its rules docs/rules/jv*.md.
+Notes for this language only; the root CLAUDE.md applies too. Its lexicon is packages/katantra/languages/jv, its rules in notes/ there (docs/rules/jv-closed.md: the closed-first track).
 
 ## The course (see docs/adr/0174-0175)
 - courses/jv is Javanese as Yogyakarta and Surakarta speak it (jv-Java-ID) for English speakers, A1 to early A2, in
-  every speech level; the brief is courses/jv/README.md, the rules docs/rules/jv.md and jv-closed.md. Facts from
+  every speech level; the brief is courses/jv/README.md, the rules packages/katantra/languages/jv/notes/rules.md and jv-closed.md. Facts from
   Wedhawati et al. (2001), Robson & Wibisono (2002: every word's level), Robson (1992), Horne (1961), the PUJL (2011)
   and KAJ (2021); notes and the generator in `nabu/notes/jv/`. Every sentence is an LLM's draft (REVIEW).
 - The voice (ADR 0174, answer 3; the owner, 2026-12-14, over OmniVoice, which said an open final a as [a]): MMS-TTS's
@@ -49,10 +49,10 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is pac
   `di`, `dipun`, `dak`, `kok`), classes `bare-active` (tuku) and `no-voice` (lunga, `requires: []`); a noun takes
   `e`/`ipun` (the definite) and the clitics `ku`, `mu`. A verb is stored as its base (pangan) and cited in the
   active (`citation: {Voice: Act}`: mangan). A new token lists its lexemes, never `feats`.
-- Every unit, the lexicon and conformance/realise-jv.json, spell-jv.json are the generator's (library:
+- Every unit, the lexicon and packages/katantra/vectors/realise-jv.json, spell-jv.json are the generator's (library:
   `nabu/notes/jv/generator`, its README gives the order: build_lex, cvspecs, gen, abc, vectors). Edit the specs and
   run it, or edit the YAML directly (then the specs are stale: say so in the library).
-- Affixes (docs/rules/jv.md): -i, -aké and -aken are heads that merge onto any verb (a learner's rule; gates ask them
+- Affixes (packages/katantra/languages/jv/notes/rules.md): -i, -aké and -aken are heads that merge onto any verb (a learner's rule; gates ask them
   on new hosts); a word whose meaning is not its parts' is a composite of its own (`lexemes: [tuku, i]`, ADR 0170), as
   are the nouns of -an. The vowel a suffix changes is `rule:jv-suffix-vowel` (tukokaké, nunggoni). Commands are ngoko
   alone: `imp` (-a) onto a finished active verb, `imp.pass` (-en, -nen) with no prefix; on a derived verb

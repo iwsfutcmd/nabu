@@ -67,7 +67,7 @@ UniMorph has nothing for yue, lzh or tok, none of which inflects.
    - values UD lacks: apc `Aspect=Part`, the participle, and hbo `VerbForm=InfAbs`;
    - features UD leaves to languages: `NounType`, `PartType`, `Variant`.
 2. **A gloss label comes from one table, keyed by UD value.** The draft is
-   [docs/rules/gloss-labels.md](../rules/gloss-labels.md); every row is REVIEW. The table takes Leipzig's
+   [packages/katantra/languages/gloss-labels.md](../../packages/katantra/languages/gloss-labels.md); every row is REVIEW. The table takes Leipzig's
    abbreviation where Leipzig has one meaning that value, else UniMorph's, else the UD value in capitals. A row that
    departs from that order says why.
    - **No two values of one language share a label.** Where UniMorph's label covers two values a language keeps
@@ -139,6 +139,6 @@ UniMorph has nothing for yue, lzh or tok, none of which inflects.
   conjugations everywhere; PST for grc's aorist; a zero written ∅ with its label; case before number and gender after
   number (GEN.SG, 3SG.M, SG.F); CONS, LAT, GER, CLF; FUT for arb sa-; COP and its person for the copula (chg's: uz's endings are a present verb's person endings
   too, bor-a-man, so they stay 1SG, found while building);
-  `VerbForm=Fin` and `Mood=Ind` left out beside another value. docs/rules/gloss-labels.md is written with them.
+  `VerbForm=Fin` and `Mood=Ind` left out beside another value. packages/katantra/languages/gloss-labels.md is written with them.
 - A UniMorph check of hbo, apc, bar or chg needs data for those languages that UniMorph does not have. Comparing
   against a neighbour's table would test the wrong language.

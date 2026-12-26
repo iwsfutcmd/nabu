@@ -141,7 +141,7 @@ describe("apc's paradigms", () => {
 
 describe("a course whose language has no rules", () => {
   it("lists no paradigms and grades as before", () => {
-    // Toki Pona does not inflect: it has lexical forms and no realisation rules (docs/rules/tok.md).
+    // Toki Pona does not inflect: it has lexical forms and no realisation rules (packages/katantra/languages/tok/notes/rules.md).
     const tok = loadCourse("tok");
     expect(tok.lexicon.cells).toBeUndefined();
     expect(paradigmForms(tok.lexicon, tok.orthography)).toEqual([]);

@@ -1,6 +1,6 @@
 # Persian (courses/fa)
 
-Notes for this language only; the root CLAUDE.md applies too. Its lexicon is packages/katantra/languages/fa, its rules docs/rules/fa*.md.
+Notes for this language only; the root CLAUDE.md applies too. Its lexicon is packages/katantra/languages/fa, its rules in notes/ there (docs/rules/fa-closed.md: the closed-first track).
 
 ## The course (see docs/adr/0160)
 - fa shows a Latin transcription as ruby (scheme `persian-transcription`, off until chosen): spelled from the lexical
@@ -27,7 +27,7 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is pac
   the generator over every spec in order (introductions are counted across them).
 
 ## Merging
-- fa merges (2026-11-28, docs/rules/fa.md): a verb's tense is a zero (`pres`, `past`) that its stem rules read off the
+- fa merges (2026-11-28, packages/katantra/languages/fa/notes/rules.md): a verb's tense is a zero (`pres`, `past`) that its stem rules read off the
   merged word (`stemmed: [VERB, AUX]`); the third person singular where nothing is written is `3sg.zero` (raft, ast),
   the bare imperative `2sg.imp`, the infinitive `inf`; نیست is neg + budan (its listed form covers neg), هست budan +
   `long`; داشتن stores `Aspect: Imp` (no mi- or be-: Yousef p. 210). The ezafe, the possessives and the object clitics

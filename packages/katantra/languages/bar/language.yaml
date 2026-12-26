@@ -28,10 +28,10 @@ citation:
   PRON: {Case: Nom}
   VERB: {VerbForm: Inf}
   AUX: {VerbForm: Inf}
-# A verb's lexical form is its stem (red, kemm, hob: docs/rules/bar.md), not its infinitive: the infinitive is the stem
+# A verb's lexical form is its stem (red, kemm, hob: notes/rules.md), not its infinitive: the infinitive is the stem
 # merged with inf (-n), as every other form is a merge, and the lemma is checked as that merge gives it.
 stemmed: [VERB, AUX]
-# What a word requires before it is whole (ADR 0158; docs/rules/bar.md): a verb or an auxiliary a form (a tense or
+# What a word requires before it is whole (ADR 0158; notes/rules.md): a verb or an auxiliary a form (a tense or
 # mood, the imperative, the infinitive or the participle), a tense or mood then a person; a noun, a name or an
 # article a number and a case (an article's number comes with its gender, ms, fs, ns, or is the plural). An adjective
 # and a pronoun require nothing: a predicative adjective is its lemma, and a pronoun that never changes is its own. REVIEW.
@@ -42,7 +42,7 @@ requires:
   PROPN: [Number, Case]
   DET: [Number, Case]
   PRON: [Case]  # a pronoun merges its case (the owner, 2026-12-08); its number is its own
-# REVIEW: shown after a verb's lemma (docs/rules-design.md, stage 4), as German dictionaries cite a verb with its
+# REVIEW: shown after a verb's lemma (Nabu's docs/rules-design.md, stage 4), as German dictionaries cite a verb with its
 # participle and Moser cites the perfect's (megn <hat megn>): redn / gredt, kemmen / kemmen, gian / gongen. Every verb
 # of the course has one, by the rules or a listed stem or form. A modal's is its infinitive (Weiß 50–54: the
 # substitute infinitive; Moser: hat megn), so megn and welln show theirs twice. AUX is left out: hobm / ghobt and
@@ -60,7 +60,7 @@ bare:
 # every bound lexeme, and the words counted with them as fa's are (the owner, 2026-11-29, for fa: have, want, can,
 # must; the light verbs; the pronominal adverbs): the modals megn and welln (hobm, sein and the other modals are AUX),
 # tian (do; the would of rule:tian-would), gearn and liaber (liking is said with them), and the pronominal and
-# focus adverbs. docs/rules/bar-closed.md lists them with Moser's (2015) entries. REVIEW.
+# focus adverbs. Nabu's docs/rules/bar-closed.md lists them with Moser's (2015) entries. REVIEW.
 closed:
   pos: [ADP, AUX, CCONJ, DET, NUM, PART, PRON, SCONJ]
   also: ['lexeme:a.auch', 'lexeme:dert', 'lexeme:do', 'lexeme:gearn', 'lexeme:iatz', 'lexeme:lei', 'lexeme:liaber', 'lexeme:megn', 'lexeme:nor', 'lexeme:nou', 'lexeme:schun', 'lexeme:sehr', 'lexeme:tian', 'lexeme:welln', 'lexeme:wia', 'lexeme:wiaviel', 'lexeme:wo']
@@ -112,7 +112,7 @@ roles:
 # plainly, a name (Mei Bruader isch der Hannes: Hannes), then a noun with the definite article, else the first. A
 # possessive says nothing of definiteness here (Definite is the articles'). REVIEW.
 predication: {across: true, subject: [{pos: [PROPN]}, {with: {rel: det, has: {Definite: Def}}}, {before: true}]}
-# Merging across words (ADR 0158 carried to phrases; docs/rules/bar-phrases.md). Drafted 2026-12-17, every ruling REVIEW.
+# Merging across words (ADR 0158 carried to phrases; notes/phrases.md). Drafted 2026-12-17, every ruling REVIEW.
 phrase:
   PRON:
     'on':
@@ -223,7 +223,7 @@ rules:
 - id: 'rule:bar-degemination'
   name: {en: "n and -n at a word's end"}
   branches: {one: {en: "written as one n (koan, Keschtn)"}}
-# Rules in a lexicon (docs/rules-design.md; docs/rules/bar.md): the classes the rules read, the notation and the
+# Rules in a lexicon (spec/rules.md; notes/rules.md): the classes the rules read, the notation and the
 # rewrites. bar merges lexemes (ADR 0158, 2026-11-29): what its realisation rules added by feature value is the affix
 # lexemes' own forms now (lexemes.yaml: the person endings, the tenses' and moods' zeros, the infinitive, the
 # participle's g- … -t, a noun's plural, an adjective's and an article's endings, the cases' zeros), each allomorph

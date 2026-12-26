@@ -12,7 +12,7 @@
 ## Context
 
 The fa course writes Persian in its script, with vowel marks on new words (ADR 0053). Its lexical forms already hold
-what a transcription needs: the short vowels, the silent letters, the shadda (docs/rules/fa.md). What they did not
+what a transcription needs: the short vowels, the silent letters, the shadda (packages/katantra/languages/fa/notes/rules.md). What they did not
 hold is where a clitic joins: the realiser joined the ezafe, the indefinite -i and the possessives as it joins an
 affix, with a `+` or, where the clitic begins with a carrier, with no boundary at all (کتابِ, ketāb + -e, came out
 کِتابِ). Persian stress needs that line: a word is stressed on its last syllable, its clitics left out (ketāb-e,
@@ -30,7 +30,7 @@ learner most needs to see written, because the script leaves it out.
    writes a reading from a lexical form (`spell`), as chg's Schluessel does. It is a layer of fa-Arab/standard shown as
    ruby over the whole word, off until the learner turns it on, fading as the vowel marks do. It has no `answer`: no
    card offers, asks or grades it.
-3. **What it writes** (profiles/fa-Latn.transcription.yaml; docs/rules/fa.md, "The transcription"): Tehran's vowels
+3. **What it writes** (profiles/fa-Latn.transcription.yaml; packages/katantra/languages/fa/notes/rules.md, "The transcription"): Tehran's vowels
    (a e o ā i u, ey), one Latin letter a sound (x š ž č ġ q, ʿ for ع; letters that say one sound share it), a hyphen
    for the half-space, after a verb's prefix and before a clitic, no capitals.
 4. **The stress** is written with an acute only where it is not the word's last syllable before its clitics: a verb's

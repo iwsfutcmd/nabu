@@ -70,7 +70,7 @@ writing:                               # how the gate builder writes a spec's ma
 #  - The article's l before a sun letter (الشاي ish-shay): written and not said, but written in every spelling.
 sound: { from: spelling, ignores: "[ً-ْٰ]" }
 correspondences: []
-# How the course's Arabic spells a lexical form (docs/lexical-forms/apc.md, the projections' table; docs/rules-design.md,
+# How the course's Arabic spells a lexical form (Nabu's docs/lexical-forms/apc.md, the projections' table; spec/rules.md,
 # section 3): the letters, no marks (a shadda is the writer's choice), a loan's گ پ ڤ as ك ب ف. Checked against each
 # lexeme's first spelling by the compiler (`form.projection`, `nabu forms`). REVIEW.
 spell:
@@ -87,7 +87,7 @@ layers:
   # quoted: YAML 1.1 reads bare on as true. Shadda and harakat where content has them (بدّي)
   - id: vocalized
     kind: vocalization
-    # The marked text the voices read, from a lexical form (docs/lexical-forms/apc.md, the projections' table): what
+    # The marked text the voices read, from a lexical form (Nabu's docs/lexical-forms/apc.md, the projections' table): what
     # vocalizations/ has for the word, where the course follows its conventions. REVIEW.
     spell:
       from: lexical
@@ -104,7 +104,7 @@ layers:
         # REVIEW: ج after the article: the course marks it a sun letter (12 tokens: the owner's convention for new
         # vocalizations; Kline p. 8) and a moon letter (24, older): both, until the owner chooses (re-marking makes clips again).
         - {find: "ج\u0651", after: "ل\u06DF", to: "ج\u0651", alternatives: [{id: jim-moon, to: "ج"}]}
-        # The helping vowel (docs/lexical-forms/apc.md; the owner, 2026-11-21): a word that ends in two consonants says a
+        # The helping vowel (Nabu's docs/lexical-forms/apc.md; the owner, 2026-11-21): a word that ends in two consonants says a
         # vowel between them, a kasra, or a damma after a short u or o (not before the past's -t). Not in a doubled letter,
         # not after a glide, not after a consonant with no vowel. Inside a word it is not written yet (the form does not say
         # where an ending begins).

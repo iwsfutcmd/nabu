@@ -5,7 +5,7 @@ license: CC0-1.0
 provenance: {author: 'llm:claude@c6cfd8081cf7', status: draft}
 varieties: [uz-UZ]
 registers: [formal, neutral, colloquial]
-# The features each category inflects for (docs/rules/uz.md): an affix lexeme a token lists brings the values it
+# The features each category inflects for (notes/rules.md): an affix lexeme a token lists brings the values it
 # realises (bor + past + past-1sg: Tense=Past, Person=1, Number=Sing; ADR 0158).
 dimensions:
   NOUN: [Number, 'Person[psor]', 'Number[psor]', 'Polite[psor]', Case]
@@ -23,13 +23,13 @@ citation:
   NOUN: {Case: Nom}
   PROPN: {Case: Nom}
   PRON: {Case: Nom}
-# What a word requires before it is whole (ADR 0158; docs/rules/uz.md): a noun, a name or a pronoun a case (the
+# What a word requires before it is whole (ADR 0158; notes/rules.md): a noun, a name or a pronoun a case (the
 # nominative's is nothing), a verb a form (a finite tense or mood, the infinitive); a finite tense then requires a
 # person (the set-1 endings of the present, -di, or the past's -m, -k, -ngiz, or the third person's nothing). REVIEW.
 # The closed classes (ADR 0162), which the closed-first track teaches before its vocabulary: these parts of speech,
 # every bound lexeme, and the words counted with them as fa's, apc's and chg's are: bor and yoʻq, kerak, mumkin, lozim,
 # boʻlmoq, the light verbs and auxiliaries (qil-, ol-, ber-, qol-, tur-, boshla-, de-), the pronominal adverbs and
-# words of degree, ha, the ordinals and yarim. docs/rules/uz-closed.md lists them with Hancock-Parmer's and Sjoberg's
+# words of degree, ha, the ordinals and yarim. Nabu's docs/rules/uz-closed.md lists them with Hancock-Parmer's and Sjoberg's
 # pages. REVIEW.
 closed:
   pos: [ADP, AUX, CCONJ, DET, NUM, PART, PRON, SCONJ]
@@ -64,8 +64,8 @@ features:
 classes:
 - {id: vowel-drop, pos: NOUN, gloss: {en: 'a noun whose last vowel drops before an ending that begins with a vowel (singil, singlim; oʻgʻil, oʻgʻli)'}, notes: {en: 'REVIEW: Sjoberg (1963) 3.231 B, pp. 51-52: i, u, a in a final stressed syllable, after one or two consonants and before a sonant or a fricative (burun, burni; ogʻiz, ogʻzim; shahar, shahrim), not in every such word (kelin, kelini); Hancock-Parmer pp. 63-64 (fleeting vowels).'}}
 # What the paradigms call each form (the gloss dialog, the Data page): a label for each cell, named with
-# Hancock-Parmer's and Sjoberg's terms (docs/rules/uz.md). REVIEW, every one.
-# Merging across words (docs/rules/uz-phrases.md, #93; every ruling REVIEW). A subject stands before its verb or
+# Hancock-Parmer's and Sjoberg's terms (notes/rules.md). REVIEW, every one.
+# Merging across words (notes/phrases.md, #93; every ruling REVIEW). A subject stands before its verb or
 # predicate and has its person and number marked there: one set of endings on both (Sjoberg's set 1; HP). A
 # possessor in the genitive has its person and number marked on what it owns (mening kitobim). Each may be left
 # out where its head still marks one of its values (uz is pro-drop: keldim, kitobim).
@@ -175,7 +175,7 @@ labels:
 - {feats: {Number: Sing, Person: '1', Polarity: Neg, Tense: Past, VerbForm: Fin}, gloss: {en: 'negative past (-di): I'}}
 - {feats: {Number: Sing, Person: '1', Polarity: Neg, Tense: Pres, VerbForm: Fin}, gloss: {en: 'negative present-future (-a): I'}}
 - {feats: {Person: '3', Polarity: Neg, Tense: Pres, VerbForm: Fin}, gloss: {en: 'negative present-future (-a): he, she, it'}}
-# How uz writes a lexical form (docs/rules/uz.md): Latin, as the official (1995) alphabet writes it, the
+# How uz writes a lexical form (notes/rules.md): Latin, as the official (1995) alphabet writes it, the
 # letter after o and g (U+02BB) and the tutuq belgisi (U+02BC) letters of their own, `+` a morpheme's edge.
 # Each profile's `spell` writes it in its orthography (uz-Latn as it is, uz-Cyrl letter by letter). Sets: V a
 # vowel letter (oʻ is o and its sign), C a consonant letter (a digraph is two: s h, c h, n g; the sign of oʻ
@@ -184,7 +184,7 @@ notation:
   sets:
     V: "[aeiouAEIOU]"
     C: "[bcdfghjklmnpqrstvxyzBCDFGHJKLMNPQRSTVXYZʻʼ]"
-# Rules in a lexicon (docs/rules-design.md; docs/rules/uz.md). uz merges lexemes (ADR 0158, 2026-11-28): the
+# Rules in a lexicon (spec/rules.md; notes/rules.md). uz merges lexemes (ADR 0158, 2026-11-28): the
 # course writes an inflected word as its lexemes (bor + past + past-1sg), each affix says what it merges onto
 # (lexemes.yaml `on`: stem + plural + possessive + case; a verb's negative, then one tense or mood, then its
 # person), and a cell is realised through the lexemes that bring it. The realisation rules that wrote those

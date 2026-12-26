@@ -14,7 +14,7 @@ dimensions:
 citation:
   VERB: {VerbForm: Inf}
   AUX: {VerbForm: Inf}
-# What a word requires before it is whole (ADR 0158; docs/rules/fa.md): a verb or the copula a form (a tense, the
+# What a word requires before it is whole (ADR 0158; notes/rules.md): a verb or the copula a form (a tense, the
 # infinitive); a tense then requires a person (an ending, or the third person singular's nothing in the past and in
 # the copula's present). Nouns require nothing. REVIEW.
 requires:
@@ -29,7 +29,7 @@ lexical:
   NOUN: [Animacy]
 # The closed classes (ADR 0162), which the closed-first track teaches before its vocabulary: these parts of speech,
 # every bound lexeme, and the words the owner counts with them (2026-11-29: have, want, can, must; the light verbs;
-# the pronominal adverbs; every numeral). docs/rules/fa-closed.md lists them with Yousef's (2018) pages. REVIEW.
+# the pronominal adverbs; every numeral). Nabu's docs/rules/fa-closed.md lists them with Yousef's (2018) pages. REVIEW.
 closed:
   pos: [ADP, AUX, CCONJ, DET, NUM, PART, PRON, SCONJ]
   also: ['lexeme:akharin', 'lexeme:alan', 'lexeme:anja', 'lexeme:avval', 'lexeme:avvalin', 'lexeme:bad', 'lexeme:chandom', 'lexeme:chaharom', 'lexeme:dahom', 'lexeme:dovvom', 'lexeme:dovvomin', 'lexeme:panjom', 'lexeme:sevvom', 'lexeme:cheghadr', 'lexeme:chera', 'lexeme:chetor', 'lexeme:dadan', 'lexeme:dashtan', 'lexeme:gereftan', 'lexeme:ghabl', 'lexeme:ham', 'lexeme:inja', 'lexeme:kardan', 'lexeme:key', 'lexeme:khastan', 'lexeme:koja', 'lexeme:mal', 'lexeme:shayad', 'lexeme:shodan', 'lexeme:tavanestan', 'lexeme:zadan']
@@ -65,7 +65,7 @@ features:
   VerbForm: [Fin, Inf, Part]
 defaults:
 - {id: noun-inanimate, when: {pos: NOUN}, gives: {Animacy: Inan}}
-# The phrase merge (ADR 0158 carried to phrases; docs/rules/fa-phrases.md), drafted 2026-12-16 (#53), every ruling
+# The phrase merge (ADR 0158 carried to phrases; notes/phrases.md), drafted 2026-12-16 (#53), every ruling
 # REVIEW. A subject stands before its verb or copula and marks its person and number there (Yousef 2018 section 11.4,
 # p. 178); a subject pronoun may be left out, since the ending says its person. An inanimate plural subject may take a
 # singular verb (Yousef p. 178: preferred, a plural not wrong); an animate one may not.
@@ -134,7 +134,7 @@ rules:
   name: {en: "y after na- or be- before a stem in ā"}
   branches: {na: {en: "na- + āmad: nayāmad"}, be: {en: "be- + ā: biyā"}}
 # What the paradigms call each form (the gloss dialog, the Data page): a label for each cell, in Yousef's (2018)
-# terms (docs/rules/fa.md). REVIEW, every one.
+# terms (notes/rules.md). REVIEW, every one.
 labels:
 - {feats: {Definite: Ind}, gloss: {en: 'indefinite (-i: a, one)'}}
 - {feats: {Degree: Cmp}, gloss: {en: 'comparative (-tar)'}}
@@ -197,7 +197,7 @@ labels:
 - {feats: {Number: Plur, Person: '2', VerbForm: Part}, gloss: {en: 'present perfect (-e + -id): you (to several, or politely)'}}
 - {feats: {Number: Plur, Person: '3', VerbForm: Part}, gloss: {en: 'present perfect (-e + -and): they'}}
 - {feats: {Polarity: Neg, VerbForm: Part}, gloss: {en: 'negative past participle (na- … -e)'}}
-# How fa writes a lexical form (docs/rules/fa.md), read by @nabu/core `compileSpeller` for the profile's `spell`
+# How fa writes a lexical form (notes/rules.md), read by @nabu/core `compileSpeller` for the profile's `spell`
 # and by `realise`; never shipped. A form is the word as vocalizations/fa-Arab.standard.yaml marks it: the short vowels
 # a fatha, a kasra (a final -e's too) and a damma, a shadda, a tanvin; a long vowel its letter alone; a consonant
 # with no vowel bare. U+06DF marks a letter written and not said (as apc's does): the ه of a final -e (خانِه\u06df,
@@ -223,7 +223,7 @@ notation:
     DT: "[دت]"
     NV: "[\u064e\u0650\u0652]"
     AA: "[اآ]"
-# Rules in a lexicon (docs/rules-design.md; docs/rules/fa.md, which counts what they give). fa merges lexemes (ADR
+# Rules in a lexicon (spec/rules.md; notes/rules.md, which counts what they give). fa merges lexemes (ADR
 # 0158, 2026-11-28): a token's other lexemes (mi-, be-, na-, the person endings, -hā, -ān, -i, -tar, and the zeros:
 # the tense, the third person singular where nothing is written, the singular imperative, the infinitive) each say
 # what they merge onto (lexemes.yaml `on`); the ezafe, the possessives and the copula's -st are words of their own,
