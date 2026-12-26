@@ -241,7 +241,11 @@ def test_a_course_reads_the_lexicon_beside_it_and_a_one_file_course_its_own(
     assert [d.format() for d in diags.items] == []
     # The one-file course, kept where a lexicons/ folder is in reach: its own lexicon wins.
     one_file = _compile(core_cli, tmp_path / "elsewhere", copy.deepcopy(CLEAN))
-    assert lexicon_json(beside.lexicon) == lexicon_json(one_file.lexicon)
+    shipped = lexicon_json(beside.lexicon)
+    # A lexicon in a folder takes its language's pictures (courses/images/lexemes/uz.yaml); a
+    # one-file course names its own (`own.pictures`), and this one names none.
+    assert any([e.pop("image", None) for e in shipped["lexemes"]])
+    assert shipped == lexicon_json(one_file.lexicon)
 
     # With no lexicon beside it and none of its own, a course does not compile, and says where
     # it looked.
