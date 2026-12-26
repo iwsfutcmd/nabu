@@ -1,6 +1,6 @@
 # 0191. The grammar engine is Katantra's
 
-- Status: Proposed
+- Status: Accepted (the owner, 2026-12-26, in session: "yes, I accept ADR0191")
 - Date: 2026-12-26
 - Amends: [0145](0145-lexical-model.md) and the ADRs after it that say "core does it": what does it is Katantra, which core runs
 
