@@ -3,7 +3,7 @@
  * written forms as units, its context as sets, and its id. Shared by the writing side (sound.ts) and
  * the reading side (reading.ts).
  */
-import type { Correspondence, FormCondition } from "@nabu/schema";
+import type { Correspondence, FormCondition } from "../generated/schema.ts";
 import { err, ok, type Result } from "../result.ts";
 import { graphemes } from "../text/graphemes.ts";
 import { parseExemplarSet } from "../text/unicode-set.ts";

@@ -98,7 +98,7 @@ def test_the_repository_s_build_reaches_the_compiler_but_not_the_gate_builder() 
     assert "pipeline/src/nabu/gate_builder.py" not in found
     core = {p.relative_to(REPO).as_posix() for p in stamp.core_files()}
     assert "packages/core-cli/src/main.ts" in core
-    assert "packages/core/src/lexicon/realise.ts" in core
+    assert "packages/katantra/engine/src/lexicon/realise.ts" in core
 
 
 def test_core_cli_s_inputs_leave_out_the_ui_catalogs() -> None:

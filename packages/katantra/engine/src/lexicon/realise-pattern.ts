@@ -5,7 +5,7 @@
  * matcher every rule runs. Nothing here knows a language: what a vowel sign is, which marks are
  * the vowel slot and which letters a set holds all come from the language's notation (data).
  */
-import type { Notation } from "@nabu/schema";
+import type { Notation } from "../generated/schema.ts";
 import { err, ok, type Result } from "../result.ts";
 import { graphemes } from "../text/graphemes.ts";
 import { parseExemplarSet } from "../text/unicode-set.ts";

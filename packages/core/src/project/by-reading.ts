@@ -7,8 +7,8 @@
  * stretch of the reading. A place is free only where every step on both sides there is free.
  */
 import { graphemes } from "../text/graphemes.ts";
-import type { ReadingProjection, ReadingSite } from "./reading.ts";
-import type { SoundComparison, SoundPlace } from "./sound.ts";
+import type { ReadingProjection, ReadingSite } from "katantra";
+import type { SoundComparison, SoundPlace } from "katantra";
 
 const NOT_SAME: SoundComparison = { same: false, sounds: false, free: false, differs: [] };
 

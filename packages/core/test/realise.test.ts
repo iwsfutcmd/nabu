@@ -11,7 +11,7 @@ import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { parse } from "yaml";
 import { compileLanguage, paradigm, realise, realiseToken, type CompiledLanguage } from "../src/lexicon/index.ts";
-import { applyRewrite, compileNotation, compilePattern, textOf, unitsOf, type CompiledRewrite } from "../src/lexicon/realise-pattern.ts";
+import { applyRewrite, compileNotation, compilePattern, textOf, unitsOf, type CompiledRewrite } from "katantra/lexicon/realise-pattern";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
 const FATHA = "َ";

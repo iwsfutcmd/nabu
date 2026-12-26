@@ -8,7 +8,7 @@
  */
 import type { ReadingScheme, TaggedText } from "@nabu/schema";
 import data from "@nabu/schema/schemes" with { type: "json" };
-import { compileReadingProjection, type ReadingProjection } from "../project/reading.ts";
+import { compileReadingProjection, type ReadingProjection } from "katantra";
 
 const SCHEMES: ReadonlyMap<string, ReadingScheme> = new Map((data as unknown as readonly ReadingScheme[]).map((s) => [s.id, s]));
 

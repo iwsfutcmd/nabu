@@ -13,7 +13,7 @@
  * `mergeFor`, the largest set of them that realises first (a value no lexeme brings stays unmarked: chg's 3sg).
  * Pure: the language is given, nothing is spelled.
  */
-import type { DropBefore, Lexeme, MergeOn, UdFeatures, Unmarked } from "@nabu/schema";
+import type { DropBefore, Lexeme, MergeOn, UdFeatures, Unmarked } from "../generated/schema.ts";
 import { err, ok, type Result } from "../result.ts";
 import { hasValues, hostVerdict, mergeFor, realiseToken, type CompiledLanguage, type MergeConditions, type Realisation, type RealiseError, type RealiseOptions, type WrittenLexeme } from "./realise.ts";
 

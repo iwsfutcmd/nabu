@@ -23,6 +23,8 @@ export default defineConfig(
       "**/*.module.d.css.ts",
       "**/.venv/**",
       "pipeline/**",
+      // Copied in whole by its vendor.py, never edited here (ADR 0191).
+      "packages/katantra/**",
       // The native projects (Capacitor) hold a copy of the web build.
       "apps/mobile/android/**",
       "apps/mobile/ios/**",

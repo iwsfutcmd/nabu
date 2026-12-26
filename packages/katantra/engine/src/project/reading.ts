@@ -12,7 +12,8 @@
  * correspondence names is not accounted for. The marks a scheme `ignores` (hbo's points) are taken out
  * of a spelling first: the relation is of what remains (the consonantal text, pointed or not).
  */
-import type { ReadingScheme } from "@nabu/schema";
+import type { ReadingScheme } from "../generated/schema.ts";
+import { lowerCase, upperCase } from "../text/case.ts";
 import { graphemes } from "../text/graphemes.ts";
 import { parseExemplarSet } from "../text/unicode-set.ts";
 import { compileRules, holds, startsWith, type Rule } from "./rules.ts";
@@ -67,7 +68,7 @@ interface Step {
 /** A scheme's statement compiled. Throws where the statement cannot be read (the schemes are checked data). */
 export const compileReadingProjection = (scheme: ReadingScheme): ReadingProjection => {
   const locale = scheme.lang ?? scheme.language;
-  const lower = (text: string): string => text.normalize("NFC").toLocaleLowerCase(locale).normalize("NFC");
+  const lower = (text: string): string => lowerCase(text.normalize("NFC"), locale).normalize("NFC");
   // The marks the relation passes over (`ignores`: hbo's points), each code point on its own.
   const ignored: ReadonlySet<string> = new Set(scheme.ignores === undefined ? [] : parseExemplarSet(scheme.ignores).flatMap((m) => Array.from(m.normalize("NFD"))));
   const spellingUnits = (text: string): readonly string[] => Array.from(text.normalize("NFC")).filter((c) => !ignored.has(c));
@@ -101,7 +102,7 @@ export const compileReadingProjection = (scheme: ReadingScheme): ReadingProjecti
   const recase = (piece: readonly Piece[], replacement: string): string => {
     if (piece[0]?.capital !== true) return replacement;
     const [first, ...rest] = graphemes(replacement, locale);
-    return first === undefined ? replacement : `${first.toLocaleUpperCase(locale)}${rest.join("")}`;
+    return first === undefined ? replacement : `${upperCase(first, locale)}${rest.join("")}`;
   };
 
   /** A path through both, by dynamic programming; the steps in order. */

@@ -4,7 +4,7 @@
  * (`of`: what a copula's noun says of its subject) is no argument, so neither it nor its subject has a role from that head.
  * Pure: data given.
  */
-import type { LanguageDeclaration, Lexeme, UdFeatures } from "@nabu/schema";
+import type { LanguageDeclaration, Lexeme, UdFeatures } from "../generated/schema.ts";
 import { hasValues } from "./realise.ts";
 
 export type RoleRule = NonNullable<LanguageDeclaration["roles"]>[number];
