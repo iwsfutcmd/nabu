@@ -254,7 +254,7 @@ sentences:
       text: Nosotros tenemos una casa.
       tokens: [{surface: Nosotros, lexeme: nosotros, feats: {Number: Plur}}, {surface: tenemos, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: una, lexemes: [{lexeme: un,
               base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: casa, lexemes: [{lexeme: casa, base: true}, {lexeme: sg}]}]
-      reverse: '[Nosotros] tenemos una casa'
+      reverse: '[(Nosotros|Nosotras)] tenemos una casa'
   translations:
     en: |-
       We have a house.
@@ -413,7 +413,7 @@ sentences:
       tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: tenemos, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: una, lexemes: [{lexeme: un, base: true}, {lexeme: fem},
             {lexeme: sg}]}, {surface: casa, lexemes: [{lexeme: casa, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Nosotros tenemos una casa
+        (Nosotros|Nosotras) tenemos una casa
         tenemos una casa
   translations:
     en: We have a house.

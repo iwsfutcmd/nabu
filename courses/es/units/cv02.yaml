@@ -76,7 +76,7 @@ sentences:
       text: Nosotros tenemos dos cuartos.
       tokens: [{surface: Nosotros, lexeme: nosotros, feats: {Number: Plur}}, {surface: tenemos, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: dos, lexeme: dos}, {surface: cuartos,
           lexemes: [{lexeme: cuarto, base: true}, {lexeme: pl}]}]
-      reverse: '[Nosotros] tenemos dos cuartos'
+      reverse: '[(Nosotros|Nosotras)] tenemos dos cuartos'
   translations:
     en: |-
       We have two bedrooms.
@@ -363,7 +363,7 @@ sentences:
       tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: pondremos, lexemes: [{lexeme: poner, surface: pondr, base: true}, {lexeme: fut}, {lexeme: 1pl, surface: emos}]}, {surface: la, lexemes: [
             {lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: mesa, lexemes: [{lexeme: mesa, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Nosotros pondremos la mesa
+        (Nosotros|Nosotras) pondremos la mesa
         pondremos la mesa
   translations:
     en: We'll set the table.
@@ -424,7 +424,7 @@ sentences:
       tokens: [{surface: Quienes, lexemes: [{lexeme: quién, surface: Quien, base: true}, {lexeme: pl, surface: es}]}, {surface: son, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3pl}]},
         {surface: ellos, lexeme: ellos}]
       reverse: |-
-        Quienes son ellos
+        Quienes son (ellos|ellas)
         ¿Quienes son
   translations:
     en: Who are they?

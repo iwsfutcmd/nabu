@@ -72,8 +72,8 @@ sentences:
       tokens: [{surface: Nosotros, lexeme: nosotros, feats: {Number: Plur}}, {surface: siempre, lexeme: siempre}, {surface: comíamos, lexemes: [{lexeme: comer, base: true}, {lexeme: impf}, {lexeme: 1pl}]},
         {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}]
       reverse: |-
-        [Nosotros] siempre comíamos arroz
-        Siempre [nosotros] comíamos arroz
+        [(Nosotros|Nosotras)] siempre comíamos arroz
+        Siempre [(nosotros|nosotras)] comíamos arroz
   translations:
     en: |-
       We always ate rice.
@@ -128,7 +128,7 @@ sentences:
       tokens: [{surface: Ellos, lexeme: ellos, feats: {Number: Plur}}, {surface: nunca, lexeme: nunca}, {surface: hablaban, lexemes: [{lexeme: hablar, base: true}, {lexeme: impf}, {lexeme: 3pl}]}, {surface: inglés,
           lexemes: [{lexeme: inglés, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Ellos nunca hablaban inglés
+        (Ellos|Ellas) nunca hablaban inglés
         nunca hablaban inglés
   translations:
     en: |-
@@ -208,7 +208,7 @@ sentences:
     es-Latn/standard:
       text: Nosotros comeremos temprano.
       tokens: [{surface: Nosotros, lexeme: nosotros, feats: {Number: Plur}}, {surface: comeremos, lexemes: [{lexeme: comer, base: true}, {lexeme: fut}, {lexeme: 1pl}]}, {surface: temprano, lexeme: temprano}]
-      reverse: '[Nosotros] comeremos temprano'
+      reverse: '[(Nosotros|Nosotras)] comeremos temprano'
   translations:
     en: |-
       We'll eat early.
@@ -381,7 +381,7 @@ sentences:
       text: Ahora nosotros comemos.
       tokens: [{surface: Ahora, lexeme: ahora}, {surface: nosotros, lexeme: nosotros}, {surface: comemos, lexemes: [{lexeme: comer, base: true}, {lexeme: pres}, {lexeme: 1pl}]}]
       reverse: |-
-        Ahora nosotros comemos
+        Ahora (nosotros|nosotras) comemos
         Ahora comemos
   translations:
     en: We('re| are) eating now.
@@ -412,7 +412,7 @@ sentences:
       tokens: [{surface: Antes, lexeme: antes}, {surface: nosotros, lexeme: nosotros}, {surface: vivíamos, lexemes: [{lexeme: vivir, surface: viv, base: true}, {lexeme: impf}, {lexeme: 1pl, surface: íamos}]},
         {surface: en, lexeme: en}, {surface: Cuba, lexeme: cuba}]
       reverse: |-
-        Antes nosotros vivíamos en Cuba
+        Antes (nosotros|nosotras) vivíamos en Cuba
         Antes vivíamos en Cuba
   translations:
     en: (Before, we lived|We used to live) in Cuba.
@@ -459,7 +459,7 @@ sentences:
       tokens: [{surface: Durante, lexeme: durante}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: fiesta, lexemes: [{lexeme: fiesta, base: true}, {lexeme: sg}]},
         {surface: nosotros, lexeme: nosotros}, {surface: comimos, lexemes: [{lexeme: comer, surface: com, base: true}, {lexeme: pret}, {lexeme: 1pl, surface: imos}]}, {surface: mucho, lexeme: mucho.adv}]
       reverse: |-
-        Durante la fiesta nosotros comimos mucho
+        Durante la fiesta (nosotros|nosotras) comimos mucho
         Durante la fiesta comimos mucho
   translations:
     en: During the party we ate a lot.
@@ -476,7 +476,7 @@ sentences:
         {surface: nosotros, lexeme: nosotros}, {surface: vamos, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: a, lexeme: a}, {surface: la, lexemes: [{lexeme: el, base: true},
             {lexeme: fem}, {lexeme: sg}]}, {surface: playa, lexemes: [{lexeme: playa, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Hace calor, entonces nosotros vamos a la playa
+        Hace calor, entonces (nosotros|nosotras) vamos a la playa
         Hace calor, entonces vamos a la playa
   translations:
     en: It('s| is) hot, so we('re going| are going| go) to the beach.
@@ -526,8 +526,8 @@ sentences:
       tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: creemos, lexemes: [{lexeme: creer, surface: cre, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: emos}]}, {surface: que, lexeme: que},
         {surface: él, lexeme: él}, {surface: llega, lexemes: [{lexeme: llegar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: hoy, lexeme: hoy}]
       reverse: |-
-        Nosotros creemos que él llega hoy
-        Nosotros creemos que llega hoy
+        (Nosotros|Nosotras) creemos que él llega hoy
+        (Nosotros|Nosotras) creemos que llega hoy
         creemos que él llega hoy
         creemos que llega hoy
   translations:
@@ -544,9 +544,9 @@ sentences:
       tokens: [{surface: Si, lexeme: si}, {surface: ella, lexeme: ella}, {surface: llega, lexemes: [{lexeme: llegar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: temprano, lexeme: temprano},
         {surface: nosotros, lexeme: nosotros}, {surface: comemos, lexemes: [{lexeme: comer, base: true}, {lexeme: pres}, {lexeme: 1pl}]}]
       reverse: |-
-        Si ella llega temprano, nosotros comemos
+        Si ella llega temprano, (nosotros|nosotras) comemos
         Si ella llega temprano, comemos
-        Si llega temprano, nosotros comemos
+        Si llega temprano, (nosotros|nosotras) comemos
         Si llega temprano, comemos
   translations:
     en: If she (arrives|gets here|comes) early, we('ll eat| eat| will eat).
@@ -562,7 +562,7 @@ sentences:
       tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: siempre, lexeme: siempre}, {surface: comemos, lexemes: [{lexeme: comer, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: en, lexeme: en},
         {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: casa, lexemes: [{lexeme: casa, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Nosotros siempre comemos en la casa
+        (Nosotros|Nosotras) siempre comemos en la casa
         siempre comemos en la casa
   translations:
     en: We always eat at home.
@@ -627,7 +627,7 @@ sentences:
       tokens: [{surface: Mañana, lexeme: mañana}, {surface: nosotros, lexeme: nosotros}, {surface: podremos, lexemes: [{lexeme: poder, surface: podr, base: true}, {lexeme: fut}, {lexeme: 1pl, surface: emos}]},
         {surface: comer, lexemes: [{lexeme: comer, base: true}, {lexeme: inf}]}, {surface: aquí, lexeme: aquí}]
       reverse: |-
-        Mañana nosotros podremos comer aquí
+        Mañana (nosotros|nosotras) podremos comer aquí
         Mañana podremos comer aquí
   translations:
     en: Tomorrow we('ll| will) be able to eat here.

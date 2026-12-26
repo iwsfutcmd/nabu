@@ -49,7 +49,7 @@ sentences:
     es-Latn/standard:
       text: Si no consigue la visa, entonces lo visitamos nosotros.
       tokens: [{surface: Si, lexeme: si}, {surface: 'no', lexeme: 'no'}, {surface: consigue, lexemes: [{lexeme: conseguir, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: visa, lexemes: [{lexeme: visa, base: true, n: 5}, {lexeme: sg}]}, {surface: entonces, lexeme: entonces}, {surface: lo, lexeme: lo}, {surface: visitamos, lexemes: [{lexeme: visitar, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: nosotros, lexeme: nosotros, feats: {Number: Plur}}]
-      reverse: Si no consigue la visa entonces (lo visitamos nosotros|nosotros lo visitamos|lo visitamos|lo vamos a visitar|vamos a visitarlo|lo visitaremos)
+      reverse: Si no consigue la visa entonces (lo visitamos (nosotros|nosotras)|(nosotros|nosotras) lo visitamos|lo visitamos|lo vamos a visitar|vamos a visitarlo|lo visitaremos)
   translations:
     en: If he (doesn't|does not) get the visa, then (we'll visit him|we will visit him|we're going to visit him|we visit him|we'll go and visit him).
 - id: s.u28.4
@@ -222,7 +222,7 @@ sentences:
       reverse: |-
         Si (abriéramos|abriésemos) un paladar (Abuela|la abuela|mi abuela) cocinaría para los clientes
         Abuela cocinaría para los clientes si abriéramos un paladar
-        Si nosotros abriéramos un paladar, Abuela cocinaría para los clientes
+        Si (nosotros|nosotras) abriéramos un paladar, Abuela cocinaría para los clientes
   translations:
     en: |-
       If we (opened|were to open) a (paladar|restaurant), (Grandma|Grandmother|Abuela|my grandma|my grandmother) would cook for the (customers|clients|guests).
@@ -385,7 +385,7 @@ sentences:
       tokens: [{surface: Aquí, lexeme: aquí}, {surface: tenemos, lexemes: [{lexeme: tener-que, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: que, lexeme: tener-que}, {surface: luchar, lexemes: [{lexeme: luchar, base: true}, {lexeme: inf}]}, {surface: todos, lexemes: [{lexeme: todo, base: true, n: 5, head: 7, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: los, lexemes: [{lexeme: el, base: true, n: 6, head: 7, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: días, lexemes: [{lexeme: día, base: true, n: 7}, {lexeme: pl}]}, {surface: asere, lexemes: [{lexeme: asere, base: true}, {lexeme: sg}]}]
       reverse: |-
         Aquí (tenemos que|hay que) luchar todos los días [(asere|acere|primo|mi hermano)]
-        Aquí nosotros tenemos que luchar todos los días, asere
+        Aquí (nosotros|nosotras) tenemos que luchar todos los días, asere
   translations:
     en: (Here|Over here|Around here) (we have to|we've got to) (struggle|hustle|fight) every day, (man|bro|buddy|dude|cuz).
 - id: s.u28.31
@@ -624,7 +624,7 @@ sentences:
       tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: nosotros, lexeme: nosotros}, {surface: arregláramos, lexemes: [{lexeme: arreglar, surface: arregl, base: true}, {lexeme: subj.impf}, {lexeme: 1pl,
               surface: áramos}]}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: ventilador, lexemes: [{lexeme: ventilador, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Ojalá nosotros arregláramos el ventilador
+        Ojalá (nosotros|nosotras) arregláramos el ventilador
         Ojalá arregláramos el ventilador
   translations:
     en: I wish we fixed the fan.
@@ -640,7 +640,7 @@ sentences:
       tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: nosotros, lexeme: nosotros}, {surface: asáramos, lexemes: [{lexeme: asar, surface: as, base: true}, {lexeme: subj.impf}, {lexeme: 1pl, surface: áramos}]},
         {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: pollo, lexemes: [{lexeme: pollo, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Ojalá nosotros asáramos el pollo
+        Ojalá (nosotros|nosotras) asáramos el pollo
         Ojalá asáramos el pollo
   translations:
     en: I wish we roasted the chicken.
@@ -656,7 +656,7 @@ sentences:
       tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: nosotros, lexeme: nosotros}, {surface: ayudáramos, lexemes: [{lexeme: ayudar, surface: ayud, base: true}, {lexeme: subj.impf}, {lexeme: 1pl, surface: áramos}]},
         {surface: a, lexeme: a}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Ojalá nosotros ayudáramos a mi abuela
+        Ojalá (nosotros|nosotras) ayudáramos a mi abuela
         Ojalá ayudáramos a mi abuela
   translations:
     en: I wish we helped my grandmother.
@@ -672,7 +672,7 @@ sentences:
       tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: nosotros, lexeme: nosotros}, {surface: aprendiéramos, lexemes: [{lexeme: aprender, surface: aprend, base: true}, {lexeme: subj.impf}, {lexeme: 1pl,
               surface: iéramos}]}, {surface: inglés, lexemes: [{lexeme: inglés, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Ojalá nosotros aprendiéramos inglés
+        Ojalá (nosotros|nosotras) aprendiéramos inglés
         Ojalá aprendiéramos inglés
   translations:
     en: I wish we learned English.
@@ -688,7 +688,7 @@ sentences:
       tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: nosotros, lexeme: nosotros}, {surface: bebiéramos, lexemes: [{lexeme: beber, surface: beb, base: true}, {lexeme: subj.impf}, {lexeme: 1pl, surface: iéramos}]},
         {surface: agua, lexemes: [{lexeme: agua, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Ojalá nosotros bebiéramos agua
+        Ojalá (nosotros|nosotras) bebiéramos agua
         Ojalá bebiéramos agua
   translations:
     en: I wish we drank water.
@@ -704,7 +704,7 @@ sentences:
       tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: nosotros, lexeme: nosotros}, {surface: cogiéramos, lexemes: [{lexeme: coger, surface: cog, base: true}, {lexeme: subj.impf}, {lexeme: 1pl, surface: iéramos}]},
         {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: guagua, lexemes: [{lexeme: guagua, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Ojalá nosotros cogiéramos la guagua
+        Ojalá (nosotros|nosotras) cogiéramos la guagua
         Ojalá cogiéramos la guagua
   translations:
     en: I wish we caught the bus.
@@ -850,7 +850,7 @@ sentences:
       tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: ellos, lexeme: ellos}, {surface: ahorraran, lexemes: [{lexeme: ahorrar, surface: ahorr, base: true}, {lexeme: subj.impf}, {lexeme: 3pl, surface: aran}]},
         {surface: dinero, lexemes: [{lexeme: dinero, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Ojalá ellos ahorraran dinero
+        Ojalá (ellos|ellas) ahorraran dinero
         Ojalá ahorraran dinero
   translations:
     en: I wish they saved money.
@@ -866,7 +866,7 @@ sentences:
       tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: ellos, lexeme: ellos}, {surface: arreglaran, lexemes: [{lexeme: arreglar, surface: arregl, base: true}, {lexeme: subj.impf}, {lexeme: 3pl, surface: aran}]},
         {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: ventilador, lexemes: [{lexeme: ventilador, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Ojalá ellos arreglaran el ventilador
+        Ojalá (ellos|ellas) arreglaran el ventilador
         Ojalá arreglaran el ventilador
   translations:
     en: I wish they fixed the fan.
@@ -882,7 +882,7 @@ sentences:
       tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: ellos, lexeme: ellos}, {surface: asaran, lexemes: [{lexeme: asar, surface: as, base: true}, {lexeme: subj.impf}, {lexeme: 3pl, surface: aran}]},
         {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: pollo, lexemes: [{lexeme: pollo, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Ojalá ellos asaran el pollo
+        Ojalá (ellos|ellas) asaran el pollo
         Ojalá asaran el pollo
   translations:
     en: I wish they roasted the chicken.
@@ -898,7 +898,7 @@ sentences:
       tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: ellos, lexeme: ellos}, {surface: abrieran, lexemes: [{lexeme: abrir, surface: abr, base: true}, {lexeme: subj.impf}, {lexeme: 3pl, surface: ieran}]},
         {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: maleta, lexemes: [{lexeme: maleta, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Ojalá ellos abrieran la maleta
+        Ojalá (ellos|ellas) abrieran la maleta
         Ojalá abrieran la maleta
   translations:
     en: I wish they opened the suitcase.
@@ -914,7 +914,7 @@ sentences:
       tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: ellos, lexeme: ellos}, {surface: aprendieran, lexemes: [{lexeme: aprender, surface: aprend, base: true}, {lexeme: subj.impf}, {lexeme: 3pl, surface: ieran}]},
         {surface: inglés, lexemes: [{lexeme: inglés, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Ojalá ellos aprendieran inglés
+        Ojalá (ellos|ellas) aprendieran inglés
         Ojalá aprendieran inglés
   translations:
     en: I wish they learned English.
@@ -930,7 +930,7 @@ sentences:
       tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: ellos, lexeme: ellos}, {surface: bebieran, lexemes: [{lexeme: beber, surface: beb, base: true}, {lexeme: subj.impf}, {lexeme: 3pl, surface: ieran}]},
         {surface: agua, lexemes: [{lexeme: agua, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Ojalá ellos bebieran agua
+        Ojalá (ellos|ellas) bebieran agua
         Ojalá bebieran agua
   translations:
     en: I wish they drank water.
@@ -1022,7 +1022,7 @@ sentences:
       tokens: [{surface: Entonces, lexeme: entonces}, {surface: nosotros, lexeme: nosotros}, {surface: vamos, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: a, lexeme: a},
         {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: playa, lexemes: [{lexeme: playa, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Entonces nosotros vamos a la playa
+        Entonces (nosotros|nosotras) vamos a la playa
         Entonces vamos a la playa
   translations:
     en: So we('re going| are going| go) to the beach.

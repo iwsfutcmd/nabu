@@ -113,8 +113,8 @@ sentences:
       text: Ayer pasamos por la Calle Ocho para comprar café.
       tokens: [{surface: Ayer, lexeme: ayer}, {surface: pasamos, lexemes: [{lexeme: pasar, base: true}, {lexeme: pret}, {lexeme: 1pl}]}, {surface: por, lexeme: por, n: 3, head: 5, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Calle, lexemes: [{lexeme: calle-ocho, base: true, n: 5}, {lexeme: sg}]}, {surface: Ocho, lexeme: calle-ocho}, {surface: para, lexeme: para}, {surface: comprar, lexemes: [{lexeme: comprar, base: true}, {lexeme: inf}]}, {surface: café, lexemes: [{lexeme: café, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Ayer [nosotros] pasamos por [la] Calle Ocho para comprar café
-        [Nosotros] pasamos por [la] Calle Ocho ayer para comprar café
+        Ayer [(nosotros|nosotras)] pasamos por [la] Calle Ocho para comprar café
+        [(Nosotros|Nosotras)] pasamos por [la] Calle Ocho ayer para comprar café
   translations:
     en: |-
       Yesterday we (went|stopped|passed|drove|walked) (by|through|along|down) Calle Ocho to buy coffee.
@@ -165,7 +165,7 @@ sentences:
     es-Latn/standard:
       text: Abuela habla con refranes para que nosotros aprendamos.
       tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: habla, lexemes: [{lexeme: hablar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: con, lexeme: con, n: 3, head: 4, rel: case}, {surface: refranes, lexemes: [{lexeme: refrán, base: true, n: 4}, {lexeme: pl}]}, {surface: para, lexeme: para}, {surface: que, lexeme: que}, {surface: nosotros, lexeme: nosotros, feats: {Number: Plur}}, {surface: aprendamos, lexemes: [{lexeme: aprender, base: true}, {lexeme: subj}, {lexeme: 1pl}]}]
-      reverse: (Abuela|La abuela|Mi abuela) habla (con|en) refranes para que [nosotros] aprendamos
+      reverse: (Abuela|La abuela|Mi abuela) habla (con|en) refranes para que [(nosotros|nosotras)] aprendamos
   translations:
     en: (Grandma|Grandmother|Abuela|My grandma|My grandmother) (talks|speaks) in (sayings|proverbs|refranes) so [that] we (learn|will learn|can learn).
 - id: s.u23.14
@@ -493,7 +493,7 @@ sentences:
       tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: aprendemos, lexemes: [{lexeme: aprender, surface: aprend, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: emos}]}, {surface: inglés, lexemes: [
             {lexeme: inglés, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Nosotros aprendemos inglés
+        (Nosotros|Nosotras) aprendemos inglés
         aprendemos inglés
   translations:
     en: We learn English.
@@ -509,7 +509,7 @@ sentences:
       tokens: [{surface: Ayer, lexeme: ayer}, {surface: nosotros, lexeme: nosotros}, {surface: aprendimos, lexemes: [{lexeme: aprender, surface: aprend, base: true}, {lexeme: pret}, {lexeme: 1pl, surface: imos}]},
         {surface: inglés, lexemes: [{lexeme: inglés, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Ayer nosotros aprendimos inglés
+        Ayer (nosotros|nosotras) aprendimos inglés
         Ayer aprendimos inglés
   translations:
     en: We learned English yesterday.
@@ -525,7 +525,7 @@ sentences:
       tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: aprenderíamos, lexemes: [{lexeme: aprender, surface: aprender, base: true}, {lexeme: cond}, {lexeme: 1pl, surface: íamos}]}, {surface: inglés,
           lexemes: [{lexeme: inglés, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Nosotros aprenderíamos inglés
+        (Nosotros|Nosotras) aprenderíamos inglés
         aprenderíamos inglés
   translations:
     en: We would learn English.
@@ -662,7 +662,7 @@ sentences:
       tokens: [{surface: Mañana, lexeme: mañana}, {surface: ellos, lexeme: ellos}, {surface: aprenderán, lexemes: [{lexeme: aprender, surface: aprender, base: true}, {lexeme: fut}, {lexeme: 3pl, surface: án}]},
         {surface: inglés, lexemes: [{lexeme: inglés, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Mañana ellos aprenderán inglés
+        Mañana (ellos|ellas) aprenderán inglés
         Mañana aprenderán inglés
   translations:
     en: They will learn English tomorrow.
@@ -678,7 +678,7 @@ sentences:
       tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: ellos, lexeme: ellos}, {surface: aprendan, lexemes: [{lexeme: aprender, surface: aprend, base: true}, {lexeme: subj}, {lexeme: 3pl, surface: an}]},
         {surface: inglés, lexemes: [{lexeme: inglés, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Ojalá ellos aprendan inglés
+        Ojalá (ellos|ellas) aprendan inglés
         Ojalá aprendan inglés
   translations:
     en: I hope they learn English.
@@ -694,7 +694,7 @@ sentences:
       tokens: [{surface: Ellos, lexeme: ellos}, {surface: aprenden, lexemes: [{lexeme: aprender, surface: aprend, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: en}]}, {surface: inglés, lexemes: [
             {lexeme: inglés, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Ellos aprenden inglés
+        (Ellos|Ellas) aprenden inglés
         aprenden inglés
   translations:
     en: They learn English.
@@ -710,7 +710,7 @@ sentences:
       tokens: [{surface: Ayer, lexeme: ayer}, {surface: ellos, lexeme: ellos}, {surface: aprendieron, lexemes: [{lexeme: aprender, surface: aprend, base: true}, {lexeme: pret}, {lexeme: 3pl, surface: ieron}]},
         {surface: inglés, lexemes: [{lexeme: inglés, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Ayer ellos aprendieron inglés
+        Ayer (ellos|ellas) aprendieron inglés
         Ayer aprendieron inglés
   translations:
     en: They learned English yesterday.
@@ -726,7 +726,7 @@ sentences:
       tokens: [{surface: Ellos, lexeme: ellos}, {surface: aprenderían, lexemes: [{lexeme: aprender, surface: aprender, base: true}, {lexeme: cond}, {lexeme: 3pl, surface: ían}]}, {surface: inglés, lexemes: [
             {lexeme: inglés, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Ellos aprenderían inglés
+        (Ellos|Ellas) aprenderían inglés
         aprenderían inglés
   translations:
     en: They would learn English.
@@ -847,7 +847,7 @@ sentences:
       text: Ellos saldrán temprano.
       tokens: [{surface: Ellos, lexeme: ellos}, {surface: saldrán, lexemes: [{lexeme: salir, surface: saldr, base: true}, {lexeme: fut}, {lexeme: 3pl, surface: án}]}, {surface: temprano, lexeme: temprano}]
       reverse: |-
-        Ellos saldrán temprano
+        (Ellos|Ellas) saldrán temprano
         saldrán temprano
   translations:
     en: They'll leave early.
@@ -944,7 +944,7 @@ sentences:
       tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: hemos, lexemes: [{lexeme: haber, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: aprendido, lexemes: [{lexeme: aprender, surface: aprend,
               base: true}, {lexeme: part, surface: ido}]}, {surface: inglés, lexemes: [{lexeme: inglés, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Nosotros hemos aprendido inglés
+        (Nosotros|Nosotras) hemos aprendido inglés
         hemos aprendido inglés
   translations:
     en: We have learned English.

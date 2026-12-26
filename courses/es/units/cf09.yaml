@@ -85,7 +85,7 @@ sentences:
     es-Latn/standard:
       text: Nosotros trabajamos mucho.
       tokens: [{surface: Nosotros, lexeme: nosotros, feats: {Number: Plur}}, {surface: trabajamos, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pret}, {lexeme: 1pl}]}, {surface: mucho, lexeme: mucho.adv}]
-      reverse: '[Nosotros] trabajamos mucho'
+      reverse: '[(Nosotros|Nosotras)] trabajamos mucho'
   translations:
     en: |-
       We worked a lot.
@@ -101,7 +101,7 @@ sentences:
       tokens: [{surface: Ellos, lexeme: ellos, feats: {Number: Plur}}, {surface: estudiaron, lexemes: [{lexeme: estudiar, base: true}, {lexeme: pret}, {lexeme: 3pl}]}, {surface: español, lexemes: [{lexeme: español,
               base: true}, {lexeme: sg}]}]
       reverse: |-
-        Ellos estudiaron español
+        (Ellos|Ellas) estudiaron español
         estudiaron español
   translations:
     en: They studied Spanish.
@@ -154,7 +154,7 @@ sentences:
               base: true}, {lexeme: sg}]}]
       reverse: |-
         Anoche fuimos al parque
-        [Nosotros] fuimos al parque anoche
+        [(Nosotros|Nosotras)] fuimos al parque anoche
   translations:
     en: |-
       Last night we went to the park.
@@ -339,7 +339,7 @@ sentences:
       tokens: [{surface: Ayer, lexeme: ayer}, {surface: nosotros, lexeme: nosotros}, {surface: comimos, lexemes: [{lexeme: comer, surface: com, base: true}, {lexeme: pret}, {lexeme: 1pl, surface: imos}]},
         {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Ayer nosotros comimos arroz
+        Ayer (nosotros|nosotras) comimos arroz
         Ayer comimos arroz
   translations:
     en: We ate rice yesterday.
@@ -418,7 +418,7 @@ sentences:
       text: Ayer nosotros caminamos mucho.
       tokens: [{surface: Ayer, lexeme: ayer}, {surface: nosotros, lexeme: nosotros}, {surface: caminamos, lexemes: [{lexeme: caminar, base: true}, {lexeme: pret}, {lexeme: 1pl}]}, {surface: mucho, lexeme: mucho.adv}]
       reverse: |-
-        Ayer nosotros caminamos mucho
+        Ayer (nosotros|nosotras) caminamos mucho
         Ayer caminamos mucho
   translations:
     en: Yesterday we walked a lot.
@@ -463,7 +463,7 @@ sentences:
       text: Nosotros no tenemos nada.
       tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: 'no', lexeme: 'no'}, {surface: tenemos, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: nada, lexeme: nada}]
       reverse: |-
-        Nosotros no tenemos nada
+        (Nosotros|Nosotras) no tenemos nada
         no tenemos nada
   translations:
     en: We (don't|do not) have anything.
@@ -493,7 +493,7 @@ sentences:
       text: Nosotros todavía comemos.
       tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: todavía, lexeme: todavía}, {surface: comemos, lexemes: [{lexeme: comer, base: true}, {lexeme: pres}, {lexeme: 1pl}]}]
       reverse: |-
-        Nosotros todavía comemos
+        (Nosotros|Nosotras) todavía comemos
         todavía comemos
   translations:
     en: We('re still eating| are still eating| still eat).

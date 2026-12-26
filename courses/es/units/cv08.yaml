@@ -100,8 +100,8 @@ sentences:
       tokens: [{surface: Nosotros, lexeme: nosotros, feats: {Number: Plur}}, {surface: llegamos, lexemes: [{lexeme: llegar, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: temprano, lexeme: temprano},
         {surface: al, lexeme: al}, {surface: aeropuerto, lexemes: [{lexeme: aeropuerto, base: true}, {lexeme: sg}]}]
       reverse: |-
-        [Nosotros] llegamos temprano al aeropuerto
-        [Nosotros] llegamos al aeropuerto temprano
+        [(Nosotros|Nosotras)] llegamos temprano al aeropuerto
+        [(Nosotros|Nosotras)] llegamos al aeropuerto temprano
   translations:
     en: |-
       We get to the airport early.
@@ -130,7 +130,7 @@ sentences:
       text: Nosotros visitamos la ciudad.
       tokens: [{surface: Nosotros, lexeme: nosotros, feats: {Number: Plur}}, {surface: visitamos, lexemes: [{lexeme: visitar, base: true}, {lexeme: pret}, {lexeme: 1pl}]}, {surface: la, lexemes: [{lexeme: el,
               base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: ciudad, lexemes: [{lexeme: ciudad, base: true}, {lexeme: sg}]}]
-      reverse: '[Nosotros] visitamos la ciudad'
+      reverse: '[(Nosotros|Nosotras)] visitamos la ciudad'
   translations:
     en: We visited the city.
   provenance:
@@ -718,7 +718,7 @@ sentences:
       tokens: [{surface: Antes, lexeme: antes}, {surface: nosotros, lexeme: nosotros}, {surface: ayudábamos, lexemes: [{lexeme: ayudar, surface: ayud, base: true}, {lexeme: impf}, {lexeme: 1pl, surface: ábamos}]},
         {surface: a, lexeme: a}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Antes nosotros ayudábamos a mi abuela
+        Antes (nosotros|nosotras) ayudábamos a mi abuela
         Antes ayudábamos a mi abuela
   translations:
     en: We used to help my grandmother.
@@ -734,7 +734,7 @@ sentences:
       tokens: [{surface: Antes, lexeme: antes}, {surface: nosotros, lexeme: nosotros}, {surface: cocinábamos, lexemes: [{lexeme: cocinar, surface: cocin, base: true}, {lexeme: impf}, {lexeme: 1pl, surface: ábamos}]},
         {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Antes nosotros cocinábamos el arroz
+        Antes (nosotros|nosotras) cocinábamos el arroz
         Antes cocinábamos el arroz
   translations:
     en: We used to cook the rice.
@@ -750,7 +750,7 @@ sentences:
       tokens: [{surface: Antes, lexeme: antes}, {surface: nosotros, lexeme: nosotros}, {surface: comprábamos, lexemes: [{lexeme: comprar, surface: compr, base: true}, {lexeme: impf}, {lexeme: 1pl, surface: ábamos}]},
         {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: leche, lexemes: [{lexeme: leche, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Antes nosotros comprábamos la leche
+        Antes (nosotros|nosotras) comprábamos la leche
         Antes comprábamos la leche
   translations:
     en: We used to buy the milk.
@@ -767,7 +767,7 @@ sentences:
               surface: áramos}]}, {surface: a, lexeme: a}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: escuela, lexemes: [{lexeme: escuela, base: true}, {
               lexeme: sg}]}]
       reverse: |-
-        Ojalá nosotros camináramos a la escuela
+        Ojalá (nosotros|nosotras) camináramos a la escuela
         Ojalá camináramos a la escuela
   translations:
     en: I wish we walked to school.
@@ -783,7 +783,7 @@ sentences:
       tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: nosotros, lexeme: nosotros}, {surface: cocináramos, lexemes: [{lexeme: cocinar, surface: cocin, base: true}, {lexeme: subj.impf}, {lexeme: 1pl,
               surface: áramos}]}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Ojalá nosotros cocináramos el arroz
+        Ojalá (nosotros|nosotras) cocináramos el arroz
         Ojalá cocináramos el arroz
   translations:
     en: I wish we cooked the rice.
@@ -799,7 +799,7 @@ sentences:
       tokens: [{surface: Ayer, lexeme: ayer}, {surface: nosotros, lexeme: nosotros}, {surface: conocimos, lexemes: [{lexeme: conocer, surface: conoc, base: true}, {lexeme: pret}, {lexeme: 1pl, surface: imos}]},
         {surface: a, lexeme: a}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: vecino, lexemes: [{lexeme: vecino, base: true}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: |-
-        Ayer nosotros conocimos a mi vecino
+        Ayer (nosotros|nosotras) conocimos a mi vecino
         Ayer conocimos a mi vecino
   translations:
     en: We knew my neighbour yesterday.
@@ -815,7 +815,7 @@ sentences:
       tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: nosotros, lexeme: nosotros}, {surface: comiéramos, lexemes: [{lexeme: comer, surface: com, base: true}, {lexeme: subj.impf}, {lexeme: 1pl, surface: iéramos}]},
         {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Ojalá nosotros comiéramos arroz
+        Ojalá (nosotros|nosotras) comiéramos arroz
         Ojalá comiéramos arroz
   translations:
     en: I wish we ate rice.
@@ -831,7 +831,7 @@ sentences:
       tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: nosotros, lexeme: nosotros}, {surface: creyéramos, lexemes: [{lexeme: creer, surface: cre, base: true}, {lexeme: subj.impf}, {lexeme: 1pl, surface: yéramos}]},
         {surface: a, lexeme: a}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Ojalá nosotros creyéramos a mi abuela
+        Ojalá (nosotros|nosotras) creyéramos a mi abuela
         Ojalá creyéramos a mi abuela
   translations:
     en: I wish we believed my grandmother.
@@ -991,7 +991,7 @@ sentences:
       tokens: [{surface: Mañana, lexeme: mañana}, {surface: ellos, lexeme: ellos}, {surface: ayudarán, lexemes: [{lexeme: ayudar, surface: ayudar, base: true}, {lexeme: fut}, {lexeme: 3pl, surface: án}]},
         {surface: a, lexeme: a}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Mañana ellos ayudarán a mi abuela
+        Mañana (ellos|ellas) ayudarán a mi abuela
         Mañana ayudarán a mi abuela
   translations:
     en: They will help my grandmother tomorrow.
@@ -1007,7 +1007,7 @@ sentences:
       tokens: [{surface: Mañana, lexeme: mañana}, {surface: ellos, lexeme: ellos}, {surface: caminarán, lexemes: [{lexeme: caminar, surface: caminar, base: true}, {lexeme: fut}, {lexeme: 3pl, surface: án}]},
         {surface: a, lexeme: a}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: escuela, lexemes: [{lexeme: escuela, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Mañana ellos caminarán a la escuela
+        Mañana (ellos|ellas) caminarán a la escuela
         Mañana caminarán a la escuela
   translations:
     en: They will walk to school tomorrow.
@@ -1023,7 +1023,7 @@ sentences:
       tokens: [{surface: Mañana, lexeme: mañana}, {surface: ellos, lexeme: ellos}, {surface: cocinarán, lexemes: [{lexeme: cocinar, surface: cocinar, base: true}, {lexeme: fut}, {lexeme: 3pl, surface: án}]},
         {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Mañana ellos cocinarán el arroz
+        Mañana (ellos|ellas) cocinarán el arroz
         Mañana cocinarán el arroz
   translations:
     en: They will cook the rice tomorrow.
@@ -1039,7 +1039,7 @@ sentences:
       tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: ellos, lexeme: ellos}, {surface: ayudaran, lexemes: [{lexeme: ayudar, surface: ayud, base: true}, {lexeme: subj.impf}, {lexeme: 3pl, surface: aran}]},
         {surface: a, lexeme: a}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Ojalá ellos ayudaran a mi abuela
+        Ojalá (ellos|ellas) ayudaran a mi abuela
         Ojalá ayudaran a mi abuela
   translations:
     en: I wish they helped my grandmother.
@@ -1055,7 +1055,7 @@ sentences:
       tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: ellos, lexeme: ellos}, {surface: caminaran, lexemes: [{lexeme: caminar, surface: camin, base: true}, {lexeme: subj.impf}, {lexeme: 3pl, surface: aran}]},
         {surface: a, lexeme: a}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: escuela, lexemes: [{lexeme: escuela, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Ojalá ellos caminaran a la escuela
+        Ojalá (ellos|ellas) caminaran a la escuela
         Ojalá caminaran a la escuela
   translations:
     en: I wish they walked to school.
@@ -1071,7 +1071,7 @@ sentences:
       tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: ellos, lexeme: ellos}, {surface: cocinaran, lexemes: [{lexeme: cocinar, surface: cocin, base: true}, {lexeme: subj.impf}, {lexeme: 3pl, surface: aran}]},
         {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Ojalá ellos cocinaran el arroz
+        Ojalá (ellos|ellas) cocinaran el arroz
         Ojalá cocinaran el arroz
   translations:
     en: I wish they cooked the rice.
@@ -1087,7 +1087,7 @@ sentences:
       tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: ellos, lexeme: ellos}, {surface: cogieran, lexemes: [{lexeme: coger, surface: cog, base: true}, {lexeme: subj.impf}, {lexeme: 3pl, surface: ieran}]},
         {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: guagua, lexemes: [{lexeme: guagua, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Ojalá ellos cogieran la guagua
+        Ojalá (ellos|ellas) cogieran la guagua
         Ojalá cogieran la guagua
   translations:
     en: I wish they caught the bus.
@@ -1103,7 +1103,7 @@ sentences:
       tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: ellos, lexeme: ellos}, {surface: conocieran, lexemes: [{lexeme: conocer, surface: conoc, base: true}, {lexeme: subj.impf}, {lexeme: 3pl, surface: ieran}]},
         {surface: a, lexeme: a}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: vecino, lexemes: [{lexeme: vecino, base: true}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: |-
-        Ojalá ellos conocieran a mi vecino
+        Ojalá (ellos|ellas) conocieran a mi vecino
         Ojalá conocieran a mi vecino
   translations:
     en: I wish they knew my neighbour.
@@ -1119,7 +1119,7 @@ sentences:
       tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: ellos, lexeme: ellos}, {surface: creyeran, lexemes: [{lexeme: creer, surface: cre, base: true}, {lexeme: subj.impf}, {lexeme: 3pl, surface: yeran}]},
         {surface: a, lexeme: a}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Ojalá ellos creyeran a mi abuela
+        Ojalá (ellos|ellas) creyeran a mi abuela
         Ojalá creyeran a mi abuela
   translations:
     en: I wish they believed my grandmother.
@@ -1135,7 +1135,7 @@ sentences:
       tokens: [{surface: Ayer, lexeme: ayer}, {surface: ellos, lexeme: ellos}, {surface: conocieron, lexemes: [{lexeme: conocer, surface: conoc, base: true}, {lexeme: pret}, {lexeme: 3pl, surface: ieron}]},
         {surface: a, lexeme: a}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: vecino, lexemes: [{lexeme: vecino, base: true}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: |-
-        Ayer ellos conocieron a mi vecino
+        Ayer (ellos|ellas) conocieron a mi vecino
         Ayer conocieron a mi vecino
   translations:
     en: They knew my neighbour yesterday.
@@ -1151,7 +1151,7 @@ sentences:
       tokens: [{surface: Ellos, lexeme: ellos}, {surface: ayudarían, lexemes: [{lexeme: ayudar, surface: ayudar, base: true}, {lexeme: cond}, {lexeme: 3pl, surface: ían}]}, {surface: a, lexeme: a}, {surface: mi,
           lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Ellos ayudarían a mi abuela
+        (Ellos|Ellas) ayudarían a mi abuela
         ayudarían a mi abuela
   translations:
     en: They would help my grandmother.
@@ -1167,7 +1167,7 @@ sentences:
       tokens: [{surface: Ellos, lexeme: ellos}, {surface: caminarían, lexemes: [{lexeme: caminar, surface: caminar, base: true}, {lexeme: cond}, {lexeme: 3pl, surface: ían}]}, {surface: a, lexeme: a}, {
           surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: escuela, lexemes: [{lexeme: escuela, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Ellos caminarían a la escuela
+        (Ellos|Ellas) caminarían a la escuela
         caminarían a la escuela
   translations:
     en: They would walk to school.
@@ -1183,7 +1183,7 @@ sentences:
       tokens: [{surface: Ellos, lexeme: ellos}, {surface: cocinarían, lexemes: [{lexeme: cocinar, surface: cocinar, base: true}, {lexeme: cond}, {lexeme: 3pl, surface: ían}]}, {surface: el, lexemes: [{
               lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Ellos cocinarían el arroz
+        (Ellos|Ellas) cocinarían el arroz
         cocinarían el arroz
   translations:
     en: They would cook the rice.
@@ -1452,7 +1452,7 @@ sentences:
       tokens: [{surface: Ellos, lexeme: ellos}, {surface: tradujeron, lexemes: [{lexeme: traducir, surface: traduj, base: true}, {lexeme: pret}, {lexeme: 3pl, surface: eron}]}, {surface: para, lexeme: para},
         {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Ellos tradujeron para mi abuela
+        (Ellos|Ellas) tradujeron para mi abuela
         tradujeron para mi abuela
   translations:
     en: They translated for my grandmother.
@@ -1484,7 +1484,7 @@ sentences:
             {lexeme: part}]}, {surface: a, lexeme: a}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: vecino, lexemes: [{lexeme: vecino, base: true}, {lexeme: masc},
             {lexeme: sg}]}]
       reverse: |-
-        Nosotros hemos conocido a mi vecino
+        (Nosotros|Nosotras) hemos conocido a mi vecino
         hemos conocido a mi vecino
   translations:
     en: We have known my neighbour.
@@ -1565,7 +1565,7 @@ sentences:
       tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: deshicimos, lexemes: [{lexeme: deshacer, surface: deshic, base: true}, {lexeme: pret}, {lexeme: 1pl, surface: imos}]}, {surface: la, lexemes: [
             {lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: maleta, lexemes: [{lexeme: maleta, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Nosotros deshicimos la maleta
+        (Nosotros|Nosotras) deshicimos la maleta
         deshicimos la maleta
   translations:
     en: We unpacked the suitcase.
@@ -1596,7 +1596,7 @@ sentences:
       tokens: [{surface: Ellos, lexeme: ellos}, {surface: crían, lexemes: [{lexeme: criar, surface: crí, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: an}]}, {surface: a, lexeme: a}, {surface: sus,
           lexemes: [{lexeme: su, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: hijos, lexemes: [{lexeme: hijo, base: true}, {lexeme: masc}, {lexeme: pl}]}]
       reverse: |-
-        Ellos crían a sus hijos
+        (Ellos|Ellas) crían a sus hijos
         crían a sus hijos
   translations:
     en: They're raising their children.
@@ -1733,7 +1733,7 @@ sentences:
       tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: tenemos, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: cinco, lexeme: cinco}, {surface: maletas, lexemes: [
             {lexeme: maleta, surface: maleta, base: true}, {lexeme: pl, surface: s}]}]
       reverse: |-
-        Nosotros tenemos cinco maletas
+        (Nosotros|Nosotras) tenemos cinco maletas
         tenemos cinco maletas
   translations:
     en: We have five suitcases.
@@ -1810,7 +1810,7 @@ sentences:
       tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: tenemos, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: diez, lexeme: diez}, {surface: fotos, lexemes: [
             {lexeme: foto, base: true}, {lexeme: pl}]}]
       reverse: |-
-        Nosotros tenemos diez fotos
+        (Nosotros|Nosotras) tenemos diez fotos
         tenemos diez fotos
   translations:
     en: We have ten photos.
@@ -1826,7 +1826,7 @@ sentences:
       tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: tenemos, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: dos, lexeme: dos}, {surface: maletas, lexemes: [
             {lexeme: maleta, surface: maleta, base: true}, {lexeme: pl, surface: s}]}]
       reverse: |-
-        Nosotros tenemos dos maletas
+        (Nosotros|Nosotras) tenemos dos maletas
         tenemos dos maletas
   translations:
     en: We have two suitcases.
@@ -1872,7 +1872,7 @@ sentences:
       tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: hacemos, lexemes: [{lexeme: hacer, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem},
             {lexeme: sg}]}, {surface: maleta, lexemes: [{lexeme: maleta, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Nosotros hacemos la maleta
+        (Nosotros|Nosotras) hacemos la maleta
         hacemos la maleta
   translations:
     en: We('re packing| are packing| pack) the suitcase.
@@ -1985,7 +1985,7 @@ sentences:
       tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: tenemos, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: nueve, lexeme: nueve}, {surface: fotos, lexemes: [
             {lexeme: foto, base: true}, {lexeme: pl}]}]
       reverse: |-
-        Nosotros tenemos nueve fotos
+        (Nosotros|Nosotras) tenemos nueve fotos
         tenemos nueve fotos
   translations:
     en: We have nine photos.
@@ -2001,7 +2001,7 @@ sentences:
       tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: tenemos, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: ocho, lexeme: ocho}, {surface: maletas, lexemes: [
             {lexeme: maleta, surface: maleta, base: true}, {lexeme: pl, surface: s}]}]
       reverse: |-
-        Nosotros tenemos ocho maletas
+        (Nosotros|Nosotras) tenemos ocho maletas
         tenemos ocho maletas
   translations:
     en: We have eight suitcases.
@@ -2017,7 +2017,7 @@ sentences:
       tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: necesitamos, lexemes: [{lexeme: necesitar, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: otra, lexemes: [{lexeme: otro, surface: otr,
               base: true}, {lexeme: fem, surface: a}, {lexeme: sg}]}, {surface: maleta, lexemes: [{lexeme: maleta, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Nosotros necesitamos otra maleta
+        (Nosotros|Nosotras) necesitamos otra maleta
         necesitamos otra maleta
   translations:
     en: We need another suitcase.
@@ -2033,7 +2033,7 @@ sentences:
       tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: tenemos, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: seis, lexeme: seis}, {surface: fotos, lexemes: [
             {lexeme: foto, base: true}, {lexeme: pl}]}]
       reverse: |-
-        Nosotros tenemos seis fotos
+        (Nosotros|Nosotras) tenemos seis fotos
         tenemos seis fotos
   translations:
     en: We have six photos.
@@ -2063,7 +2063,7 @@ sentences:
       tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: tenemos, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: siete, lexeme: siete}, {surface: maletas, lexemes: [
             {lexeme: maleta, surface: maleta, base: true}, {lexeme: pl, surface: s}]}]
       reverse: |-
-        Nosotros tenemos siete maletas
+        (Nosotros|Nosotras) tenemos siete maletas
         tenemos siete maletas
   translations:
     en: We have seven suitcases.
@@ -2108,7 +2108,7 @@ sentences:
       tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: necesitamos, lexemes: [{lexeme: necesitar, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: una, lexemes: [{lexeme: un, base: true},
             {lexeme: fem}, {lexeme: sg}]}, {surface: maleta, lexemes: [{lexeme: maleta, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Nosotros necesitamos una maleta
+        (Nosotros|Nosotras) necesitamos una maleta
         necesitamos una maleta
   translations:
     en: We need a suitcase.

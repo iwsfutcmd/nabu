@@ -37,7 +37,7 @@ sentences:
       tokens: [{surface: Hoy, lexeme: hoy}, {surface: vamos, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: a, lexeme: a}, {surface: cocinar, lexemes: [{lexeme: cocinar, base: true}, {lexeme: inf}]}, {surface: picadillo, lexemes: [{lexeme: picadillo, base: true}, {lexeme: sg}]}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 6, head: 7, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: vida, lexemes: [{lexeme: vida, base: true, n: 7}, {lexeme: sg}]}]
       reverse: |-
         Hoy vamos a (cocinar|hacer|preparar) picadillo [mi (vida|amor|cielo)]
-        Hoy nosotros vamos a cocinar picadillo, mi vida.
+        Hoy (nosotros|nosotras) vamos a cocinar picadillo, mi vida.
   translations:
     en: |-
       Today (we're|we are) going to (cook|make) picadillo, (darling|honey|sweetheart|my love|dear).
@@ -313,8 +313,8 @@ sentences:
       text: Venga, doña Ofelia, coma con nosotros.
       tokens: [{surface: Venga, lexemes: [{lexeme: venir, base: true}, {lexeme: imp}, {lexeme: 3sg}]}, {surface: doña, lexemes: [{lexeme: don, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: Ofelia, lexeme: ofelia}, {surface: coma, lexemes: [{lexeme: comer, base: true}, {lexeme: imp}, {lexeme: 3sg}]}, {surface: con, lexeme: con, n: 5, head: 6, rel: case}, {surface: nosotros, lexeme: nosotros, feats: {Number: Plur}, n: 6}]
       reverse: |-
-        Venga doña Ofelia [y] coma con nosotros
-        Doña Ofelia venga [y] coma con nosotros
+        Venga doña Ofelia [y] coma con (nosotros|nosotras)
+        Doña Ofelia venga [y] coma con (nosotros|nosotras)
   translations:
     en: |-
       Come, (Doña Ofelia|Mrs. Ofelia|Miss Ofelia|Ms. Ofelia), (eat|have something) with us.
@@ -343,8 +343,8 @@ sentences:
       text: Tome un cafecito con nosotros, doña Ofelia.
       tokens: [{surface: Tome, lexemes: [{lexeme: tomar, base: true}, {lexeme: imp}, {lexeme: 3sg}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 2, head: 3, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: cafecito, lexemes: [{lexeme: cafecito, base: true, n: 3}, {lexeme: sg}]}, {surface: con, lexeme: con, n: 4, head: 5, rel: case}, {surface: nosotros, lexeme: nosotros, feats: {Number: Plur}, n: 5}, {surface: doña, lexemes: [{lexeme: don, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: Ofelia, lexeme: ofelia}]
       reverse: |-
-        Tome un (cafecito|café) con nosotros doña Ofelia
-        Doña Ofelia tome un (cafecito|café) con nosotros
+        Tome un (cafecito|café) con (nosotros|nosotras) doña Ofelia
+        Doña Ofelia tome un (cafecito|café) con (nosotros|nosotras)
   translations:
     en: (Have|Drink) a (cafecito|Cuban coffee|coffee) with us, (Doña Ofelia|Mrs. Ofelia|Miss Ofelia|Ms. Ofelia).
 - id: s.u14.27
@@ -521,7 +521,7 @@ sentences:
       tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: abrimos, lexemes: [{lexeme: abrir, surface: abr, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: imos}]}, {surface: la, lexemes: [{lexeme: el,
               base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: maleta, lexemes: [{lexeme: maleta, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Nosotros abrimos la maleta
+        (Nosotros|Nosotras) abrimos la maleta
         abrimos la maleta
   translations:
     en: We open the suitcase.
@@ -625,7 +625,7 @@ sentences:
       tokens: [{surface: Ellos, lexeme: ellos}, {surface: abren, lexemes: [{lexeme: abrir, surface: abr, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: en}]}, {surface: la, lexemes: [{lexeme: el, base: true},
             {lexeme: fem}, {lexeme: sg}]}, {surface: maleta, lexemes: [{lexeme: maleta, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Ellos abren la maleta
+        (Ellos|Ellas) abren la maleta
         abren la maleta
   translations:
     en: They open the suitcase.
@@ -641,7 +641,7 @@ sentences:
       tokens: [{surface: Ayer, lexeme: ayer}, {surface: ellos, lexeme: ellos}, {surface: abrieron, lexemes: [{lexeme: abrir, surface: abr, base: true}, {lexeme: pret}, {lexeme: 3pl, surface: ieron}]}, {
           surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: maleta, lexemes: [{lexeme: maleta, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Ayer ellos abrieron la maleta
+        Ayer (ellos|ellas) abrieron la maleta
         Ayer abrieron la maleta
   translations:
     en: They opened the suitcase yesterday.
@@ -765,7 +765,7 @@ sentences:
       tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: nos, lexeme: nos}, {surface: reímos, lexemes: [{lexeme: reírse, surface: re, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: ímos}]},
         {surface: mucho, lexeme: mucho.adv}]
       reverse: |-
-        Nosotros nos reímos mucho
+        (Nosotros|Nosotras) nos reímos mucho
         nos reímos mucho
   translations:
     en: We laugh a lot.

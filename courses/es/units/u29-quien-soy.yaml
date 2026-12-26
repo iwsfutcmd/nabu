@@ -101,7 +101,7 @@ sentences:
     es-Latn/standard:
       text: En casa hablamos espanglish, y eso está bien.
       tokens: [{surface: En, lexeme: en, n: 1, head: 2, rel: case}, {surface: casa, lexemes: [{lexeme: casa, base: true, n: 2}, {lexeme: sg}]}, {surface: hablamos, lexemes: [{lexeme: hablar, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: espanglish, lexemes: [{lexeme: espanglish, base: true}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: eso, lexemes: [{lexeme: ese, base: true}, {lexeme: neut}, {lexeme: sg}]}, {surface: está, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: bien, lexeme: bien}]
-      reverse: En (casa|la casa) [nosotros] hablamos (espanglish|spanglish) y eso está bien
+      reverse: En (casa|la casa) [(nosotros|nosotras)] hablamos (espanglish|spanglish) y eso está bien
   translations:
     en: |-
       At home we speak Spanglish, and (that's|that is) (fine|okay|OK|all right|alright).
@@ -198,7 +198,7 @@ sentences:
     es-Latn/standard:
       text: En Hialeah decimos carpeta; en Cuba dicen alfombra.
       tokens: [{surface: En, lexeme: en, n: 1, head: 2, rel: case}, {surface: Hialeah, lexeme: hialeah, n: 2}, {surface: decimos, lexemes: [{lexeme: decir, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: carpeta, lexemes: [{lexeme: carpeta, base: true}, {lexeme: sg}]}, {surface: en, lexeme: en, n: 5, head: 6, rel: case}, {surface: Cuba, lexeme: cuba, n: 6}, {surface: dicen, lexemes: [{lexeme: decir, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: alfombra, lexemes: [{lexeme: alfombra, base: true}, {lexeme: sg}]}]
-      reverse: En Hialeah [nosotros] decimos carpeta en Cuba dicen alfombra
+      reverse: En Hialeah [(nosotros|nosotras)] decimos carpeta en Cuba dicen alfombra
   translations:
     en: In Hialeah we say carpeta; in Cuba (they|people) say alfombra.
 - id: s.u29.18
@@ -676,7 +676,7 @@ sentences:
       tokens: [{surface: Ellos, lexeme: ellos}, {surface: tradujeron, lexemes: [{lexeme: traducir, surface: traduj, base: true}, {lexeme: pret}, {lexeme: 3pl, surface: eron}]}, {surface: la, lexemes: [
             {lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: carta, lexemes: [{lexeme: carta, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Ellos tradujeron la carta
+        (Ellos|Ellas) tradujeron la carta
         tradujeron la carta
   translations:
     en: They translated the letter.
@@ -959,7 +959,7 @@ sentences:
       tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: nos, lexeme: nos}, {surface: duchamos, lexemes: [{lexeme: ducharse, surface: duch, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: amos}]},
         {surface: en, lexeme: en}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: playa, lexemes: [{lexeme: playa, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Nosotros nos duchamos en la playa
+        (Nosotros|Nosotras) nos duchamos en la playa
         nos duchamos en la playa
   translations:
     en: We shower at the beach.

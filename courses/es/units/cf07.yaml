@@ -164,7 +164,7 @@ sentences:
       text: Nosotros los vemos.
       tokens: [{surface: Nosotros, lexeme: nosotros, feats: {Number: Plur}}, {surface: los, lexemes: [{lexeme: lo, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: vemos, lexemes: [{lexeme: ver, base: true},
             {lexeme: pres}, {lexeme: 1pl}]}]
-      reverse: '[Nosotros] los vemos'
+      reverse: '[(Nosotros|Nosotras)] los vemos'
   translations:
     en: |-
       We see them.
@@ -421,8 +421,8 @@ sentences:
       tokens: [{surface: Ella, lexeme: ella}, {surface: va, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: con, lexeme: con}, {surface: nosotros, lexeme: nosotros, feats: {
             Number: Plur}}]
       reverse: |-
-        Ella va con nosotros
-        va con nosotros
+        Ella va con (nosotros|nosotras)
+        va con (nosotros|nosotras)
   translations:
     en: |-
       She is going with us.
@@ -456,7 +456,7 @@ sentences:
       text: Nosotros lo vemos.
       tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: lo, lexeme: lo}, {surface: vemos, lexemes: [{lexeme: ver, base: true}, {lexeme: pres}, {lexeme: 1pl}]}]
       reverse: |-
-        Nosotros lo vemos
+        (Nosotros|Nosotras) lo vemos
         lo vemos
   translations:
     en: We (see|can see) (him|it).
@@ -472,7 +472,7 @@ sentences:
       tokens: [{surface: Mañana, lexeme: mañana}, {surface: nosotros, lexeme: nosotros}, {surface: comemos, lexemes: [{lexeme: comer, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: en, lexeme: en},
         {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: casa, lexemes: [{lexeme: casa, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Mañana nosotros comemos en la casa
+        Mañana (nosotros|nosotras) comemos en la casa
         Mañana comemos en la casa
   translations:
     en: Tomorrow we('re eating| are eating| eat) at home.

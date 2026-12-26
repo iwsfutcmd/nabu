@@ -38,6 +38,11 @@ nodes:
   - lexeme:nosotros
   - lexeme:1pl
   - lexeme:ustedes
+- id: es.cf01.nosotras
+  kind: lesson
+  introduces:
+  - lexeme:ellas
+  - lexeme:nosotras
 - id: es.cf01.not
   kind: lesson
   introduces:
@@ -314,7 +319,9 @@ sentences:
     es-Latn/standard:
       text: Nosotros somos cubanos.
       tokens: [{surface: Nosotros, lexeme: nosotros, feats: {Number: Plur}}, {surface: somos, lexemes: [{lexeme: ser, base: true, n: 2}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: cubanos, lexemes: [{lexeme: cubano, base: true, n: 3, head: 2, rel: xcomp}, {lexeme: masc}, {lexeme: pl}]}]
-      reverse: '[Nosotros] somos cubanos'
+      reverse: |-
+        [Nosotros] somos cubanos
+        [Nosotras] somos cubanas
   translations:
     en: |-
       We are Cuban.
@@ -350,12 +357,112 @@ sentences:
       reverse: |-
         [Ustedes] son cubanos
         Son ustedes cubanos
+        [Ustedes] son cubanas
+        Son ustedes cubanas
   translations:
     en: |-
       Are you Cuban?
       Are you all Cuban?
   provenance:
     author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf01.27
+  node: es.cf01.nosotras
+  forms:
+    es-Latn/standard:
+      text: Ellas son mis hermanas.
+      tokens: [{surface: Ellas, lexeme: ellas, n: 1, head: 2, rel: nsubj}, {surface: son, lexemes: [{lexeme: ser, base: true, n: 2}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: mis, lexemes: [{lexeme: mi, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: pl}]}, {surface: hermanas, lexemes: [{lexeme: hermano, base: true, n: 4, head: 2, rel: xcomp}, {lexeme: fem}, {lexeme: pl}]}]
+      reverse: |-
+        [Ellas] son mis hermanas
+  translations:
+    en: |-
+      They are my sisters.
+      They're my sisters.
+  provenance:
+    author: llm:claude@es-nosotras-v1
+    status: draft
+- id: s.cf01.28
+  node: es.cf01.nosotras
+  forms:
+    es-Latn/standard:
+      text: Nosotras somos hermanas.
+      tokens: [{surface: Nosotras, lexeme: nosotras, n: 1, head: 2, rel: nsubj}, {surface: somos, lexemes: [{lexeme: ser, base: true, n: 2}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: hermanas, lexemes: [{lexeme: hermano, base: true, n: 3, head: 2, rel: xcomp}, {lexeme: fem}, {lexeme: pl}]}]
+      reverse: |-
+        [Nosotras] somos hermanas
+  translations:
+    en: |-
+      We are sisters.
+      We're sisters.
+  provenance:
+    author: llm:claude@es-nosotras-v1
+    status: draft
+- id: s.cf01.29
+  node: es.cf01.nosotras
+  forms:
+    es-Latn/standard:
+      text: Ella y yo somos hermanas.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: y, lexeme: y}, {surface: yo, lexeme: yo}, {surface: somos, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: hermanas, lexemes: [{lexeme: hermano, base: true}, {lexeme: fem}, {lexeme: pl}]}]
+      reverse: |-
+        Ella y yo somos hermanas
+  translations:
+    en: |-
+      She and I are sisters.
+  provenance:
+    author: llm:claude@es-nosotras-v1
+    status: draft
+- id: s.cf01.30
+  node: es.cf01.nosotras
+  forms:
+    es-Latn/standard:
+      text: Ellas son cubanas.
+      tokens: [{surface: Ellas, lexeme: ellas, n: 1, head: 2, rel: nsubj}, {surface: son, lexemes: [{lexeme: ser, base: true, n: 2}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: cubanas, lexemes: [{lexeme: cubano, base: true, n: 3, head: 2, rel: xcomp}, {lexeme: fem}, {lexeme: pl}]}]
+      reverse: |-
+        [Ellas] son cubanas
+        [Ellos] son cubanos
+  translations:
+    en: |-
+      They are Cuban.
+      They're Cuban.
+  provenance:
+    author: llm:claude@es-nosotras-v1
+    status: draft
+- id: s.cf01.31
+  node: es.cf01.nosotras
+  tags:
+  - persons:
+      speaker: f
+  forms:
+    es-Latn/standard:
+      text: Nosotras somos cubanas.
+      tokens: [{surface: Nosotras, lexeme: nosotras, n: 1, head: 2, rel: nsubj}, {surface: somos, lexemes: [{lexeme: ser, base: true, n: 2}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: cubanas, lexemes: [{lexeme: cubano, base: true, n: 3, head: 2, rel: xcomp}, {lexeme: fem}, {lexeme: pl}]}]
+      reverse: |-
+        [Nosotras] somos cubanas
+        [Nosotros] somos cubanos
+  translations:
+    en: |-
+      We are Cuban.
+      We're Cuban.
+  provenance:
+    author: llm:claude@es-nosotras-v1
+    status: draft
+- id: s.cf01.32
+  node: es.cf01.nosotras
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    es-Latn/standard:
+      text: ¿Ustedes son hermanas?
+      tokens: [{surface: Ustedes, lexeme: ustedes, n: 1, head: 2, rel: nsubj}, {surface: son, lexemes: [{lexeme: ser, base: true, n: 2}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: hermanas, lexemes: [{lexeme: hermano, base: true, n: 3, head: 2, rel: xcomp}, {lexeme: fem}, {lexeme: pl}]}]
+      reverse: |-
+        [Ustedes] son hermanas
+        Son ustedes hermanas
+  translations:
+    en: |-
+      Are you sisters?
+      Are you all sisters?
+  provenance:
+    author: llm:claude@es-nosotras-v1
     status: draft
 - id: s.cf01.20
   node: es.cf01.not
@@ -390,6 +497,22 @@ sentences:
       She's not my sister.
   provenance:
     author: llm:claude@es-closed-first-v1
+    status: draft
+- id: s.cf01.33
+  node: es.cf01.not
+  forms:
+    es-Latn/standard:
+      text: Ellas no son mis hermanas.
+      tokens: [{surface: Ellas, lexeme: ellas, n: 1, head: 3, rel: nsubj}, {surface: 'no', lexeme: 'no'}, {surface: son, lexemes: [{lexeme: ser, base: true, n: 3}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: mis, lexemes: [{lexeme: mi, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: pl}]}, {surface: hermanas, lexemes: [{lexeme: hermano, base: true, n: 5, head: 3, rel: xcomp}, {lexeme: fem}, {lexeme: pl}]}]
+      reverse: |-
+        [Ellas] no son mis hermanas
+  translations:
+    en: |-
+      They are not my sisters.
+      They aren't my sisters.
+      They're not my sisters.
+  provenance:
+    author: llm:claude@es-nosotras-v1
     status: draft
 - id: s.cf01.22
   node: es.cf01.not
@@ -455,8 +578,72 @@ sentences:
       reverse: |-
         Ellos son cubanos
         son cubanos
+        Ellas son cubanas
+        son cubanas
   translations:
     en: They('re| are) Cuban.
   provenance:
     author: llm:claude@es-gates-v1
+    status: draft
+- id: s.cf01.34
+  node: es.cf01.not
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ellas son hermanas y son cubanas.
+      tokens: [{surface: Ellas, lexeme: ellas}, {surface: son, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: hermanas, lexemes: [{lexeme: hermano, base: true}, {lexeme: fem}, {lexeme: pl}]}, {surface: y, lexeme: y}, {surface: son, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: cubanas, lexemes: [{lexeme: cubano, base: true}, {lexeme: fem}, {lexeme: pl}]}]
+      reverse: |-
+        [Ellas] son hermanas y [son] cubanas
+  translations:
+    en: |-
+      They('re| are) sisters and (they('re| are) |)Cuban.
+  provenance:
+    author: llm:claude@es-nosotras-v1
+    status: draft
+- id: s.cf01.35
+  node: es.cf01.not
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ellas no son hermanas.
+      tokens: [{surface: Ellas, lexeme: ellas}, {surface: 'no', lexeme: 'no'}, {surface: son, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: hermanas, lexemes: [{lexeme: hermano,
+              base: true}, {lexeme: fem}, {lexeme: pl}]}]
+      reverse: |-
+        Ellas no son hermanas
+        no son hermanas
+  translations:
+    en: They('re not| aren't| are not) sisters.
+  provenance:
+    author: llm:claude@es-nosotras-v1
+    status: draft
+- id: s.cf01.36
+  node: es.cf01.not
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Nosotras no somos hermanas.
+      tokens: [{surface: Nosotras, lexeme: nosotras}, {surface: 'no', lexeme: 'no'}, {surface: somos, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: hermanas, lexemes: [
+            {lexeme: hermano, base: true}, {lexeme: fem}, {lexeme: pl}]}]
+      reverse: |-
+        Nosotras no somos hermanas
+        no somos hermanas
+  translations:
+    en: We('re not| aren't| are not) sisters.
+  provenance:
+    author: llm:claude@es-nosotras-v1
+    status: draft
+- id: s.cf01.37
+  node: es.cf01.not
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Nosotras somos hermanas y somos cubanas.
+      tokens: [{surface: Nosotras, lexeme: nosotras}, {surface: somos, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: hermanas, lexemes: [{lexeme: hermano, base: true},
+            {lexeme: fem}, {lexeme: pl}]}, {surface: y, lexeme: y}, {surface: somos, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: cubanas, lexemes: [{lexeme: cubano, base: true},
+            {lexeme: fem}, {lexeme: pl}]}]
+      reverse: '[Nosotras] somos hermanas y [somos] cubanas'
+  translations:
+    en: We('re| are) sisters and (we('re| are) |)Cuban.
+  provenance:
+    author: llm:claude@es-nosotras-v1
     status: draft

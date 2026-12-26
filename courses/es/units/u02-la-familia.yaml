@@ -12,6 +12,7 @@ nodes:
 - {id: es.u02.abuelo-pepe, kind: lesson, introduces: ['lexeme:abuelo', 'lexeme:pepe', 'lexeme:el', 'lexeme:su']}
 - {id: es.u02.tia-marisol, kind: lesson, introduces: ['lexeme:tío', 'lexeme:marisol', 'lexeme:habana', 'lexeme:primo', 'lexeme:yunior', 'lexeme:hijo']}
 - {id: es.u02.nosotros, kind: lesson, introduces: ['lexeme:nosotros', 'lexeme:grande', 'lexeme:ellos', 'lexeme:ustedes', 'lexeme:1pl', 'lexeme:3pl']}
+- {id: es.u02.nosotras, kind: lesson, introduces: ['lexeme:ellas', 'lexeme:nosotras']}
 - {id: es.u02.los-puros, kind: lesson, introduces: ['lexeme:padre', 'lexeme:puro', 'lexeme:mijo']}
 - {id: es.u02.story, kind: story}
 sentences:
@@ -409,6 +410,114 @@ sentences:
       Do you have (children|kids|any children|any kids)?
       Do (you all|you guys|y'all) have (children|kids|any children|any kids)?
       Have you got (children|kids|any children|any kids)?
+- id: s.u02.46
+  node: es.u02.nosotras
+  forms:
+    es-Latn/standard:
+      text: Ellas son mis tías.
+      tokens: [{surface: Ellas, lexeme: ellas, n: 1, head: 2, rel: nsubj}, {surface: son, lexemes: [{lexeme: ser, base: true, n: 2}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: mis, lexemes: [{lexeme: mi, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: pl}]}, {surface: tías, lexemes: [{lexeme: tío, base: true, n: 4, head: 2, rel: xcomp}, {lexeme: fem}, {lexeme: pl}]}]
+      reverse: |-
+        [Ellas] son mis tías
+  translations:
+    en: |-
+      (They're|They are) my aunts.
+  provenance:
+    author: llm:claude@es-nosotras-v1
+    status: draft
+- id: s.u02.47
+  node: es.u02.nosotras
+  forms:
+    es-Latn/standard:
+      text: Nosotras somos hermanas.
+      tokens: [{surface: Nosotras, lexeme: nosotras, n: 1, head: 2, rel: nsubj}, {surface: somos, lexemes: [{lexeme: ser, base: true, n: 2}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: hermanas, lexemes: [{lexeme: hermano, base: true, n: 3, head: 2, rel: xcomp}, {lexeme: fem}, {lexeme: pl}]}]
+      reverse: |-
+        [Nosotras] somos hermanas
+  translations:
+    en: |-
+      (We're|We are) sisters.
+  provenance:
+    author: llm:claude@es-nosotras-v1
+    status: draft
+- id: s.u02.48
+  node: es.u02.nosotras
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    es-Latn/standard:
+      text: ¿Ellas son tus hermanas?
+      tokens: [{surface: Ellas, lexeme: ellas, n: 1, head: 2, rel: nsubj}, {surface: son, lexemes: [{lexeme: ser, base: true, n: 2}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: tus, lexemes: [{lexeme: tu, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: pl}]}, {surface: hermanas, lexemes: [{lexeme: hermano, base: true, n: 4, head: 2, rel: xcomp}, {lexeme: fem}, {lexeme: pl}]}]
+      reverse: |-
+        [Ellas] son tus hermanas
+        Son ellas tus hermanas
+  translations:
+    en: |-
+      Are they your sisters?
+  provenance:
+    author: llm:claude@es-nosotras-v1
+    status: draft
+- id: s.u02.49
+  node: es.u02.nosotras
+  forms:
+    es-Latn/standard:
+      text: Nosotras somos las hijas de Marisol.
+      tokens: [{surface: Nosotras, lexeme: nosotras, n: 1, head: 2, rel: nsubj}, {surface: somos, lexemes: [{lexeme: ser, base: true, n: 2}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: las, lexemes: [{lexeme: el, base: true, n: 3, head: 4, rel: det}, {lexeme: fem}, {lexeme: pl}]}, {surface: hijas, lexemes: [{lexeme: hijo, base: true, n: 4, head: 2, rel: xcomp}, {lexeme: fem}, {lexeme: pl}]}, {surface: de, lexeme: de, n: 5, head: 6, rel: case}, {surface: Marisol, lexeme: marisol, n: 6}]
+      reverse: |-
+        [Nosotras] somos [las] hijas de Marisol
+  translations:
+    en: |-
+      (We're|We are) Marisol's daughters.
+      (We're|We are) the daughters of Marisol.
+  provenance:
+    author: llm:claude@es-nosotras-v1
+    status: draft
+- id: s.u02.50
+  node: es.u02.nosotras
+  forms:
+    es-Latn/standard:
+      text: Mi mami y mi tía son hermanas. Ellas son de Cuba.
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true, n: 1, head: 2, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: mami, lexemes: [{lexeme: mami, base: true, n: 2}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: tía, lexemes: [{lexeme: tío, base: true, n: 5}, {lexeme: fem}, {lexeme: sg}]}, {surface: son, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: hermanas, lexemes: [{lexeme: hermano, base: true}, {lexeme: fem}, {lexeme: pl}]}, {surface: Ellas, lexeme: ellas}, {surface: son, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: de, lexeme: de}, {surface: Cuba, lexeme: cuba}]
+      reverse: |-
+        Mi (mami|mamá) y mi tía son hermanas [Ellas] son de Cuba
+  translations:
+    en: |-
+      My (mom|mommy|mother) and my aunt are sisters. (They're|They are) from Cuba.
+  provenance:
+    author: llm:claude@es-nosotras-v1
+    status: draft
+- id: s.u02.51
+  node: es.u02.nosotras
+  tags:
+  - persons:
+      speaker: f
+  forms:
+    es-Latn/standard:
+      text: Nosotras somos de La Habana.
+      tokens: [{surface: Nosotras, lexeme: nosotras}, {surface: somos, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: de, lexeme: de}, {surface: La, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Habana, lexeme: habana, n: 5}]
+      reverse: |-
+        [(Nosotras|Nosotros)] somos de La Habana
+  translations:
+    en: |-
+      (We're|We are) from Havana.
+  provenance:
+    author: llm:claude@es-nosotras-v1
+    status: draft
+- id: s.u02.52
+  node: es.u02.nosotras
+  forms:
+    es-Latn/standard:
+      text: Ellas tienen un hermano.
+      tokens: [{surface: Ellas, lexeme: ellas}, {surface: tienen, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: hermano, lexemes: [{lexeme: hermano, base: true, n: 4}, {lexeme: masc}, {lexeme: sg}]}]
+      reverse: |-
+        [(Ellas|Ellos)] tienen un hermano
+  translations:
+    en: |-
+      They have (a|one) brother.
+      They've got (a|one) brother.
+  provenance:
+    author: llm:claude@es-nosotras-v1
+    status: draft
 - id: s.u02.32
   node: es.u02.los-puros
   tags:
@@ -518,6 +627,8 @@ sentences:
       reverse: |-
         Ellos son mis primos
         son mis primos
+        Ellas son mis primas
+        son mis primas
   translations:
     en: They('re| are) my cousins.
   provenance:
@@ -533,6 +644,8 @@ sentences:
       reverse: |-
         Nosotros somos cubanos
         somos cubanos
+        Nosotras somos cubanas
+        somos cubanas
   translations:
     en: We('re| are) Cuban.
   provenance:
@@ -546,7 +659,7 @@ sentences:
       text: Nosotros somos de Miami.
       tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: somos, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: de, lexeme: de}, {surface: Miami, lexeme: miami}]
       reverse: |-
-        Nosotros somos de Miami
+        (Nosotros|Nosotras) somos de Miami
         somos de Miami
   translations:
     en: We('re| are) from Miami.
@@ -579,7 +692,7 @@ sentences:
       text: Nosotros somos de Cuba.
       tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: somos, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: de, lexeme: de}, {surface: Cuba, lexeme: cuba}]
       reverse: |-
-        Nosotros somos de Cuba
+        (Nosotros|Nosotras) somos de Cuba
         somos de Cuba
   translations:
     en: We('re| are) from Cuba.
@@ -594,12 +707,80 @@ sentences:
       text: Ellos son de Miami.
       tokens: [{surface: Ellos, lexeme: ellos}, {surface: son, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: de, lexeme: de}, {surface: Miami, lexeme: miami}]
       reverse: |-
-        Ellos son de Miami
+        (Ellos|Ellas) son de Miami
         son de Miami
   translations:
     en: They('re| are) from Miami.
   provenance:
     author: llm:claude@es-gates-v1
+    status: draft
+- id: s.u02.53
+  node: es.u02.los-puros
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ellas son hermanas.
+      tokens: [{surface: Ellas, lexeme: ellas}, {surface: son, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: hermanas, lexemes: [{lexeme: hermano, base: true}, {lexeme: fem},
+            {lexeme: pl}]}]
+      reverse: |-
+        Ellas son hermanas
+        son hermanas
+  translations:
+    en: They('re| are) sisters.
+  provenance:
+    author: llm:claude@es-nosotras-v1
+    status: draft
+- id: s.u02.54
+  node: es.u02.los-puros
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ellas son las hermanas de Yunior.
+      tokens: [{surface: Ellas, lexeme: ellas}, {surface: son, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: las, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: pl}]},
+        {surface: hermanas, lexemes: [{lexeme: hermano, base: true}, {lexeme: fem}, {lexeme: pl}]}, {surface: de, lexeme: de}, {surface: Yunior, lexeme: yunior}]
+      reverse: |-
+        Ellas son las hermanas de Yunior
+        son las hermanas de Yunior
+  translations:
+    en: They('re| are) Yunior's sisters.
+  provenance:
+    author: llm:claude@es-nosotras-v1
+    status: draft
+- id: s.u02.55
+  node: es.u02.los-puros
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: familiar
+  forms:
+    es-Latn/standard:
+      text: Nosotras somos tus tías.
+      tokens: [{surface: Nosotras, lexeme: nosotras}, {surface: somos, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: tus, lexemes: [{lexeme: tu, base: true}, {lexeme: fem},
+            {lexeme: pl}]}, {surface: tías, lexemes: [{lexeme: tío, base: true}, {lexeme: fem}, {lexeme: pl}]}]
+      reverse: |-
+        Nosotras somos tus tías
+        somos tus tías
+  translations:
+    en: We('re| are) your aunts.
+  provenance:
+    author: llm:claude@es-nosotras-v1
+    status: draft
+- id: s.u02.56
+  node: es.u02.los-puros
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Nosotras somos las hijas de Cachita.
+      tokens: [{surface: Nosotras, lexeme: nosotras}, {surface: somos, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: las, lexemes: [{lexeme: el, base: true}, {lexeme: fem},
+            {lexeme: pl}]}, {surface: hijas, lexemes: [{lexeme: hijo, base: true}, {lexeme: fem}, {lexeme: pl}]}, {surface: de, lexeme: de}, {surface: Cachita, lexeme: cachita}]
+      reverse: |-
+        Nosotras somos las hijas de Cachita
+        somos las hijas de Cachita
+  translations:
+    en: We('re| are) Cachita's daughters.
+  provenance:
+    author: llm:claude@es-nosotras-v1
     status: draft
 stories:
 - id: es.story.u02

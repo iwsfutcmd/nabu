@@ -137,7 +137,7 @@ sentences:
     es-Latn/standard:
       text: Le agradezco a abuela todo lo que hizo por nosotros.
       tokens: [{surface: Le, lexeme: le}, {surface: agradezco, lexemes: [{lexeme: agradecer, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: a, lexeme: a, n: 3, head: 4, rel: case}, {surface: abuela, lexemes: [{lexeme: abuela, base: true, n: 4}, {lexeme: sg}]}, {surface: todo, lexemes: [{lexeme: todo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: lo, lexeme: lo-que}, {surface: que, lexeme: lo-que}, {surface: hizo, lexemes: [{lexeme: hacer, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: por, lexeme: por, n: 9, head: 10, rel: case}, {surface: nosotros, lexeme: nosotros, feats: {Number: Plur}, n: 10}]
-      reverse: '[Yo] le agradezco a (abuela|la abuela|mi abuela) todo lo que (hizo|ha hecho) por nosotros'
+      reverse: '[Yo] le agradezco a (abuela|la abuela|mi abuela) todo lo que (hizo|ha hecho) por (nosotros|nosotras)'
   translations:
     en: |-
       (I'm|I am) grateful to (Grandma|Grandmother|Abuela|my grandma|my grandmother) for everything she (did|has done) for us.
@@ -233,7 +233,7 @@ sentences:
       reverse: |-
         Aunque pasen los años nunca (vamos a olvidar|olvidaremos) lo que hiciste
         Aunque pasen los años, no vamos a olvidar nunca lo que hiciste
-        Aunque pasen los años, nosotros nunca vamos a olvidar lo que hiciste
+        Aunque pasen los años, (nosotros|nosotras) nunca vamos a olvidar lo que hiciste
         Nunca vamos a olvidar lo que hiciste, aunque pasen los años
   translations:
     en: (Even if [the] years|No matter how many years|However many years) (go by|pass), (we'll|we will) never forget what you did.
@@ -302,8 +302,8 @@ sentences:
       text: Hoy recordamos a los que no están con nosotros.
       tokens: [{surface: Hoy, lexeme: hoy}, {surface: recordamos, lexemes: [{lexeme: recordar, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: a, lexeme: a}, {surface: los, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: que, lexeme: que}, {surface: 'no', lexeme: 'no'}, {surface: están, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: con, lexeme: con, n: 8, head: 9, rel: case}, {surface: nosotros, lexeme: nosotros, feats: {Number: Plur}, n: 9}]
       reverse: |-
-        Hoy [nosotros] recordamos a los que no están con nosotros
-        Hoy recordamos a quienes no están con nosotros
+        Hoy [(nosotros|nosotras)] recordamos a los que no están con (nosotros|nosotras)
+        Hoy recordamos a quienes no están con (nosotros|nosotras)
   translations:
     en: |-
       Today we remember those who (aren't|are not) with us.
@@ -621,7 +621,7 @@ sentences:
       tokens: [{surface: A, lexeme: a-pesar-de}, {surface: pesar, lexeme: a-pesar-de}, {surface: de, lexeme: a-pesar-de}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: fiesta, lexemes: [{lexeme: fiesta, base: true},
             {lexeme: sg}]}, {surface: nosotros, lexeme: nosotros}, {surface: estudiamos, lexemes: [{lexeme: estudiar, surface: estudi, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: amos}]}]
       reverse: |-
-        A pesar de la fiesta, nosotros estudiamos
+        A pesar de la fiesta, (nosotros|nosotras) estudiamos
         A pesar de la fiesta, estudiamos
   translations:
     en: (In spite of|Despite) the party, we('re studying| are studying| study).

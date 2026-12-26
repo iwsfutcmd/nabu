@@ -21,7 +21,7 @@
 ## The track
 
 `courses/es/course.yaml` `tracks: [closed-first]`: thirteen units of its own (`courses/es/units/cf01.yaml` …
-`cf13.yaml`), 52 lessons and 289 sentences, no stories. First written by a generator (`gen.py` and one spec per
+`cf13.yaml`), 53 lessons and 298 sentences, no stories. First written by a generator (`gen.py` and one spec per
 unit, asking @nabu/core for every token's lexical form and its spelling), which was never kept in the reference library
 (`nabu/notes/es/closed` holds only a note): the units are the source since 2026-12-15 (#106, #107), edited directly.
 Its tokens list their lexemes with no surfaces, as the main track's do; a pronoun chooses its values
@@ -72,7 +72,9 @@ primo, hora, año, dólar, peso; alto, bueno, mejor; por favor, gracias, sí, oj
 | Class | Lexeme | Written | Gloss | Unit | Lesson |
 |---|---|---|---|---|---|
 | PRON | ella | ella | she; her | cf01 | es.cf01.he-she |
+| PRON | ellas | ellas | they (all women) | cf01 | es.cf01.nosotras |
 | PRON | ellos | ellos | they | cf01 | es.cf01.we-they |
+| PRON | nosotras | nosotras | we (all women) | cf01 | es.cf01.nosotras |
 | PRON | nosotros | nosotros | we | cf01 | es.cf01.we-they |
 | PRON | tú | tú | you (familiar) | cf01 | es.cf01.i-you |
 | PRON | usted | usted | you (polite) | cf01 | es.cf01.he-she |

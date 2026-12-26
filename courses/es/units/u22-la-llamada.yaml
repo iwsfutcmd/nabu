@@ -22,8 +22,8 @@ sentences:
       text: Los domingos hacemos una videollamada a La Habana.
       tokens: [{surface: Los, lexemes: [{lexeme: el, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: domingos, lexemes: [{lexeme: domingo, base: true, n: 2}, {lexeme: pl}]}, {surface: hacemos, lexemes: [{lexeme: hacer, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: una, lexemes: [{lexeme: un, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: videollamada, lexemes: [{lexeme: videollamada, base: true, n: 5}, {lexeme: sg}]}, {surface: a, lexeme: a, n: 6, head: 8, rel: case}, {surface: La, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Habana, lexeme: habana, n: 8}]
       reverse: |-
-        Los domingos [nosotros] hacemos una videollamada a La Habana
-        [Nosotros] hacemos una videollamada a La Habana los domingos
+        Los domingos [(nosotros|nosotras)] hacemos una videollamada a La Habana
+        [(Nosotros|Nosotras)] hacemos una videollamada a La Habana los domingos
   translations:
     en: |-
       ([On] Sundays|Every Sunday) we (make|do|have) a video call to Havana.
@@ -551,7 +551,7 @@ sentences:
       tokens: [{surface: Ellos, lexeme: ellos}, {surface: creyeron, lexemes: [{lexeme: creer, surface: cre, base: true}, {lexeme: pret}, {lexeme: 3pl, surface: yeron}]}, {surface: a, lexeme: a}, {surface: mi,
           lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Ellos creyeron a mi abuela
+        (Ellos|Ellas) creyeron a mi abuela
         creyeron a mi abuela
   translations:
     en: They believed my grandmother.

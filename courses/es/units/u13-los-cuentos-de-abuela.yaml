@@ -342,7 +342,7 @@ sentences:
       tokens: [{surface: Dije, lexemes: [{lexeme: decir, base: true}, {lexeme: pret}, {lexeme: 1sg}]}, {surface: que, lexeme: que}, {surface: sí, lexeme: sí}, {surface: y, lexeme: y}, {surface: bailamos, lexemes: [{lexeme: bailar, base: true}, {lexeme: pret}, {lexeme: 1pl}]}, {surface: toda, lexemes: [{lexeme: todo, base: true, n: 6, head: 8, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: noche, lexemes: [{lexeme: noche, base: true, n: 8}, {lexeme: sg}]}]
       reverse: |-
         [Yo] dije que sí y bailamos toda la noche
-        Dije que sí, y nosotros bailamos toda la noche.
+        Dije que sí, y (nosotros|nosotras) bailamos toda la noche.
   translations:
     en: I said yes, and we danced all night [long].
 - id: s.u13.30
@@ -364,7 +364,7 @@ sentences:
     es-Latn/standard:
       text: Mi padre siempre estaba en la sala con nosotros.
       tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true, n: 1, head: 2, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: padre, lexemes: [{lexeme: padre, base: true, n: 2}, {lexeme: sg}]}, {surface: siempre, lexeme: siempre}, {surface: estaba, lexemes: [{lexeme: estar, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: en, lexeme: en, n: 5, head: 7, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 6, head: 7, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: sala, lexemes: [{lexeme: sala, base: true, n: 7}, {lexeme: sg}]}, {surface: con, lexeme: con, n: 8, head: 9, rel: case}, {surface: nosotros, lexeme: nosotros, feats: {Number: Plur}, n: 9}]
-      reverse: Mi (padre|papá) siempre estaba en la sala con nosotros
+      reverse: Mi (padre|papá) siempre estaba en la sala con (nosotros|nosotras)
   translations:
     en: My (father|dad) was always in the living room with us.
 - id: s.u13.32
@@ -396,8 +396,8 @@ sentences:
       text: Nos casamos un año después.
       tokens: [{surface: Nos, lexeme: nos, feats: {Number: Plur}, n: 1, head: 2, rel: 'expl:pv'}, {surface: casamos, lexemes: [{lexeme: casarse, base: true, n: 2}, {lexeme: pret}, {lexeme: 1pl}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 3, head: 4, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: año, lexemes: [{lexeme: año, base: true, n: 4}, {lexeme: sg}]}, {surface: después, lexeme: después}]
       reverse: |-
-        [Nosotros] nos casamos un año después
-        Un año después [nosotros] nos casamos
+        [(Nosotros|Nosotras)] nos casamos un año después
+        Un año después [(nosotros|nosotras)] nos casamos
         Nos casamos al año.
   translations:
     en: |-
@@ -410,8 +410,8 @@ sentences:
       text: Cuando vinimos a Miami, la máquina no vino con nosotros.
       tokens: [{surface: Cuando, lexeme: cuando}, {surface: vinimos, lexemes: [{lexeme: venir, base: true}, {lexeme: pret}, {lexeme: 1pl}]}, {surface: a, lexeme: a, n: 3, head: 4, rel: case}, {surface: Miami, lexeme: miami, n: 4}, {surface: la, lexemes: [{lexeme: el, base: true, n: 5, head: 6, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: máquina, lexemes: [{lexeme: máquina, base: true, n: 6}, {lexeme: sg}]}, {surface: 'no', lexeme: 'no'}, {surface: vino, lexemes: [{lexeme: venir, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: con, lexeme: con, n: 9, head: 10, rel: case}, {surface: nosotros, lexeme: nosotros, feats: {Number: Plur}, n: 10}]
       reverse: |-
-        Cuando [nosotros] vinimos a Miami (la máquina|el carro|el auto|el coche) no vino con nosotros
-        (La máquina|El carro|El auto|El coche) no vino con nosotros cuando [nosotros] vinimos a Miami
+        Cuando [(nosotros|nosotras)] vinimos a Miami (la máquina|el carro|el auto|el coche) no vino con (nosotros|nosotras)
+        (La máquina|El carro|El auto|El coche) no vino con (nosotros|nosotras) cuando [(nosotros|nosotras)] vinimos a Miami
   translations:
     en: |-
       When we came to Miami, the car (didn't|did not) come with us.
@@ -452,7 +452,7 @@ sentences:
       tokens: [{surface: Antes, lexeme: antes}, {surface: nosotros, lexeme: nosotros}, {surface: arreglábamos, lexemes: [{lexeme: arreglar, surface: arregl, base: true}, {lexeme: impf}, {lexeme: 1pl, surface: ábamos}]},
         {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: ventilador, lexemes: [{lexeme: ventilador, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Antes nosotros arreglábamos el ventilador
+        Antes (nosotros|nosotras) arreglábamos el ventilador
         Antes arreglábamos el ventilador
   translations:
     en: We used to fix the fan.
@@ -468,7 +468,7 @@ sentences:
       tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: arreglamos, lexemes: [{lexeme: arreglar, surface: arregl, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: amos}]}, {surface: el, lexemes: [
             {lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: ventilador, lexemes: [{lexeme: ventilador, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Nosotros arreglamos el ventilador
+        (Nosotros|Nosotras) arreglamos el ventilador
         arreglamos el ventilador
   translations:
     en: We fix the fan.
@@ -541,7 +541,7 @@ sentences:
       tokens: [{surface: Antes, lexeme: antes}, {surface: ellos, lexeme: ellos}, {surface: arreglaban, lexemes: [{lexeme: arreglar, surface: arregl, base: true}, {lexeme: impf}, {lexeme: 3pl, surface: aban}]},
         {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: ventilador, lexemes: [{lexeme: ventilador, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Antes ellos arreglaban el ventilador
+        Antes (ellos|ellas) arreglaban el ventilador
         Antes arreglaban el ventilador
   translations:
     en: They used to fix the fan.
@@ -587,7 +587,7 @@ sentences:
       tokens: [{surface: Los, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: viernes, lexemes: [{lexeme: viernes, base: true}, {lexeme: pl}]}, {surface: nosotros, lexeme: nosotros},
         {surface: bailamos, lexemes: [{lexeme: bailar, surface: bail, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: amos}]}]
       reverse: |-
-        Los viernes nosotros bailamos
+        Los viernes (nosotros|nosotras) bailamos
         Los viernes bailamos
   translations:
     en: On Fridays we dance.
@@ -602,7 +602,7 @@ sentences:
       text: Anoche nosotros bailamos mucho.
       tokens: [{surface: Anoche, lexeme: anoche}, {surface: nosotros, lexeme: nosotros}, {surface: bailamos, lexemes: [{lexeme: bailar, base: true}, {lexeme: pret}, {lexeme: 1pl}]}, {surface: mucho, lexeme: mucho.adv}]
       reverse: |-
-        Anoche nosotros bailamos mucho
+        Anoche (nosotros|nosotras) bailamos mucho
         Anoche bailamos mucho
   translations:
     en: Last night we danced a lot.
@@ -803,7 +803,7 @@ sentences:
       tokens: [{surface: Toda, lexemes: [{lexeme: todo, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: noche, lexemes: [
             {lexeme: noche, base: true}, {lexeme: sg}]}, {surface: nosotros, lexeme: nosotros}, {surface: bailamos, lexemes: [{lexeme: bailar, base: true}, {lexeme: pret}, {lexeme: 1pl}]}]
       reverse: |-
-        Toda la noche nosotros bailamos
+        Toda la noche (nosotros|nosotras) bailamos
         Toda la noche bailamos
   translations:
     en: We danced all night.

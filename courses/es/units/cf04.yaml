@@ -87,7 +87,7 @@ sentences:
       text: Nosotros hablamos español.
       tokens: [{surface: Nosotros, lexeme: nosotros, feats: {Number: Plur}}, {surface: hablamos, lexemes: [{lexeme: hablar, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: español, lexemes: [{lexeme: español,
               base: true}, {lexeme: sg}]}]
-      reverse: '[Nosotros] hablamos español'
+      reverse: '[(Nosotros|Nosotras)] hablamos español'
   translations:
     en: We speak Spanish.
   provenance:
@@ -101,7 +101,7 @@ sentences:
       tokens: [{surface: Ellos, lexeme: ellos, feats: {Number: Plur}}, {surface: hablan, lexemes: [{lexeme: hablar, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: inglés, lexemes: [{lexeme: inglés,
               base: true}, {lexeme: sg}]}]
       reverse: |-
-        Ellos hablan inglés
+        (Ellos|Ellas) hablan inglés
         hablan inglés
   translations:
     en: They speak English.
@@ -346,7 +346,7 @@ sentences:
       text: Ellos trabajan y estudian.
       tokens: [{surface: Ellos, lexeme: ellos, feats: {Number: Plur}, n: 1, head: 2, rel: nsubj}, {surface: trabajan, lexemes: [{lexeme: trabajar, base: true, n: 2}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: y, lexeme: y}, {surface: estudian, lexemes: [{lexeme: estudiar, base: true}, {lexeme: pres}, {lexeme: 3pl}]}]
       reverse: |-
-        Ellos trabajan y estudian
+        (Ellos|Ellas) trabajan y estudian
         trabajan y estudian
   translations:
     en: |-
@@ -412,7 +412,7 @@ sentences:
       text: Nosotros trabajamos aquí.
       tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: trabajamos, lexemes: [{lexeme: trabajar, surface: trabaj, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: amos}]}, {surface: aquí, lexeme: aquí}]
       reverse: |-
-        Nosotros trabajamos aquí
+        (Nosotros|Nosotras) trabajamos aquí
         trabajamos aquí
   translations:
     en: We work here.
@@ -458,7 +458,7 @@ sentences:
       tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: trabajamos, lexemes: [{lexeme: trabajar, surface: trabaj, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: amos}]}, {surface: en, lexeme: en},
         {surface: Miami, lexeme: miami}]
       reverse: |-
-        Nosotros trabajamos en Miami
+        (Nosotros|Nosotras) trabajamos en Miami
         trabajamos en Miami
   translations:
     en: We work in Miami.
@@ -474,7 +474,7 @@ sentences:
       tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: también, lexeme: también}, {surface: comemos, lexemes: [{lexeme: comer, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: arroz, lexemes: [
             {lexeme: arroz, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Nosotros también comemos arroz
+        (Nosotros|Nosotras) también comemos arroz
         también comemos arroz
   translations:
     en: We eat rice too.

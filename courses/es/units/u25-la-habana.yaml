@@ -198,8 +198,8 @@ sentences:
       text: Ayer caminamos por La Habana Vieja con Yunior.
       tokens: [{surface: Ayer, lexeme: ayer}, {surface: caminamos, lexemes: [{lexeme: caminar, base: true}, {lexeme: pret}, {lexeme: 1pl}]}, {surface: por, lexeme: por, n: 3, head: 5, rel: case}, {surface: La, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Habana, lexeme: habana, n: 5}, {surface: Vieja, lexemes: [{lexeme: viejo, base: true, n: 6, head: 5, rel: amod}, {lexeme: fem}, {lexeme: sg}]}, {surface: con, lexeme: con, n: 7, head: 8, rel: case}, {surface: Yunior, lexeme: yunior, n: 8}]
       reverse: |-
-        Ayer [nosotros] caminamos por La Habana Vieja con Yunior
-        Ayer [nosotros] caminamos con Yunior por La Habana Vieja
+        Ayer [(nosotros|nosotras)] caminamos por La Habana Vieja con Yunior
+        Ayer [(nosotros|nosotras)] caminamos con Yunior por La Habana Vieja
   translations:
     en: |-
       Yesterday we (walked|strolled) (through|around|in) (Old Havana|La Habana Vieja) with Yunior.
@@ -302,7 +302,7 @@ sentences:
     es-Latn/standard:
       text: Fuimos al Morro, desde el cual se ve toda la bahía.
       tokens: [{surface: Fuimos, lexemes: [{lexeme: ir, base: true}, {lexeme: pret}, {lexeme: 1pl}]}, {surface: al, lexeme: al, n: 2, head: 3, rel: case}, {surface: Morro, lexeme: morro, n: 3}, {surface: desde, lexeme: desde, n: 4, head: 6, rel: case}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: cual, lexeme: cual, n: 6}, {surface: se, lexeme: se.impersonal}, {surface: ve, lexemes: [{lexeme: ver, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: toda, lexemes: [{lexeme: todo, base: true, n: 9, head: 11, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 10, head: 11, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: bahía, lexemes: [{lexeme: bahía, base: true, n: 11}, {lexeme: sg}]}]
-      reverse: '[Nosotros] fuimos al Morro desde (el cual|el que|donde) se (ve|puede ver) toda la bahía'
+      reverse: '[(Nosotros|Nosotras)] fuimos al Morro desde (el cual|el que|donde) se (ve|puede ver) toda la bahía'
   translations:
     en: We went to (El Morro|the Morro), from (which|where) (you can see|one can see|you see) (the whole bay|the entire bay|all of the bay|all the bay).
 - id: s.u25.26
@@ -374,7 +374,7 @@ sentences:
     es-Latn/standard:
       text: En La Habana Vieja cogimos un bicitaxi hasta la Plaza de la Catedral.
       tokens: [{surface: En, lexeme: en, n: 1, head: 3, rel: case}, {surface: La, lexemes: [{lexeme: el, base: true, n: 2, head: 3, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Habana, lexeme: habana, n: 3}, {surface: Vieja, lexemes: [{lexeme: viejo, base: true, n: 4, head: 3, rel: amod}, {lexeme: fem}, {lexeme: sg}]}, {surface: cogimos, lexemes: [{lexeme: coger, base: true}, {lexeme: pret}, {lexeme: 1pl}]}, {surface: un, lexemes: [{lexeme: un, base: true, n: 6, head: 7, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: bicitaxi, lexemes: [{lexeme: bicitaxi, base: true, n: 7}, {lexeme: sg}]}, {surface: hasta, lexeme: hasta, n: 8, head: 10, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 9, head: 10, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Plaza, lexemes: [{lexeme: plaza, base: true, n: 10}, {lexeme: sg}]}, {surface: de, lexeme: de, n: 11, head: 13, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 12, head: 13, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Catedral, lexemes: [{lexeme: catedral, base: true, n: 13}, {lexeme: sg}]}]
-      reverse: En La Habana Vieja [nosotros] (cogimos|tomamos) un bicitaxi hasta la Plaza de la Catedral
+      reverse: En La Habana Vieja [(nosotros|nosotras)] (cogimos|tomamos) un bicitaxi hasta la Plaza de la Catedral
   translations:
     en: In (Old Havana|La Habana Vieja) we (took|caught|got) a (bicycle taxi|bike taxi|pedicab|bicitaxi) to (Cathedral Square|the Cathedral Square|the Plaza de la Catedral).
 - id: s.u25.33
@@ -458,7 +458,7 @@ sentences:
           lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: cual, lexeme: cual}, {surface: nosotros, lexeme: nosotros}, {surface: nos, lexeme: nos}, {surface: bañábamos, lexemes: [
             {lexeme: bañarse, base: true}, {lexeme: impf}, {lexeme: 1pl}]}, {surface: está, lexemes: [{lexeme: estar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: cerca, lexeme: cerca}]
       reverse: |-
-        La playa en la cual nosotros nos bañábamos está cerca
+        La playa en la cual (nosotros|nosotras) nos bañábamos está cerca
         La playa en la cual nos bañábamos está cerca
   translations:
     en: The beach (where|in which|that) we used to swim is (near|close).
@@ -538,7 +538,7 @@ sentences:
       tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: caminamos, lexemes: [{lexeme: caminar, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: hasta, lexeme: hasta}, {surface: la, lexemes: [
             {lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: playa, lexemes: [{lexeme: playa, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Nosotros caminamos hasta la playa
+        (Nosotros|Nosotras) caminamos hasta la playa
         caminamos hasta la playa
   translations:
     en: We walk (to|as far as|all the way to) the beach.
@@ -604,7 +604,7 @@ sentences:
       tokens: [{surface: Ellos, lexeme: ellos}, {surface: van, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: a, lexeme: a}, {surface: la, lexemes: [{lexeme: el, base: true},
             {lexeme: fem}, {lexeme: sg}]}, {surface: plaza, lexemes: [{lexeme: plaza, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Ellos van a la plaza
+        (Ellos|Ellas) van a la plaza
         van a la plaza
   translations:
     en: They('re going| are going| go) to the square.
@@ -636,7 +636,7 @@ sentences:
       tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: esperamos, lexemes: [{lexeme: esperar, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: desde, lexeme: desde}, {surface: temprano,
           lexeme: temprano}]
       reverse: |-
-        Nosotros esperamos desde temprano
+        (Nosotros|Nosotras) esperamos desde temprano
         esperamos desde temprano
   translations:
     en: We('ve been waiting| have been waiting) since early.

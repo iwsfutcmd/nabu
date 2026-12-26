@@ -163,7 +163,7 @@ sentences:
       text: Nosotros no podemos comer aquí.
       tokens: [{surface: Nosotros, lexeme: nosotros, feats: {Number: Plur}}, {surface: 'no', lexeme: 'no'}, {surface: podemos, lexemes: [{lexeme: poder, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: comer,
           lexemes: [{lexeme: comer, base: true}, {lexeme: inf}]}, {surface: aquí, lexeme: aquí}]
-      reverse: '[Nosotros] no podemos comer aquí'
+      reverse: '[(Nosotros|Nosotras)] no podemos comer aquí'
   translations:
     en: |-
       We can't eat here.
@@ -283,7 +283,7 @@ sentences:
       text: Nosotros debemos hablar español.
       tokens: [{surface: Nosotros, lexeme: nosotros, feats: {Number: Plur}}, {surface: debemos, lexemes: [{lexeme: deber, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: hablar, lexemes: [{lexeme: hablar,
               base: true}, {lexeme: inf}]}, {surface: español, lexemes: [{lexeme: español, base: true}, {lexeme: sg}]}]
-      reverse: '[Nosotros] debemos hablar español'
+      reverse: '[(Nosotros|Nosotras)] debemos hablar español'
   translations:
     en: |-
       We should speak Spanish.
@@ -587,7 +587,7 @@ sentences:
       tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: podemos, lexemes: [{lexeme: poder, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: comer, lexemes: [{lexeme: comer, base: true}, {
               lexeme: inf}]}, {surface: aquí, lexeme: aquí}]
       reverse: |-
-        Nosotros podemos comer aquí
+        (Nosotros|Nosotras) podemos comer aquí
         podemos comer aquí
   translations:
     en: We can eat here.
@@ -603,7 +603,7 @@ sentences:
       tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: queremos, lexemes: [{lexeme: querer, surface: quer, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: emos}]}, {surface: comer, lexemes: [
             {lexeme: comer, base: true}, {lexeme: inf}]}]
       reverse: |-
-        Nosotros queremos comer
+        (Nosotros|Nosotras) queremos comer
         queremos comer
   translations:
     en: We want to eat.
@@ -635,7 +635,7 @@ sentences:
       tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: sabemos, lexemes: [{lexeme: saber, surface: sab, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: emos}]}, {surface: hablar, lexemes: [
             {lexeme: hablar, base: true}, {lexeme: inf}]}, {surface: español, lexemes: [{lexeme: español, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Nosotros sabemos hablar español
+        (Nosotros|Nosotras) sabemos hablar español
         sabemos hablar español
   translations:
     en: We (know how to|can) speak Spanish.
@@ -650,7 +650,7 @@ sentences:
       text: Nosotros tampoco vamos.
       tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: tampoco, lexeme: tampoco}, {surface: vamos, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 1pl}]}]
       reverse: |-
-        Nosotros tampoco vamos
+        (Nosotros|Nosotras) tampoco vamos
         tampoco vamos
   translations:
     en: We('re not going| are not going| aren't going| don't go) either.

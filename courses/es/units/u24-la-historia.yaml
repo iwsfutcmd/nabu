@@ -139,7 +139,7 @@ sentences:
       reverse: |-
         Después de un día en el mar llegaron a Cayo Hueso
         Llegaron a Cayo Hueso después de un día en el mar
-        Después de un día en el mar, ellos llegaron a Cayo Hueso
+        Después de un día en el mar, (ellos|ellas) llegaron a Cayo Hueso
   translations:
     en: |-
       After a day at sea, they (arrived in|got to|reached|made it to|landed in) Key West.
@@ -249,7 +249,9 @@ sentences:
     es-Latn/standard:
       text: Ellos fueron balseros, como miles de cubanos ese verano.
       tokens: [{surface: Ellos, lexeme: ellos, feats: {Number: Plur}}, {surface: fueron, lexemes: [{lexeme: ser, base: true, n: 2}, {lexeme: pret}, {lexeme: 3pl}]}, {surface: balseros, lexemes: [{lexeme: balsero, base: true, n: 3, head: 2, rel: xcomp}, {lexeme: pl}]}, {surface: como, lexeme: como.like}, {surface: miles, lexemes: [{lexeme: mil, base: true}, {lexeme: pl}]}, {surface: de, lexeme: de, n: 6, head: 9, rel: case}, {surface: cubanos, lexemes: [{lexeme: cubano, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: ese, lexemes: [{lexeme: ese, base: true, n: 8, head: 9, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: verano, lexemes: [{lexeme: verano, base: true, n: 9}, {lexeme: sg}]}]
-      reverse: '[Ellos] fueron balseros como miles de cubanos ese verano'
+      reverse: |-
+        [Ellos] fueron balseros como miles de cubanos ese verano
+        [Ellas] fueron balseras como miles de cubanos ese verano
   translations:
     en: They were (rafters|balseros), like thousands of Cubans that summer.
 - id: s.u24.22
@@ -270,7 +272,7 @@ sentences:
       reverse: |-
         Cuando llegaron a Miami [ya] habían pasado mucho tiempo en Guantánamo
         [Ya] habían pasado mucho tiempo en Guantánamo cuando llegaron a Miami
-        Cuando ellos llegaron a Miami, habían pasado mucho tiempo en Guantánamo
+        Cuando (ellos|ellas) llegaron a Miami, habían pasado mucho tiempo en Guantánamo
   translations:
     en: |-
       When they (arrived in|got to|reached|made it to) Miami, they had (spent|been) a long time (in|at) Guantánamo.
@@ -295,7 +297,7 @@ sentences:
       tokens: [{surface: Primero, lexemes: [{lexeme: primero, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: vivieron, lexemes: [{lexeme: vivir, base: true}, {lexeme: pret}, {lexeme: 3pl}]}, {surface: en, lexeme: en, n: 3, head: 5, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Pequeña, lexemes: [{lexeme: pequeña-habana, base: true, n: 5}, {lexeme: fem}, {lexeme: sg}]}, {surface: Habana, lexeme: pequeña-habana}, {surface: cerca, lexeme: cerca}, {surface: de, lexeme: de, n: 8, head: 10, rel: case}, {surface: la, lexemes: [{lexeme: el, base: true, n: 9, head: 10, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: Calle, lexemes: [{lexeme: calle-ocho, base: true, n: 10}, {lexeme: sg}]}, {surface: Ocho, lexeme: calle-ocho}]
       reverse: |-
         (Primero|Al principio) vivieron en la Pequeña Habana cerca de [la] Calle Ocho
-        Primero ellos vivieron en la Pequeña Habana, cerca de la Calle Ocho
+        Primero (ellos|ellas) vivieron en la Pequeña Habana, cerca de la Calle Ocho
   translations:
     en: (At first|First), they lived in Little Havana, (near|close to) Calle Ocho.
 - id: s.u24.26
@@ -314,8 +316,8 @@ sentences:
       text: Cuando Mami nació, todavía no tenían los papeles.
       tokens: [{surface: Cuando, lexeme: cuando}, {surface: Mami, lexemes: [{lexeme: mami, base: true}, {lexeme: sg}]}, {surface: nació, lexemes: [{lexeme: nacer, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: todavía, lexeme: todavía}, {surface: 'no', lexeme: 'no'}, {surface: tenían, lexemes: [{lexeme: tener, base: true}, {lexeme: impf}, {lexeme: 3pl}]}, {surface: los, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: papeles, lexemes: [{lexeme: papel, base: true, n: 8}, {lexeme: pl}]}]
       reverse: |-
-        Cuando (Mami|mamá|mi mamá|mi mami) nació [ellos] todavía no tenían [los] papeles
-        [Ellos] todavía no tenían [los] papeles cuando (Mami|mamá|mi mamá|mi mami) nació
+        Cuando (Mami|mamá|mi mamá|mi mami) nació [(ellos|ellas)] todavía no tenían [los] papeles
+        [(Ellos|Ellas)] todavía no tenían [los] papeles cuando (Mami|mamá|mi mamá|mi mami) nació
   translations:
     en: |-
       When (Mom|Mommy|Mum|my mom) was born, they still (didn't have|did not have) (their|the) (papers|documents).

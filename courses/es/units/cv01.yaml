@@ -289,7 +289,7 @@ sentences:
       tokens: [{surface: Ellos, lexeme: ellos, feats: {Number: Plur}}, {surface: viven, lexemes: [{lexeme: vivir, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: en, lexeme: en}, {surface: La, lexemes: [
             {lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: Habana, lexeme: habana}]
       reverse: |-
-        Ellos viven en La Habana
+        (Ellos|Ellas) viven en La Habana
         viven en La Habana
   translations:
     en: They live in Havana.
@@ -409,7 +409,7 @@ sentences:
       tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: ayudamos, lexemes: [{lexeme: ayudar, surface: ayud, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: amos}]}, {surface: a, lexeme: a},
         {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Nosotros ayudamos a mi abuela
+        (Nosotros|Nosotras) ayudamos a mi abuela
         ayudamos a mi abuela
   translations:
     en: We help my grandmother.
@@ -425,7 +425,7 @@ sentences:
       tokens: [{surface: Mañana, lexeme: mañana}, {surface: nosotros, lexeme: nosotros}, {surface: ayudaremos, lexemes: [{lexeme: ayudar, surface: ayudar, base: true}, {lexeme: fut}, {lexeme: 1pl, surface: emos}]},
         {surface: a, lexeme: a}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Mañana nosotros ayudaremos a mi abuela
+        Mañana (nosotros|nosotras) ayudaremos a mi abuela
         Mañana ayudaremos a mi abuela
   translations:
     en: We will help my grandmother tomorrow.
@@ -441,7 +441,7 @@ sentences:
       tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: ayudaríamos, lexemes: [{lexeme: ayudar, surface: ayudar, base: true}, {lexeme: cond}, {lexeme: 1pl, surface: íamos}]}, {surface: a, lexeme: a},
         {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Nosotros ayudaríamos a mi abuela
+        (Nosotros|Nosotras) ayudaríamos a mi abuela
         ayudaríamos a mi abuela
   translations:
     en: We would help my grandmother.
@@ -613,7 +613,7 @@ sentences:
       tokens: [{surface: Antes, lexeme: antes}, {surface: ellos, lexeme: ellos}, {surface: ayudaban, lexemes: [{lexeme: ayudar, surface: ayud, base: true}, {lexeme: impf}, {lexeme: 3pl, surface: aban}]},
         {surface: a, lexeme: a}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Antes ellos ayudaban a mi abuela
+        Antes (ellos|ellas) ayudaban a mi abuela
         Antes ayudaban a mi abuela
   translations:
     en: They used to help my grandmother.
@@ -629,7 +629,7 @@ sentences:
       tokens: [{surface: Ellos, lexeme: ellos}, {surface: ayudan, lexemes: [{lexeme: ayudar, surface: ayud, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: an}]}, {surface: a, lexeme: a}, {surface: mi,
           lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Ellos ayudan a mi abuela
+        (Ellos|Ellas) ayudan a mi abuela
         ayudan a mi abuela
   translations:
     en: They help my grandmother.
@@ -645,7 +645,7 @@ sentences:
       tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: ellos, lexeme: ellos}, {surface: ayuden, lexemes: [{lexeme: ayudar, surface: ayud, base: true}, {lexeme: subj}, {lexeme: 3pl, surface: en}]}, {
           surface: a, lexeme: a}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Ojalá ellos ayuden a mi abuela
+        Ojalá (ellos|ellas) ayuden a mi abuela
         Ojalá ayuden a mi abuela
   translations:
     en: I hope they help my grandmother.
@@ -786,7 +786,7 @@ sentences:
               base: true}, {lexeme: part, surface: ado}]}, {surface: a, lexeme: a}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela,
               base: true}, {lexeme: sg}]}]
       reverse: |-
-        Nosotros hemos ayudado a mi abuela
+        (Nosotros|Nosotras) hemos ayudado a mi abuela
         hemos ayudado a mi abuela
   translations:
     en: We have helped my grandmother.
@@ -832,7 +832,7 @@ sentences:
       tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: comemos, lexemes: [{lexeme: comer, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: con, lexeme: con}, {surface: mi, lexemes: [{lexeme: mi,
               base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: tío, lexemes: [{lexeme: tío, base: true}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: |-
-        Nosotros comemos con mi tío
+        (Nosotros|Nosotras) comemos con mi tío
         comemos con mi tío
   translations:
     en: We('re eating| are eating| eat) with my uncle.
@@ -1086,7 +1086,7 @@ sentences:
       text: Ellos son de Cienfuegos.
       tokens: [{surface: Ellos, lexeme: ellos}, {surface: son, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: de, lexeme: de}, {surface: Cienfuegos, lexeme: cienfuegos}]
       reverse: |-
-        Ellos son de Cienfuegos
+        (Ellos|Ellas) son de Cienfuegos
         son de Cienfuegos
   translations:
     en: They('re| are) from Cienfuegos.

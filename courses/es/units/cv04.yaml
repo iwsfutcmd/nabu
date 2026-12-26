@@ -154,7 +154,7 @@ sentences:
       text: Nosotros esperamos la guagua.
       tokens: [{surface: Nosotros, lexeme: nosotros, feats: {Number: Plur}}, {surface: esperamos, lexemes: [{lexeme: esperar, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: la, lexemes: [{lexeme: el,
               base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: guagua, lexemes: [{lexeme: guagua, base: true}, {lexeme: sg}]}]
-      reverse: '[Nosotros] esperamos la guagua'
+      reverse: '[(Nosotros|Nosotras)] esperamos la guagua'
   translations:
     en: |-
       We wait for the bus.
@@ -353,7 +353,7 @@ sentences:
       tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: nosotros, lexeme: nosotros}, {surface: cojamos, lexemes: [{lexeme: coger, surface: coj, base: true}, {lexeme: subj}, {lexeme: 1pl, surface: amos}]},
         {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: guagua, lexemes: [{lexeme: guagua, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Ojalá nosotros cojamos la guagua
+        Ojalá (nosotros|nosotras) cojamos la guagua
         Ojalá cojamos la guagua
   translations:
     en: I hope we catch the bus.
@@ -369,7 +369,7 @@ sentences:
       tokens: [{surface: Mañana, lexeme: mañana}, {surface: nosotros, lexeme: nosotros}, {surface: caminaremos, lexemes: [{lexeme: caminar, surface: caminar, base: true}, {lexeme: fut}, {lexeme: 1pl, surface: emos}]},
         {surface: a, lexeme: a}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: escuela, lexemes: [{lexeme: escuela, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Mañana nosotros caminaremos a la escuela
+        Mañana (nosotros|nosotras) caminaremos a la escuela
         Mañana caminaremos a la escuela
   translations:
     en: We will walk to school tomorrow.
@@ -385,7 +385,7 @@ sentences:
       tokens: [{surface: Ayer, lexeme: ayer}, {surface: nosotros, lexeme: nosotros}, {surface: cogimos, lexemes: [{lexeme: coger, base: true}, {lexeme: pret}, {lexeme: 1pl}]}, {surface: la, lexemes: [{
               lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: guagua, lexemes: [{lexeme: guagua, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Ayer nosotros cogimos la guagua
+        Ayer (nosotros|nosotras) cogimos la guagua
         Ayer cogimos la guagua
   translations:
     en: We caught the bus yesterday.
@@ -401,7 +401,7 @@ sentences:
       tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: caminaríamos, lexemes: [{lexeme: caminar, surface: caminar, base: true}, {lexeme: cond}, {lexeme: 1pl, surface: íamos}]}, {surface: a, lexeme: a},
         {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: escuela, lexemes: [{lexeme: escuela, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Nosotros caminaríamos a la escuela
+        (Nosotros|Nosotras) caminaríamos a la escuela
         caminaríamos a la escuela
   translations:
     en: We would walk to school.
@@ -564,7 +564,7 @@ sentences:
       tokens: [{surface: Antes, lexeme: antes}, {surface: ellos, lexeme: ellos}, {surface: caminaban, lexemes: [{lexeme: caminar, surface: camin, base: true}, {lexeme: impf}, {lexeme: 3pl, surface: aban}]},
         {surface: a, lexeme: a}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: escuela, lexemes: [{lexeme: escuela, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Antes ellos caminaban a la escuela
+        Antes (ellos|ellas) caminaban a la escuela
         Antes caminaban a la escuela
   translations:
     en: They used to walk to school.
@@ -580,7 +580,7 @@ sentences:
       tokens: [{surface: Ayer, lexeme: ayer}, {surface: ellos, lexeme: ellos}, {surface: caminaron, lexemes: [{lexeme: caminar, surface: camin, base: true}, {lexeme: pret}, {lexeme: 3pl, surface: aron}]},
         {surface: a, lexeme: a}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: escuela, lexemes: [{lexeme: escuela, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Ayer ellos caminaron a la escuela
+        Ayer (ellos|ellas) caminaron a la escuela
         Ayer caminaron a la escuela
   translations:
     en: They walked to school yesterday.
@@ -596,7 +596,7 @@ sentences:
       tokens: [{surface: Ellos, lexeme: ellos}, {surface: caminan, lexemes: [{lexeme: caminar, surface: camin, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: an}]}, {surface: a, lexeme: a}, {surface: la,
           lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: escuela, lexemes: [{lexeme: escuela, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Ellos caminan a la escuela
+        (Ellos|Ellas) caminan a la escuela
         caminan a la escuela
   translations:
     en: They walk to school.
@@ -612,7 +612,7 @@ sentences:
       tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: ellos, lexeme: ellos}, {surface: caminen, lexemes: [{lexeme: caminar, surface: camin, base: true}, {lexeme: subj}, {lexeme: 3pl, surface: en}]},
         {surface: a, lexeme: a}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: escuela, lexemes: [{lexeme: escuela, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Ojalá ellos caminen a la escuela
+        Ojalá (ellos|ellas) caminen a la escuela
         Ojalá caminen a la escuela
   translations:
     en: I hope they walk to school.
@@ -628,7 +628,7 @@ sentences:
       tokens: [{surface: Ayer, lexeme: ayer}, {surface: ellos, lexeme: ellos}, {surface: cogieron, lexemes: [{lexeme: coger, surface: cog, base: true}, {lexeme: pret}, {lexeme: 3pl, surface: ieron}]}, {
           surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: guagua, lexemes: [{lexeme: guagua, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Ayer ellos cogieron la guagua
+        Ayer (ellos|ellas) cogieron la guagua
         Ayer cogieron la guagua
   translations:
     en: They caught the bus yesterday.
@@ -801,7 +801,7 @@ sentences:
               base: true}, {lexeme: part, surface: ado}]}, {surface: a, lexeme: a}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: escuela, lexemes: [{lexeme: escuela,
               base: true}, {lexeme: sg}]}]
       reverse: |-
-        Nosotros hemos caminado a la escuela
+        (Nosotros|Nosotras) hemos caminado a la escuela
         hemos caminado a la escuela
   translations:
     en: We have walked to school.
@@ -845,7 +845,7 @@ sentences:
       tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: vamos, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: a, lexeme: a}, {surface: la, lexemes: [{lexeme: el,
               base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: plaza, lexemes: [{lexeme: plaza, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Nosotros vamos a la plaza
+        (Nosotros|Nosotras) vamos a la plaza
         vamos a la plaza
   translations:
     en: (We're going|We go) to the square.
@@ -1015,7 +1015,7 @@ sentences:
       tokens: [{surface: Ellos, lexeme: ellos}, {surface: trabajan, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: en, lexeme: en}, {surface: la, lexemes: [{lexeme: el,
               base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: bodega, lexemes: [{lexeme: bodega, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Ellos trabajan en la bodega
+        (Ellos|Ellas) trabajan en la bodega
         trabajan en la bodega
   translations:
     en: They work (in|at) the bodega.
@@ -1062,7 +1062,7 @@ sentences:
       tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: caminamos, lexemes: [{lexeme: caminar, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: hacia, lexeme: hacia}, {surface: la, lexemes: [
             {lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: plaza, lexemes: [{lexeme: plaza, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Nosotros caminamos hacia la plaza
+        (Nosotros|Nosotras) caminamos hacia la plaza
         caminamos hacia la plaza
   translations:
     en: We('re walking| are walking| walk) (toward|towards) the square.
@@ -1094,7 +1094,7 @@ sentences:
       tokens: [{surface: Ellos, lexeme: ellos}, {surface: van, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: a, lexeme: a}, {surface: la, lexemes: [{lexeme: el, base: true},
             {lexeme: fem}, {lexeme: sg}]}, {surface: escuela, lexemes: [{lexeme: escuela, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Ellos van a la escuela
+        (Ellos|Ellas) van a la escuela
         van a la escuela
   translations:
     en: They('re going| are going| go) to school.
@@ -1126,7 +1126,7 @@ sentences:
               base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: mismo, lexemes: [{lexeme: mismo, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: barrio, lexemes: [{lexeme: barrio, base: true},
             {lexeme: sg}]}]
       reverse: |-
-        Nosotros vivimos en el mismo barrio
+        (Nosotros|Nosotras) vivimos en el mismo barrio
         vivimos en el mismo barrio
   translations:
     en: We live in the same neighborhood.
@@ -1175,7 +1175,7 @@ sentences:
             {lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: guagua, lexemes: [{lexeme: guagua, base: true}, {lexeme: sg}]}, {surface: 'no', lexeme: 'no'}, {surface: llega, lexemes: [
             {lexeme: llegar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
       reverse: |-
-        Nosotros caminamos porque la guagua no llega
+        (Nosotros|Nosotras) caminamos porque la guagua no llega
         caminamos porque la guagua no llega
   translations:
     en: We('re walking| are walking| walk) because the bus (isn't coming|is not coming|doesn't come|does not come).
@@ -1206,7 +1206,7 @@ sentences:
           lexeme: quien}, {surface: nosotros, lexeme: nosotros}, {surface: hablamos, lexemes: [{lexeme: hablar, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: es, lexemes: [{lexeme: ser, base: true},
             {lexeme: pres}, {lexeme: 3sg}]}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: vecina, lexemes: [{lexeme: vecino, base: true}, {lexeme: fem}, {lexeme: sg}]}]
       reverse: |-
-        La señora con quien nosotros hablamos es mi vecina
+        La señora con quien (nosotros|nosotras) hablamos es mi vecina
         La señora con quien hablamos es mi vecina
   translations:
     en: The (woman|lady) we('re talking| are talking| talk) (to|with) is my neighbor.
@@ -1286,7 +1286,7 @@ sentences:
       text: Nosotros somos de Hialeah.
       tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: somos, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: de, lexeme: de}, {surface: Hialeah, lexeme: hialeah}]
       reverse: |-
-        Nosotros somos de Hialeah
+        (Nosotros|Nosotras) somos de Hialeah
         somos de Hialeah
   translations:
     en: We('re| are) from Hialeah.

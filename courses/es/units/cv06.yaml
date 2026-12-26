@@ -204,7 +204,7 @@ sentences:
       text: Nosotros buscamos un regalo para ella.
       tokens: [{surface: Nosotros, lexeme: nosotros, feats: {Number: Plur}}, {surface: buscamos, lexemes: [{lexeme: buscar, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: un, lexemes: [{lexeme: un,
               base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: regalo, lexemes: [{lexeme: regalo, base: true}, {lexeme: sg}]}, {surface: para, lexeme: para}, {surface: ella, lexeme: ella}]
-      reverse: '[Nosotros] buscamos un regalo para ella'
+      reverse: '[(Nosotros|Nosotras)] buscamos un regalo para ella'
   translations:
     en: |-
       We're looking for a present for her.
@@ -619,7 +619,7 @@ sentences:
       tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: le, lexeme: le}, {surface: compramos, lexemes: [{lexeme: comprar, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: un, lexemes: [{
               lexeme: un, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: regalo, lexemes: [{lexeme: regalo, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Nosotros le compramos un regalo
+        (Nosotros|Nosotras) le compramos un regalo
         le compramos un regalo
   translations:
     en: We('re buying| are buying| buy) (him|her) a (present|gift).
@@ -634,7 +634,7 @@ sentences:
       text: Nosotros pagamos menos.
       tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: pagamos, lexemes: [{lexeme: pagar, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: menos, lexeme: menos}]
       reverse: |-
-        Nosotros pagamos menos
+        (Nosotros|Nosotras) pagamos menos
         pagamos menos
   translations:
     en: We pay less.
@@ -706,7 +706,7 @@ sentences:
       tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: necesitamos, lexemes: [{lexeme: necesitar, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: uno, lexemes: [{lexeme: uno, base: true},
             {lexeme: masc}, {lexeme: sg}]}]
       reverse: |-
-        Nosotros necesitamos uno
+        (Nosotros|Nosotras) necesitamos uno
         necesitamos uno
   translations:
     en: We need one.

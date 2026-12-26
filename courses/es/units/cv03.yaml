@@ -449,7 +449,7 @@ sentences:
       tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: cocinamos, lexemes: [{lexeme: cocinar, surface: cocin, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: amos}]}, {surface: el, lexemes: [
             {lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Nosotros cocinamos el arroz
+        (Nosotros|Nosotras) cocinamos el arroz
         cocinamos el arroz
   translations:
     en: We cook the rice.
@@ -465,7 +465,7 @@ sentences:
       tokens: [{surface: Mañana, lexeme: mañana}, {surface: nosotros, lexeme: nosotros}, {surface: cocinaremos, lexemes: [{lexeme: cocinar, surface: cocinar, base: true}, {lexeme: fut}, {lexeme: 1pl, surface: emos}]},
         {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Mañana nosotros cocinaremos el arroz
+        Mañana (nosotros|nosotras) cocinaremos el arroz
         Mañana cocinaremos el arroz
   translations:
     en: We will cook the rice tomorrow.
@@ -481,7 +481,7 @@ sentences:
       tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: cocinaríamos, lexemes: [{lexeme: cocinar, surface: cocinar, base: true}, {lexeme: cond}, {lexeme: 1pl, surface: íamos}]}, {surface: el, lexemes: [
             {lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Nosotros cocinaríamos el arroz
+        (Nosotros|Nosotras) cocinaríamos el arroz
         cocinaríamos el arroz
   translations:
     en: We would cook the rice.
@@ -641,7 +641,7 @@ sentences:
       tokens: [{surface: Antes, lexeme: antes}, {surface: ellos, lexeme: ellos}, {surface: cocinaban, lexemes: [{lexeme: cocinar, surface: cocin, base: true}, {lexeme: impf}, {lexeme: 3pl, surface: aban}]},
         {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Antes ellos cocinaban el arroz
+        Antes (ellos|ellas) cocinaban el arroz
         Antes cocinaban el arroz
   translations:
     en: They used to cook the rice.
@@ -657,7 +657,7 @@ sentences:
       tokens: [{surface: Ayer, lexeme: ayer}, {surface: ellos, lexeme: ellos}, {surface: cocinaron, lexemes: [{lexeme: cocinar, surface: cocin, base: true}, {lexeme: pret}, {lexeme: 3pl, surface: aron}]},
         {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Ayer ellos cocinaron el arroz
+        Ayer (ellos|ellas) cocinaron el arroz
         Ayer cocinaron el arroz
   translations:
     en: They cooked the rice yesterday.
@@ -673,7 +673,7 @@ sentences:
       tokens: [{surface: Ellos, lexeme: ellos}, {surface: cocinan, lexemes: [{lexeme: cocinar, surface: cocin, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: an}]}, {surface: el, lexemes: [{lexeme: el,
               base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Ellos cocinan el arroz
+        (Ellos|Ellas) cocinan el arroz
         cocinan el arroz
   translations:
     en: They cook the rice.
@@ -689,7 +689,7 @@ sentences:
       tokens: [{surface: Ojalá, lexeme: ojalá}, {surface: ellos, lexeme: ellos}, {surface: cocinen, lexemes: [{lexeme: cocinar, surface: cocin, base: true}, {lexeme: subj}, {lexeme: 3pl, surface: en}]},
         {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Ojalá ellos cocinen el arroz
+        Ojalá (ellos|ellas) cocinen el arroz
         Ojalá cocinen el arroz
   translations:
     en: I hope they cook the rice.
@@ -705,7 +705,7 @@ sentences:
       tokens: [{surface: Ayer, lexeme: ayer}, {surface: ellos, lexeme: ellos}, {surface: comieron, lexemes: [{lexeme: comer, base: true}, {lexeme: pret}, {lexeme: 3pl}]}, {surface: arroz, lexemes: [{lexeme: arroz,
               base: true}, {lexeme: sg}]}]
       reverse: |-
-        Ayer ellos comieron arroz
+        Ayer (ellos|ellas) comieron arroz
         Ayer comieron arroz
   translations:
     en: They ate rice yesterday.
@@ -1066,7 +1066,7 @@ sentences:
       tokens: [{surface: Hoy, lexeme: hoy}, {surface: nosotros, lexeme: nosotros}, {surface: comemos, lexemes: [{lexeme: comer, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: pollo, lexemes: [
             {lexeme: pollo, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Hoy nosotros comemos pollo
+        Hoy (nosotros|nosotras) comemos pollo
         Hoy comemos pollo
   translations:
     en: Today we('re eating| are eating| eat) chicken.
@@ -1145,7 +1145,7 @@ sentences:
       tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: 'no', lexeme: 'no'}, {surface: comemos, lexemes: [{lexeme: comer, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: arroz, lexemes: [
             {lexeme: arroz, base: true}, {lexeme: sg}]}, {surface: ni, lexeme: ni}, {surface: pollo, lexemes: [{lexeme: pollo, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Nosotros no comemos arroz ni pollo
+        (Nosotros|Nosotras) no comemos arroz ni pollo
         no comemos arroz ni pollo
   translations:
     en: We (don't|do not) eat rice or chicken.
@@ -1177,7 +1177,7 @@ sentences:
       tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: nunca, lexeme: nunca}, {surface: comemos, lexemes: [{lexeme: comer, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: pollo, lexemes: [
             {lexeme: pollo, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Nosotros nunca comemos pollo
+        (Nosotros|Nosotras) nunca comemos pollo
         nunca comemos pollo
   translations:
     en: We never eat chicken.
@@ -1258,7 +1258,7 @@ sentences:
       tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: comemos, lexemes: [{lexeme: comer, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: pollo, lexemes: [{lexeme: pollo, base: true}, {
               lexeme: sg}]}, {surface: sin, lexeme: sin}, {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Nosotros comemos pollo sin arroz
+        (Nosotros|Nosotras) comemos pollo sin arroz
         comemos pollo sin arroz
   translations:
     en: We eat chicken without rice.
@@ -1354,7 +1354,7 @@ sentences:
       tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: comemos, lexemes: [{lexeme: comer, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {
               lexeme: sg}]}, {surface: y, lexeme: y}, {surface: pollo, lexemes: [{lexeme: pollo, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Nosotros comemos arroz y pollo
+        (Nosotros|Nosotras) comemos arroz y pollo
         comemos arroz y pollo
   translations:
     en: We eat rice and chicken.

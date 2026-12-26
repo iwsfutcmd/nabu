@@ -430,7 +430,7 @@ sentences:
       text: Nosotros estamos bien.
       tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: estamos, lexemes: [{lexeme: estar, surface: est, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: amos}]}, {surface: bien, lexeme: bien}]
       reverse: |-
-        Nosotros estamos bien
+        (Nosotros|Nosotras) estamos bien
         estamos bien
   translations:
     en: We('re| are) (fine|well|good).
@@ -569,7 +569,7 @@ sentences:
       text: Qué comen ellos?
       tokens: [{surface: Qué, lexeme: qué}, {surface: comen, lexemes: [{lexeme: comer, surface: com, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: en}]}, {surface: ellos, lexeme: ellos}]
       reverse: |-
-        Qué comen ellos
+        Qué comen (ellos|ellas)
         Qué comen
   translations:
     en: What are they eating?

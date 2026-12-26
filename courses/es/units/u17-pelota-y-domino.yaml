@@ -57,7 +57,7 @@ sentences:
     es-Latn/standard:
       text: Nosotros hemos jugado muchas veces con sus amigos.
       tokens: [{surface: Nosotros, lexeme: nosotros, feats: {Number: Plur}}, {surface: hemos, lexemes: [{lexeme: haber, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: jugado, lexemes: [{lexeme: jugar, base: true}, {lexeme: part}]}, {surface: muchas, lexemes: [{lexeme: mucho, base: true}, {lexeme: fem}, {lexeme: pl}]}, {surface: veces, lexemes: [{lexeme: vez, base: true}, {lexeme: pl}]}, {surface: con, lexeme: con, n: 6, head: 8, rel: case}, {surface: sus, lexemes: [{lexeme: su, base: true, n: 7, head: 8, rel: det}, {lexeme: masc}, {lexeme: pl}]}, {surface: amigos, lexemes: [{lexeme: amigo, base: true, n: 8}, {lexeme: pl}]}]
-      reverse: '[Nosotros] hemos jugado (muchas veces con sus amigos|con sus amigos muchas veces)'
+      reverse: '[(Nosotros|Nosotras)] hemos jugado (muchas veces con sus amigos|con sus amigos muchas veces)'
   translations:
     en: |-
       (We've|We have) played with (his|her|their|your) friends (many times|lots of times|a lot).
@@ -146,8 +146,8 @@ sentences:
       text: Abuelo Pepe nunca ha perdido con nosotros.
       tokens: [{surface: Abuelo, lexemes: [{lexeme: abuelo, base: true}, {lexeme: sg}]}, {surface: Pepe, lexeme: pepe}, {surface: nunca, lexeme: nunca}, {surface: ha, lexemes: [{lexeme: haber, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: perdido, lexemes: [{lexeme: perder, base: true}, {lexeme: part}]}, {surface: con, lexeme: con, n: 6, head: 7, rel: case}, {surface: nosotros, lexeme: nosotros, feats: {Number: Plur}, n: 7}]
       reverse: |-
-        (Abuelo|Mi abuelo|El abuelo) Pepe nunca ha perdido (con|contra) nosotros
-        (Abuelo|Mi abuelo|El abuelo) Pepe no ha perdido nunca (con|contra) nosotros
+        (Abuelo|Mi abuelo|El abuelo) Pepe nunca ha perdido (con|contra) (nosotros|nosotras)
+        (Abuelo|Mi abuelo|El abuelo) Pepe no ha perdido nunca (con|contra) (nosotros|nosotras)
   translations:
     en: (Grandpa|Abuelo|Grandfather|My grandpa|My grandfather) Pepe has never lost (to|against) us.
 - id: s.u17.12
@@ -349,8 +349,8 @@ sentences:
       text: Hoy Yasiel es mi pareja y vamos a ganar.
       tokens: [{surface: Hoy, lexeme: hoy}, {surface: Yasiel, lexeme: yasiel}, {surface: es, lexemes: [{lexeme: ser, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: mi, lexemes: [{lexeme: mi, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: pareja, lexemes: [{lexeme: pareja, base: true, n: 5}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: vamos, lexemes: [{lexeme: ir, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: a, lexeme: a}, {surface: ganar, lexemes: [{lexeme: ganar, base: true}, {lexeme: inf}]}]
       reverse: |-
-        Hoy Yasiel es mi pareja y [nosotros] vamos a ganar
-        Yasiel es mi pareja hoy y [nosotros] vamos a ganar
+        Hoy Yasiel es mi pareja y [(nosotros|nosotras)] vamos a ganar
+        Yasiel es mi pareja hoy y [(nosotros|nosotras)] vamos a ganar
         Hoy Yasiel es mi pareja y ganaremos
   translations:
     en: |-
@@ -405,7 +405,7 @@ sentences:
     es-Latn/standard:
       text: ¡Tranque! Ya no podemos jugar.
       tokens: [{surface: Tranque, lexemes: [{lexeme: tranque, base: true}, {lexeme: sg}]}, {surface: Ya, lexeme: ya}, {surface: 'no', lexeme: 'no'}, {surface: podemos, lexemes: [{lexeme: poder, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: jugar, lexemes: [{lexeme: jugar, base: true}, {lexeme: inf}]}]
-      reverse: Tranque ([nosotros] ya no podemos jugar [más]|[nosotros] no podemos jugar más)
+      reverse: Tranque ([(nosotros|nosotras)] ya no podemos jugar [más]|[(nosotros|nosotras)] no podemos jugar más)
   translations:
     en: (Blocked|Block|Locked|The game's blocked|The game is blocked)! We (can't|cannot) play (anymore|any more).
 - id: s.u17.34
@@ -414,7 +414,7 @@ sentences:
     es-Latn/standard:
       text: ¡Capicúa! ¡Hemos ganado, pareja!
       tokens: [{surface: Capicúa, lexemes: [{lexeme: capicúa, base: true}, {lexeme: sg}]}, {surface: Hemos, lexemes: [{lexeme: haber, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: ganado, lexemes: [{lexeme: ganar, base: true}, {lexeme: part}]}, {surface: pareja, lexemes: [{lexeme: pareja, base: true}, {lexeme: sg}]}]
-      reverse: Capicúa [nosotros] (hemos ganado|ganamos) pareja
+      reverse: Capicúa [(nosotros|nosotras)] (hemos ganado|ganamos) pareja
   translations:
     en: Capicúa! (We've won|We have won|We won), partner!
 - id: s.u17.35
@@ -423,7 +423,7 @@ sentences:
     es-Latn/standard:
       text: Hemos perdido, pero ha sido una tarde muy buena.
       tokens: [{surface: Hemos, lexemes: [{lexeme: haber, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: perdido, lexemes: [{lexeme: perder, base: true}, {lexeme: part}]}, {surface: pero, lexeme: pero}, {surface: ha, lexemes: [{lexeme: haber, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: sido, lexemes: [{lexeme: ser, base: true}, {lexeme: part}]}, {surface: una, lexemes: [{lexeme: un, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: tarde, lexeme: tarde}, {surface: muy, lexeme: muy}, {surface: buena, lexemes: [{lexeme: bueno, base: true}, {lexeme: fem}, {lexeme: sg}]}]
-      reverse: '[Nosotros] (hemos perdido|perdimos) pero (ha sido|fue) una tarde muy buena'
+      reverse: '[(Nosotros|Nosotras)] (hemos perdido|perdimos) pero (ha sido|fue) una tarde muy buena'
   translations:
     en: (We've lost|We have lost|We lost), but (it's been|it has been|it was) a (very good|really good|great) afternoon.
 - id: s.u17.36
@@ -461,7 +461,7 @@ sentences:
               base: true}, {lexeme: part, surface: ado}]}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: ventilador, lexemes: [{lexeme: ventilador, base: true},
             {lexeme: sg}]}]
       reverse: |-
-        Nosotros hemos arreglado el ventilador
+        (Nosotros|Nosotras) hemos arreglado el ventilador
         hemos arreglado el ventilador
   translations:
     en: We have fixed the fan.
@@ -477,7 +477,7 @@ sentences:
       tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: hemos, lexemes: [{lexeme: haber, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: bebido, lexemes: [{lexeme: beber, surface: beb, base: true},
             {lexeme: part, surface: ido}]}, {surface: agua, lexemes: [{lexeme: agua, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Nosotros hemos bebido agua
+        (Nosotros|Nosotras) hemos bebido agua
         hemos bebido agua
   translations:
     en: We have drunk water.
@@ -493,7 +493,7 @@ sentences:
       tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: hemos, lexemes: [{lexeme: haber, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: cogido, lexemes: [{lexeme: coger, surface: cog, base: true},
             {lexeme: part, surface: ido}]}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: guagua, lexemes: [{lexeme: guagua, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Nosotros hemos cogido la guagua
+        (Nosotros|Nosotras) hemos cogido la guagua
         hemos cogido la guagua
   translations:
     en: We have caught the bus.
@@ -573,7 +573,7 @@ sentences:
         {surface: nosotros, lexeme: nosotros}, {surface: jugamos, lexemes: [{lexeme: jugar, surface: jug, base: true}, {lexeme: pres}, {lexeme: 1pl, surface: amos}]}, {surface: está, lexemes: [{lexeme: estar,
               base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: cerca, lexeme: cerca}]
       reverse: |-
-        El parque donde nosotros jugamos está cerca
+        El parque donde (nosotros|nosotras) jugamos está cerca
         El parque donde jugamos está cerca
   translations:
     en: The park where we play is (near|close|nearby).
@@ -654,7 +654,7 @@ sentences:
               base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: playa, lexemes: [{lexeme: playa, base: true}, {lexeme: sg}]}, {surface: o, lexeme: o}, {surface: a, lexeme: a}, {surface: el, lexemes: [
             {lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: parque, lexemes: [{lexeme: parque, base: true}, {lexeme: sg}]}]
       reverse: |-
-        Nosotros vamos a la playa o a el parque
+        (Nosotros|Nosotras) vamos a la playa o a el parque
         vamos a la playa o a el parque
   translations:
     en: We('re going| are going| go) to the beach or to the park.
