@@ -4,9 +4,10 @@ Open-source, script-first, Duolingo-style language-learning app.
 Architecture and roadmap: docs/gameplan.md (Phases 0–10, built; errata in docs/gameplan-errata.md). Next: docs/next-steps.md.
 §1 lists the decisions; any change to one needs an ADR in docs/adr/.
 
-**Per-course notes live in courses/<id>/CLAUDE.md** (packages/katantra/languages/<id>/CLAUDE.md
-imports the same file; Modern Standard Arabic's are in packages/katantra/languages/arb/CLAUDE.md). Read the course's file before touching its units, lexicon, profiles, audio,
-rules doc or generator, even when you only run `nabu` commands from pipeline/.
+**Per-course notes live in courses/<id>/CLAUDE.md**. Read the course's file before touching its units, its language
+(packages/katantra/languages/<lang>/), profiles, audio, rules doc or generator, even when you only run `nabu` commands from
+pipeline/ or edit in packages/katantra. No course uses Modern Standard Arabic (`arb`): it opens in the rules explorer from
+Home in debug mode, and its notes are languages/arb/notes/rules.md.
 
 ## Non-negotiables
 - Language data is never a bare string. Use `TaggedText` (a BCP 47 tag with script, plus tokens) and render it only through `<T>`.
@@ -17,16 +18,18 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
 - NFC at every boundary. NFKC only through a named orthography-profile step.
 - No toLowerCase()/toUpperCase() on language data without a locale. Prefer the profile's case folding.
 - packages/core is pure: no I/O, no Date.now(), no Math.random(). Inject the clock and a seeded RNG.
-- The grammar engine (realise, merge, phrases, spell, sound and reading projections) is Katantra's (ADR 0191):
-  packages/katantra/engine is a copy, never edited here. Change it in iwsfutcmd/katantra, then
-  `pnpm katantra update --from ../katantra`. Its vectors (realisation, merging, phrases, spelling, projections) are
-  packages/katantra/vectors/ (ADR 0194), run by `pnpm conformance` beside conformance/, which is the app's own.
-- What is known of a language is Katantra's (ADR 0192, 0193): its words, rules, gloss labels, vowel marks and orthographies are
-  packages/katantra/languages/ (**languages/** below), with how its rules were settled (languages/<lang>/notes/rules.md) and
-  their tables (phrases.md, ...); reading schemes, keyboards and character tables are beside it. Edit them there, in place; before the PR, with a checkout of
-  iwsfutcmd/katantra (`add_repo`): `pnpm katantra save --to ../katantra`, after a rule changed `npm run notes <lang>`, `npm test`, commit and push there (straight to
-  its main), then `pnpm katantra update --from ../katantra`. The lint package's test fails until the copy is a pushed
-  commit's. Nabu's own choices never go in those files: a lexeme's picture is in courses/images/lexemes/<lang>.yaml.
+- packages/katantra is a Git submodule (ADR 0195), iwsfutcmd/katantra: the grammar engine (realise, merge, phrases, spell, sound and
+  reading projections; ADR 0191) and what is known of a language (ADR 0192, 0193): words, rules, gloss labels, vowel marks and
+  orthographies in packages/katantra/languages/ (**languages/** below), with how its rules were settled
+  (languages/<lang>/notes/rules.md) and their tables (phrases.md, ...); reading schemes, keyboards and character tables beside
+  it; the grammar's vectors in packages/katantra/vectors/ (ADR 0194), run by `pnpm conformance` beside conformance/, the app's own.
+- Edit it in place: `git -C packages/katantra switch main && git -C packages/katantra pull` first (a fresh checkout is on no
+  branch); after a rule changed `npm run notes <lang>` there, then `npm test`, commit and push there, straight to its main. Then
+  `git add packages/katantra` here names the new commit. `pnpm precheck` and CI fail (.github/scripts/katantra-on-main.sh) while
+  it has uncommitted edits or a commit not on Katantra's main. In a cloud session `add_repo` iwsfutcmd/katantra to push. Its data
+  is CC BY 4.0. Nabu's own choices never go there: a lexeme's picture is in courses/images/lexemes/<lang>.yaml.
+- After a pull or a switch of branch: `git submodule update` (or once, `git config submodule.recurse true`). A new worktree or a
+  plain clone has an empty packages/katantra until `pnpm i` or `git submodule update --init`.
 - An orthography profile is two files (ADR 0193): languages/<lang>/orthographies/<id>.yaml says what is so (`spell`, sound,
   variants, marks, contrasts), profiles/<id>.yaml what Nabu does with it (policies, notes, typo model, fading, fonts, speech),
   naming the first's entries by id. Read a profile with `readProfile` (@nabu/core/read-profile) or `nabu.profiles`, never one
@@ -57,7 +60,7 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
 - pnpm test:visual:docker          # visual matrix in the pinned Playwright image (needs Docker)
 - pnpm test:visual:update          # same, rewriting baselines: review every changed PNG
 - pnpm storybook                   # toolbar: UI locale, pseudo-locale, target, dir, writing mode
-- pnpm katantra save|update|check  # packages/katantra: edits to a language → a Katantra checkout, and its commit → here (ADR 0192)
+- git submodule update --init      # packages/katantra at the commit this branch names (ADR 0195)
 - pnpm codegen                     # schemas/ and Katantra's → packages/schema (TS) + pipeline (Pydantic); CSS module types
 - pnpm cldr                        # regenerate packages/i18n/src/generated from the pinned CLDR packages
 - pnpm conformance                 # TS + Python harnesses over conformance/ and Katantra's vectors

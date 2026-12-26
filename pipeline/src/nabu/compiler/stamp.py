@@ -73,7 +73,6 @@ _SHARED_FILES = (
     "pnpm-lock.yaml",
     "packages/schema/package.json",
     "packages/core/package.json",
-    "packages/katantra/package.json",
     "packages/core-cli/package.json",
     "packages/i18n/package.json",
     "packages/katantra/languages/gloss-labels.yaml",

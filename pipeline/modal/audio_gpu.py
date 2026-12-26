@@ -128,7 +128,7 @@ def generate(course: str, check: bool = True, fresh: bool = False, align: bool =
     threading.Thread(target=heartbeat, daemon=True).start()
     try:
         sh("nvidia-smi; nproc; free -g | head -2; df -h /tmp | tail -1")
-        sh(f"git clone --depth 1 {REPO_URL} {REPO}")
+        sh(f"git clone --depth 1 --recurse-submodules --shallow-submodules {REPO_URL} {REPO}")
         commit = subprocess.run(
             ["git", "-C", str(REPO), "rev-parse", "HEAD"], capture_output=True, text=True
         ).stdout.strip()

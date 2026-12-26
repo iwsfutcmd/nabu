@@ -18,7 +18,7 @@ with Postgres. One `.env` file configures it.
 On a server with Docker, and a domain pointing at it (ports 80 and 443 open):
 
 ```sh
-git clone https://github.com/iwsfutcmd/nabu && cd nabu
+git clone --recurse-submodules https://github.com/iwsfutcmd/nabu && cd nabu
 cp deploy/.env.example deploy/.env      # set NABU_DOMAIN and POSTGRES_PASSWORD at least
 docker compose -f deploy/compose.yaml --env-file deploy/.env up -d --build
 deploy/smoke.sh https://your.domain     # optional: checks the instance end to end

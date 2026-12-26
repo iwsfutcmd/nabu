@@ -1,6 +1,8 @@
 packages:
   - apps/*
   - packages/*
+  # A submodule with a build of its own (ADR 0195): core links to it, and nothing of its is installed here.
+  - "!packages/katantra"
   - pipeline
 
 onlyBuiltDependencies:

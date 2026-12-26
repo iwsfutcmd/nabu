@@ -24,9 +24,18 @@ const base = baseArg >= 0 ? process.argv[baseArg + 1] : undefined;
 // Not on any remote: a merge from a pushed branch brings nothing of its own, so a stacked branch's push is only
 // its own commits. A merge commit's own resolution shows in its diff against its first parent.
 const unpushed = base === undefined ? git("log", "--name-only", "--format=", "--first-parent", "-m", "HEAD", "--not", "--remotes") : git("diff", "--name-only", `${base}...HEAD`);
+/** What differs in packages/katantra, a submodule, whose files git diff does not name (ADR 0195). */
+const inKatantra = (): string => {
+  const oldest = base === undefined ? git("rev-list", "--first-parent", "HEAD", "--not", "--remotes").split("\n").at(-1) : undefined;
+  const from = base !== undefined ? git("merge-base", base, "HEAD") : oldest === undefined || oldest === "" ? "HEAD" : `${oldest}^`;
+  const pin = /^160000 commit ([0-9a-f]+)/u.exec(git("ls-tree", from, "packages/katantra"))?.[1];
+  if (pin === undefined) return "";
+  const there = (...args: string[]): string[] => git("-C", "packages/katantra", ...args).split("\n").filter((f) => f !== "");
+  return [...there("diff", "--name-only", pin), ...there("ls-files", "--others", "--exclude-standard")].map((f) => `packages/katantra/${f}`).join("\n");
+};
 const changed = [
   ...new Set(
-    [unpushed, git("diff", "--name-only", "HEAD"), git("ls-files", "--others", "--exclude-standard")]
+    [unpushed, inKatantra(), git("diff", "--name-only", "HEAD"), git("ls-files", "--others", "--exclude-standard")]
       .flatMap((out) => out.split("\n"))
       .filter((f) => f !== ""),
   ),
@@ -113,6 +122,8 @@ const commandsOf = (check: Check): readonly (readonly [string, string, readonly 
       return [["conformance (TS and Python)", "pnpm", ["conformance"], ROOT]];
     case "codegen":
       return [["codegen is current", "sh", ["-c", "pnpm codegen && git diff --exit-code -- packages/schema pipeline/src/nabu/schema"], ROOT]];
+    case "katantra":
+      return [["packages/katantra is at a commit of Katantra's main", "bash", [".github/scripts/katantra-on-main.sh"], ROOT]];
     case "catalogs":
       return [["UI catalogs", "pnpm", ["check:catalogs"], ROOT]];
     case "lint-fixtures":

@@ -65,6 +65,11 @@ fi
 
 files=$(git diff --name-only "$from...${HEAD:?}") || everything
 [ -n "$files" ] || everything
+if grep -qx packages/katantra <<<"$files"; then
+  theirs=$("$(dirname "$0")/submodule-changes.sh" "$(git merge-base "$from" "$HEAD")" "$HEAD") || everything
+  files=$(printf '%s\n%s' "$files" "$theirs" | grep -vx packages/katantra)
+  [ -n "$files" ] || everything
+fi
 printf '%s\n' "$files"
 
 # true when some changed file is neither prose (Markdown outside prompts/) nor among the paths a job
@@ -78,12 +83,13 @@ needed() {
     END { print n ? "true" : "false" }' <<<"$files"
 }
 
+others='packages/katantra/(docs|numbers|python|spec|tests|tools|transforms|words|\\.github)'
 out code "$(needed '^/')"
 # The pipeline reads the course sources, profiles, schemas, lexicons, core through core-cli (with
 # @nabu/i18n), the font manifest and the built bundles: never the apps, the UI (but its fonts), the lint
-# rules or the deployment.
-out pipeline "$(needed '^(apps/(web|api|mobile)|packages/(ui|lint)|deploy|tests/e2e)/' '^packages/ui/src/fonts/')"
+# rules or the deployment. Of Katantra (packages/katantra), nothing that is not the grammar's.
+out pipeline "$(needed "^(apps/(web|api|mobile)|packages/(ui|lint)|deploy|tests/e2e|$others)/" '^packages/ui/src/fonts/')"
 # Core's tests read core, @nabu/schema, @nabu/i18n, the lint package's Vitest reporters and the built
 # bundles: never the apps, the UI or the deployment.
-out core "$(needed '^(apps/(web|api|mobile|references)|packages/ui|deploy|tests/e2e)/')"
+out core "$(needed "^(apps/(web|api|mobile|references)|packages/ui|deploy|tests/e2e|$others)/")"
 out covered_by ""

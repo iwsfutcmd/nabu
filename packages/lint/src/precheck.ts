@@ -26,6 +26,8 @@ export type Check =
   | { readonly kind: "goldens" }
   /** `pnpm conformance`: the TS and Python harnesses over conformance/ and Katantra's vectors, which pin every language's rules. */
   | { readonly kind: "conformance" }
+  /** packages/katantra is at a commit of Katantra's main, with no edit uncommitted (ADR 0195). */
+  | { readonly kind: "katantra" }
   /** `pnpm codegen` leaves packages/schema and the Pydantic models as committed. */
   | { readonly kind: "codegen" }
   /**
@@ -77,6 +79,7 @@ export const checksFor = (
   let conformance = false;
   let codegen = false;
   let catalogs = false;
+  let katantra = false;
   let lintFixtures = false;
   const eslint = new Set<string>();
   const ruff = new Set<string>();
@@ -88,6 +91,7 @@ export const checksFor = (
   for (const file of changed) {
     const course = /^courses\/([^/]+)\//u.exec(file)?.[1];
     if (course !== undefined && courses.some((c) => c.id === course)) touched.add(course);
+    if (/^packages\/katantra(?:$|\/)/u.test(file)) katantra = true;
     // gloss-labels.yaml and other shared files sit directly in languages/: every language's.
     if (/^packages\/katantra\/languages\/[^/]+$/u.test(file)) everyCourse = true;
     const lexicon = /^(?:packages\/katantra\/languages\/([^/]+)\/.+(?<!\.md)|courses\/images\/lexemes\/([^/]+)\.yaml)$/u.exec(file)?.slice(1).find((l) => l !== undefined);
@@ -122,6 +126,7 @@ export const checksFor = (
 
   const listed = everyCourse ? courses.map((c) => c.id) : [...touched];
   const checks: Check[] = [];
+  if (katantra) checks.push({ kind: "katantra" });
   if (listed.length > 0) {
     checks.push({ kind: "bundles" }, { kind: "courses", courses: [...listed].sort() }, { kind: "placement" }, { kind: "goldens" });
     if (everyCourse) conformance = true;

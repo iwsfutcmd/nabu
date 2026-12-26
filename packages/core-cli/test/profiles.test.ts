@@ -12,7 +12,7 @@ describe("orthography profiles", () => {
     for (const p of profiles) expect(p.id.startsWith(`${p.lang}/`), p.id).toBe(true);
   });
 
-  it("take every orthography Katantra gives this copy", () => {
+  it("take every orthography Katantra has", () => {
     const held = readdirSync(LANGUAGES, { recursive: true, encoding: "utf8" }).filter((f) => f.includes("/orthographies/"));
     expect(held.map((f) => join("packages/katantra/languages", f)).sort()).toEqual(profileIds().map((id) => profileFiles(id).orthography).sort());
   });

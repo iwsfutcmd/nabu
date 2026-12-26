@@ -2,6 +2,7 @@
 
 - Status: Proposed
 - Date: 2026-12-26
+- Amended by: [0195](0195-katantra-is-a-submodule.md) (a submodule, not a copy)
 - Amends: [0192](0192-languages-in-katantra.md), point 6 (what was still to follow); [0109](0109-names-and-schemes-are-data.md) and
   [0025](0025-interim-keyboards.md) (where the schemes and layouts are kept)
 

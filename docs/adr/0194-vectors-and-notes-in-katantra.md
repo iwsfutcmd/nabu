@@ -2,6 +2,7 @@
 
 - Status: Proposed
 - Date: 2026-12-26
+- Amended by: [0195](0195-katantra-is-a-submodule.md) (a submodule, not a copy)
 - Amends: [0193](0193-profiles-in-two-halves.md) (what was left to move); the conformance rule of gameplan §15, for the
   grammar's vectors
 

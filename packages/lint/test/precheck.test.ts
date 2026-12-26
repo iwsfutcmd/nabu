@@ -20,6 +20,7 @@ describe("precheck: the checks a diff can break (#405)", () => {
 
   it("a lexicon edit reaches every course using it, its vectors and conformance", () => {
     expect(checksFor(["packages/katantra/languages/yue/lexemes.yaml"], COURSES, TESTS)).toEqual([
+      { kind: "katantra" },
       { kind: "bundles" },
       { kind: "courses", courses: ["yue-Hant-HK"] },
       { kind: "placement" },
@@ -66,13 +67,17 @@ describe("precheck: the checks a diff can break (#405)", () => {
     expect(kinds(["packages/i18n/messages/en.json"])).toEqual(["catalogs"]);
     expect(kinds(["conformance/grade.json"])).toEqual(["conformance"]);
     expect(kinds(["packages/core/src/match/join.ts"])).toEqual(["conformance", "eslint"]);
-    expect(kinds(["packages/katantra/vectors/realise-chg.json"])).toEqual(["conformance"]);
+    expect(kinds(["packages/katantra/vectors/realise-chg.json"])).toEqual(["katantra", "conformance"]);
   });
 
   it("a new Katantra reaches every course and every language's rules, and is not linted here (ADR 0191)", () => {
     const checks = checksFor(["packages/katantra/engine/src/lexicon/realise.ts"], COURSES, TESTS);
-    expect(checks.map((c) => c.kind)).toEqual(["bundles", "courses", "placement", "goldens", "conformance"]);
+    expect(checks.map((c) => c.kind)).toEqual(["katantra", "bundles", "courses", "placement", "goldens", "conformance"]);
     expect(checks.find((c) => c.kind === "courses")).toMatchObject({ courses: COURSES.map((c) => c.id).sort() });
+  });
+
+  it("what no course reads of Katantra asks only whether its commit is on Katantra's main (ADR 0195)", () => {
+    for (const file of ["packages/katantra", "packages/katantra/numbers/fa.json", "packages/katantra/README.md"]) expect(kinds([file]), file).toEqual(["katantra"]);
   });
 
   it("runs ESLint on the changed scripts of packages and apps, and on nothing else (#566)", () => {
@@ -96,8 +101,8 @@ describe("precheck: the checks a diff can break (#405)", () => {
 
   it("lists each kind once, bundles before what reads them", () => {
     const checks = checksFor(["courses/es/a.yaml", "courses/apc/b.yaml", "packages/katantra/languages/es/lexemes.yaml"], COURSES, TESTS);
-    expect(checks.map((c) => c.kind)).toEqual(["bundles", "courses", "placement", "goldens", "conformance", "lint-fixtures"]);
-    expect(checks[1]).toEqual({ kind: "courses", courses: ["apc", "es"] });
+    expect(checks.map((c) => c.kind)).toEqual(["katantra", "bundles", "courses", "placement", "goldens", "conformance", "lint-fixtures"]);
+    expect(checks[2]).toEqual({ kind: "courses", courses: ["apc", "es"] });
   });
 });
 
