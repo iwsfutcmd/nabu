@@ -65,6 +65,8 @@ only onto one that stores none (`on.stored`). REVIEW.
   stands for it, kutub); `nom` -u, `acc` -a, `gen` -i; `indef` (tanwīn: the case vowel doubled, -an with its alif
   but after ة and ءا), `al` the article, `cons` the construct state ∅. A word's own values count: no feminine onto
   a feminine noun (`twice`).
+- **On a verb** the gender, number, case and state endings and the article merge only with its participle (`on.or`, as
+  apc's): al-kātibu, never al- or -u on yaktubu. `imp` lacks a Voice: Arabic has no passive imperative.
 - **What the allomorphs say** (a condition's `with`, new with this language: the token writes that lexeme): no case
   vowel after the dual's or the sound plural's ending; the feminine plural's accusative is its genitive (and a listed
   plural in -āt, class `plural-at`: banātin); a diptote (class `diptote`, or `diptote-plural` for a broken plural

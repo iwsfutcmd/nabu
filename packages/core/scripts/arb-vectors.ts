@@ -328,6 +328,34 @@ for (const [name, ids] of Object.entries(NOMINAL)) {
     });
   }
 }
+// What a finite verb never takes: a participle's endings and the article (`on.or`), and an imperative its passive (`lacks`).
+const REFUSED: Record<string, readonly string[]> = {
+  "al-ind-3ms": ["al", "impf-3", "*kataba", "ms", "ind"],
+  "perf-1sg-nom": ["*kataba", "perf-1sg", "nom"],
+  "perf-3ms-indef": ["*kataba", "perf-3ms", "nom", "indef"],
+  "ind-1sg-cons": ["impf-1sg", "*kataba", "ind", "gen", "cons"],
+  "ind-3-masc-sing": ["impf-3", "*kataba", "masc", "sing", "ind"],
+  "ind-3-dual": ["impf-3", "*kataba", "dual", "ind"],
+  "ind-3-mpl-sound": ["impf-3", "*kataba", "mpl-sound", "ind"],
+  "imp-fem": ["*kataba", "imp", "fem", "sing"],
+  "imp-pass": ["*kataba", "imp", "pass", "ms"],
+};
+for (const [name, ids] of Object.entries(REFUSED)) {
+  const lexemes = ids.map((id) =>
+    id.startsWith("*")
+      ? { lexeme: `lexeme:${id.slice(1)}`, base: true }
+      : { lexeme: `lexeme:${id}` },
+  );
+  const r = realiseToken(lang.value, lexemes);
+  if (r.ok || r.error.kind !== "attach") throw new Error(`taken: ${name}`);
+  realise.push({
+    id: `realise/arb/refused/${name}`,
+    op: "realise-token",
+    args: { lang: "arb", lexemes },
+    expected: { ok: false, error: r.error },
+    note: `No word: ${name.replaceAll("-", " ")}.`,
+  });
+}
 writeFileSync(
   `${ROOT}/conformance/realise-arb.json`,
   `${JSON.stringify({ $comment: "Modern Standard Arabic in the merge model (ADR 0158; docs/rules/arb.md): lexicons/arb merged with its affix lexemes, one vector per verb class and cell the owner can check (every cell of kataba; the weak classes where their rules fire). Every form is REVIEW.", vectors: realise }, null, 1)}\n`,
