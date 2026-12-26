@@ -24,7 +24,7 @@ const ordersOf = (ids: readonly string[]): readonly (readonly string[])[] => {
 };
 
 it("puts every grc token's lexemes, picked in any order, back as the token writes them, each token complete", () => {
-  const grc = compileLanguage(read("lexicons/grc/language.yaml") as never, read("lexicons/grc/lexemes.yaml") as never);
+  const grc = compileLanguage(read("packages/katantra/languages/grc/language.yaml") as never, read("packages/katantra/languages/grc/lexemes.yaml") as never);
   if (!grc.ok) throw new Error(String(grc.error));
   const tokens = new Map<string, readonly WrittenLexeme[]>();
   const visit = (node: unknown): void => {

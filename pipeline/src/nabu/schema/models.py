@@ -1009,7 +1009,7 @@ class ImageAsset(BaseModel):
     file: Annotated[
         str,
         Field(
-            description="SVG, PNG or WebP, relative to course.yaml.",
+            description="SVG, PNG or WebP. Relative to courses/images/; in a course kept in one file, to that file.",
             pattern="^[^/][^\\\\]*\\.(svg|png|webp)$",
         ),
     ]
@@ -1227,9 +1227,6 @@ class LexicalSwaps(BaseModel):
             description="Bound lexemes whose hosts the rules cannot yet tell apart (chg's ezafe, which a Persian or Arabic noun takes and a Turkic one does not): a word carrying one takes only a lexeme the course writes with it. Until the lexicon says what tells them apart."
         ),
     ] = None
-
-
-type Vocalization = Annotated[str, Field(pattern="^[A-Za-z0-9_./-]+\\.yaml$")]
 
 
 type TitleAdditionalProperty = Annotated[str, Field(min_length=1)]
@@ -1588,57 +1585,6 @@ class StoryChoiceSource(BaseModel):
     ]
     options: Annotated[list[dict[str, OptionsAdditionalProperty]], Field(min_length=2)]
     answer: Annotated[int, Field(description="Index of the right option.", ge=0)]
-
-
-type WordsAdditionalProperty = Annotated[str, Field(min_length=1)]
-
-
-type LexemesAdditionalProperty = Annotated[str, Field(min_length=1)]
-
-
-type AmbiguousAdditionalPropertyItem = Annotated[str, Field(min_length=1)]
-
-
-type AmbiguousAdditionalProperty = Annotated[
-    list[AmbiguousAdditionalPropertyItem], Field(min_length=2)
-]
-
-
-type UncertainItem = Annotated[str, Field(min_length=1)]
-
-
-class VocalizationSource(BaseModel):
-    """
-    A course's vowel marks for one orthography (ADR 0053): each word's vocalized form. A surface with several pronunciations is ambiguous: each of its tokens names its own (SourceToken.vocalized).
-    """
-
-    model_config = ConfigDict(
-        extra="forbid",
-        frozen=True,
-    )
-    orthography: OrthographyId
-    license: Spdx
-    provenance: Provenance
-    words: Annotated[
-        dict[str, WordsAdditionalProperty],
-        Field(description="Surface → vocalized form (its marks removed, it is the surface)."),
-    ]
-    lexemes: Annotated[
-        dict[LexemeId, LexemesAdditionalProperty] | None,
-        Field(
-            description="A lexeme's first spelling, vocalized, where `words` marks the same letters for another word (the verb daras دَرَس beside the noun dars دَرِس): what its word card shows and its clip says. Its marks removed, it is that spelling."
-        ),
-    ] = None
-    ambiguous: Annotated[
-        dict[str, AmbiguousAdditionalProperty] | None,
-        Field(
-            description="Surfaces with more than one vocalization in the course: each token chooses."
-        ),
-    ] = None
-    uncertain: Annotated[
-        list[UncertainItem] | None,
-        Field(description="Surfaces the drafter was unsure of: a reviewer checks these first."),
-    ] = None
 
 
 type GroupItem = Annotated[str, Field(min_length=1)]
@@ -3179,6 +3125,12 @@ class GoalSetV1(BaseModel):
     ]
 
 
+type PicturesByLexeme = Annotated[
+    dict[LexemeId, ImageAsset],
+    Field(description="Lexeme id → its picture.", title="PicturesByLexeme"),
+]
+
+
 type Lack2 = Annotated[str, Field(pattern="^[A-Z][A-Za-z0-9]*(\\[[a-z0-9]+\\])?$")]
 
 
@@ -3860,6 +3812,9 @@ class ToneNumbersStep(BaseModel):
         frozen=True,
     )
     toneNumbers: ToneNumbers
+
+
+type WordsAdditionalProperty = Annotated[str, Field(min_length=1)]
 
 
 class Cartouche(BaseModel):
@@ -4787,6 +4742,56 @@ class RubySegment(BaseModel):
     text: Annotated[str, Field(min_length=1)]
 
 
+type LexemesAdditionalProperty = Annotated[str, Field(min_length=1)]
+
+
+type AmbiguousAdditionalPropertyItem = Annotated[str, Field(min_length=1)]
+
+
+type AmbiguousAdditionalProperty = Annotated[
+    list[AmbiguousAdditionalPropertyItem], Field(min_length=2)
+]
+
+
+type UncertainItem = Annotated[str, Field(min_length=1)]
+
+
+class Vocalization(BaseModel):
+    """
+    Words of an orthography that leaves marks out (the vowel signs of Arabic script), with their marks: each word's spelling as it is usually written, then in full. A spelling that several words share is `ambiguous`.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    orthography: OrthographyId
+    license: Spdx
+    provenance: Provenance
+    words: Annotated[
+        dict[str, WordsAdditionalProperty],
+        Field(
+            description="A spelling → the same with its marks (its marks removed, it is the spelling)."
+        ),
+    ]
+    lexemes: Annotated[
+        dict[LexemeId, LexemesAdditionalProperty] | None,
+        Field(
+            description="A lexeme's first spelling, vocalized, where `words` marks the same letters for another word (Lebanese daras دَرَس beside dars دَرِس). Its marks removed, it is that spelling."
+        ),
+    ] = None
+    ambiguous: Annotated[
+        dict[str, AmbiguousAdditionalProperty] | None,
+        Field(
+            description="Spellings with more than one vocalization, each with all of them: only the sentence says which."
+        ),
+    ] = None
+    uncertain: Annotated[
+        list[UncertainItem] | None,
+        Field(description="Spellings the drafter was unsure of: a reviewer checks these first."),
+    ] = None
+
+
 class AnswerReport(BaseModel):
     """
     A learner's "my answer should have been accepted" (§13.2 fallback) or "this should have been wrong" (ADR 0052), queued for review; approved accepts are promoted into accept sets by `nabu reports promote`.
@@ -5620,7 +5625,7 @@ class Label1(BaseModel):
 
 class GlossLabels(BaseModel):
     """
-    The gloss labels every language's Leipzig line takes (lexicons/gloss-labels.yaml; ADR 0164): for each UD value a bound lexeme brings or carries, the abbreviation the line shows, Leipzig's where it has one meaning that value, else UniMorph's, else the UD value in capitals. A language overrides a row in its language.yaml (`glossLabels`); a lexeme may state a label of its own (`label`). Core works a lexeme's label out (`glossLabel`); the compiler writes it into the bundle. Every row is content: drafted and REVIEW until signed off.
+    The gloss labels every language's Leipzig line takes (languages/gloss-labels.yaml; ADR 0164): for each UD value a bound lexeme brings or carries, the abbreviation the line shows, Leipzig's where it has one meaning that value, else UniMorph's, else the UD value in capitals. A language overrides a row in its language.yaml (`glossLabels`); a lexeme may state a label of its own (`label`). Core works a lexeme's label out (`glossLabel`); the compiler writes it into the bundle. Every row is content: drafted and REVIEW until signed off.
     """
 
     model_config = ConfigDict(
@@ -6915,6 +6920,19 @@ class AnswerReportedV1(BaseModel):
     ] = None
 
 
+class LexemePictures(BaseModel):
+    """
+    The pictures of a language's lexemes (courses/images/lexemes/<lang>.yaml): Nabu's own, beside the lexicon, which is Katantra's (ADR 0192). A file is relative to courses/images/.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    language: LanguageCode
+    pictures: PicturesByLexeme
+
+
 type LexicalForm = Annotated[
     LexicalForm1 | RadicalForm | VowelForm | PatternForm | Logograph,
     Field(
@@ -8121,12 +8139,6 @@ class Lexeme(BaseModel):
         dict[str, NotesAdditionalProperty] | None,
         Field(description="Notes shown with it, by support language.", min_length=1),
     ] = None
-    image: Annotated[
-        ImageAsset | None,
-        Field(
-            description="Its picture. In a lexicon the file is relative to the lexicon's own file."
-        ),
-    ] = None
     form: LexicalForm | None = None
     cells: Annotated[
         list[UdFeatures] | None,
@@ -8729,7 +8741,7 @@ class BundleLexeme(BaseModel):
 
 class BundleLabel(BaseModel):
     """
-    The name of a set of feature values (language.schema.json FeatureLabel), per support language: preterite, I (Tense=Past, Person=1, Number=Sing). `pos` narrows it to one category.
+    The name of a set of feature values (Katantra's language.schema.json FeatureLabel), per support language: preterite, I (Tense=Past, Person=1, Number=Sing). `pos` narrows it to one category.
     """
 
     model_config = ConfigDict(
@@ -9076,7 +9088,7 @@ class StoryStep(BaseModel):
 
 class LanguageDeclaration(BaseModel):
     """
-    What a language declares beside its lexicon (lexicons/<lang>/language.yaml; ADR 0145, 0148): the varieties and registers a scope ranges over, the dimensions of each category, the features and values its tokens and lexemes carry, its defaults and its classes. A category is a UD tag: no category system is declared (the owner, round 6). Every statement here is content: drafted `llm:` and REVIEW until signed off.
+    What a language declares beside its lexicon (languages/<lang>/language.yaml; ADR 0145, 0148): the varieties and registers a scope ranges over, the dimensions of each category, the features and values its tokens and lexemes carry, its defaults and its classes. A category is a UD tag: no category system is declared (the owner, round 6). Every statement here is content: drafted `llm:` and REVIEW until signed off.
     """
 
     model_config = ConfigDict(
@@ -9161,7 +9173,7 @@ class LanguageDeclaration(BaseModel):
         ]
         | None,
         Field(
-            description="Where a UD value covers two meanings and this language means the other (ADR 0164): the gloss label its Leipzig line writes in place of the shared table's (lexicons/gloss-labels.yaml), with why. grc: Aspect=Perf is the perfect, PRF, not a perfective. Several values joined by + are labelled together where a word has each (grc: Tense=Past+Aspect=Perf, the aorist, AOR).",
+            description="Where a UD value covers two meanings and this language means the other (ADR 0164): the gloss label its Leipzig line writes in place of the shared table's (languages/gloss-labels.yaml), with why. grc: Aspect=Perf is the perfect, PRF, not a perfective. Several values joined by + are labelled together where a word has each (grc: Tense=Past+Aspect=Perf, the aorist, AOR).",
             min_length=1,
         ),
     ] = None
@@ -9281,7 +9293,7 @@ class LanguageDeclaration(BaseModel):
 
 class Lexicon(BaseModel):
     """
-    A language's lexicon (lexicons/<lang>/lexemes.yaml; ADR 0145): every lexeme, in one list sorted by id. It is flat (the owner, 2026-11-20): no entry says which unit of which course teaches it. Courses point at it.
+    A language's lexicon (languages/<lang>/lexemes.yaml; ADR 0145): every lexeme, in one list sorted by id. It is flat (the owner, 2026-11-20): no entry says which unit of which course teaches it. Courses point at it.
     """
 
     model_config = ConfigDict(
@@ -9443,7 +9455,7 @@ class BundleStoryStep(BaseModel):
 
 class OwnLexicon(BaseModel):
     """
-    The lexicon of a course kept in one file (a test's fixture, an imported course, a draft): its language's lexicon and declaration written here, which the compiler then reads instead of lexicons/<lang>/. A course of the repo has none: a language's lexicon is its courses' together, never one course's.
+    The lexicon of a course kept in one file (a test's fixture, an imported course, a draft): its language's lexicon and declaration written here, and its lexemes' pictures, which the compiler then reads instead of Katantra's (packages/katantra/languages/<lang>/) and courses/images/lexemes/<lang>.yaml. A course of the repo has none: a language's lexicon is its courses' together, never one course's.
     """
 
     model_config = ConfigDict(
@@ -9452,6 +9464,7 @@ class OwnLexicon(BaseModel):
     )
     lexicon: Lexicon
     language: LanguageDeclaration
+    pictures: PicturesByLexeme | None = None
 
 
 class StorySource(BaseModel):
@@ -9754,19 +9767,21 @@ class CourseSource(BaseModel):
     drills: list[DrillSpec] | None = None
     audio: CourseAudio | None = None
     vocalization: Annotated[
-        list[Vocalization | VocalizationSource] | None,
+        list[OrthographyId | Vocalization] | None,
         Field(
-            description="Vowel marks for the course's words, by orthography (ADR 0053): a file next to course.yaml, or given inline. The compiler marks every word of sentences, stories and word forms with them, so the vowel-marks toggle has something to show."
+            description="Vowel marks for the course's words, by orthography (ADR 0053): the orthography's id, for the marks Katantra keeps of its words (packages/katantra/languages/<lang>/vocalizations/), or the marks given inline. The compiler marks every word of sentences, stories and word forms with them, so the vowel-marks toggle has something to show."
         ),
     ] = None
     lexicon: Annotated[
         LanguageCode,
-        Field(description="The language whose lexicon the course draws on (lexicons/<lang>/)."),
+        Field(
+            description="The language whose lexicon the course draws on (packages/katantra/languages/<lang>/)."
+        ),
     ]
     own: Annotated[
         OwnLexicon | None,
         Field(
-            description="The lexicon of a course kept in one file (a test's fixture, an imported course, a draft): its language's lexicon and declaration written here, which the compiler then reads instead of lexicons/<lang>/. A course of the repo has none: a language's lexicon is its courses' together, never one course's.",
+            description="The lexicon of a course kept in one file (a test's fixture, an imported course, a draft): its language's lexicon and declaration written here, and its lexemes' pictures, which the compiler then reads instead of Katantra's (packages/katantra/languages/<lang>/) and courses/images/lexemes/<lang>.yaml. A course of the repo has none: a language's lexicon is its courses' together, never one course's.",
             title="OwnLexicon",
         ),
     ] = None
@@ -9804,13 +9819,15 @@ type NabuSchemaBundle = Annotated[
     | LanguageDeclaration
     | LearnerEvent
     | LearnerEventV1
+    | LexemePictures
     | Lexicon
     | MessageCatalog
     | OrthographyProfile
     | ReadingScheme
     | Reports
     | SignOffs
-    | TaggedText,
+    | TaggedText
+    | Vocalization,
     Field(
         description="Every Nabu document type. Generated from /schemas; do not edit.",
         title="NabuSchemaBundle",

@@ -1,6 +1,6 @@
 # Javanese (courses/jv)
 
-Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lexicons/jv, its rules docs/rules/jv*.md.
+Notes for this language only; the root CLAUDE.md applies too. Its lexicon is packages/katantra/languages/jv, its rules docs/rules/jv*.md.
 
 ## The course (see docs/adr/0174-0175)
 - courses/jv is Javanese as Yogyakarta and Surakarta speak it (jv-Java-ID) for English speakers, A1 to early A2, in

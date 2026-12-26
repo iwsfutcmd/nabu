@@ -122,7 +122,7 @@ const schemeProjection = (args: Args): ReadingProjection => {
 
 /**
  * A profile's `spell` statement (docs/rules-design.md, section 4), compiled with its language's
- * notation (lexicons/<language>/language.yaml): `profile` an id, or a profile object of the vector's
+ * notation (packages/katantra/languages/<language>/language.yaml): `profile` an id, or a profile object of the vector's
  * own; `notation` the vector's own in place of the language's; `layer` an annotation's statement.
  * With `scheme` (an id) in place of `profile`: a reading scheme's own `spell` (attic: the spelling
  * with its vowel lengths), its readings compared exactly.
@@ -174,14 +174,14 @@ const OPS: Readonly<Record<string, (args: Args) => unknown>> = {
   ping: () => "pong",
   /**
    * A bound lexeme's gloss label (ADR 0164; core `glossLabel`): from its values (`realises`) or its own features
-   * (`feats`) and its own `label`, by lexicons/gloss-labels.yaml and the language's `glossLabels` (`lang`). Null where
+   * (`feats`) and its own `label`, by packages/katantra/languages/gloss-labels.yaml and the language's `glossLabels` (`lang`). Null where
    * it is glossed by its meaning; an error names a value no row labels.
    */
   "gloss-label": (a) => {
     const lang = text(a, "lang");
     const overrides = loadLanguage(lang)?.glossLabels ?? {};
     const made = glossLabel(glossLabels(), { realises: a["realises"] as Readonly<Record<string, string>> | undefined, feats: a["feats"] as Readonly<Record<string, string>> | undefined, label: optionalText(a, "label") }, overrides);
-    if (!made.ok) throw new Error(`no gloss label for ${made.error.value} (lexicons/gloss-labels.yaml, or ${lang}'s glossLabels)`);
+    if (!made.ok) throw new Error(`no gloss label for ${made.error.value} (packages/katantra/languages/gloss-labels.yaml, or ${lang}'s glossLabels)`);
     return made.value ?? null;
   },
   /**

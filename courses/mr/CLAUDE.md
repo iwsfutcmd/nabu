@@ -1,6 +1,6 @@
 # Marathi (courses/mr)
 
-Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lexicons/mr, its rules docs/rules/mr*.md.
+Notes for this language only; the root CLAUDE.md applies too. Its lexicon is packages/katantra/languages/mr, its rules docs/rules/mr*.md.
 
 ## The course (see docs/adr/0169)
 - courses/mr is standard Marathi (mr-Deva-IN) for English speakers, A1 to early A2; the brief is courses/mr/README.md,
@@ -22,7 +22,7 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lex
   `imp.pl`) and, if finite, its person (`1sg` … `3pl`); a postposition (-ला, -त, -ने, -चा …) is a clitic word on the
   oblique (ADR 0166), listed with its own surface and its base with the letters before it (घरात: घरा + त), so it
   stays a lexeme of the token; the genitive -चा takes its agreement from zeros merged onto it (`m` + `dir.sg`, `obl`
-  before a postposition). A pronoun merges its case (`dir`, `obl`; the owner, 2026-12-08). Case=Obl glosses OBL, VerbForm=Sup SUP (lexicons/gloss-labels.yaml).
+  before a postposition). A pronoun merges its case (`dir`, `obl`; the owner, 2026-12-08). Case=Obl glosses OBL, VerbForm=Sup SUP (packages/katantra/languages/gloss-labels.yaml).
 - The verb says a speaker's and a listener's gender (मी जातो, जाते): such sentences are tagged and drafted for both,
   तू and तुम्ही `addressee: sg|pl`. A past with -ने agrees with its object (मी आंबा खाल्ला, पोळी खाल्ली); मी and आम्ही
   take no -ने. That is language.yaml `phrase` (docs/rules/mr-phrases.md, `scripts/mr-phrases.ts`): a verb that takes an

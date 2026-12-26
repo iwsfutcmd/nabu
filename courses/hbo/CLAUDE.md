@@ -1,6 +1,6 @@
 # Biblical Hebrew (courses/hbo)
 
-Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lexicons/hbo, its rules docs/rules/hbo*.md.
+Notes for this language only; the root CLAUDE.md applies too. Its lexicon is packages/katantra/languages/hbo, its rules docs/rules/hbo*.md.
 
 ## The course (see docs/adr/0082–0084, 0089)
 - courses/hbo is Biblical Hebrew, never Modern: no voice may read its text. Voices read the pinned `tiberian`

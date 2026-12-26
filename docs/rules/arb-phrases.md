@@ -1,6 +1,6 @@
 # arb noun phrases: agreement across words (generated)
 
-Written by packages/core/scripts/arb-phrases.ts from lexicons/arb and profiles/arb-Arab.standard.yaml: never by hand. A test run of
+Written by packages/core/scripts/arb-phrases.ts from packages/katantra/languages/arb and profiles/arb-Arab.standard.yaml: never by hand. A test run of
 merging across words: each phrase is its words joined by their relations (a token's `head` and `rel`), the head given its own
 lexemes, every dependent only its base. One merge: a word merges onto its head's phrase as a lexeme merges onto its word, by its
 part of speech's `on` in language.yaml's `phrase`, read with the word merge's own host check off the head's phrase. On that

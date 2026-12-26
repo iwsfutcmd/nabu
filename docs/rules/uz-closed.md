@@ -6,7 +6,7 @@
 
 ## What counts as closed
 
-`lexicons/uz/language.yaml`'s `closed` (read by the compiler's `Language.is_closed`):
+`packages/katantra/languages/uz/language.yaml`'s `closed` (read by the compiler's `Language.is_closed`):
 
 - every lexeme of the parts of speech ADP, AUX, CCONJ, DET, NUM, PART, PRON and SCONJ;
 - every bound lexeme (the cases, the plural, the possessives, the tense, mood and person suffixes, the converbs, the

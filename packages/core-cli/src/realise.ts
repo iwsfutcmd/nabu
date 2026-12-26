@@ -1,6 +1,6 @@
 /**
  * core-cli's realisation ops (docs/rules-design.md, section 4): `realise`, `realise-token`,
- * `paradigm` and `composites` (the lexicon with its composites derived, ADR 0170), and `realise-phrase` (words joined by their relations, each merged onto its head's phrase). The language is `lang` (lexicons/<lang>/language.yaml and lexemes.yaml, or under the
+ * `paradigm` and `composites` (the lexicon with its composites derived, ADR 0170), and `realise-phrase` (words joined by their relations, each merged onto its head's phrase). The language is `lang` (packages/katantra/languages/<lang>/{language,lexemes}.yaml, or under the
  * folder `lexicons` names: a course's own, as the compiler passes it) or, as a
  * projection vector passes a `statement`, a `language` and a `lexicon` given whole, so a vector can
  * test blocking and each rewrite on a fixture; or `lang` with a `lexicon` given whole, so a vector runs
@@ -9,32 +9,14 @@
  * Each op answers with the result as a value ({ ok, value } or { ok: false, error }): a realisation
  * that fails is an answer, not a protocol error.
  */
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import { readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { atomInventory, compileLanguage, findHeads, frameRoles, paradigm, realise, phraseVariants, putsAt, realisePhrase, realiseToken, stressFromEnd, swapsAt, tokenHosts, type CompiledLanguage, type PhraseWord, type WrittenLexeme } from "@nabu/core/lexicon";
 import type { LanguageDeclaration, Lexicon, UdFeatures } from "@nabu/schema";
-import { Ajv2020, type ValidateFunction } from "ajv/dist/2020.js";
 import { parse } from "yaml";
-import { REPO } from "./load.ts";
+import { checked, LANGUAGES } from "./load.ts";
 
 type Args = Readonly<Record<string, unknown>>;
-
-let ajv: Ajv2020 | undefined;
-const validator = (name: string): ValidateFunction => {
-  if (ajv === undefined) {
-    ajv = new Ajv2020({ strict: true, allErrors: true });
-    ajv.addKeyword({ keyword: "tsType", schemaType: "string" });
-    const dir = join(REPO, "schemas");
-    for (const f of readdirSync(dir).filter((f) => f.endsWith(".schema.json"))) ajv.addSchema(JSON.parse(readFileSync(join(dir, f), "utf8")) as object);
-  }
-  return ajv.getSchema(`https://nabu.invalid/schemas/v0/${name}.schema.json`)!;
-};
-
-const checked = <T>(data: unknown, schema: string, what: string): T => {
-  const validate = validator(schema);
-  if (!validate(data)) throw new Error(`${what}: ${ajv?.errorsText(validate.errors) ?? "invalid"}`);
-  return data as T;
-};
 
 const compiled = new Map<string, CompiledLanguage>();
 const compile = (key: string, declared: LanguageDeclaration, lexicon: Lexicon): CompiledLanguage => {
@@ -56,9 +38,9 @@ const languageOf = (args: Args): CompiledLanguage => {
   if (typeof code === "string" && declared === undefined && typeof lexicon === "object" && lexicon !== null) {
     // The language's own rules over a lexicon given whole (a lexeme form its lexicon does not hold yet).
     if (!/^[a-z]{2,3}$/u.test(code)) throw new Error('"lang" must be a language code');
-    const read = parse(readFileSync(join(REPO, "lexicons", code, "language.yaml"), "utf8")) as unknown;
+    const read = parse(readFileSync(join(LANGUAGES, code, "language.yaml"), "utf8")) as unknown;
     const key = `lang+lexicon\u0000${code}\u0000${JSON.stringify(lexicon)}`;
-    return compile(key, checked<LanguageDeclaration>(read, "language", `lexicons/${code}/language.yaml`), checked<Lexicon>(lexicon, "lexicon", "lexicon"));
+    return compile(key, checked<LanguageDeclaration>(read, "language", `packages/katantra/languages/${code}/language.yaml`), checked<Lexicon>(lexicon, "lexicon", "lexicon"));
   }
   if (declared !== undefined || lexicon !== undefined) {
     if (typeof declared !== "object" || declared === null || typeof lexicon !== "object" || lexicon === null) throw new Error('"language" and "lexicon" are given together, as objects');
@@ -66,10 +48,10 @@ const languageOf = (args: Args): CompiledLanguage => {
     return compile(key, checked<LanguageDeclaration>(declared, "language", "language"), checked<Lexicon>(lexicon, "lexicon", "lexicon"));
   }
   if (typeof code !== "string" || !/^[a-z]{2,3}$/u.test(code)) throw new Error('"lang" must be a language code, or "language" and "lexicon" given');
-  // `lexicons`: the folder a course keeps its lexicons in, where it is not the repo's (a test's course).
+  // `lexicons`: the folder a course keeps its lexicons in, where it is not Katantra's languages (a test's course).
   const folder = args["lexicons"];
   if (folder !== undefined && typeof folder !== "string") throw new Error('"lexicons" must be a folder');
-  const dir = folder ?? join(REPO, "lexicons");
+  const dir = folder ?? LANGUAGES;
   // Keyed by the files' times and sizes too: a long-lived process (a test session's) sees an edit.
   const stamp = (name: string): string => {
     const at = statSync(join(dir, code, name));
@@ -79,7 +61,7 @@ const languageOf = (args: Args): CompiledLanguage => {
   const cached = compiled.get(key);
   if (cached !== undefined) return cached;
   const read = (name: string): unknown => parse(readFileSync(join(dir, code, name), "utf8"));
-  return compile(key, checked<LanguageDeclaration>(read("language.yaml"), "language", `lexicons/${code}/language.yaml`), checked<Lexicon>(read("lexemes.yaml"), "lexicon", `lexicons/${code}/lexemes.yaml`));
+  return compile(key, checked<LanguageDeclaration>(read("language.yaml"), "language", `packages/katantra/languages/${code}/language.yaml`), checked<Lexicon>(read("lexemes.yaml"), "lexicon", `packages/katantra/languages/${code}/lexemes.yaml`));
 };
 
 const feats = (given: unknown, what: string): UdFeatures => {

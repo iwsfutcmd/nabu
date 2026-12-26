@@ -29,7 +29,7 @@ const ordersOf = (ids: readonly string[]): readonly (readonly string[])[] => {
 /** As the compiler's token check realises them: a form that pins spellings only passed over. */
 const AS_CHECKED = { spellings: false } as const;
 
-const hbo = compileLanguage(read("lexicons/hbo/language.yaml") as never, read("lexicons/hbo/lexemes.yaml") as never);
+const hbo = compileLanguage(read("packages/katantra/languages/hbo/language.yaml") as never, read("packages/katantra/languages/hbo/lexemes.yaml") as never);
 
 /** Every token of the course that writes several lexemes, one its base, as the realiser is given it. */
 const tokens = (): ReadonlyMap<string, readonly WrittenLexeme[]> => {

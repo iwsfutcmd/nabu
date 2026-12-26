@@ -8,14 +8,15 @@ from __future__ import annotations
 from nabu.compiler import load_profiles
 from nabu.forms import check, derive_spellings
 from nabu.lexicon import load_language
+from nabu.paths import LANGUAGES
 
-from .conftest import ROOT, CoreCli
+from .conftest import CoreCli
 
 ORTH = "bar-Latn/moser"
 
 
 def test_a_stem_is_checked_through_its_citation_cell(core_cli: CoreCli) -> None:
-    lang, errors = load_language(ROOT / "lexicons", "bar")
+    lang, errors = load_language(LANGUAGES, "bar")
     assert lang is not None, errors
     # The lexicon stores no spelling its forms give: derived first, as the compiler does.
     derive_spellings(lang, [ORTH], load_profiles(), core_cli)

@@ -23,6 +23,7 @@ from nabu.corrections import (
     retokenize,
     summary,
 )
+from nabu.paths import LANGUAGES
 from nabu.schema.models import SentenceCorrection
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -42,14 +43,13 @@ def courses(tmp_path: Path) -> Path:
         shutil.copytree(
             ROOT / "courses" / course, out / course, ignore=shutil.ignore_patterns("audio")
         )
-        shutil.copytree(ROOT / "lexicons" / course, tmp_path / "lexicons" / course)
+        shutil.copytree(LANGUAGES / course, tmp_path / "lexicons" / course)
         path = out / course / "course.yaml"
         text, n = re.subn(
             r"(?m)^units:\n(- .*\n)+", "units: [units/intro.yaml]\n", path.read_text("utf-8")
         )
         assert n == 1
         path.write_text(text, encoding="utf-8")
-    (out / "images").symlink_to(ROOT / "courses" / "images")
     return out
 
 
@@ -117,9 +117,7 @@ def shown_word(course: str, orth: str) -> tuple[str, str]:
 
 
 def lexicon_file(language: str) -> str:
-    return (Path(__file__).parents[2] / "lexicons" / language / "lexemes.yaml").read_text(
-        encoding="utf-8"
-    )
+    return (LANGUAGES / language / "lexemes.yaml").read_text(encoding="utf-8")
 
 
 def changed_lines(before: str, after: str) -> list[tuple[str, str]]:

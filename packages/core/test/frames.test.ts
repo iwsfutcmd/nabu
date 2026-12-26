@@ -12,8 +12,8 @@ import { parse } from "yaml";
 import { compileLanguage, findHeads, frameFindings, putsAt, type CompiledLanguage, type PhraseWord } from "../src/lexicon/index.ts";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
-const declared = parse(readFileSync(`${ROOT}/lexicons/yue/language.yaml`, "utf8")) as LanguageDeclaration;
-const lexicon = parse(readFileSync(`${ROOT}/lexicons/yue/lexemes.yaml`, "utf8")) as Lexicon;
+const declared = parse(readFileSync(`${ROOT}/packages/katantra/languages/yue/language.yaml`, "utf8")) as LanguageDeclaration;
+const lexicon = parse(readFileSync(`${ROOT}/packages/katantra/languages/yue/lexemes.yaml`, "utf8")) as Lexicon;
 
 /** yue with `frames` put on the lexemes named (ids without `lexeme:`), replacing any frame they had. */
 const withFrames = (frames: Readonly<Record<string, Lexeme["frame"]>>): CompiledLanguage => {

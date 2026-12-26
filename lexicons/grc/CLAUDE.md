@@ -1,1 +1,0 @@
-@../../courses/grc/CLAUDE.md

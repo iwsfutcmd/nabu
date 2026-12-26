@@ -52,7 +52,7 @@ from nabu.paradigms import (
     silent_zeros,
     zero_cell,
 )
-from nabu.paths import I18N_GENERATED, PROFILES
+from nabu.paths import COURSES, I18N_GENERATED, LANGUAGES, PROFILES
 from nabu.projections import leftovers, unaccounted
 from nabu.schema.models import (
     BundleLexicon,
@@ -66,7 +66,7 @@ from nabu.schema.models import (
     SentenceSource,
     SourceToken,
     UnitSource,
-    VocalizationSource,
+    Vocalization,
 )
 from nabu.schemes import plugins, schemes
 
@@ -631,19 +631,19 @@ def compile_form(
 def _load_vocalization(
     ctx: Ctx, course: CourseSource, course_file: Path, display: Callable[[Path], str], doc: Doc
 ) -> None:
-    """The course's vowel marks (ADR 0053), from files next to course.yaml or given inline."""
+    """The course's vowel marks (ADR 0053), from its language's files or given inline."""
     for i, item in enumerate(course.vocalization or []):
-        if isinstance(item, VocalizationSource):
+        if isinstance(item, Vocalization):
             source, vdoc = item, doc.sub("vocalization", i)
         else:
-            path = course_file.parent / item
+            path = ctx.lang.folder / "vocalizations" / f"{str(item).replace('/', '.')}.yaml"
             if not path.is_file():
                 ctx.diags.report(
-                    "parse.schema", f"no vocalization file {item}", doc.loc("vocalization", i)
+                    "parse.schema", f"no vocalization of {item!s}", doc.loc("vocalization", i)
                 )
                 continue
-            vdoc = load_doc(path, display(path))
-            loaded = _validate(VocalizationSource, vdoc, ctx.diags)
+            vdoc = load_doc(path, lx.shown_path(path))
+            loaded = _validate(Vocalization, vdoc, ctx.diags)
             if loaded is None:
                 continue
             source = loaded
@@ -856,13 +856,16 @@ def _course_file(path: Path) -> Path:
 
 
 def lexicons_dir(course_file: Path) -> Path:
-    """Where a course's lexicons are kept: the repo's lexicons/, beside courses/; for a course
-    kept elsewhere (a test's), a lexicons/ folder beside it or above it."""
+    """Where a course's language is kept: Katantra's languages (packages/katantra/languages); for
+    a course kept elsewhere (a test's, a draft's), a lexicons/ folder beside it or above it, where
+    there is one."""
+    if course_file.resolve().is_relative_to(COURSES):
+        return LANGUAGES
     here = course_file.parent
     for folder in (here, here.parent, here.parent.parent):
         if (folder / "lexicons").is_dir():
             return folder / "lexicons"
-    return here.parent.parent / "lexicons"
+    return LANGUAGES
 
 
 def compile_course(
@@ -876,7 +879,7 @@ def compile_course(
 ) -> tuple[Diagnostics, Compiled | None]:
     """`audio=False` leaves out the checks of the audio index: the audio commands write that
     index, so a broken one must not stop them mending it. `lexicons`: where the course's
-    language keeps its lexicon, if not the repo's lexicons/. `mending`: the course as compiled
+    language keeps its lexicon, if not Katantra's languages. `mending`: the course as compiled
     even where the checks on the bundle found errors, for a command that mends what they found
     (`nabu variants --write`)."""
     diags = Diagnostics()
@@ -900,6 +903,11 @@ def compile_course(
             course.own.language,
             doc.sub("own", "lexicon"),
             doc.sub("own", "language"),
+            lx.Pictures(
+                course.own.pictures or {},
+                course_file.parent,
+                doc.sub("own", "pictures") if course.own.pictures else None,
+            ),
         )
         lx.compose(
             language,
@@ -1205,7 +1213,7 @@ def _forms(ctx: Ctx, compiled: Compiled) -> None:
 
 def pointed_layer(ctx: Ctx, orth: str) -> str | None:
     """The vocalization layer an orthography's text is written in, where the course writes its
-    marks in its own text (hbo's points): it has no vocalization file, and its profile has a
+    marks in its own text (hbo's points): it names no vocalization, and its profile has a
     vocalization layer that states `spell`. Its text is then its own marked text, which that
     layer's spelling is checked against. None elsewhere."""
     profile = ctx.profiles.get(orth)
@@ -1853,20 +1861,20 @@ def _token_forms(
 
 def _images(ctx: Ctx, course: CourseSource, used: set[str], compiled: Compiled) -> dict[str, str]:
     """The pictures of the course's lexemes → content-addressed bundle paths; licenses and
-    provenance join the summary. A picture's file is relative to its lexicon's own file."""
+    provenance join the summary."""
     out: dict[str, str] = {}
     sharing: dict[str, list[tuple[pics.Pictured, str]]] = {}
-    lexicon_dir = ctx.lang.folder
+    pictures = ctx.lang.pictures
     for entry in ctx.lang.lexicon.lexemes:
-        image = entry.image
+        image = pictures.of(str(entry.id))
         if image is None or str(entry.id) not in used:
             continue
-        path = lexicon_dir / image.file
+        path = pictures.root / image.file
         if not path.is_file():
             ctx.diags.report(
                 "parse.missing-asset",
                 f"{entry.id}: no image file {image.file}",
-                ctx.lang.loc(str(entry.id), "image", "file"),
+                pictures.loc(str(entry.id)),
             )
             continue
         data = path.read_bytes()
@@ -1887,14 +1895,14 @@ def _images(ctx: Ctx, course: CourseSource, used: set[str], compiled: Compiled) 
                         "image.meanings",
                         f"{later.id} and {earlier.id} share the picture {file}, and neither "
                         "one's gloss is a sense of the other's, nor do they share a concept",
-                        ctx.lang.loc(later.id, "image", "file"),
+                        pictures.loc(later.id),
                     )
     # Across courses: the folder's other lexicons (this course's own language is the lexicon
     # just read) and this course's lexemes must agree on one meaning per picture.
     folder = pics.folder_users()
     for entries in sharing.values():
         first, file = entries[0]
-        path = (lexicon_dir / file).resolve()
+        path = (pictures.root / file).resolve()
         others = [u for u in folder.get(path, []) if u.language != first.language]
         users = [e for e, _ in entries] + others
         if others and pics.meaning(users, languages) is None:
@@ -1906,7 +1914,7 @@ def _images(ctx: Ctx, course: CourseSource, used: set[str], compiled: Compiled) 
             ctx.diags.report(
                 "image.meanings-across",
                 f"{file} shows no one meaning for all who use it: {listed}",
-                ctx.lang.loc(first.id, "image", "file"),
+                pictures.loc(first.id),
             )
     return out
 
@@ -2841,7 +2849,7 @@ def _lexicon(ctx: Ctx, course: CourseSource, doc: Doc) -> None:
     if lang.lexicon.language != lang.code or declared.id != lang.code:
         diags.report(
             "lexicon.undeclared",
-            f"lexicons/{lang.code} holds the lexicon of {lang.lexicon.language} and the "
+            f"languages/{lang.code} holds the lexicon of {lang.lexicon.language} and the "
             f"declaration of {declared.id}",
             lang.doc.loc("language"),
         )

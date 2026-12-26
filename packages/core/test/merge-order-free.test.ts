@@ -14,7 +14,7 @@ import { compileLanguage, mergeOrder, realiseToken, type CompiledLanguage, type 
 const ROOT = resolve(import.meta.dirname, "../../..");
 const read = (path: string): unknown => parse(readFileSync(resolve(ROOT, path), "utf8")) as unknown;
 const language = (code: string): CompiledLanguage => {
-  const made = compileLanguage(read(`lexicons/${code}/language.yaml`) as never, read(`lexicons/${code}/lexemes.yaml`) as never);
+  const made = compileLanguage(read(`packages/katantra/languages/${code}/language.yaml`) as never, read(`packages/katantra/languages/${code}/lexemes.yaml`) as never);
   if (!made.ok) throw new Error(made.error.join("; "));
   return made.value;
 };

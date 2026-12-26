@@ -1,6 +1,6 @@
 /**
  * Writes src/data/frozen (#403): the courses the debug pages' stories render (Data, Data/Rules explorer), frozen,
- * so no change under courses/ or lexicons/ moves a visual baseline. The visual matrix checks layout (LTR, RTL,
+ * so no change to a course or a language moves a visual baseline. The visual matrix checks layout (LTR, RTL,
  * vertical, themes, pseudo-locales), not what a course says; these stories rendered live bundles, and every
  * content PR moved their baselines, which only the pinned image can make.
  *
@@ -122,7 +122,7 @@ for (const { id, opens, profiles } of FROZEN) {
 
   const lang = manifest.lexicon;
   for (const name of ["lexemes.yaml", "language.yaml"]) {
-    const source = join(ROOT, "lexicons", lang, name);
+    const source = join(ROOT, "packages/katantra/languages", lang, name);
     if (!existsSync(source)) continue;
     mkdirSync(join(OUT, "lexicons", lang), { recursive: true });
     copyFileSync(source, join(OUT, "lexicons", lang, name));

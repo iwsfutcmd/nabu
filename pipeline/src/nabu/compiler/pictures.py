@@ -13,9 +13,7 @@ from typing import Any, cast
 import regex
 
 from nabu import yamlio
-from nabu.paths import REPO
-
-LEXICONS = REPO / "lexicons"
+from nabu.paths import IMAGES, LANGUAGES
 
 _QUALIFIER_END = regex.compile(r"\s*(\((?:[^()]|(?1))*\))\s*$")
 _QUALIFIER_START = regex.compile(r"^\s*(\((?:[^()]|(?1))*\))\s*")
@@ -115,27 +113,26 @@ def pictured(entry: Mapping[str, object], language: str) -> Pictured:
     )
 
 
-def folder_users(lexicons: Path = LEXICONS) -> dict[Path, list[Pictured]]:
-    """Every lexicon's lexemes with a picture, by the picture's file (resolved): who uses each
+def folder_users(languages: Path = LANGUAGES) -> dict[Path, list[Pictured]]:
+    """Every language's lexemes with a picture, by the picture's file (resolved): who uses each
     picture of the shared folder, whichever course teaches them."""
-    files = sorted(lexicons.glob("*/lexemes.yaml"))
-    return _folder_users(tuple((f, f.stat().st_mtime_ns) for f in files))
+    files = sorted((IMAGES / "lexemes").glob("*.yaml"))
+    read = [(f, languages / f.stem / "lexemes.yaml") for f in files]
+    return _folder_users(tuple((f, x, f.stat().st_mtime_ns, x.stat().st_mtime_ns) for f, x in read))
 
 
 @cache
-def _folder_users(files: tuple[tuple[Path, int], ...]) -> dict[Path, list[Pictured]]:
+def _folder_users(files: tuple[tuple[Path, Path, int, int], ...]) -> dict[Path, list[Pictured]]:
     out: dict[Path, list[Pictured]] = {}
-    for file, _ in files:
-        data = cast(
-            dict[str, Any],
-            yamlio.load(file.read_text(encoding="utf-8")) or {},
-        )
-        language = file.parent.name
-        entries = cast(list[dict[str, Any]], data.get("lexemes") or [])
-        for entry in entries:
-            image = entry.get("image")
-            if not isinstance(image, dict) or "file" not in image:
-                continue
-            path = (file.parent / str(cast(dict[str, Any], image)["file"])).resolve()
-            out.setdefault(path, []).append(pictured(entry, language))
+    for file, lexicon, _, _ in files:
+        pictures = _mapping(file)["pictures"]
+        entries = {str(e["id"]): e for e in _mapping(lexicon)["lexemes"]}
+        for lexeme, image in pictures.items():
+            if lexeme in entries:
+                path = (IMAGES / str(image["file"])).resolve()
+                out.setdefault(path, []).append(pictured(entries[lexeme], file.stem))
     return out
+
+
+def _mapping(file: Path) -> dict[str, Any]:
+    return cast(dict[str, Any], yamlio.load(file.read_text(encoding="utf-8")))

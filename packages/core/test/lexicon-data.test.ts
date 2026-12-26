@@ -20,7 +20,7 @@ const ROOT = resolve(import.meta.dirname, "../../..");
 /** A course's lexicon files as lexicon-source.ts serves them: lexemes.yaml and language.yaml, parsed. */
 const sourceOf = (course: string): LexiconSource => {
   const lexicon = (parse(readFileSync(join(ROOT, "courses", course, "course.yaml"), "utf8")) as { lexicon: string }).lexicon;
-  const read = (file: string): unknown => parse(readFileSync(join(ROOT, "lexicons", lexicon, file), "utf8"));
+  const read = (file: string): unknown => parse(readFileSync(join(ROOT, "packages/katantra/languages", lexicon, file), "utf8"));
   const source = { lexemes: read("lexemes.yaml"), language: read("language.yaml") };
   if (!isLexiconSource(source)) throw new Error(`${course}: no lexicon`);
   return source;

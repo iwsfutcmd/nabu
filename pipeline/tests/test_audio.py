@@ -40,6 +40,7 @@ from nabu.audio.providers import Clip, EspeakProvider, Request
 from nabu.compiler import compile_course
 from nabu.formkey import is_form
 from nabu.items import Content
+from nabu.paths import LANGUAGES
 from nabu.schema.models import AudioVoice
 
 from .conftest import REQUIRE_TOOLS, ROOT, CoreCli, trimmed_copy
@@ -121,11 +122,11 @@ ESPEAK_AUDIO = (
 @pytest.fixture
 def yue_copy(tmp_path: Path) -> Path:
     """The yue course's first unit, without audio: enough to synthesize, round-trip and
-    recompile in seconds (the whole course is ten units). Its lexicon is the repo's, found
-    beside the copy as lexicons/ is beside courses/."""
+    recompile in seconds (the whole course is ten units). Its lexicon is Katantra's, found
+    in lexicons/ beside the copy."""
     course = tmp_path / "yue"
     shutil.copytree(ROOT / "courses" / "yue", course, ignore=shutil.ignore_patterns("audio"))
-    (tmp_path / "lexicons").symlink_to(ROOT / "lexicons")
+    (tmp_path / "lexicons").symlink_to(LANGUAGES)
     path = course / "course.yaml"
     data = yamlio.load(path.read_text(encoding="utf-8"))
     assert len(data["units"]) > 1 and "audio" in data
@@ -308,10 +309,7 @@ def test_prune_lets_the_stale_clips_go_and_keeps_the_rest(
     # both, in a copy of the lexicons, or the token check refuses the sentences.
     lexicons = yue_copy.parent / "lexicons"
     lexicons.unlink()
-    shutil.copytree(ROOT / "lexicons", lexicons)
-    # The lexicon's pictures are found beside it, as courses/ is beside lexicons/.
-    (yue_copy.parent / "courses").mkdir()
-    (yue_copy.parent / "courses" / "images").symlink_to(ROOT / "courses" / "images")
+    shutil.copytree(LANGUAGES, lexicons)
     for path in (yue_copy / "units" / "intro.yaml", lexicons / "yue" / "lexemes.yaml"):
         text = path.read_text(encoding="utf-8")
         path.write_text(

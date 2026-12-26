@@ -66,7 +66,7 @@ Shantabai, Anil, Nirmala, Prakash and Mrs Deshmukh, in Pune, Mumbai, Nagpur and 
   never by hand; shown as ruby, never typed or graded.
 - **Units:** `units/uNN.yaml` (main), `units/cfNN.yaml` and `units/cvNN.yaml` (closed-first), `units/abc.yaml`
   (alphabet). Node ids `mr.uNN.<slug>`, sentence ids `s.uNN.<n>`, story nodes last.
-- **Lexicon:** lexicons/mr/lexemes.yaml (flat, sorted by id), lexicons/mr/language.yaml (the dimensions, the rules,
+- **Lexicon:** packages/katantra/languages/mr/lexemes.yaml (flat, sorted by id), packages/katantra/languages/mr/language.yaml (the dimensions, the rules,
   labels, `closed`). A lexeme's `form` is the transcription's notation, `_` marking a conjunct (docs/rules/mr.md).
 - **Tokens list the lexemes they write** (the merge model, ADR 0158): घोडे is `{lexeme: ghoda, base: true}, {lexeme:
   dir.pl}`; मोठी is `motha` + `f` + `dir.sg`; उठते is `uth` + `prs` + `f` + `1sg`; घरात is `{lexeme: ghar,

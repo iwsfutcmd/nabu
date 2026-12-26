@@ -19,7 +19,7 @@ describe("precheck: the checks a diff can break (#405)", () => {
   });
 
   it("a lexicon edit reaches every course using it, its vectors and conformance", () => {
-    expect(checksFor(["lexicons/yue/lexemes.yaml"], COURSES, TESTS)).toEqual([
+    expect(checksFor(["packages/katantra/languages/yue/lexemes.yaml"], COURSES, TESTS)).toEqual([
       { kind: "bundles" },
       { kind: "courses", courses: ["yue-Hant-HK"] },
       { kind: "placement" },
@@ -37,7 +37,7 @@ describe("precheck: the checks a diff can break (#405)", () => {
   });
 
   it("a shared lexicon file or the compiler reaches every course", () => {
-    for (const file of ["lexicons/gloss-labels.yaml", "pipeline/src/nabu/compiler/readings.py"])
+    for (const file of ["packages/katantra/languages/gloss-labels.yaml", "pipeline/src/nabu/compiler/readings.py"])
       expect(checksFor([file], COURSES, TESTS), file).toContainEqual({ kind: "courses", courses: ["apc", "es", "yue-Hant-HK"] });
   });
 
@@ -88,14 +88,14 @@ describe("precheck: the checks a diff can break (#405)", () => {
   });
 
   it("whatever make_lint_fixtures.py reads or writes checks the lint fixtures (#566)", () => {
-    for (const file of ["lexicons/chg/language.yaml", "lexicons/apc/lexemes.yaml", "pipeline/src/nabu/yamlio.py"]) expect(kinds([file]), file).toContain("lint-fixtures");
+    for (const file of ["packages/katantra/languages/chg/language.yaml", "packages/katantra/languages/apc/lexemes.yaml", "pipeline/src/nabu/yamlio.py"]) expect(kinds([file]), file).toContain("lint-fixtures");
     for (const file of ["clean.yaml", "lints/grading.variant-missing.yaml"]) expect(kinds([`pipeline/tests/fixtures/${file}`]), file).toEqual(["lint-fixtures"]);
     expect(kinds(["pipeline/tests/fixtures/make_lint_fixtures.py"])).toEqual(["lint-fixtures", "ruff"]);
-    for (const file of ["courses/es/units/u01.yaml", "pipeline/tests/test_lints.py", "lexicons/gloss-labels.yaml"]) expect(kinds([file]), file).not.toContain("lint-fixtures");
+    for (const file of ["courses/es/units/u01.yaml", "pipeline/tests/test_lints.py", "packages/katantra/languages/gloss-labels.yaml"]) expect(kinds([file]), file).not.toContain("lint-fixtures");
   });
 
   it("lists each kind once, bundles before what reads them", () => {
-    const checks = checksFor(["courses/es/a.yaml", "courses/apc/b.yaml", "lexicons/es/lexemes.yaml"], COURSES, TESTS);
+    const checks = checksFor(["courses/es/a.yaml", "courses/apc/b.yaml", "packages/katantra/languages/es/lexemes.yaml"], COURSES, TESTS);
     expect(checks.map((c) => c.kind)).toEqual(["bundles", "courses", "placement", "goldens", "regen", "conformance", "lint-fixtures"]);
     expect(checks[1]).toEqual({ kind: "courses", courses: ["apc", "es"] });
   });

@@ -68,7 +68,7 @@ describe("lexicon-source", () => {
         const { lexicon, orthographies } = yamlOf(`courses/${course}/course.yaml`) as { lexicon: string; orthographies: readonly string[] };
         // The profiles of the course's orthographies, `spell` statements and all (the rules explorer's).
         const profiles = Object.fromEntries(orthographies.map((o) => [o, yamlOf(`profiles/${o.replace("/", ".")}.yaml`)]));
-        expect(JSON.parse(answer.body ?? "")).toEqual({ course, lexicon, lexemes: yamlOf(`lexicons/${lexicon}/lexemes.yaml`), language: yamlOf(`lexicons/${lexicon}/language.yaml`), profiles });
+        expect(JSON.parse(answer.body ?? "")).toEqual({ course, lexicon, lexemes: yamlOf(`packages/katantra/languages/${lexicon}/lexemes.yaml`), language: yamlOf(`packages/katantra/languages/${lexicon}/language.yaml`), profiles });
       }
     },
     SLOW,

@@ -12,7 +12,7 @@ import { compileLanguage, findHeads, frameRoles, type CompiledLanguage, type Phr
 
 const ROOT = resolve(import.meta.dirname, "../../..");
 const language = (id: string, change: (d: LanguageDeclaration) => LanguageDeclaration = (d) => d): CompiledLanguage => {
-  const read = (file: string): unknown => parse(readFileSync(`${ROOT}/lexicons/${id}/${file}`, "utf8"));
+  const read = (file: string): unknown => parse(readFileSync(`${ROOT}/packages/katantra/languages/${id}/${file}`, "utf8"));
   const made = compileLanguage(change(read("language.yaml") as LanguageDeclaration), read("lexemes.yaml") as Lexicon);
   if (!made.ok) throw new Error(made.error.join("; "));
   return made.value;

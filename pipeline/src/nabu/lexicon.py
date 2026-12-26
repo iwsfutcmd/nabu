@@ -1,5 +1,5 @@
 """A language's lexicon as the pipeline reads it (ADR 0145; docs/migration-design.md):
-lexicons/<lang>/lexemes.yaml, every lexeme in one flat list, and language.yaml, what the language
+languages/<lang>/lexemes.yaml, every lexeme in one flat list, and language.yaml, what the language
 declares beside it (dimensions, lexical features, defaults, labels, named rules).
 
 A course points at its language's lexicon and its nodes at the entries; no entry names a unit.
@@ -16,7 +16,15 @@ from typing import TYPE_CHECKING, Any
 
 from pydantic import ValidationError
 
-from nabu.schema.models import Default, LanguageDeclaration, Lexeme, Lexicon
+from nabu.paths import IMAGES, REPO
+from nabu.schema.models import (
+    Default,
+    ImageAsset,
+    LanguageDeclaration,
+    Lexeme,
+    LexemePictures,
+    Lexicon,
+)
 
 if TYPE_CHECKING:
     # The compiler's package imports this module: its own are imported where they are used, so
@@ -97,17 +105,40 @@ def default_for(
 
 
 @dataclass
+class Pictures:
+    """The pictures of a language's lexemes: Nabu's own (courses/images/lexemes/<lang>.yaml, or a
+    one-file course's `own.pictures`), beside the lexicon, which is Katantra's (ADR 0192)."""
+
+    by_lexeme: Mapping[Any, ImageAsset]
+    root: Path
+    """The folder their files are relative to."""
+    doc: Doc | None = None
+    """Where `by_lexeme` stands."""
+
+    def __post_init__(self) -> None:
+        self._of = {str(k): v for k, v in self.by_lexeme.items()}
+
+    def of(self, lexeme: str) -> ImageAsset | None:
+        return self._of.get(lexeme)
+
+    def loc(self, lexeme: str) -> Loc:
+        from nabu.compiler.diagnostics import Loc
+
+        return Loc("courses/images/lexemes", 1) if self.doc is None else self.doc.loc(lexeme)
+
+
+@dataclass
 class Language:
     """A language's lexicon and declaration, with where each entry stands in its file."""
 
     code: str
     folder: Path
-    """Where its files are kept (lexicons/<lang>/, or a one-file course's own folder): what an
-    entry's picture is relative to."""
+    """Where its files are kept (languages/<lang>/, or a one-file course's own folder)."""
     lexicon: Lexicon
     declared: LanguageDeclaration
     doc: Doc
     declared_doc: Doc
+    pictures: Pictures
     index: dict[str, int] = field(default_factory=lambda: {})
     composites: dict[str, dict[str, Any]] = field(default_factory=lambda: {})
     """Each composite lexeme (ADR 0170: a base, and a pattern where a head joins it), as core
@@ -308,10 +339,39 @@ def _errors(doc: Doc, error: ValidationError) -> list[LexiconError]:
     return out
 
 
+def shown_path(path: Path) -> str:
+    """A language's file as diagnostics name it: from the repo's root, or, of a copy elsewhere,
+    from its lexicons/."""
+    if path.is_relative_to(REPO):
+        return path.relative_to(REPO).as_posix()
+    parts = path.parts
+    return "/".join(parts[parts.index("lexicons") :]) if "lexicons" in parts else path.name
+
+
+def pictures_file(code: str) -> Path:
+    return IMAGES / "lexemes" / f"{code}.yaml"
+
+
+def load_pictures(code: str) -> tuple[Pictures, list[LexiconError]]:
+    """The pictures of a language's lexemes, none where it has no file, and what is wrong."""
+    from nabu.compiler.source import load_doc
+
+    path = pictures_file(code)
+    if not path.is_file():
+        return Pictures({}, IMAGES), []
+    doc = load_doc(path, shown_path(path))
+    try:
+        source = LexemePictures.model_validate(doc.data)
+    except ValidationError as error:
+        return Pictures({}, IMAGES), _errors(doc, error)
+    return Pictures(source.pictures, IMAGES, doc.sub("pictures")), []
+
+
 def load_language(
     root: Path, code: str, display: Mapping[Path, str] | None = None
 ) -> tuple[Language | None, list[LexiconError]]:
-    """A language's lexicon from `root` (the repo's lexicons/), or what is wrong with it."""
+    """A language's lexicon from `root` (nabu.paths.LANGUAGES), with its pictures, or what is
+    wrong with it."""
     from nabu.compiler.diagnostics import Loc
     from nabu.compiler.source import load_doc
 
@@ -321,7 +381,7 @@ def load_language(
     errors: list[LexiconError] = []
     for name in ("lexemes.yaml", "language.yaml"):
         path = folder / name
-        label = shown.get(path, f"lexicons/{code}/{name}")
+        label = shown.get(path, shown_path(path))
         if not path.is_file():
             errors.append(LexiconError(Loc(label, 1), f"no {name} for {code}"))
             continue
@@ -337,7 +397,10 @@ def load_language(
         declared = LanguageDeclaration.model_validate(language_doc.data)
     except ValidationError as error:
         return None, _errors(language_doc, error)
-    lang = Language(code, folder, lexicon, declared, lexemes_doc, language_doc)
+    pictures, errors = load_pictures(code)
+    if errors:
+        return None, errors
+    lang = Language(code, folder, lexicon, declared, lexemes_doc, language_doc, pictures)
     compose(lang, lang=code, lexicons=str(root))
     return lang, []
 

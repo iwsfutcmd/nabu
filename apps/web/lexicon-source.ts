@@ -1,12 +1,12 @@
 /**
  * The lexicon's own files for the Data page's Lexicon and Language views and the rules explorer (debug
- * mode): each course's lexicon, lexicons/<lang>/lexemes.yaml and language.yaml (the course.yaml's
+ * mode): each course's lexicon, packages/katantra/languages/<lang>/lexemes.yaml and language.yaml (the course.yaml's
  * `lexicon:` names the language), and the profiles of the course's orthographies (profiles/<id>.yaml,
  * their `spell` statements with them: a bundle's profiles have none), parsed to JSON with nothing
  * dropped or reshaped, at lexicon-source/<course>.json. The app's bundles carry only what lessons need;
  * this is what the lexicon stores. Never part of a bundle.
  *
- * - The dev and preview servers serve it straight from courses/ and lexicons/ (`lexiconSource()`, a
+ * - The dev and preview servers serve it straight from courses/ and Katantra (`lexiconSource()`, a
  *   Vite plugin), as the audio check's data is served (audio-check.ts).
  * - `node lexicon-source.ts <dir>` writes it for a static site: Pages puts it beside the demo. A
  *   build without it (a self-hosted one) still shows the bundle's part, and says so.
@@ -19,11 +19,12 @@ import type { Connect, Plugin } from "vite";
 import { parse } from "yaml";
 
 const ROOT = resolve(import.meta.dirname, "../..");
+const LANGUAGES = "packages/katantra/languages";
 
 /** What the page loads for a course: its lexicon's two files, as parsed. */
 export interface LexiconSourceFile {
   readonly course: string;
-  /** The lexicon's language (lexicons/<lexicon>/). */
+  /** The lexicon's language (packages/katantra/languages/<lexicon>/). */
   readonly lexicon: string;
   /** lexemes.yaml. */
   readonly lexemes: unknown;
@@ -47,7 +48,7 @@ const courseFile = (course: string, root: string): { readonly lexicon?: unknown;
 /** The course's lexicon, where it names one whose files exist. */
 const lexiconOf = (course: string, root: string): string | undefined => {
   const lexicon = courseFile(course, root)?.lexicon;
-  return typeof lexicon === "string" && ID.test(lexicon) && existsSync(join(root, "lexicons", lexicon, "lexemes.yaml")) ? lexicon : undefined;
+  return typeof lexicon === "string" && ID.test(lexicon) && existsSync(join(root, LANGUAGES, lexicon, "lexemes.yaml")) ? lexicon : undefined;
 };
 
 /** The profiles of the course's orthographies, parsed, by id: those whose files exist. */
@@ -72,17 +73,17 @@ export const lexiconSourceOf = (course: string, root: string = ROOT): LexiconSou
   const lexicon = lexiconOf(course, root);
   if (lexicon === undefined) return undefined;
   const read = (name: string): unknown => {
-    const file = join(root, "lexicons", lexicon, name);
+    const file = join(root, LANGUAGES, lexicon, name);
     return existsSync(file) ? (parse(readFileSync(file, "utf8")) as unknown) : undefined;
   };
   return { course, lexicon, lexemes: read("lexemes.yaml"), language: read("language.yaml"), profiles: profilesOf(course, root) };
 };
 
-/** The lexicons no course names (lexicons/arb, ADR 0158: written so its rules can be checked first). */
+/** The lexicons no course names (packages/katantra/languages/arb, ADR 0158: written so its rules can be checked first). */
 export const lexiconsWithoutCourse = (root: string = ROOT): readonly string[] => {
   const used = new Set(readdirSync(join(root, "courses")).map((c) => lexiconOf(c, root)));
-  return readdirSync(join(root, "lexicons"))
-    .filter((l) => ID.test(l) && !used.has(l) && existsSync(join(root, "lexicons", l, "lexemes.yaml")))
+  return readdirSync(join(root, LANGUAGES))
+    .filter((l) => ID.test(l) && !used.has(l) && existsSync(join(root, LANGUAGES, l, "lexemes.yaml")))
     .sort();
 };
 
@@ -103,7 +104,7 @@ export const standaloneSourceOf = (lexicon: string, root: string = ROOT): Lexico
       .sort()
       .map((f) => [f.replace(/\.yaml$/u, "").replace(".", "/"), read(join(root, "profiles", f))]),
   );
-  return { course: lexicon, lexicon, lexemes: read(join(root, "lexicons", lexicon, "lexemes.yaml")), language: read(join(root, "lexicons", lexicon, "language.yaml")), profiles };
+  return { course: lexicon, lexicon, lexemes: read(join(root, LANGUAGES, lexicon, "lexemes.yaml")), language: read(join(root, LANGUAGES, lexicon, "language.yaml")), profiles };
 };
 
 const PREFIX = "/lexicon-source/";

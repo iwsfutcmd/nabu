@@ -1,7 +1,7 @@
 # Slovak: rules in a lexicon, as built (2026-11-25)
 
 Stages 1 to 4 of docs/rules-design.md for courses/sk, as apc had them. Every rule, branch, class, listed form and the
-profile's `spell` is REVIEW: drafted, not signed off. The sources are cited by page in lexicons/sk/language.yaml.
+profile's `spell` is REVIEW: drafted, not signed off. The sources are cited by page in packages/katantra/languages/sk/language.yaml.
 
 ## Counts
 

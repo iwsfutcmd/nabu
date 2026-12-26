@@ -16,6 +16,7 @@ import pytest
 from nabu.audio.course import apply_verdicts, audio_dir, read_index
 from nabu.compiler import compile_course
 from nabu.compiler.audio import ShippedClip, confirmed_by_person
+from nabu.paths import LANGUAGES
 from nabu.schema.models import AudioClip, AudioVerdicts
 
 from .conftest import ROOT, CoreCli, compiled_course, trimmed_copy
@@ -27,8 +28,7 @@ AT = "2026-11-05T13:45:00.000Z"
 def fa(tmp_path: Path) -> Path:
     course = tmp_path / "fa"
     shutil.copytree(ROOT / "courses" / "fa", course)
-    (tmp_path / "images").symlink_to(ROOT / "courses" / "images")
-    (tmp_path / "lexicons").symlink_to(ROOT / "lexicons")
+    (tmp_path / "lexicons").symlink_to(LANGUAGES)
     return course
 
 

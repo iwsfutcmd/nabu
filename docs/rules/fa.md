@@ -9,7 +9,7 @@
 
 ## Stage 1: the lexical forms and their spellings
 
-- **The notation** (`lexicons/fa/language.yaml`, `notation`): a form is the word as `courses/fa/vocalization.yaml`
+- **The notation** (`packages/katantra/languages/fa/language.yaml`, `notation`): a form is the word as its `vocalizations/fa-Arab.standard.yaml`
   marks it (fatha, kasra, damma; shadda; tanvin; a long vowel its letter alone; a consonant with no vowel bare; no
   sukun), so the forms carry the short vowels. Why: the vocalized layer can then be checked against the course's
   vocalization for every token (1,694 of 1,700 are), and the rules are stated on sounds (a final -e, a long ā or u,
@@ -53,12 +53,12 @@
 - **Listed** (`status: listed`, statement `llm:claude@rules-fa`, draft): 11 present stems from Yousef's list (آ, دَه,
   دار, بین, گیر, گُذَر, کُن, خواه, خُور, رَو, تَوان; two the course never conjugates: gereftan, gozashtan) and the copula's
   negative نیست and its independent version's 3sg present هَست. Where Yousef gives two (row / rav, deh / dah) the stem listed is the one
-  the course conjugates. **Pinned: none.** `nabu forms prune ../lexicons/fa` removed the copula's two pinned copies.
+  the course conjugates. **Pinned: none.** `nabu forms prune ../packages/katantra/languages/fa` removed the copula's two pinned copies.
 - **The numbers.** 1,700 tokens: 1,547 given by the rules (61 of them took a rule step: fa-past 27, fa-present-idan
   15, fa-present-andan 8, fa-glide 11; the rest by their forms and their affixes' allomorphs), 153 by a listed form,
   **0 unaccounted**, 0 pinned. The compile adds no warning.
 - **No engine, schema or compiler change.** (The branch carries the coordinator's notation commit, fe8f0dd.)
-- **Vectors:** `conformance/realise-fa.json` (53, realise-token over lexicons/fa) and `conformance/spell-fa.json` (90,
+- **Vectors:** `conformance/realise-fa.json` (53, realise-token over packages/katantra/languages/fa) and `conformance/spell-fa.json` (90,
   both statements over each realisation, against the course where it writes the token): one or more per branch and
   per allomorph, from the course's tokens where it writes them, else its lexemes in a cell it does not (بیا, نیامد,
   آقایان, khāne-i, khāne-am, اوست). Both harnesses pass (1,394 and 1,395).

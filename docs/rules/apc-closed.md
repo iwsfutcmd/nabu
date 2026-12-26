@@ -7,7 +7,7 @@
 
 ## What counts as closed
 
-`lexicons/apc/language.yaml`'s `closed` (read by the compiler's `Language.is_closed`):
+`packages/katantra/languages/apc/language.yaml`'s `closed` (read by the compiler's `Language.is_closed`):
 
 - every lexeme of the parts of speech ADP, AUX, CCONJ, DET, NUM, PART, PRON and SCONJ;
 - every bound lexeme (the person prefixes and endings, the mood and aspect zeros, the number and agreement endings,
@@ -60,8 +60,8 @@ a Form II verb), two names (Rami, Nour) and bukra.
 - tlete to 3ashra have their short form before a noun (tlet, arba3, khams, sett, sabe3, tmen, tese3, 3ashr: p. 171)
   as a free allomorph: the main track says the long one before a noun too (khamse w nos, 3ashra dollar), and an
   allomorph cannot yet ask whether the noun after it is plural.
-- The lemma of rattab takes its marks from vocalization.yaml's `lexemes` (beside the command's رَتِّب).
-- No word the main track writes gets new marks in vocalization.yaml: the track's tokens pin their own where they
+- The lemma of rattab takes its marks from the vocalization's `lexemes` (beside the command's رَتِّب).
+- No word the main track writes gets new marks in the vocalization: the track's tokens pin their own where they
   differ, so no clip of the main track goes stale.
 
 ## Not taught yet

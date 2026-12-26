@@ -23,7 +23,7 @@
   in 42 cells. By part of speech: NOUN 126, VERB 101, ADP 29, PRON 11, NUM 8, ADJ 6, PROPN 6, ADV 4, INTJ 4, SCONJ 2.
   The verb forms pinned whole: wayyiqtol 12, imperative 12, yiqtol 11, jussive 9, cohortative 5, infinitive 3,
   participle 3, qatal 2, weqatal 2, 5 on tokens with no values.
-- **Prune**: `nabu forms prune ../lexicons/hbo` removed 249 of the 326 spelling-only copies: 248, then after the
+- **Prune**: `nabu forms prune ../packages/katantra/languages/hbo` removed 249 of the 326 spelling-only copies: 248, then after the
   merge one more (הָלַךְ's imperative לְכָה, which sk's check of a cell's free forms finds its listed free form gives).
   The 77 it kept are cells the rules alone do not give (a pinned form with a lexical form gives them): copies, for
   the owner to drop or keep.
@@ -61,7 +61,7 @@
   before chooses the first two (`beside` in the profile, which the composer and the gate builder read); וָ hangs on the
   word's own stress, so it is not marked (#461, REVIEW).
 
-## The rules (lexicons/hbo/language.yaml)
+## The rules (packages/katantra/languages/hbo/language.yaml)
 
 - **Root classes**, the first that holds: iii-he, hollow (II-waw/yod), geminate, i-nun, i-yod, iii-alef, sound.
   Gutturals are template conditions (`radical`, `in`), not classes, so a I-guttural III-he verb (עָשָׂה) is one
@@ -181,7 +181,7 @@ no longer choose a verb's, an adjective's or a noun's values: they list the lexe
 realisation rules that added text by feature value are those lexemes' allomorphs. Every lexeme is REVIEW (JM's
 sections as above); every form, spelling, reading, pointing, context and clip is as it was.
 
-- **The verb forms** (lexicons/hbo/lexemes.yaml): the course tagged the perfect Aspect=Perf and the imperfect
+- **The verb forms** (packages/katantra/languages/hbo/lexemes.yaml): the course tagged the perfect Aspect=Perf and the imperfect
   Aspect=Imp, but the wayyiqtol Tense=Past and the weqatal Tense=Fut with no aspect (Mood=Ind and VerbForm=Fin on all
   four; for the aspect they carry since, see "The vavs' aspect" below), so the conjugation is its own lexeme and the person affixes are shared: `qatal` (∅, beside the weqatal's vav) and
   `weqatal` (וְ, JM § 43) before the perfect's endings; `yiqtol` (∅) and `wayyiqtol` (וַ, which rule:hbo-wayyiqtol's

@@ -1,11 +1,11 @@
 # Levantine Arabic (Lebanese) (courses/apc)
 
-Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lexicons/apc, its rules docs/rules/apc*.md.
+Notes for this language only; the root CLAUDE.md applies too. Its lexicon is packages/katantra/languages/apc, its rules docs/rules/apc*.md.
 
 ## The course (see docs/adr/0080)
 - apc has thirty units, checked against Kline (2022); units 21–30 (B1) were put through the rules by a generator kept
   in the reference library (`nabu/notes/apc/generator`), then edited as sources. Lexemes spelled alike take a suffix (ra7.fut, fi.can, men.than,
-  ba3d.still, jem3a.uni); multi-word patterns are rules (lexicons/apc/language.yaml `rules`: rule:used-to,
+  ba3d.still, jem3a.uni); multi-word patterns are rules (packages/katantra/languages/apc/language.yaml `rules`: rule:used-to,
   rule:was-doing, rule:shu-excl), named in a sentence's `uses`.
 - Spelling: -o/-a (his/her, him/her; enno, la2anno) are ـه/ـها as Kline writes them, ـو/ـا accepted; -on (their) is ـهن.
   Vowel marks put a damma before ـه (بَيُّه): the voice says -o from it. New vocalizations mark ج as a sun letter.
@@ -44,7 +44,7 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lex
 - apc follows Kline where the course differed (the owner, 2026-11-23): re7t, er2os, a3zmak, shrab, sefart, be7ki,
   b3at(li), ليكوا; the old spellings are accepted. A verb's lemma is its he-past as the rules give it; a lexeme cited
   in another cell says so (`citation`: 2a3ed, seken, wa2ef, khayef), and `nabu forms` checks lemmas through that cell.
-  A lemma whose letters the sentences write as another word takes its marks from vocalization.yaml's `lexemes`.
+  A lemma whose letters the sentences write as another word takes its marks from the vocalization's `lexemes`.
   apc's clips carry word timings (`nabu audio align`).
 - docs/lexical-forms/apc.yaml and apc-review.md are a frozen record.
 
@@ -85,6 +85,6 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lex
 ## Composed sentences (#38, ADR 0171)
 - `composed: true`, `lexicalSwaps: {pos: [NOUN], each: 1}`. Subject swaps are pronouns only (closed class); a noun or
   name for another is a lexical swap. ana and nehna say no gender: a composed sentence's accept set takes both
-  (`phrase-variants` `open`). A composed word vocalization.yaml lacks is marked by the layer's `spell` (#313).
+  (`phrase-variants` `open`). A composed word the vocalization lacks is marked by the layer's `spell` (#313).
 - A predicate the merge could give the wrong subject states it (`n`, `head`, `rel: nsubj`, as s.cv07.15); la7al is
   `Reflex=Yes` (its ending is its subject's).

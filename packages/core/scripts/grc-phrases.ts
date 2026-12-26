@@ -1,5 +1,5 @@
 /**
- * Attic Greek phrases (merging across words: lexicons/grc's `phrase`, one merge, ADR 0158 carried to phrases): a
+ * Attic Greek phrases (merging across words: packages/katantra/languages/grc's `phrase`, one merge, ADR 0158 carried to phrases): a
  * subject marks its person and number on its verb (a neuter plural may leave its number unmarked); the article, a
  * possessive and an adjective take their noun's gender, number and case; a preposition governs its noun's case; an
  * owner is genitive. Writes the tables a reviewer reads, docs/rules/grc-phrases.md, and the vectors that pin them,
@@ -28,10 +28,10 @@ import {
 
 const ROOT = resolve(import.meta.dirname, "../../..");
 const declared = parse(
-  readFileSync(`${ROOT}/lexicons/grc/language.yaml`, "utf8"),
+  readFileSync(`${ROOT}/packages/katantra/languages/grc/language.yaml`, "utf8"),
 ) as LanguageDeclaration;
 const lexicon = parse(
-  readFileSync(`${ROOT}/lexicons/grc/lexemes.yaml`, "utf8"),
+  readFileSync(`${ROOT}/packages/katantra/languages/grc/lexemes.yaml`, "utf8"),
 ) as Lexicon;
 const profile = parse(
   readFileSync(`${ROOT}/profiles/grc-Grek.polytonic.yaml`, "utf8"),
@@ -152,7 +152,7 @@ const HEADS = [
 ] as const;
 
 let out = `# grc phrases: agreement and government across words (generated)
-Written by packages/core/scripts/grc-phrases.ts from lexicons/grc and profiles/grc-Grek.polytonic.yaml: never by hand.
+Written by packages/core/scripts/grc-phrases.ts from packages/katantra/languages/grc and profiles/grc-Grek.polytonic.yaml: never by hand.
 Merging across words: each phrase is its words joined by their relations (a token's \`head\` and \`rel\`). One merge: a word
 merges onto its head's phrase as a lexeme merges onto its word, by its part of speech's \`on\` in language.yaml's
 \`phrase\`. Every ruling here is REVIEW (drafted 2026-12-18, #59, from the Cambridge Grammar of Classical Greek, CGCG).

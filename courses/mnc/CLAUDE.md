@@ -1,6 +1,6 @@
 # Manchu (courses/mnc)
 
-Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lexicons/mnc, its rules docs/rules/mnc*.md.
+Notes for this language only; the root CLAUDE.md applies too. Its lexicon is packages/katantra/languages/mnc, its rules docs/rules/mnc*.md.
 
 ## The course (see docs/adr/0168)
 - courses/mnc is written Manchu of the Qing for English speakers, A1 to A2, read and written (no audio; `facets` as

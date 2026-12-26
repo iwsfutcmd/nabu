@@ -1,5 +1,5 @@
 /**
- * Marathi agreement across words (lexicons/mr's `phrase`, one merge, ADR 0158 carried to phrases): a subject marks its
+ * Marathi agreement across words (packages/katantra/languages/mr's `phrase`, one merge, ADR 0158 carried to phrases): a subject marks its
  * person and number on its verb, a noun subject its gender too; a past verb that takes an object agrees with the object
  * instead; an adjective or a possessive takes its noun's gender, number and case. Writes docs/rules/mr-phrases.md and
  * conformance/realise-mr-phrases.json. Run from packages/core after changing the rules (and
@@ -13,8 +13,8 @@ import { parse } from "yaml";
 import { compileLanguage, compileSpeller, findHeads, phraseVariants, realisePhrase, spell, type PhraseRealisedWord, type PhraseWord } from "../src/lexicon/index.ts";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
-const declared = parse(readFileSync(`${ROOT}/lexicons/mr/language.yaml`, "utf8")) as LanguageDeclaration;
-const lexicon = parse(readFileSync(`${ROOT}/lexicons/mr/lexemes.yaml`, "utf8")) as Lexicon;
+const declared = parse(readFileSync(`${ROOT}/packages/katantra/languages/mr/language.yaml`, "utf8")) as LanguageDeclaration;
+const lexicon = parse(readFileSync(`${ROOT}/packages/katantra/languages/mr/lexemes.yaml`, "utf8")) as Lexicon;
 const devaProfile = parse(readFileSync(`${ROOT}/profiles/mr-Deva.standard.yaml`, "utf8")) as OrthographyProfile;
 const lang = compileLanguage(declared, lexicon);
 const notation = declared.notation ?? { sets: {} };
@@ -97,7 +97,7 @@ const HEADS = [
 const name = (s: string): string => s.replace(/^\*/u, "").replace(/,(dir|dir\.sg)$/u, "").replace(",dir.pl", " (pl)");
 
 let out = `# mr phrases: agreement across words (generated)
-Written by packages/core/scripts/mr-phrases.ts from lexicons/mr and profiles/mr-Deva.standard.yaml: never by hand.
+Written by packages/core/scripts/mr-phrases.ts from packages/katantra/languages/mr and profiles/mr-Deva.standard.yaml: never by hand.
 Merging across words: each phrase is its words joined by their relations (a token's \`head\` and \`rel\`). One merge: a word
 merges onto its head's phrase as a lexeme merges onto its word, by its part of speech's \`on\` in language.yaml's
 \`phrase\`. A subject in the direct case (\`nsubj\`) stands before its verb and marks its person and number there; a noun

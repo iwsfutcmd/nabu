@@ -19,6 +19,7 @@ from nabu import yamlio
 from nabu.cli import app
 from nabu.compiler.build import Compiled
 from nabu.corecli import CoreCli
+from nabu.paths import LANGUAGES
 from nabu.review import (
     COMPOSED_REVIEW,
     MIN_LEXICAL_SAMPLE,
@@ -170,10 +171,9 @@ def test_a_reviewed_provenance_is_one_flow_line() -> None:
 def course(tmp_path: Path) -> Path:
     out = tmp_path / "courses" / "apc"
     shutil.copytree(ROOT / "courses" / "apc", out, ignore=shutil.ignore_patterns("audio"))
-    shutil.copytree(ROOT / "courses" / "images", tmp_path / "courses" / "images")
     # The language's lexicon, where the compiler looks for it (a sign-off never edits it).
     (tmp_path / "lexicons").mkdir()
-    (tmp_path / "lexicons" / "apc").symlink_to(ROOT / "lexicons" / "apc")
+    (tmp_path / "lexicons" / "apc").symlink_to(LANGUAGES / "apc")
     return out
 
 

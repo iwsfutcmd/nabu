@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nabu.invalid/schemas/v0/lexeme-pictures.schema.json",
+  "title": "LexemePictures",
+  "description": "The pictures of a language's lexemes (courses/images/lexemes/<lang>.yaml): Nabu's own, beside the lexicon, which is Katantra's (ADR 0192). A file is relative to courses/images/.",
+  "type": "object",
+  "required": ["language", "pictures"],
+  "additionalProperties": false,
+  "properties": {
+    "language": { "$ref": "common.schema.json#/$defs/LanguageCode" },
+    "pictures": { "$ref": "#/$defs/PicturesByLexeme" }
+  },
+  "$defs": {
+    "PicturesByLexeme": {
+      "title": "PicturesByLexeme",
+      "description": "Lexeme id → its picture.",
+      "type": "object",
+      "propertyNames": { "$ref": "common.schema.json#/$defs/LexemeId" },
+      "additionalProperties": { "$ref": "common.schema.json#/$defs/ImageAsset" }
+    }
+  }
+}

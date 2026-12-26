@@ -1,5 +1,5 @@
 /**
- * Biblical Hebrew phrases (merging across words: lexicons/hbo's `phrase`, one merge, ADR 0158 carried to phrases): a
+ * Biblical Hebrew phrases (merging across words: packages/katantra/languages/hbo's `phrase`, one merge, ADR 0158 carried to phrases): a
  * subject marks its person, gender and number on its finite verb, its gender and number on a participle or adjective
  * predicate; an attributive adjective takes its noun's gender and number. Writes the tables a reviewer reads,
  * docs/rules/hbo-phrases.md, and the vectors that pin them, conformance/realise-hbo-phrases.json. Run from
@@ -27,10 +27,10 @@ import {
 
 const ROOT = resolve(import.meta.dirname, "../../..");
 const declared = parse(
-  readFileSync(`${ROOT}/lexicons/hbo/language.yaml`, "utf8"),
+  readFileSync(`${ROOT}/packages/katantra/languages/hbo/language.yaml`, "utf8"),
 ) as LanguageDeclaration;
 const lexicon = parse(
-  readFileSync(`${ROOT}/lexicons/hbo/lexemes.yaml`, "utf8"),
+  readFileSync(`${ROOT}/packages/katantra/languages/hbo/lexemes.yaml`, "utf8"),
 ) as Lexicon;
 const profile = parse(
   readFileSync(`${ROOT}/profiles/hbo-Hebr.tiberian.yaml`, "utf8"),
@@ -161,7 +161,7 @@ const sid = (s: string): string =>
   s.replace(/[*,]/gu, (c) => (c === "*" ? "" : "-"));
 
 let out = `# hbo phrases: agreement across words (generated)
-Written by packages/core/scripts/hbo-phrases.ts from lexicons/hbo and profiles/hbo-Hebr.tiberian.yaml: never by hand.
+Written by packages/core/scripts/hbo-phrases.ts from packages/katantra/languages/hbo and profiles/hbo-Hebr.tiberian.yaml: never by hand.
 Merging across words: each phrase is its words joined by their relations (a token's \`head\` and \`rel\`). One merge: a word
 merges onto its head's phrase as a lexeme merges onto its word, by its part of speech's \`on\` in language.yaml's
 \`phrase\`. Every ruling here is REVIEW (drafted 2026-12-18, issue #64, for the owner's sign-off).

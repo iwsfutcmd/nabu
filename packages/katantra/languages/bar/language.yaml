@@ -1,0 +1,288 @@
+# What bar declares beside its lexicon (../../schemas/language.schema.json): its dimensions, features and labels.
+# South Tyrolean (ADR 0156), in Universal Dependencies' terms as the German treebanks use them (Mood=Sub for the
+# subjunctive II, Tense=Past with it; an adverbial adjective is ADJ; Polite=Form for Sie). Departures, stated: the
+# participle is VerbForm=Part alone (the dialect has no other); a predicative adjective carries no features (it is
+# its lemma); a noun's case is its phrase's (the article shows it, the noun mostly does not).
+# Three cases: the dialect has no genitive (Weiß 46: none anywhere in Bavarian but one village). No defaults: a
+# noun's gender is stored on every noun, since the dialect drops the endings that tell it in German (Kuchl, Schual).
+id: bar
+license: CC0-1.0
+provenance: {author: 'llm:claude@bar-course-v1', status: draft}
+varieties: [bar-IT]
+registers: [formal, neutral]
+dimensions:
+  NOUN: [Case, Number]
+  PROPN: [Case, Number]
+  ADJ: [Case, Gender, Number]
+  DET: [Case, Gender, Number]
+  PRON: [Case]
+  VERB: [Mood, Number, Person, Tense, VerbForm]
+  AUX: [Mood, Number, Person, Tense, VerbForm]
+lexical:
+  NOUN: [Gender]
+  PROPN: [Gender]
+citation:
+  NOUN: {Case: Nom, Number: Sing}
+  PROPN: {Case: Nom, Number: Sing}
+  DET: {Case: Nom, Gender: Masc, Number: Sing}
+  PRON: {Case: Nom}
+  VERB: {VerbForm: Inf}
+  AUX: {VerbForm: Inf}
+# A verb's lexical form is its stem (red, kemm, hob: docs/rules/bar.md), not its infinitive: the infinitive is the stem
+# merged with inf (-n), as every other form is a merge, and the lemma is checked as that merge gives it.
+stemmed: [VERB, AUX]
+# What a word requires before it is whole (ADR 0158; docs/rules/bar.md): a verb or an auxiliary a form (a tense or
+# mood, the imperative, the infinitive or the participle), a tense or mood then a person; a noun, a name or an
+# article a number and a case (an article's number comes with its gender, ms, fs, ns, or is the plural). An adjective
+# and a pronoun require nothing: a predicative adjective is its lemma, and a pronoun that never changes is its own. REVIEW.
+requires:
+  VERB: [VerbForm]
+  AUX: [VerbForm]
+  NOUN: [Number, Case]
+  PROPN: [Number, Case]
+  DET: [Number, Case]
+  PRON: [Case]  # a pronoun merges its case (the owner, 2026-12-08); its number is its own
+# REVIEW: shown after a verb's lemma (docs/rules-design.md, stage 4), as German dictionaries cite a verb with its
+# participle and Moser cites the perfect's (megn <hat megn>): redn / gredt, kemmen / kemmen, gian / gongen. Every verb
+# of the course has one, by the rules or a listed stem or form. A modal's is its infinitive (Weiß 50–54: the
+# substitute infinitive; Moser: hat megn), so megn and welln show theirs twice. AUX is left out: hobm / ghobt and
+# sein / gwesn would help, the modals' doubled forms less (for the owner).
+principalParts:
+  VERB: [{VerbForm: Part}]
+bare:
+  NOUN: {Case: Nom, Number: Sing}
+  PROPN: {Case: Nom, Number: Sing}
+  DET: {Case: Nom, Gender: Masc, Number: Sing}
+  PRON: {Case: Nom}
+  VERB: {VerbForm: Inf}
+  AUX: {VerbForm: Inf}
+# The closed classes (ADR 0162), which the closed-first track teaches before its vocabulary: these parts of speech,
+# every bound lexeme, and the words counted with them as fa's are (the owner, 2026-11-29, for fa: have, want, can,
+# must; the light verbs; the pronominal adverbs): the modals megn and welln (hobm, sein and the other modals are AUX),
+# tian (do; the would of rule:tian-would), gearn and liaber (liking is said with them), and the pronominal and
+# focus adverbs. docs/rules/bar-closed.md lists them with Moser's (2015) entries. REVIEW.
+closed:
+  pos: [ADP, AUX, CCONJ, DET, NUM, PART, PRON, SCONJ]
+  also: ['lexeme:a.auch', 'lexeme:dert', 'lexeme:do', 'lexeme:gearn', 'lexeme:iatz', 'lexeme:lei', 'lexeme:liaber', 'lexeme:megn', 'lexeme:nor', 'lexeme:nou', 'lexeme:schun', 'lexeme:sehr', 'lexeme:tian', 'lexeme:welln', 'lexeme:wia', 'lexeme:wiaviel', 'lexeme:wo']
+  # bissl stands only inside the phrase a bissl (lexeme:a-bissl), which the track teaches: never written alone.
+  except: ['lexeme:bissl']
+features:
+  Case: [Acc, Dat, Nom]
+  Definite: [Def, Ind]
+  Gender: [Fem, Masc, Neut]
+  Gender[psor]: [Masc]
+  Mood: [Imp, Ind, Sub]
+  NumType: [Card]
+  Number: [Plur, Sing]
+  Number[psor]: [Plur, Sing]
+  Person: ['1', '2', '3']
+  Person[psor]: ['1', '2', '3']
+  Polarity: [Neg]
+  Polite: [Form]
+  Poss: ['Yes']
+  PronType: [Art, Dem, Ind, Int, Neg, Prs, Tot]
+  Tense: [Past, Pres]
+  VerbForm: [Fin, Inf, Part]
+labels:
+- {feats: {Mood: Ind, Number: Sing, Person: '1', Tense: Pres, VerbForm: Fin}, gloss: {en: 'present: I (i)'}, notes: {en: 'The bare stem: i bin, i hon, i kimm, i red.'}}
+- {feats: {Mood: Ind, Number: Sing, Person: '2', Tense: Pres, VerbForm: Fin}, gloss: {en: 'present: you (du), -sch'}, notes: {en: 'Always -sch, where German has -st: du bisch, du hosch, du kimmsch, du redsch. Some write -scht.'}}
+- {feats: {Mood: Ind, Number: Sing, Person: '3', Tense: Pres, VerbForm: Fin}, gloss: {en: 'present: he, she, it (er, sie, es)'}, notes: {en: 'Mostly -t: er hot, sie redt, es geat; er isch, he is; er kimp, he comes.'}}
+- {feats: {Mood: Ind, Number: Plur, Person: '1', Tense: Pres, VerbForm: Fin}, gloss: {en: 'present: we (mir)'}, notes: {en: 'The same as the infinitive: mir sein, mir hobm, mir redn.'}}
+- {feats: {Mood: Ind, Number: Plur, Person: '2', Tense: Pres, VerbForm: Fin}, gloss: {en: 'present: you, several people (es), -ts'}, notes: {en: 'Es seids, es hobts, es kemmts: the dialect''s ihr seid. The -ts is the pronoun es grown onto the verb (Moser).'}}
+- {feats: {Mood: Ind, Number: Plur, Person: '3', Tense: Pres, VerbForm: Fin}, gloss: {en: 'present: they, and you politely (sie, Sie)'}, notes: {en: 'The same as the infinitive: sie sein, Sie hobm.'}}
+- {feats: {Mood: Ind, Tense: Past, VerbForm: Fin}, gloss: {en: 'past: wor (was)'}, notes: {en: 'Sein is the one verb with a past of its own: i wor, du worsch, mir worn. Every other verb says the past with hobm or sein and its participle.'}}
+- {feats: {Mood: Sub}, gloss: {en: 'would: tat, hatt (the subjunctive)'}, notes: {en: 'I tat gearn kemmen: I would like to come. I hatt gearn a Wosser: I would like some water.'}}
+- {feats: {Mood: Imp}, gloss: {en: 'command (du): kimm! gea! huck di her!'}, notes: {en: 'The bare stem, to one person you say du to.'}}
+- {feats: {VerbForm: Part}, gloss: {en: 'participle: gessn, gongen, gmocht'}, notes: {en: 'With hobm or sein it makes the past: i hon gessn (I ate), i bin gongen (I went). Most begin with g-.'}}
+- {feats: {VerbForm: Inf}, gloss: {en: 'infinitive'}, notes: {en: 'What a dictionary lists: sein, hobm, kemmen, redn. After a verb like miassn or welln: i muaß orbatn.'}}
+- {feats: {Case: Nom}, gloss: {en: 'subject (nominative)'}, notes: {en: 'Who or what does it: der Tatte, di Mamme, ''s Kind.'}}
+- {feats: {Case: Acc}, gloss: {en: 'object (accusative): in, an'}, notes: {en: 'Who or what it is done to. Only the masculine shows it: der Hund, but i siach in Hund, i hon an Hund. After fir and um, and after in and af for where to.'}}
+- {feats: {Case: Dat}, gloss: {en: 'to, for; after va, mit, bei, za (dative)'}, notes: {en: 'Masculine and neuter in, an; feminine der, ar; plural di: mit der Mamme, va in Tatte, bei di Kinder. After in and af for where something is: in der Kuchl.'}}
+- {feats: {Gender: Masc}, gloss: {en: 'masculine: der, a … -er'}, notes: {en: 'Der Tatte, a guater Wein. Every noun is masculine, feminine or neuter, and the words with it take its gender.'}}
+- {feats: {Gender: Fem}, gloss: {en: 'feminine: di, a … -e'}, notes: {en: 'Di Mamme, a guate Suppe.'}}
+- {feats: {Gender: Neut}, gloss: {en: 'neuter: ''s, a … -s'}, notes: {en: '''s Haus, a schians Madl. Girls (Madl) and children (Kind) are neuter, as in German.'}}
+- {feats: {Number: Plur}, gloss: {en: 'plural'}, notes: {en: 'Kinder, Buabm, Heiser, Epfl: more than one. The article is di for every gender.'}}
+# The role each slot of a frame plays (ADR 0190), the first rule that fits; a slot's own `role` overrides it. REVIEW.
+roles:
+- {rel: nsubj, with: [obj], role: agent}
+- {rel: obj, role: patient}
+- {rel: iobj, role: recipient}
+- {rel: nsubj, role: agent}
+# Which of two nominatives on either side of sein or hoaßn is described, its subject (ADR 0190): the one that refers more
+# plainly, a name (Mei Bruader isch der Hannes: Hannes), then a noun with the definite article, else the first. A
+# possessive says nothing of definiteness here (Definite is the articles'). REVIEW.
+predication: {across: true, subject: [{pos: [PROPN]}, {with: {rel: det, has: {Definite: Def}}}, {before: true}]}
+# Merging across words (ADR 0158 carried to phrases; docs/rules/bar-phrases.md). Drafted 2026-12-17, every ruling REVIEW.
+phrase:
+  PRON:
+    'on':
+      rel: nsubj
+      pos: [VERB, AUX]
+      as: {Case: Nom}
+      marks: {Person: Person, Number: Number}
+      drop: {where: {Person: '2'}, at: after}
+    notes: {en: 'A subject pronoun is in the nominative and its verb takes its person and number: i bin, du bisch, mir sein. Du and es may be left out, since -sch and -ts say who is meant (Wia hoasch? Bisch va Brixn?): Weiß (1998) pp. 116–133 states it for Bavarian as a whole in the second person only; in the first and third person the pronoun stands. Not the topic drop of Weiß pp. 58–60.'}
+  NOUN:
+    'on':
+      rel: nsubj
+      pos: [VERB, AUX]
+      as: {Case: Nom}
+      marks: {Person: Person, Number: Number}
+    realises: {Person: '3'}
+    default: {Definite: Ind}
+    notes: {en: 'A noun heads a third person''s phrase: as a subject it is nominative and its verb takes the third person and its number (der Hund bellt, di Kinder spieln).'}
+  PROPN:
+    'on':
+      rel: nsubj
+      pos: [VERB, AUX]
+      as: {Case: Nom}
+      marks: {Person: Person, Number: Number}
+      or:
+      - {rel: vocative, pos: [VERB, AUX], as: {Case: Nom}}
+    realises: {Person: '3'}
+    default: {Definite: Ind}
+    notes: {en: 'A name, as a noun: Hannes isch va Meran. One addressed is in the nominative and marks nothing on the verb (Servus Lena! Wia wor dei Wochnend?), stated on its token (`vocative`, UD''s). REVIEW.'}
+  DET:
+    'on':
+      rel: det
+      at: before
+      pos: [NOUN, PROPN]
+      has: {Number: Plur}
+      agrees: [Number, Case]
+      brings: [Definite]
+      or:
+      - rel: det
+        pos: [NOUN, PROPN]
+        agrees: [Gender, Number, Case]
+        brings: [Definite]
+    notes: {en: 'An article, a possessive or koan stands before its noun and takes its gender, number and case: der Tatte, di Mamme, ''s Kind; in Tatte, mit der Mamme. In the plural it shows no gender (di Kinder). The noun marks no case: the article carries it (Weiß 1998 pp. 44–48).'}
+  ADJ:
+    'on':
+      rel: amod
+      at: before
+      pos: [NOUN, PROPN]
+      has: {Number: Plur}
+      agrees: [Number, Case, Definite]
+      or:
+      - rel: amod
+        pos: [NOUN, PROPN]
+        agrees: [Gender, Number, Case, Definite]
+    notes: {en: 'An adjective before its noun takes its gender, number and case, as the article does: a guater Wein, a guate Suppe, a schians Madl. After sein it takes none (der Wein isch guat).'}
+  ADP:
+    'on':
+      rel: case
+      at: before
+      pos: [NOUN, PROPN, PRON]
+      agrees: [Case]
+    notes: {en: 'A preposition stands before its noun or pronoun, which takes the case the preposition governs (its own Case, as UD gives one): va, mit, bei, za, noch, aus the dative; fir, ohne, um the accusative; in and af either, the dative for where something is, the accusative for where to.'}
+rules:
+- {id: 'rule:tian-would', gloss: {en: 'tat + infinitive: would …'}, notes: {en: 'I tat gearn kemmen: I would like to come. Tat is the old past of tian (to do); with another verb it is the dialect''s würde.'}}
+# The rewrites, named for a learner with their branches (ADR 0173: core gateNames). Drafted 2026-12-17, REVIEW.
+- id: 'rule:bar-e-i'
+  name: {en: "the e of kemmen, gebm, essn in the singular"}
+  branches: {i: {en: "i in the present singular and the command (i kimm, gib!)"}}
+- id: 'rule:bar-umlaut'
+  name: {en: "umlaut in the plural"}
+  branches: {au: {en: "au becomes ei (Haus, Heiser)"}, ua: {en: "ua becomes ia (Bruader, Briader)"}, vowel: {en: "a, o become e, u becomes i (Apfl, Epfl; Tog, Teg)"}}
+- id: 'rule:bar-ian'
+  name: {en: "the stems of gian and tian before -n"}
+  branches: {ea: {en: "ea becomes ia (gian)"}, ua: {en: "ua becomes ia (tian)"}}
+- id: 'rule:bar-ablaut'
+  name: {en: "the participle's vowel (trunkn, gholfn)"}
+  branches: {u: {en: "i becomes u before a nasal (trinkn, trunkn)"}, o: {en: "e becomes o before l or r (helfn, gholfn; sterbm, gstorbm)"}}
+- id: 'rule:bar-third-fusion'
+  name: {en: "the stem and -t for he and she"}
+  branches: {b: {en: "b and -t become p (gip)"}, m: {en: "mm and -t become mp (kimp)"}}
+- id: 'rule:bar-ge'
+  name: {en: "the participle's g-"}
+  branches: {plosive: {en: "not written before b, d, g, k, p, t, z (kemmen, brocht)"}, ver: {en: "not written before ver-"}}
+- id: 'rule:bar-nasal'
+  name: {en: "-n after a nasal"}
+  branches: {en: {en: "-en after m, n, ng (kemmen, singen)"}}
+- id: 'rule:bar-assimilation'
+  name: {en: "-n after b"}
+  branches: {m: {en: "-m after b (hobm, gebm)"}}
+- id: 'rule:bar-epenthesis'
+  name: {en: "-t after t or a plosive and n"}
+  branches: {t: {en: "-et after t (orbatet)"}, nasal: {en: "-et after a plosive and n (regnet)"}}
+- id: 'rule:bar-scht'
+  name: {en: "st inside a word"}
+  branches: {scht: {en: "scht before a vowel (koschtet beside kostn)"}}
+- id: 'rule:bar-sibilant'
+  name: {en: "-sch after an s-sound"}
+  branches: {sz: {en: "ß and -sch are -sch (muasch)"}, ss: {en: "ss and -sch are -sch"}, sch: {en: "sch and -sch are -sch"}}
+- id: 'rule:bar-adjective-e'
+  name: {en: "an adjective's -s after an s-sound"}
+  branches: {es: {en: "-es after s, ß, x, z, sch (groaßes, frisches)"}}
+- id: 'rule:bar-plural-e'
+  name: {en: "a noun's final e before the plural's -n"}
+  branches: {drop: {en: "gives way to -n (Tatte, Tattn)"}}
+- id: 'rule:bar-poss-n'
+  name: {en: "the n of mei, dei, sei"}
+  branches: {n: {en: "comes back before an ending's vowel (meine, meiner)"}}
+- id: 'rule:bar-degemination'
+  name: {en: "n and -n at a word's end"}
+  branches: {one: {en: "written as one n (koan, Keschtn)"}}
+# Rules in a lexicon (docs/rules-design.md; docs/rules/bar.md): the classes the rules read, the notation and the
+# rewrites. bar merges lexemes (ADR 0158, 2026-11-29): what its realisation rules added by feature value is the affix
+# lexemes' own forms now (lexemes.yaml: the person endings, the tenses' and moods' zeros, the infinitive, the
+# participle's g- … -t, a noun's plural, an adjective's and an article's endings, the cases' zeros), each allomorph
+# chosen by its base's class or part of speech and the word's values, as the rules chose their branches. Every
+# allomorph and rewrite is REVIEW until the owner signs it off, with its source: Moser (2015) by headword or appendix
+# section (or, where the library's notes, nabu/notes/bar/survey.md, give a form without its headword, by their
+# section), Weiß (1998) by page where he states it for Bavarian as a whole, the course where neither has it (said so),
+# or Claude's.
+classes:
+- {id: strong, pos: VERB, gloss: {en: 'participle in -n: gessn, gfohrn, kemmen'}, notes: {en: 'REVIEW: the strong verbs (and sein, an AUX): their participle ends in -n where the others end in -t (gmocht, gredt). Moser: the participles gebm, kemmen, gangen (the notes, §1.3).'}}
+- {id: e-i, pos: VERB, gloss: {en: 'e becomes i in the singular: i kimm, i iss, gib!'}, notes: {en: 'REVIEW: the stem''s e is i in the present singular and the command (Moser: kimm, gib, nimm; the notes, §1.3); Claude''s for essn and helfn, as German has it.'}}
+- {id: ablaut-iii, pos: VERB, gloss: {en: 'participle with u or o: trunkn, gfundn, gsungen, gholfn'}, notes: {en: 'The strong verbs whose stem vowel is i before a nasal (trinkn, findn, singen) take u in the participle, and e before l (helfn) takes o, as in German (the third ablaut series; Moser: trunkn [the course], gholfn). Claude''s for findn and singen.'}}
+- {id: ian, pos: VERB, gloss: {en: 'ea and ua become ia before -n: gian, tian'}, notes: {en: 'Gea- (go) and tua- (do) say ia where -n follows: the infinitive and the plural''s we and they (Moser: gian [gian¹], gian mer; tian, its compounds), but i gea, er geat, tua!, er tuat.'}}
+- {id: modal, pos: VERB, gloss: {en: 'the modals: er konn, er muaß, er will (no -t)'}, notes: {en: 'REVIEW: kinnen, miassn, derfn (AUX), welln, megn: no -t for he and she (Moser: muaß [akrat], will [ochn, joa²]); the participle is the infinitive (Weiß 50–54: the substitute infinitive; Moser: hat megn).'}}
+- {id: past, pos: VERB, gloss: {en: 'a past of its own: wor (sein)'}, notes: {en: 'REVIEW: sein (an AUX) alone keeps a simple past (Moser: war [Tschach, zivil], which the course writes wor).'}}
+- {id: subjunctive, pos: VERB, gloss: {en: 'a subjunctive of its own: hatt, tat'}, notes: {en: 'REVIEW: hobm (an AUX) and tian keep a subjunctive of their own (Moser: hatt [hobm, guatnkei]; tetn, Deutschn. [Fetz]); every other verb says it with tat (rule:tian-would).'}}
+- {id: pl-zero, pos: NOUN, gloss: {en: 'plural the same as the singular: Hund, Knedl, Zimmer'}, notes: {en: 'REVIEW: most masculines have no ending in the plural (Moser: Feler, Fetzer); the course''s Johr and Zimmer (neuter) too.'}}
+- {id: pl-er, pos: NOUN, gloss: {en: 'plural in -er: Kinder, Heiser'}, notes: {en: 'REVIEW: the neuter plural in -er, often with umlaut (Moser: Jecher, Keater, Boaner).'}}
+- {id: pl-n, pos: NOUN, gloss: {en: 'plural in -n: Tattn, Keschtn'}, notes: {en: 'REVIEW: most feminines, a final -e giving way to it (Moser: Basln, Achn; Tattn [Tatte]).'}}
+- {id: umlaut, pos: NOUN, gloss: {en: 'umlaut in the plural: Epfl, Teg, Heiser, Briader'}, notes: {en: 'REVIEW: a and o for e, u for i, au for ei, ua for ia: the dialect unrounds the umlaut (Moser: Fias [Fuas], Falbedn; Buchstaben und Lauten).'}}
+- {id: plural-only, pos: NOUN, gloss: {en: 'only plural: Leit'}, notes: {en: 'REVIEW: a noun with no singular.'}}
+- {id: plural-det, pos: DET, gloss: {en: 'a determiner said only of several: olle'}, notes: {en: 'REVIEW: olle (all) is the plural: olle Kinder, olle Leit (the course); it has no singular of its own.'}}
+- {id: ein, pos: DET, gloss: {en: 'a, koan, mei: -n for him (an, koan, mein)'}, notes: {en: 'REVIEW: the indefinite article, koan and the possessives: the masculine accusative and dative and the neuter dative add -n (Moser: an [a¹, an]; Weiß 46–48).'}}
+# What bar's lexical forms are: its spelling, letter for letter (an alphabet's notation names no vowel signs), with
+# `+` between a stem and what the rules add. Sets: L a letter, V a vowel, C a consonant, N a nasal; GE the letters
+# before which the participle's g- is not written (Moser: ge-, g-); OBS a plosive or f, after which -n takes an e
+# before -t (regnet); SIB the s-sounds before which an adjective's -s takes an e; UML a vowel the umlaut changes.
+notation:
+  sets:
+    L: "[a-zA-ZäöüÄÖÜß]"
+    V: "[aeiouäöüAEIOUÄÖÜ]"
+    C: "[bcdfghjklmnpqrstvwxzßBCDFGHJKLMNPQRSTVWXZ]"
+    N: "[mn]"
+    GE: "[bdgkptz]"
+    OBS: "[bdfgkpt]"
+    SIB: "[sßxz]"
+    UML: "[aAoOuU]"
+phonology:  # in order, each once over the whole form
+- {id: 'rule:bar-e-i', branch: i, when: {class: e-i, feats: {Mood: 'Imp,Ind', Number: Sing}}, find: e, after: ['#', '#{C}', '#{C}{C}'], to: i}  # REVIEW: the stem's first vowel (kemm: kimm; geb: gib)
+- {id: 'rule:bar-umlaut', branch: au, when: {class: umlaut, feats: {Number: Plur}}, find: au, to: ei}  # REVIEW: Haus, Heiser (the course's notes)
+- {id: 'rule:bar-umlaut', branch: ua, when: {class: umlaut, feats: {Number: Plur}}, find: ua, to: ia}  # REVIEW: Bruader, Briader (the course's notes)
+- {id: 'rule:bar-umlaut', branch: vowel, when: {class: umlaut, feats: {Number: Plur}}, find: '{UML}', after: ['#', '{C}'], before: '{C}', map: {a: e, A: E, o: e, O: E, u: i, U: I}}  # REVIEW: Apfl, Epfl; Tog, Teg (the course): a vowel alone, not in a diphthong
+- {id: 'rule:bar-ian', branch: ea, when: {class: ian, feats: {VerbForm: 'Fin,Inf'}}, find: ea+n, at: end, to: ia+n}  # gea+n, gian (Moser: gian [gian¹]; gian mer)
+- {id: 'rule:bar-ian', branch: ua, when: {class: ian, feats: {VerbForm: 'Fin,Inf'}}, find: ua+n, at: end, to: ia+n}  # tua+n, tian (Moser: tian)
+- {id: 'rule:bar-ablaut', branch: u, when: {class: ablaut-iii, feats: {VerbForm: Part}}, find: i, before: '{N}', to: u}  # trink, trunk; find, fund; sing, sung (the course: trunkn)
+- {id: 'rule:bar-ablaut', branch: o, when: {class: ablaut-iii, feats: {VerbForm: Part}}, find: e, before: [l, r], to: o}  # helf, holf (the course: gholfn); sterb, storb (REVIEW: Claude's, as in German)
+- {id: 'rule:bar-third-fusion', branch: b, when: {class: e-i, feats: {Number: Sing, Person: '3', Tense: Pres}}, find: b+t, to: p+}  # gib+t, gip (Moser: gip)
+- {id: 'rule:bar-third-fusion', branch: m, when: {class: e-i, feats: {Number: Sing, Person: '3', Tense: Pres}}, find: mm+t, to: mp+}  # kimm+t, kimp (Moser: kimp)
+- {id: 'rule:bar-ge', branch: plosive, find: g+, at: start, before: '{GE}', to: ''}  # REVIEW: no g- before b, d, g, k, p, t, z (Moser: ge-: buntn, pfiffn, the fusion of some dialects, varying by region; his gebeitet [beitn] is a dialect keeping it, #222; the course: kemmen, trunkn, kaft, brocht, gongen)
+- {id: 'rule:bar-ge', branch: ver, find: g+, at: start, before: ver, to: ''}  # REVIEW: none before the unstressed ver- (Claude's, as in German)
+- {id: 'rule:bar-nasal', branch: en, when: {feats: {VerbForm: 'Fin,Inf,Part'}}, find: +n, after: ['{N}', ng], to: +en}  # REVIEW: -en after a nasal (Moser: kemmen; the course: lernen, wohnen, singen, kinnen)
+- {id: 'rule:bar-assimilation', branch: m, find: +n, after: b, to: +m}  # REVIEW: -n is -m after b (Moser: Fachausdrücke, Assimilation: gloubm; hobm, gebm)
+- {id: 'rule:bar-epenthesis', branch: t, when: {feats: {VerbForm: 'Fin,Part'}}, find: t+t, to: t+et}  # REVIEW: -et after t (the course: orbatet, gorbatet, koschtet)
+- {id: 'rule:bar-epenthesis', branch: nasal, when: {feats: {VerbForm: 'Fin,Part'}}, find: '{OBS}n+t', to: '{OBS}n+et'}  # REVIEW: and after a plosive and n (the course: regnet); not after r, l, h or n (lernt, wohnt)
+- {id: 'rule:bar-scht', branch: scht, find: st+, before: '{V}', to: scht+}  # REVIEW: st is scht inside a word (Moser: Buchstaben und Lauten; the course: koschtet beside kostn)
+- {id: 'rule:bar-sibilant', branch: sz, find: ß+sch, to: +sch}  # REVIEW: -sch takes in the stem's s-sound (Moser: muasch(e) [-sche])
+- {id: 'rule:bar-sibilant', branch: ss, find: ss+sch, to: +sch}  # REVIEW: Claude's, by the same: du isch (essn), as muasch from muaß- (#187)
+- {id: 'rule:bar-sibilant', branch: sch, find: sch+sch, to: +sch}  # REVIEW: Claude's, by the same
+- {id: 'rule:bar-adjective-e', branch: es, when: {pos: ADJ}, find: +s, after: ['{SIB}', sch], to: +es}  # REVIEW: -es after an s-sound (the course: groaßes, frisches; kolts, schians)
+- {id: 'rule:bar-plural-e', branch: drop, when: {pos: NOUN, feats: {Number: Plur}}, find: e+n, at: end, to: +n}  # REVIEW: a final e gives way to -n (Moser: Tatte, Tattn; Ache, Achn)
+- {id: 'rule:bar-poss-n', branch: n, when: {feats: {Poss: 'Yes'}}, find: ei+, before: '{V}', to: ein+}  # REVIEW: Claude's (#252): mei, dei, sei take their n back before an ending's vowel (meine, meiner), as before -n (mein); Standard German's mein-
+- {id: 'rule:bar-degemination', branch: one, find: n+n, at: end, to: n}  # REVIEW: n and -n at a word's end are one n (the course: koan for him, Keschtn)

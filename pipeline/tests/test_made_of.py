@@ -7,31 +7,30 @@ from __future__ import annotations
 
 from nabu.compiler.build import made_of
 from nabu.lexicon import load_language
-
-from .conftest import ROOT
+from nabu.paths import LANGUAGES
 
 
 def test_a_compound_lists_its_bases_in_order() -> None:
-    fa, errors = load_language(ROOT / "lexicons", "fa")
+    fa, errors = load_language(LANGUAGES, "fa")
     assert fa is not None and not errors
     assert made_of(fa, "lexeme:daneshju") == ["lexeme:danesh", "lexeme:jostan"]
     assert made_of(fa, "lexeme:dastshui") == ["lexeme:dast", "lexeme:shostan", "lexeme:i.noun"]
 
 
 def test_a_pattern_follows_its_base_unless_it_is_a_prefix() -> None:
-    fa, _ = load_language(ROOT / "lexicons", "fa")
+    fa, _ = load_language(LANGUAGES, "fa")
     assert fa is not None
     assert made_of(fa, "lexeme:daneshgah") == ["lexeme:danesh", "lexeme:gah"]
     assert made_of(fa, "lexeme:dirooz") == ["lexeme:di", "lexeme:ruz"]
     assert made_of(fa, "lexeme:ketab") == []
-    chg, _ = load_language(ROOT / "lexicons", "chg")
+    chg, _ = load_language(LANGUAGES, "chg")
     assert chg is not None
     assert made_of(chg, "lexeme:ahangarlik") == ["lexeme:ahangar", "lexeme:liq"]
 
 
 def test_every_part_is_a_lexeme_of_the_lexicon() -> None:
     for code in ("fa", "chg"):
-        lang, _ = load_language(ROOT / "lexicons", code)
+        lang, _ = load_language(LANGUAGES, code)
         assert lang is not None
         for entry in lang.lexicon.lexemes:
             for part in made_of(lang, str(entry.id)):
@@ -39,7 +38,7 @@ def test_every_part_is_a_lexeme_of_the_lexicon() -> None:
 
 
 def test_a_verb_lists_its_root_form_and_vowels() -> None:
-    arb, _ = load_language(ROOT / "lexicons", "arb")
+    arb, _ = load_language(LANGUAGES, "arb")
     assert arb is not None
     assert made_of(arb, "lexeme:kataba") == [
         "lexeme:\u221a\u0643\u062a\u0628",  # √كتب

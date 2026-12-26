@@ -5,7 +5,7 @@ Attic Greek taken through stages 1 to 4 of docs/rules-design.md, as apc was: eve
 bundle carries each lexeme's paradigm. Everything here is REVIEW (drafted, `llm:` provenance, status draft) until the
 owner signs it off. Sources: van Emde Boas, Rijksbaron, Huitink and de Bakker, *The Cambridge Grammar of Classical
 Greek* (2019), cited by section (CGCG 24.16 is chapter 24, section 16: sections are what the book is cited by, and
-every rule's comment in `lexicons/grc/language.yaml` names its own), and the course where it writes a form the rules
+every rule's comment in `packages/katantra/languages/grc/language.yaml` names its own), and the course where it writes a form the rules
 do not give (said so). Nothing a learner sees of the course changed: no token, accent, breathing, spelling, lemma,
 reading, accept set or clip. What a learner gets new is stage 4's: a verb shown with its aorist and future beside its
 lemma, and the paradigms grading and the Data page read.
@@ -68,7 +68,7 @@ over-generate a little (ἐξέρχομαὶ: the enclitic's acute then made gra
 
 ## Stage 2: the rules
 
-`lexicons/grc/language.yaml`, after the declarations: the classes, the notation (with `prosody`, the facts the accent
+`packages/katantra/languages/grc/language.yaml`, after the declarations: the classes, the notation (with `prosody`, the facts the accent
 rules read: which letters are vowels, which diphthongs, which are long, which marks lengthen, that final -αι and -οι
 count short, CGCG 24.7-24.10), then `realisation` and `phonology`.
 
@@ -141,7 +141,7 @@ with no rules).
 ## Stage 3: every token accounted for
 
 `form.unaccounted` is an error and there are none. `nabu forms ../courses/grc`: 839 tokens given exactly, 443 by a
-listed or pinned form. `uv run nabu forms prune ../lexicons/grc` removed 195 of the course's 200 spelled-only pinned
+listed or pinned form. `uv run nabu forms prune ../packages/katantra/languages/grc` removed 195 of the course's 200 spelled-only pinned
 forms the first time (the rules give them) and removes none now. It keeps 21:
 
 - **5 spelled-only forms of the course's own** (βοώντων, ἔχον, περιμεῖναι, πρόσελθε, ἔθεον), each beside a pinned

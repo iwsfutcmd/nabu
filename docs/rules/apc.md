@@ -16,7 +16,7 @@ realisation rules they replace had them (p. 95-104, 122-142, 157-166).
 And, from arb (the owner, 2026-11-26/27): a null lexeme stands where the language has a gap; the past's endings and the
 present's prefixes bring their aspect themselves; the command is the null beside the present's prefix.
 
-## The lexemes (lexicons/apc/lexemes.yaml)
+## The lexemes (packages/katantra/languages/apc/lexemes.yaml)
 
 - **The past**: one ending a person, each bringing Aspect=Perf with its person, gender and number, and choosing the
   past stem (`perf-1sg` -t, `perf-1pl` -na, `perf-2ms` -t, `perf-2fs` -te, `perf-2pl` -to, `perf-3ms` ∅, `perf-3fs`

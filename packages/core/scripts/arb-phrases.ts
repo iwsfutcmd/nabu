@@ -1,6 +1,6 @@
 /**
  * Modern Standard Arabic's noun phrases realised (a test run of merging across words): a noun and its adjective, a
- * construct and its owner, each word merged onto its head's phrase by its part of speech's `on` (lexicons/arb's `phrase`:
+ * construct and its owner, each word merged onto its head's phrase by its part of speech's `on` (packages/katantra/languages/arb's `phrase`:
  * one merge, ADR 0158 carried to phrases), its lexemes found by `mergeFor`. Writes the tables a reviewer reads, docs/rules/arb-phrases.md, and the vectors that pin
  * them, conformance/realise-arb-phrases.json. Run from packages/core after changing the rules (and after a reviewer
  * has checked the change):
@@ -13,8 +13,8 @@ import { parse } from "yaml";
 import { compileLanguage, compileSpeller, realisePhrase, spell, type PhraseRealisedWord, type PhraseWord } from "../src/lexicon/index.ts";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
-const declared = parse(readFileSync(`${ROOT}/lexicons/arb/language.yaml`, "utf8")) as LanguageDeclaration;
-const lexicon = parse(readFileSync(`${ROOT}/lexicons/arb/lexemes.yaml`, "utf8")) as Lexicon;
+const declared = parse(readFileSync(`${ROOT}/packages/katantra/languages/arb/language.yaml`, "utf8")) as LanguageDeclaration;
+const lexicon = parse(readFileSync(`${ROOT}/packages/katantra/languages/arb/lexemes.yaml`, "utf8")) as Lexicon;
 const profile = parse(readFileSync(`${ROOT}/profiles/arb-Arab.standard.yaml`, "utf8")) as OrthographyProfile;
 const lang = compileLanguage(declared, lexicon);
 const voc = compileSpeller(profile, declared.notation ?? { sets: {} }, "vocalized");
@@ -95,7 +95,7 @@ const pluralOf = (noun: string, gender: string | undefined): string => {
 
 let out = `# arb noun phrases: agreement across words (generated)
 
-Written by packages/core/scripts/arb-phrases.ts from lexicons/arb and profiles/arb-Arab.standard.yaml: never by hand. A test run of
+Written by packages/core/scripts/arb-phrases.ts from packages/katantra/languages/arb and profiles/arb-Arab.standard.yaml: never by hand. A test run of
 merging across words: each phrase is its words joined by their relations (a token's \`head\` and \`rel\`), the head given its own
 lexemes, every dependent only its base. One merge: a word merges onto its head's phrase as a lexeme merges onto its word, by its
 part of speech's \`on\` in language.yaml's \`phrase\`, read with the word merge's own host check off the head's phrase. On that
@@ -225,6 +225,6 @@ out += `
 writeFileSync(resolve(ROOT, "docs/rules/arb-phrases.md"), out);
 writeFileSync(
   resolve(ROOT, "conformance/realise-arb-phrases.json"),
-  `${JSON.stringify({ $comment: "Modern Standard Arabic's noun phrases (a test run of merging across words; docs/rules/arb-phrases.md, written with these by packages/core/scripts/arb-phrases.ts): each dependent's values from its head by lexicons/arb's agreement and phrase rules, its lexemes found by mergeFor. Every form is REVIEW.", vectors }, null, 1)}\n`,
+  `${JSON.stringify({ $comment: "Modern Standard Arabic's noun phrases (a test run of merging across words; docs/rules/arb-phrases.md, written with these by packages/core/scripts/arb-phrases.ts): each dependent's values from its head by packages/katantra/languages/arb's agreement and phrase rules, its lexemes found by mergeFor. Every form is REVIEW.", vectors }, null, 1)}\n`,
 );
 console.log(`wrote docs/rules/arb-phrases.md and ${vectors.length} vectors`);

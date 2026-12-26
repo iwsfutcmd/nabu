@@ -6,7 +6,7 @@ explorer from the home page in debug mode (#/lexicon/arb/rules). Every template,
 [arb-verbs.md](arb-verbs.md) has every cell of every verb and [arb-nominals.md](arb-nominals.md) every cell of every
 noun, adjective and name, with the pronoun suffixes and the proclitics (generated: `node scripts/arb-verbs.ts` and
 `node scripts/arb-nominals.ts` in packages/core); conformance/realise-arb.json and spell-arb.json pin 182 tokens in both
-harnesses (`node scripts/arb-vectors.ts`, after a reviewer has checked a change). The files were first written by a one-off generator; lexicons/arb and
+harnesses (`node scripts/arb-vectors.ts`, after a reviewer has checked a change). The files were first written by a one-off generator; packages/katantra/languages/arb and
 profiles/arb-Arab.standard.yaml are the sources now.
 
 [arb-phrases.md](arb-phrases.md) is a test run of merging across words (generated: `node scripts/arb-phrases.ts`, which
@@ -23,7 +23,7 @@ only onto one that stores none (`on.stored`). REVIEW.
 
 - **A verb is its root, its Form and, in Form I, its vowels**, each a lexeme it merges (ADR 0170, 2026-12-09:
   `lexemes: [root-ktb, form-i, form-i.past-a.present-u]`; core derives `{radicals, form, vowels}`): كتب I a/u. It has no person, tense or voice, and alone it is no word: VERB requires `VerbForm`.
-- **Everything else is a lexeme merged with it** (lexicons/arb/lexemes.yaml), each bringing its values (`realises`),
+- **Everything else is a lexeme merged with it** (packages/katantra/languages/arb/lexemes.yaml), each bringing its values (`realises`),
   saying what it merges onto and on which side (`on`, `at`: the person prefixes and the proclitics before, the rest
   after) and what the word then needs (`requires`); what each merges onto is read off the finished word, whatever
   order the lexemes are added in, and derives the order each side is written in (ADR 0158, amended 2026-12-01: a

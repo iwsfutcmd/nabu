@@ -1,5 +1,5 @@
 """The gloss line (ADR 0164) in the built bundles: each bound lexeme's label, as core works it
-out from lexicons/gloss-labels.yaml, and each token of several lexemes parted as its orthography
+out from languages/gloss-labels.yaml, and each token of several lexemes parted as its orthography
 writes it (`morphs`), the pieces' letters concatenating to the token's own."""
 
 from __future__ import annotations

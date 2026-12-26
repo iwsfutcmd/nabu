@@ -4,8 +4,8 @@ Open-source, script-first, Duolingo-style language-learning app.
 Architecture and roadmap: docs/gameplan.md (Phases 0–10, built; errata in docs/gameplan-errata.md). Next: docs/next-steps.md.
 §1 lists the decisions; any change to one needs an ADR in docs/adr/.
 
-**Per-course notes live in courses/<id>/CLAUDE.md** (lexicons/<id>/CLAUDE.md imports the same file; Modern Standard
-Arabic's are in lexicons/arb/CLAUDE.md). Read the course's file before touching its units, lexicon, profiles, audio,
+**Per-course notes live in courses/<id>/CLAUDE.md** (packages/katantra/languages/<id>/CLAUDE.md
+imports the same file; Modern Standard Arabic's are in packages/katantra/languages/arb/CLAUDE.md). Read the course's file before touching its units, lexicon, profiles, audio,
 rules doc or generator, even when you only run `nabu` commands from pipeline/.
 
 ## Non-negotiables
@@ -18,9 +18,13 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
 - No toLowerCase()/toUpperCase() on language data without a locale. Prefer the profile's case folding.
 - packages/core is pure: no I/O, no Date.now(), no Math.random(). Inject the clock and a seeded RNG.
 - The grammar engine (realise, merge, phrases, spell, sound and reading projections) is Katantra's (ADR 0191):
-  packages/katantra is a copy, never edited here. Change it in iwsfutcmd/katantra, build, then
-  `python3 packages/katantra/vendor.py update --from <katantra>/dist`. The grammars (lexicons/, profiles/, conformance/)
-  are edited here.
+  packages/katantra/engine is a copy, never edited here. Change it in iwsfutcmd/katantra, then
+  `pnpm katantra update --from ../katantra`. profiles/ and conformance/ are edited here (their move is to come).
+- What is known of a language is Katantra's (ADR 0192): its words, rules, gloss labels and vowel marks are
+  packages/katantra/languages/ (**languages/** below). Edit them there, in place; before the PR, with a checkout of
+  iwsfutcmd/katantra (`add_repo`): `pnpm katantra save --to ../katantra`, `npm test`, commit and push there (straight to
+  its main), then `pnpm katantra update --from ../katantra`. The lint package's test fails until the copy is a pushed
+  commit's. Nabu's own choices never go in those files: a lexeme's picture is in courses/images/lexemes/<lang>.yaml.
 - Direction comes from the script subtag (our own CLDR-built maximize plus generated script metadata; Intl.Locale#maximize
   only cross-checks, ADR 0017), never from a language name.
 - During IME composition: never submit, never normalize, never reset the input value.
@@ -31,7 +35,7 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
   otherwise. The grader stays literal: the answers are listed in the accept set.
 - The fixture courses (fa, yue-Hant-HK, uz, apc, lzh, es, hbo, tok, grc, chg, sk, bar, mnc, mr, jv) must stay green, and UI
   changes must pass the visual matrix (LTR, RTL, vertical).
-- Never hand-edit packages/schema or the Pydantic models. Edit schemas/ and regenerate.
+- Never hand-edit packages/schema or the Pydantic models. Edit schemas/ (a language file's schema: Katantra's) and regenerate.
 - Never realise, spell, match glosses, compute projections or find heads in Python: core does it (core-cli ops), Python asks.
 - Never put a list of letters, marks, tones, forms, endings, genders or levels in code: they come from profile, scheme or lexicon data.
 - Profile and lexicon policies marked REVIEW await the owner's (Ben's) linguistic sign-off.
@@ -47,7 +51,8 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
 - pnpm test:visual:docker          # visual matrix in the pinned Playwright image (needs Docker)
 - pnpm test:visual:update          # same, rewriting baselines: review every changed PNG
 - pnpm storybook                   # toolbar: UI locale, pseudo-locale, target, dir, writing mode
-- pnpm codegen                     # schemas/ → packages/schema (TS) + pipeline (Pydantic); CSS module types
+- pnpm katantra save|update|check  # packages/katantra: edits to a language → a Katantra checkout, and its commit → here (ADR 0192)
+- pnpm codegen                     # schemas/ and Katantra's → packages/schema (TS) + pipeline (Pydantic); CSS module types
 - pnpm cldr                        # regenerate packages/i18n/src/generated from the pinned CLDR packages
 - pnpm conformance                 # TS + Python harnesses over conformance/ (≥300 vectors)
 - pnpm test:perf                   # grading p95 < 5 ms, 4× CPU throttling, cold caches (Chromium)
@@ -151,7 +156,7 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
   `lexiconKey` (profile-ignored marks stripped), or a vocalized course's marked words never match typed answers.
 
 ## Course sources (ADR 0027–0033)
-- courses/<id>/course.yaml + units/*.yaml (schemas/course-source.schema.json), lexemes in lexicons/<lang>/. Every
+- courses/<id>/course.yaml + units/*.yaml (schemas/course-source.schema.json), lexemes in languages/<lang>/. Every
   orthography's form is pinned; tokens are aligned to `text`; translations and `reverse` are accept sets.
 - Courses are LLM-drafted (`llm:` provenance, status draft) and await native review; courses/REVIEW.md says what to check
   first. Tests pin fa/yue/uz/apc intro.yaml's sentences, readings and glossary forms: change them with care.
@@ -420,7 +425,8 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
   no prompt shows a register and no accept set is held to it.
 
 ## Vowel marks and readings (ADR 0053–0054, 0095, 0098, 0109, 0137–0138)
-- Course sources stay as written; `vocalization.yaml` gives words marks at compile time (a token pins `vocalized` where
+- Course sources stay as written; languages/<lang>/vocalizations/ gives words marks at compile time (a course.yaml
+  names the orthographies it wants marked: `vocalization`) (a token pins `vocalized` where
   `ambiguous`). Compare letters, never marks. Voices read `Compiled.written`.
 - Pronunciation cards ask one word of a sentence (`<T emphasis>`), crediting only it: `vocalize` (choice among attested
   variants), `transcribe` (typed; a scheme with a syllable shape), `char-read` (its choice twin). Optional marks are
@@ -494,7 +500,7 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
 - There are no KCs. Units: the lexeme (`lexeme:tener`: stems, clitics and affixes alike), the feature value
   (`feature:Tense=Past`), the rule (`rule:used-to`), the letter (`grapheme:α`), the part (any of these, or
   `lexeme:mano|Gender`), the label (`labelOf`) and the form key (`lexeme:ra7|form:…`, `+` joining lexemes).
-- Lexemes: lexicons/<lang>/lexemes.yaml (schemas/lexicon.schema.json), flat, one list a language, sorted by id; no entry
+- Lexemes: languages/<lang>/lexemes.yaml (packages/katantra/schemas/lexicon.schema.json), flat, one list a language, sorted by id; no entry
   names a unit. Language data (dimensions, `citation`, `bare`, `defaults`, `labels`, `rules`, `closed`): language.yaml.
   A token names its `lexeme` or its `lexemes` (each with `surface`, `base`, `feats`), with `n`, `head`, `rel` where
   agreement or government matters. Words follow the order nodes introduce them (`lexemesInOrder`).
@@ -513,7 +519,7 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
   lexeme. "Word" is for what a learner is shown.
 - Schema files are compact and hand-written: add a definition as text, never re-dump with a JSON library. Examples in
   schemas/examples/<dir>/{valid,invalid}, listed in `EXAMPLES`: a new schema gets both kinds.
-- Lexicons and units are sources, edited directly. docs/migration/ and docs/lexical-forms/ are frozen records.
+- Languages and units are sources, edited directly. docs/migration/ and docs/lexical-forms/ are frozen records.
 
 ## Rules (docs/rules-design.md, docs/rules/<lang>.md)
 - A lexeme's lexical form is its `form`: a string in the language's notation (language.yaml `notation`; signs as escapes)
@@ -531,7 +537,7 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
 - The compiler checks every token: core-cli `realise-token` then `spell` per orthography. A miss is `form.unaccounted`,
   an error: never fix one by bending a rule. An uninflected word stands in its citation cell, given by its form. Also `form.pinned-differs`, `form.redundant`, `form.rule-debt`,
   `form.projection` (the review list). Never change a form, spelling or rule to silence one. `nabu forms` reports
-  (`--paradigm <lexeme>`); `nabu forms prune ../lexicons/<lang>` removes redundant pins: never by hand.
+  (`--paradigm <lexeme>`); `nabu forms prune ../packages/katantra/languages/<lang>` removes redundant pins: never by hand.
 - An entry stores no spelling its form gives: the compiler derives it (`nabu.forms.derive_spellings`); a stored equal
   one is `lexicon.redundant` (error). Store a spelling only where it differs or beside variants. Defaults read the
   lexical form (`Language.shown`), never a spelling.
@@ -674,7 +680,7 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
   lessons looked at.
 
 ## Gloss labels (ADR 0164)
-- UD is the one scheme inside. A bound lexeme's label comes from lexicons/gloss-labels.yaml (Leipzig, else UniMorph,
+- UD is the one scheme inside. A bound lexeme's label comes from languages/gloss-labels.yaml (Leipzig, else UniMorph,
   else the UD value; REVIEW), a language's `glossLabels` or the entry's `label`: core `glossLabel`, shipped as `label`.
   A value no row labels stops the build. Each abbreviation needs an en message `gloss.abbr.<it>`.
 - A token's `morphs` come from core-cli `token-morphs` (`segmentSpelling`); the line follows the primary script's direction.

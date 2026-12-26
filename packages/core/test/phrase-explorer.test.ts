@@ -1,6 +1,6 @@
 /**
  * The phrase explorer (debug mode): words joined by their relations put through the one merge across words
- * (`realisePhrase`, lexicons/arb's `phrase`), each realised and spelled as the rules explorer realises a token, the
+ * (`realisePhrase`, packages/katantra/languages/arb's `phrase`), each realised and spelled as the rules explorer realises a token, the
  * phrase spelled whole; a request kept in an address.
  */
 import { readFileSync } from "node:fs";
@@ -23,8 +23,8 @@ const ROOT = resolve(import.meta.dirname, "../../..");
 const read = (path: string): unknown => parse(readFileSync(resolve(ROOT, path), "utf8")) as unknown;
 const numberingSystems = JSON.parse(readFileSync(resolve(ROOT, "packages/i18n/src/generated/numbering-systems.json"), "utf8")) as Record<string, string>;
 const SOURCE = {
-  lexemes: read("lexicons/arb/lexemes.yaml"),
-  language: read("lexicons/arb/language.yaml"),
+  lexemes: read("packages/katantra/languages/arb/lexemes.yaml"),
+  language: read("packages/katantra/languages/arb/language.yaml"),
   profiles: {
     "arb-Arab/standard": read("profiles/arb-Arab.standard.yaml"),
     "en-Latn/standard": read("profiles/en-Latn.standard.yaml"),

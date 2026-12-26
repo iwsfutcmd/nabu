@@ -1,0 +1,595 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://katantra.invalid/schemas/v1/common.schema.json",
+  "title": "Common definitions",
+  "$comment": "v0 (Phase 0). Identifier types shared by every other schema. Regexes are written in the common subset of ECMA-262, Python re and Rust regex so all validators agree.",
+  "$defs": {
+    "LangTag": {
+      "title": "LangTag",
+      "description": "A well-formed BCP 47 language tag in canonical case (language lowercase, Script titlecase, REGION uppercase). Extlangs and grandfathered tags are not accepted; use their canonical replacements.",
+      "type": "string",
+      "pattern": "^[a-z]{2,3}(-[A-Z][a-z]{3})?(-(?:[A-Z]{2}|[0-9]{3}))?(-(?:[a-z0-9]{5,8}|[0-9][a-z0-9]{3}))*(-[a-wyz0-9](-[a-z0-9]{2,8})+)*(-x(-[a-z0-9]{1,8})+)?$",
+      "tsType": "string & { readonly __brand: \"LangTag\" }",
+      "examples": [
+        "yue-Hant-HK",
+        "fa-Arab-IR",
+        "apc-Arab-LB",
+        "en-Latn",
+        "uz-Latn"
+      ]
+    },
+    "ScriptedLangTag": {
+      "title": "ScriptedLangTag",
+      "description": "A LangTag that carries an explicit script subtag. Every piece of language data uses one (gameplan §1 decision 3, §6.1): direction, fonts, Han glyph selection and input all key off the script.",
+      "type": "string",
+      "pattern": "^[a-z]{2,3}-[A-Z][a-z]{3}(-(?:[A-Z]{2}|[0-9]{3}))?(-(?:[a-z0-9]{5,8}|[0-9][a-z0-9]{3}))*(-[a-wyz0-9](-[a-z0-9]{2,8})+)*(-x(-[a-z0-9]{1,8})+)?$",
+      "tsType": "LangTag",
+      "examples": [
+        "yue-Hant-HK",
+        "fa-Arab",
+        "apc-Latn"
+      ]
+    },
+    "OrthographyId": {
+      "title": "OrthographyId",
+      "description": "Identifies an orthography profile: a ScriptedLangTag, a slash, and a lowercase slug.",
+      "type": "string",
+      "pattern": "^[a-z]{2,3}-[A-Z][a-z]{3}(-(?:[A-Z]{2}|[0-9]{3}))?(-(?:[a-z0-9]{5,8}|[0-9][a-z0-9]{3}))*/[a-z0-9]+(-[a-z0-9]+)*$",
+      "tsType": "string & { readonly __brand: \"OrthographyId\" }",
+      "examples": [
+        "fa-Arab/standard",
+        "apc-Latn/arabizi",
+        "yue-Hant-HK/standard"
+      ]
+    },
+    "SchemeId": {
+      "title": "SchemeId",
+      "description": "A reading or annotation scheme, such as jyutping, pinyin, furigana or ipa.",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+      "tsType": "string & { readonly __brand: \"SchemeId\" }",
+      "examples": [
+        "jyutping",
+        "pinyin",
+        "furigana"
+      ]
+    },
+    "KcId": {
+      "title": "KcId",
+      "description": "A knowledge-component id: its kind (§7.1), a colon, and an authored slug.",
+      "type": "string",
+      "pattern": "^(sense|form|construction|grapheme|reading|phone|tone):\\S+$",
+      "tsType": "string & { readonly __brand: \"KcId\" }",
+      "examples": [
+        "sense:早晨",
+        "construction:sfp-aa3",
+        "form:acc"
+      ]
+    },
+    "PartOfSpeech": {
+      "title": "PartOfSpeech",
+      "description": "A word's part of speech: a Universal Dependencies UPOS tag (ADR 0132). A word question offers only words of the answer's part of speech.",
+      "type": "string",
+      "enum": [
+        "ADJ",
+        "ADP",
+        "ADV",
+        "AUX",
+        "CCONJ",
+        "DET",
+        "INTJ",
+        "NOUN",
+        "NUM",
+        "PART",
+        "PRON",
+        "PROPN",
+        "PUNCT",
+        "SCONJ",
+        "SYM",
+        "VERB",
+        "X"
+      ]
+    },
+    "UdFeatures": {
+      "title": "UdFeatures",
+      "description": "A word's lexical features as Universal Dependencies spells them, feature name to value (ADR 0132): NounType Clf for a classifier, PronType Dem, PartType Mod. Inflection is not here: it is the token's form signature. A word question offers only words with the answer's features, exactly.",
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "pattern": "^[A-Z][A-Za-z0-9]*(\\[[a-z0-9]+\\])?$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[A-Z0-9][A-Za-z0-9]*(,[A-Z0-9][A-Za-z0-9]*)*$"
+      },
+      "tsType": "Readonly<Record<string, string>>",
+      "examples": [
+        {
+          "NounType": "Clf"
+        },
+        {
+          "PronType": "Dem"
+        }
+      ]
+    },
+    "LanguageCode": {
+      "description": "A language as a lexicon is kept for it (ADR 0145: one lexicon per language): its BCP 47 language subtag, with no script, region or variant.",
+      "type": "string",
+      "pattern": "^[a-z]{2,3}$"
+    },
+    "LexemeId": {
+      "description": "A lexeme of a language's lexicon (ADR 0145): a meaning, a part of speech, lexical features and a paradigm; also a feature value with a meaning (PAST) and a function head (AGENT). Unique in its language.",
+      "type": "string",
+      "pattern": "^lexeme:[^\\s|+]+$"
+    },
+    "RuleId": {
+      "description": "A rule of a language (ADR 0145, 0148): what gives a combination's form, a projection, a default.",
+      "type": "string",
+      "pattern": "^rule:[^\\s|]+$"
+    },
+    "PartId": {
+      "description": "What memory is kept for and an answer is evidence of (ADR 0146): a lexeme, a rule or a feature value, and after a bar what of it. lexeme:tener (itself), lexeme:tener|class:go, lexeme:tener|stem:tuv, lexeme:mano|Gender, lexeme:casa|spell:es-Latn/standard, rule:uz-dat|after-q, feature:Tense=Past|use:completed.",
+      "type": "string",
+      "pattern": "^(lexeme|rule|grapheme):[^\\s|]+(\\|[^\\s|]+)?$|^feature:[A-Z][A-Za-z0-9]*=[A-Z0-9][A-Za-z0-9]*(\\|[^\\s|]+)?$"
+    },
+    "ConceptId": {
+      "description": "A concept (ADR 0145): what links lexemes that differ only socially (variety, speech level, honorific). It has no entry and no learning state: lexemes that name the same one are linked.",
+      "type": "string",
+      "pattern": "^concept:[^\\s|]+$"
+    },
+    "RegisterId": {
+      "description": "A register a language declares (ADR 0145: the second axis of a scope): formal, colloquial, krama.",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+    },
+    "Drop": {
+      "title": "Drop",
+      "description": "In a phrase, the word may be left out where its host still marks one of its values (pro-drop: chg's subject pronoun beside a verb or a copula that says its person, Schluessel 2018 S 4.3.3; never beside a predicate that marks nothing: män bay). Read by core `phraseVariants`, the accept sets' variants. With `where`, only where the word has those values, or those of one of a list of them (mr: a personal pronoun, or the distal तो, ती, ते, Dhongade & Wali 2009 §3.2.1.3, §6.4; never the proximal हा, which says this one); with `at`, only where it stands on that side of its host (bar: du and es after their verb, whose -sch and -ts say the person, Weiß 1998 pp. 116–133; never i, er, sie, and never a du before its verb, which would be topic drop, pp. 58–60); with `notBefore`, never where the word after it has all the values of one of them (sk: never before the reflexive sa or si or the conditional's by, which stand second and would open the clause: ja sa volám, never sa volám; on by chcel, never by chcel), or the relation named by its `rel` (sk: never before the past auxiliary, `aux`: ja som bol, never som bol; the copula som, `cop` or unstated, may open a clause: som doma).",
+      "oneOf": [
+        {
+          "const": true
+        },
+        {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": false,
+          "properties": {
+            "where": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/UdFeatures"
+                },
+                {
+                  "type": "array",
+                  "minItems": 2,
+                  "items": {
+                    "$ref": "#/$defs/UdFeatures"
+                  }
+                }
+              ]
+            },
+            "at": {
+              "enum": [
+                "before",
+                "after"
+              ]
+            },
+            "notBefore": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/DropBefore"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "DropBefore": {
+      "title": "DropBefore",
+      "description": "Of a `drop`'s `notBefore`, what the word after it has: its values (UD features, all of them), or its Universal Dependencies relation to its own head (`rel`, as its token states it). sk: {Reflex: 'Yes'} for sa and si, {rel: aux} for the past auxiliary som, si, sme, ste, whose values are the copula's (#251).",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/UdFeatures"
+        },
+        {
+          "type": "object",
+          "required": [
+            "rel"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "rel": {
+              "$ref": "#/$defs/UdRelation"
+            }
+          }
+        }
+      ]
+    },
+    "Marks": {
+      "title": "Marks",
+      "description": "In a phrase, the features of its own phrase that its head word marks (head-marking agreement, ADR 0158 carried to phrases: chg's verb takes its subject's person, its predicate's copula the subject's person under UD's [subj] layer): each of its features (the key) and the head word's feature that takes its value. The head takes them where a lexeme of it brings one of those features (or its word lacks one it requires), its lexemes for them found by `mergeFor` in place of those it listed; a value no lexeme of the head can bring is left unmarked (chg's third person singular: no ending says Sing).",
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "pattern": "^[A-Z][A-Za-z0-9]*(\\[[a-z0-9]+\\])?$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[A-Z][A-Za-z0-9]*(\\[[a-z0-9]+\\])?$"
+      }
+    },
+    "MarksOnly": {
+      "title": "MarksOnly",
+      "description": "Of `marks`, by feature (the word's own), the only values its head marks (honorific agreement): the head takes such a value where the word has it and gives it up where the word has another; nothing where the word has none. A head whose base stores the feature takes it by its base, put for its counterpart of the same `concept` (ADR 0145, 0175) that stores the value (or, given up, one that stores none of these values, the word's own value first); a head with no such counterpart is left as written. jv: a verb or adjective takes its krama inggil beside an honoured subject (Polite=Elev: panjenengan tindak, dhèwèké lunga) and gives it up beside another (ADR 0174, the owner's answer 6).",
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "pattern": "^[A-Z][A-Za-z0-9]*(\\[[a-z0-9]+\\])?$"
+      },
+      "additionalProperties": {
+        "type": "array",
+        "minItems": 1,
+        "uniqueItems": true,
+        "items": {
+          "type": "string",
+          "pattern": "^[A-Z0-9][A-Za-z0-9]*$"
+        }
+      }
+    },
+    "Unmarked": {
+      "title": "Unmarked",
+      "description": "In a phrase, values its host may leave unmarked (head-marking that is optional): each entry names features of `marks` (the word's own) the host need not take where the word has the values of `where`, its lexemes for them left out; with `beside`, only while the word itself stands (chg: a third person's -lAr left out, S 5.2.1, 6.3.1; a copula's person left out beside its subject pronoun, S 4.3.3: män bay). With `as`, those features take these values instead (deflected agreement, #474: apc's plural that names no person takes a feminine singular verb as well as a plural one). On a host with `agrees` too (apc's adjective), where the features are the word's own, not taken from its host, and `where` and the semantic class are read off its host's word, whose values they are. `semantic`, `notSemantic`: only of a word whose base is, or is not, of this semantic class. Read by core `phraseVariants`, the accept sets' variants; a word written with the values of `as` is right as it is.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "leave"
+        ],
+        "properties": {
+          "leave": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Z][A-Za-z0-9]*(\\[[a-z0-9]+\\])?$"
+            }
+          },
+          "as": {
+            "$ref": "#/$defs/UdFeatures"
+          },
+          "where": {
+            "$ref": "#/$defs/UdFeatures"
+          },
+          "semantic": {
+            "$ref": "#/$defs/Slug"
+          },
+          "notSemantic": {
+            "$ref": "#/$defs/Slug"
+          },
+          "beside": {
+            "const": true
+          }
+        }
+      }
+    },
+    "MergeOn": {
+      "title": "MergeOn",
+      "description": "What it merges onto (ADR 0158, amended 2026-12-01): the part of speech of the word's base, and what the finished word has of the base and the other lexemes (es -o on a finite indicative present verb), whatever order they were added in. A word is its base and a set of lexemes; each side is written in an order derived from these conditions (a lexeme stands outside those that bring a value its conditions mention) and `outside`. Read of a word's lexemes (a lexicon entry's `on`) and of a phrase's words (language.yaml `phrase`, with `rel`): one merge (ADR 0158 carried to phrases).",
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": false,
+      "properties": {
+        "pos": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/PartOfSpeech"
+          }
+        },
+        "has": {
+          "description": "Values the word ends up with from its base or its other lexemes (hbo's perfect endings onto Aspect=Perf). Another value is an error; none yet, the word still needs it.",
+          "$ref": "#/$defs/UdFeatures"
+        },
+        "needs": {
+          "description": "Features the word ends up with some value for, from its base or its other lexemes, whatever the value (arb's mood with a number ending: needs Number). None yet, the word still needs it.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "lacks": {
+          "description": "Features no other lexeme of the word brings, nor its base has: what it excludes (hbo's perfect endings, Aspect=Perf with no Tense: never with the wayyiqtol, which brings Tense=Past); or a lexeme (`lexeme:` and its id, as in `outside`) the word must not have (chg's -dur never with -mu: S 4.2).",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "stored": {
+          "description": "true: merges only onto a base that stores a form for the word naming what it brings (a listed or pinned form or stem whose values the finished word has and which names every feature this lexeme brings: ADR 0145's blocking), which the word then is (arb's broken plural, a zero for kutub); false: only onto one that stores none (arb's sound plurals, never *kitābūna beside kutub). A listed form counts only with blocking on: a learner regularising takes the sound plural.",
+          "type": "boolean"
+        },
+        "complete": {
+          "description": "Belongs only to a complete word: every requirement met by the word, this lexeme's own values counted (arb's pronoun suffixes onto ʾaktubu, never onto ʾaktub-; the possessive brings the construct state a noun requires; a proclitic onto a whole word). It stands outside every lexeme that brings what the word requires.",
+          "const": true
+        },
+        "outside": {
+          "description": "Lexemes (`lexeme:` ids) or features (every lexeme that brings one) it is written outside of, on its side of the base, where its conditions do not settle it (chg's case outside the plural and the possessive: stem + plural + possessive + case, Schluessel 3.4). Stated, it wins over what the other's conditions would derive.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^(lexeme:\\S+|[A-Z][A-Za-z0-9]*(\\[[a-z0-9]+\\])?)$"
+          }
+        },
+        "or": {
+          "description": "Other hosts it merges onto, each with its own conditions, on the same side (`at`): it merges where `on` itself or any of these holds. apc's -e onto an adjective or a noun, or onto a verb only as a participle (`{pos: [VERB], has: {Aspect: Part}}`).",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "minProperties": 1,
+            "additionalProperties": false,
+            "properties": {
+              "pos": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "$ref": "#/$defs/PartOfSpeech"
+                }
+              },
+              "has": {
+                "$ref": "#/$defs/UdFeatures"
+              },
+              "needs": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string"
+                }
+              },
+              "lacks": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string"
+                }
+              },
+              "complete": {
+                "const": true
+              },
+              "rel": {
+                "$ref": "#/$defs/UdRelation"
+              },
+              "controller": {
+                "$ref": "#/$defs/UdRelation"
+              },
+              "required": {
+                "const": true
+              },
+              "opens": {
+                "$ref": "#/$defs/UdFeatures"
+              },
+              "agrees": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Z][A-Za-z0-9]*(\\[[a-z0-9]+\\])?$"
+                }
+              },
+              "semantic": {
+                "$ref": "#/$defs/Slug"
+              },
+              "notSemantic": {
+                "$ref": "#/$defs/Slug"
+              },
+              "as": {
+                "$ref": "#/$defs/UdFeatures"
+              },
+              "listed": {
+                "enum": [
+                  "classifiers"
+                ]
+              },
+              "fits": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Z][A-Za-z0-9]*(\\[[a-z0-9]+\\])?$"
+                }
+              },
+              "brings": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Z][A-Za-z0-9]*(\\[[a-z0-9]+\\])?$"
+                }
+              },
+              "marks": {
+                "$ref": "#/$defs/Marks"
+              },
+              "marksOnly": {
+                "$ref": "#/$defs/MarksOnly"
+              },
+              "drop": {
+                "$ref": "#/$defs/Drop"
+              },
+              "unmarked": {
+                "$ref": "#/$defs/Unmarked"
+              },
+              "stored": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "rel": {
+          "description": "In a phrase (ADR 0158 carried to phrases), the relation it merges onto its head by (a token's `rel`): the host is then that word's phrase, read as a word's values are, and these conditions are read off it. Without it, the host is the word of its base.",
+          "$ref": "#/$defs/UdRelation"
+        },
+        "controller": {
+          "description": "In a phrase, with `rel`: the relation of its head's dependent whose phrase its `has`, `lacks`, `needs` and `agrees` are read off, in place of its head's (ADR 0187, Proposed: UD's controlled subject, an `xcomp` said of its head's `nsubj`; sk's predicate noun takes its subject's number, never the verb's, so a polite vy, Polite=Form, takes a singular: vy ste brat). Where the head has no such dependent (a subject left out), they are read off its head, which marks the dependent's values.",
+          "$ref": "#/$defs/UdRelation"
+        },
+        "opens": {
+          "description": "In a phrase, values its host word may also have because of this word, where neither has a value of the feature (ADR 0189, Proposed: a chg numeral leaves its noun singular, or takes it in the plural for emphasis, Eckmann 1966 §94: toqquz at, toqquz atlar; bir, singular itself, opens none). Read by core `phraseVariants` alone, so the accept sets take both: the host is made with the values by the one merge, and what agrees with it follows.",
+          "$ref": "#/$defs/UdFeatures"
+        },
+        "required": {
+          "description": "In a phrase, with `rel` and `controller`: a head these conditions hold of, read with its dependent by `controller`, must have a word by this relation (ADR 0188, Proposed: sk's -l form with a first or second person subject takes its auxiliary, ja som bola, never ja bola; a third person none). As a verb frame's `required` slot, but asked by what the head and its subject are, not by the head's lexeme. Says nothing where the head has no dependent by `controller` (a subject left out).",
+          "const": true
+        },
+        "agrees": {
+          "description": "In a phrase, features it has as its host's phrase has them (agreement: arb's adjective takes its noun's gender, number, case and definiteness). The lexemes that bring them are found as a word's are (`mergeFor`); one its token lists must be among them.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Za-z0-9]*(\\[[a-z0-9]+\\])?$"
+          }
+        },
+        "semantic": {
+          "description": "In a phrase, only a word whose own base is of this semantic class (its lexicon `semantic`, language.yaml `semanticClasses`, ADR 0186): read off the word that merges, never its host (the owner on #453, 2026-12-20: es familia and sk rodina, nouns of the semantic class `group`, keep their own number as a predicate). Another word is refused this host.",
+          "$ref": "#/$defs/Slug"
+        },
+        "notSemantic": {
+          "description": "In a phrase, only a word whose own base is not of this semantic class (`semantic`, the other way): sk's predicate noun takes its subject's number unless it is a group noun (sme bratia, but sme rodina).",
+          "$ref": "#/$defs/Slug"
+        },
+        "listed": {
+          "description": "In a phrase, the host's base lists this word's base under this key of its lexicon entry (government by lexeme, the owner on #97: a yue classifier merges onto a noun that lists it under `classifiers`). Another word is refused.",
+          "enum": [
+            "classifiers"
+          ]
+        },
+        "as": {
+          "description": "In a phrase, values it has on this host (government: arb's owner is genitive; a plural that names no person takes a feminine singular adjective).",
+          "$ref": "#/$defs/UdFeatures"
+        },
+        "fits": {
+          "description": "In a phrase, features of which the word's own value, where it has one, must be its host's: it is given none (es al and del, written with a masculine singular article: al parque, never al casa; a and en, which have no gender, say nothing of it).",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Za-z0-9]*(\\[[a-z0-9]+\\])?$"
+          }
+        },
+        "brings": {
+          "description": "Features whose value it brings onto its host's phrase, its own phrase's value (a word) or its own (a lexeme): arb's owner, word or pronoun suffix, brings its definiteness onto the construct. What a phrase is brought stands outside its head word's own value.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Za-z0-9]*(\\[[a-z0-9]+\\])?$"
+          }
+        },
+        "marks": {
+          "$ref": "#/$defs/Marks"
+        },
+        "marksOnly": {
+          "$ref": "#/$defs/MarksOnly"
+        },
+        "drop": {
+          "$ref": "#/$defs/Drop"
+        },
+        "unmarked": {
+          "$ref": "#/$defs/Unmarked"
+        },
+        "at": {
+          "description": "Which side of its base it stands (a prefix or proclitic before, a suffix, ending or zero morpheme after): merged on the other side it is an error.",
+          "enum": [
+            "before",
+            "after"
+          ]
+        }
+      }
+    },
+    "UdRelation": {
+      "description": "A Universal Dependencies relation, with its subtype where it has one: det, case, nsubj, obl, nmod:poss.",
+      "type": "string",
+      "pattern": "^[a-z]+(:[a-z]+)?$"
+    },
+    "ThetaRole": {
+      "title": "ThetaRole",
+      "description": "The part an argument plays in what its head says (ADR 0190): UD has no roles, so these are named as VerbNet names them, a small set. agent: who does it; patient: what it is done to or changes; theme: what moves, is somewhere, or is described; experiencer: who feels, perceives or knows; stimulus: what is felt or perceived; recipient: who is given or told; beneficiary: for whom; instrument: with what; location: where; source: from where; goal: to where. A predicate noun plays none: it is what is said, not an argument.",
+      "enum": [
+        "agent",
+        "patient",
+        "theme",
+        "experiencer",
+        "stimulus",
+        "recipient",
+        "beneficiary",
+        "instrument",
+        "location",
+        "source",
+        "goal"
+      ]
+    },
+    "Provenance": {
+      "title": "Provenance",
+      "description": "Who wrote it and whether it has been reviewed (§7.1). LLM authors are llm:<model>@<prompt-hash>; generated content (RBNF drills) is generated:<generator>@<version>; a text quoted from a book or a manuscript (an authentic passage, issue #16) is text:<slug>, the slug naming the text or edition it is quoted from (text:wlc), whose `source` says which (TextSource). The status is the course's: whether a reviewer has checked the quotation and what the course adds to it.",
+      "type": "object",
+      "required": [
+        "author",
+        "status"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "author": {
+          "type": "string",
+          "pattern": "^((human|text):[^\\s@]+|(llm|generated):[^\\s@]+@[^\\s@]+)$"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "draft",
+            "reviewed",
+            "published"
+          ]
+        },
+        "reviewedBy": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reviewedAt": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        }
+      }
+    },
+    "Slug": {
+      "title": "Slug",
+      "type": "string",
+      "pattern": "^[a-z0-9]+([.-][a-z0-9]+)*$"
+    },
+    "Spdx": {
+      "title": "Spdx",
+      "description": "An SPDX license expression.",
+      "type": "string",
+      "pattern": "^(LicenseRef-[A-Za-z0-9.-]+|[A-Za-z0-9.+-]+)( (AND|OR|WITH) (LicenseRef-[A-Za-z0-9.-]+|[A-Za-z0-9.+-]+))*$"
+    }
+  }
+}

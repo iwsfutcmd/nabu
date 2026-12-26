@@ -438,7 +438,7 @@ const Home = ({
   );
 };
 
-/** Debug mode: the rules explorer of each lexicon no course uses (lexicons/arb, ADR 0158), as lexicon-source/index.json lists them. */
+/** Debug mode: the rules explorer of each lexicon no course uses (packages/katantra/languages/arb, ADR 0158), as lexicon-source/index.json lists them. */
 const StandaloneLexicons = (): JSX.Element | null => {
   const t = useTranslator();
   const [lexicons, setLexicons] = useState<readonly string[]>([]);

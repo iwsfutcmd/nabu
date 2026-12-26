@@ -1,5 +1,5 @@
 /**
- * Cantonese classifiers and the nouns that take them (merging across words: lexicons/yue's `phrase`, one merge, ADR 0158
+ * Cantonese classifiers and the nouns that take them (merging across words: packages/katantra/languages/yue's `phrase`, one merge, ADR 0158
  * carried to phrases): a classifier or measure word stands before its noun and merges onto it only where the noun lists
  * it (`listed: classifiers`, government by lexeme: the owner on #97, 2026-12-16). Nothing agrees and nothing is marked:
  * the merge only says which classifier a noun takes. Writes the tables a reviewer reads, docs/rules/yue-phrases.md, and
@@ -14,8 +14,8 @@ import { parse } from "yaml";
 import { compileLanguage, compileSpeller, findHeads, frameRoles, putsAt, realisePhrase, spell, type PhraseRealisedWord, type PhraseWord } from "../src/lexicon/index.ts";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
-const declared = parse(readFileSync(`${ROOT}/lexicons/yue/language.yaml`, "utf8")) as LanguageDeclaration;
-const lexicon = parse(readFileSync(`${ROOT}/lexicons/yue/lexemes.yaml`, "utf8")) as Lexicon;
+const declared = parse(readFileSync(`${ROOT}/packages/katantra/languages/yue/language.yaml`, "utf8")) as LanguageDeclaration;
+const lexicon = parse(readFileSync(`${ROOT}/packages/katantra/languages/yue/lexemes.yaml`, "utf8")) as Lexicon;
 const hanProfile = parse(readFileSync(`${ROOT}/profiles/yue-Hant-HK.standard.yaml`, "utf8")) as OrthographyProfile;
 const jyutpingProfile = parse(readFileSync(`${ROOT}/profiles/yue-Latn.jyutping.yaml`, "utf8")) as OrthographyProfile;
 const lang = compileLanguage(declared, lexicon);
@@ -73,7 +73,7 @@ const nouns = lexicon.lexemes.filter((l) => (l.classifiers ?? []).length > 0);
 const gloss = (id: string): string => lexicon.lexemes.find((l) => l.id === id)?.gloss?.["en"] ?? "";
 
 let out = `# yue classifiers: government by lexeme (generated)
-Written by packages/core/scripts/yue-phrases.ts from lexicons/yue and profiles/yue-Hant-HK.standard.yaml and
+Written by packages/core/scripts/yue-phrases.ts from packages/katantra/languages/yue and profiles/yue-Hant-HK.standard.yaml and
 yue-Latn.jyutping.yaml: never by hand. Merging across words: each phrase is its words joined by their relations (a
 token's \`head\` and \`rel\`). One merge: a word merges onto its head's phrase as a lexeme merges onto its word, by its part
 of speech's \`on\` in language.yaml's \`phrase\`. Cantonese agrees in nothing, but a noun selects its classifier or measure

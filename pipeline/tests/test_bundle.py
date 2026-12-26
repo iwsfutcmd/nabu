@@ -16,6 +16,7 @@ from nabu.compiler import compile_course, load_profiles, write_bundle
 from nabu.compiler.build import lexicons_dir
 from nabu.compiler.package import canonical, credit_id
 from nabu.items import lexicon_json
+from nabu.paths import LANGUAGES
 from nabu.schema.models import BundleLexicon, BundleManifest, BundleUnit
 
 from .conftest import FIXTURES, ROOT, CoreCli, compiled_course
@@ -216,12 +217,13 @@ def test_the_bundle_ships_only_the_lexemes_the_course_uses(
 def test_a_course_reads_the_lexicon_beside_it_and_a_one_file_course_its_own(
     core_cli: CoreCli, tmp_path: Path
 ) -> None:
-    """A course of the repo shares its language's lexicon, in lexicons/ beside courses/; a course
-    kept in one file carries its own (`own`), whatever folder it is in."""
-    assert lexicons_dir(ROOT / "courses" / "uz" / "course.yaml") == ROOT / "lexicons"
+    """A course of the repo shares its language's lexicon, Katantra's; a copy, the lexicons/ beside
+    its courses/, where there is one; a course kept in one file carries its own
+    (`own`), whatever folder it is in."""
+    assert lexicons_dir(ROOT / "courses" / "uz" / "course.yaml") == LANGUAGES
     home = tmp_path / "courses" / "mine"
     home.mkdir(parents=True)
-    assert lexicons_dir(home / "course.yaml") == tmp_path / "lexicons"
+    assert lexicons_dir(home / "course.yaml") == LANGUAGES
 
     # The clean course with its lexicon moved out of the file, into lexicons/uz beside it.
     course = copy.deepcopy(CLEAN)

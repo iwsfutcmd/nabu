@@ -1,5 +1,5 @@
 # mnc pronouns: the case a role governs (generated)
-Written by packages/core/scripts/mnc-phrases.ts from lexicons/mnc and profiles/mnc-Latn.mollendorff.yaml and
+Written by packages/core/scripts/mnc-phrases.ts from packages/katantra/languages/mnc and profiles/mnc-Latn.mollendorff.yaml and
 mnc-Mong.standard.yaml: never by hand. Merging across words: each phrase is its words joined by their relations (a token's
 `head` and `rel`). One merge: a word merges onto its head's phrase as a lexeme merges onto its word, by its part of
 speech's `on` in language.yaml's `phrase`. A Manchu verb marks no person and a noun no possessor (Gorelova pp. 216-219),

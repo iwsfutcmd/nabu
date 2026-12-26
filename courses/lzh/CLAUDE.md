@@ -1,6 +1,6 @@
 # Classical Chinese (courses/lzh)
 
-Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lexicons/lzh, its rules docs/rules/lzh*.md.
+Notes for this language only; the root CLAUDE.md applies too. Its lexicon is packages/katantra/languages/lzh, its rules docs/rules/lzh*.md.
 
 ## The course (see docs/adr/0071)
 - Three reading traditions (Pinyin, Jyutping, Baxter): a card names its `tradition`. Pinyin is typed with marks or tone

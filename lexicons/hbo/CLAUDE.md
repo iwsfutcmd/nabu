@@ -1,1 +1,0 @@
-@../../courses/hbo/CLAUDE.md

@@ -1,1 +1,0 @@
-@../../courses/fa/CLAUDE.md

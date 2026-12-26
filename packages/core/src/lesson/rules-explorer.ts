@@ -2,7 +2,7 @@
  * The rules explorer (debug mode; docs/rules-design.md): a lexeme of the course's language realised in
  * a cell, with other lexemes written onto it as a token writes them (before it or after it, in order),
  * and the form spelled by each of the course's orthographies and their marked layers, as it is changed.
- * It reads the lexicon's own files (lexicons/<lang>/*.yaml and the course's profiles, beside the app as
+ * It reads the lexicon's own files (packages/katantra/languages/<lang>/*.yaml and the course's profiles, beside the app as
  * lexicon-source/<course>.json), so what it shows is what the rules as written give now, and it runs
  * the same @nabu/core functions the compiler's token check runs (`compileLanguage`, `realiseToken`,
  * `compileSpeller`, `spell`, `spelledAs`): a check made by hand, for whoever writes rules. Nothing a

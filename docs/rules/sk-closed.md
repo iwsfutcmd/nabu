@@ -7,7 +7,7 @@
 
 ## What counts as closed
 
-`lexicons/sk/language.yaml`'s `closed` (read by the compiler's `Language.is_closed`):
+`packages/katantra/languages/sk/language.yaml`'s `closed` (read by the compiler's `Language.is_closed`):
 
 - every lexeme of the parts of speech ADP, AUX, CCONJ, DET, NUM, PART, PRON and SCONJ;
 - every bound lexeme (the case and number endings, gender and animacy, the tenses, persons, the -l forms, the

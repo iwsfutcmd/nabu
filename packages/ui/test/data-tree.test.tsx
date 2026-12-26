@@ -82,7 +82,7 @@ describe("DataTree", () => {
 
 const ROOT = resolve(import.meta.dirname, "../../..");
 const sourceOf = (lang: string): LexiconSource => {
-  const read = (file: string): unknown => parse(readFileSync(join(ROOT, "lexicons", lang, file), "utf8"));
+  const read = (file: string): unknown => parse(readFileSync(join(ROOT, "packages/katantra/languages", lang, file), "utf8"));
   const source = { lexemes: read("lexemes.yaml"), language: read("language.yaml") };
   if (!isLexiconSource(source)) throw new Error(lang);
   return source;

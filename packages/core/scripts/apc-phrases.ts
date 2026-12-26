@@ -1,5 +1,5 @@
 /**
- * Lebanese Arabic phrases (merging across words: lexicons/apc's `phrase`, one merge, ADR 0158 carried to phrases): a
+ * Lebanese Arabic phrases (merging across words: packages/katantra/languages/apc's `phrase`, one merge, ADR 0158 carried to phrases): a
  * subject marks its person, gender and number on its verb and its gender and number on a predicate; an adjective agrees
  * with its noun. Writes the tables a reviewer reads, docs/rules/apc-phrases.md, and the vectors that pin them,
  * conformance/realise-apc-phrases.json. Run from packages/core after changing the rules (and after a reviewer has
@@ -13,8 +13,8 @@ import { parse } from "yaml";
 import { compileLanguage, compileSpeller, findHeads, phraseVariants, realisePhrase, spell, type PhraseRealisedWord, type PhraseWord } from "../src/lexicon/index.ts";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
-const declared = parse(readFileSync(`${ROOT}/lexicons/apc/language.yaml`, "utf8")) as LanguageDeclaration;
-const lexicon = parse(readFileSync(`${ROOT}/lexicons/apc/lexemes.yaml`, "utf8")) as Lexicon;
+const declared = parse(readFileSync(`${ROOT}/packages/katantra/languages/apc/language.yaml`, "utf8")) as LanguageDeclaration;
+const lexicon = parse(readFileSync(`${ROOT}/packages/katantra/languages/apc/lexemes.yaml`, "utf8")) as Lexicon;
 const arabicProfile = parse(readFileSync(`${ROOT}/profiles/apc-Arab.standard.yaml`, "utf8")) as OrthographyProfile;
 const lang = compileLanguage(declared, lexicon);
 const notation = declared.notation ?? { sets: {} };
@@ -95,7 +95,7 @@ const HEADS = [
 const name = (s: string): string => s.replace(/^\*/u, "").replace(/,.*$/u, "");
 
 let out = `# apc phrases: agreement across words (generated)
-Written by packages/core/scripts/apc-phrases.ts from lexicons/apc and profiles/apc-Arab.standard.yaml: never by hand.
+Written by packages/core/scripts/apc-phrases.ts from packages/katantra/languages/apc and profiles/apc-Arab.standard.yaml: never by hand.
 Merging across words: each phrase is its words joined by their relations (a token's \`head\` and \`rel\`). One merge: a word
 merges onto its head's phrase as a lexeme merges onto its word, by its part of speech's \`on\` in language.yaml's
 \`phrase\`. A subject (\`nsubj\`) has its person, gender and number marked on its verb (\`marks\`): the verb takes them, by

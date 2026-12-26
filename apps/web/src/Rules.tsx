@@ -2,7 +2,7 @@
  * #/<course>/<orthography>/rules[/<request>] (debug mode): the rules explorer (@nabu/ui/data
  * RulesExplorer; @nabu/core/lesson rulesExplorer). It reads the lexicon's own files and the course's
  * profiles from lexicon-source/<course>.json beside the app (lexicon-source.ts), the dev server's
- * straight from lexicons/ and profiles/, so an edited rule shows once the files are read again. What
+ * straight from packages/katantra/languages/ and profiles/, so an edited rule shows once the files are read again. What
  * is explored is kept in the address (encodeExplore), so it can be linked to. A debug tool: the page is
  * its own chunk, and nothing a learner does realises or spells on the device. Nothing here is recorded.
  *
@@ -14,7 +14,7 @@
  * explorePhrase): words joined by their relations, merged across words by language.yaml's `phrase`; a word opens in the
  * explorer. The three pages link to each other.
  *
- * #/lexicon/<lang>/rules[/<request>] (and /paradigms, /phrases) opens a lexicon no course uses (lexicons/arb, ADR 0158) the same
+ * #/lexicon/<lang>/rules[/<request>] (and /paradigms, /phrases) opens a lexicon no course uses (packages/katantra/languages/arb, ADR 0158) the same
  * way: lexicon-source/<lang>.json carries its files and profiles, and core `lexiconCourse` makes a
  * course view of them with no units, so nothing of a course loads.
  */

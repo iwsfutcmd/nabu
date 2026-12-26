@@ -1,0 +1,2806 @@
+# The lexicon of jv (../../schemas/lexicon.schema.json): every lexeme, sorted by id. Written by the course's generator
+# (reference library: nabu/notes/jv/generator, build_lex.py) from Robson & Wibisono's dictionary (2002: its speech
+# levels), Horne (1961), Wedhawati et al. (2001) and Claude's knowledge of the standard language; drafted by an
+# LLM, every entry REVIEW. A lexical form is the word as it is said in PUJL's letters (language.yaml): an active
+# verb's form is its base (pangan), its lemma the base with the nasal prefix (mangan). A lexeme's speech level is
+# its feature Polite (Infm ngoko, Form krama, Elev krama inggil, Humb krama andhap); a concept links the words
+# that differ only in level (ADR 0175).
+language: jv
+license: CC0-1.0
+provenance: {author: 'llm:claude@jv-draft-v1', status: draft}
+lexemes:
+- id: lexeme:adhem
+  pos: ADJ
+  feats: {Polite: Infm}
+  concept: concept:cold
+  gloss: {en: 'cold, cool'}
+  form: adhem
+- id: lexeme:adhi
+  pos: NOUN
+  concept: concept:sibling
+  gloss: {en: younger brother or sister}
+  form: adhi
+- id: lexeme:adoh
+  pos: ADJ
+  feats: {Polite: Infm}
+  concept: concept:far
+  gloss: {en: far}
+  form: adoh
+- id: lexeme:adol
+  pos: VERB
+  classes: [bare-active]
+  feats: {Polite: Infm}
+  concept: concept:sell
+  gloss: {en: sell}
+  notes: {en: 'Its passive is didol, dakdol, kokdol (the stem dol). REVIEW.'}
+  form: adol
+  citation: {Voice: Act}
+  forms:
+  - {feats: {Voice: Pass}, stem: dol, status: listed, statement: {author: 'llm:claude@jv-draft-v1', status: draft}}
+- id: lexeme:adus
+  pos: VERB
+  requires: []
+  classes: [no-voice, salin-swara]
+  concept: concept:bathe
+  gloss: {en: 'bathe, take a bath'}
+  form: adus
+- id: lexeme:ageng
+  pos: ADJ
+  feats: {Polite: Form}
+  concept: concept:big
+  gloss: {en: big}
+  form: ageng
+- id: lexeme:aja
+  pos: PART
+  feats: {Polite: Infm}
+  concept: concept:dont
+  gloss: {en: don't}
+  form: aja
+- id: lexeme:ake
+  head: {takes: [VERB, ADJ, NOUN], makes: VERB}
+  'on': {at: after, pos: [VERB]}
+  concept: concept:causative
+  scope: {registers: [ngoko-lugu, ngoko-alus]}
+  gloss: {en: '-aké, -kaké: makes a verb of doing for someone, or of making something do (causative, ngoko)'}
+  notes: {en: 'tuku (buy), nukokaké (buy for someone); gawé (make), nggawèkaké (make for someone); turu (sleep), nurokaké (put to sleep). -kaké after a vowel, -aké after a consonant; a last u before -kaké
+      is o, a last i or é is è. Krama says -aken. Horne (1961), § 13; Wedhawati et al. (2001). REVIEW.'}
+  label: CAUS
+  allomorphs:
+  - {form: kaké, after: {endsIn: '{V}'}}
+  - {form: aké}
+- id: lexeme:akeh
+  pos: ADJ
+  feats: {Polite: Infm}
+  concept: concept:many
+  gloss: {en: 'many, a lot'}
+  form: akèh
+- id: lexeme:aken
+  head: {takes: [VERB, ADJ, NOUN], makes: VERB}
+  'on': {at: after, pos: [VERB]}
+  concept: concept:causative
+  scope: {registers: [krama-lugu, krama-alus]}
+  gloss: {en: '-aken, -kaken: makes a verb of doing for someone, or of making something do (causative, krama)'}
+  notes: {en: 'tumbas (buy), numbasaken (buy for someone); damel (make), ndamelaken; tilem (sleep), nilemaken. Ngoko says -aké. Horne (1961), § 13; Wedhawati et al. (2001); Robson & Wibisono (2002). REVIEW.'}
+  label: CAUS
+  allomorphs:
+  - {form: kaken, after: {endsIn: '{V}'}}
+  - {form: aken}
+- id: lexeme:aku
+  pos: PRON
+  feats: {Polite: Infm, Person: '1', PronType: Prs}
+  concept: concept:i
+  gloss: {en: 'I, me'}
+  form: aku
+- id: lexeme:alit
+  pos: ADJ
+  feats: {Polite: Form}
+  concept: concept:small
+  gloss: {en: 'small, little'}
+  form: alit
+- id: lexeme:amarga
+  pos: SCONJ
+  feats: {Polite: Infm}
+  concept: concept:because
+  gloss: {en: because}
+  form: amarga
+- id: lexeme:amargi
+  pos: SCONJ
+  feats: {Polite: Form}
+  concept: concept:because
+  gloss: {en: because}
+  form: amargi
+- id: lexeme:amerika
+  pos: PROPN
+  gloss: {en: America}
+  form: ˆAmérika
+- id: lexeme:an
+  head: {takes: [VERB], makes: NOUN}
+  gloss: {en: '-an: makes a noun of what is done (a thing written, read, played with)'}
+  notes: {en: 'tulis (write), tulisan (writing); waca (read), wacan (reading, a text); dolan (play), dolanan (toy). -n after a, -an after a consonant. Horne (1961); Wedhawati et al. (2001); Robson & Wibisono
+      (2002). REVIEW.'}
+  label: NMLZ
+  allomorphs:
+  - {form: n, after: {endsIn: '{V}'}}
+  - {form: an}
+- id: lexeme:ana
+  pos: VERB
+  requires: []
+  classes: [no-voice]
+  feats: {Polite: Infm}
+  concept: concept:exist
+  gloss: {en: there is; be (somewhere)}
+  form: ana
+- id: lexeme:anak
+  pos: NOUN
+  concept: concept:child
+  gloss: {en: child (son or daughter)}
+  form: anak
+- id: lexeme:anem
+  pos: ADJ
+  feats: {Polite: Form}
+  concept: concept:young
+  gloss: {en: young}
+  form: anèm
+- id: lexeme:anyar
+  pos: ADJ
+  feats: {Polite: Infm}
+  concept: concept:new
+  gloss: {en: new}
+  form: anyar
+- id: lexeme:apa
+  pos: PRON
+  feats: {Polite: Infm, PronType: Int}
+  concept: concept:what
+  gloss: {en: what}
+  form: apa
+- id: lexeme:apa.q
+  pos: PART
+  feats: {Polite: Infm}
+  concept: concept:q
+  gloss: {en: (asks a yes-or-no question)}
+  notes: {en: 'Apa kowé ngombé kopi? Do you drink coffee? A question needs it no more than its tune. REVIEW.'}
+  form: apa
+- id: lexeme:apik
+  pos: ADJ
+  feats: {Polite: Infm}
+  concept: concept:good
+  gloss: {en: 'good, nice, pretty'}
+  form: apik
+- id: lexeme:arep
+  pos: AUX
+  feats: {Polite: Infm}
+  concept: concept:will
+  gloss: {en: will; want to}
+  form: arep
+- id: lexeme:arta
+  pos: NOUN
+  feats: {Polite: Form}
+  concept: concept:money
+  gloss: {en: money}
+  form: arta
+- id: lexeme:asma
+  pos: NOUN
+  feats: {Polite: Elev}
+  concept: concept:name
+  gloss: {en: name (honouring)}
+  form: asma
+- id: lexeme:asrep
+  pos: ADJ
+  feats: {Polite: Form}
+  concept: concept:cold
+  gloss: {en: 'cold, cool'}
+  form: asrep
+- id: lexeme:asta
+  pos: NOUN
+  feats: {Polite: Elev}
+  concept: concept:hand
+  gloss: {en: 'hand, arm (honouring)'}
+  form: asta
+- id: lexeme:asu
+  pos: NOUN
+  feats: {Polite: Infm}
+  concept: concept:dog
+  gloss: {en: dog}
+  form: asu
+- id: lexeme:atur
+  pos: VERB
+  feats: {Polite: Humb}
+  concept: concept:give
+  gloss: {en: 'give, offer (to someone honoured)'}
+  form: atur
+  citation: {Voice: Act}
+- id: lexeme:av
+  realises: {Voice: Act}
+  'on': {at: before, pos: [VERB]}
+  gloss: {en: 'the active voice: the nasal prefix (m-, n-, ny-, ng-)'}
+  notes: {en: 'pangan, mangan (eat); tulis, nulis (write); suwun, nyuwun (ask for); gawa, nggawa (bring); ombé, ngombé (drink); bukak, mbukak (open); jupuk, njupuk (take). The doer is the subject: aku maca
+      buku. Wedhawati et al. (2001), pp. 129-140; Horne (1961). REVIEW.'}
+  label: AV
+  allomorphs:
+  - {form: N, before: {with: ['lexeme:i']}}
+  - {form: N, before: {with: ['lexeme:ake']}}
+  - {form: N, before: {with: ['lexeme:aken']}}
+  - {none: true, before: {class: no-voice}}
+  - {form: '', before: {class: bare-active}}
+  - {form: N}
+- id: lexeme:awan
+  pos: NOUN
+  feats: {Polite: Infm}
+  concept: concept:midday
+  gloss: {en: 'midday, daytime'}
+  form: awan
+- id: lexeme:awis
+  pos: ADJ
+  feats: {Polite: Form}
+  concept: concept:dear
+  gloss: {en: expensive}
+  form: awis
+- id: lexeme:ayam
+  pos: NOUN
+  feats: {Polite: Form}
+  concept: concept:chicken
+  gloss: {en: chicken}
+  form: ayam
+- id: lexeme:ayo
+  pos: INTJ
+  gloss: {en: 'let''s, come on'}
+  notes: {en: Ngoko and krama alike say ayo among equals. REVIEW.}
+  form: ayo
+- id: lexeme:badhe
+  pos: AUX
+  feats: {Polite: Form}
+  concept: concept:will
+  gloss: {en: will; want to}
+  form: badhé
+- id: lexeme:bali
+  pos: VERB
+  requires: []
+  classes: [no-voice, salin-swara]
+  feats: {Polite: Infm}
+  concept: concept:return
+  gloss: {en: 'come back, return'}
+  form: bali
+- id: lexeme:bambang
+  pos: PROPN
+  gloss: {en: Bambang (a name)}
+  form: Bambang
+- id: lexeme:banget
+  pos: ADV
+  feats: {Polite: Infm}
+  concept: concept:very
+  gloss: {en: very}
+  form: banget
+- id: lexeme:banjur
+  pos: ADV
+  feats: {Polite: Infm}
+  concept: concept:then
+  gloss: {en: 'then, and then'}
+  form: banjur
+- id: lexeme:banyu
+  pos: NOUN
+  feats: {Polite: Infm}
+  concept: concept:water
+  gloss: {en: water}
+  form: banyu
+- id: lexeme:bapak
+  pos: NOUN
+  concept: concept:father
+  gloss: {en: 'father; sir, Mr (Pak)'}
+  form: bapak
+- id: lexeme:basa
+  pos: NOUN
+  gloss: {en: language}
+  notes: {en: 'basa Jawa (Javanese), basa Inggris (English); also a speech level: basa krama. REVIEW.'}
+  form: basa
+- id: lexeme:bengi
+  pos: NOUN
+  feats: {Polite: Infm}
+  concept: concept:night
+  gloss: {en: night}
+  form: bengi
+- id: lexeme:benjing
+  pos: ADV
+  feats: {Polite: Form}
+  concept: concept:tomorrow
+  gloss: {en: tomorrow}
+  form: bénjing
+- id: lexeme:benter
+  pos: ADJ
+  feats: {Polite: Form}
+  concept: concept:hot
+  gloss: {en: hot}
+  form: bentèr
+- id: lexeme:bidhal
+  pos: VERB
+  requires: []
+  classes: [no-voice]
+  feats: {Polite: Form}
+  concept: concept:leave
+  gloss: {en: 'set off, leave'}
+  form: bidhal
+- id: lexeme:bisa
+  pos: AUX
+  feats: {Polite: Infm}
+  concept: concept:can
+  gloss: {en: 'can, be able to'}
+  form: bisa
+- id: lexeme:bocah
+  pos: NOUN
+  feats: {Polite: Infm}
+  concept: concept:kid
+  gloss: {en: 'child, young person'}
+  form: bocah
+- id: lexeme:bojo
+  pos: NOUN
+  feats: {Polite: Infm}
+  concept: concept:spouse
+  gloss: {en: 'husband, wife'}
+  form: bojo
+- id: lexeme:bu
+  pos: PROPN
+  gloss: {en: 'Mrs, Ms (before a name)'}
+  form: Bu
+- id: lexeme:budhal
+  pos: VERB
+  requires: []
+  classes: [no-voice]
+  feats: {Polite: Infm}
+  concept: concept:leave
+  gloss: {en: 'set off, leave'}
+  form: budhal
+- id: lexeme:budi
+  pos: PROPN
+  gloss: {en: Budi (a name)}
+  form: Budi
+- id: lexeme:buku
+  pos: NOUN
+  gloss: {en: book}
+  form: buku
+- id: lexeme:caket
+  pos: ADJ
+  feats: {Polite: Form}
+  concept: concept:near
+  gloss: {en: 'near, close'}
+  form: caket
+- id: lexeme:caos
+  pos: VERB
+  requires: []
+  classes: [no-voice]
+  feats: {Polite: Humb}
+  gloss: {en: give (to someone honoured)}
+  form: caos
+- id: lexeme:cedhak
+  pos: ADJ
+  feats: {Polite: Infm}
+  concept: concept:near
+  gloss: {en: 'near, close'}
+  form: cedhak
+- id: lexeme:cilik
+  pos: ADJ
+  feats: {Polite: Infm}
+  concept: concept:small
+  gloss: {en: 'small, little'}
+  form: cilik
+- id: lexeme:criyos
+  pos: VERB
+  requires: []
+  classes: [no-voice]
+  feats: {Polite: Form}
+  concept: concept:say
+  gloss: {en: 'say, tell'}
+  form: criyos
+- id: lexeme:dak
+  realises: {Voice: Pass, Person: '1'}
+  'on': {at: before, pos: [VERB]}
+  scope: {registers: [ngoko-lugu, ngoko-alus]}
+  gloss: {en: done by me (ngoko)}
+  notes: {en: 'dakwaca (I read it), daktuku (I buy it): the thing done first, the doer in the prefix. Also written tak-; this course writes dak-, as PUJL does. Ngoko only. Wedhawati et al. (2001); Claude''s
+      knowledge of the standard language. REVIEW.'}
+  allomorphs:
+  - {form: dak, before: {with: ['lexeme:i']}}
+  - {form: dak, before: {with: ['lexeme:ake']}}
+  - {none: true, before: {class: no-voice}}
+  - {form: dak}
+- id: lexeme:dalan
+  pos: NOUN
+  feats: {Polite: Infm}
+  concept: concept:road
+  gloss: {en: 'road, street, way'}
+  form: dalan
+- id: lexeme:dalem
+  pos: NOUN
+  feats: {Polite: Elev}
+  concept: concept:house
+  gloss: {en: 'house, home (honouring)'}
+  form: dalem
+- id: lexeme:dalu
+  pos: NOUN
+  feats: {Polite: Form}
+  concept: concept:night
+  gloss: {en: night}
+  form: dalu
+- id: lexeme:dereng
+  pos: ADV
+  feats: {Polite: Form}
+  concept: concept:notyet
+  gloss: {en: not yet}
+  form: dèrèng
+- id: lexeme:desa
+  pos: NOUN
+  feats: {Polite: Infm}
+  concept: concept:village
+  gloss: {en: village}
+  form: désa
+- id: lexeme:dewi
+  pos: PROPN
+  gloss: {en: Dewi (a name)}
+  form: Déwi
+- id: lexeme:dhahar
+  pos: VERB
+  classes: [bare-active]
+  feats: {Polite: Elev}
+  concept: concept:eat
+  gloss: {en: eat (honouring)}
+  form: dhahar
+  citation: {Voice: Act}
+- id: lexeme:dhateng
+  pos: ADP
+  feats: {Polite: Form}
+  concept: concept:to
+  gloss: {en: 'to (a place, a person)'}
+  form: dhateng
+- id: lexeme:dhateng.come
+  pos: VERB
+  requires: []
+  classes: [no-voice]
+  feats: {Polite: Form}
+  concept: concept:come
+  gloss: {en: 'come, arrive'}
+  form: dhateng
+- id: lexeme:dheweke
+  pos: PRON
+  feats: {Polite: Infm, Person: '3', PronType: Prs}
+  concept: concept:he
+  gloss: {en: 'he, she'}
+  form: dhèwèk+é
+- id: lexeme:dhusun
+  pos: NOUN
+  feats: {Polite: Form}
+  concept: concept:village
+  gloss: {en: village}
+  form: dhusun
+- id: lexeme:dhuwit
+  pos: NOUN
+  feats: {Polite: Infm}
+  concept: concept:money
+  gloss: {en: money}
+  form: dhuwit
+- id: lexeme:di
+  realises: {Voice: Pass}
+  'on': {at: before, pos: [VERB]}
+  concept: concept:passive
+  scope: {registers: [ngoko-lugu, ngoko-alus]}
+  gloss: {en: 'passive: done (by him, her, them or someone)'}
+  notes: {en: 'diwaca (is read), dituku (is bought), dipangan (is eaten). The thing done is the subject: bukuné diwaca Sari. Ngoko; krama says dipun-. Wedhawati et al. (2001); Horne (1961). REVIEW.'}
+  allomorphs:
+  - {form: di, before: {with: ['lexeme:i']}}
+  - {form: di, before: {with: ['lexeme:ake']}}
+  - {none: true, before: {class: no-voice}}
+  - {form: di}
+- id: lexeme:dina
+  pos: NOUN
+  feats: {Polite: Infm}
+  concept: concept:day
+  gloss: {en: day}
+  form: dina
+- id: lexeme:dinten
+  pos: NOUN
+  feats: {Polite: Form}
+  concept: concept:day
+  gloss: {en: day}
+  form: dinten
+- id: lexeme:dipun
+  realises: {Voice: Pass}
+  'on': {at: before, pos: [VERB]}
+  concept: concept:passive
+  scope: {registers: [krama-lugu, krama-alus]}
+  gloss: {en: 'passive, in krama: done (by him, her, them or someone)'}
+  notes: {en: 'dipunwaos (is read), dipuntumbas (is bought): krama''s di-. Wedhawati et al. (2001); Robson & Wibisono (2002). REVIEW.'}
+  allomorphs:
+  - {form: dipun, before: {with: ['lexeme:i']}}
+  - {form: dipun, before: {with: ['lexeme:aken']}}
+  - {none: true, before: {class: no-voice}}
+  - {form: dipun}
+- id: lexeme:dolan
+  pos: VERB
+  requires: []
+  classes: [no-voice]
+  gloss: {en: 'visit, go out for fun, play'}
+  form: dolan
+- id: lexeme:dolanan
+  gloss: {en: 'toy, game'}
+  lexemes: ['lexeme:dolan', 'lexeme:an']
+- id: lexeme:dudu
+  pos: PART
+  feats: {Polite: Infm}
+  concept: concept:notn
+  gloss: {en: not (it is not a ...)}
+  notes: {en: 'Denies a noun: dudu buku, not a book. REVIEW.'}
+  form: dudu
+- id: lexeme:durung
+  pos: ADV
+  feats: {Polite: Infm}
+  concept: concept:notyet
+  gloss: {en: not yet}
+  form: durung
+- id: lexeme:duwe
+  pos: VERB
+  requires: []
+  classes: [no-voice]
+  feats: {Polite: Infm}
+  concept: concept:have
+  gloss: {en: 'have, own'}
+  form: duwé
+- id: lexeme:dwi
+  realises: {Aspect: Iter}
+  'on': {at: before, pos: [VERB], complete: true}
+  gloss: {en: 'doubled with a changed vowel: over and over, back and forth (mloka-mlaku, bola-bali)'}
+  notes: {en: 'mlaku, mloka-mlaku (walk back and forth); bali, bola-bali (keep coming back; again and again); wangsul, wongsal-wangsul (krama); tolèh, nolah-nolèh (keep looking round); turu, tura-turu (keep
+      lying down, laze about). Wedhawati et al. (2001); Robson & Wibisono (2002). REVIEW.'}
+  label: ITER
+  allomorphs:
+  - {form: '-', copy: true, before: {class: salin-swara}}
+  - {none: true}
+- id: lexeme:e
+  realises: {Definite: Def}
+  'on': {at: after, pos: [NOUN]}
+  concept: concept:definite
+  scope: {registers: [ngoko-lugu, ngoko-alus]}
+  gloss: {en: 'the; his, her, its (ngoko -é)'}
+  notes: {en: 'bukuné (the book; his book), omahé (the house; her house): -né after a vowel, -é after a consonant. Krama says -ipun. Wedhawati et al. (2001); Horne (1961). REVIEW.'}
+  allomorphs:
+  - {form: né, after: {endsIn: '{V}'}}
+  - {form: é}
+- id: lexeme:eca
+  pos: ADJ
+  feats: {Polite: Form}
+  concept: concept:tasty
+  gloss: {en: 'tasty, delicious; pleasant'}
+  form: éca
+- id: lexeme:enak
+  pos: ADJ
+  feats: {Polite: Infm}
+  concept: concept:tasty
+  gloss: {en: 'tasty, delicious; pleasant'}
+  form: énak
+- id: lexeme:endhog
+  pos: NOUN
+  feats: {Polite: Infm}
+  concept: concept:egg
+  gloss: {en: egg}
+  form: endhog
+- id: lexeme:enem
+  pos: NUM
+  gloss: {en: six}
+  form: enem
+- id: lexeme:enggal
+  pos: ADJ
+  feats: {Polite: Form}
+  concept: concept:new
+  gloss: {en: new}
+  form: énggal
+- id: lexeme:enjing
+  pos: NOUN
+  feats: {Polite: Form}
+  concept: concept:morning
+  gloss: {en: morning}
+  form: énjing
+- id: lexeme:enom
+  pos: ADJ
+  feats: {Polite: Infm}
+  concept: concept:young
+  gloss: {en: young}
+  form: enom
+- id: lexeme:eropah
+  pos: PROPN
+  gloss: {en: Europe}
+  form: ˆÉropah
+- id: lexeme:esuk
+  pos: NOUN
+  feats: {Polite: Infm}
+  concept: concept:morning
+  gloss: {en: morning}
+  form: ésuk
+- id: lexeme:ewu
+  pos: NUM
+  gloss: {en: thousand}
+  form: èwu
+- id: lexeme:gadhah
+  pos: VERB
+  requires: []
+  classes: [no-voice]
+  feats: {Polite: Form}
+  concept: concept:have
+  gloss: {en: 'have, own'}
+  form: gadhah
+- id: lexeme:gangsal
+  pos: NUM
+  feats: {Polite: Form}
+  concept: concept:five
+  gloss: {en: five}
+  form: gangsal
+- id: lexeme:garwa
+  pos: NOUN
+  feats: {Polite: Elev}
+  concept: concept:spouse
+  gloss: {en: 'husband, wife (honouring)'}
+  form: garwa
+- id: lexeme:gedhang
+  pos: NOUN
+  feats: {Polite: Infm}
+  concept: concept:banana
+  gloss: {en: banana}
+  form: gedhang
+- id: lexeme:gedhe
+  pos: ADJ
+  feats: {Polite: Infm}
+  concept: concept:big
+  gloss: {en: big}
+  form: gedhé
+- id: lexeme:gelem
+  pos: AUX
+  feats: {Polite: Infm}
+  concept: concept:willing
+  gloss: {en: 'be willing to, want to'}
+  form: gelem
+- id: lexeme:geni
+  pos: NOUN
+  feats: {Polite: Infm}
+  concept: concept:fire
+  gloss: {en: fire}
+  form: geni
+- id: lexeme:gerah
+  pos: ADJ
+  feats: {Polite: Elev}
+  concept: concept:ill
+  gloss: {en: 'ill, sick (honouring)'}
+  form: gerah
+- id: lexeme:griya
+  pos: NOUN
+  feats: {Polite: Form}
+  concept: concept:house
+  gloss: {en: 'house, home'}
+  form: griya
+- id: lexeme:gunung
+  pos: NOUN
+  feats: {Polite: Infm}
+  concept: concept:mountain
+  gloss: {en: mountain}
+  form: gunung
+- id: lexeme:guru
+  pos: NOUN
+  gloss: {en: teacher}
+  form: guru
+- id: lexeme:heri
+  pos: PROPN
+  gloss: {en: Heri (a name)}
+  form: Heri
+- id: lexeme:i
+  head: {takes: [VERB, ADJ, NOUN], makes: VERB}
+  'on': {at: after, pos: [VERB]}
+  gloss: {en: '-i, -ni: makes a verb of doing to, at or for a place or person (locative)'}
+  notes: {en: 'nunggu (wait), nunggoni (wait for someone); teka (come), nekani (come to, visit); duwé (have), nduwèni (own); kirim (send), ngirimi (send someone something). -ni after a vowel, -i after a
+      consonant; a last i or é before -ni is è, a last u is o (mbalèni, nunggoni). Said in every level. Horne (1961), § 11; Wedhawati et al. (2001). REVIEW.'}
+  label: LOC
+  allomorphs:
+  - {form: ni, after: {endsIn: '{V}'}}
+  - {form: i}
+- id: lexeme:ibu
+  pos: NOUN
+  gloss: {en: 'mother; madam, Mrs (Bu)'}
+  form: ibu
+- id: lexeme:iki
+  pos: DET
+  feats: {Polite: Infm}
+  concept: concept:this
+  gloss: {en: this}
+  form: iki
+- id: lexeme:imp
+  realises: {Mood: Imp}
+  'on': {at: after, pos: [VERB], complete: true, lacks: ['lexeme:di', 'lexeme:dipun', 'lexeme:dak', 'lexeme:kok']}
+  scope: {registers: [ngoko-lugu, ngoko-alus]}
+  gloss: {en: '-a: a command (do it!), on the active or a verb with no voice (ngoko)'}
+  notes: {en: 'mangan (eat), mangana (eat!); tuku, tukua (buy!); turu, turua (sleep!); nulisi, nulisana; nukokaké, nukokna. Krama gives no command of its own: mangga, with the passive. Horne (1961), § 19.1-19.4.
+      REVIEW.'}
+  allomorphs:
+  - {form: a}
+- id: lexeme:imp.pass
+  realises: {Mood: Imp, Voice: Pass}
+  'on': {at: after, pos: [VERB]}
+  scope: {registers: [ngoko-lugu, ngoko-alus]}
+  gloss: {en: '-en, -nen: a command about the thing done (eat it!), with no prefix (ngoko)'}
+  notes: {en: 'pangan, panganen (eat it!); tuku, tukunen (buy it!); waca, wacanen (read it!); gawé, gawénen (make it!). -nen after a vowel, -en after a consonant; after a locative''s -i it is -ana (tulisana),
+      after a causative''s -aké -na (tulisna, tukokna). English has no passive command: it says it as ''eat it!''. Horne (1961), § 19.1-19.4. REVIEW.'}
+  allomorphs:
+  - {form: nen, after: {with: ['lexeme:i']}}
+  - {form: nen, after: {with: ['lexeme:ake']}}
+  - {none: true, after: {class: no-voice}}
+  - {form: nen, after: {endsIn: '{V}'}}
+  - {form: en}
+- id: lexeme:in
+  realises: {Voice: Pass, Style: Arch}
+  'on': {at: before, pos: [VERB]}
+  gloss: {en: '-in-: passive, literary, after the first consonant (tinulis, written; ginawé, made)'}
+  notes: {en: 'tulis, tinulis (written); gawé, ginawé (made); waca, winaca (read); tampa, tinampa (received). Written before its base and moved after the first consonant (rule:jv-infix). Literary. Robson
+      & Wibisono (2002) (tinulis, lit); Wedhawati et al. (2001); Claude''s knowledge of the standard language. REVIEW.'}
+  label: PASS.ARCH
+  allomorphs:
+  - {none: true, before: {class: no-voice}}
+  - {form: in}
+- id: lexeme:indonesia
+  pos: PROPN
+  gloss: {en: Indonesia}
+  form: ˆIndonésia
+- id: lexeme:ing
+  pos: ADP
+  gloss: {en: 'in, at, on'}
+  form: ing
+- id: lexeme:inggih
+  pos: INTJ
+  feats: {Polite: Form}
+  concept: concept:yes
+  gloss: {en: 'yes'}
+  form: inggih
+- id: lexeme:inggris
+  pos: PROPN
+  gloss: {en: 'England; English (basa Inggris, the English language)'}
+  form: ˆInggris
+- id: lexeme:ingkang
+  pos: PRON
+  feats: {Polite: Form, PronType: Rel}
+  concept: concept:rel
+  gloss: {en: 'who, which, that (the one that)'}
+  form: ingkang
+- id: lexeme:ipun
+  realises: {Definite: Def}
+  'on': {at: after, pos: [NOUN]}
+  concept: concept:definite
+  scope: {registers: [krama-lugu, krama-alus]}
+  gloss: {en: 'the; his, her, its (krama -ipun)'}
+  notes: {en: 'griyanipun (the house; his house), sekolahipun (the school): -nipun after a vowel, -ipun after a consonant. Ngoko says -é. Wedhawati et al. (2001); Robson & Wibisono (2002). REVIEW.'}
+  allomorphs:
+  - {form: nipun, after: {endsIn: '{V}'}}
+  - {form: ipun}
+- id: lexeme:irr
+  realises: {Mood: Irr}
+  'on': {at: after, pos: [VERB], complete: true}
+  scope: {registers: [ngoko-lugu, ngoko-alus]}
+  gloss: {en: '-a: would, were to, even if (irrealis, ngoko)'}
+  notes: {en: 'ngertia (had I known), udana (even if it rained), tukua (even if you bought it), dipangana (even if it were eaten). After -i it is -ana, after -aké -na, as the command''s (rule:jv-imperative).
+      Horne (1961), § 19.6-19.8; Wedhawati et al. (2001); Claude''s knowledge of the standard language. REVIEW.'}
+  allomorphs:
+  - {form: a}
+- id: lexeme:isih
+  pos: ADV
+  feats: {Polite: Infm}
+  concept: concept:still
+  gloss: {en: still}
+  form: isih
+- id: lexeme:iwak
+  pos: NOUN
+  feats: {Polite: Infm}
+  concept: concept:fish
+  gloss: {en: fish; meat (as food)}
+  form: iwak
+- id: lexeme:iya
+  pos: INTJ
+  feats: {Polite: Infm}
+  concept: concept:yes
+  gloss: {en: 'yes'}
+  form: iya
+- id: lexeme:jakarta
+  pos: PROPN
+  gloss: {en: Jakarta}
+  form: Jakarta
+- id: lexeme:jam
+  pos: NOUN
+  gloss: {en: hour; o'clock; clock}
+  form: jam
+- id: lexeme:jaran
+  pos: NOUN
+  feats: {Polite: Infm}
+  concept: concept:horse
+  gloss: {en: horse}
+  form: jaran
+- id: lexeme:jawah
+  pos: NOUN
+  feats: {Polite: Form}
+  concept: concept:rain
+  gloss: {en: rain}
+  form: jawah
+- id: lexeme:jeneng
+  pos: NOUN
+  feats: {Polite: Infm}
+  concept: concept:name
+  gloss: {en: name}
+  form: jeneng
+- id: lexeme:jeram
+  pos: NOUN
+  feats: {Polite: Form}
+  concept: concept:orange
+  gloss: {en: 'orange, citrus fruit'}
+  form: jeram
+- id: lexeme:jeruk
+  pos: NOUN
+  feats: {Polite: Infm}
+  concept: concept:orange
+  gloss: {en: 'orange, citrus fruit'}
+  form: jeruk
+- id: lexeme:jogja
+  pos: PROPN
+  gloss: {en: Yogyakarta (Jogja)}
+  form: Jogja
+- id: lexeme:ka
+  realises: {Voice: Pass, Style: Form}
+  'on': {at: before, pos: [VERB]}
+  gloss: {en: 'ka-: passive, formal (kaserat, written; katampi, received)'}
+  notes: {en: 'serat, kaserat (written); tampa, katampa (received); waos, kawaos (read). Formal speech and writing, in krama above all; the everyday passive is di- or dipun-. Wedhawati et al. (2001); Robson
+      & Wibisono (2002); Claude''s knowledge of the standard language. REVIEW.'}
+  label: PASS.FORM
+  allomorphs:
+  - {none: true, before: {class: no-voice}}
+  - {form: ka}
+- id: lexeme:kabar
+  pos: NOUN
+  gloss: {en: news; how someone is}
+  form: kabar
+- id: lexeme:kabeh
+  pos: DET
+  feats: {Polite: Infm}
+  concept: concept:all
+  gloss: {en: 'all, every'}
+  form: kabèh
+- id: lexeme:kae
+  pos: DET
+  feats: {Polite: Infm}
+  concept: concept:yon
+  gloss: {en: that (over there)}
+  form: kaé
+- id: lexeme:kagungan
+  pos: VERB
+  requires: []
+  classes: [no-voice]
+  feats: {Polite: Elev}
+  concept: concept:have
+  gloss: {en: 'have, own (honouring)'}
+  form: kagung+an
+- id: lexeme:kalih
+  pos: NUM
+  feats: {Polite: Form}
+  concept: concept:two
+  gloss: {en: two}
+  form: kalih
+- id: lexeme:kaliyan
+  pos: ADP
+  feats: {Polite: Form}
+  concept: concept:with
+  gloss: {en: with; and}
+  form: kaliyan
+- id: lexeme:kamar
+  pos: NOUN
+  gloss: {en: room}
+  form: kamar
+- id: lexeme:kana
+  pos: ADV
+  feats: {Polite: Infm}
+  concept: concept:overthere
+  gloss: {en: over there}
+  form: kana
+- id: lexeme:kanca
+  pos: NOUN
+  feats: {Polite: Infm}
+  concept: concept:friend
+  gloss: {en: friend}
+  form: kanca
+- id: lexeme:kandha
+  pos: VERB
+  requires: []
+  classes: [no-voice]
+  feats: {Polite: Infm}
+  concept: concept:say
+  gloss: {en: 'say, tell'}
+  form: kandha
+- id: lexeme:kangge
+  pos: ADP
+  feats: {Polite: Form}
+  concept: concept:for
+  gloss: {en: for}
+  form: kanggé
+- id: lexeme:kanggo
+  pos: ADP
+  feats: {Polite: Infm}
+  concept: concept:for
+  gloss: {en: for}
+  form: kanggo
+- id: lexeme:kantor
+  pos: NOUN
+  gloss: {en: office}
+  form: kantor
+- id: lexeme:kapal
+  pos: NOUN
+  feats: {Polite: Form}
+  concept: concept:horse
+  gloss: {en: horse}
+  form: kapal
+- id: lexeme:kapan
+  pos: ADV
+  gloss: {en: when}
+  notes: {en: R&W give krama kala punapa (past) and bénjing punapa (future); kapan is said in krama too. REVIEW.}
+  form: kapan
+- id: lexeme:karo
+  pos: ADP
+  feats: {Polite: Infm}
+  concept: concept:with
+  gloss: {en: with; and}
+  form: karo
+- id: lexeme:kathah
+  pos: ADJ
+  feats: {Polite: Form}
+  concept: concept:many
+  gloss: {en: 'many, a lot'}
+  form: kathah
+- id: lexeme:ke
+  realises: {Voice: Pass, Mood: Pot}
+  'on': {at: before, pos: [VERB]}
+  gloss: {en: 'ke-: happens to it, unmeant or as it can (kegawa, carried along; kecekel, caught)'}
+  notes: {en: 'gawa, kegawa (carried along, taken by mistake); jupuk, kejupuk (taken by mistake); cekel, kecekel (caught). Not on a verb of no voice. Horne (1961), § 20; Wedhawati et al. (2001); Robson
+      & Wibisono (2002). REVIEW.'}
+  label: PASS.POT
+  allomorphs:
+  - {none: true, before: {class: no-voice}}
+  - {form: ke}
+- id: lexeme:kedah
+  pos: AUX
+  feats: {Polite: Form}
+  concept: concept:must
+  gloss: {en: 'must, have to'}
+  form: kedah
+- id: lexeme:kembang
+  pos: NOUN
+  feats: {Polite: Infm}
+  concept: concept:flower
+  gloss: {en: flower}
+  form: kembang
+- id: lexeme:kene
+  pos: ADV
+  feats: {Polite: Infm}
+  concept: concept:here
+  gloss: {en: here}
+  form: kéné
+- id: lexeme:kersa
+  pos: AUX
+  feats: {Polite: Elev}
+  concept: concept:willing
+  gloss: {en: 'be willing to, want to (honouring)'}
+  form: kersa
+- id: lexeme:kesah
+  pos: VERB
+  requires: []
+  classes: [no-voice]
+  feats: {Polite: Form}
+  concept: concept:go
+  gloss: {en: 'go (away, out)'}
+  form: kesah
+- id: lexeme:kesel
+  pos: ADJ
+  feats: {Polite: Infm}
+  concept: concept:tired
+  gloss: {en: tired}
+  form: kesel
+- id: lexeme:kita
+  pos: PRON
+  feats: {Person: '1', PronType: Prs, Clusivity: In}
+  gloss: {en: 'we, us'}
+  notes: {en: Ngoko also says awaké dhéwé; kita is said in every level. REVIEW.}
+  form: kita
+- id: lexeme:kitha
+  pos: NOUN
+  feats: {Polite: Form}
+  concept: concept:town
+  gloss: {en: 'town, city'}
+  form: kitha
+- id: lexeme:klambi
+  pos: NOUN
+  feats: {Polite: Infm}
+  concept: concept:shirt
+  gloss: {en: 'shirt, clothes'}
+  form: klambi
+- id: lexeme:kok
+  realises: {Voice: Pass, Person: '2'}
+  'on': {at: before, pos: [VERB]}
+  scope: {registers: [ngoko-lugu, ngoko-alus]}
+  gloss: {en: done by you (ngoko)}
+  notes: {en: 'kokwaca (you read it), koktuku (you buy it). Ngoko only. Wedhawati et al. (2001); Claude''s knowledge of the standard language. REVIEW.'}
+  allomorphs:
+  - {form: kok, before: {with: ['lexeme:i']}}
+  - {form: kok, before: {with: ['lexeme:ake']}}
+  - {none: true, before: {class: no-voice}}
+  - {form: kok}
+- id: lexeme:kondur
+  pos: VERB
+  requires: []
+  classes: [no-voice]
+  feats: {Polite: Elev}
+  concept: concept:gohome
+  gloss: {en: go home (honouring)}
+  notes: {en: 'R&W: kondur, krama inggil of mulih (and of bali: kondur.return). REVIEW.'}
+  form: kondur
+- id: lexeme:kondur.return
+  pos: VERB
+  requires: []
+  classes: [no-voice]
+  feats: {Polite: Elev}
+  concept: concept:return
+  gloss: {en: 'come back, return (honouring)'}
+  notes: {en: 'R&W: kondur, krama inggil of bali (and of mulih: kondur). REVIEW.'}
+  form: kondur
+- id: lexeme:kono
+  pos: ADV
+  feats: {Polite: Infm}
+  concept: concept:there
+  gloss: {en: there (near you)}
+  form: kono
+- id: lexeme:kopi
+  pos: NOUN
+  gloss: {en: coffee}
+  form: kopi
+- id: lexeme:koran
+  pos: NOUN
+  gloss: {en: newspaper}
+  form: koran
+- id: lexeme:kori
+  pos: NOUN
+  feats: {Polite: Form}
+  concept: concept:door
+  gloss: {en: door}
+  form: kori
+- id: lexeme:kowe
+  pos: PRON
+  feats: {Polite: Infm, Person: '2', PronType: Prs}
+  concept: concept:you
+  scope: {registers: [ngoko-lugu]}
+  gloss: {en: you}
+  notes: {en: You between equals or to someone younger; ngoko alus honours the one spoken to with panjenengan. REVIEW.}
+  form: kowé
+- id: lexeme:krungu
+  pos: VERB
+  requires: []
+  classes: [no-voice]
+  feats: {Polite: Infm}
+  concept: concept:hear
+  gloss: {en: hear}
+  form: krungu
+- id: lexeme:ku
+  realises: {'Person[psor]': '1'}
+  'on': {at: after, pos: [NOUN]}
+  scope: {registers: [ngoko-lugu, ngoko-alus]}
+  gloss: {en: my (ngoko)}
+  notes: {en: 'bukuku (my book), omahku (my house). Krama says the word kula after the noun: griya kula. Wedhawati et al. (2001); Horne (1961). REVIEW.'}
+  clitic: true
+  allomorphs:
+  - {form: ku}
+- id: lexeme:kucing
+  pos: NOUN
+  gloss: {en: cat}
+  form: kucing
+- id: lexeme:kudu
+  pos: AUX
+  feats: {Polite: Infm}
+  concept: concept:must
+  gloss: {en: 'must, have to'}
+  form: kudu
+- id: lexeme:kula
+  pos: PRON
+  feats: {Polite: Form, Person: '1', PronType: Prs}
+  concept: concept:i
+  gloss: {en: 'I, me; my (after a noun)'}
+  notes: {en: 'Also my, after a noun (griya kula, my house): krama has no -ku. REVIEW.'}
+  form: kula
+- id: lexeme:kula-nuwun
+  pos: INTJ
+  gloss: {en: 'hello, may I come in? (at someone''s door)'}
+  notes: {en: Said at every level by a visitor; the answer is mangga. REVIEW.}
+  lexemes: ['lexeme:kula', 'lexeme:nuwun']
+- id: lexeme:kursi
+  pos: NOUN
+  gloss: {en: chair}
+  form: kursi
+- id: lexeme:kutha
+  pos: NOUN
+  feats: {Polite: Infm}
+  concept: concept:town
+  gloss: {en: 'town, city'}
+  form: kutha
+- id: lexeme:kuwi
+  pos: DET
+  feats: {Polite: Infm}
+  concept: concept:that
+  gloss: {en: that (near you)}
+  form: kuwi
+- id: lexeme:lagi
+  pos: ADV
+  feats: {Polite: Infm}
+  concept: concept:now.ing
+  gloss: {en: '(is) doing now, in the middle of'}
+  form: lagi
+- id: lexeme:lajeng
+  pos: ADV
+  feats: {Polite: Form}
+  concept: concept:then
+  gloss: {en: 'then, and then'}
+  form: lajeng
+- id: lexeme:lami
+  pos: ADJ
+  feats: {Polite: Form}
+  concept: concept:oldthing
+  gloss: {en: old (not new); long (of time)}
+  form: lami
+- id: lexeme:lan
+  pos: CCONJ
+  gloss: {en: and}
+  form: lan
+- id: lexeme:lara
+  pos: ADJ
+  feats: {Polite: Infm}
+  concept: concept:ill
+  gloss: {en: 'ill, sick; sore'}
+  form: lara
+- id: lexeme:larang
+  pos: ADJ
+  feats: {Polite: Infm}
+  concept: concept:dear
+  gloss: {en: expensive}
+  form: larang
+- id: lexeme:lare
+  pos: NOUN
+  feats: {Polite: Form}
+  concept: concept:kid
+  gloss: {en: 'child, young person'}
+  form: laré
+- id: lexeme:latu
+  pos: NOUN
+  feats: {Polite: Form}
+  concept: concept:fire
+  gloss: {en: fire}
+  form: latu
+- id: lexeme:lawang
+  pos: NOUN
+  feats: {Polite: Infm}
+  concept: concept:door
+  gloss: {en: door}
+  form: lawang
+- id: lexeme:lawas
+  pos: ADJ
+  feats: {Polite: Infm}
+  concept: concept:oldthing
+  gloss: {en: old (not new)}
+  form: lawas
+- id: lexeme:layang
+  pos: NOUN
+  feats: {Polite: Infm}
+  concept: concept:letter
+  gloss: {en: letter}
+  form: layang
+- id: lexeme:legi
+  pos: ADJ
+  gloss: {en: sweet}
+  form: legi
+- id: lexeme:lenggah
+  pos: VERB
+  requires: []
+  classes: [no-voice]
+  feats: {Polite: Elev}
+  concept: concept:sit
+  gloss: {en: sit (honouring)}
+  form: lenggah
+- id: lexeme:lima
+  pos: NUM
+  feats: {Polite: Infm}
+  concept: concept:five
+  gloss: {en: five}
+  form: lima
+- id: lexeme:linggih
+  pos: VERB
+  requires: []
+  classes: [no-voice]
+  feats: {Polite: Form}
+  concept: concept:sit
+  gloss: {en: sit}
+  form: linggih
+- id: lexeme:lintang
+  pos: NOUN
+  gloss: {en: star}
+  form: lintang
+- id: lexeme:loro
+  pos: NUM
+  feats: {Polite: Infm}
+  concept: concept:two
+  gloss: {en: two}
+  form: loro
+- id: lexeme:lunga
+  pos: VERB
+  requires: []
+  classes: [no-voice]
+  feats: {Polite: Infm}
+  concept: concept:go
+  gloss: {en: 'go (away, out)'}
+  form: lunga
+- id: lexeme:lungguh
+  pos: VERB
+  requires: []
+  classes: [no-voice, salin-swara]
+  feats: {Polite: Infm}
+  concept: concept:sit
+  gloss: {en: sit}
+  form: lungguh
+- id: lexeme:maca
+  pos: VERB
+  classes: [salin-swara]
+  feats: {Polite: Infm}
+  concept: concept:read
+  gloss: {en: read}
+  form: waca
+  citation: {Voice: Act}
+- id: lexeme:mangan
+  pos: VERB
+  feats: {Polite: Infm}
+  concept: concept:eat
+  gloss: {en: eat}
+  form: pangan
+  citation: {Voice: Act}
+- id: lexeme:mangga
+  pos: INTJ
+  gloss: {en: please (go ahead); here you are}
+  form: mangga
+- id: lexeme:mangke
+  pos: ADV
+  feats: {Polite: Form}
+  concept: concept:later
+  gloss: {en: later}
+  form: mangké
+- id: lexeme:mantuk
+  pos: VERB
+  requires: []
+  classes: [no-voice]
+  feats: {Polite: Form}
+  concept: concept:gohome
+  gloss: {en: go home}
+  form: mantuk
+- id: lexeme:manuk
+  pos: NOUN
+  feats: {Polite: Infm}
+  concept: concept:bird
+  gloss: {en: bird}
+  form: manuk
+- id: lexeme:maos
+  pos: VERB
+  feats: {Polite: Form}
+  concept: concept:read
+  gloss: {en: read}
+  form: waos
+  citation: {Voice: Act}
+- id: lexeme:margi
+  pos: NOUN
+  feats: {Polite: Form}
+  concept: concept:road
+  gloss: {en: 'road, street, way'}
+  form: margi
+- id: lexeme:maringi
+  feats: {Polite: Elev}
+  concept: concept:giveto
+  gloss: {en: give (someone something; of someone honoured)}
+  citation: {Voice: Act}
+  lexemes: ['lexeme:paring', 'lexeme:i']
+- id: lexeme:mas
+  pos: PROPN
+  gloss: {en: (older) brother; (before a young man's name)}
+  form: Mas
+- id: lexeme:masak
+  pos: VERB
+  classes: [bare-active]
+  gloss: {en: cook}
+  form: masak
+  citation: {Voice: Act}
+- id: lexeme:matur
+  pos: VERB
+  requires: []
+  classes: [no-voice]
+  feats: {Polite: Humb}
+  concept: concept:say
+  gloss: {en: 'say, tell (to someone honoured)'}
+  form: matur
+- id: lexeme:matur-nuwun
+  pos: INTJ
+  gloss: {en: thank you}
+  notes: {en: Said at every level. REVIEW.}
+  lexemes: ['lexeme:matur', 'lexeme:nuwun']
+- id: lexeme:mbak
+  pos: PROPN
+  gloss: {en: (older) sister; (before a young woman's name)}
+  form: Mbak
+- id: lexeme:mbayar
+  pos: VERB
+  gloss: {en: pay (for)}
+  form: bayar
+  citation: {Voice: Act}
+- id: lexeme:mbekta
+  pos: VERB
+  feats: {Polite: Form}
+  concept: concept:bring
+  gloss: {en: 'bring, carry, take along'}
+  form: bekta
+  citation: {Voice: Act}
+- id: lexeme:mbikak
+  pos: VERB
+  feats: {Polite: Form}
+  concept: concept:open
+  gloss: {en: open}
+  form: bikak
+  citation: {Voice: Act}
+- id: lexeme:mboten
+  pos: PART
+  feats: {Polite: Form}
+  concept: concept:not
+  gloss: {en: not; no}
+  notes: {en: Also said and written boten. REVIEW.}
+  form: mboten
+- id: lexeme:mbucal
+  pos: VERB
+  feats: {Polite: Form}
+  concept: concept:throwaway
+  gloss: {en: 'throw away, throw out'}
+  form: bucal
+  citation: {Voice: Act}
+- id: lexeme:mbukak
+  pos: VERB
+  feats: {Polite: Infm}
+  concept: concept:open
+  gloss: {en: open}
+  form: bukak
+  citation: {Voice: Act}
+- id: lexeme:mbuwang
+  pos: VERB
+  feats: {Polite: Infm}
+  concept: concept:throwaway
+  gloss: {en: 'throw away, throw out'}
+  notes: {en: 'R&W: buwang, mbuwang ng, mbucal kr. REVIEW.'}
+  form: buwang
+  citation: {Voice: Act}
+- id: lexeme:meja
+  pos: NOUN
+  gloss: {en: table}
+  form: méja
+- id: lexeme:menawi
+  pos: SCONJ
+  feats: {Polite: Form}
+  concept: concept:if
+  gloss: {en: 'if, when'}
+  notes: {en: 'R&W: menawi, krama of yèn; also said manawi. REVIEW.'}
+  form: menawi
+- id: lexeme:mendhet
+  pos: VERB
+  feats: {Polite: Form}
+  concept: concept:take
+  gloss: {en: 'take, fetch'}
+  form: pendhet
+  citation: {Voice: Act}
+- id: lexeme:meneh
+  feats: {Polite: Infm}
+  concept: concept:giveto
+  gloss: {en: give (someone something)}
+  citation: {Voice: Act}
+  lexemes: ['lexeme:weneh', 'lexeme:i']
+- id: lexeme:mengko
+  pos: ADV
+  feats: {Polite: Infm}
+  concept: concept:later
+  gloss: {en: later}
+  form: mengko
+- id: lexeme:menyang
+  pos: ADP
+  feats: {Polite: Infm}
+  concept: concept:to
+  gloss: {en: to (a place)}
+  form: menyang
+- id: lexeme:methik
+  pos: VERB
+  gloss: {en: 'pick, pluck'}
+  notes: {en: 'R&W: pethik, methik; said in every level. REVIEW.'}
+  form: pethik
+  citation: {Voice: Act}
+- id: lexeme:midhanget
+  pos: VERB
+  requires: []
+  classes: [no-voice]
+  feats: {Polite: Elev}
+  concept: concept:hear
+  gloss: {en: hear (honouring)}
+  notes: {en: 'R&W: midhanget, krama inggil of krungu. REVIEW.'}
+  form: midhanget
+- id: lexeme:mikir
+  pos: VERB
+  gloss: {en: think}
+  form: pikir
+  citation: {Voice: Act}
+- id: lexeme:milih
+  pos: VERB
+  gloss: {en: choose}
+  form: pilih
+  citation: {Voice: Act}
+- id: lexeme:minggu
+  pos: NOUN
+  gloss: {en: week; Sunday}
+  form: minggu
+- id: lexeme:mirah
+  pos: ADJ
+  feats: {Polite: Form}
+  concept: concept:cheap
+  gloss: {en: cheap}
+  form: mirah
+- id: lexeme:mireng
+  pos: VERB
+  requires: []
+  classes: [no-voice]
+  feats: {Polite: Form}
+  concept: concept:hear
+  gloss: {en: hear}
+  form: mireng
+- id: lexeme:mirsani
+  feats: {Polite: Elev}
+  concept: concept:see
+  gloss: {en: 'look at, see, watch (honouring)'}
+  citation: {Voice: Act}
+  lexemes: ['lexeme:pirsa', 'lexeme:i']
+- id: lexeme:mlaku
+  pos: VERB
+  requires: []
+  classes: [no-voice, salin-swara]
+  feats: {Polite: Infm}
+  concept: concept:walk
+  gloss: {en: walk}
+  form: mlaku
+- id: lexeme:mlampah
+  pos: VERB
+  requires: []
+  classes: [no-voice]
+  feats: {Polite: Form}
+  concept: concept:walk
+  gloss: {en: walk}
+  form: mlampah
+- id: lexeme:montor
+  pos: NOUN
+  gloss: {en: car}
+  form: montor
+- id: lexeme:mripat
+  pos: NOUN
+  concept: concept:eye
+  gloss: {en: eye}
+  form: mripat
+- id: lexeme:mu
+  realises: {'Person[psor]': '2'}
+  'on': {at: after, pos: [NOUN]}
+  scope: {registers: [ngoko-lugu]}
+  gloss: {en: your (ngoko)}
+  notes: {en: 'bukumu (your book), omahmu (your house). Krama says the word sampéyan or panjenengan after the noun: griya sampéyan, dalem panjenengan. Wedhawati et al. (2001); Horne (1961). REVIEW.'}
+  clitic: true
+  allomorphs:
+  - {form: mu}
+- id: lexeme:mulih
+  pos: VERB
+  requires: []
+  classes: [no-voice]
+  feats: {Polite: Infm}
+  concept: concept:gohome
+  gloss: {en: go home}
+  form: mulih
+- id: lexeme:mundhut
+  pos: VERB
+  feats: {Polite: Elev}
+  concept: concept:buy
+  gloss: {en: buy; take (honouring)}
+  notes: {en: 'R&W: krama inggil of tuku and of njupuk. REVIEW.'}
+  form: pundhut
+  citation: {Voice: Act}
+- id: lexeme:mundhut.take
+  pos: VERB
+  feats: {Polite: Elev}
+  concept: concept:take
+  gloss: {en: 'take, fetch (honouring)'}
+  notes: {en: 'R&W: mundhut, krama inggil of njupuk as of tuku (mundhut). REVIEW.'}
+  form: pundhut
+  citation: {Voice: Act}
+- id: lexeme:mung
+  pos: ADV
+  feats: {Polite: Infm}
+  concept: concept:only
+  gloss: {en: 'only, just'}
+  form: mung
+- id: lexeme:murah
+  pos: ADJ
+  feats: {Polite: Infm}
+  concept: concept:cheap
+  gloss: {en: cheap}
+  form: murah
+- id: lexeme:murid
+  pos: NOUN
+  gloss: {en: 'pupil, student'}
+  form: murid
+- id: lexeme:nami
+  pos: NOUN
+  feats: {Polite: Form}
+  concept: concept:name
+  gloss: {en: name}
+  form: nami
+- id: lexeme:nampa
+  pos: VERB
+  feats: {Polite: Infm}
+  concept: concept:receive
+  gloss: {en: 'receive, accept'}
+  notes: {en: 'R&W: tampa ng, tampi kr. REVIEW.'}
+  form: tampa
+  citation: {Voice: Act}
+- id: lexeme:nampi
+  pos: VERB
+  feats: {Polite: Form}
+  concept: concept:receive
+  gloss: {en: 'receive, accept'}
+  form: tampi
+  citation: {Voice: Act}
+- id: lexeme:namung
+  pos: ADV
+  feats: {Polite: Form}
+  concept: concept:only
+  gloss: {en: 'only, just'}
+  form: namung
+- id: lexeme:nanging
+  pos: CCONJ
+  gloss: {en: but}
+  form: nanging
+- id: lexeme:ndamel
+  pos: VERB
+  feats: {Polite: Form}
+  concept: concept:make
+  gloss: {en: 'make, do'}
+  form: damel
+  citation: {Voice: Act}
+- id: lexeme:ndangu
+  pos: VERB
+  requires: []
+  classes: [no-voice]
+  feats: {Polite: Elev}
+  concept: concept:ask
+  gloss: {en: ask (honouring)}
+  form: ndangu
+- id: lexeme:ndeleng
+  pos: VERB
+  feats: {Polite: Infm}
+  concept: concept:see
+  gloss: {en: 'look at, see, watch'}
+  form: deleng
+  citation: {Voice: Act}
+- id: lexeme:nduweni
+  feats: {Polite: Infm}
+  concept: concept:own
+  gloss: {en: 'own, possess'}
+  citation: {Voice: Act}
+  lexemes: ['lexeme:duwe', 'lexeme:i']
+- id: lexeme:nedha
+  pos: VERB
+  feats: {Polite: Form}
+  concept: concept:eat
+  gloss: {en: eat}
+  notes: {en: 'R&W: nedha, krama of mangan. REVIEW.'}
+  form: tedha
+  citation: {Voice: Act}
+- id: lexeme:nengga
+  pos: VERB
+  feats: {Polite: Form}
+  concept: concept:wait
+  gloss: {en: wait (for)}
+  form: tengga
+  citation: {Voice: Act}
+- id: lexeme:ngajak
+  pos: VERB
+  gloss: {en: 'invite along, ask (someone) to come'}
+  form: ajak
+  citation: {Voice: Act}
+- id: lexeme:ngasta
+  pos: VERB
+  feats: {Polite: Elev}
+  concept: concept:bring
+  gloss: {en: 'bring, carry, take along (honouring)'}
+  notes: {en: 'R&W: ngasta, krama inggil of nggawa (and of nyekel: ngasta.hold). REVIEW.'}
+  form: asta
+  citation: {Voice: Act}
+- id: lexeme:ngasta.hold
+  pos: VERB
+  feats: {Polite: Elev}
+  concept: concept:hold
+  gloss: {en: hold (honouring)}
+  notes: {en: 'R&W: ngasta, krama inggil of nyekel (and of nggawa: ngasta). REVIEW.'}
+  form: asta
+  citation: {Voice: Act}
+- id: lexeme:ngaturi
+  feats: {Polite: Humb}
+  concept: concept:giveto
+  gloss: {en: give (to someone honoured); invite}
+  citation: {Voice: Act}
+  lexemes: ['lexeme:atur', 'lexeme:i']
+- id: lexeme:ngendi
+  pos: ADV
+  feats: {Polite: Infm}
+  concept: concept:where
+  gloss: {en: where}
+  form: ngendi
+- id: lexeme:ngendika
+  pos: VERB
+  requires: []
+  classes: [no-voice]
+  feats: {Polite: Elev}
+  concept: concept:say
+  gloss: {en: 'say, tell (honouring)'}
+  form: ngendika
+- id: lexeme:ngerti
+  pos: VERB
+  requires: []
+  classes: [no-voice]
+  feats: {Polite: Infm}
+  concept: concept:know
+  gloss: {en: 'know, understand'}
+  form: ngerti
+- id: lexeme:ngertos
+  pos: VERB
+  requires: []
+  classes: [no-voice]
+  feats: {Polite: Form}
+  concept: concept:know
+  gloss: {en: 'know, understand'}
+  form: ngertos
+- id: lexeme:ngethok
+  pos: VERB
+  gloss: {en: cut (off)}
+  notes: {en: 'R&W: kethok, ngethok; said in every level. REVIEW.'}
+  form: kethok
+  citation: {Voice: Act}
+- id: lexeme:nggadhahi
+  feats: {Polite: Form}
+  concept: concept:own
+  gloss: {en: 'own, possess'}
+  citation: {Voice: Act}
+  lexemes: ['lexeme:gadhah', 'lexeme:i']
+- id: lexeme:nggawa
+  pos: VERB
+  feats: {Polite: Infm}
+  concept: concept:bring
+  gloss: {en: 'bring, carry, take along'}
+  form: gawa
+  citation: {Voice: Act}
+- id: lexeme:nggawe
+  pos: VERB
+  feats: {Polite: Infm}
+  concept: concept:make
+  gloss: {en: 'make, do'}
+  form: gawé
+  citation: {Voice: Act}
+- id: lexeme:nggoreng
+  pos: VERB
+  gloss: {en: fry}
+  notes: {en: 'R&W: nggoreng; said in every level. REVIEW.'}
+  form: goreng
+  citation: {Voice: Act}
+- id: lexeme:ngimbah
+  pos: VERB
+  feats: {Polite: Form}
+  concept: concept:wash
+  gloss: {en: wash}
+  form: kimbah
+  citation: {Voice: Act}
+- id: lexeme:ngintun
+  pos: VERB
+  feats: {Polite: Form}
+  concept: concept:send
+  gloss: {en: send}
+  form: kintun
+  citation: {Voice: Act}
+- id: lexeme:ngirim
+  pos: VERB
+  feats: {Polite: Infm}
+  concept: concept:send
+  gloss: {en: send}
+  form: kirim
+  citation: {Voice: Act}
+- id: lexeme:ngombe
+  pos: VERB
+  concept: concept:drink
+  gloss: {en: drink}
+  notes: {en: 'R&W give no krama of its own: ngombé is krama too; ngunjuk honours. REVIEW.'}
+  form: ombé
+  citation: {Voice: Act}
+- id: lexeme:ngrika
+  pos: ADV
+  feats: {Polite: Form}
+  concept: concept:overthere
+  gloss: {en: over there}
+  form: ngrika
+- id: lexeme:ngriki
+  pos: ADV
+  feats: {Polite: Form}
+  concept: concept:here
+  gloss: {en: here}
+  form: ngriki
+- id: lexeme:ngriku
+  pos: ADV
+  feats: {Polite: Form}
+  concept: concept:there
+  gloss: {en: there (near you)}
+  form: ngriku
+- id: lexeme:ngumbah
+  pos: VERB
+  feats: {Polite: Infm}
+  concept: concept:wash
+  gloss: {en: wash}
+  form: kumbah
+  citation: {Voice: Act}
+- id: lexeme:ngundang
+  pos: VERB
+  gloss: {en: 'call, invite'}
+  form: undang
+  citation: {Voice: Act}
+- id: lexeme:ngunjuk
+  pos: VERB
+  feats: {Polite: Elev}
+  concept: concept:drink
+  gloss: {en: drink (honouring)}
+  form: unjuk
+  citation: {Voice: Act}
+- id: lexeme:ningali
+  feats: {Polite: Form}
+  concept: concept:see
+  gloss: {en: 'look at, see, watch'}
+  citation: {Voice: Act}
+  lexemes: ['lexeme:tingal', 'lexeme:i']
+- id: lexeme:njaluk
+  pos: VERB
+  feats: {Polite: Infm}
+  concept: concept:askfor
+  gloss: {en: ask for}
+  form: jaluk
+  citation: {Voice: Act}
+- id: lexeme:njupuk
+  pos: VERB
+  feats: {Polite: Infm}
+  concept: concept:take
+  gloss: {en: 'take, fetch'}
+  form: jupuk
+  citation: {Voice: Act}
+- id: lexeme:nulis
+  pos: VERB
+  classes: [salin-swara]
+  feats: {Polite: Infm}
+  concept: concept:write
+  gloss: {en: write}
+  form: tulis
+  citation: {Voice: Act}
+- id: lexeme:nunggu
+  pos: VERB
+  feats: {Polite: Infm}
+  concept: concept:wait
+  gloss: {en: wait (for)}
+  form: tunggu
+  citation: {Voice: Act}
+- id: lexeme:nuthuk
+  pos: VERB
+  feats: {Polite: Infm}
+  gloss: {en: 'knock on, hit'}
+  notes: {en: 'thuthuk, nuthuk; thinuthuk (literary). Added 2026-12-25 (#30) beside dhahar, so that the infix after dh or th stands on two words. REVIEW.'}
+  form: thuthuk
+  citation: {Voice: Act}
+- id: lexeme:nutup
+  pos: VERB
+  gloss: {en: 'close, shut'}
+  form: tutup
+  citation: {Voice: Act}
+- id: lexeme:nuwun
+  pos: NOUN
+  gloss: {en: thanks; a request (in formulas)}
+  form: nuwun
+- id: lexeme:nuwun-sewu
+  pos: INTJ
+  feats: {Polite: Form}
+  gloss: {en: excuse me}
+  lexemes: ['lexeme:nuwun', 'lexeme:sewu']
+- id: lexeme:nyapu
+  pos: VERB
+  gloss: {en: sweep}
+  form: sapu
+  citation: {Voice: Act}
+- id: lexeme:nyekel
+  pos: VERB
+  feats: {Polite: Infm}
+  concept: concept:hold
+  gloss: {en: hold}
+  form: cekel
+  citation: {Voice: Act}
+- id: lexeme:nyepeng
+  pos: VERB
+  feats: {Polite: Form}
+  concept: concept:hold
+  gloss: {en: hold}
+  form: cepeng
+  citation: {Voice: Act}
+- id: lexeme:nyerat
+  pos: VERB
+  feats: {Polite: Form}
+  concept: concept:write
+  gloss: {en: write}
+  form: serat
+  citation: {Voice: Act}
+- id: lexeme:nyimpen
+  pos: VERB
+  gloss: {en: 'keep, store, put away'}
+  notes: {en: 'R&W: simpen, nyimpen; said in every level. REVIEW.'}
+  form: simpen
+  citation: {Voice: Act}
+- id: lexeme:nyukani
+  feats: {Polite: Form}
+  concept: concept:giveto
+  gloss: {en: give (someone something)}
+  citation: {Voice: Act}
+  lexemes: ['lexeme:suka', 'lexeme:i']
+- id: lexeme:nyuwun
+  pos: VERB
+  feats: {Polite: Humb}
+  concept: concept:askfor
+  gloss: {en: 'ask for, request (humbly)'}
+  form: suwun
+  citation: {Voice: Act}
+- id: lexeme:oktober
+  pos: PROPN
+  gloss: {en: October}
+  form: ˆOktober
+- id: lexeme:omah
+  pos: NOUN
+  feats: {Polite: Infm}
+  concept: concept:house
+  gloss: {en: 'house, home'}
+  form: omah
+- id: lexeme:ora
+  pos: PART
+  feats: {Polite: Infm}
+  concept: concept:not
+  gloss: {en: not}
+  form: ora
+- id: lexeme:pak
+  pos: PROPN
+  gloss: {en: Mr (before a name)}
+  form: Pak
+- id: lexeme:panas
+  pos: ADJ
+  feats: {Polite: Infm}
+  concept: concept:hot
+  gloss: {en: hot}
+  form: panas
+- id: lexeme:panganan
+  pos: NOUN
+  feats: {Polite: Infm}
+  concept: concept:food
+  gloss: {en: 'food, snack'}
+  notes: {en: 'pangan (eat) + -an: what is eaten. REVIEW.'}
+  form: pangan+an
+- id: lexeme:panjenengan
+  pos: PRON
+  feats: {Polite: Elev, Person: '2', PronType: Prs}
+  concept: concept:you
+  scope: {registers: [ngoko-alus, krama-alus]}
+  gloss: {en: you (honouring); your (after a noun)}
+  notes: {en: 'You to someone honoured, in ngoko alus and krama alus (the alus levels are those that honour the one spoken to: Errington 1988, pp. 101-102); your after a noun (dalem panjenengan). REVIEW.'}
+  form: panjenengan
+- id: lexeme:panjenengane
+  pos: PRON
+  feats: {Polite: Elev, Person: '3', PronType: Prs}
+  concept: concept:he
+  scope: {registers: [ngoko-lugu, ngoko-alus]}
+  gloss: {en: 'he, she (honouring)'}
+  notes: {en: 'He or she, of someone honoured, in ngoko (krama inggil for a third person in any level: Horne 1961, § 14.10); krama says panjenenganipun. REVIEW.'}
+  form: panjenengan+é
+- id: lexeme:panjenenganipun
+  pos: PRON
+  feats: {Polite: Elev, Person: '3', PronType: Prs}
+  concept: concept:he
+  scope: {registers: [krama-lugu, krama-alus]}
+  gloss: {en: 'he, she (honouring)'}
+  notes: {en: 'He or she, of someone honoured, in krama (krama inggil for a third person in any level: Horne 1961, § 14.10); ngoko says panjenengané. REVIEW.'}
+  form: panjenengan+ipun
+- id: lexeme:papat
+  pos: NUM
+  feats: {Polite: Infm}
+  concept: concept:four
+  gloss: {en: four}
+  form: papat
+- id: lexeme:paring
+  pos: VERB
+  feats: {Polite: Elev}
+  concept: concept:give
+  gloss: {en: give (of someone honoured)}
+  form: paring
+  citation: {Voice: Act}
+- id: lexeme:pasar
+  pos: NOUN
+  feats: {Polite: Infm}
+  concept: concept:market
+  gloss: {en: market}
+  form: pasar
+- id: lexeme:pass.kr
+  realises: {Voice: Pass}
+  'on': {at: before, pos: [VERB]}
+  scope: {registers: [krama-lugu, krama-alus]}
+  gloss: {en: 'passive, in krama, after the doer''s word: the bare verb (bukunipun kula waos, sampéyan tumbas)'}
+  notes: {en: 'kula waos (I read it), sampéyan tumbas (you bought it), panjenengan pirsani (you saw it, honouring): the thing done first, the doer''s word before the verb, the verb bare. Ngoko says dak-,
+      kok-. Horne (1961), § 10; Wedhawati et al. (2001). REVIEW.'}
+  allomorphs:
+  - {form: '', before: {with: ['lexeme:i']}}
+  - {form: '', before: {with: ['lexeme:aken']}}
+  - {none: true, before: {class: no-voice}}
+  - {form: ''}
+- id: lexeme:pawon
+  pos: NOUN
+  gloss: {en: kitchen}
+  form: pawon
+- id: lexeme:peken
+  pos: NOUN
+  feats: {Polite: Form}
+  concept: concept:market
+  gloss: {en: market}
+  form: peken
+- id: lexeme:peksi
+  pos: NOUN
+  feats: {Polite: Form}
+  concept: concept:bird
+  gloss: {en: bird}
+  form: peksi
+- id: lexeme:pinarak
+  pos: VERB
+  requires: []
+  classes: [no-voice]
+  feats: {Polite: Elev}
+  gloss: {en: 'sit, stay (as a guest; honouring)'}
+  form: pinarak
+- id: lexeme:pinten
+  pos: NUM
+  feats: {Polite: Form}
+  concept: concept:howmany
+  gloss: {en: 'how many, how much'}
+  form: pinten
+- id: lexeme:pira
+  pos: NUM
+  feats: {Polite: Infm}
+  concept: concept:howmany
+  gloss: {en: 'how many, how much'}
+  form: pira
+- id: lexeme:pirsa
+  pos: VERB
+  feats: {Polite: Elev}
+  gloss: {en: 'see, know (honouring: mirsani)'}
+  form: pirsa
+  citation: {Voice: Act}
+- id: lexeme:pisang
+  pos: NOUN
+  feats: {Polite: Form}
+  concept: concept:banana
+  gloss: {en: banana}
+  form: pisang
+- id: lexeme:pit
+  pos: NOUN
+  gloss: {en: bicycle}
+  form: pit
+- id: lexeme:pitik
+  pos: NOUN
+  feats: {Polite: Infm}
+  concept: concept:chicken
+  gloss: {en: chicken}
+  form: pitik
+- id: lexeme:pitu
+  pos: NUM
+  gloss: {en: seven}
+  form: pitu
+- id: lexeme:piyambakipun
+  pos: PRON
+  feats: {Polite: Form, Person: '3', PronType: Prs}
+  concept: concept:he
+  gloss: {en: 'he, she'}
+  form: piyambak+ipun
+- id: lexeme:piye
+  pos: ADV
+  feats: {Polite: Infm}
+  concept: concept:how
+  gloss: {en: how}
+  form: piyé
+- id: lexeme:priksa
+  pos: VERB
+  requires: []
+  classes: [no-voice]
+  feats: {Polite: Elev}
+  concept: concept:know
+  gloss: {en: 'know, understand (honouring)'}
+  form: priksa
+- id: lexeme:pripun
+  pos: ADV
+  feats: {Polite: Form}
+  concept: concept:how
+  gloss: {en: how}
+  notes: {en: R&W label pripun madya; formal krama says kados pundi. REVIEW.}
+  form: pripun
+- id: lexeme:punapa
+  pos: PRON
+  feats: {Polite: Form, PronType: Int}
+  concept: concept:what
+  gloss: {en: what}
+  notes: {en: Often said menapa. REVIEW.}
+  form: punapa
+- id: lexeme:punapa.q
+  pos: PART
+  feats: {Polite: Form}
+  concept: concept:q
+  gloss: {en: (asks a yes-or-no question)}
+  form: punapa
+- id: lexeme:pundi
+  pos: ADV
+  feats: {Polite: Form}
+  concept: concept:where
+  gloss: {en: where}
+  form: pundi
+- id: lexeme:punika
+  pos: DET
+  feats: {Polite: Form}
+  concept: concept:this
+  gloss: {en: this; that}
+  notes: {en: 'Krama has one word for iki, kuwi and kaé; often said menika. REVIEW.'}
+  form: punika
+- id: lexeme:purun
+  pos: AUX
+  feats: {Polite: Form}
+  concept: concept:willing
+  gloss: {en: 'be willing to, want to'}
+  form: purun
+- id: lexeme:putra
+  pos: NOUN
+  feats: {Polite: Elev}
+  concept: concept:child
+  gloss: {en: 'child, son or daughter (honouring)'}
+  form: putra
+- id: lexeme:putri
+  pos: PROPN
+  gloss: {en: Putri (a name)}
+  form: Putri
+- id: lexeme:rama
+  pos: NOUN
+  feats: {Polite: Elev}
+  concept: concept:father
+  gloss: {en: father (honouring)}
+  form: rama
+- id: lexeme:rasukan
+  pos: NOUN
+  feats: {Polite: Form}
+  concept: concept:shirt
+  gloss: {en: 'shirt, clothes'}
+  form: rasuk+an
+- id: lexeme:rawuh
+  pos: VERB
+  requires: []
+  classes: [no-voice]
+  feats: {Polite: Elev}
+  concept: concept:come
+  gloss: {en: 'come, arrive (honouring)'}
+  form: rawuh
+- id: lexeme:rayi
+  pos: NOUN
+  feats: {Polite: Elev}
+  concept: concept:sibling
+  gloss: {en: younger brother or sister (honouring)}
+  form: rayi
+- id: lexeme:redi
+  pos: NOUN
+  feats: {Polite: Form}
+  concept: concept:mountain
+  gloss: {en: mountain}
+  form: redi
+- id: lexeme:rega
+  pos: NOUN
+  feats: {Polite: Infm}
+  concept: concept:price
+  gloss: {en: price}
+  form: rega
+- id: lexeme:regi
+  pos: NOUN
+  feats: {Polite: Form}
+  concept: concept:price
+  gloss: {en: price}
+  form: regi
+- id: lexeme:remen
+  pos: ADJ
+  feats: {Polite: Form}
+  concept: concept:like
+  gloss: {en: happy; to like}
+  form: remen
+- id: lexeme:rena
+  pos: ADJ
+  feats: {Polite: Elev}
+  concept: concept:like
+  gloss: {en: happy; to like (honouring)}
+  form: rena
+- id: lexeme:rencang
+  pos: NOUN
+  feats: {Polite: Form}
+  concept: concept:friend
+  gloss: {en: friend}
+  form: réncang
+- id: lexeme:rini
+  pos: PROPN
+  gloss: {en: Rini (a name)}
+  form: Rini
+- id: lexeme:roti
+  pos: NOUN
+  gloss: {en: bread}
+  form: roti
+- id: lexeme:rudi
+  pos: PROPN
+  gloss: {en: Rudi (a name)}
+  form: Rudi
+- id: lexeme:saben
+  pos: DET
+  gloss: {en: every}
+  form: saben
+- id: lexeme:sade
+  pos: VERB
+  classes: [bare-active]
+  feats: {Polite: Form}
+  concept: concept:sell
+  gloss: {en: sell}
+  form: sadé
+  citation: {Voice: Act}
+- id: lexeme:sae
+  pos: ADJ
+  feats: {Polite: Form}
+  concept: concept:good
+  gloss: {en: 'good, nice, pretty'}
+  form: saé
+- id: lexeme:saged
+  pos: AUX
+  feats: {Polite: Form}
+  concept: concept:can
+  gloss: {en: 'can, be able to'}
+  form: saged
+- id: lexeme:saiki
+  pos: ADV
+  feats: {Polite: Infm}
+  concept: concept:now
+  gloss: {en: now}
+  form: saiki
+- id: lexeme:saka
+  pos: ADP
+  feats: {Polite: Infm}
+  concept: concept:from
+  gloss: {en: from}
+  form: saka
+- id: lexeme:saking
+  pos: ADP
+  feats: {Polite: Form}
+  concept: concept:from
+  gloss: {en: from}
+  form: saking
+- id: lexeme:sakit
+  pos: ADJ
+  feats: {Polite: Form}
+  concept: concept:ill
+  gloss: {en: 'ill, sick; sore'}
+  form: sakit
+- id: lexeme:sambel
+  pos: NOUN
+  gloss: {en: chilli sauce}
+  form: sambel
+- id: lexeme:sami-sami
+  pos: INTJ
+  gloss: {en: you're welcome; the same to you}
+  form: sami-sami
+- id: lexeme:sampeyan
+  pos: PRON
+  feats: {Polite: Form, Person: '2', PronType: Prs}
+  concept: concept:you
+  scope: {registers: [krama-lugu]}
+  gloss: {en: you; your (after a noun)}
+  notes: {en: 'Krama''s you, between equals; your after a noun (griya sampéyan). REVIEW.'}
+  form: sampéyan
+- id: lexeme:sampun
+  pos: ADV
+  feats: {Polite: Form}
+  concept: concept:already
+  gloss: {en: already; (has) done}
+  form: sampun
+- id: lexeme:sampun.dont
+  pos: PART
+  feats: {Polite: Form}
+  concept: concept:dont
+  gloss: {en: don't (please do not)}
+  notes: {en: 'sampun in a request: sampun kesah, please don''t go. REVIEW.'}
+  form: sampun
+- id: lexeme:sanes
+  pos: PART
+  feats: {Polite: Form}
+  concept: concept:notn
+  gloss: {en: not (it is not a ...)}
+  form: sanès
+- id: lexeme:sanga
+  pos: NUM
+  gloss: {en: nine}
+  form: sanga
+- id: lexeme:sanget
+  pos: ADV
+  feats: {Polite: Form}
+  concept: concept:very
+  gloss: {en: very}
+  form: sanget
+- id: lexeme:sapa
+  pos: PRON
+  feats: {Polite: Infm, PronType: Int}
+  concept: concept:who
+  gloss: {en: who}
+  form: sapa
+- id: lexeme:sapunika
+  pos: ADV
+  feats: {Polite: Form}
+  concept: concept:now
+  gloss: {en: now}
+  form: sapunika
+- id: lexeme:sare
+  pos: VERB
+  requires: []
+  classes: [no-voice]
+  feats: {Polite: Elev}
+  concept: concept:sleep
+  gloss: {en: sleep (honouring)}
+  form: saré
+- id: lexeme:sari
+  pos: PROPN
+  gloss: {en: Sari (a name)}
+  form: Sari
+- id: lexeme:saweg
+  pos: ADV
+  feats: {Polite: Form}
+  concept: concept:now.ing
+  gloss: {en: '(is) doing now, in the middle of'}
+  form: saweg
+- id: lexeme:sayah
+  pos: ADJ
+  feats: {Polite: Form}
+  concept: concept:tired
+  gloss: {en: tired}
+  form: sayah
+- id: lexeme:sedasa
+  pos: NUM
+  feats: {Polite: Form}
+  concept: concept:ten
+  gloss: {en: ten}
+  form: sedasa
+- id: lexeme:sedaya
+  pos: DET
+  feats: {Polite: Form}
+  concept: concept:all
+  gloss: {en: 'all, every'}
+  form: sedaya
+- id: lexeme:sega
+  pos: NOUN
+  feats: {Polite: Infm}
+  concept: concept:rice
+  gloss: {en: rice (cooked)}
+  form: sega
+- id: lexeme:segawon
+  pos: NOUN
+  feats: {Polite: Form}
+  concept: concept:dog
+  gloss: {en: dog}
+  form: segawon
+- id: lexeme:sekar
+  pos: NOUN
+  feats: {Polite: Form}
+  concept: concept:flower
+  gloss: {en: flower}
+  form: sekar
+- id: lexeme:sekawan
+  pos: NUM
+  feats: {Polite: Form}
+  concept: concept:four
+  gloss: {en: four}
+  form: sekawan
+- id: lexeme:sekolah
+  pos: NOUN
+  gloss: {en: school}
+  form: sekolah
+- id: lexeme:sekul
+  pos: NOUN
+  feats: {Polite: Form}
+  concept: concept:rice
+  gloss: {en: rice (cooked)}
+  form: sekul
+- id: lexeme:semah
+  pos: NOUN
+  feats: {Polite: Form}
+  concept: concept:spouse
+  gloss: {en: 'husband, wife'}
+  form: semah
+- id: lexeme:semarang
+  pos: PROPN
+  gloss: {en: Semarang}
+  form: Semarang
+- id: lexeme:seneng
+  pos: ADJ
+  feats: {Polite: Infm}
+  concept: concept:like
+  gloss: {en: happy; to like}
+  form: seneng
+- id: lexeme:sepatu
+  pos: NOUN
+  gloss: {en: shoes}
+  form: sepatu
+- id: lexeme:sepuh
+  pos: ADJ
+  feats: {Polite: Form}
+  concept: concept:old
+  gloss: {en: old (of people)}
+  form: sepuh
+- id: lexeme:sepuluh
+  pos: NUM
+  feats: {Polite: Infm}
+  concept: concept:ten
+  gloss: {en: ten}
+  form: sepuluh
+- id: lexeme:sepur
+  pos: NOUN
+  gloss: {en: train}
+  form: sepur
+- id: lexeme:serat
+  pos: NOUN
+  feats: {Polite: Form}
+  concept: concept:letter
+  gloss: {en: letter}
+  form: serat
+- id: lexeme:seratan
+  feats: {Polite: Form}
+  concept: concept:writing
+  gloss: {en: 'writing, handwriting; something written'}
+  lexemes: ['lexeme:nyerat', 'lexeme:an']
+- id: lexeme:sesuk
+  pos: ADV
+  feats: {Polite: Infm}
+  concept: concept:tomorrow
+  gloss: {en: tomorrow}
+  form: sésuk
+- id: lexeme:setunggal
+  pos: NUM
+  feats: {Polite: Form}
+  concept: concept:one
+  gloss: {en: one}
+  notes: {en: R&W write satunggal. REVIEW.}
+  form: setunggal
+- id: lexeme:sewu
+  pos: NUM
+  gloss: {en: a thousand}
+  form: sèwu
+- id: lexeme:siji
+  pos: NUM
+  feats: {Polite: Infm}
+  concept: concept:one
+  gloss: {en: one}
+  form: siji
+- id: lexeme:simbah
+  pos: NOUN
+  gloss: {en: grandparent}
+  form: simbah
+- id: lexeme:sinau
+  pos: VERB
+  requires: []
+  classes: [no-voice]
+  gloss: {en: 'study, learn'}
+  form: sinau
+- id: lexeme:sing
+  pos: PRON
+  feats: {Polite: Infm, PronType: Rel}
+  concept: concept:rel
+  gloss: {en: 'who, which, that (the one that)'}
+  form: sing
+- id: lexeme:sinten
+  pos: PRON
+  feats: {Polite: Form, PronType: Int}
+  concept: concept:who
+  gloss: {en: who}
+  form: sinten
+- id: lexeme:siram
+  pos: VERB
+  requires: []
+  classes: [no-voice]
+  feats: {Polite: Elev}
+  concept: concept:bathe
+  gloss: {en: bathe (honouring)}
+  form: siram
+- id: lexeme:siyang
+  pos: NOUN
+  feats: {Polite: Form}
+  concept: concept:midday
+  gloss: {en: 'midday, daytime'}
+  notes: {en: In the greeting often written siang. REVIEW.}
+  form: siyang
+- id: lexeme:slamet
+  pos: PROPN
+  gloss: {en: Slamet (a name)}
+  form: Slamet
+- id: lexeme:soca
+  pos: NOUN
+  feats: {Polite: Elev}
+  concept: concept:eye
+  gloss: {en: eye (honouring)}
+  form: soca
+- id: lexeme:solo
+  pos: PROPN
+  gloss: {en: Surakarta (Solo)}
+  form: Solo
+- id: lexeme:sonten
+  pos: NOUN
+  feats: {Polite: Form}
+  concept: concept:evening
+  gloss: {en: 'late afternoon, evening'}
+  form: sonten
+- id: lexeme:sore
+  pos: NOUN
+  feats: {Polite: Infm}
+  concept: concept:evening
+  gloss: {en: 'late afternoon, evening'}
+  form: soré
+- id: lexeme:sowan
+  pos: VERB
+  requires: []
+  classes: [no-voice]
+  feats: {Polite: Humb}
+  gloss: {en: visit (someone honoured)}
+  form: sowan
+- id: lexeme:srengenge
+  pos: NOUN
+  gloss: {en: sun}
+  form: srengéngé
+- id: lexeme:sugeng
+  pos: ADJ
+  gloss: {en: 'well, safe (in greetings)'}
+  notes: {en: 'R&W: krama inggil of slamet; in greetings it is a formula of every polite level. REVIEW.'}
+  form: sugeng
+- id: lexeme:sugeng-dalu
+  pos: INTJ
+  feats: {Polite: Form}
+  gloss: {en: good night}
+  lexemes: ['lexeme:sugeng', 'lexeme:dalu']
+- id: lexeme:sugeng-enjing
+  pos: INTJ
+  feats: {Polite: Form}
+  gloss: {en: good morning}
+  lexemes: ['lexeme:sugeng', 'lexeme:enjing']
+- id: lexeme:sugeng-rawuh
+  pos: INTJ
+  feats: {Polite: Form}
+  gloss: {en: welcome}
+  lexemes: ['lexeme:sugeng', 'lexeme:rawuh']
+- id: lexeme:sugeng-siyang
+  pos: INTJ
+  feats: {Polite: Form}
+  gloss: {en: good day (midday)}
+  lexemes: ['lexeme:sugeng', 'lexeme:siyang']
+- id: lexeme:sugeng-sonten
+  pos: INTJ
+  feats: {Polite: Form}
+  gloss: {en: 'good afternoon, good evening'}
+  lexemes: ['lexeme:sugeng', 'lexeme:sonten']
+- id: lexeme:suka
+  pos: VERB
+  feats: {Polite: Form}
+  concept: concept:give
+  gloss: {en: give}
+  form: suka
+  citation: {Voice: Act}
+- id: lexeme:taken
+  pos: VERB
+  requires: []
+  classes: [no-voice]
+  feats: {Polite: Form}
+  concept: concept:ask
+  gloss: {en: ask (a question)}
+  form: takèn
+- id: lexeme:takon
+  pos: VERB
+  requires: []
+  classes: [no-voice, salin-swara]
+  feats: {Polite: Infm}
+  concept: concept:ask
+  gloss: {en: ask (a question)}
+  form: takon
+- id: lexeme:taksih
+  pos: ADV
+  feats: {Polite: Form}
+  concept: concept:still
+  gloss: {en: still}
+  form: taksih
+- id: lexeme:tangan
+  pos: NOUN
+  concept: concept:hand
+  gloss: {en: 'hand, arm'}
+  form: tangan
+- id: lexeme:tangi
+  pos: VERB
+  requires: []
+  classes: [no-voice]
+  concept: concept:getup
+  gloss: {en: 'get up, wake up'}
+  form: tangi
+- id: lexeme:tas
+  pos: NOUN
+  gloss: {en: bag}
+  form: tas
+- id: lexeme:taun
+  pos: NOUN
+  gloss: {en: year}
+  form: taun
+- id: lexeme:tebih
+  pos: ADJ
+  feats: {Polite: Form}
+  concept: concept:far
+  gloss: {en: far}
+  form: tebih
+- id: lexeme:teh
+  pos: NOUN
+  gloss: {en: tea}
+  form: tèh
+- id: lexeme:teka
+  pos: VERB
+  requires: []
+  classes: [no-voice]
+  feats: {Polite: Infm}
+  concept: concept:come
+  gloss: {en: 'come, arrive'}
+  form: teka
+- id: lexeme:telu
+  pos: NUM
+  feats: {Polite: Infm}
+  concept: concept:three
+  gloss: {en: three}
+  form: telu
+- id: lexeme:tiga
+  pos: NUM
+  feats: {Polite: Form}
+  concept: concept:three
+  gloss: {en: three}
+  form: tiga
+- id: lexeme:tigan
+  pos: NOUN
+  feats: {Polite: Form}
+  concept: concept:egg
+  gloss: {en: egg}
+  form: tigan
+- id: lexeme:tilem
+  pos: VERB
+  requires: []
+  classes: [no-voice]
+  feats: {Polite: Form}
+  concept: concept:sleep
+  gloss: {en: sleep}
+  form: tilem
+- id: lexeme:tindak
+  pos: VERB
+  requires: []
+  classes: [no-voice]
+  feats: {Polite: Elev}
+  concept: concept:go
+  gloss: {en: go (honouring)}
+  form: tindak
+- id: lexeme:tingal
+  pos: VERB
+  feats: {Polite: Form}
+  gloss: {en: 'see (krama: ningali)'}
+  form: tingal
+  citation: {Voice: Act}
+- id: lexeme:tiyang
+  pos: NOUN
+  feats: {Polite: Form}
+  concept: concept:person
+  gloss: {en: person}
+  form: tiyang
+- id: lexeme:toko
+  pos: NOUN
+  gloss: {en: shop}
+  form: toko
+- id: lexeme:toya
+  pos: NOUN
+  feats: {Polite: Form}
+  concept: concept:water
+  gloss: {en: water}
+  form: toya
+- id: lexeme:tuku
+  pos: VERB
+  classes: [bare-active, salin-swara]
+  feats: {Polite: Infm}
+  concept: concept:buy
+  gloss: {en: buy}
+  notes: {en: Said as it is (aku tuku roti); di- and dak- join it. REVIEW.}
+  form: tuku
+  citation: {Voice: Act}
+- id: lexeme:tulisan
+  feats: {Polite: Infm}
+  concept: concept:writing
+  gloss: {en: 'writing, handwriting; something written'}
+  lexemes: ['lexeme:nulis', 'lexeme:an']
+- id: lexeme:tumbas
+  pos: VERB
+  classes: [bare-active]
+  feats: {Polite: Form}
+  concept: concept:buy
+  gloss: {en: buy}
+  form: tumbas
+  citation: {Voice: Act}
+- id: lexeme:turu
+  pos: VERB
+  requires: []
+  classes: [no-voice, salin-swara]
+  feats: {Polite: Infm}
+  concept: concept:sleep
+  gloss: {en: sleep}
+  form: turu
+- id: lexeme:tutik
+  pos: PROPN
+  gloss: {en: Tutik (a name)}
+  form: Tutik
+- id: lexeme:tuwa
+  pos: ADJ
+  feats: {Polite: Infm}
+  concept: concept:old
+  gloss: {en: old (of people)}
+  form: tuwa
+- id: lexeme:udan
+  pos: NOUN
+  feats: {Polite: Infm}
+  concept: concept:rain
+  gloss: {en: rain}
+  form: udan
+- id: lexeme:uga
+  pos: ADV
+  feats: {Polite: Infm}
+  concept: concept:also
+  gloss: {en: 'also, too'}
+  form: uga
+- id: lexeme:ugi
+  pos: ADV
+  feats: {Polite: Form}
+  concept: concept:also
+  gloss: {en: 'also, too'}
+  form: ugi
+- id: lexeme:ulam
+  pos: NOUN
+  feats: {Polite: Form}
+  concept: concept:fish
+  gloss: {en: fish; meat (as food)}
+  form: ulam
+- id: lexeme:umar
+  pos: PROPN
+  gloss: {en: Umar (a name)}
+  form: ˆUmar
+- id: lexeme:utawa
+  pos: CCONJ
+  feats: {Polite: Infm}
+  concept: concept:or
+  gloss: {en: or}
+  form: utawa
+- id: lexeme:utawi
+  pos: CCONJ
+  feats: {Polite: Form}
+  concept: concept:or
+  gloss: {en: or}
+  form: utawi
+- id: lexeme:wacan
+  feats: {Polite: Infm}
+  concept: concept:reading
+  gloss: {en: 'reading, something to read, a text'}
+  lexemes: ['lexeme:maca', 'lexeme:an']
+- id: lexeme:wahyu
+  pos: PROPN
+  gloss: {en: Wahyu (a name)}
+  form: Wahyu
+- id: lexeme:wangsul
+  pos: VERB
+  requires: []
+  classes: [no-voice, salin-swara]
+  feats: {Polite: Form}
+  concept: concept:return
+  gloss: {en: 'come back, return'}
+  form: wangsul
+- id: lexeme:waosan
+  feats: {Polite: Form}
+  concept: concept:reading
+  gloss: {en: 'reading, something to read, a text'}
+  lexemes: ['lexeme:maos', 'lexeme:an']
+- id: lexeme:wedang
+  pos: NOUN
+  gloss: {en: hot drink}
+  notes: {en: R&W give krama bentèran; wédang is said in krama too. REVIEW.}
+  form: wédang
+- id: lexeme:wekdal
+  pos: NOUN
+  feats: {Polite: Form}
+  concept: concept:time
+  gloss: {en: time}
+  form: wekdal
+- id: lexeme:wektu
+  pos: NOUN
+  feats: {Polite: Infm}
+  concept: concept:time
+  gloss: {en: time}
+  form: wektu
+- id: lexeme:weneh
+  pos: VERB
+  feats: {Polite: Infm}
+  concept: concept:give
+  gloss: {en: give}
+  form: wènèh
+  citation: {Voice: Act}
+- id: lexeme:wingi
+  pos: ADV
+  gloss: {en: yesterday}
+  form: wingi
+- id: lexeme:wis
+  pos: ADV
+  feats: {Polite: Infm}
+  concept: concept:already
+  gloss: {en: already; (has) done}
+  form: wis
+- id: lexeme:wit
+  pos: NOUN
+  gloss: {en: tree}
+  form: wit
+- id: lexeme:wolu
+  pos: NUM
+  gloss: {en: eight}
+  form: wolu
+- id: lexeme:wong
+  pos: NOUN
+  feats: {Polite: Infm}
+  concept: concept:person
+  gloss: {en: person}
+  form: wong
+- id: lexeme:wonten
+  pos: VERB
+  requires: []
+  classes: [no-voice]
+  feats: {Polite: Form}
+  concept: concept:exist
+  gloss: {en: there is; be (somewhere)}
+  form: wonten
+- id: lexeme:wulan
+  pos: PROPN
+  gloss: {en: Wulan (a name)}
+  form: Wulan
+- id: lexeme:wungu
+  pos: VERB
+  requires: []
+  classes: [no-voice]
+  feats: {Polite: Elev}
+  concept: concept:getup
+  gloss: {en: 'get up, wake up (honouring)'}
+  form: wungu
+- id: lexeme:yen
+  pos: SCONJ
+  feats: {Polite: Infm}
+  concept: concept:if
+  gloss: {en: 'if, when'}
+  form: yèn

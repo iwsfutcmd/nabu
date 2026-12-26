@@ -1,5 +1,5 @@
 /**
- * Cuban Spanish phrases (merging across words: lexicons/es's `phrase`, one merge, ADR 0158 carried to phrases): a
+ * Cuban Spanish phrases (merging across words: packages/katantra/languages/es's `phrase`, one merge, ADR 0158 carried to phrases): a
  * subject marks its person and number on its verb, and a pronoun subject may be left out; a determiner and an adjective
  * take their noun's gender and number. Writes the tables a reviewer reads, docs/rules/es-phrases.md, and the vectors
  * that pin them, conformance/realise-es-phrases.json. Run from packages/core after changing the rules (and
@@ -13,8 +13,8 @@ import { parse } from "yaml";
 import { compileLanguage, compileSpeller, findHeads, phraseVariants, putsAt, realisePhrase, spell, swapsAt, type PhraseRealisedWord, type PhraseWord } from "../src/lexicon/index.ts";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
-const declared = parse(readFileSync(`${ROOT}/lexicons/es/language.yaml`, "utf8")) as LanguageDeclaration;
-const lexicon = parse(readFileSync(`${ROOT}/lexicons/es/lexemes.yaml`, "utf8")) as Lexicon;
+const declared = parse(readFileSync(`${ROOT}/packages/katantra/languages/es/language.yaml`, "utf8")) as LanguageDeclaration;
+const lexicon = parse(readFileSync(`${ROOT}/packages/katantra/languages/es/lexemes.yaml`, "utf8")) as Lexicon;
 const profile = parse(readFileSync(`${ROOT}/profiles/es-Latn.standard.yaml`, "utf8")) as OrthographyProfile;
 const lang = compileLanguage(declared, lexicon);
 const notation = declared.notation ?? { sets: {} };
@@ -96,7 +96,7 @@ const HEADS = [
 ] as const;
 
 let out = `# es phrases: agreement across words (generated)
-Written by packages/core/scripts/es-phrases.ts from lexicons/es and profiles/es-Latn.standard.yaml: never by hand.
+Written by packages/core/scripts/es-phrases.ts from packages/katantra/languages/es and profiles/es-Latn.standard.yaml: never by hand.
 Merging across words: each phrase is its words joined by their relations (a token's \`head\` and \`rel\`). One merge: a word
 merges onto its head's phrase as a lexeme merges onto its word, by its part of speech's \`on\` in language.yaml's
 \`phrase\`. Every ruling here is REVIEW (drafted 2026-12-18, #48, for a native reviewer).

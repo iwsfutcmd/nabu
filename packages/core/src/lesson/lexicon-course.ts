@@ -1,6 +1,6 @@
 /**
  * A lexicon no course uses yet, as a course view the rules explorer can open (debug mode; ADR 0158):
- * Modern Standard Arabic (lexicons/arb) is written so its rules can be checked before any course is.
+ * Modern Standard Arabic (packages/katantra/languages/arb) is written so its rules can be checked before any course is.
  * The view has no units, no audio and an empty bundle lexicon: the explorer lists the lexicon's file,
  * realises and spells with it, and the course's own tokens and paradigms are simply none. Its profiles
  * are compiled from their source without the typo models (nothing is graded here), the language's

@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://katantra.invalid/schemas/v1/vocalization.schema.json",
+  "title": "Vocalization",
+  "description": "Words of an orthography that leaves marks out (the vowel signs of Arabic script), with their marks: each word's spelling as it is usually written, then in full. A spelling that several words share is `ambiguous`.",
+  "type": "object",
+  "required": [
+    "orthography",
+    "license",
+    "provenance",
+    "words"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "orthography": {
+      "$ref": "common.schema.json#/$defs/OrthographyId"
+    },
+    "license": {
+      "$ref": "common.schema.json#/$defs/Spdx"
+    },
+    "provenance": {
+      "$ref": "common.schema.json#/$defs/Provenance"
+    },
+    "words": {
+      "description": "A spelling → the same with its marks (its marks removed, it is the spelling).",
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "lexemes": {
+      "description": "A lexeme's first spelling, vocalized, where `words` marks the same letters for another word (Lebanese daras دَرَس beside dars دَرِس). Its marks removed, it is that spelling.",
+      "type": "object",
+      "propertyNames": {
+        "$ref": "common.schema.json#/$defs/LexemeId"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "ambiguous": {
+      "description": "Spellings with more than one vocalization, each with all of them: only the sentence says which.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "minItems": 2,
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "uncertain": {
+      "description": "Spellings the drafter was unsure of: a reviewer checks these first.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}

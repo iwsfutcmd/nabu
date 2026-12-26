@@ -1,5 +1,5 @@
 # sk phrases: agreement and government across words (generated)
-Written by packages/core/scripts/sk-phrases.ts from lexicons/sk and profiles/sk-Latn.standard.yaml: never by hand.
+Written by packages/core/scripts/sk-phrases.ts from packages/katantra/languages/sk and profiles/sk-Latn.standard.yaml: never by hand.
 Merging across words: each phrase is its words joined by their relations (a token's `head` and `rel`). One merge: a word
 merges onto its head's phrase as a lexeme merges onto its word, by its part of speech's `on` in language.yaml's
 `phrase`. Every ruling here is REVIEW (drafted 2026-12-18, #85, from Mistrík 1988), for a native reviewer.

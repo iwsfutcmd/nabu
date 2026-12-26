@@ -1,6 +1,6 @@
 # Persian (courses/fa)
 
-Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lexicons/fa, its rules docs/rules/fa*.md.
+Notes for this language only; the root CLAUDE.md applies too. Its lexicon is packages/katantra/languages/fa, its rules docs/rules/fa*.md.
 
 ## The course (see docs/adr/0160)
 - fa shows a Latin transcription as ruby (scheme `persian-transcription`, off until chosen): spelled from the lexical

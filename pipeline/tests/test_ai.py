@@ -20,7 +20,7 @@ from nabu.ai.llm import PROMPTS, Model, NoModel, load_prompt, model_from_env, re
 from nabu.ai.reports import locate, pr_body, promote, read_export
 from nabu.compiler import compile_course
 from nabu.corecli import CoreCli
-from nabu.paths import REPO
+from nabu.paths import LANGUAGES, REPO
 from nabu.schema.models import AnswerReport
 
 ZWNJ = "\u200c"
@@ -126,11 +126,10 @@ def copy_courses(tmp_path: Path, *ids: str) -> Path:
     out = tmp_path / "courses"
     for c in ids:
         shutil.copytree(REPO / "courses" / c, out / c, ignore=shutil.ignore_patterns("audio"))
-        shutil.copytree(REPO / "lexicons" / c, tmp_path / "lexicons" / c)
+        shutil.copytree(LANGUAGES / c, tmp_path / "lexicons" / c)
         # Without the audio directory the audio settings would point nowhere.
         source = (out / c / "course.yaml").read_text(encoding="utf-8")
         (out / c / "course.yaml").write_text(source.split("\naudio:")[0] + "\n", encoding="utf-8")
-    shutil.copytree(REPO / "courses" / "images", out / "images")
     return out
 
 

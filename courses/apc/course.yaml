@@ -146,9 +146,9 @@ tracks:
   - units/cv06.yaml
   - units/cv07.yaml
   - units/cv08.yaml
-# Vowel marks (ADR 0053): the compiler marks each Arabic-script word from vocalization.yaml; Arabizi is untouched.
+# Vowel marks (ADR 0053): the compiler marks each Arabic-script word from Katantra's vocalizations/apc-Arab.standard.yaml; Arabizi is untouched.
 vocalization:
-- vocalization.yaml
+- apc-Arab/standard
 # Audio (§10.1, ADR 0058): a synthetic Beirut voice, Lahgtna on OmniVoice, reading the vowel-marked Arabic
 # and cloning a reference (`nabu audio cast`). Two voices, a man's and a woman's: each item gets one at random
 # (seeded by its id), and a sentence or story character whose grammar says who speaks gets that one (ADR 0078).

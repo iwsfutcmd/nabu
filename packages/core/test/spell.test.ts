@@ -22,10 +22,10 @@ import { loadCourse } from "./learner-fixtures.ts";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
 const read = <T>(path: string): T => parse(readFileSync(join(ROOT, path), "utf8")) as T;
-const notation = read<LanguageDeclaration>("lexicons/apc/language.yaml").notation;
+const notation = read<LanguageDeclaration>("packages/katantra/languages/apc/language.yaml").notation;
 const arab = read<OrthographyProfile>("profiles/apc-Arab.standard.yaml");
 const latn = read<OrthographyProfile>("profiles/apc-Latn.arabizi.yaml");
-const forms = read<Lexicon>("lexicons/apc/lexemes.yaml").lexemes.flatMap((l) => (typeof l.form === "string" ? [{ id: l.id, form: l.form, spelled: l.spelled ?? {} }] : []));
+const forms = read<Lexicon>("packages/katantra/languages/apc/lexemes.yaml").lexemes.flatMap((l) => (typeof l.form === "string" ? [{ id: l.id, form: l.form, spelled: l.spelled ?? {} }] : []));
 
 const speller = (profile: OrthographyProfile, layer?: string): Speller => {
   if (notation === undefined) throw new Error("apc declares no notation");

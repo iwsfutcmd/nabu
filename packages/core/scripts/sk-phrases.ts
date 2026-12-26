@@ -1,5 +1,5 @@
 /**
- * Slovak phrases (merging across words: lexicons/sk's `phrase`, one merge, ADR 0158 carried to phrases): a subject marks
+ * Slovak phrases (merging across words: packages/katantra/languages/sk's `phrase`, one merge, ADR 0158 carried to phrases): a subject marks
  * its person and number on its verb, and in the past its gender and number; a demonstrative, a possessive, an adjective
  * and two, three, four take their noun's gender, animacy, number and case; a preposition governs its noun's case. Writes
  * the tables a reviewer reads, docs/rules/sk-phrases.md, and the vectors that pin them, conformance/realise-sk-phrases.json.
@@ -13,8 +13,8 @@ import { parse } from "yaml";
 import { compileLanguage, compileSpeller, findHeads, phraseVariants, realisePhrase, spell, swapsAt, type PhraseRealisedWord, type PhraseWord } from "../src/lexicon/index.ts";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
-const declared = parse(readFileSync(`${ROOT}/lexicons/sk/language.yaml`, "utf8")) as LanguageDeclaration;
-const lexicon = parse(readFileSync(`${ROOT}/lexicons/sk/lexemes.yaml`, "utf8")) as Lexicon;
+const declared = parse(readFileSync(`${ROOT}/packages/katantra/languages/sk/language.yaml`, "utf8")) as LanguageDeclaration;
+const lexicon = parse(readFileSync(`${ROOT}/packages/katantra/languages/sk/lexemes.yaml`, "utf8")) as Lexicon;
 const profile = parse(readFileSync(`${ROOT}/profiles/sk-Latn.standard.yaml`, "utf8")) as OrthographyProfile;
 const lang = compileLanguage(declared, lexicon);
 const notation = declared.notation ?? { sets: {} };
@@ -103,7 +103,7 @@ const HEADS = [
 const AUX: Readonly<Record<string, string>> = { ja: "1sg", ty: "2sg", my: "1pl", vy: "2pl" };
 
 let out = `# sk phrases: agreement and government across words (generated)
-Written by packages/core/scripts/sk-phrases.ts from lexicons/sk and profiles/sk-Latn.standard.yaml: never by hand.
+Written by packages/core/scripts/sk-phrases.ts from packages/katantra/languages/sk and profiles/sk-Latn.standard.yaml: never by hand.
 Merging across words: each phrase is its words joined by their relations (a token's \`head\` and \`rel\`). One merge: a word
 merges onto its head's phrase as a lexeme merges onto its word, by its part of speech's \`on\` in language.yaml's
 \`phrase\`. Every ruling here is REVIEW (drafted 2026-12-18, #85, from Mistrík 1988), for a native reviewer.

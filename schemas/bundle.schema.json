@@ -218,7 +218,7 @@
         "id": { "$ref": "common.schema.json#/$defs/LexemeId" },
         "pos": { "$ref": "common.schema.json#/$defs/PartOfSpeech" },
         "realises": { "$ref": "common.schema.json#/$defs/UdFeatures" },
-        "head": { "$ref": "lexicon.schema.json#/$defs/FunctionHead" },
+        "head": { "$ref": "https://katantra.invalid/schemas/v1/lexicon.schema.json#/$defs/FunctionHead" },
         "at": {
           "description": "A lexeme that merges before its base (its `on.at`: a prefix, apc's impf-3), so a word's merged lexemes stand in their order around it (a token's `merged`, the lexicon's `merges`). Absent: after it, or a lexeme that merges onto none.",
           "const": "before"
@@ -359,7 +359,7 @@
     },
     "BundleLabel": {
       "title": "BundleLabel",
-      "description": "The name of a set of feature values (language.schema.json FeatureLabel), per support language: preterite, I (Tense=Past, Person=1, Number=Sing). `pos` narrows it to one category.",
+      "description": "The name of a set of feature values (Katantra's language.schema.json FeatureLabel), per support language: preterite, I (Tense=Past, Person=1, Number=Sing). `pos` narrows it to one category.",
       "type": "object",
       "required": ["feats", "gloss"],
       "additionalProperties": false,

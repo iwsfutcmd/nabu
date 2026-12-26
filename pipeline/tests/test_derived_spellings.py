@@ -9,15 +9,16 @@ from __future__ import annotations
 from nabu.compiler import load_profiles
 from nabu.forms import derive_spellings
 from nabu.lexicon import load_language
+from nabu.paths import LANGUAGES
 from nabu.schema.models import Lexeme
 
-from .conftest import ROOT, CoreCli
+from .conftest import CoreCli
 
 ORTH = "bar-Latn/moser"
 
 
 def test_a_lemma_is_spelled_from_its_form(core_cli: CoreCli) -> None:
-    lang, errors = load_language(ROOT / "lexicons", "bar")
+    lang, errors = load_language(LANGUAGES, "bar")
     assert lang is not None, errors
     derive_spellings(lang, [ORTH], load_profiles(), core_cli)
     assert lang.derived["lexeme:kind"][ORTH] == "Kind"
@@ -30,7 +31,7 @@ def test_a_lemma_is_spelled_from_its_form(core_cli: CoreCli) -> None:
 
 
 def test_a_stored_copy_is_redundant_and_another_spelling_stands(core_cli: CoreCli) -> None:
-    lang, errors = load_language(ROOT / "lexicons", "bar")
+    lang, errors = load_language(LANGUAGES, "bar")
     assert lang is not None, errors
     index = lang.index["lexeme:kind"]
     entry = lang.lexicon.lexemes[index]

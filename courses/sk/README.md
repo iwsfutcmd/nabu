@@ -71,8 +71,8 @@ Rudo).
   `sk`. `iPlusOne: 2`, `wordParts: true`.
 - **Unit files:** `units/uNN-<slug>.yaml`, unit ids `uNN`, node ids `sk.uNN.<slug>`, sentence ids
   `s.uNN.<n>`, story ids `sk.story.uNN` on a story node `sk.uNN.story`, the last node of the unit.
-- **Lexicon:** `lexicons/sk/lexemes.yaml`, one flat list sorted by id that names no unit;
-  `lexicons/sk/language.yaml` for the dimensions, features, defaults, labels and registers.
+- **Lexicon:** `packages/katantra/languages/sk/lexemes.yaml`, one flat list sorted by id that names no unit;
+  `packages/katantra/languages/sk/language.yaml` for the dimensions, features, defaults, labels and registers.
 - **Lexemes.**
   - An entry has an `id`, its UD `pos`, its `gloss`, and its spelling (`spelled`, the lemma first):
 

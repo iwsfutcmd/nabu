@@ -554,7 +554,9 @@ def forms_command(
     ],
     lexicon: Annotated[
         Path | None,
-        typer.Argument(help="With `prune`: the language's folder (../lexicons/apc)."),
+        typer.Argument(
+            help="With `prune`: the language's folder (../packages/katantra/languages/apc)."
+        ),
     ] = None,
     paradigm: Annotated[
         str | None,
@@ -575,8 +577,8 @@ def forms_command(
     course's tokens choose on its part of speech) as the rules give them, spelled in each
     orthography, beside what the course writes.
 
-    `nabu forms prune ../lexicons/<lang>` removes each pinned form that pins spellings only and
-    whose cell the rules give in every spelling it pins (stage 3), with targeted edits, and lists
+    `nabu forms prune ../packages/katantra/languages/<lang>` removes each pinned form that pins
+    spellings only and whose cell the rules give in every spelling it pins (stage 3), with targeted edits, and lists
     what it removed and the pinned forms it kept (rule debt); then each spelling an entry stores
     that its form gives.
     """
@@ -591,7 +593,9 @@ def forms_command(
         from nabu.forms import prune
 
         if lexicon is None or not (lexicon / "lexemes.yaml").is_file():
-            typer.echo("✗ prune needs a lexicon's folder (../lexicons/apc)", err=True)
+            typer.echo(
+                "✗ prune needs a lexicon's folder (../packages/katantra/languages/apc)", err=True
+            )
             raise typer.Exit(code=1)
         with CoreCli() as cli:
             try:

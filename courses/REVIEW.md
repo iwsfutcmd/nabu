@@ -147,7 +147,7 @@ With an account on a server, corrections also reach the review queue at `/admin/
    خواهر with its silent و, and دوست glossed as "friend (also in دوست داشتن: to like)".
 10. **"Nine" is not taught.** نه "nine" is spelled like نه "no" and would collide with it in the
     glossary. The numbers drill still covers it.
-11. **Vowel marks** (`vocalization.yaml`, [ADR 0053](../docs/adr/0053-vocalization.md)). The
+11. **Vowel marks** (`fa-Arab.standard.yaml` in its language's vocalizations/, [ADR 0053](../docs/adr/0053-vocalization.md)). The
     draft uses formal written forms and no sukun. First check its `uncertain` list:
     - و as *va* (speech often has *o*);
     - چطور as *chetor* (Tehran) rather than *chetowr*;
@@ -186,7 +186,7 @@ With an account on a server, corrections also reach the review queue at `/admin/
     the round trip had never heard were checked (47 fail and are held back; 203 await a listener); تو مرد هستی fails
     again in its second take, as short sentences in this voice often do.
 15. **What a word is made of** ([ADR 0163](../docs/adr/0163-word-formation-in-the-glossary.md), proposed 2026-11-30).
-    A tapped word's dialog lists its parts where lexicons/fa/lexemes.yaml gives them (`base`, `pattern`), all drafted:
+    A tapped word's dialog lists its parts where packages/katantra/languages/fa/lexemes.yaml gives them (`base`, `pattern`), all drafted:
     compounds (دانشجو دانش + جستن, آشپزخانه آشپز + خانه, داروخانه, دستشویی دست + شستن + -i, خودکار, خوشمزه,
     یخچال), derivatives (دانشگاه and ایستگاه with -gāh, دانش with -eš, آبی ابری آفتابی ایرانی قدیمی فارسی with -i,
     زندگی, صبحانه with -āne, the ordinals with -om and -in, دیروز دیشب with di-, امروز with em-). Check each split
@@ -372,7 +372,7 @@ points below land, and its chapter is cited where it does.
    - nhar vs yom.
 8. **Phrasing.** "b hayda el shere3" (vs "bi hal shere3"), "jeddo kbir" for "grandpa is old",
    "shob" for hot weather, تا for "ta", and على قلبك vs ع قلبك.
-9. **Vowel marks** (`vocalization.yaml` and the stories, [ADR 0053](../docs/adr/0053-vocalization.md)).
+9. **Vowel marks** (`apc-Arab.standard.yaml` in its language's vocalizations/, and the stories, [ADR 0053](../docs/adr/0053-vocalization.md)).
    Lebanese short vowels have no standard; the draft follows the course's Arabizi, and every vowelless
    consonant gets a sukun.
    - **Left bare.** بيت and بيروت, rather than imply the mountain pronunciation *bayt*; also على,
@@ -404,7 +404,7 @@ points below land, and its chapter is cited where it does.
     - **Where to start:** `nabu audio report ../courses/apc` lists the clips the round-trip check
       put up for review. Whisper writes Lebanese words in MSA spelling (هيدا as هذا), so a high CER
       is not always a bad clip, and a low one is not always a good one.
-    - **A wrong clip:** fix the vowel marks (vocalization.yaml or the token's `vocalized`) and
+    - **A wrong clip:** fix the vowel marks (the vocalizations/ file or the token's `vocalized`) and
       regenerate, or record the sentence (`nabu audio ingest`).
 12. **Women speaking, women and groups addressed** ([ADR 0075](../docs/adr/0075-persons-coverage.md)).
     50 new sentences.
@@ -450,7 +450,7 @@ points below land, and its chapter is cited where it does.
     - **u20 (celebrations):** mabrouk / allah ybarek fik(i); 3irs, hdiyye; 3azamni, 3azmetna, e3zmak /
       e3zmik; 3ajabni, 3ajabetni, 3ajabak, 3ajabetkon; za3len / za3lene, m3asseb / m3assbe / m3assbin,
       khayef / khayfe, ma tkhafi; lesh; ya 7aram; shu 7elo!, lek / leke / leko.
-    - **Vowel marks:** 384 new entries in vocalization.yaml (a block of its own). ج is marked as a sun
+    - **Vowel marks:** 384 new entries in the vocalizations/ file (a block of its own). ج is marked as a sun
       letter (الجّيران, الجّايِة), as Kline counts it. The older marks (الجِمْعَة, بِالجَبَل) don't do
       that yet; changing them changes their clips.
     - **Persons:** 46 to a man, 33 to a woman, 19 to several people; a man speaking 14, a woman 13.
@@ -904,7 +904,7 @@ references in the reference library (find them with `nabu refs find`; notes in n
 - Every sentence, translation and accept set: drafted by an LLM from Gorelova's grammar and Norman's lexicon. A
   reviewer who reads Qing Manchu should check that they read as eighteenth-century written Manchu, not as English
   in Manchu words (word order: the verb last, a modifier before what it modifies; what the case words govern).
-- The verbs' harmony classes (lexicons/mnc/lexemes.yaml `classes`): which i-and-u stems take -he (ji-he, bi-he,
+- The verbs' harmony classes (packages/katantra/languages/mnc/lexemes.yaml `classes`): which i-and-u stems take -he (ji-he, bi-he,
   bu-he) and which -ha (aci-ha); the -ka, -ke, -ko perfects (dosika, jeke, tucike, tuheke, ilaka) and their negative
   -hekū for a -ke verb (tucihekū); the irregular forms listed (bisire, jetere, jidere, ojoro; jio, gaisu, jefu, oso,
   baisu, takasu, gaju; baha).
@@ -1061,7 +1061,7 @@ and lexeme is an LLM draft, each word's level checked against Robson & Wibisono'
    was taken to be the same in ngoko alus as in ngoko lugu and in krama alus as in krama lugu, unless it names an
    elder (bapak, ibu, simbah, pak, bu): check that rule, and every sentence tagged with one level only. The Data page
    (debug mode, `#/jv/jv-Latn.pujl/data`) finds a sentence by its tag (`register=krama-alus`).
-2. **Each word's level and its counterparts** (lexicons/jv/lexemes.yaml: `Polite` and `concept`): ngoko, krama,
+2. **Each word's level and its counterparts** (packages/katantra/languages/jv/lexemes.yaml: `Polite` and `concept`): ngoko, krama,
    krama inggil and krama andhap, and which words share a concept (mangan, nedha, dhahar; turu, tilem, saré; lunga,
    késah, tindak; teka, dhateng, rawuh). A word given no level is said in all four: check those that should have one.
    A word typed in another level than the prompt asks is marked "right meaning, another way of speaking" (the scope

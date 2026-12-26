@@ -78,7 +78,7 @@ Friends, family and neighbours who come back from unit to unit; no stand-in for 
   them too (the owner, 2026-12-13: e, é and è are three vowels), dh and th, a doubled word with a hyphen (bocah-bocah). Every aksara token pins its PUJL spelling as its reading.
 - **Units:** `units/uNN.yaml` (main), `units/cfNN.yaml` and `units/cvNN.yaml` (closed-first), `units/abc.yaml`
   (alphabet). Node ids `jv.uNN.<slug>`, sentence ids `s.uNN.<n>`, story nodes last.
-- **Lexicon:** lexicons/jv/lexemes.yaml (flat, sorted by id), lexicons/jv/language.yaml (the levels and their scopes,
+- **Lexicon:** packages/katantra/languages/jv/lexemes.yaml (flat, sorted by id), packages/katantra/languages/jv/language.yaml (the levels and their scopes,
   the voice rules, labels, `closed`). A lexeme's `form` is its PUJL spelling with `+` where an affix joins; a lexeme
   that has a counterpart in another level stores its `Polite` and a `concept` they share (concept:eat: mangan, nedha,
   dhahar). docs/rules/jv.md says how the rules were built.
