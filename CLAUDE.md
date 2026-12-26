@@ -106,6 +106,8 @@ Home in debug mode, and its notes are languages/arb/notes/rules.md.
   decision, an upload, access)? File a new GitHub issue for it (labelled, linked from your PR or issue) and carry on;
   never stop to ask in chat. Work this session cannot do but another can later (the library relay, Kaggle, the owner's
   personal Claude account) is an issue too, saying exactly what to run (the owner, 2026-12-17).
+  An issue about a language or the engine (a wrong form or rule, a word's features, frames, spelling) is filed in
+  iwsfutcmd/katantra; where lessons, tokens or gates must follow, one here links to it (the owner, 2026-12-26).
 - Before a PR the one step is `pnpm precheck` (#405): it maps the changed paths to the fast checks they can break (the
   course's compile (every course's when code `nabu build` runs changed), course and parity tests, placement bounds,
   core goldens, conformance, codegen, catalogs, the tests you touched) and runs
