@@ -31,6 +31,7 @@ with fontTools 4.69.1 and brotli 1.2.1, which gives the subset that was committe
 ## Adding or updating a font
 
 Put the new source's URL (pinned by a commit, never a branch) and sha256 in the manifest, and its
-license's. Run `pnpm fonts`: it fails with the output's new sha256. Run the visual matrix
+license's, each with the same file on another host in `mirrors` (jsDelivr serves any GitHub commit): a host
+too busy to answer then fails no build (#664). Run `pnpm fonts`: it fails with the output's new sha256. Run the visual matrix
 (`pnpm test:visual:docker`); if the change is the one meant, pin that sha256 and update the baselines.
 Bumping fontTools or brotli in the uv lock is the same: the build fails until the output is re-pinned.

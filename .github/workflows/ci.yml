@@ -420,10 +420,10 @@ jobs:
             if docker compose -f deploy/compose.yaml -f deploy/compose.ci.yaml build 2>&1 | tee /tmp/build.log; then
               exit 0
             fi
-            if ! grep -qE '(50[0-9] [A-Z][a-z]+|Bad Gateway|Service Unavailable|Gateway Timeout|TLS handshake timeout|i/o timeout|connection reset by peer)' /tmp/build.log; then
+            if ! grep -qE '(50[0-9]:? [A-Z][a-z]+|Bad Gateway|Service Unavailable|Gateway Timeout|TLS handshake timeout|i/o timeout|connection reset by peer)' /tmp/build.log; then
               exit 1
             fi
-            echo "::warning::a registry failed while pulling (attempt $attempt of 3)"
+            echo "::warning::a registry or a font's host failed during a download (attempt $attempt of 3)"
             [ "$attempt" = 3 ] || sleep 60
           done
           exit 1
