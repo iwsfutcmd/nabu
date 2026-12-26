@@ -2,6 +2,7 @@
 
 - Status: Accepted (the owner, 2026-12-26, in session: "yes, I accept ADR0191")
 - Date: 2026-12-26
+- Amended by: [0192](0192-languages-in-katantra.md) (point 4); [0195](0195-katantra-is-a-submodule.md) (a submodule, not a copy)
 - Amends: [0145](0145-lexical-model.md) and the ADRs after it that say "core does it": what does it is Katantra, which core runs
 
 ## Context

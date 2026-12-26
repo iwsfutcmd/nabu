@@ -97,7 +97,8 @@ try:
     os.environ["PATH"] = "/opt/node/bin:" + os.environ["PATH"]
     sh("node --version && npm install -g --silent pnpm@10.28.0 && pnpm --version")
     sh(
-        f"git clone --depth 1 --branch {REF} https://github.com/iwsfutcmd/nabu {REPO} && "
+        f"git clone --depth 1 --recurse-submodules --shallow-submodules --branch {REF} "
+        f"https://github.com/iwsfutcmd/nabu {REPO} && "
         f"git -C {REPO} rev-parse HEAD | tee {W}/commit.txt"
     )
     sh(

@@ -1,6 +1,6 @@
 # The migration to the lexical model: formats
 
-Since [ADR 0192](adr/0192-languages-in-katantra.md) `lexicons/` is `packages/katantra/languages/`, a copy of Katantra's.
+Since [ADR 0192](adr/0192-languages-in-katantra.md) `lexicons/` is `packages/katantra/languages/`, Katantra's (a submodule).
 
 - Status: **approved by the owner on 2026-11-20, with three changes** (Task C of
   [the handoff](handoff-lexical-model.md)). The lexicon is flat, not arranged by unit; old events may be

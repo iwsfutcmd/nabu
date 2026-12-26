@@ -38,7 +38,7 @@ class Repo:
         gh = self.fake / "bin" / "gh"
         gh.write_text(GH)
         gh.chmod(0o755)
-        self.dir.mkdir()
+        self.dir.mkdir(parents=True)
         self.git("init", "-q", "-b", "main")
         self.git("remote", "add", "origin", str(self.dir))
         self.main = self.commit("README.md")
@@ -174,6 +174,29 @@ def test_prose_on_main_runs_nothing(repo: Repo) -> None:
     repo.stack()
     ran = repo.changes(1, repo.main, head)
     assert (ran["code"], ran["stacked"]) == ("false", "false")
+
+
+@pytest.mark.parametrize(
+    ("file", "pipeline", "code"),
+    [
+        ("languages/fa/lexemes.yaml", "true", "true"),
+        ("numbers/fa.json", "false", "true"),
+        ("languages/fa/notes/rules.md", "false", "false"),
+    ],
+)
+def test_a_submodules_change_counts_by_its_files(
+    repo: Repo, tmp_path: Path, file: str, pipeline: str, code: str
+) -> None:
+    theirs = Repo(tmp_path / "katantra")
+    repo.git("clone", "-q", str(theirs.dir), "packages/katantra")
+    base = repo.commit("apps/web/a.ts")
+    repo.git("update-ref", "refs/remotes/origin/main", base)
+    theirs.commit(file)
+    repo.git("-C", "packages/katantra", "pull", "-q")
+    head = repo.commit("docs/a.md")
+    repo.stack()
+    ran = repo.changes(1, base, head)
+    assert (ran["pipeline"], ran["core"], ran["code"]) == (pipeline, pipeline, code)
 
 
 def test_one_the_top_does_not_contain_yet_is_tested(repo: Repo) -> None:

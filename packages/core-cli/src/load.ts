@@ -13,7 +13,7 @@ import { Ajv2020, type ValidateFunction } from "ajv/dist/2020.js";
 import { parse } from "yaml";
 
 export const REPO = resolve(import.meta.dirname, "../../..");
-/** What is known of each language: Katantra's, a copy (ADR 0192). */
+/** What is known of each language: Katantra's, a submodule (ADR 0192, 0195). */
 const KATANTRA = join(REPO, "packages/katantra");
 export const LANGUAGES = join(KATANTRA, "languages");
 

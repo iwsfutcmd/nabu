@@ -1,1 +1,0 @@
-@../../../../courses/sk/CLAUDE.md

@@ -1,1 +1,0 @@
-@../../../../courses/yue/CLAUDE.md

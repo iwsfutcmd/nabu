@@ -1,1 +1,0 @@
-@../../../../courses/lzh/CLAUDE.md

@@ -8,7 +8,7 @@
  * invented languages (realise/free/*, spell/fixture/*) are kept as they are. After a change to chg's lexicon,
  * language or profiles, run from packages/core-cli and look at the diff:
  *   node scripts/chg-vectors.ts
- * then save them to Katantra with the language (`pnpm katantra save`): they are its vectors, made here because the course's
+ * then commit them in packages/katantra with the language: they are Katantra's vectors, made here because the course's
  * words are here (ADR 0194).
  */
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";

@@ -1,1 +1,0 @@
-@../../../../courses/chg/CLAUDE.md
