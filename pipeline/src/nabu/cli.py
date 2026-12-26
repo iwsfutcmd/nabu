@@ -578,9 +578,9 @@ def forms_command(
     orthography, beside what the course writes.
 
     `nabu forms prune ../packages/katantra/languages/<lang>` removes each pinned form that pins
-    spellings only and whose cell the rules give in every spelling it pins (stage 3), with targeted edits, and lists
-    what it removed and the pinned forms it kept (rule debt); then each spelling an entry stores
-    that its form gives.
+    spellings only and whose cell the rules give in every spelling it pins (stage 3), with targeted
+    edits, and lists what it removed and the pinned forms it kept (rule debt); then each spelling an
+    entry stores that its form gives.
     """
     from nabu.analyzers import analyzers_by_tool
     from nabu.compiler import compile_course, load_profiles
