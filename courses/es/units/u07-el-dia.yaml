@@ -40,7 +40,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Tú te levantas temprano?
-      tokens: [{surface: Tú, lexeme: tú}, {surface: te, lexeme: te}, {surface: levantas, lexemes: [{lexeme: levantarse, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: temprano, lexeme: temprano}]
+      tokens: [{surface: Tú, lexeme: tú}, {surface: te, lexeme: te, n: 2, head: 3, rel: 'expl:pv'}, {surface: levantas, lexemes: [{lexeme: levantarse, base: true, n: 3}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: temprano, lexeme: temprano}]
       reverse: (Tú te levantas|Te levantas [tú]) temprano
   translations:
     en: Do you (get up|wake up) early?

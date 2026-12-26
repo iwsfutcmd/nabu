@@ -14,7 +14,7 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is pac
   brought on its tokens by `masc` or `fem` where its entry says `chooses: [Gender]` (tío, tía). A noun's token lists its
   number's lexeme (casa + `sg`); every agreeing adjective, determiner and numeral lists a gender and a number by its
   agreement in the line (mi casa: mi + `fem` + `sg`), never by its ending alone; a new sentence's tokens need them.
-  Pronouns store theirs (ella's gender and number and ustedes', nos', ellos' number are their own); lo and le standing
+  Pronouns store theirs (él, ella, ellos, nosotros a gender and a number; ustedes and nos a number, no gender); lo and le standing
   alone list theirs (la: lo + `fem` + `sg`; les: le + `pl`), and beside a verb too (buscarlos: buscar + `inf` + lo +
   `pl`, the `pl` merging onto lo: a token's word that cannot take a lexeme leaves it to another, core `tokenHosts`).
 - es-Latn/standard: accents are required marks (ADR 0148): a missing one is WRONG_WORD, never CORRECT_MARKS; one that
@@ -41,7 +41,10 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is pac
   lo `Case: Acc` and le `Case: Dat` are their own. Before a finite verb, words apart.
   A new es token lists its lexemes, never `feats` on its base (but a pronoun's own values).
 - Phrases (packages/katantra/languages/es/notes/phrases.md, REVIEW): a preposition states `case` onto its noun (#560); al and del store Masc,
-  Sing. A reflexive nos, me, te or se beside its subject states `expl:pv` onto its verb, so the line is not composed
+  Sing. An adjective or a noun
+  said of the subject states `xcomp` onto its copula, also in a subordinate clause, and takes its subject's gender and number (#465: yo soy
+  cubana, él es cubano); a noun that names someone by sex has `semantic: [sexed]`. What is said of it beside another verb (de niña, juntos)
+  states `advcl`, which no role takes, so the line is not composed. A reflexive nos, me, te or se beside its subject states `expl:pv` onto its verb, so the line is not composed
   (a swap would leave the pronoun behind: ellos me levantan). A conjunction before a subject set against the one before it states `cc` onto that pronoun (y ella
   construyó una familia), which is then never left out. `nabu compose ../courses/es` ends with the lines passed over.
 - Bare nouns (#588, REVIEW): a singular noun with no determiner is swapped only for one of its semantic class (`name`,

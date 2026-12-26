@@ -55,8 +55,8 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿A qué hora tú te levantas?
-      tokens: [{surface: A, lexeme: a}, {surface: qué, lexeme: qué}, {surface: hora, lexemes: [{lexeme: hora, base: true}, {lexeme: sg}]}, {surface: tú, lexeme: tú}, {surface: te, lexeme: te}, {surface: levantas, lexemes: [{lexeme: levantarse,
-              base: true}, {lexeme: pres}, {lexeme: 2sg}]}]
+      tokens: [{surface: A, lexeme: a}, {surface: qué, lexeme: qué}, {surface: hora, lexemes: [{lexeme: hora, base: true}, {lexeme: sg}]}, {surface: tú, lexeme: tú}, {surface: te, lexeme: te, n: 5, head: 6, rel: 'expl:pv'}, {surface: levantas, lexemes: [{lexeme: levantarse,
+              base: true, n: 6}, {lexeme: pres}, {lexeme: 2sg}]}]
       reverse: |-
         A qué hora tú te levantas
         A qué hora te levantas [tú]
