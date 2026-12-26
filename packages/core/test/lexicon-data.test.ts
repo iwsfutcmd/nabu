@@ -328,7 +328,9 @@ describe("lexiconData", () => {
     const started = performance.now();
     const data = lexiconData(course, source);
     const took = performance.now() - started;
-    expect(data.lexemes).toHaveLength(815);
+    // Counted off the source, which grows in Katantra; a course of a few words would time nothing.
+    expect(data.lexemes).toHaveLength(source.lexemes.lexemes.length);
+    expect(data.lexemes.length).toBeGreaterThan(800);
     expect(took).toBeLessThan(2000);
   });
 });
