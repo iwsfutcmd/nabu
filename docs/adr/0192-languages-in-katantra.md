@@ -1,6 +1,6 @@
 # 0192. What is known of a language is Katantra's
 
-- Status: Proposed
+- Status: Accepted (the owner, 2026-12-26, by merging [#662](https://github.com/iwsfutcmd/nabu/pull/662), told that this accepts it)
 - Date: 2026-12-26
 - Amended by: [0195](0195-katantra-is-a-submodule.md) (points 1, 4 and 5: a submodule, not a copy; CC BY 4.0, not CC0)
 - Amends: [0191](0191-katantra.md), point 4 (the grammars stay here for now); [0053](0053-vocalization.md) (where a

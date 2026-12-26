@@ -1,6 +1,6 @@
 # 0193. An orthography profile is two files: the orthography, and what Nabu makes of it
 
-- Status: Proposed
+- Status: Accepted (the owner, 2026-12-26, by merging [#662](https://github.com/iwsfutcmd/nabu/pull/662), told that this accepts it)
 - Date: 2026-12-26
 - Amended by: [0195](0195-katantra-is-a-submodule.md) (a submodule, not a copy)
 - Amends: [0192](0192-languages-in-katantra.md), point 6 (what was still to follow); [0109](0109-names-and-schemes-are-data.md) and

@@ -1,6 +1,6 @@
 # 0194. The grammar's vectors, their scripts and the notes on its rules are Katantra's
 
-- Status: Proposed
+- Status: Accepted (the owner, 2026-12-26, by merging [#662](https://github.com/iwsfutcmd/nabu/pull/662), told that this accepts it)
 - Date: 2026-12-26
 - Amended by: [0195](0195-katantra-is-a-submodule.md) (a submodule, not a copy)
 - Amends: [0193](0193-profiles-in-two-halves.md) (what was left to move); the conformance rule of gameplan §15, for the
