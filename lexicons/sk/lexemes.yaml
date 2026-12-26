@@ -2868,6 +2868,7 @@ lexemes:
   form: syr
 - id: lexeme:tak
   pos: ADV
+  requires: []  # so: it has no degrees
   feats: {PronType: Dem}
   gloss: {en: 'so, thus; then'}
   notes: {en: 'Mistrík pp. 94-97. REVIEW (closed-first track).'}
@@ -3121,6 +3122,7 @@ lexemes:
   form: v
 - id: lexeme:vajce
   pos: NOUN
+  quirks: ['rule:sk-genitive-plural|insert-e']  # no other neuter in -jce (REVIEW: the owner's ruling of 2026-12-24, for the owner to check)
   gloss: {en: egg}
   form: vajc+e
 - id: lexeme:vandrovka

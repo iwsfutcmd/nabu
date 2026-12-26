@@ -170,6 +170,10 @@ def test_course_builds_clean(core_cli: CoreCli, course: str) -> None:
     assert warnings <= expected, [d.format() for d in diags.items if d.severity == "warning"]
     # An expected warning that no longer fires is stale: take it out.
     assert not expected - warnings, sorted(expected - warnings)
+    # An atom its words' entries state as their own (`quirks`, ADR 0172) is taken by no other word.
+    assert compiled is not None
+    if compiled.atoms is not None:
+        assert [n for n in compiled.atoms.notes if "as their own" in n] == []
     taught = [s for s in sentences(compiled) if not s["id"].startswith("drill.")]
     words = lexemes(compiled)
     assert len(taught) >= 20 and len(words) >= 20, (len(taught), len(words))
