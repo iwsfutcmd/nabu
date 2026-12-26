@@ -32,3 +32,4 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is lex
   the bare imperative `2sg.imp`, the infinitive `inf`; نیست is neg + budan (its listed form covers neg), هست budan +
   `long`; داشتن stores `Aspect: Imp` (no mi- or be-: Yousef p. 210). The ezafe, the possessives and the object clitics
   are clitics with a part of speech that merge (ADR 0166, below). A new fa verb token lists its tense's zero.
+- پروانه (#30) stands beside شلوار as the second word whose و says v after a consonant.

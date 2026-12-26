@@ -27,6 +27,8 @@ nodes:
   - lexeme:sogn
   - lexeme:frogn
   - lexeme:helfn
+  - lexeme:huastn
+  - lexeme:sterbm
   - lexeme:spieln
 - id: bar.cv07.ratsch
   kind: lesson
@@ -651,4 +653,114 @@ sentences:
     en: The books are at home.
   provenance:
     author: llm:claude@bar-gates-v1
+    status: draft
+- id: s.cv07.120
+  node: bar.cv07.gschaug
+  forms:
+    bar-Latn/moser:
+      text: Der Opa muaß huastn.
+      tokens: [{surface: Der, lexemes: [{lexeme: der, base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: Opa, lexemes: [{lexeme: opa, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: muaß, lexemes: [
+            {lexeme: miassn, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: huastn, lexemes: [{lexeme: huastn, surface: huast, base: true}, {lexeme: inf, surface: n}]}]
+      reverse: Der Opa muaß huastn
+  translations:
+    en: (Grandpa|Granddad|The grandfather) has to cough.
+  provenance:
+    author: llm:claude@bar-second-words-30
+    status: draft
+- id: s.cv07.121
+  node: bar.cv07.gschaug
+  forms:
+    bar-Latn/moser:
+      text: I will nit sterbm.
+      tokens: [{surface: I, lexemes: [{lexeme: i, base: true}, {lexeme: nom}]}, {surface: will, lexemes: [{lexeme: welln, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: nit, lexeme: nit}, {surface: sterbm,
+          lexemes: [{lexeme: sterbm, surface: sterb, base: true}, {lexeme: inf, surface: m}]}]
+      reverse: I will nit sterbm
+  translations:
+    en: I (don't|do not) want to die.
+  provenance:
+    author: llm:claude@bar-second-words-30
+    status: draft
+- id: s.cv07.122
+  node: bar.cv07.ratsch
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Mei Hund stirp.
+      tokens: [{surface: Mei, lexemes: [{lexeme: mei, base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: Hund, lexemes: [{lexeme: hund, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: stirp, lexemes: [
+            {lexeme: sterbm, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
+      reverse: Mei Hund stirp
+  translations:
+    en: My dog (is dying|dies).
+  provenance:
+    author: llm:claude@bar-gates-30
+    status: draft
+- id: s.cv07.123
+  node: bar.cv07.ratsch
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Di Kotz stirp.
+      tokens: [{surface: Di, lexemes: [{lexeme: der, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Kotz, lexemes: [{lexeme: kotz, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: stirp, lexemes: [
+            {lexeme: sterbm, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
+      reverse: Di Kotz stirp
+  translations:
+    en: The cat (is dying|dies).
+  provenance:
+    author: llm:claude@bar-gates-30
+    status: draft
+- id: s.cv07.124
+  node: bar.cv07.ratsch
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Der Hund isch gstorbm.
+      tokens: [{surface: Der, lexemes: [{lexeme: der, base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: Hund, lexemes: [{lexeme: hund, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [
+            {lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: gstorbm, lexemes: [{lexeme: sterbm, base: true}, {lexeme: ptcp}]}]
+      reverse: Der Hund isch gstorbm
+  translations:
+    en: The dog (died|has died).
+  provenance:
+    author: llm:claude@bar-gates-30
+    status: draft
+- id: s.cv07.125
+  node: bar.cv07.ratsch
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Mei Kotz isch gstorbm.
+      tokens: [{surface: Mei, lexemes: [{lexeme: mei, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Kotz, lexemes: [{lexeme: kotz, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: isch, lexemes: [
+            {lexeme: sein, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: gstorbm, lexemes: [{lexeme: sterbm, base: true}, {lexeme: ptcp}]}]
+      reverse: Mei Kotz isch gstorbm
+  translations:
+    en: My cat (died|has died).
+  provenance:
+    author: llm:claude@bar-gates-30
+    status: draft
+- id: s.cv07.126
+  node: bar.cv07.ratsch
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Der Tatte huaschtet.
+      tokens: [{surface: Der, lexemes: [{lexeme: der, base: true}, {lexeme: ms}, {lexeme: nom}]}, {surface: Tatte, lexemes: [{lexeme: tatte, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: huaschtet,
+          lexemes: [{lexeme: huastn, surface: huascht, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: et}]}]
+      reverse: Der Tatte huaschtet
+  translations:
+    en: (Dad|Daddy|The father) (is coughing|coughs).
+  provenance:
+    author: llm:claude@bar-gates-30
+    status: draft
+- id: s.cv07.127
+  node: bar.cv07.ratsch
+  gate: true
+  forms:
+    bar-Latn/moser:
+      text: Mei Oma huaschtet.
+      tokens: [{surface: Mei, lexemes: [{lexeme: mei, base: true}, {lexeme: fs}, {lexeme: nom}]}, {surface: Oma, lexemes: [{lexeme: oma, base: true}, {lexeme: sg}, {lexeme: nom}]}, {surface: huaschtet,
+          lexemes: [{lexeme: huastn, surface: huascht, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: et}]}]
+      reverse: Mei Oma huaschtet
+  translations:
+    en: My (grandma|granny|grandmother) (is coughing|coughs).
+  provenance:
+    author: llm:claude@bar-gates-30
     status: draft

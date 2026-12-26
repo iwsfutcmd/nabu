@@ -109,15 +109,15 @@ def test_jv_names_its_gaps_and_gates_none_of_them(core_cli: CoreCli) -> None:
         "lexeme:imp.pass|after.class=no-voice",
         "lexeme:dwi|else",
     }
-    # -in- after dh or th (dhinahar): dhahar is the lexicon's one verb in dh or th, so one word.
-    one = {"rule:jv-infix|h"}
+    # -in- after dh or th: lessons write dhinahar, the gates ask thinuthuk (#30).
+    paired = {"rule:jv-infix|h"}
     for kind, atoms in r.atoms.items():
         for atom in atoms:
             want = (
                 ("gap",)
                 if kind == "allomorph" and atom in r.gaps
-                else ("one-word",)
-                if atom in one
+                else ("paired",)
+                if atom in paired
                 else ("ok", "-")
             )
             for track in r.tracks:

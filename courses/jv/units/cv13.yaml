@@ -3386,6 +3386,61 @@ sentences:
   translations:
     en: (Mother|Mum|Mom) (waters|is watering|watered|gives water to) the horse.
   provenance: {author: 'llm:claude@jv-gates-v1', status: draft}
+- id: s.cv13.182
+  node: jv.cv13.literary
+  tags:
+  - {register: ngoko-alus}
+  forms:
+    jv-Java/simplified:
+      text: "ꦫꦺꦴꦠꦶꦤꦺ\u200bꦝꦶꦤꦲꦂ\u200bꦧꦥꦏ꧀꧈"
+      tokens: [{surface: ꦫꦺꦴꦠꦶꦤꦺ, lexemes: [{lexeme: roti, base: true}, {lexeme: e}], readings: {pujl: rotiné}}, {surface: ꦝꦶꦤꦲꦂ, lexemes: [{lexeme: in}, {lexeme: dhahar, base: true}], readings: {pujl: dhinahar}},
+        {surface: ꦧꦥꦏ꧀, lexeme: bapak, readings: {pujl: bapak}}]
+      reverse: "ꦫꦺꦴꦠꦶꦤꦺ\u200bꦝꦶꦤꦲꦂ\u200bꦧꦥꦏ꧀꧈"
+    jv-Latn/pujl:
+      text: Rotiné dhinahar bapak.
+      tokens: [{surface: Rotiné, lexemes: [{lexeme: roti, surface: Roti, base: true}, {lexeme: e, surface: né}]}, {surface: dhinahar, lexemes: [{lexeme: in}, {lexeme: dhahar, base: true}]}, {surface: bapak,
+          lexeme: bapak}]
+      reverse: Rotiné dhinahar bapak.
+  translations:
+    en: (The bread was eaten by (Father|Dad)|(Father|Dad) ate the bread).
+  provenance: {author: 'llm:claude@jv-second-words-30', status: draft}
+- id: s.cv13.183
+  node: jv.cv13.abroad
+  gate: true
+  tags:
+  - {register: ngoko-lugu}
+  forms:
+    jv-Java/simplified:
+      text: "ꦭꦮꦁꦔꦺ\u200bꦛꦶꦤꦸꦛꦸꦏ꧀\u200bꦱꦫꦶ꧉"
+      tokens: [{surface: ꦭꦮꦁꦔꦺ, lexemes: [{lexeme: lawang, base: true}, {lexeme: e}], readings: {pujl: lawangé}}, {surface: ꦛꦶꦤꦸꦛꦸꦏ꧀, lexemes: [{lexeme: in}, {lexeme: nuthuk, base: true}], readings: {pujl: thinuthuk}},
+        {surface: ꦱꦫꦶ, lexeme: sari, readings: {pujl: Sari}}]
+      reverse: "ꦭꦮꦁꦔꦺ\u200bꦛꦶꦤꦸꦛꦸꦏ꧀\u200bꦱꦫꦶ꧉"
+    jv-Latn/pujl:
+      text: Lawangé thinuthuk Sari.
+      tokens: [{surface: Lawangé, lexemes: [{lexeme: lawang, base: true}, {lexeme: e}]}, {surface: thinuthuk, lexemes: [{lexeme: in}, {lexeme: nuthuk, base: true}]}, {surface: Sari, lexeme: sari}]
+      reverse: Lawangé thinuthuk Sari.
+  translations:
+    en: (The door was knocked on by Sari|Sari knocked on the door).
+  provenance: {author: 'llm:claude@jv-gates-30', status: draft}
+- id: s.cv13.184
+  node: jv.cv13.abroad
+  gate: true
+  tags:
+  - {register: ngoko-lugu}
+  forms:
+    jv-Java/simplified:
+      text: "ꦭꦮꦁꦔꦺ\u200bꦛꦶꦤꦸꦛꦸꦏ꧀\u200bꦏꦤ꧀ꦕꦏꦸ꧉"
+      tokens: [{surface: ꦭꦮꦁꦔꦺ, lexemes: [{lexeme: lawang, base: true}, {lexeme: e}], readings: {pujl: lawangé}}, {surface: ꦛꦶꦤꦸꦛꦸꦏ꧀, lexemes: [{lexeme: in}, {lexeme: nuthuk, base: true}], readings: {pujl: thinuthuk}},
+        {surface: ꦏꦤ꧀ꦕꦏꦸ, lexemes: [{lexeme: kanca, surface: ꦏꦤ꧀ꦕ, base: true}, {lexeme: ku, surface: ꦏꦸ}], readings: {pujl: kancaku}}]
+      reverse: "ꦭꦮꦁꦔꦺ\u200bꦛꦶꦤꦸꦛꦸꦏ꧀\u200bꦏꦤ꧀ꦕꦏꦸ꧉"
+    jv-Latn/pujl:
+      text: Lawangé thinuthuk kancaku.
+      tokens: [{surface: Lawangé, lexemes: [{lexeme: lawang, base: true}, {lexeme: e}]}, {surface: thinuthuk, lexemes: [{lexeme: in}, {lexeme: nuthuk, base: true}]}, {surface: kancaku, lexemes: [{lexeme: kanca,
+              surface: kanca, base: true}, {lexeme: ku, surface: ku}]}]
+      reverse: Lawangé thinuthuk kancaku.
+  translations:
+    en: (The door was knocked on by my friend|My friend knocked on the door).
+  provenance: {author: 'llm:claude@jv-gates-30', status: draft}
 stories:
 - id: jv.story.cv13
   node: jv.cv13.story

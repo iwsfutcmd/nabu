@@ -9,7 +9,7 @@ nodes:
 - {id: fa.shop.want, kind: lesson, introduces: ['lexeme:khastan', 'lexeme:che', 'lexeme:pirahan', 'lexeme:kafsh', 'lexeme:lebas', 'lexeme:kif']}
 - {id: fa.shop.bazaar, kind: lesson, introduces: ['lexeme:bazar', 'lexeme:kharidan', 'lexeme:maghaze', 'rule:subjunctive']}
 - {id: fa.shop.colours, kind: lesson, introduces: ['lexeme:rang', 'lexeme:ghermez', 'lexeme:abi', 'lexeme:sefid', 'lexeme:siyah']}
-- {id: fa.shop.more, kind: lesson, introduces: ['lexeme:shalvar', 'lexeme:sabz', 'lexeme:indef', 'lexeme:digar']}
+- {id: fa.shop.more, kind: lesson, introduces: ['lexeme:shalvar', 'lexeme:sabz', 'lexeme:parvane', 'lexeme:indef', 'lexeme:digar']}
 - {id: fa.shop.see, kind: lesson, introduces: ['lexeme:didan', 'lexeme:tavanestan', 'lexeme:comp']}
 - {id: fa.shop.bargain, kind: lesson, introduces: ['lexeme:dadan', 'lexeme:takhfif']}
 - {id: fa.shop.story, kind: story}
@@ -1762,6 +1762,19 @@ sentences:
     en: (He|She) wants to know.
   provenance:
     author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.shopping.118
+  node: fa.shop.more
+  forms:
+    fa-Arab/standard:
+      text: این پروانه سبز است.
+      tokens: [{surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: پروانه, lexeme: parvane, readings: {persian-transcription: parvāneh}, vocalized: پَروانِه}, {surface: سبز, lexeme: sabz,
+          readings: {persian-transcription: sabz}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+      reverse: این پروانه سبز است
+  translations:
+    en: This (butterfly|moth) is green.
+  provenance:
+    author: llm:claude@fa-second-words-30
     status: draft
 stories:
 - id: fa.story.shirt

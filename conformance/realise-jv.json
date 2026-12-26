@@ -119,6 +119,45 @@
    "note": "u05: t becomes n (rule jv-nasal|t)."
   },
   {
+   "id": "realise/jv/verb/av/nasal-th",
+   "op": "realise-token",
+   "args": {
+    "lang": "jv",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:av"
+     },
+     {
+      "lexeme": "lexeme:nuthuk",
+      "base": true
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "nuthuk",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:jv-nasal",
+       "branch": "t"
+      }
+     ],
+     "allomorphs": [
+      "lexeme:av|form=N"
+     ],
+     "feats": {
+      "Polite": "Infm",
+      "Voice": "Act"
+     },
+     "inflected": true
+    }
+   },
+   "note": "u08: th, one sound, becomes n (rule jv-nasal|t)."
+  },
+  {
    "id": "realise/jv/verb/av/nasal-s",
    "op": "realise-token",
    "args": {
@@ -1112,6 +1151,46 @@
     }
    },
    "note": "u15: -in- after the first consonant (rule jv-infix|c): the literary passive."
+  },
+  {
+   "id": "realise/jv/verb/in/infix-th",
+   "op": "realise-token",
+   "args": {
+    "lang": "jv",
+    "spellings": false,
+    "lexemes": [
+     {
+      "lexeme": "lexeme:in"
+     },
+     {
+      "lexeme": "lexeme:nuthuk",
+      "base": true
+     }
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "value": {
+     "form": "thinuthuk",
+     "status": "given",
+     "steps": [
+      {
+       "rule": "rule:jv-infix",
+       "branch": "h"
+      }
+     ],
+     "allomorphs": [
+      "lexeme:in|else"
+     ],
+     "feats": {
+      "Polite": "Infm",
+      "Voice": "Pass",
+      "Style": "Arch"
+     },
+     "inflected": true
+    }
+   },
+   "note": "u15: -in- after th, one sound (rule jv-infix|h)."
   },
   {
    "id": "realise/jv/verb/in/infix-g",
