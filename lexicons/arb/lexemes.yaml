@@ -18,7 +18,13 @@ lexemes:
     - NOUN
     - ADJ
     - PROPN
-    - VERB
+    or:  # a verb only as its participle
+    - pos:
+      - VERB
+      has:
+        VerbForm: Part
+      needs:
+      - Number
   gloss:
     en: '-a: accusative'
   allomorphs:
@@ -110,7 +116,11 @@ lexemes:
     pos:
     - NOUN
     - ADJ
-    - VERB
+    or:  # a verb only as its participle
+    - pos:
+      - VERB
+      has:
+        VerbForm: Part
   gloss:
     en: 'al-: the'
   notes:
@@ -241,7 +251,13 @@ lexemes:
     pos:
     - NOUN
     - ADJ
-    - VERB
+    or:  # a verb only as its participle
+    - pos:
+      - VERB
+      has:
+        VerbForm: Part
+      needs:
+      - Case
   gloss:
     en: construct state (zero)
   notes:
@@ -283,7 +299,13 @@ lexemes:
     pos:
     - ADJ
     - NOUN
-    - VERB
+    or:  # a verb only as its participle
+    - pos:
+      - VERB
+      has:
+        VerbForm: Part
+      needs:
+      - Gender
   gloss:
     en: '-āni, -ayni: two'
   notes:
@@ -337,7 +359,11 @@ lexemes:
     pos:
     - ADJ
     - NOUN
-    - VERB
+    or:  # a verb only as its participle
+    - pos:
+      - VERB
+      has:
+        VerbForm: Part
   gloss:
     en: '-a(t): feminine'
   notes:
@@ -375,9 +401,14 @@ lexemes:
     pos:
     - ADJ
     - NOUN
-    - VERB
     has:
       Gender: Fem
+    or:  # a verb only as its participle
+    - pos:
+      - VERB
+      has:
+        VerbForm: Part
+        Gender: Fem
   gloss:
     en: '-āt: the sound feminine plural'
   notes:
@@ -405,6 +436,13 @@ lexemes:
     needs:
     - Number
     pos: *id002
+    or:  # a verb only as its participle
+    - pos:
+      - VERB
+      has:
+        VerbForm: Part
+      needs:
+      - Number
   gloss:
     en: '-i: genitive'
   allomorphs:
@@ -491,6 +529,8 @@ lexemes:
     at: after
     pos: &id011
     - VERB
+    lacks:  # no passive imperative
+    - Voice
   requires:
   - Number
   selects: command
@@ -656,6 +696,13 @@ lexemes:
     needs:
     - Case
     pos: *id002
+    or:  # a verb only as its participle
+    - pos:
+      - VERB
+      has:
+        VerbForm: Part
+      needs:
+      - Case
   gloss:
     en: 'indefinite: -n (tanwīn)'
   notes:
@@ -913,7 +960,11 @@ lexemes:
     pos:
     - ADJ
     - NOUN
-    - VERB
+    or:  # a verb only as its participle
+    - pos:
+      - VERB
+      has:
+        VerbForm: Part
   gloss:
     en: masculine (zero)
   allomorphs:
@@ -968,9 +1019,14 @@ lexemes:
     pos:
     - ADJ
     - NOUN
-    - VERB
     has:
       Gender: Masc
+    or:  # a verb only as its participle
+    - pos:
+      - VERB
+      has:
+        VerbForm: Part
+        Gender: Masc
   gloss:
     en: '-ūna, -īna: the sound masculine plural'
   allomorphs:
@@ -1039,6 +1095,13 @@ lexemes:
     needs:
     - Number
     pos: *id002
+    or:  # a verb only as its participle
+    - pos:
+      - VERB
+      has:
+        VerbForm: Part
+      needs:
+      - Number
   gloss:
     en: '-u: nominative'
   allomorphs:
@@ -2098,7 +2161,13 @@ lexemes:
     pos:
     - ADJ
     - NOUN
-    - VERB
+    or:  # a verb only as its participle
+    - pos:
+      - VERB
+      has:
+        VerbForm: Part
+      needs:
+      - Gender
   gloss:
     en: one (zero)
   allomorphs:
