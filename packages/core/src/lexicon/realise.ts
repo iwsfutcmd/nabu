@@ -1390,7 +1390,7 @@ export const allomorphPattern = (lexeme: Lexeme, a: Allomorph): string | undefin
 /**
  * A language's atoms as its rules state them (ADR 0172 §1): each lexeme's allomorphs where it has more than one to
  * choose among (`allomorphAtom`, one atom an ending as it sounds; its `none` ones, gaps no word writes, named apart
- * too), with each atom's allomorphs' conditions as stated (`ranges`: its range is their union) and, for an atom chosen
+ * too; `silent`, those that write nothing), with each atom's allomorphs' conditions as stated (`ranges`: its range is their union) and, for an atom chosen
  * by class, the patterns they stand for (`patterns`, `allomorphPattern`); each realisation exponent with a branch and
  * each rewrite or accent (`rule|branch`, or the rule alone). A stem template's branch, chosen inside a rule, is named
  * only where a realisation takes it.
@@ -1404,6 +1404,7 @@ export const atomInventory = (
     readonly ranges: Readonly<Record<string, readonly string[]>>;
     readonly patterns?: Readonly<Record<string, readonly string[]>>;
     readonly gaps?: readonly string[];
+    readonly silent?: readonly string[];
   }[];
   readonly rules: readonly string[];
 } => {
@@ -1412,6 +1413,9 @@ export const atomInventory = (
     if (all.length <= 1) return [];
     // A `none` allomorph is a gap (the lexeme does not merge there: jv's voices before lunga): no word writes it.
     const gaps = all.filter((a) => a.none === true).map((a) => allomorphAtom(l, a));
+    // One that writes nothing: no word shows whether it was merged (ADR 0172, amended 2026-12-25).
+    const writes = (a: Allomorph): boolean => (a.form ?? "") !== "" || (a.prefix ?? "") !== "" || a.copy === true;
+    const silent = [...new Set(all.filter((a) => a.none !== true && !writes(a)).map((a) => allomorphAtom(l, a)))];
     const ranges: Record<string, string[]> = {};
     const patterns: Record<string, string[]> = {};
     for (const a of all) {
@@ -1420,7 +1424,7 @@ export const atomInventory = (
       const pattern = allomorphPattern(l, a);
       if (pattern !== undefined && !(patterns[atom] ??= []).includes(pattern)) patterns[atom].push(pattern);
     }
-    return [{ lexeme: l.id, atoms: Object.keys(ranges), ranges, ...(Object.keys(patterns).length > 0 ? { patterns } : {}), ...(gaps.length > 0 ? { gaps } : {}) }];
+    return [{ lexeme: l.id, atoms: Object.keys(ranges), ranges, ...(Object.keys(patterns).length > 0 ? { patterns } : {}), ...(gaps.length > 0 ? { gaps } : {}), ...(silent.length > 0 ? { silent } : {}) }];
   });
   const named = (id: string, branch: string | undefined): string => (branch === undefined ? id : `${id}|${branch}`);
   const rules = new Set<string>();

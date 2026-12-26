@@ -5,6 +5,8 @@
   draft, the start of a longer project.
 - Amended 2026-12-22 (below, Proposed: the owner approved both points; how they are built is for review): a letter's
   shapes are one letter, and one word's own quirk asks for no second word (#242).
+- Amended 2026-12-25 (last section, Proposed: the owner approved both points; how they are built is for review): two
+  words may share a quirk, and an ending that writes nothing on words never without it has no gate (#242).
 - Built (§8): step 1 (`nabu atoms`), steps 2 and 3 for chg (`rule:chg-linking-vowel`; every atom on two words of
   each track) and step 4 (atoms traced in core, `Realisation.allomorphs` and `Spelled.atoms`; each sentence's
   `atoms` in the bundles of the courses with gate sentences, chg and jv, format 15); of §2, the fold's `supplied`,
@@ -357,5 +359,21 @@ own says so yet): yes, state in the data that a final letter is a shape of its o
 - The bundle grows by each cell's atoms; preparation time is measured (test:perf) before format 14 lands.
 - Every number here (two hosts, the priors, the planner's weights) is a guess until the simulation and real logs
   say otherwise.
+
+## Amendment of 2026-12-25 (Proposed; issue #242)
+
+The owner's answers to two questions about Hebrew, as relayed by the session that asked them (no comment of the owner's
+own says so yet). The mechanism is the proposal.
+
+- **A quirk may be shared.** Two entries may state the same atom: `rule:hbo-short-tsere|suffix`, the vowel that בֵּן and
+  שֵׁם lose before a suffix (בְּנִי, שְׁמִי), which no other noun of the course has. An atom is a quirk where every word that
+  takes it states it; one word more, and it is a rule as any other, and the report notes it. Like one word's quirk it
+  is set aside with its words until the composer gates open-class lexemes (ADR 0173 §5).
+- **An ending that writes nothing, on words that never stand without it, has no gate.** מַיִם, שָׁמַיִם, פָּנִים and רַחֲמִים have
+  no singular: nothing in them shows the plural that is merged, and there is nothing to choose, so no sentence could
+  ask it. Core names the allomorphs that write nothing (`atomInventory`'s `silent`); a word that never stands without
+  one is one whose every complete form has it, by its own cells (`cells`, a defective paradigm). The ending is asked of
+  the words left: of none, it is no target; of one, it is that word's own (אֱלֹהִים, God or gods); of two or more, it is
+  gated as before. Of the 15 courses' endings only this one changes.
 
 What is left of §8 is [#600](https://github.com/iwsfutcmd/nabu/issues/600).

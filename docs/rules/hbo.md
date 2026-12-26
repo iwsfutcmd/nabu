@@ -577,6 +577,9 @@ those by a free variant). What took the last 32:
   The other verbs keep the nun (שִׁנַּנְתָּם; 21 of them in the Codex; Blau 2010, pp. 242-243; JM § 72). English
   Wiktionary's Hebrew conjugation module (Module:he-verb, read 2026-12-23) divides them the same way: ת + ת and נ + נ for
   every verb, נ + ת by a flag that נתן's entry sets.
+- **בֵּן and שֵׁם lose their vowel before a suffix alone** (`rule:hbo-short-tsere|suffix`): their entries share it as a quirk
+  (the owner, 2026-12-25, #242), so no third noun is asked. מַיִם, שָׁמַיִם, פָּנִים and רַחֲמִים have only a plural (`cells`), and
+  אֱלֹהִים a singular (God) and a plural (gods) of one form: no noun of these has a dual. REVIEW.
 - **יהוה's reading is its own** (the owner, 2026-12-22, #242): its entry's `quirks` names the rewrite
   `rule:hbo-qere|adonay` and the scheme's two readings, so no second word is asked for them. The five final letters are
   the ordinary ones in another shape (the profile's `shapes`): what a letter says is one thing in either.

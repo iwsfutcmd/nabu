@@ -252,22 +252,33 @@ def test_hbo_final_letters_are_their_ordinary_ones_and_the_name_reads_by_itself(
     assert {"lexeme:bakhah", "lexeme:berakhah"} <= set(k.written)
     # A statement of where each shape is written still names the letter it takes.
     assert any(a.endswith(":\u05da") for a in r.atoms["spell"])
+    yhwh = {"lexeme:yhwh"}
     assert r.quirks == {
-        "rule:hbo-assimilation|nun": "lexeme:natan",
-        "rule:hbo-qere|adonay": "lexeme:yhwh",
-        "reading:tiberian|\u05d9\u05d4\u05d5\u05d4=\u02be\u0103\u1e0f\u014dn\u0101y": "lexeme:yhwh",
-        "reading:tiberian|\u05d9\u05d4\u05d5\u05d4=\u02be\u1e0f\u014dn\u0101y": "lexeme:yhwh",
+        "rule:hbo-assimilation|nun": {"lexeme:natan"},
+        "rule:hbo-qere|adonay": yhwh,
+        "reading:tiberian|\u05d9\u05d4\u05d5\u05d4=\u02be\u0103\u1e0f\u014dn\u0101y": yhwh,
+        "reading:tiberian|\u05d9\u05d4\u05d5\u05d4=\u02be\u1e0f\u014dn\u0101y": yhwh,
+        # Two words' (2026-12-25): no other noun loses its vowel so before a suffix.
+        "rule:hbo-short-tsere|suffix": {"lexeme:ben", "lexeme:shem"},
     }
     # Two letters that are the same written once: every verb's, never natan's own.
     once = r.hosts_of("rule", "rule:hbo-ending-once|once")
     assert {"lexeme:mut", "lexeme:karat"} <= once
     needs = measure(r, compiled.lexicon, None)
-    for atom, name in r.quirks.items():
+    for atom, names in r.quirks.items():
         kind = atom.split(":", 1)[0]
-        assert r.status(kind, atom, MAIN) == "quirk"
-        assert r.hosts_of(kind, atom) == {name}
+        assert r.quirk(kind, atom)
+        assert r.status(kind, atom, MAIN) in {"quirk", "ok"}
+        assert r.hosts_of(kind, atom) == names
         for t in needs.tracks:
             assert not any(x.atom == atom for x in t.rules)
+    # The plural that writes nothing: mayim and the like have no other form, so it is asked of
+    # elohim alone (God, or gods), and is that word's own.
+    silent = "lexeme:pl|after.class=plural-only"
+    assert r.hosts_of("allomorph", silent) > {"lexeme:elohim", "lexeme:mayim"}
+    assert r.choosers(silent) == {"lexeme:elohim"}
+    for t in needs.tracks:
+        assert silent in t.own and not any(x.atom == silent for x in t.rules)
     # Where the language or the course has two words for an atom, lessons write one and gates ask
     # the other (ADR 0172): amar and akhal in pause, kaf and yad, ben and shem, har and am,
     # le'emor and le'elohim, mar'eh and miqneh, eved and adamah, hanan and kol.
@@ -294,23 +305,62 @@ def test_hbo_final_letters_are_their_ordinary_ones_and_the_name_reads_by_itself(
 
 
 def test_a_quirk_another_word_takes_is_short_as_any_atom() -> None:
-    """An entry's `quirks` hold only while the word is the atom's one host: with another, it is a
-    rule on two words, asked and counted as one."""
+    """An entry's `quirks` hold only while every host of the atom states it (two words may share
+    one, 2026-12-25): with another, it is a rule, asked and counted as one."""
     from nabu.atoms import Hosts, Report
 
     atom = "reading:zz|x=y"
     h = Hosts()
     h.written["lexeme:a"].add("s.1")
 
-    def of(quirks: dict[str, str]) -> Report:
+    def of(quirks: dict[str, set[str]]) -> Report:
         return Report("zz", [MAIN], {"reading": {atom: {MAIN: h}}}, {}, [], [], quirks=quirks)
 
     assert of({}).status("reading", atom, MAIN) == "one-word"
-    assert of({atom: "lexeme:a"}).status("reading", atom, MAIN) == "quirk"
-    assert of({atom: "lexeme:b"}).status("reading", atom, MAIN) == "one-word"
+    assert of({atom: {"lexeme:a"}}).status("reading", atom, MAIN) == "quirk"
+    assert of({atom: {"lexeme:b"}}).status("reading", atom, MAIN) == "one-word"
     h.askable.add("lexeme:b")
     h.askable.add("lexeme:c")
-    assert of({atom: "lexeme:a"}).status("reading", atom, MAIN) == "sentences"
+    assert of({atom: {"lexeme:a"}}).status("reading", atom, MAIN) == "sentences"
+    assert of({atom: {"lexeme:a", "lexeme:b"}}).status("reading", atom, MAIN) == "sentences"
+    assert of({atom: {"lexeme:a", "lexeme:b", "lexeme:c"}}).status("reading", atom, MAIN) == "quirk"
+
+
+def test_a_silent_ending_on_words_never_without_it_is_no_gate_target() -> None:
+    """2026-12-25 (#242): an ending that writes nothing, on words that never stand without it,
+    shows a learner nothing and leaves nothing to choose: no gate. Where words have a form
+    without it, it is asked of them; and an ending that is heard is asked of any word."""
+    from nabu.atoms import Hosts, Report
+    from nabu.gates import measure
+    from nabu.schema.models import BundleLexicon
+
+    atom = "lexeme:pl|after.class=only"
+    h = Hosts()
+    h.written["lexeme:a"].add("s.1")
+    h.askable |= {"lexeme:a", "lexeme:b", "lexeme:c"}
+    lexicon = BundleLexicon.model_validate({"language": "zz", "lexemes": [], "rules": []})
+
+    def of(silent: set[str], always: set[str]) -> tuple[list[str], list[str]]:
+        r = Report(
+            "zz",
+            [MAIN],
+            {"allomorph": {atom: {MAIN: h}}},
+            {},
+            [],
+            [],
+            {MAIN: {"lexeme:pl"}},
+            bound={"lexeme:pl"},
+            silent=silent,
+            always={x: {"lexeme:pl"} for x in always},
+        )
+        (t,) = measure(r, lexicon, None).tracks
+        return [x.atom for x in t.rules], t.own
+
+    every = {"lexeme:a", "lexeme:b", "lexeme:c"}
+    assert of({atom}, every) == ([], [])
+    assert of({atom}, every - {"lexeme:c"}) == ([], [atom])
+    assert of({atom}, {"lexeme:a"}) == ([atom], [])
+    assert of(set(), every) == ([atom], [])
 
 
 def test_an_atom_no_lesson_writes_is_no_gate_target() -> None:

@@ -108,14 +108,18 @@ class Report:
     open_says: dict[tuple[str, str], set[str]] = field(default_factory=lambda: {})
     #: Scheme → its orthography's `shapes`: letters that are another shape of a letter.
     shapes: dict[str, dict[str, str]] = field(default_factory=lambda: {})
-    #: Atom → the lexeme whose entry states it as its own (`quirks`).
-    quirks: dict[str, str] = field(default_factory=lambda: {})
+    #: Atom → the lexemes whose entries state it as their own (`quirks`).
+    quirks: dict[str, set[str]] = field(default_factory=lambda: {})
     #: Lesson sentence → the (atom, host) pairs its words take: every kind's atoms and the bound
     #: lexemes merged onto a word (ADR 0173: what the bundle ships as a sentence's `atoms`).
     by_item: dict[str, set[tuple[str, str]]] = field(default_factory=lambda: {})
     #: Allomorph atoms that are gaps (`none`: the lexeme does not merge there, jv's voices before
     #: lunga): no word writes one, so none needs words or a gate.
     gaps: set[str] = field(default_factory=lambda: set())
+    #: Allomorph atoms that write nothing (core's `silent`), and host → the bound lexemes every
+    #: complete form of it has (hbo's mayim, which has only a plural): see `silent_own`.
+    silent: set[str] = field(default_factory=lambda: set())
+    always: dict[str, set[str]] = field(default_factory=lambda: {})
     #: Allomorph atoms chosen by the word's class (core's `patterns`): covered per pattern.
     class_chosen: set[str] = field(default_factory=lambda: set())
     #: (track, atom) → the patterns its lesson words took it in; (track, pattern) → the lesson
@@ -158,15 +162,16 @@ class Report:
         return bool(every) and every <= self.closed
 
     def quirk(self, kind: str, atom: str) -> bool:
-        """Whether the atom is one word's own by that word's entry (`quirks`: the reading of
-        hbo's divine name) and no other word takes it: no second word is asked for it, as for
-        closed words' own (`closed_own`)."""
-        lexeme = self.quirks.get(atom)
-        return lexeme is not None and self.hosts_of(kind, atom) == {lexeme}
+        """Whether the atom is its words' own by their entries (`quirks`: the reading of hbo's
+        divine name; the lost vowel of ben and shem, the two nouns that have it) and every word
+        that takes it says so: no other word is asked for it, as for closed words' own
+        (`closed_own`)."""
+        hosts = self.hosts_of(kind, atom)
+        return bool(hosts) and hosts <= self.quirks.get(atom, set())
 
     def status(self, kind: str, atom: str, track: str) -> str:
         """What the track lacks for the atom (`_status`), or, where it would be short, `quirk`
-        for one word's own (`quirk`) and `closed` for closed words' own (`closed_own`): neither
+        for its words' own (`quirk`) and `closed` for closed words' own (`closed_own`): neither
         is short."""
         got = self._status(kind, atom, track)
         if got in SHORT and self.quirk(kind, atom):
@@ -174,6 +179,16 @@ class Report:
         if got in SHORT and self.closed_own(kind, atom):
             return "closed"
         return got
+
+    def choosers(self, atom: str) -> set[str]:
+        """The words of an allomorph atom that ask anything of a learner: for an ending that writes
+        nothing, those that have a form without it. On a word that never stands without it, nothing
+        shows the ending and nothing is chosen (ADR 0172, amended 2026-12-25)."""
+        hosts = self.hosts_of("allomorph", atom)
+        if atom not in self.silent:
+            return hosts
+        bound = atom.split("|", 1)[0]
+        return {h for h in hosts if bound not in self.always.get(h, set())}
 
     def _status(self, kind: str, atom: str, track: str) -> str:
         """What the track lacks for the atom (ADR 0172 §1a: two words a track): `-` not the
@@ -496,6 +511,7 @@ def report(
     forms: dict[str, set[str]] = {}
     #: lexeme → form → the lexemes merged to make it (a track can ask it where it has them all).
     form_needs: dict[str, dict[str, list[str]]] = defaultdict(dict)
+    always: dict[str, set[str]] = {}
     for x, answer in zip(asked, answers, strict=True):
         for r in cast(list[Any], answer):
             result = cast(dict[str, Any], r.get("result") or {})
@@ -506,6 +522,7 @@ def report(
             sides = cast(list[Any], [*(merged.get("before") or []), *(merged.get("after") or [])])
             needs = [str(m) for m in sides]
             forms.setdefault(x, set()).add(str(value["form"]))
+            always[x] = always.get(x, set(needs)) & set(needs)
             form_needs[x].setdefault(str(value["form"]), needs)
             taken = [("allomorph", str(a)) for a in cast(list[Any], value.get("allomorphs") or [])]
             taken += [("rule", step_id(s)) for s in cast(list[Any], value.get("steps") or [])]
@@ -708,7 +725,10 @@ def report(
     plain = sorted(
         {s.where for c in tokens.checks for s in c.spellings} - {p[6:] for p in seen_spell}
     )
-    quirks = {str(q): str(e.id) for e in lang.lexicon.lexemes for q in e.quirks or []}
+    quirks: dict[str, set[str]] = defaultdict(set)
+    for e in lang.lexicon.lexemes:
+        for q in e.quirks or []:
+            quirks[str(q)].add(str(e.id))
     out = Report(
         course,
         tracks,
@@ -726,13 +746,19 @@ def report(
         seen_counts,
         dict(open_says),
         shapes,
-        quirks,
+        dict(quirks),
         by_item,
         gaps={
             str(a)
             for e in cast(list[dict[str, Any]], inventory["allomorphs"])
             for a in cast(list[Any], e.get("gaps") or [])
         },
+        silent={
+            str(a)
+            for e in cast(list[dict[str, Any]], inventory["allomorphs"])
+            for a in cast(list[Any], e.get("silent") or [])
+        },
+        always=always,
         class_chosen={
             str(a)
             for e in cast(list[dict[str, Any]], inventory["allomorphs"])
@@ -741,12 +767,15 @@ def report(
         atom_patterns=dict(atom_patterns),
         pattern_words=dict(pattern_words),
     )
-    # A quirk stated of an atom another word takes too, or none does, is not one: said, not hidden.
-    for atom, lexeme in quirks.items():
+    # A quirk of an atom that a word not stating it takes too, or none does, is not one: said, not
+    # hidden.
+    for atom, stating in quirks.items():
         hosts = {h for kind in out.atoms for h in out.hosts_of(kind, atom)}
-        if any(lexeme in xs for xs in introduced.values()) and hosts != {lexeme}:
-            others = ", ".join(sorted(hosts - {lexeme})[:4]) or "no word"
-            out.notes.append(f"{lexeme} states {atom} as its own, but it is taken by {others}")
+        taught = {x for x in stating if any(x in xs for xs in introduced.values())}
+        if taught and (hosts - stating or not hosts):
+            others = ", ".join(sorted(hosts - stating)[:4]) or "no word"
+            names = ", ".join(sorted(taught))
+            out.notes.append(f"{atom} is stated as their own by {names}, but is taken by {others}")
     return out
 
 

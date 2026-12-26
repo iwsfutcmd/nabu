@@ -27,7 +27,9 @@ Targets, per track, from the atoms report (nabu.atoms):
   its parts, ADR 0170: never a verb, a root in its Form, #616), is those lexemes' own: no new
   host can be found for it, since each is learned whole. So is a rule, allomorph or bound lexeme
   whose every host is closed-class (yue's plural 哋); and an atom one word's entry states as its
-  own (`quirks`: hbo's divine name).
+  own (`quirks`: hbo's divine name), or each of the words that take it (ben and shem).
+- An ending that writes nothing (core's `silent`), on words that never stand without it, is no
+  target: nothing shows it and nothing is chosen (hbo's plural of mayim, which has no singular).
 - **A lexeme's atoms** (ADR 0173 §5): each lexeme the track introduces, zeros left out (never
   asked alone, ADR 0159) and bound lexemes (above); and a base's own allomorphs (chg män's
   meṉ-). Its gate needs no new host, only a sentence never seen. The closed-class ones
@@ -167,6 +169,11 @@ def measure(r: Report, lexicon: BundleLexicon, facets: list[str] | None) -> Need
                     continue
                 if kind == "rule" and (len(every) == 1 or (every and every <= derived)):
                     t.own.append(atom)
+                    continue
+                # An ending that writes nothing, on words that never stand without it, asks nothing
+                # (hbo's plural of mayim and panim, which have no singular): no gate. Where one
+                # word taking it has a form without it (elohim, God or gods), it is that word's.
+                if kind == "allomorph" and every and not (every := r.choosers(atom)):
                     continue
                 # So is a bound lexeme's allomorph that one lexeme alone takes (apc's -ki after
                 # the b of shu biki?, #247: the owner, 2026-12-19, an atom Lebanese writes on one

@@ -8213,7 +8213,7 @@ class Lexeme(BaseModel):
     quirks: Annotated[
         list[Quirk] | None,
         Field(
-            description="What is this word's own though a rule or a scheme states it (ADR 0172, the ruling of 2026-12-22): atoms as `nabu atoms` names them (rule:hbo-qere|adonay, reading:tiberian|יהוה=ʾăḏōnāy: the divine name's reading). No second word is asked for them, by the report or a gate. Holds only while no other word of the course takes the atom: a rule that reaches further is no quirk, and the report says so. The owner's call, word by word.",
+            description="What is this word's own though a rule or a scheme states it (ADR 0172, the ruling of 2026-12-22): atoms as `nabu atoms` names them (rule:hbo-qere|adonay, reading:tiberian|יהוה=ʾăḏōnāy: the divine name's reading). No second word is asked for them, by the report or a gate. Two words may share one, each stating it (hbo's ben and shem). Holds only while every word of the course that takes the atom states it: a rule that reaches further is no quirk, and the report says so. The owner's call, word by word.",
             min_length=1,
         ),
     ] = None
