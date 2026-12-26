@@ -17,6 +17,10 @@ rules doc or generator, even when you only run `nabu` commands from pipeline/.
 - NFC at every boundary. NFKC only through a named orthography-profile step.
 - No toLowerCase()/toUpperCase() on language data without a locale. Prefer the profile's case folding.
 - packages/core is pure: no I/O, no Date.now(), no Math.random(). Inject the clock and a seeded RNG.
+- The grammar engine (realise, merge, phrases, spell, sound and reading projections) is Katantra's (ADR 0191):
+  packages/katantra is a copy, never edited here. Change it in iwsfutcmd/katantra, build, then
+  `python3 packages/katantra/vendor.py update --from <katantra>/dist`. The grammars (lexicons/, profiles/, conformance/)
+  are edited here.
 - Direction comes from the script subtag (our own CLDR-built maximize plus generated script metadata; Intl.Locale#maximize
   only cross-checks, ADR 0017), never from a language name.
 - During IME composition: never submit, never normalize, never reset the input value.

@@ -7,7 +7,7 @@
  * language's label for several values together (grc's aorist: AOR). Undefined
  * where none of these gives one: the lexeme is glossed by its meaning.
  */
-import type { GlossLabels, UdFeatures } from "@nabu/schema";
+import type { GlossLabels, UdFeatures } from "../generated/schema.ts";
 import { err, ok, type Result } from "../result.ts";
 
 /** What of a lexeme its label is worked out from. */

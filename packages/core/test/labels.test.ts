@@ -14,7 +14,7 @@ import { makeTranslateType } from "../src/lesson/templates.ts";
 import { compileAcceptSet, grade, lexiconKey, MISS_LABELS, type GradeOptions } from "../src/match/grade.ts";
 import { compileProfile, type CompiledProfile } from "../src/profile/compile.ts";
 import { compareByReading } from "../src/project/by-reading.ts";
-import { compileReadingProjection } from "../src/project/reading.ts";
+import { compileReadingProjection } from "katantra";
 import { surfaceOf } from "../src/text/index.ts";
 import { loadCourse } from "./learner-fixtures.ts";
 

@@ -50,7 +50,7 @@ export type Check =
 const scriptLang = (file: string): string | undefined => /^packages\/core\/scripts\/([a-z]+)-(?:phrases|vectors|verbs|nominals)\.ts$/u.exec(file)?.[1];
 
 /** Core's code whose behaviour the conformance vectors pin (CLAUDE.md: grading, normalization, rules). */
-const CONFORMANCE_CODE = /^packages\/core\/src\/(?:accept|match|normalize|profile|lexicon|text|grade|projection)\//u;
+const CONFORMANCE_CODE = /^packages\/(?:katantra\/engine|core\/src\/(?:accept|match|normalize|profile|lexicon|text|grade|project))\//u;
 
 /** Pipeline code the compiler runs: a change reaches every course's compile. A floor under `compilerCode`. */
 const COMPILER_CODE = /^pipeline\/src\/nabu\/(?:compiler|forms|paradigms|parity)\b/u;
@@ -62,7 +62,7 @@ const COMPILER_CODE = /^pipeline\/src\/nabu\/(?:compiler|forms|paradigms|parity)
 const LINT_FIXTURE_INPUT = /^(?:lexicons\/[^/]+\/|pipeline\/tests\/fixtures\/(?:clean\.yaml$|make_lint_fixtures\.py$|lints\/)|pipeline\/src\/nabu\/yamlio\.py$)/u;
 
 /** What `pnpm lint` gives ESLint: every package's and app's scripts (the config's own ignores apply on top). */
-const ESLINT_FILE = /^(?:packages|apps)\/[^/]+\/.+\.[cm]?[jt]sx?$/u;
+const ESLINT_FILE = /^(?:packages|apps)\/(?!katantra\/)[^/]+\/.+\.[cm]?[jt]sx?$/u;
 
 /**
  * The checks for these changed paths (repository-relative, `/`-separated), each kind once, in the order they
@@ -114,6 +114,11 @@ export const checksFor = (
       everyCourse = true;
     }
     if (file.startsWith("conformance/") || CONFORMANCE_CODE.test(file)) conformance = true;
+    // The engine: every language's rules, so every course, and arb's, which no course uses.
+    if (file.startsWith("packages/katantra/engine/")) {
+      everyCourse = true;
+      langs.add("arb");
+    }
     const lang = scriptLang(file);
     if (lang !== undefined) langs.add(lang);
     if (file.startsWith("schemas/")) codegen = true;

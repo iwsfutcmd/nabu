@@ -37,7 +37,7 @@ not say where each is written (`spell` does) and changes no grading, card or sho
 ## The sound statement (ADR 0148)
 
 What an orthography writes of the sound, and what it loses, stated as data and read by `@nabu/core`
-(`packages/core/src/project/`; core-cli `sound-*` and `reading-*`; `conformance/projection.json`). Every
+(Katantra, `packages/katantra`; core-cli `sound-*` and `reading-*`; `conformance/projection.json`). Every
 statement is marked REVIEW. Grading reads it (ADR 0148, "What a miss is"; `grade` in
 `packages/core/src/match/grade.ts`): a typed word that says what the expected one says is an orthographic
 miss by a fixed correspondence and an accepted variant (`CORRECT_VARIANT`) by free ones alone; one with

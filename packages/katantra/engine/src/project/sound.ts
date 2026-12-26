@@ -10,9 +10,10 @@
  * written forms that match there with their `when` holding, the longest wins, the earlier
  * correspondence on a tie; where none matches, the letter is itself and says itself.
  */
-import type { OrthographyProfile } from "@nabu/schema";
-import { inForm, type WordForm } from "../match/compare.ts";
+import type { Orthography } from "../generated/schema.ts";
+import { inForm, type WordForm } from "../form.ts";
 import { err, ok, type Result } from "../result.ts";
+import { upperCase } from "../text/case.ts";
 import { graphemes } from "../text/graphemes.ts";
 import { parseExemplarSet } from "../text/unicode-set.ts";
 import { compileRules, holds, spellingUnits, startsWith, type Rule } from "./rules.ts";
@@ -129,7 +130,7 @@ const STRESS = "stress";
  * The writing side of a profile, or undefined where it states no `sound` (the sound question is
  * never asked). An error names a statement that cannot be read.
  */
-export const compileProjection = (profile: OrthographyProfile, fold: (text: string) => string, locale: string | undefined): Result<Projection | undefined, readonly string[]> => {
+export const compileProjection = (profile: Orthography, fold: (text: string) => string, locale: string | undefined): Result<Projection | undefined, readonly string[]> => {
   const sound = profile.sound;
   if (sound === undefined) return ok(undefined);
   if (sound.from === "reading") return ok({ from: "reading", scheme: sound.scheme });
@@ -297,7 +298,7 @@ export const compileProjection = (profile: OrthographyProfile, fold: (text: stri
 
   const upper = (text: string): string => {
     const [first, ...rest] = graphemes(text);
-    return first === undefined ? text : `${locale === undefined ? first : first.toLocaleUpperCase(locale)}${rest.join("")}`;
+    return first === undefined ? text : `${locale === undefined ? first : upperCase(first, locale)}${rest.join("")}`;
   };
 
   const spellingsOf = (word: string, forms: readonly WordForm[] | undefined): readonly string[] => {

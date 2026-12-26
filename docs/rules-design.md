@@ -277,7 +277,7 @@ spellings), on the profile and on an annotation. `bundle.schema.json`: section 5
 
 ## 4. The engine in core
 
-A new pure module, `packages/core/src/lexicon/` (no I/O; the declared language, the lexicon and the profiles
+A new pure module, `packages/core/src/lexicon/` (Katantra's since ADR 0191: `packages/katantra`) (no I/O; the declared language, the lexicon and the profiles
 passed in; no list of a language's letters or endings: sets and exponents are data):
 
 ```ts
@@ -523,7 +523,7 @@ what they were (the compiler strips `spell` from a shipped profile).
 Built beside stage 1 in a second checkout and merged by hand (one `notation`: stage 1's sets L, C, N, V, H
 kept, the rules' own sets added as K, W, IU, P, NUN, T, AYN, BACK, FEMA).
 
-- **The engine** (`packages/core/src/lexicon/realise.ts`, `realise-pattern.ts`): `compileLanguage`, `realise`,
+- **The engine** (`packages/katantra/engine/src/lexicon/realise.ts`, `realise-pattern.ts`): `compileLanguage`, `realise`,
   `realiseToken`, `paradigm`; core-cli `realise`, `realise-token`, `paradigm`; `conformance/realise.json` (84
   vectors: 37 on an invented language, 47 `realise/apc/*`, one per branch the course writes). Order: blocking
   (a whole form ends realisation, a stem continues, a tie errs unless both are free), the first rule whose
@@ -764,7 +764,7 @@ hbo), one mechanism each, unified in the hbo merge; an allomorph's condition may
 series); `LexemeForm.before` (a stem that holds only before a suffix) and a form with no `feats`; accent rules (an
 `accent` rewrite reading the notation's `prosody`: grc; `accent: stress` reading the notation's `stress`, a stress
 computed on the last nucleus unless a mark in the form overrides it or a mark sets a suffix outside it: hbo,
-2026-12-04, packages/core/src/lexicon/stress.ts; `accent: retract` moves it back one syllable: hbo's nesiga and
+2026-12-04, packages/katantra/engine/src/lexicon/stress.ts; `accent: retract` moves it back one syllable: hbo's nesiga and
 pause; `accent: none` takes it off, a proclitic: hbo's word before a maqaf, 2026-12-15), a rewrite counted from the stress (`beforeStress`, 0 the stressed vowel: hbo's reduction and pause) and one that takes a copied letter's vowel off (∅ in `to`), a condition's `notClass`; a rewrite moves the stress
 marks it matched with what it writes (onto the letter that takes the marked vowel where it copies one: 2026-12-15), but keeps one its `to` names where it writes it (hbo's unstressed helping vowel, and the stress of a diphthong the
 construct contracts: תּוֹךְ, where the stress rule then takes the mark off the letter it left); a rule written again after

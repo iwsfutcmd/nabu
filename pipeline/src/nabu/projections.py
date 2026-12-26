@@ -1,6 +1,6 @@
 """What a course's words leave to learn by the profiles' and schemes' statements (ADR 0148).
 
-The statements are read by @nabu/core (packages/core/src/project), and this module only asks it,
+The statements are read by Katantra through core (packages/katantra), and this module only asks it,
 through core-cli, one process for the whole course: never re-implement the reading here. For each
 orthography of the course whose spelling a spelling card can ask (its profile reads a word's sound
 off its spelling, `sound: {from: spelling}`, or knows homophone characters, `match.homophones`),

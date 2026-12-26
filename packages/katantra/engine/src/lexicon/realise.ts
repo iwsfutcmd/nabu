@@ -10,7 +10,7 @@
  * Pure: the declared language and its lexicon are passed in. No list of a language's letters,
  * endings or marks is here: sets, exponents and templates are data.
  */
-import type { Allomorph, Exponent, LanguageDeclaration, Lexeme, LexemeForm, LexicalForm, Lexicon, PartId, RadicalForm, RealisationRule, RuleId, Stem, StemChoice, UdFeatures, VowelForm } from "@nabu/schema";
+import type { Allomorph, Exponent, LanguageDeclaration, Lexeme, LexemeForm, LexicalForm, Lexicon, PartId, RadicalForm, RealisationRule, RuleId, Stem, StemChoice, UdFeatures, VowelForm } from "../generated/schema.ts";
 import { err, ok, type Result } from "../result.ts";
 import { caseFold } from "../text/case.ts";
 import { graphemes } from "../text/graphemes.ts";

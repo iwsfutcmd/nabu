@@ -10,7 +10,7 @@ import type { Join } from "@nabu/schema";
 import { err, ok, type Result } from "../result.ts";
 import type { StepFn } from "../normalize/steps.ts";
 import { graphemes } from "../text/graphemes.ts";
-import { parseExemplarSet } from "../text/unicode-set.ts";
+import { parseExemplarSet } from "katantra/text/unicode-set";
 
 export interface CompiledJoin {
   readonly id: string;

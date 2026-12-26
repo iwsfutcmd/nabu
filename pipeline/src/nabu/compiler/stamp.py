@@ -53,6 +53,7 @@ _SHARED_DIRS = (
 _CORE_DIRS = (
     "packages/schema/src",
     "packages/core/src",
+    "packages/katantra/engine/src",
     "packages/core-cli/src",
     "packages/i18n/src",
     "packages/i18n/messages",
@@ -68,6 +69,7 @@ _SHARED_FILES = (
     "pnpm-lock.yaml",
     "packages/schema/package.json",
     "packages/core/package.json",
+    "packages/katantra/package.json",
     "packages/core-cli/package.json",
     "packages/i18n/package.json",
     "lexicons/gloss-labels.yaml",

@@ -9,13 +9,14 @@ import { compileJoin, type CompiledJoin } from "../match/join.ts";
 import type { OptionalBefore } from "../match/pronounce.ts";
 import { compileNormalizer, literalMap, type StepFn } from "../normalize/steps.ts";
 import { err, ok, type Result } from "../result.ts";
-import { compileProjection, type Projection } from "../project/sound.ts";
+import { compileProjection, type Projection } from "katantra";
+import { orthographyOf } from "./orthography.ts";
 import { readingScheme } from "./schemes.ts";
 import { asciiLowercase } from "../text/ascii.ts";
 import { caseFold } from "../text/case.ts";
 import { graphemes } from "../text/graphemes.ts";
 import { letterSegmenter } from "../text/letters.ts";
-import { parseExemplarSet } from "../text/unicode-set.ts";
+import { parseExemplarSet } from "katantra/text/unicode-set";
 
 export interface ProfileData {
   readonly numberingSystems: Readonly<Record<string, string>>;
@@ -333,7 +334,7 @@ export const compileProfile = (profile: OrthographyProfile, data: ProfileData): 
     };
   }
 
-  const projected = compileProjection(profile, fold, caseLocale);
+  const projected = compileProjection(orthographyOf(profile), fold, caseLocale);
   if (!projected.ok) for (const message of projected.error) errors.push({ code: "bad-correspondence", message });
   if (profile.sound?.from === "reading" && readingScheme(profile.sound.scheme) === undefined) errors.push({ code: "unknown-scheme", scheme: profile.sound.scheme });
   const projection = projected.ok ? projected.value : undefined;

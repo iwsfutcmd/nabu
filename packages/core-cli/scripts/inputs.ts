@@ -25,12 +25,12 @@ const digest = args.includes("--digest");
 const given = args.includes("--entry") ? args[args.indexOf("--entry") + 1] : undefined;
 const entry = given === undefined ? resolve(import.meta.dirname, "../src/main.ts") : resolve(given);
 
-/** Third-party packages and Node's own modules stay imports; the workspace's (@nabu/*) are bundled. */
+/** Third-party packages and Node's own modules stay imports; the workspace's (@nabu/*, katantra) are bundled. */
 const thirdPartyOut: Plugin = {
   name: "third-party-out",
   setup(on) {
     // esbuild runs the filter as a Go regular expression, which has no flags.
-    on.onResolve({ filter: /^[^./]/ }, ({ path }) => (path.startsWith("@nabu/") ? undefined : { path, external: true }));
+    on.onResolve({ filter: /^[^./]/ }, ({ path }) => (/^(?:@nabu|katantra)(?:\/|$)/u.test(path) ? undefined : { path, external: true }));
   },
 };
 

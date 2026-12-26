@@ -5,9 +5,13 @@
  * paths, then silent folds, then noted folds, then typos and IME slips, and
  * only then a substitution.
  */
-import type { FormCondition, Policy } from "@nabu/schema";
+import type { Policy } from "@nabu/schema";
+import { inForm, type WordForm } from "katantra";
 import type { CompiledContrast, CompiledProfile } from "../profile/compile.ts";
 import { graphemes } from "../text/graphemes.ts";
+
+/** A form a token of the course stands in (its base lexeme's part of speech, the values it has there), and whether a condition names it. */
+export { inForm, type WordForm };
 
 export type MatchKind = "exact" | "case" | "fold" | "typo" | "homophone";
 
@@ -269,29 +273,6 @@ const onlyEndings = (word: readonly string[], from: number, contrasts: readonly 
  *   of the course's tokens spelled so; ADR 0084).
  * Compared by pieces of the units' contrast keys (`typo.pieces`: graphemes, or code points).
  */
-/**
- * A form a token of the course stands in: its base lexeme's part of speech, and the feature values
- * it has there (those chosen on the token and its lexeme's own).
- */
-export interface WordForm {
-  readonly pos?: string | undefined;
-  readonly feats: Readonly<Record<string, string>>;
-}
-
-/**
- * Whether a form is one a profile's condition names: of one of its parts of speech (any, where it
- * names none), with one of the values it gives for each feature it names (a value list is any of them),
- * and no value for a feature it `lacks` (hbo's perfect has no Tense; its wayyiqtol, perfective too, has one).
- */
-export const inForm = (form: WordForm, condition: FormCondition): boolean => {
-  if (condition.pos !== undefined && (form.pos === undefined || !(condition.pos as readonly string[]).includes(form.pos))) return false;
-  if ((condition.lacks ?? []).some((name) => form.feats[name] !== undefined)) return false;
-  return Object.entries(condition.feats ?? {}).every(([name, wanted]) => {
-    const has = form.feats[name]?.split(",") ?? [];
-    return wanted.split(",").some((value) => has.includes(value));
-  });
-};
-
 export const contrastOf = (
   profile: CompiledProfile,
   expected: string,

@@ -68,6 +68,13 @@ describe("precheck: the checks a diff can break (#405)", () => {
     expect(kinds(["packages/core/scripts/chg-phrases.ts"])).toEqual(["regen", "conformance", "eslint"]);
   });
 
+  it("a new Katantra reaches every course and every language's rules, and is not linted here (ADR 0191)", () => {
+    const checks = checksFor(["packages/katantra/engine/src/lexicon/realise.ts"], COURSES, TESTS);
+    expect(checks.map((c) => c.kind)).toEqual(["bundles", "courses", "placement", "goldens", "regen", "conformance"]);
+    expect(checks.find((c) => c.kind === "courses")).toMatchObject({ courses: COURSES.map((c) => c.id).sort() });
+    expect(checks.find((c) => c.kind === "regen")).toMatchObject({ langs: [...new Set(["arb", ...COURSES.map((c) => c.lexicon)])].sort() });
+  });
+
   it("runs ESLint on the changed scripts of packages and apps, and on nothing else (#566)", () => {
     const linted = ["apps/web/public/theme.js", "packages/core/src/learner/plan.ts", "packages/ui/.storybook/preview.tsx"];
     const others = ["packages/ui/src/tokens.css", "packages/core/package.json", "eslint.config.js", "docs/prototypes/lzh-qieyun/probe.mjs"];

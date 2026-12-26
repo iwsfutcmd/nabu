@@ -9,7 +9,7 @@
  *
  * Pure. No letter or mark of a language is named here: they are the notation's.
  */
-import type { LexicalStress } from "@nabu/schema";
+import type { LexicalStress } from "../generated/schema.ts";
 import { err, ok, type Result } from "../result.ts";
 import { parseExemplarSet } from "../text/unicode-set.ts";
 import { unitsOf, type Unit } from "./realise-pattern.ts";
