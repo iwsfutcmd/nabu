@@ -146,7 +146,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Abuela, ¿tú te sientes mal? ¿Qué te duele?
-      tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: tú, lexeme: tú}, {surface: te, lexeme: te}, {surface: sientes, lexemes: [{lexeme: sentirse, base: true}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: mal, lexeme: mal}, {surface: Qué, lexeme: qué}, {surface: te, lexeme: te}, {surface: duele, lexemes: [{lexeme: doler, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
+      tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: tú, lexeme: tú}, {surface: te, lexeme: te, n: 3, head: 4, rel: 'expl:pv'}, {surface: sientes, lexemes: [{lexeme: sentirse, base: true, n: 4}, {lexeme: pres}, {lexeme: 2sg}]}, {surface: mal, lexeme: mal}, {surface: Qué, lexeme: qué}, {surface: te, lexeme: te}, {surface: duele, lexemes: [{lexeme: doler, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
       reverse: (Abuela|Mi abuela) (tú te sientes mal|te sientes mal [tú]) (qué te duele|dónde te duele)
   translations:
     en: (Grandma|Abuela|Grandmother|Granny), (are you feeling|do you feel) (sick|unwell|bad|ill)? (What hurts|Where does it hurt)?

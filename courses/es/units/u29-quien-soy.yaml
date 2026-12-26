@@ -89,7 +89,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Abuela dijo que yo era más americano que cubano.
-      tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: dijo, lexemes: [{lexeme: decir, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: que, lexeme: que}, {surface: yo, lexeme: yo}, {surface: era, lexemes: [{lexeme: ser, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: más, lexeme: más}, {surface: americano, lexemes: [{lexeme: americano, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: que, lexeme: que.than}, {surface: cubano, lexemes: [{lexeme: cubano, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: dijo, lexemes: [{lexeme: decir, base: true}, {lexeme: pret}, {lexeme: 3sg}]}, {surface: que, lexeme: que}, {surface: yo, lexeme: yo}, {surface: era, lexemes: [{lexeme: ser, base: true, n: 5}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: más, lexeme: más}, {surface: americano, lexemes: [{lexeme: americano, base: true, n: 7, head: 5, rel: xcomp}, {lexeme: masc}, {lexeme: sg}]}, {surface: que, lexeme: que.than}, {surface: cubano, lexemes: [{lexeme: cubano, base: true, n: 9, head: 5, rel: xcomp}, {lexeme: masc}, {lexeme: sg}]}]
       reverse: |-
         (Abuela|La abuela|Mi abuela) dijo que [yo] era más americano que cubano
         Abuela dijo que yo soy más americano que cubano
@@ -113,7 +113,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: De niña, yo siempre le contestaba a abuela en inglés.
-      tokens: [{surface: De, lexeme: de, n: 1, head: 2, rel: case}, {surface: niña, lexemes: [{lexeme: niño, base: true, n: 2}, {lexeme: fem}, {lexeme: sg}]}, {surface: yo, lexeme: yo}, {surface: siempre, lexeme: siempre}, {surface: le, lexeme: le}, {surface: contestaba, lexemes: [{lexeme: contestar, base: true}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: a, lexeme: a, n: 7, head: 8, rel: case}, {surface: abuela, lexemes: [{lexeme: abuela, base: true, n: 8}, {lexeme: sg}]}, {surface: en, lexeme: en, n: 9, head: 10, rel: case}, {surface: inglés, lexemes: [{lexeme: inglés, base: true, n: 10}, {lexeme: sg}]}]
+      tokens: [{surface: De, lexeme: de, n: 1, head: 2, rel: case}, {surface: niña, lexemes: [{lexeme: niño, base: true, n: 2, head: 6, rel: advcl}, {lexeme: fem}, {lexeme: sg}]}, {surface: yo, lexeme: yo}, {surface: siempre, lexeme: siempre}, {surface: le, lexeme: le}, {surface: contestaba, lexemes: [{lexeme: contestar, base: true, n: 6}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: a, lexeme: a, n: 7, head: 8, rel: case}, {surface: abuela, lexemes: [{lexeme: abuela, base: true, n: 8}, {lexeme: sg}]}, {surface: en, lexeme: en, n: 9, head: 10, rel: case}, {surface: inglés, lexemes: [{lexeme: inglés, base: true, n: 10}, {lexeme: sg}]}]
       reverse: (De niña|Cuando era niña) [yo] siempre le contestaba a (abuela|la abuela|mi abuela) en inglés
   translations:
     en: |-
