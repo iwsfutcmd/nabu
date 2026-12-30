@@ -187,6 +187,11 @@ type ReportStatus = Annotated[
 type Note = Annotated[str, Field(max_length=500)]
 
 
+type RenamedAdditionalProperty = Annotated[
+    str, Field(pattern="^(lexeme|rule|spell|reading):[^|]+\\|.+$")
+]
+
+
 class Recast(BaseModel):
     """
     The designed voice first read `text` (seed `seed` above); the reference is that reading cloned, transcript and all, saying the reference's own text with this seed (VoxCPM2, ADR 0094): a designed voice moved to another register.
@@ -7984,6 +7989,16 @@ class AliasTable(BaseModel):
         dict[LexemeId, Moved] | None,
         Field(
             description="Lexemes the course has cut otherwise since events of the present shape were logged (ADR 0167): what each became. Read each time a log is folded for a learner (core `asCutNow`), which rewrites nothing. A lexeme that is still in use is listed too where some sentences have another in its place (es 3sg, in compró now part of pret.3sg)."
+        ),
+    ] = None
+    renamed: Annotated[
+        dict[
+            Annotated[str, StringConstraints(pattern=r"^(lexeme|rule|spell|reading):[^|]+\|.+$")],
+            RenamedAdditionalProperty,
+        ]
+        | None,
+        Field(
+            description="Atoms with another name since events were logged, nothing else about them having changed: an ending is named by its form, and hbo's forms write no final letter now (lexeme:sfx-2ms|form=...). Old name to new. Read as `moved` is."
         ),
     ] = None
 

@@ -15,6 +15,7 @@
  *   where it has only one, else nothing: it never says more than the log can vouch for.
  * - A placement's seeds are what the table says (`seeds`), else as where no sentence is known.
  * - Two credits that are one part now are one: wrong if either was, else right if either was.
+ * - An atom only named otherwise now (`renamed`: a gate's target is one) is read by its new name first.
  * - What a part says of its lexeme after a bar (a stem, a class) moves only with a lexeme that has one successor.
  */
 import type { ExerciseRef, LearnerEvent, Moved, PartCredit, PartId } from "@nabu/schema";
@@ -64,8 +65,52 @@ const credits = (parts: readonly PartCredit[], to: (part: PartId) => readonly Pa
 
 /** The log with each part named as `course` cuts it now; the same log where the course has moved nothing. */
 export const asCutNow = (events: readonly LearnerEvent[], course: CourseView): readonly LearnerEvent[] => {
-  const table = course.moved;
-  if (table === undefined) return events;
+  const renamed = course.renamed === undefined ? events : asNamedNow(events, course.renamed);
+  return course.moved === undefined ? renamed : asMoved(renamed, course, course.moved);
+};
+
+/** The log with each atom by its name now, wherever an event names one: a gate's targets and the parts it credits. */
+const asNamedNow = (events: readonly LearnerEvent[], names: Readonly<Record<string, string>>): readonly LearnerEvent[] => {
+  const to = <T extends string>(id: T): T => (Object.hasOwn(names, id) ? (names[id] as T) : id);
+  const refOf = (ex: ExerciseRef): ExerciseRef => ({
+    ...ex,
+    parts: ex.parts.map(to),
+    ...(ex.gate !== undefined && { gate: { ...ex.gate, target: to(ex.gate.target), ...(ex.gate.also !== undefined && { also: ex.gate.also.map(to) }) } }),
+  });
+  return events.map((e): LearnerEvent => {
+    switch (e.type) {
+      case "exercise_presented":
+      case "exercise_skipped":
+      case "answer_reported":
+        return { ...e, exercise: refOf(e.exercise) };
+      case "answer_submitted": {
+        const { gate } = e.outcome;
+        return {
+          ...e,
+          exercise: refOf(e.exercise),
+          outcome: {
+            ...e.outcome,
+            parts: e.outcome.parts.map((c) => ({ ...c, part: to(c.part) })),
+            ...(gate !== undefined && {
+              gate: {
+                ...gate,
+                others: gate.others.map(to),
+                ...(gate.alsoUnwritten !== undefined && { alsoUnwritten: gate.alsoUnwritten.map(to) }),
+                ...(gate.alsoMissed !== undefined && { alsoMissed: gate.alsoMissed.map(to) }),
+              },
+            }),
+          },
+        };
+      }
+      case "outcome_revised":
+        return { ...e, outcome: { ...e.outcome, parts: e.outcome.parts.map((c) => ({ ...c, part: to(c.part) })) } };
+      default:
+        return e;
+    }
+  });
+};
+
+const asMoved = (events: readonly LearnerEvent[], course: CourseView, table: NonNullable<CourseView["moved"]>): readonly LearnerEvent[] => {
   const { items, lexemes } = indexOf(course);
   const movedOf = (part: PartId): Moved | undefined => table[baseOf(part)];
   const elsewhere = (part: PartId, moved: Moved): readonly PartId[] => {

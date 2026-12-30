@@ -134,4 +134,15 @@ describe("a log read as the course cuts its words now", () => {
     const log = [answer("s.hable", [["1sg", "right"]])];
     expect(asCutNow(log, plain)).toBe(log);
   });
+
+  it("reads an atom by its name now wherever an event names one", () => {
+    const old = "lexeme:1sg|form=old";
+    const course = { ...COURSE, moved: undefined, renamed: { [old]: "lexeme:1sg|form=new" } } as unknown as CourseView;
+    const gate = { target: old, direction: "production", also: [old, "rule:x|y"] };
+    const e = answer("s.gate", [["1sg|form=old", "wrong"], ["yo", "right"]], { gate } as unknown as Partial<AnswerSubmitted["exercise"]>);
+    const missed = { ...e, outcome: { ...e.outcome, gate: { tested: true, others: [old], alsoUnwritten: [old], alsoMissed: [old] } } } as unknown as AnswerSubmitted;
+    const read = asCutNow([missed], course);
+    expect(JSON.stringify(read)).toBe(JSON.stringify([missed]).replaceAll("form=old", "form=new"));
+    expect(asCutNow(read, course)).toEqual(read);
+  });
 });

@@ -71,6 +71,15 @@ def test_a_table_fits_its_schema_and_names_what_its_course_has(course: str) -> N
     values: set[str] = set() if merges else language.feature_values()
     known = set(language.index) | set(language.rules()) | values | letters
     assert _lost(table, known) == []
+    # An atom renamed is an ending by its form: the new name is one the lexicon has, the old is not.
+    forms = {
+        f"{lexeme.id}|form={allomorph.form}"
+        for lexeme in language.lexicon.lexemes
+        for allomorph in lexeme.allomorphs or []
+    }
+    renamed = cast(dict[str, str], table.get("renamed") or {})
+    assert [new for new in renamed.values() if new not in forms] == []
+    assert [old for old in renamed if old in forms] == []
 
 
 def test_a_target_the_course_lacks_is_caught() -> None:

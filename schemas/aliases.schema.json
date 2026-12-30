@@ -18,6 +18,12 @@
       "type": "object",
       "propertyNames": { "$ref": "common.schema.json#/$defs/LexemeId" },
       "additionalProperties": { "$ref": "#/$defs/Moved" }
+    },
+    "renamed": {
+      "description": "Atoms with another name since events were logged, nothing else about them having changed: an ending is named by its form, and hbo's forms write no final letter now (lexeme:sfx-2ms|form=...). Old name to new. Read as `moved` is.",
+      "type": "object",
+      "propertyNames": { "type": "string", "pattern": "^(lexeme|rule|spell|reading):[^|]+\\|.+$" },
+      "additionalProperties": { "type": "string", "pattern": "^(lexeme|rule|spell|reading):[^|]+\\|.+$" }
     }
   },
   "$defs": {

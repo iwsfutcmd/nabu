@@ -1823,6 +1823,12 @@ export interface AliasTable {
   readonly moved?: {
     readonly [k: string]: Moved;
   };
+  /**
+   * Atoms with another name since events were logged, nothing else about them having changed: an ending is named by its form, and hbo's forms write no final letter now (lexeme:sfx-2ms|form=...). Old name to new. Read as `moved` is.
+   */
+  readonly renamed?: {
+    readonly [k: string]: string;
+  };
 }
 /**
  * One old id. Where the event names its sentence, `byItem` says exactly which parts the id stood for there (tuvo: the lexeme and its stem); elsewhere `part`, never more than the old id can vouch for.

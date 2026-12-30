@@ -19,7 +19,7 @@ from __future__ import annotations
 
 import json
 import unicodedata
-from collections.abc import Iterable, Mapping
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any, cast
@@ -324,7 +324,54 @@ def check(
             entries[index].checks.append(
                 Check(where, str(result["spelling"]), expected, result.get("expected"), allomorph)
             )
+        _at_the_end(lang, entries, asks, cli)
     return Report(entries, problems)
+
+
+def _at_the_end(
+    lang: Language,
+    entries: Sequence[Entry],
+    asks: Sequence[tuple[int, str, int | None, str | None, dict[str, Any]]],
+    cli: CoreCli,
+) -> None:
+    """An ending spelled alone may miss what a word's end writes (hbo's final letters: ך, whose form
+    is כ): each that differs from its stored spelling is spelled again as the end of a word, the
+    first free word of the lexicon, and is what that word gains by it."""
+    from nabu.compiler.text import graphemes
+
+    at_end = {
+        str(x.id) for x in lang.lexicon.lexemes if x.on is not None and str(x.on.at) == "after"
+    }
+    word = next(
+        (x.form for x in lang.lexicon.lexemes if x.on is None and isinstance(x.form, str)), None
+    )
+    if word is None:
+        return
+    places: dict[tuple[int, str, int | None], int] = {}
+    for index, entry in enumerate(entries):
+        for k, c in enumerate(entry.checks):
+            if c.mismatch and c.allomorph is not None and entry.lexeme in at_end:
+                places[(index, c.where, c.allomorph)] = k
+    again = [a for a in asks if (a[0], a[1], a[2]) in places]
+    if not again:
+        return
+    requests = [
+        {**request, "form": form}
+        for _, _, _, _, request in again
+        for form in (word, f"{word}+{request['form']}")
+    ]
+    spelled = [str(r["spelling"]) for r in cli.batch(requests)]
+    for i, (index, where, allomorph, expected, _) in enumerate(again):
+        # The word's own last letter may change too, the ending now after it: what is alike goes.
+        alone, whole = spelled[2 * i], spelled[2 * i + 1]
+        if (
+            expected is not None
+            and whole.endswith(expected)
+            and (len(graphemes(whole)) - len(graphemes(alone)) == len(graphemes(expected)))
+        ):
+            entries[index].checks[places[(index, where, allomorph)]] = Check(
+                where, expected, expected, "spelling", allomorph
+            )
 
 
 def format_report(report: Report) -> list[str]:
