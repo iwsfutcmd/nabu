@@ -32,4 +32,7 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is pac
   the bare imperative `2sg.imp`, the infinitive `inf`; نیست is neg + budan (its listed form covers neg), هست budan +
   `long`; داشتن stores `Aspect: Imp` (no mi- or be-: Yousef p. 210). The ezafe, the possessives and the object clitics
   are clitics with a part of speech that merge (ADR 0166, below). A new fa verb token lists its tense's zero.
+- شما is two lexemes, said and written alike (katantra#10): `shoma`, to several people, and `shoma.formal`, to one person politely.
+  A token names the one its line's `persons` tag says (`addressee: pl`, or `address: polite`); a new line with شما needs that
+  tag. The main track meets the polite one in intro and the plural in u03. The generator's specs still say `shoma` for both.
 - پروانه (#30) stands beside شلوار as the second word whose و says v after a consonant.

@@ -6,7 +6,7 @@ title:
   en: Numbers, age and money
 cefr: A1
 nodes:
-- {id: fa.numbers.have, kind: lesson, introduces: ['lexeme:yek', 'lexeme:dashtan', 'lexeme:3sg', 'lexeme:do']}
+- {id: fa.numbers.have, kind: lesson, introduces: ['lexeme:yek', 'lexeme:dashtan', 'lexeme:3sg', 'lexeme:do', 'lexeme:shoma']}
 - {id: fa.numbers.count, kind: lesson, introduces: ['lexeme:se', 'lexeme:chahar', 'lexeme:panj', 'lexeme:shesh', 'lexeme:haft', 'lexeme:daftar']}
 - {id: fa.numbers.none, kind: lesson, introduces: ['lexeme:hasht', 'lexeme:dah', 'lexeme:neg', 'lexeme:khodkar']}
 - {id: fa.numbers.age, kind: lesson, introduces: ['lexeme:bist', 'lexeme:sal', 'lexeme:chand', 'lexeme:si', 'lexeme:panjah']}
@@ -265,7 +265,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: شما چند سال دارید؟
-      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: چند, lexeme: chand, readings: {persian-transcription: čand}}, {surface: سال, lexeme: sal, readings: {persian-transcription: sāl}}, {surface: دارید, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: dā́rid}}]
+      tokens: [{surface: شما, lexeme: shoma.formal, readings: {persian-transcription: šomā}}, {surface: چند, lexeme: chand, readings: {persian-transcription: čand}}, {surface: سال, lexeme: sal, readings: {persian-transcription: sāl}}, {surface: دارید, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: dā́rid}}]
       reverse: |-
         [شما] چند سال دارید
         (چند سالتان است|چند سالته)
@@ -776,6 +776,44 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
+- id: s.numbers.58
+  node: fa.numbers.none
+  gate: true
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    fa-Arab/standard:
+      text: شما یک خودکار دارید.
+      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: یک, lexeme: yek, readings: {persian-transcription: yek}}, {surface: خودکار, lexeme: khodkar, readings: {
+            persian-transcription: xodkār}}, {surface: دارید, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: dā́rid}}]
+      reverse: |-
+        شما یک خودکار دارید
+        یک خودکار دارید
+  translations:
+    en: (You have|You've got) a pen.
+  provenance:
+    author: llm:claude@fa-two-shoma
+    status: draft
+- id: s.numbers.59
+  node: fa.numbers.count
+  gate: true
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    fa-Arab/standard:
+      text: شما پنج کتاب دارید.
+      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: پنج, lexeme: panj, readings: {persian-transcription: panj}}, {surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}},
+        {surface: دارید, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: dā́rid}}]
+      reverse: |-
+        شما پنج کتاب دارید
+        پنج کتاب دارید
+  translations:
+    en: (You have|You've got) five books.
+  provenance:
+    author: llm:claude@fa-two-shoma
+    status: draft
 stories:
 - id: fa.story.notebook
   node: fa.numbers.story
@@ -805,7 +843,7 @@ stories:
       forms:
         fa-Arab/standard:
           text: سلام خانم! حالِ شما چطور است؟
-          tokens: [{surface: سلام, lexeme: salam, readings: {persian-transcription: salām}}, {surface: خانم, lexeme: khanom, readings: {persian-transcription: xānom}}, {surface: حالِ, lexemes: [{lexeme: hal, surface: حالِ, base: true}, {lexeme: ezafe, surface: ""}], readings: {persian-transcription: hāl-e}}, {surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: چطور, lexeme: chetor, readings: {persian-transcription: četor}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
+          tokens: [{surface: سلام, lexeme: salam, readings: {persian-transcription: salām}}, {surface: خانم, lexeme: khanom, readings: {persian-transcription: xānom}}, {surface: حالِ, lexemes: [{lexeme: hal, surface: حالِ, base: true}, {lexeme: ezafe, surface: ""}], readings: {persian-transcription: hāl-e}}, {surface: شما, lexeme: shoma.formal, readings: {persian-transcription: šomā}}, {surface: چطور, lexeme: chetor, readings: {persian-transcription: četor}}, {surface: است, lexemes: [{lexeme: budan, base: true}, {lexeme: pres}, {lexeme: 3sg.zero}], readings: {persian-transcription: ast}}]
       translations:
         en: Hello, madam! How are you?
   - line:
@@ -813,7 +851,7 @@ stories:
       forms:
         fa-Arab/standard:
           text: ممنون، خوب هستم. شما دفتر دارید؟
-          tokens: [{surface: ممنون, lexeme: mamnun, readings: {persian-transcription: mamnun}}, {surface: خوب, lexeme: khub, readings: {persian-transcription: xub}}, {surface: هستم, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: hástam}}, {surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: دفتر, lexeme: daftar, readings: {persian-transcription: daftar}}, {surface: دارید, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: dā́rid}}]
+          tokens: [{surface: ممنون, lexeme: mamnun, readings: {persian-transcription: mamnun}}, {surface: خوب, lexeme: khub, readings: {persian-transcription: xub}}, {surface: هستم, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: hástam}}, {surface: شما, lexeme: shoma.formal, readings: {persian-transcription: šomā}}, {surface: دفتر, lexeme: daftar, readings: {persian-transcription: daftar}}, {surface: دارید, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: dā́rid}}]
       translations:
         en: Fine, thank you. Do you have notebooks?
   - line:

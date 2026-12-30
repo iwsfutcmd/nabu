@@ -83,7 +83,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: شما قهوه دارید؟
-      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: قهوه, lexeme: ghahve, readings: {persian-transcription: qahve}}, {surface: دارید, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: dā́rid}}]
+      tokens: [{surface: شما, lexeme: shoma.formal, readings: {persian-transcription: šomā}}, {surface: قهوه, lexeme: ghahve, readings: {persian-transcription: qahve}}, {surface: دارید, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: dā́rid}}]
       reverse: |-
         [شما] قهوه دارید
         آیا شما قهوه دارید
@@ -153,7 +153,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: شما چای دوست دارید یا قهوه؟
-      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: چای, lexeme: chay, readings: {persian-transcription: čāy}}, {surface: دوست, lexeme: doost-dashtan, readings: {persian-transcription: dust}}, {surface: دارید, lexemes: [{lexeme: doost-dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: dā́rid}}, {surface: یا, lexeme: ya, readings: {persian-transcription: yā}}, {surface: قهوه, lexeme: ghahve, readings: {persian-transcription: qahve}}]
+      tokens: [{surface: شما, lexeme: shoma.formal, readings: {persian-transcription: šomā}}, {surface: چای, lexeme: chay, readings: {persian-transcription: čāy}}, {surface: دوست, lexeme: doost-dashtan, readings: {persian-transcription: dust}}, {surface: دارید, lexemes: [{lexeme: doost-dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: dā́rid}}, {surface: یا, lexeme: ya, readings: {persian-transcription: yā}}, {surface: قهوه, lexeme: ghahve, readings: {persian-transcription: qahve}}]
       reverse: |-
         [شما] چای دوست دارید یا قهوه
         [شما] چای یا قهوه دوست دارید
@@ -227,7 +227,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: شما ماست دارید؟
-      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: ماست, lexeme: mast, readings: {persian-transcription: māst}}, {surface: دارید, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: dā́rid}}]
+      tokens: [{surface: شما, lexeme: shoma.formal, readings: {persian-transcription: šomā}}, {surface: ماست, lexeme: mast, readings: {persian-transcription: māst}}, {surface: دارید, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: dā́rid}}]
       reverse: |-
         [شما] ماست دارید
         آیا شما ماست دارید
@@ -287,7 +287,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: شما مرغ دارید؟
-      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: مرغ, lexeme: morgh, readings: {persian-transcription: morġ}}, {surface: دارید, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: dā́rid}}]
+      tokens: [{surface: شما, lexeme: shoma.formal, readings: {persian-transcription: šomā}}, {surface: مرغ, lexeme: morgh, readings: {persian-transcription: morġ}}, {surface: دارید, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: dā́rid}}]
       reverse: |-
         [شما] مرغ دارید
         آیا شما مرغ دارید
@@ -343,7 +343,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: شما میوه دوست دارید؟
-      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: میوه, lexeme: mive, readings: {persian-transcription: mive}}, {surface: دوست, lexeme: doost-dashtan, readings: {persian-transcription: dust}}, {surface: دارید, lexemes: [{lexeme: doost-dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: dā́rid}}]
+      tokens: [{surface: شما, lexeme: shoma.formal, readings: {persian-transcription: šomā}}, {surface: میوه, lexeme: mive, readings: {persian-transcription: mive}}, {surface: دوست, lexeme: doost-dashtan, readings: {persian-transcription: dust}}, {surface: دارید, lexemes: [{lexeme: doost-dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: dā́rid}}]
       reverse: "[شما] میوه [را] دوست دارید\nآیا شما میوه دوست دارید\nاز میوه خوشتان می\u200cآید"
   translations:
     en: Do you (like|love) fruit?
@@ -512,6 +512,25 @@ sentences:
     en: Tea or water?
   provenance:
     author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.food.42
+  node: fa.food.iranian
+  gate: true
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    fa-Arab/standard:
+      text: شما ایرانی هستید.
+      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: ایرانی, lexeme: irani, readings: {persian-transcription: irāni}}, {surface: هستید, lexemes: [{lexeme: budan,
+              surface: هست, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: hástid}}]
+      reverse: |-
+        شما ایرانی هستید
+        ایرانی هستید
+  translations:
+    en: (You are|You're) Iranian.
+  provenance:
+    author: llm:claude@fa-two-shoma
     status: draft
 stories:
 - id: fa.story.tea
