@@ -708,8 +708,10 @@ Home in debug mode, and its notes are languages/arb/notes/rules.md.
   `sound: {from: reading}`). Every statement is REVIEW.
 - Core runs them (`project`, `readingProjection`; core-cli `sound-*`, `reading-*`). `nabu projections ../courses/<id>`
   lists what the relation cannot account for (`projection.unaccounted`; tests/test_courses.py `EXPECTED_WARNINGS`).
-- A grade carries `labels` (worst first: lexical, grammatical, regularised, scope, order, phonemic, orthographic, slip)
+- A grade carries `labels` (worst first: lexical, grammatical, regularised, rule, scope, order, phonemic, orthographic, slip)
   and `correspondences`, per alignment pair too. Slips are decided by lexeme and form, never by string.
+- A word with one of its rules left out (`skipped` in the lexicon bundle, nabu/compiler/skipped.py; the engine's `rivals`) is an error of
+  that rule (`rule`), never a slip, taught or not (ADR 0198). Never list such forms by hand: state the rule.
 - Verdicts are views of labels: slip alone is `CORRECT_WITH_TYPO`; `PARTIAL` only homophone characters; `WRONG_WORD` a
   miss a slip, sound or marks explain (never the judge's); the rest `WRONG`.
 - Feedback lists every label, worst first, with its words (`feedback.label.<label>`); "That's a different word." only
