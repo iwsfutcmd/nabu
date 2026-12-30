@@ -2010,6 +2010,14 @@
       "message": "That would be the regular form; this word has its own: {$expected}, not {$answer}.",
       "description": "Feedback, in place of feedback.label.regularised when the words are known (ADR 0148, issue #5): the learner built the word by the regular rule, but it has an irregular form of its own (like 'goed' for 'went'). {$expected} is the word's own form, which the right answer has, {$answer} the regular form the learner typed in its place; both are shown in the language being learned."
     },
+    "feedback.label.rule": {
+      "message": "The right word, but one of its rules was left out.",
+      "description": "Feedback, under the headline (ADR 0198): the learner wrote the right word but did not apply a rule the language or its spelling has there (Hebrew's final letters, Uzbek's y between two vowels), so it is an error and not a typing slip."
+    },
+    "feedback.label.rule-pair": {
+      "message": "The right word, but one of its rules was left out: {$expected}, not {$answer}.",
+      "description": "Feedback, in place of feedback.label.rule when the words are known (ADR 0198): the right word with a rule of the language or its spelling not applied (Hebrew's final letters). {$expected} is the word the right answer has, {$answer} what the learner typed in its place; both are shown in the language being learned."
+    },
     "feedback.label.scope": {
       "message": "Right meaning, another way of speaking.",
       "description": "Feedback, under the headline (ADR 0148): the answer means the right thing but in another register or variety than the prompt asks for (a formal word for an informal one)."

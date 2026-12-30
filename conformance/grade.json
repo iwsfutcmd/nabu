@@ -9798,6 +9798,181 @@
         ]
       },
       "note": "The answer's lexeme built by the regular rule in another cell than the answer's (the participle hacido for the command haz): another form, and regularised."
+    },
+    {
+      "id": "grade/rule/final-letter",
+      "op": "grade",
+      "args": {
+        "profile": "hbo-Hebr/tiberian",
+        "accept": "אדם טוב",
+        "answer": "אדמ טוב",
+        "skipped": {
+          "אדם": {
+            "אדמ": "spell:hbo-Hebr/tiberian|find=[כמנפצ];before=$:מ"
+          }
+        }
+      },
+      "expected": {
+        "verdict": "WRONG_WORD",
+        "labels": [
+          "rule"
+        ],
+        "alignment": [
+          {
+            "op": "substitute",
+            "expected": "אדם",
+            "actual": "אדמ",
+            "rule": "spell:hbo-Hebr/tiberian|find=[כמנפצ];before=$:מ",
+            "labels": [
+              "rule"
+            ]
+          },
+          {
+            "op": "match"
+          }
+        ]
+      },
+      "note": "ADR 0198: a word written without a rule it takes is an error of that rule, though one letter is inside the typo budget."
+    },
+    {
+      "id": "grade/rule/typo-elsewhere",
+      "op": "grade",
+      "args": {
+        "profile": "hbo-Hebr/tiberian",
+        "accept": "ירושלים",
+        "answer": "ירושלימ",
+        "skipped": {
+          "אדם": {
+            "אדמ": "spell:hbo-Hebr/tiberian|find=[כמנפצ];before=$:מ"
+          }
+        }
+      },
+      "expected": {
+        "verdict": "CORRECT_WITH_TYPO",
+        "labels": [
+          "slip"
+        ],
+        "alignment": [
+          {
+            "op": "match",
+            "labels": [
+              "slip"
+            ]
+          }
+        ]
+      },
+      "note": "The same slip in a word whose rules nothing lists: the typo budget decides, as before."
+    },
+    {
+      "id": "grade/rule/final-inside",
+      "op": "grade",
+      "args": {
+        "profile": "hbo-Hebr/tiberian",
+        "accept": "המלכים",
+        "answer": "הםלכים",
+        "skipped": {
+          "המלכים": {
+            "המלכימ": "spell:hbo-Hebr/tiberian|find=[כמנפצ];before=$:מ"
+          }
+        }
+      },
+      "expected": {
+        "verdict": "CORRECT_WITH_TYPO",
+        "labels": [
+          "slip"
+        ],
+        "alignment": [
+          {
+            "op": "match",
+            "labels": [
+              "slip"
+            ]
+          }
+        ]
+      },
+      "note": "A final letter inside a word is no rule left out: a typo like any other (the owner, 2026-12-30, #780)."
+    },
+    {
+      "id": "grade/rule/real-word-wins",
+      "op": "grade",
+      "args": {
+        "profile": "uz-Latn/standard",
+        "accept": "kitobim",
+        "answer": "kitobin",
+        "skipped": {
+          "kitobim": {
+            "kitobin": "rule:uz-example"
+          }
+        },
+        "lexicon": [
+          "kitobin",
+          "kitobim"
+        ],
+        "lexemes": {
+          "kitobim": [
+            "lexeme:kitobim"
+          ],
+          "kitobin": [
+            "lexeme:kitobin"
+          ]
+        }
+      },
+      "expected": {
+        "verdict": "WRONG_WORD",
+        "labels": [
+          "lexical",
+          "slip"
+        ],
+        "alignment": [
+          {
+            "op": "match",
+            "labels": [
+              "lexical",
+              "slip"
+            ]
+          }
+        ]
+      },
+      "note": "A form the course writes as another word is that word, whatever rule would give it."
+    },
+    {
+      "id": "grade/rule/sentence-and-typo",
+      "op": "grade",
+      "args": {
+        "profile": "uz-Cyrl/standard",
+        "accept": "Эртага келаман",
+        "answer": "Ертага келамн",
+        "skipped": {
+          "эртага": {
+            "ертага": "spell:uz-Cyrl/standard|find=[eE];at=start:e"
+          }
+        }
+      },
+      "expected": {
+        "verdict": "WRONG_WORD",
+        "labels": [
+          "rule",
+          "slip"
+        ],
+        "alignment": [
+          {
+            "op": "substitute",
+            "expected": "Эртага",
+            "actual": "Ертага",
+            "rule": "spell:uz-Cyrl/standard|find=[eE];at=start:e",
+            "labels": [
+              "rule"
+            ]
+          },
+          {
+            "op": "match",
+            "labels": [
+              "slip"
+            ]
+          }
+        ]
+      },
+      "note": "Beside a slip in another word, both are said, the rule first."
     }
   ]
 }
