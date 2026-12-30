@@ -145,7 +145,8 @@ const commandsOf = (check: Check): readonly (readonly [string, string, readonly 
       return [[`pytest ${check.files.join(" ")}`, "uv", ["run", "--frozen", "pytest", "-q", ...check.files], pipeline]];
     case "vitest": {
       const byPackage = new Map<string, string[]>();
-      for (const file of check.files) {
+      // A deleted test file is a changed path too, and is not run.
+      for (const file of check.files.filter((f) => existsSync(join(ROOT, f)))) {
         const [top, name, ...rest] = file.split("/");
         const dir = `${top ?? ""}/${name ?? ""}`;
         byPackage.set(dir, [...(byPackage.get(dir) ?? []), rest.join("/")]);

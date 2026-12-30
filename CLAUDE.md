@@ -28,7 +28,8 @@ Home in debug mode, and its notes are languages/arb/notes/rules.md.
   there, stacked as here (its CLAUDE.md, "Pull requests"; the owner, 2026-12-29). Then `git add packages/katantra` here names the
   new commit. `pnpm precheck` and CI fail (.github/scripts/katantra-on-main.sh) while it has uncommitted edits or a commit not on
   Katantra's main: a pull request here that needs one there is a draft, linked to it, until that one is merged. In a cloud session `add_repo` iwsfutcmd/katantra to push. Its data
-  is CC BY 4.0. Nabu's own choices never go there: a lexeme's picture is in courses/images/lexemes/<lang>.yaml.
+  is CC BY 4.0. It tests itself, on its own copy of every course's sentences (its `texts/`, CC BY-SA), and never waits for Nabu's tests;
+  once a course has grown, `cd pipeline && uv run nabu texts ../courses/<id>`, then there `npm run texts -- --write`. Nabu's own choices never go there: a lexeme's picture is in courses/images/lexemes/<lang>.yaml.
 - After a pull or a switch of branch: `git submodule update` (or once, `git config submodule.recurse true`). A new worktree or a
   plain clone has an empty packages/katantra until `pnpm i` or `git submodule update --init`.
 - An orthography profile is two files (ADR 0193): languages/<lang>/orthographies/<id>.yaml says what is so (`spell`, sound,
