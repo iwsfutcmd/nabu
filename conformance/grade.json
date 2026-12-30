@@ -9973,6 +9973,77 @@
         ]
       },
       "note": "Beside a slip in another word, both are said, the rule first."
+    },
+    {
+      "id": "grade/rule/no-spaces",
+      "op": "grade",
+      "args": {
+        "profile": "jv-Java/simplified",
+        "accept": "ꦲꦏꦸꦩꦔꦤ꧀ꦱꦼꦒ",
+        "answer": "ꦲꦏꦸꦩꦔꦤꦱꦼꦒ",
+        "lexicon": [
+          "ꦲꦏꦸ",
+          "ꦩꦔꦤ꧀",
+          "ꦱꦼꦒ"
+        ],
+        "skipped": {
+          "ꦩꦔꦤ꧀": {
+            "ꦩꦔꦤ": "spell:jv-Java/simplified|find=[nmkt];before=$:"
+          }
+        }
+      },
+      "expected": {
+        "verdict": "WRONG_WORD",
+        "labels": [
+          "rule"
+        ],
+        "alignment": [
+          {
+            "op": "substitute",
+            "expected": "ꦲꦏꦸꦩꦔꦤ꧀ꦱꦼꦒ",
+            "actual": "ꦲꦏꦸꦩꦔꦤꦱꦼꦒ",
+            "rule": "spell:jv-Java/simplified|find=[nmkt];before=$:",
+            "labels": [
+              "rule"
+            ]
+          }
+        ]
+      },
+      "note": "A script that writes no spaces: the unit is read as the course's words, one of them with its rule left out (the sign that ends a word in a consonant)."
+    },
+    {
+      "id": "grade/rule/no-spaces-typo",
+      "op": "grade",
+      "args": {
+        "profile": "jv-Java/simplified",
+        "accept": "ꦲꦏꦸꦩꦔꦤ꧀ꦱꦼꦒ",
+        "answer": "ꦲꦏꦸꦩꦔꦤ꧀ꦱꦒ",
+        "lexicon": [
+          "ꦲꦏꦸ",
+          "ꦩꦔꦤ꧀",
+          "ꦱꦼꦒ"
+        ],
+        "skipped": {
+          "ꦩꦔꦤ꧀": {
+            "ꦩꦔꦤ": "spell:jv-Java/simplified|find=[nmkt];before=$:"
+          }
+        }
+      },
+      "expected": {
+        "verdict": "CORRECT_WITH_TYPO",
+        "labels": [
+          "slip"
+        ],
+        "alignment": [
+          {
+            "op": "match",
+            "labels": [
+              "slip"
+            ]
+          }
+        ]
+      },
+      "note": "There too, a letter no rule explains is a typo."
     }
   ]
 }

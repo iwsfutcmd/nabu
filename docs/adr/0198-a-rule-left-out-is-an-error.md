@@ -30,6 +30,8 @@ of the user not applying a rule they should have, it's an error, not a typo". An
 3. **The grader reads them before the typo budget.** An answer's word that is one gets the label `rule` and makes the answer
    `WRONG_WORD`; the judge is not asked, since such a form is none of the language's. What the profile's policies accept
    (a missing accent, a free spelling) is still accepted, and a word that is a real word or form of the course is still that word.
+   A script that writes no spaces gives a run of words as one unit; it is read as the course's words, each as it is or with a
+   rule left out (Javanese script: 949 such answers were typos).
 4. **Feedback says so**: "The right word, but one of its rules was left out: אדם, not אדמ." Credit misses the word's spelling, where it has
    one to learn (ADR 0148), if the rule is the orthography's; else its form.
 5. **What no rule explains is a typo as before**: a final letter inside a word, a letter swapped or doubled.
@@ -39,6 +41,7 @@ of the user not applying a rule they should have, it's an error, not a typo". An
 - **Another ending in place of the right one** (a rival that is a choice, not a rule left out) is not listed. A real form is already
   caught; a form that exists nowhere (*mushukga* is a rule, *casaes* a choice) keeps the typo budget.
 - **Words the course does not write** (a composed sentence's, a paradigm's) have no list, so their slips are typos as before.
+- **A run written without spaces with a rule left out in one word and a typo in another** keeps the typo budget.
 - **Teaching and testing the final letters.** They are a rule of the spelling now, but not an atom (ADR 0172): an atom is a place
   where two rules of a statement compete. That is its own change.
 

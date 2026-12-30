@@ -633,6 +633,39 @@ export const grade = (set: CompiledAcceptSet, answer: string, options: GradeOpti
     return typed.some((t) => own.some((e) => e.pos !== undefined && e.pos === t.pos));
   };
 
+  /**
+   * The rule left out where a typed unit is the expected one without it (ADR 0198). A script that writes no
+   * spaces gives several words as one unit: it is then read as the course's words, each written as it is or
+   * with a rule left out, and the first such rule is the one named.
+   */
+  const leftOut = (expected: string, actual: string): string | undefined => {
+    const { skipped, lexicon } = options;
+    if (skipped === undefined || expected === actual) return undefined;
+    const whole = skipped.get(expected)?.get(actual);
+    if (whole !== undefined || lexicon === undefined || lexicon.has(expected)) return whole;
+    const dead = new Set<string>();
+    // The rule by which the rest of the typed unit is the rest of the expected one: "" where they are the same.
+    const from = (e: string, a: string): string | undefined => {
+      if (e === a) return "";
+      const at = `${String(e.length)}|${String(a.length)}`;
+      if (dead.has(at)) return undefined;
+      let head = "";
+      // By code point: it is looked up, never shown, and a word's end may stand inside a cluster (a Javanese
+      // word's pangkon joins its last consonant to the next word's first).
+      for (const c of e) {
+        head += c;
+        if (!lexicon.has(head)) continue;
+        const rest = e.slice(head.length);
+        const after = a.startsWith(head) ? from(rest, a.slice(head.length)) : undefined;
+        if (after !== undefined) return after;
+        for (const [form, rule] of skipped.get(head) ?? []) if (a.startsWith(form) && from(rest, a.slice(form.length)) !== undefined) return rule;
+      }
+      dead.add(at);
+      return undefined;
+    };
+    return from(expected, actual) || undefined;
+  };
+
   // A word the course stands only as a part of speech the joining word never goes before (elbos, I
   // wear, which the detach step makes el bos) is no joining word and word.
   const opens = (join: CompiledJoin, word: string): boolean => {
@@ -764,7 +797,7 @@ export const grade = (set: CompiledAcceptSet, answer: string, options: GradeOpti
     }
 
     // 2. A rule of the word left out: never a typo.
-    const rule = another(r) || r === "same" || (c.kind === "mismatch" && c.rejected === true) ? undefined : options.skipped?.get(keyOf(expected))?.get(keyOf(actual));
+    const rule = another(r) || r === "same" || (c.kind === "mismatch" && c.rejected === true) ? undefined : leftOut(keyOf(expected), keyOf(actual));
     if (rule !== undefined) {
       done(show({ op: "substitute", expected, actual, rule }), { labels: ["rule"], explained: true });
       return;
