@@ -38,9 +38,10 @@ def skipped_rules(
         return {}
     notation = declared.notation.model_dump(mode="json", by_alias=True, exclude_none=True)
 
-    def spell(orth: str, form: str, rivals: bool = False) -> dict[str, Any]:
+    def spell(orth: str, form: str, surface: str | None = None) -> dict[str, Any]:
+        """With `surface`, the forms with a rule left out too, of the spelling the course writes."""
         asked = {"op": "spell", "profile": orth, "notation": notation, "form": form}
-        return {**asked, "rivals": True} if rivals else asked
+        return asked if surface is None else {**asked, "rivals": True, "expected": surface}
 
     # One question a form as its neighbours make it, whatever sentence it stands in.
     words: dict[str, tuple[TokenCheck, dict[str, Any]]] = {}
@@ -79,8 +80,8 @@ def skipped_rules(
             *(str(a["form"]) for a in cast(list[dict[str, Any]], value.get("alternatives") or [])),
             *(str(f) for f in cast(list[Any], value.get("free") or [])),
         ]
-        for k, form in enumerate(dict.fromkeys(own)):
-            asks.append(spell(c.site.orth, form, rivals=k == 0))
+        for form in dict.fromkeys(own):
+            asks.append(spell(c.site.orth, form, c.site.surface))
             of.append((n, None))
         # The rules' own form only: a free variant's rewrites are its own.
         if c.variant is None and str(value.get("form")) == c.form:
@@ -91,12 +92,17 @@ def skipped_rules(
     spellings = _asked(cli, asks)
     own_of: dict[int, set[str]] = defaultdict(set)
     found: dict[int, dict[str, str]] = defaultdict(dict)
+    ruled: set[int] = set()
     for (n, rule), got in zip(of, spellings, strict=True):
         if rule is not None:
             found[n].setdefault(str(got["spelling"]), rule)
             continue
         own_of[n].add(str(got["spelling"]))
         own_of[n].update(str(a["spelling"]) for a in got["alternatives"])
+        # A free form's only where the word is written so.
+        if n in ruled and got["expected"] is None:
+            continue
+        ruled.add(n)
         for rival in cast(list[dict[str, str]], got.get("rivals") or []):
             found[n].setdefault(rival["spelling"], rival["rule"])
     # What the course writes of the same lexemes is never a rule left out.

@@ -386,12 +386,16 @@ const OPS: Readonly<Record<string, (args: Args) => unknown>> = {
    * A lexical form spelled by an orthography's `spell` statement (or its layer's): the spelling and
    * the free spellings, each with its variations; with `expected`, whether that is the spelling, an
    * alternative or neither, compared as the profile keys a word (a layer exactly); with `rivals`,
-   * what it would be with each rule that says where it applies left out.
+   * what it would be with each rule that says where it applies left out: `expected`, where that is an
+   * alternative.
    */
   spell: (a) => {
     const { speller, key } = spellerFor(a);
-    const spelled = spell(speller, text(a, "form"), { rivals: a["rivals"] === true });
+    const form = text(a, "form");
     const expected = optionalText(a, "expected");
+    const first = spell(speller, form, { rivals: a["rivals"] === true });
+    const want = a["rivals"] !== true || expected === undefined || key(first.spelling) === key(expected) ? undefined : first.alternatives.find((x) => key(x.spelling) === key(expected));
+    const spelled = want === undefined ? first : spell(speller, form, { rivals: want.spelling });
     return expected === undefined ? spelled : { ...spelled, expected: spelledAs(spelled, expected, key, a["part"] === true) ?? null };
   },
   /** Whether the scheme's statement relates a reading to a spelling: the sites of one path, or null. */
