@@ -511,6 +511,36 @@ sentences:
   provenance:
     author: llm:claude@hbo-gates-v2
     status: draft
+- id: s.19.42
+  node: hbo.u19.the-valley
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הִרְבִּיץ אֶת־הַצֹּאן׃
+      tokens: [{surface: הִרְבִּיץ, lexemes: [{lexeme: hirbits, base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: hirbîṣ}}, {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}},
+        {surface: הַצֹּאן, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: tson, surface: צֹּאן, base: true}, {lexeme: sg}], readings: {tiberian: haṣṣōʾn}}]
+      reverse: הרביץ את הצאן
+  translations:
+    en: He made the flock lie down.
+  provenance:
+    author: llm:claude@hbo-gates-v14
+    status: draft
+- id: s.19.43
+  node: hbo.u19.the-valley
+  gate: true
+  forms:
+    hbo-Hebr/tiberian:
+      text: הוּא הִרְבִּיץ אֶת־הַצֹּאן׃
+      tokens: [{surface: הוּא, lexeme: hu, readings: {tiberian: hûʾ}}, {surface: הִרְבִּיץ, lexemes: [{lexeme: hirbits, base: true}, {lexeme: qatal}, {lexeme: perf-3ms}], readings: {tiberian: hirbîṣ}},
+        {surface: אֶת, lexeme: et, readings: {tiberian: ʾeṯ-}}, {surface: הַצֹּאן, lexemes: [{lexeme: ha, surface: הַ}, {lexeme: tson, surface: צֹּאן, base: true}, {lexeme: sg}], readings: {tiberian: haṣṣōʾn}}]
+      reverse: |-
+        הוא הרביץ את הצאן
+        הרביץ את הצאן
+  translations:
+    en: He made the flock lie down.
+  provenance:
+    author: llm:claude@hbo-gates-v14
+    status: draft
 stories:
 - id: hbo.story.my-shepherd
   node: hbo.u19.story

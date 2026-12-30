@@ -1164,6 +1164,25 @@ sentences:
   provenance:
     author: llm:claude@apc-gates-v4
     status: draft
+- id: s.trip.401
+  node: apc.trip.you-they
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: بدّي انزل.
+      tokens: [{surface: بدّي, lexemes: [{lexeme: badd, surface: بدّ, base: true}, {lexeme: poss-1sg, surface: ي}]}, {surface: انزل, lexemes: [{lexeme: sub}, {lexeme: impf-1sg, surface: ا}, {lexeme: nezel,
+              surface: نزل, base: true}], vocalized: اِنْزَل}]
+      reverse: بدّي انزل
+    apc-Latn/arabizi:
+      text: baddi enzal.
+      tokens: [{surface: baddi, lexemes: [{lexeme: badd, surface: badd, base: true}, {lexeme: poss-1sg, surface: i}]}, {surface: enzal, lexemes: [{lexeme: sub}, {lexeme: impf-1sg, surface: e}, {lexeme: nezel,
+              surface: nzal, base: true}]}]
+      reverse: baddi enzal
+  translations:
+    en: I want to (go|get) down.
+  provenance:
+    author: llm:claude@apc-gates-spelling-v1
+    status: draft
 stories:
 - id: apc.story.village
   node: apc.trip.story

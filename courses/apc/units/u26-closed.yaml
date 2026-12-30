@@ -518,6 +518,63 @@ sentences:
   provenance:
     author: llm:claude@apc-gates-v4
     status: draft
+- id: s.closed.33
+  node: apc.closed.was
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: بدّي افتح الباب.
+      tokens: [{surface: بدّي, lexemes: [{lexeme: badd, surface: بدّ, base: true}, {lexeme: poss-1sg, surface: ي}]}, {surface: افتح, lexemes: [{lexeme: sub}, {lexeme: impf-1sg, surface: ا}, {lexeme: fata7,
+              surface: فتح, base: true}], vocalized: اِفْتَح}, {surface: الباب, lexemes: [{lexeme: el, surface: ال}, {lexeme: beb, surface: باب, base: true}, {lexeme: sg}]}]
+      reverse: بدّي افتح الباب
+    apc-Latn/arabizi:
+      text: baddi efta7 elbeb.
+      tokens: [{surface: baddi, lexemes: [{lexeme: badd, surface: badd, base: true}, {lexeme: poss-1sg, surface: i}]}, {surface: efta7, lexemes: [{lexeme: sub}, {lexeme: impf-1sg, surface: e}, {lexeme: fata7,
+              surface: fta7, base: true}]}, {surface: elbeb, lexemes: [{lexeme: el, surface: el, base: true}, {lexeme: beb, surface: beb}, {lexeme: sg}]}]
+      reverse: baddi efta7 elbeb
+  translations:
+    en: I want to open the door.
+  provenance:
+    author: llm:claude@apc-gates-spelling-v1
+    status: draft
+- id: s.closed.34
+  node: apc.closed.was
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: الخبز مش مأكول.
+      tokens: [{surface: الخبز, lexemes: [{lexeme: el, surface: ال}, {lexeme: khebz, surface: خبز, base: true}, {lexeme: sg}]}, {surface: مش, lexeme: mish}, {surface: مأكول, lexemes: [{lexeme: akal, base: true},
+            {lexeme: ptcp}, {lexeme: ms}, {lexeme: pass}], vocalized: مَأْكول}]
+      reverse: الخبز مش مأكول
+    apc-Latn/arabizi:
+      text: elkhebz mish ma2kul.
+      tokens: [{surface: elkhebz, lexemes: [{lexeme: el, surface: el, base: true}, {lexeme: khebz, surface: khebz}, {lexeme: sg}]}, {surface: mish, lexeme: mish}, {surface: ma2kul, lexemes: [{lexeme: akal,
+              base: true}, {lexeme: ptcp}, {lexeme: ms}, {lexeme: pass}]}]
+      reverse: elkhebz mish ma2kul
+  translations:
+    en: The bread (hasn't been|isn't) eaten.
+  provenance:
+    author: llm:claude@apc-gates-spelling-v1
+    status: draft
+- id: s.closed.35
+  node: apc.closed.was
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: الجبنة مش مأكولة.
+      tokens: [{surface: الجبنة, lexemes: [{lexeme: el, surface: ال}, {lexeme: jebne, surface: جبنة, base: true}, {lexeme: sg}], vocalized: الجِّبْنِة}, {surface: مش, lexeme: mish}, {surface: مأكولة, lexemes: [
+            {lexeme: akal, surface: مأكول, base: true}, {lexeme: ptcp}, {lexeme: fs, surface: ة}, {lexeme: pass}], vocalized: مَأْكولِة}]
+      reverse: الجبنة مش مأكولة
+    apc-Latn/arabizi:
+      text: eljebne mish ma2kule.
+      tokens: [{surface: eljebne, lexemes: [{lexeme: el, surface: el, base: true}, {lexeme: jebne, surface: jebne}, {lexeme: sg}]}, {surface: mish, lexeme: mish}, {surface: ma2kule, lexemes: [{lexeme: akal,
+              surface: ma2kule, base: true}, {lexeme: fs}, {lexeme: ptcp}, {lexeme: pass}]}]
+      reverse: eljebne mish ma2kule
+  translations:
+    en: The cheese (hasn't been|isn't) eaten.
+  provenance:
+    author: llm:claude@apc-gates-spelling-v1
+    status: draft
 stories:
 - id: apc.story.closed
   node: apc.closed.story

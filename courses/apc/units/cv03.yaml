@@ -889,6 +889,25 @@ sentences:
   provenance:
     author: llm:claude@apc-gates-v4
     status: draft
+- id: s.cv03.356
+  node: apc.cv03.live
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: بدّي افتح الشباك.
+      tokens: [{surface: بدّي, lexemes: [{lexeme: badd, surface: بدّ, base: true}, {lexeme: poss-1sg, surface: ي}]}, {surface: افتح, lexemes: [{lexeme: sub}, {lexeme: impf-1sg, surface: ا}, {lexeme: fata7,
+              surface: فتح, base: true}], vocalized: اِفْتَح}, {surface: الشباك, lexemes: [{lexeme: el, surface: ال}, {lexeme: shebbek, surface: شباك, base: true}, {lexeme: sg}]}]
+      reverse: بدّي افتح الشباك
+    apc-Latn/arabizi:
+      text: baddi efta7 elshebbek.
+      tokens: [{surface: baddi, lexemes: [{lexeme: badd, surface: badd, base: true}, {lexeme: poss-1sg, surface: i}]}, {surface: efta7, lexemes: [{lexeme: sub}, {lexeme: impf-1sg, surface: e}, {lexeme: fata7,
+              surface: fta7, base: true}]}, {surface: elshebbek, lexemes: [{lexeme: el, surface: el, base: true}, {lexeme: shebbek, surface: shebbek}, {lexeme: sg}]}]
+      reverse: baddi efta7 elshebbek
+  translations:
+    en: I want to open the window.
+  provenance:
+    author: llm:claude@apc-gates-spelling-v1
+    status: draft
 stories:
 - id: apc.story.cv03
   node: apc.cv03.story
