@@ -111,8 +111,6 @@ jobs:
         if: steps.checkout.outcome == 'failure'
         uses: actions/checkout@v5
         with: *light
-      - name: packages/katantra is at a commit of Katantra's main (ADR 0195)
-        run: .github/scripts/katantra-on-main.sh
       - uses: actions/setup-node@v5
         with:
           node-version-file: .node-version
@@ -168,6 +166,11 @@ jobs:
         run: pnpm lint
       - name: Typecheck (tsc, pyright)
         run: pnpm typecheck
+      # Last, and whatever came before it: a pull request that waits for one of Katantra's fails here and nowhere else, so
+      # what it does to Nabu is seen before that one is merged.
+      - name: packages/katantra is at a commit of Katantra's main (ADR 0195)
+        if: ${{ !cancelled() }}
+        run: .github/scripts/katantra-on-main.sh
 
   # The course bundles (ADR 0178: built, never committed), for every job that reads them: they
   # download this run's artifact. The build is also the fixture courses' compile check (Phase 2): it

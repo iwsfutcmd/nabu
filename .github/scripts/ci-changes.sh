@@ -83,7 +83,7 @@ needed() {
     END { print n ? "true" : "false" }' <<<"$files"
 }
 
-others='packages/katantra/(docs|numbers|python|spec|tests|tools|transforms|words|\\.github)'
+others='packages/katantra/(docs|engine/test|numbers|python|spec|tests|texts|tools|transforms|words|\\.github)'
 out code "$(needed '^/')"
 # The pipeline reads the course sources, profiles, schemas, lexicons, core through core-cli (with
 # @nabu/i18n), the font manifest and the built bundles: never the apps, the UI (but its fonts), the lint
