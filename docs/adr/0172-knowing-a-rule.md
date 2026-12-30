@@ -7,7 +7,7 @@
   shapes are one letter, and one word's own quirk asks for no second word (#242).
 - Amended 2026-12-25 (below; Accepted, the owner, 2026-12-30, [#552](https://github.com/iwsfutcmd/nabu/issues/552#issuecomment-8234331402)): two
   words may share a quirk, and an ending that writes nothing on words never without it has no gate (#242).
-- Amended 2026-12-30 (last section, Proposed; nothing of it is built): agreement, what a head marks, and order, as rules
+- Amended 2026-12-30 (last section, Proposed, its three questions answered by the owner; nothing of it is built): agreement, what a head marks, and order, as rules
   with a memory of their own (§8's last step, #756).
 - Built (§8): step 1 (`nabu atoms`), steps 2 and 3 for chg (`rule:chg-linking-vowel`; every atom on two words of
   each track) and step 4 (atoms traced in core, `Realisation.allomorphs` and `Spelled.atoms`; each sentence's
@@ -335,8 +335,13 @@ own says so yet): yes, state in the data that a final letter is a shape of its o
   ordinary letter (`{ך: כ, …}`). A reading atom is named by the ordinary letter, so ך said k and כ said k are one atom,
   `reading:tiberian|כ=k`, and a word that shows either is its host. Nothing said it before: a profile's `spell` maps ך
   to כ and back, but says there where each is written, and a `map` may as well trade two letters.
-- **Only the reading side.** `spell`'s atoms keep the shape they take (`…:ך`): each names a rule's place, and where a
-  final form is written is what those atoms are. No two of them differ by shape alone.
+- **Only the reading side.** `spell`'s atoms keep the shape they take (`…:ך`): each names a rule's place. No two of them
+  differ by shape alone.
+- **The writing side is a rule** (the owner, 2026-12-30, [#780](https://github.com/iwsfutcmd/nabu/issues/780)): "Hebrew should be
+  stored without final forms, and they should be generated via rules." So the lexicon writes the ordinary letter everywhere,
+  the spelling makes the final one at a word's end, and a final letter not written there is an error; one inside a word "might be a typo, under
+  normal typo rules". The rule can be taught and tested as §5 has it, once §1's atoms take in a rule that competes with nothing but
+  its own absence. They do not yet: the rule is an atom of the pointed spelling only, which nobody types.
 - **One word's own quirk.** A lexeme's `quirks` lists the atoms that are its own though a rule or a scheme states them:
   יהוה's `rule:hbo-qere|adonay` and its two readings; and נתן's `rule:hbo-assimilation|nun` (its nun goes into the ת of
   its endings, נָתַתִּי), which the owner ruled an irregular verb's on 2026-12-23. It extends what already holds of a rule whose every host is
@@ -475,8 +480,9 @@ What is left of §8 is [#600](https://github.com/iwsfutcmd/nabu/issues/600).
 
 ## Amendment of 2026-12-30 (Proposed; issue #756)
 
-§8's last step: the rules of phrases and of order. Drafted by a session and ruled on by nobody yet; the three questions at
-its end are the owner's. Nothing is built.
+§8's last step: the rules of phrases and of order. Drafted by a session. The owner asked to dig deeper into its three questions
+([#552](https://github.com/iwsfutcmd/nabu/issues/552#issuecomment-8234331402)), and said of the answers worked out then, 2026-12-30:
+"Your answers sound good." This text is rewritten by them (at the end); it waits for the owner's acceptance. Nothing is built.
 
 **What is a rule here, and what is a word's own.** §1's line holds: what the data derives is a rule's, what an entry lists
 is the lexeme's. So
@@ -487,6 +493,7 @@ is the lexeme's. So
 | the verb takes its subject's person | `phrase` role, `marks` | a rule: `phrase:nsubj\|Person` |
 | a subject stands in the nominative | `phrase` role, `as` | a rule: `phrase:nsubj\|as` |
 | sk *s* takes the instrumental, bar *helfn* the dative | the entry's own case or `frame` | the word's: a part of the lexeme, as its gender is |
+| sk *na* takes the accusative of motion, the locative of place | the entry's two cases | which two is the word's; choosing between them by meaning is a rule |
 | the case after the plural and the possessor (uz -lar-im-ga) | `on.outside` | a rule: `order:dat` |
 | the adjective before its noun | the role's `at` | a rule: `phrase:amod\|at` |
 | the verb second (bar), the verb last (uz) | nowhere | not taught as a rule until the merge states it (§4) |
@@ -505,15 +512,36 @@ is the lexeme's. So
 *Hund* after *kloan*. Both words, and the ending itself, may be old: had they to be new too, a miss would not say
 which was missing.
 
-**Two instances establish it, of two different values.** Endings need only two hosts, for each ending is an atom of its own. A
-learner who always writes -a has two new feminine pairs right and knows nothing of agreement. So the second instance
-must take another value than the first: a feminine and a neuter, a *du* and a *sie*. One of the two may be the
-unmarked value, but not both. Each on a later date than the last, as ever.
+**Two instances establish it, of two different values, one of them where the noun does not show its own.** Endings need only two
+hosts, for each ending is an atom of its own. A learner who always writes -a has two new feminine pairs right and knows
+nothing of agreement. So the second instance must take another value than the first: a feminine and a neuter, a *du* and a
+*sie*. One of the two may be the unmarked value, but not both. Each on a later date than the last, as ever.
+
+Two values are not enough where a noun looks like its gender. A learner who makes the adjective rhyme with the noun writes
+*casa blanca* and *perro blanco* and has not agreed with anything. So for a feature a noun has of its own (its gender or class), one of
+the two instances has a noun that hides it or misleads: es *noche*, *mano*, *día*, *foto*. A noun misleads where its last letters
+are those another value's agreeing ending would have, and hides where they are no value's; both are read off the forms, never
+listed. A course that has no such noun in reach is told so by the report, and the rule waits. Person and number, which the
+subject shows, need none.
 
 **Who gets the credit.** The dependent's or head's ending is credited as today. The phrase atom is credited beside it, on the
 same answer, where the learner supplied the ending and the pair was new. A miss is the phrase atom's only where the
 ending written is a real one of that feature with the wrong value (*kloans* for *kloaner* before *Hund*); an
-ending misspelled is the ending's miss. This changes no lexeme's credit.
+ending misspelled is the ending's miss.
+
+**And only where the learner knows the noun's gender.** *la mano blanco* may be agreement not known, or *mano* taken for a masculine.
+The answer does not say which, so what the learner has shown before does: once they have written or chosen the right value for
+that noun (an article, a pronoun, another adjective) on an earlier date, a wrong one is agreement's miss. Until then it is the noun's: a
+miss of its gender, the part `lexeme:mano|Gender`, which has a name already and which nothing tracks today. Where the same answer
+settles it, that is read first: *la mano blanco* has the article right, so the miss is agreement's; *el mano blanco* agrees throughout, with the wrong gender,
+so the miss is the noun's and the rule is neither passed nor missed. This changes no other lexeme's credit.
+
+**A preposition's case.** With one case it is the word's own, learned with it (sk *s*, *bez*, *k*): there is nothing to
+choose. With two, chosen by meaning, the word's own part is which two, and the choice is a rule: sk *medzi*, *na*, *nad*, *o*, *po*, *pod*,
+*pred*, *v*, *za*. One atom for each choice the entries state alike (motion against place, `phrase:case|motion`), not one a
+preposition, or it would be nine rules said nine times; a preposition whose two cases differ otherwise (sk *o*, *po*)
+keeps its choice as its own. The lexicon states each one's two cases already; what decides between them is only in a note, and
+is to be stated as data, from the grammars, when this is built. It is asked only where the prompt decides it (*goes onto the table*, *is on the table*).
 
 **Where it is asked.** In sentences only (§4): in gates, in composed sentences and in the typing of lessons. No build card and no
 card of its own.
@@ -529,15 +557,15 @@ no new sentence.
 noun (es, hbo, apc) must be stated in the source, or found by a rule not written yet. So the first step is heads,
 not cards.
 
-**Order of work**, once accepted: (1) an attributive adjective's and an article's head found by place in core, the rest
+**Order of work**, once accepted: (0) the noun's gender as a tracked part, since agreement's misses are read by it; (1) an attributive adjective's and an article's head found by place in core, the rest
 stated, `nabu heads` listing every one that agrees and has none; (2) the atoms named in core and counted by `nabu atoms`;
 (3) the memory in `replayAtoms` and gates that test them, with sentences for what is short; (4) the planner's choice of
 composed sentences by them. The simulated learner of step 7 judges (3) and (4), as it did the endings.
 
-**For the owner:**
+**The three questions, as answered** (the owner, 2026-12-30, of these answers: "Your answers sound good."):
 
-1. Is an instance a new pair of words, the words and the ending themselves being old?
-2. Must the two instances take different values?
-3. Is the case a preposition or a verb asks for the word's own, learned with it, and no rule?
-
-The draft's answer to each is yes.
+1. *Is an instance a new pair of words, the words and the ending themselves being old?* Yes; and a miss counts against agreement only once the
+   learner has shown they know the noun's gender.
+2. *Must the two instances take different values?* Yes; and one of them has a noun that hides or misleads about its gender.
+3. *Is the case a preposition or a verb asks for the word's own, learned with it, and no rule?* Yes where it has one case; where it has
+   two, the choice between them is a rule.
