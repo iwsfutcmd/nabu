@@ -780,6 +780,31 @@ def compose_command(
             typer.echo(line)
 
 
+@app.command("texts")
+def texts_command(
+    courses: Annotated[list[Path], typer.Argument(exists=True, help="Course directories.")],
+) -> None:
+    """Writes each course's sentences and story lines, with what their words are made of, into
+    Katantra's own test texts (packages/katantra/texts/<language>/nabu.txt). Then, there: `npm run
+    texts -- --write`, which finds their heads, and read the change."""
+    from nabu.analyzers import analyzers_by_tool
+    from nabu.compiler import compile_course, load_profiles
+    from nabu.corecli import CoreCli
+    from nabu.texts import file_of, written
+
+    profiles = load_profiles()
+    with CoreCli() as cli:
+        for course in courses:
+            _, compiled = compile_course(course, cli, profiles, analyzers_by_tool(), audio=False)
+            if compiled is None or compiled.tokens is None:
+                typer.echo(f"✗ {course} does not compile, or its language has no rules", err=True)
+                raise typer.Exit(code=1)
+            out = file_of(compiled.tokens)
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(written(compiled.tokens, course.resolve()), encoding="utf-8")
+            typer.echo(f"✓ {out}")
+
+
 @app.command("variants")
 def variants_command(
     course: Annotated[Path, typer.Argument(exists=True, help="A course directory.")],
