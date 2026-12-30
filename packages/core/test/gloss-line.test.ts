@@ -134,8 +134,8 @@ describe("segmentSpelling (ADR 0164)", () => {
   });
 
   it("reads a run in any of its free spellings (a long vowel's letter left out)", () => {
-    // The lexical אֲדוֹן writes ô's vav; the Codex's אֲדֹנִי leaves it out (hbo-Hebr's `defective` alternative).
-    expect(segmentSpelling(speller("hbo", "hbo-Hebr.tiberian"), "אֲדוֹןִ֫+י", "אֲדֹנִי")).toEqual(["אֲדֹנִ", "י"]);
+    // The lexical אֲדוֹנ writes ô's vav; the Codex's אֲדֹנִי leaves it out (hbo-Hebr's `defective` alternative).
+    expect(segmentSpelling(speller("hbo", "hbo-Hebr.tiberian"), "אֲדוֹנִ֫+י", "אֲדֹנִי")).toEqual(["אֲדֹנִ", "י"]);
   });
 
   it("gives a piece that a free spelling writes as a mark alone no letters", () => {
