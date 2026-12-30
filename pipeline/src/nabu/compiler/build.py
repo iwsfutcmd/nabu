@@ -1141,6 +1141,18 @@ def compile_course(
                 f"{' '.join(r.outside)} outside its script: not shipped",
                 ctx.lang.loc(r.lexeme),
             )
+    # ---- what each word would be with a rule left out (ADR 0198), which grading reads
+    if compiled.tokens is not None:
+        from nabu.compiler.skipped import skipped_rules
+
+        left_out = skipped_rules(
+            compiled.tokens,
+            ctx.profiles,
+            ctx.cli,
+            lambda orth, text: _outside_script(ctx, orth, text, False),
+        )
+        if left_out:
+            compiled.lexicon = compiled.lexicon.model_copy(update={"skipped": left_out})
     # ---- the gate pool's analysis (ADR 0173), where the course has gate sentences
     from nabu.compiler.gates import gate_units, seen_gates, spare_gates
 

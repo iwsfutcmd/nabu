@@ -36,6 +36,8 @@ from nabu.schema.models import (
     OrthographyProfile,
 )
 
+#: 26: 25 with what the course's words would be with a rule left out (the lexicon's `skipped`,
+#: ADR 0198).
 #: 25: 24 with the words a build card asks and those to tell apart (a unit's `builds` and
 #: `contrasts`, the manifest's `builds`; ADR 0172 §4).
 #: 24: 23 with the names of what lexemes have of their own (the lexicon's `ownLabels`, ADR 0177).
@@ -62,7 +64,7 @@ from nabu.schema.models import (
 #: place of `soundAlike` and `variants`, and each lexeme's `leftovers` (ADR 0148). 3: 2 with the
 #: token kind `lexical` (it was `word`). 2: lexemes where a bundle had KCs (ADR 0145). 1 defined
 #: credits once (ADR 0110).
-FORMAT_VERSION = 25
+FORMAT_VERSION = 26
 
 
 def _composes(compiled: Compiled) -> bool:

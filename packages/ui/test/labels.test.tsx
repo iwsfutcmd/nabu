@@ -216,6 +216,11 @@ describe("a form built by the regular rule where the word has its own (issue #5)
     expect(headlineOf(html)).toBe("Not quite.");
   });
 
+  it("names the word and what was typed where a rule of it was left out (ADR 0198)", () => {
+    const outcome = { verdict: "WRONG_WORD", notes: [], labels: ["rule"], alignment: [{ op: "substitute", expected: "tengo", actual: "tieno", rule: "rule:es-go|g", labels: ["rule"] }] } as const satisfies Outcome;
+    expect(labelLines(outcome, () => false, true)).toEqual([{ label: "rule", pairs: [["tengo", "tieno"]] }]);
+  });
+
   it("waits, like another form, while the judge may still accept the answer", () => {
     const outcome = { verdict: "WRONG", notes: [], labels: ["grammatical", "regularised"], alignment: [{ op: "substitute", expected: "haz", actual: "hacido", labels: ["grammatical", "regularised"] }] } as const satisfies Outcome;
     expect(labelLines(outcome, () => false, true)).toEqual([]);

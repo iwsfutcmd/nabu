@@ -100,7 +100,8 @@ export interface CourseFiles {
 }
 
 /**
- * The bundle format this build reads (the manifest's `formatVersion`): 25, format 24 with the words a
+ * The bundle format this build reads (the manifest's `formatVersion`): 26, format 25 with what the course's words would be
+ * with a rule left out (ADR 0198: the lexicon's `skipped`, which grading reads). 25 was format 24 with the words a
  * build card asks and those to tell apart (ADR 0172 §4: a unit's `builds` and `contrasts`, the manifest's `builds`). 24 was format 23 with the names of
  * what lexemes have of their own (the lexicon's `ownLabels`, ADR 0177: the gloss dialog). 23 was format 22 with a composed sentence known to
  * be absurd (ADR 0186: its swap's `absurd`, which its card says once answered). 22 was format 21 with which kind of
@@ -134,7 +135,7 @@ export interface CourseFiles {
  * format is refused whole: one a device kept from before is fetched again, and one from a later
  * build asks for the app to be updated.
  */
-export const BUNDLE_FORMAT = 25;
+export const BUNDLE_FORMAT = 26;
 
 export type CourseError =
   | { readonly code: "format"; readonly version: unknown }
@@ -563,6 +564,8 @@ export interface Spellings {
    * spelled so pin in its scheme, each once.
    */
   readonly readings: ReadonlyMap<string, readonly string[]>;
+  /** What each word would be with one of its rules left out, and the rule (ADR 0198: the lexicon's `skipped`), as `GradeOptions.skipped`. */
+  readonly skipped: ReadonlyMap<string, ReadonlyMap<string, string>>;
 }
 
 /**
@@ -743,12 +746,25 @@ const buildSpellings = (course: CourseView, orthography: string): Spellings => {
     if (inflecting.has(p.lexeme)) inflected.add(p.key);
     write(p.key, [p.written]);
   }
+  const skipped = new Map<string, Map<string, string>>();
+  for (const [word, rivals] of Object.entries(course.lexicon.skipped?.[orthography] ?? {})) {
+    const of = keys(word);
+    if (of.length !== 1) continue;
+    const known = skipped.get(of[0] as string) ?? new Map<string, string>();
+    for (const [rival, rule] of Object.entries(rivals)) {
+      const ks = keys(rival);
+      // One that keys as the word does differs only in what grading passes over.
+      if (ks.length === 1 && ks[0] !== of[0] && !known.has(ks[0] as string)) known.set(ks[0] as string, rule);
+    }
+    if (known.size > 0) skipped.set(of[0] as string, known);
+  }
   return {
     words,
     inflected,
     forms: new Map([...forms].map(([k, fs]) => [k, [...fs.keys()].sort().map((id) => fs.get(id) as WordForm)])),
     lexemes: new Map([...lexemeForms].map(([k, fs]) => [k, [...fs.values()]])),
     readings: new Map([...readings].map(([k, rs]) => [k, [...rs]])),
+    skipped,
   };
 };
 
@@ -804,8 +820,8 @@ export const createGrader = (course: CourseView): Grader => {
         set = compiled.value;
         sets.set(key, set);
       }
-      const { words, inflected, forms, lexemes, readings } = spellingsIn(course, orthography);
-      return grade(set, answer, { lexicon: words, inflected, forms, lexemes, readings, ...(concepts.size > 0 && { concepts }) });
+      const { words, inflected, forms, lexemes, readings, skipped } = spellingsIn(course, orthography);
+      return grade(set, answer, { lexicon: words, inflected, forms, lexemes, readings, skipped, ...(concepts.size > 0 && { concepts }) });
     },
   };
 };

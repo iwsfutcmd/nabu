@@ -3,7 +3,8 @@
 - Status: Accepted (2026-11-20)
 - Date: 2026-11-19
 - Amended by: [0153](0153-projections-as-built.md) (Projections and misses, as built),
-  [0159](0159-learning-merged-lexemes.md) (Learning merged lexemes: lexemes only, each by contrast)
+  [0159](0159-learning-merged-lexemes.md) (Learning merged lexemes: lexemes only, each by contrast),
+  [0198](0198-a-rule-left-out-is-an-error.md) (A rule left out is an error, never a typo; Proposed)
 - Revised: 2026-11-20, after the review and the owner's rounds 5 and 6 (what changed is listed at the end)
 - Amends: [ADR 0142](0142-sound-alike-spelling.md) (`soundAlike`), [ADR 0131](0131-readings-on-new-words.md)
   (a scheme's `variants`), [ADR 0066](0066-meaningful-endings.md) (contrast sets), [ADR

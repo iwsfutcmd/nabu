@@ -37,7 +37,7 @@ export type { MissLabel };
  * What a miss can be (ADR 0148), worst first: the order a grade lists its labels in, and the one in
  * which the worst decides what feedback says first.
  */
-export const MISS_LABELS: readonly MissLabel[] = ["lexical", "grammatical", "regularised", "scope", "order", "phonemic", "orthographic", "slip"];
+export const MISS_LABELS: readonly MissLabel[] = ["lexical", "grammatical", "regularised", "rule", "scope", "order", "phonemic", "orthographic", "slip"];
 
 const byWorst = (labels: Iterable<MissLabel>): readonly MissLabel[] => {
   const set = new Set(labels);
@@ -74,8 +74,10 @@ export type AlignOp =
       readonly joined?: boolean;
       /** Where it is another form of the expected word, or its word of another register, the lexemes that differ (ADR 0159, 0175). */
       readonly lexemes?: LexemeSwap;
+      /** Where it is the expected word with a rule left out (the label `rule`, ADR 0198): the rule. */
+      readonly rule?: string;
     }
-  | { readonly op: "substitute"; readonly expected: string; readonly actual: string; readonly note?: string; readonly labels?: readonly MissLabel[]; readonly lexemes?: LexemeSwap }
+  | { readonly op: "substitute"; readonly expected: string; readonly actual: string; readonly note?: string; readonly labels?: readonly MissLabel[]; readonly lexemes?: LexemeSwap; readonly rule?: string }
   | { readonly op: "insert"; readonly actual: string; readonly labels?: readonly MissLabel[] }
   | { readonly op: "delete"; readonly expected: string; readonly labels?: readonly MissLabel[] };
 
@@ -154,6 +156,11 @@ export interface GradeOptions {
    * none is not asked the sound question.
    */
   readonly readings?: ReadonlyMap<string, readonly string[]>;
+  /**
+   * What each word would be with one of its rules left out, and that rule (ADR 0198), both keyed by
+   * `lexiconKey`: a typed word that is one is an error of the rule (the label `rule`), however near a typo it is.
+   */
+  readonly skipped?: ReadonlyMap<string, ReadonlyMap<string, string>>;
   /** The scheme such a profile's sound is read in, compiled; by default the scheme its id names. */
   readonly scheme?: ReadingProjection;
   /**
@@ -472,7 +479,9 @@ const letterDistance = (a: readonly string[], b: readonly string[]): number => {
  *    correspondences alone is that word (CORRECT_VARIANT), unless the course writes it as another
  *    lexeme's, or as another form of its lexeme, or, where no token writes it, stands it only in forms
  *    of the expected word's part of speech that the expected word never stands in (grammatical).
- * 2. A difference inside the typo budget is a slip, accepted, unless the two say the same by a fixed
+ * 2. The expected word with one of its rules left out (`skipped`, ADR 0198) is an error of that rule
+ *    (rule), whether or not a typo would explain it too, unless the course writes the typed word.
+ *    Any other difference inside the typo budget is a slip, accepted, unless the two say the same by a fixed
  *    correspondence (orthographic, no slip), or the typed word is another lexeme's form (lexical and
  *    slip) or another form of the expected word's lexeme (grammatical and slip; a contrast set
  *    decides where the course does not know the typed word).
@@ -624,6 +633,39 @@ export const grade = (set: CompiledAcceptSet, answer: string, options: GradeOpti
     return typed.some((t) => own.some((e) => e.pos !== undefined && e.pos === t.pos));
   };
 
+  /**
+   * The rule left out where a typed unit is the expected one without it (ADR 0198). A script that writes no
+   * spaces gives several words as one unit: it is then read as the course's words, each written as it is or
+   * with a rule left out, and the first such rule is the one named.
+   */
+  const leftOut = (expected: string, actual: string): string | undefined => {
+    const { skipped, lexicon } = options;
+    if (skipped === undefined || expected === actual) return undefined;
+    const whole = skipped.get(expected)?.get(actual);
+    if (whole !== undefined || lexicon === undefined || lexicon.has(expected)) return whole;
+    const dead = new Set<string>();
+    // The rule by which the rest of the typed unit is the rest of the expected one: "" where they are the same.
+    const from = (e: string, a: string): string | undefined => {
+      if (e === a) return "";
+      const at = `${String(e.length)}|${String(a.length)}`;
+      if (dead.has(at)) return undefined;
+      let head = "";
+      // By code point: it is looked up, never shown, and a word's end may stand inside a cluster (a Javanese
+      // word's pangkon joins its last consonant to the next word's first).
+      for (const c of e) {
+        head += c;
+        if (!lexicon.has(head)) continue;
+        const rest = e.slice(head.length);
+        const after = a.startsWith(head) ? from(rest, a.slice(head.length)) : undefined;
+        if (after !== undefined) return after;
+        for (const [form, rule] of skipped.get(head) ?? []) if (a.startsWith(form) && from(rest, a.slice(form.length)) !== undefined) return rule;
+      }
+      dead.add(at);
+      return undefined;
+    };
+    return from(expected, actual) || undefined;
+  };
+
   // A word the course stands only as a part of speech the joining word never goes before (elbos, I
   // wear, which the detach step makes el bos) is no joining word and word.
   const opens = (join: CompiledJoin, word: string): boolean => {
@@ -754,7 +796,14 @@ export const grade = (set: CompiledAcceptSet, answer: string, options: GradeOpti
       return;
     }
 
-    // 2. The slip.
+    // 2. A rule of the word left out: never a typo.
+    const rule = another(r) || r === "same" || (c.kind === "mismatch" && c.rejected === true) ? undefined : leftOut(keyOf(expected), keyOf(actual));
+    if (rule !== undefined) {
+      done(show({ op: "substitute", expected, actual, rule }), { labels: ["rule"], explained: true });
+      return;
+    }
+
+    // The slip.
     if (c.kind === "typo") {
       for (const f of c.folds) applyPolicy(f.policy, f.kind === "marks" ? "CORRECT_MARKS" : f.kind === "variant" ? "CORRECT_VARIANT" : verdict, f.note ?? f.id);
       // A typo that trades a meaningful ending for another (erratum 46) changes what the answer says.

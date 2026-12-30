@@ -223,6 +223,31 @@ describe("a form built by the regular rule where the lexeme has its own (issue #
   });
 });
 
+describe("a rule of the word left out (ADR 0198)", () => {
+  const cardOf = (says: string) => {
+    const s = allSentences(es).find((x) => surfaceOf(x.forms["es-Latn/standard"]?.text ?? { tokens: [] } as never).split(/[ ,.?!]/u).includes(says));
+    const ex = s === undefined ? undefined : makeTranslateType({ course: es, rng: seededRng(1), introduced: [] }, s);
+    if (ex === undefined) throw new Error(`es writes ${says}`);
+    return ex;
+  };
+
+  it("is an error of the rule, never a typo, and a letter no rule explains still is one", () => {
+    const ex = cardOf("tengo");
+    const right = surfaceOf(ex.canonical);
+    expect(answer(ex, right.replace("tengo", "tieno"))).toMatchObject({ verdict: "WRONG_WORD", labels: ["rule"] });
+    expect(answer(ex, right.replace("tengo", "tenggo"))).toMatchObject({ verdict: "CORRECT_WITH_TYPO", labels: ["slip"] });
+  });
+
+  it("credits the word shown and its form missed", () => {
+    const ex = cardOf("tengo");
+    const o = answer(ex, surfaceOf(ex.canonical).replace("tengo", "tieno"));
+    const credits = creditOf(ex, o, es.profiles, lexemesById(es));
+    const status = (part: string) => credits.find((c) => c.part === part && c.skill === "produce")?.status;
+    const tengo = ex.canonical.tokens.find((t) => t.surface === "tengo");
+    expect(status(baseOf(tengo!)?.lexeme as string)).toBe("right");
+  });
+});
+
 describe("a sound read off a scheme's pinned readings (sound: from reading)", () => {
   // A made-up orthography and scheme: k written k or c (fixed), a written or not (fixed), i written i or y (free).
   const scheme = compileReadingProjection({

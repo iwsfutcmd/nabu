@@ -95,7 +95,8 @@ const isTypedSentence = (ex: Exercise): ex is TypedSentence => TYPED_SENTENCE.ha
  * What a typed answer shows of one word of the canonical answer, from its units' labels (ADR 0148):
  * `right` (matched, or a slip alone); `spelling` (orthographic alone: the right sound, the wrong
  * letter); `form` (grammatical or regularised without lexical: the right lexeme in another form, or in
- * its form built by the regular rule where it has one of its own, ADR 0145); `scope` (another
+ * its form built by the regular rule where it has one of its own, ADR 0145); a rule left out (ADR 0198)
+ * is `spelling` where the rule is the orthography's, else `form`; `scope` (another
  * register's word or form, read back as the lexemes that differ: ADR 0175); `absent` (an optional
  * word the accepted answer the alignment lines up with leaves out, [Yo] hablo answered hablo: the
  * learner had no reason to type it); else `wrong`.
@@ -144,6 +145,7 @@ const lineUp = (canonical: TaggedText, alignment: readonly AlignOp[], profile: C
     let matched = true;
     let some = false;
     let swap: LexemeSwap | undefined;
+    let rule: string | undefined;
     // An optional word the accepted answer leaves out: none of its units there, each one it left out.
     if (found && units.every((u) => (byUnit.get(u)?.length ?? 0) === 0 && optional.has(u))) {
       out.push({ token, index, status: "absent" });
@@ -159,15 +161,16 @@ const lineUp = (canonical: TaggedText, alignment: readonly AlignOp[], profile: C
       if (op.op !== "match") matched = false;
       for (const l of op.labels ?? []) labels.add(l);
       if ((op.op === "match" || op.op === "substitute") && op.lexemes !== undefined) swap = op.lexemes;
+      if (op.op === "substitute" && op.rule !== undefined) rule = op.rule;
     }
     const only = (allowed: readonly MissLabel[]): boolean => [...labels].every((l) => allowed.includes(l));
     const status: WordStatus = !found
       ? "wrong"
       : matched && only(["slip"])
         ? "right"
-        : labels.size > 0 && only(["orthographic"])
+        : labels.size > 0 && only(["orthographic", ...(rule?.startsWith("spell:") === true ? (["rule"] as const) : [])])
           ? "spelling"
-          : (labels.has("grammatical") || labels.has("regularised")) && !labels.has("lexical")
+          : (labels.has("grammatical") || labels.has("regularised") || labels.has("rule")) && !labels.has("lexical")
             ? "form"
             : labels.has("scope") && !labels.has("lexical") && swap !== undefined
               ? "scope"

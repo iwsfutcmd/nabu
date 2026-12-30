@@ -314,6 +314,12 @@ const OPS: Readonly<Record<string, (args: Args) => unknown>> = {
       forms = stood;
       lexemes = known;
     }
+    // What each word would be with a rule left out, as a bundle ships it: { word: { form: rule } } (ADR 0198).
+    const left = a["skipped"];
+    const skipped =
+      typeof left === "object" && left !== null && !Array.isArray(left)
+        ? new Map(Object.entries(left).map(([w, rs]) => [lexiconKey(set.profile, w), new Map(Object.entries(rs as Record<string, string>).map(([r, rule]) => [lexiconKey(set.profile, r), rule]))]))
+        : undefined;
     // The readings tokens pin on each word, for a sound read off a scheme: { word: [reading, …] }.
     const pinned = a["readings"];
     const readings =
@@ -329,6 +335,7 @@ const OPS: Readonly<Record<string, (args: Args) => unknown>> = {
       ...(inflected && { inflected }),
       ...(forms && { forms }),
       ...(lexemes && { lexemes }),
+      ...(skipped && { skipped }),
       ...(readings && { readings }),
       ...(concepts && { concepts }),
     });
@@ -378,12 +385,18 @@ const OPS: Readonly<Record<string, (args: Args) => unknown>> = {
   /**
    * A lexical form spelled by an orthography's `spell` statement (or its layer's): the spelling and
    * the free spellings, each with its variations; with `expected`, whether that is the spelling, an
-   * alternative or neither, compared as the profile keys a word (a layer exactly).
+   * alternative or neither, compared as the profile keys a word (a layer exactly); with `rivals`,
+   * what it would be with each rule that says where it applies left out: `expected`, where that is an
+   * alternative.
    */
   spell: (a) => {
     const { speller, key } = spellerFor(a);
-    const spelled = spell(speller, text(a, "form"));
+    const form = text(a, "form");
     const expected = optionalText(a, "expected");
+    const asked = a["rivals"];
+    const first = spell(speller, form, typeof asked === "string" ? { rivals: asked } : { rivals: asked === true });
+    const want = asked !== true || expected === undefined || key(first.spelling) === key(expected) ? undefined : first.alternatives.find((x) => key(x.spelling) === key(expected));
+    const spelled = want === undefined ? first : spell(speller, form, { rivals: want.spelling });
     return expected === undefined ? spelled : { ...spelled, expected: spelledAs(spelled, expected, key, a["part"] === true) ?? null };
   },
   /** Whether the scheme's statement relates a reading to a spelling: the sites of one path, or null. */
