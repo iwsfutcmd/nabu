@@ -340,8 +340,8 @@ own says so yet): yes, state in the data that a final letter is a shape of its o
 - **The writing side is a rule** (the owner, 2026-12-30, [#780](https://github.com/iwsfutcmd/nabu/issues/780)): "Hebrew should be
   stored without final forms, and they should be generated via rules." So the lexicon writes the ordinary letter everywhere,
   the spelling makes the final one at a word's end, and a final letter not written there is an error; one inside a word "might be a typo, under
-  normal typo rules". The rule can be taught and tested as §5 has it, once §1's atoms take in a rule that competes with nothing but
-  its own absence. They do not yet: the rule is an atom of the pointed spelling only, which nobody types.
+  normal typo rules". The rule is taught and tested as §5 has it: it competes with nothing but its own absence, which §1
+  counts ("the rewrite not applying") and the engine did only for realisation rules until 2026-12-30.
 - **One word's own quirk.** A lexeme's `quirks` lists the atoms that are its own though a rule or a scheme states them:
   יהוה's `rule:hbo-qere|adonay` and its two readings; and נתן's `rule:hbo-assimilation|nun` (its nun goes into the ת of
   its endings, נָתַתִּי), which the owner ruled an irregular verb's on 2026-12-23. It extends what already holds of a rule whose every host is
