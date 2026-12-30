@@ -70,6 +70,8 @@ export interface CourseView {
   readonly situations?: readonly Situation[] | undefined;
   /** The lexemes it has cut otherwise since logs named them, and what each became (ADR 0167; learner/moved.ts). */
   readonly moved?: AliasTable["moved"] | undefined;
+  /** Atoms the course named otherwise when older events were logged, old name to new (its alias table's `renamed`). */
+  readonly renamed?: AliasTable["renamed"] | undefined;
 }
 
 /** Bundle files that stay URLs (pictures, audio); every other file is JSON the course needs. */
@@ -229,7 +231,7 @@ export const assembleCourse = (bundle: CourseFiles, orthography?: string): Resul
   const units = allUnits.filter((u) => u.track === undefined);
   const lexicon = (read("lexicon")[0] as BundleLexicon | undefined) ?? { language: manifest.lexicon, lexemes: [] };
   const audio = audioFor((read("audio-index")[0] as BundleAudio | undefined)?.items ?? {}, allUnits, lexicon, chosen);
-  const moved = (read("aliases")[0] as AliasTable | undefined)?.moved;
+  const { moved, renamed } = (read("aliases")[0] as AliasTable | undefined) ?? {};
   return ok({
     id: manifest.course,
     target: manifest.target,
@@ -251,6 +253,7 @@ export const assembleCourse = (bundle: CourseFiles, orthography?: string): Resul
     ...(manifest.registers === undefined ? {} : { registers: manifest.registers }),
     ...(manifest.situations === undefined ? {} : { situations: manifest.situations }),
     ...(moved === undefined ? {} : { moved }),
+    ...(renamed === undefined ? {} : { renamed }),
   });
 };
 

@@ -251,8 +251,11 @@ def test_hbo_final_letters_are_their_ordinary_ones_and_the_name_reads_by_itself(
     assert not any(a.startswith(f"reading:tiberian|{f}=") for a in readings for f in finals)
     k = readings["reading:tiberian|\u05db=k"][MAIN]
     assert {"lexeme:bakhah", "lexeme:berakhah"} <= set(k.written)
-    # A statement of where each shape is written still names the letter it takes.
-    assert any(a.endswith(":\u05da") for a in r.atoms["spell"])
+    # Where a final form is written is a rule's place, named by the ordinary letter it takes: the
+    # lexicon writes no other (#780). An atom so far only of the pointed layer, where another rule
+    # would take the letter too.
+    for letter in finals.values():
+        assert any(a.endswith(f"$:{letter}") for a in r.atoms["spell"])
     yhwh = {"lexeme:yhwh"}
     assert r.quirks == {
         "rule:hbo-assimilation|nun": {"lexeme:natan"},
