@@ -227,7 +227,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: "شما به شیراز رفته\u200cاید؟"
-      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: به, lexeme: be, readings: {persian-transcription: be}}, {surface: شیراز, lexeme: shiraz, readings: {persian-transcription: širāz}}, {surface: "رفته\u200cاید", lexemes: [{lexeme: raftan, surface: رفت, base: true}, {lexeme: ptcp, surface: "ه\u200c"},
+      tokens: [{surface: شما, lexeme: shoma.formal, readings: {persian-transcription: šomā}}, {surface: به, lexeme: be, readings: {persian-transcription: be}}, {surface: شیراز, lexeme: shiraz, readings: {persian-transcription: širāz}}, {surface: "رفته\u200cاید", lexemes: [{lexeme: raftan, surface: رفت, base: true}, {lexeme: ptcp, surface: "ه\u200c"},
             {lexeme: 2pl, surface: اید}], readings: {persian-transcription: rafte-id}}]
       reverse: "[شما] به شیراز رفته\u200cاید"
   translations:
@@ -420,7 +420,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: این کار شما را شایست.
-      tokens: [{surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: کار, lexeme: kar, readings: {persian-transcription: kār}}, {surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}}, {surface: شایست, lexemes: [{lexeme: shayestan, base: true}, {lexeme: past}, {lexeme: 3sg.zero}], readings: {persian-transcription: šāyest}}]
+      tokens: [{surface: این, lexeme: in, readings: {persian-transcription: in}}, {surface: کار, lexeme: kar, readings: {persian-transcription: kār}}, {surface: شما, lexeme: shoma.formal, readings: {persian-transcription: šomā}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}}, {surface: شایست, lexemes: [{lexeme: shayestan, base: true}, {lexeme: past}, {lexeme: 3sg.zero}], readings: {persian-transcription: šāyest}}]
       reverse: "این کار شما را شایست"
   translations:
     en: "This (job|work) suited you."
@@ -641,7 +641,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: "شما گل کاشته\u200cاید."
-      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: گل, lexeme: gol, readings: {persian-transcription: gol}}, {surface: "کاشته\u200cاید", lexemes: [{lexeme: kashtan,
+      tokens: [{surface: شما, lexeme: shoma.formal, readings: {persian-transcription: šomā}}, {surface: گل, lexeme: gol, readings: {persian-transcription: gol}}, {surface: "کاشته\u200cاید", lexemes: [{lexeme: kashtan,
               surface: کاشت, base: true}, {lexeme: ptcp, surface: "ه\u200c"}, {lexeme: 2pl, surface: اید}], readings: {persian-transcription: kāšte-id}, vocalized: "کاشتِه\u200cاید"}]
       reverse: "شما گل کاشته\u200cاید\nگل کاشته\u200cاید"
   translations:
@@ -659,7 +659,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: "شما فارسی می\u200cآموزید."
-      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: فارسی, lexeme: farsi, readings: {persian-transcription: fārsi}}, {surface: "می\u200cآموزید", lexemes: [{lexeme: mi,
+      tokens: [{surface: شما, lexeme: shoma.formal, readings: {persian-transcription: šomā}}, {surface: فارسی, lexeme: farsi, readings: {persian-transcription: fārsi}}, {surface: "می\u200cآموزید", lexemes: [{lexeme: mi,
               surface: "می\u200c"}, {lexeme: amukhtan, surface: آموز, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: mí-āmuzid}}]
       reverse: "شما فارسی می\u200cآموزید\nفارسی می\u200cآموزید"
   translations:
@@ -677,7 +677,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: شما گل کاشتید.
-      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: گل, lexeme: gol, readings: {persian-transcription: gol}}, {surface: کاشتید, lexemes: [{lexeme: kashtan, surface: کاشت,
+      tokens: [{surface: شما, lexeme: shoma.formal, readings: {persian-transcription: šomā}}, {surface: گل, lexeme: gol, readings: {persian-transcription: gol}}, {surface: کاشتید, lexemes: [{lexeme: kashtan, surface: کاشت,
               base: true}, {lexeme: past}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: kā́štid}}]
       reverse: |-
         شما گل کاشتید
@@ -856,7 +856,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: شما گل نکاشتید.
-      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: گل, lexeme: gol, readings: {persian-transcription: gol}}, {surface: نکاشتید, lexemes: [{lexeme: neg, surface: ن},
+      tokens: [{surface: شما, lexeme: shoma.formal, readings: {persian-transcription: šomā}}, {surface: گل, lexeme: gol, readings: {persian-transcription: gol}}, {surface: نکاشتید, lexemes: [{lexeme: neg, surface: ن},
             {lexeme: kashtan, surface: کاشت, base: true}, {lexeme: past}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: ná-kāštid}, vocalized: نَکاشتید}]
       reverse: |-
         شما گل نکاشتید
@@ -1275,7 +1275,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: "شما به خانه می\u200cرسید."
-      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: به, lexeme: be, readings: {persian-transcription: be}}, {surface: خانه, lexeme: khane, readings: {persian-transcription: xāne}},
+      tokens: [{surface: شما, lexeme: shoma.formal, readings: {persian-transcription: šomā}}, {surface: به, lexeme: be, readings: {persian-transcription: be}}, {surface: خانه, lexeme: khane, readings: {persian-transcription: xāne}},
         {surface: "می\u200cرسید", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: rasidan, surface: رس, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: mí-resid},
           vocalized: "می\u200cرِسید"}]
       reverse: "شما به خانه می\u200cرسید\nبه خانه می\u200cرسید"
@@ -1348,7 +1348,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: "شما کتاب را رسانده\u200cاید."
-      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
+      tokens: [{surface: شما, lexeme: shoma.formal, readings: {persian-transcription: šomā}}, {surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
         {surface: "رسانده\u200cاید", lexemes: [{lexeme: rasandan, surface: رساند, base: true}, {lexeme: ptcp, surface: "ه\u200c"}, {lexeme: 2pl, surface: اید}], readings: {persian-transcription: rasānde-id}, vocalized: "رَساندِه\u200cاید"}]
       reverse: "شما کتاب را رسانده\u200cاید\nکتاب را رسانده\u200cاید"
   translations:
@@ -1448,7 +1448,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: شما دریایی دارید.
-      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: دریایی, lexemes: [{lexeme: darya, surface: دریا, base: true}, {lexeme: indef, surface: یی}], readings: {
+      tokens: [{surface: شما, lexeme: shoma.formal, readings: {persian-transcription: šomā}}, {surface: دریایی, lexemes: [{lexeme: darya, surface: دریا, base: true}, {lexeme: indef, surface: یی}], readings: {
             persian-transcription: daryā-yi}, vocalized: دَریایی}, {surface: دارید, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: dā́rid}}]
       reverse: |-
         شما دریایی دارید
@@ -1468,7 +1468,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: شما گلی دارید.
-      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: گلی, lexemes: [{lexeme: gol, surface: گل, base: true}, {lexeme: indef, surface: ی}], readings: {persian-transcription: gol-i},
+      tokens: [{surface: شما, lexeme: shoma.formal, readings: {persian-transcription: šomā}}, {surface: گلی, lexemes: [{lexeme: gol, surface: گل, base: true}, {lexeme: indef, surface: ی}], readings: {persian-transcription: gol-i},
           vocalized: گُلی}, {surface: دارید, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: dā́rid}}]
       reverse: |-
         شما گلی دارید
@@ -1550,7 +1550,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: "شما به خانه رسیده\u200cاید."
-      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: به, lexeme: be, readings: {persian-transcription: be}}, {surface: خانه, lexeme: khane, readings: {persian-transcription: xāne}},
+      tokens: [{surface: شما, lexeme: shoma.formal, readings: {persian-transcription: šomā}}, {surface: به, lexeme: be, readings: {persian-transcription: be}}, {surface: خانه, lexeme: khane, readings: {persian-transcription: xāne}},
         {surface: "رسیده\u200cاید", lexemes: [{lexeme: rasidan, surface: رسید, base: true}, {lexeme: ptcp, surface: "ه\u200c"}, {lexeme: 2pl, surface: اید}], readings: {persian-transcription: reside-id}, vocalized: "رِسیدِه\u200cاید"}]
       reverse: "شما به خانه رسیده\u200cاید\nبه خانه رسیده\u200cاید"
   translations:
@@ -1688,7 +1688,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: "شما چه می\u200cفرمایید؟"
-      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: چه, lexeme: che, readings: {persian-transcription: če}}, {surface: "می\u200cفرمایید", lexemes: [{lexeme: mi, surface: "می\u200c"},
+      tokens: [{surface: شما, lexeme: shoma.formal, readings: {persian-transcription: šomā}}, {surface: چه, lexeme: che, readings: {persian-transcription: če}}, {surface: "می\u200cفرمایید", lexemes: [{lexeme: mi, surface: "می\u200c"},
             {lexeme: farmudan, surface: فرمای, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: mí-farmāyid}, vocalized: "می\u200cفَرمایید"}]
       reverse: "شما چه می\u200cفرمایید\nچه می\u200cفرمایید"
   translations:
@@ -1817,7 +1817,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: "آن کار شما را نمی\u200cشاید."
-      tokens: [{surface: آن, lexeme: an, readings: {persian-transcription: ān}}, {surface: کار, lexeme: kar, readings: {persian-transcription: kār}}, {surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}},
+      tokens: [{surface: آن, lexeme: an, readings: {persian-transcription: ān}}, {surface: کار, lexeme: kar, readings: {persian-transcription: kār}}, {surface: شما, lexeme: shoma.formal, readings: {persian-transcription: šomā}},
         {surface: را, lexeme: ra, readings: {persian-transcription: rā}}, {surface: "نمی\u200cشاید", lexemes: [{lexeme: neg, surface: ن}, {lexeme: mi, surface: "می\u200c"}, {lexeme: shayestan, surface: شای, base: true},
             {lexeme: pres}, {lexeme: 3sg, surface: د}], readings: {persian-transcription: né-mi-šāyad}, vocalized: "نِمی\u200cشایَد"}]
       reverse: "آن کار شما را نمی\u200cشاید"

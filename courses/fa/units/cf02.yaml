@@ -228,7 +228,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: شما چطور هستید؟
-      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: چطور, lexeme: chetor, readings: {persian-transcription: četor}}, {surface: هستید, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: hástid}}]
+      tokens: [{surface: شما, lexeme: shoma.formal, readings: {persian-transcription: šomā}}, {surface: چطور, lexeme: chetor, readings: {persian-transcription: četor}}, {surface: هستید, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: hástid}}]
       reverse: '[شما] چطور هستید'
   translations:
     en: How are you?
@@ -437,4 +437,42 @@ sentences:
     en: Who is this woman?
   provenance:
     author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cf02.31
+  node: fa.cf02.here
+  gate: true
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    fa-Arab/standard:
+      text: شما اینجا هستید.
+      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: اینجا, lexeme: inja, readings: {persian-transcription: injā}}, {surface: هستید, lexemes: [{lexeme: budan,
+              surface: هست, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: hástid}}]
+      reverse: |-
+        شما اینجا هستید
+        اینجا هستید
+  translations:
+    en: (You are|You're) here.
+  provenance:
+    author: llm:claude@fa-two-shoma
+    status: draft
+- id: s.cf02.32
+  node: fa.cf02.why
+  gate: true
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    fa-Arab/standard:
+      text: شما چرا اینجا هستید؟
+      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: چرا, lexeme: chera, readings: {persian-transcription: čerā}}, {surface: اینجا, lexeme: inja, readings: {
+            persian-transcription: injā}}, {surface: هستید, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: hástid}}]
+      reverse: |-
+        شما چرا اینجا هستید
+        چرا اینجا هستید
+  translations:
+    en: Why are you here?
+  provenance:
+    author: llm:claude@fa-two-shoma
     status: draft
