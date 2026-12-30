@@ -42,8 +42,8 @@ of the user not applying a rule they should have, it's an error, not a typo". An
   caught; a form that exists nowhere (*mushukga* is a rule, *casaes* a choice) keeps the typo budget.
 - **Words the course does not write** (a composed sentence's, a paradigm's) have no list, so their slips are typos as before.
 - **A run written without spaces with a rule left out in one word and a typo in another** keeps the typo budget.
-- **Teaching and testing the final letters.** They are a rule of the spelling now, but not an atom (ADR 0172): an atom is a place
-  where two rules of a statement compete. That is its own change.
+- **Teaching and testing the final letters.** They are a rule of the spelling now, but in the letters a learner types it is no atom (ADR
+  0172): an atom is a place where two rules of a statement compete, and this one competes only with being left out. That is its own change.
 
 ## Consequences
 
