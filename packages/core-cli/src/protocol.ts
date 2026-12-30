@@ -393,8 +393,9 @@ const OPS: Readonly<Record<string, (args: Args) => unknown>> = {
     const { speller, key } = spellerFor(a);
     const form = text(a, "form");
     const expected = optionalText(a, "expected");
-    const first = spell(speller, form, { rivals: a["rivals"] === true });
-    const want = a["rivals"] !== true || expected === undefined || key(first.spelling) === key(expected) ? undefined : first.alternatives.find((x) => key(x.spelling) === key(expected));
+    const asked = a["rivals"];
+    const first = spell(speller, form, typeof asked === "string" ? { rivals: asked } : { rivals: asked === true });
+    const want = asked !== true || expected === undefined || key(first.spelling) === key(expected) ? undefined : first.alternatives.find((x) => key(x.spelling) === key(expected));
     const spelled = want === undefined ? first : spell(speller, form, { rivals: want.spelling });
     return expected === undefined ? spelled : { ...spelled, expected: spelledAs(spelled, expected, key, a["part"] === true) ?? null };
   },
