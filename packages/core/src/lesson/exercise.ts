@@ -129,6 +129,8 @@ export interface TranslateTap extends Common {
   readonly canonical: TaggedText;
   /** Who speaks and who is spoken to, where the target marks it and the prompt cannot (writing into the target). */
   readonly persons?: Persons | undefined;
+  /** What else the answer must say and the meaning leaves open, as the author wrote it in the support language (ADR 0147): "of someone you respect". */
+  readonly notes?: readonly TaggedText[] | undefined;
   /** The speech levels the answer is in, where the course teaches several and the sentence is not right in every one (ADR 0175): register ids, krama-alus. */
   readonly registers?: readonly string[] | undefined;
   /** A situation that calls for one of `registers`, named in their place until answered (ADR 0175). */
@@ -143,6 +145,8 @@ export interface TranslateType extends Common {
   readonly canonical: TaggedText;
   /** Who speaks and who is spoken to, where the target marks it and the prompt cannot (writing into the target). */
   readonly persons?: Persons | undefined;
+  /** What else the answer must say and the meaning leaves open, as the author wrote it in the support language (ADR 0147): "of someone you respect". */
+  readonly notes?: readonly TaggedText[] | undefined;
   /** The speech levels the answer is in, where the course teaches several and the sentence is not right in every one (ADR 0175): register ids, krama-alus. */
   readonly registers?: readonly string[] | undefined;
   /** A situation that calls for one of `registers`, named in their place until answered (ADR 0175). */
@@ -160,6 +164,8 @@ export interface CompleteTranslation extends Common {
   readonly canonical: TaggedText;
   /** Who speaks and who is spoken to, where the target marks it and the prompt cannot (writing into the target). */
   readonly persons?: Persons | undefined;
+  /** What else the answer must say and the meaning leaves open, as the author wrote it in the support language (ADR 0147): "of someone you respect". */
+  readonly notes?: readonly TaggedText[] | undefined;
   /** The speech levels the answer is in, where the course teaches several and the sentence is not right in every one (ADR 0175): register ids, krama-alus. */
   readonly registers?: readonly string[] | undefined;
   /** A situation that calls for one of `registers`, named in their place until answered (ADR 0175). */
@@ -199,6 +205,8 @@ export interface GapFill extends Common {
    * which the hint alone cannot choose between.
    */
   readonly persons?: Persons | undefined;
+  /** What else the answer must say and the meaning leaves open, as the author wrote it in the support language (ADR 0147): "of someone you respect". */
+  readonly notes?: readonly TaggedText[] | undefined;
   /** The speech levels the answer is in, where the course teaches several and the sentence is not right in every one (ADR 0175): register ids, krama-alus. */
   readonly registers?: readonly string[] | undefined;
   /** A situation that calls for one of `registers`, named in their place until answered (ADR 0175). */
@@ -231,6 +239,8 @@ export interface CharRead extends Common {
    * person: كيفَك to a man, كيفِك to a woman), shown under its meaning.
    */
   readonly persons?: Persons | undefined;
+  /** What else the answer must say and the meaning leaves open, as the author wrote it in the support language (ADR 0147): "of someone you respect". */
+  readonly notes?: readonly TaggedText[] | undefined;
 }
 
 /** A polyphonic character in a word; choose the reading it has there (行 in 銀行 vs 行路). */
@@ -276,6 +286,8 @@ export interface Vocalize extends Common {
    * person: كيفَك to a man, كيفِك to a woman), shown under its meaning.
    */
   readonly persons?: Persons | undefined;
+  /** What else the answer must say and the meaning leaves open, as the author wrote it in the support language (ADR 0147): "of someone you respect". */
+  readonly notes?: readonly TaggedText[] | undefined;
 }
 
 /** A profile's `optionalBefore` rule as an exercise carries it (JSON): marks and letters NFC, `unless` marks. */
@@ -326,6 +338,8 @@ export interface VocalizeBuild extends Common {
    * person: كيفَك to a man, كيفِك to a woman), shown under its meaning.
    */
   readonly persons?: Persons | undefined;
+  /** What else the answer must say and the meaning leaves open, as the author wrote it in the support language (ADR 0147): "of someone you respect". */
+  readonly notes?: readonly TaggedText[] | undefined;
 }
 
 /** A Han word of a sentence, in context: type its reading (Jyutping) (ADR 0054; in context, ADR 0095). */
@@ -350,6 +364,8 @@ export interface Transcribe extends Common {
    * person: كيفَك to a man, كيفِك to a woman), shown under its meaning.
    */
   readonly persons?: Persons | undefined;
+  /** What else the answer must say and the meaning leaves open, as the author wrote it in the support language (ADR 0147): "of someone you respect". */
+  readonly notes?: readonly TaggedText[] | undefined;
 }
 
 /**
@@ -394,6 +410,8 @@ export interface PartsWhole extends Common {
   readonly accept: string;
   /** Who speaks and who is spoken to, where the target marks it and the hint cannot. */
   readonly persons?: Persons | undefined;
+  /** What else the answer must say and the meaning leaves open, as the author wrote it in the support language (ADR 0147): "of someone you respect". */
+  readonly notes?: readonly TaggedText[] | undefined;
 }
 
 /**
@@ -471,6 +489,8 @@ export interface LevelChange extends Common {
   readonly translation: TaggedText;
   /** Who speaks and who is spoken to. */
   readonly persons?: Persons | undefined;
+  /** What else the answer must say and the meaning leaves open, as the author wrote it in the support language (ADR 0147): "of someone you respect". */
+  readonly notes?: readonly TaggedText[] | undefined;
   /** The levels the answer is in. */
   readonly registers: readonly string[];
   /** A situation that calls for one of `registers`, named in their place until answered. */
@@ -572,6 +592,8 @@ export interface GateProduce extends Common {
   readonly prompt: TaggedText;
   /** Who speaks and who is spoken to, where the target marks it and the prompt cannot. */
   readonly persons?: Persons | undefined;
+  /** What else the answer must say and the meaning leaves open, as the author wrote it in the support language (ADR 0147): "of someone you respect". */
+  readonly notes?: readonly TaggedText[] | undefined;
   /** The speech levels the answer is in, where the course teaches several and the sentence is not right in every one (ADR 0175): register ids, krama-alus. */
   readonly registers?: readonly string[] | undefined;
   /** A situation that calls for one of `registers`, named in their place until answered (ADR 0175). */
