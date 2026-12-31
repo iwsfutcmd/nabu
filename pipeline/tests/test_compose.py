@@ -216,7 +216,9 @@ def test_no_composed_sentence_writes_the_word_a_gate_asks(core_cli: CoreCli, cou
     asked: dict[str, set[tuple[str, ...]]] = {}
     for u in compiled.units:
         for g in u.gates or []:
-            hosts = {str(t.host) for t in g.tests or [] if t.host}
+            # A rule of a phrase is asked of two words together, neither of them a new one.
+            rules = [t for t in g.tests or [] if t.kind != "phrase"]
+            hosts = {str(t.host) for t in rules if t.host}
             for f in g.forms.values():
                 asked.setdefault(str(u.track), set()).update(
                     w for w in words(f, range(len(f.text.tokens))) if len(w) > 1 and hosts & {*w}
