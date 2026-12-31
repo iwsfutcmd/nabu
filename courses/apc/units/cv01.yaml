@@ -1333,6 +1333,25 @@ sentences:
   provenance:
     author: llm:claude@apc-gates-v1
     status: draft
+- id: s.cv01.167
+  node: apc.cv01.children
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: عندي إخت كبيرة.
+      tokens: [{surface: عندي, lexemes: [{lexeme: 3end, surface: عند, base: true}, {lexeme: poss-1sg, surface: ي}]}, {surface: إخت, lexemes: [{lexeme: ekht, base: true}, {lexeme: sg}]}, {surface: كبيرة,
+          lexemes: [{lexeme: kbir, base: true}, {lexeme: fs}]}]
+      reverse: عندي إخت كبيرة
+    apc-Latn/arabizi:
+      text: 3endi ekht kbire.
+      tokens: [{surface: 3endi, lexemes: [{lexeme: 3end, surface: 3end, base: true}, {lexeme: poss-1sg, surface: i}]}, {surface: ekht, lexemes: [{lexeme: ekht, base: true}, {lexeme: sg}]}, {surface: kbire,
+          lexemes: [{lexeme: kbir, base: true}, {lexeme: fs}]}]
+      reverse: 3endi ekht kbire
+  translations:
+    en: I have (a big|an older) sister.
+  provenance:
+    author: llm:claude@apc-gates-phrases-v1
+    status: draft
 stories:
 - id: apc.story.cv01
   node: apc.cv01.story

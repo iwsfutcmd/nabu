@@ -999,8 +999,8 @@ sentences:
   forms:
     sk-Latn/standard:
       text: My sme študenti.
-      tokens: [{surface: My, lexemes: [{lexeme: my, base: true}, {lexeme: nom}]}, {surface: sme, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: študenti, lexemes: [{lexeme: študent,
-              base: true}, {lexeme: nom.pl}]}]
+      tokens: [{surface: My, lexemes: [{lexeme: my, base: true}, {lexeme: nom}]}, {surface: sme, lexemes: [{lexeme: byť, base: true, n: 2}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: študenti, lexemes: [{lexeme: študent,
+              base: true, n: 3, head: 2, rel: xcomp}, {lexeme: nom.pl}]}]
       reverse: |-
         My sme študenti
         sme študenti
@@ -1015,8 +1015,8 @@ sentences:
   forms:
     sk-Latn/standard:
       text: My sme žiaci.
-      tokens: [{surface: My, lexemes: [{lexeme: my, base: true}, {lexeme: nom}]}, {surface: sme, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: žiaci, lexemes: [{lexeme: žiak,
-              surface: žiac, base: true}, {lexeme: nom.pl, surface: i}]}]
+      tokens: [{surface: My, lexemes: [{lexeme: my, base: true}, {lexeme: nom}]}, {surface: sme, lexemes: [{lexeme: byť, base: true, n: 2}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: žiaci, lexemes: [{lexeme: žiak,
+              surface: žiac, base: true, n: 3, head: 2, rel: xcomp}, {lexeme: nom.pl, surface: i}]}]
       reverse: |-
         My sme žiaci
         sme žiaci

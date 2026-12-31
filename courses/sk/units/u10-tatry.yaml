@@ -1109,8 +1109,8 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Babka bola učiteľka.
-      tokens: [{surface: Babka, lexemes: [{lexeme: babka, base: true}, {lexeme: nom.sg}]}, {surface: bola, lexemes: [{lexeme: byť, base: true}, {lexeme: pst.f}]}, {surface: učiteľka, lexemes: [{lexeme: učiteľka,
-              base: true}, {lexeme: nom.sg}]}]
+      tokens: [{surface: Babka, lexemes: [{lexeme: babka, base: true}, {lexeme: nom.sg}]}, {surface: bola, lexemes: [{lexeme: byť, base: true, n: 2}, {lexeme: pst.f}]}, {surface: učiteľka, lexemes: [{lexeme: učiteľka,
+              base: true, n: 3, head: 2, rel: xcomp}, {lexeme: nom.sg}]}]
       reverse: Babka bola učiteľka
   translations:
     en: Grandma was a teacher.
