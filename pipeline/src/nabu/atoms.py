@@ -452,6 +452,7 @@ def report(
     lang: Language = tokens.lang
     source = language_args(lang)
     where = _where_items(units)
+    shown = shown_only()
     tracks = list(dict.fromkeys([MAIN, *(str(u.track) for u in units if u.track)]))
     atoms: dict[str, dict[str, dict[str, Hosts]]] = {
         k: defaultdict(lambda: defaultdict(Hosts))
@@ -479,7 +480,7 @@ def report(
         host = str(base["lexeme"])
         taken: list[tuple[str, str]] = [("allomorph", a) for a in check.allomorphs]
         taken += [("rule", step_id(s)) for s in check.steps]
-        taken += [("spell", a) for s in check.spellings for a in s.atoms]
+        taken += [("spell", a) for s in check.spellings if s.where not in shown for a in s.atoms]
         if kind == "lesson":
             for atom, pattern in check.patterns:
                 atom_patterns[(track, atom)].add(pattern)
@@ -487,6 +488,8 @@ def report(
         if check.form is not None:
             seen_forms[(track, host)].add(check.form)
         for s in check.spellings:
+            if s.where in shown:
+                continue
             for atom, n in Counter(s.atoms).items():
                 key = (track, host, atom)
                 seen_counts[key] = max(seen_counts.get(key, 0), n)
@@ -677,7 +680,7 @@ def report(
     # Askable spellings: each introduced lexeme's forms (its paradigm's, else its own lexical
     # form), spelled by each statement the course's tokens are spelled by.
     statements = sorted(
-        {s.where for c in tokens.checks for s in c.spellings if LAYER not in s.where}
+        {s.where for c in tokens.checks for s in c.spellings if LAYER not in s.where} - shown
     )
     notation = (
         lang.declared.notation.model_dump(mode="json", by_alias=True, exclude_none=True)
@@ -790,12 +793,13 @@ def report(
     ]
     seen_spell = {a.split("|", 1)[0] for a in atoms["spell"]}
     plain = sorted(
-        {s.where for c in tokens.checks for s in c.spellings} - {p[6:] for p in seen_spell}
+        {s.where for c in tokens.checks for s in c.spellings} - {p[6:] for p in seen_spell} - shown
     )
     quirks: dict[str, set[str]] = defaultdict(set)
     for e in lang.lexicon.lexemes:
         for q in e.quirks or []:
-            quirks[str(q)].add(str(e.id))
+            if str(q).removeprefix("spell:").split("|", 1)[0] not in shown:
+                quirks[str(q)].add(str(e.id))
     out = Report(
         course,
         tracks,
@@ -865,6 +869,13 @@ def scheme_relations() -> tuple[dict[str, str], dict[str, str]]:
             if scheme.answer:
                 answer[name] = str(scheme.answer)
     return of, answer
+
+
+def shown_only() -> set[str]:
+    """The orthographies nobody types (ADR 0172, amended 2026-12-31): a reading scheme's, where no
+    scheme takes an answer in it (fa's and mr's transcriptions). Their rules are no atoms."""
+    stated = schemes().values()
+    return {str(s.latin) for s in stated if s.latin} - {str(s.answer) for s in stated if s.answer}
 
 
 def summary(r: Report) -> dict[str, Any]:

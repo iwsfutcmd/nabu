@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from nabu.atoms import MAIN, report
+from nabu.atoms import MAIN, report, shown_only
 
 from .conftest import CoreCli, compiled_course
 
@@ -409,3 +409,14 @@ def test_a_cell_of_two_cases_at_once_is_a_neuters_alone(core_cli: CoreCli) -> No
     assert compiled is not None and compiled.atoms is not None
     e_grade = "rule:grc-accent|e-grade"
     assert compiled.atoms.hosts_of("rule", e_grade) == {"lexeme:meter", "lexeme:thygater"}
+
+
+def test_a_reading_nobody_types_states_no_atom(core_cli: CoreCli) -> None:
+    """The owner, 2026-12-31 (#787): the rules of an orthography that is shown and never typed are
+    neither atoms nor gate targets. fa's transcription is one; chg's Schluessel is typed."""
+    assert {"fa-Latn/transcription", "mr-Latn/transcription"} <= shown_only()
+    assert "chg-Latn/schluessel" not in shown_only()
+    _diags, compiled = compiled_course(core_cli, "fa")
+    assert compiled is not None and compiled.tokens is not None
+    r = report("fa", compiled.tokens, compiled.units, compiled.lexicon, core_cli)
+    assert [a for a in r.atoms["spell"] if a.startswith("spell:fa-Latn/transcription")] == []
