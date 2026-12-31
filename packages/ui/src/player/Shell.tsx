@@ -6,12 +6,13 @@
 import { hasOpenLetters } from "@nabu/core";
 import type { OrthographyProfile, SchemeId } from "@nabu/schema";
 import { useEffect, useRef, useState, type CSSProperties, type JSX, type ReactNode } from "react";
-import { Button, Dialog, Heading, Modal, ProgressBar } from "react-aria-components";
-import { CloseIcon } from "../icons.tsx";
+import { Button, Dialog, Heading, Modal, ProgressBar, ToggleButton } from "react-aria-components";
+import { useTranslator } from "../context.tsx";
+import { CloseIcon, ReadingsOffIcon, ReadingsOnIcon } from "../icons.tsx";
 import { chromeClass, useChrome } from "../UiRoot.tsx";
 import { DisplayMenu, hasDisplayChoices, useDisplay, type Display, type DisplayChoice } from "./Display.tsx";
 import styles from "./Player.module.css";
-import { fades, useReadings, type Readings } from "./Readings.tsx";
+import { fades, schemeName, useReadings, type Readings } from "./Readings.tsx";
 import { digitIndex, inDialog, typingInField, type Shortcuts, type WritingMode } from "./shared.ts";
 import { SoundToggle } from "./SoundToggle.tsx";
 
@@ -28,15 +29,28 @@ export interface PlayerKeys {
   readonly enterFrom?: { readonly current: HTMLElement | null } | undefined;
   /** Where the card's view registers its number keys and Backspace, or undefined: no card now. */
   readonly shortcuts: { readonly current: Shortcuts | null } | undefined;
+  /** Show or hide on-demand readings for the current card or story step (Shift+Enter), when that is how they show. */
+  readonly toggleReadings?: (() => void) | undefined;
 }
 
 /**
  * A key the session takes: Enter checks and continues, number keys and Backspace go to the card's
  * view. Never during IME composition (§6.7), inside a text field (it handles its own Enter), or in a
  * dialog: the quit dialog, a correction's form, a menu (P11). Their keys are theirs.
+ *
+ * Shift+Enter shows or hides on-demand readings, where they show so. It types nothing on any keyboard
+ * layout, so it works from a text field too, and from a focused button, which it does not press.
  */
-const onPlayerKey = (e: globalThis.KeyboardEvent, keys: PlayerKeys): void => {
-  if (e.isComposing || e.keyCode === 229 || typingInField(e.target) || inDialog(e.target)) return;
+export const onPlayerKey = (e: globalThis.KeyboardEvent, keys: PlayerKeys): void => {
+  if (e.isComposing || e.keyCode === 229 || inDialog(e.target)) return;
+  if (e.key === "Enter" && e.shiftKey && !e.ctrlKey && !e.metaKey && !e.altKey && keys.toggleReadings !== undefined) {
+    e.preventDefault();
+    e.stopPropagation();
+    // A held key repeats: once is enough.
+    if (!e.repeat) keys.toggleReadings();
+    return;
+  }
+  if (typingInField(e.target)) return;
   if (e.key === "Enter") {
     const control = e.target instanceof HTMLElement ? e.target.closest("button, a, [role=switch]") : null;
     if (control !== null && control !== keys.enterFrom?.current) return;
@@ -108,6 +122,16 @@ export interface Toggles {
   readonly fade: boolean;
   /** Words read before keep what the script leaves unwritten (ADR 0141): the learner shows the layer so. */
   readonly open: boolean;
+  /** Readings are in on-demand mode: hidden per card/step until toggled by the header button or Shift+Enter. */
+  readonly peekable: boolean;
+  /** Whether readings are currently peeked on for `stepKey`. */
+  readonly peekingAt: (stepKey: string) => boolean;
+  /** Show or hide on-demand readings for `stepKey`. */
+  readonly setPeeking: (stepKey: string, on: boolean) => void;
+  /** Flip on-demand readings for `stepKey`. */
+  readonly togglePeek: (stepKey: string) => void;
+  /** The effective ruby layer for `stepKey`: hidden until peeked in on-demand mode, else `readings.shown`. */
+  readonly rubyAt: (stepKey: string) => SchemeId | false;
 }
 
 /**
@@ -117,8 +141,28 @@ export interface Toggles {
  */
 export const useToggles = (profile: OrthographyProfile | undefined, scope: "wordbank" | "reading", props: ToggleProps): Toggles => {
   const [sound, setSound] = useState(props.sound !== false);
-  const display = useDisplay(profile, scope, props.writingMode, props.display, props.onDisplayChange);
-  const readings = useReadings(profile, props.reading, props.onReadingChange);
+  const rawDisplay = useDisplay(profile, scope, props.writingMode, props.display, props.onDisplayChange);
+  const rawReadings = useReadings(profile, props.reading, props.onReadingChange);
+  const [peekedFor, setPeekedFor] = useState<string | undefined>(undefined);
+  const display: Display = {
+    ...rawDisplay,
+    setReadings: (next) => {
+      setPeekedFor(undefined);
+      rawDisplay.setReadings(next);
+    },
+  };
+  const readings: Readings = {
+    ...rawReadings,
+    choose: (scheme) => {
+      setPeekedFor(undefined);
+      rawReadings.choose(scheme);
+    },
+  };
+  const peekable = readings.shown !== false && display.readings === "peek";
+  const peekingAt = (stepKey: string): boolean => peekable && peekedFor === stepKey;
+  const setPeeking = (stepKey: string, on: boolean): void => setPeekedFor(on ? stepKey : undefined);
+  const togglePeek = (stepKey: string): void => setPeekedFor((prev) => (prev === stepKey ? undefined : stepKey));
+  const rubyAt = (stepKey: string): SchemeId | false => (peekable ? (peekingAt(stepKey) ? readings.shown : false) : readings.shown);
   return {
     sound,
     setSound: (on) => {
@@ -130,15 +174,65 @@ export const useToggles = (profile: OrthographyProfile | undefined, scope: "word
     glossRuby: readings.shown !== false ? readings.shown : (readings.layers[0]?.scheme ?? false),
     fade: (display.readings === "new" || display.readings === "open") && fades(readings.layers.find((l) => l.scheme === readings.shown)),
     open: display.readings === "open" && readings.shown !== false && hasOpenLetters(readings.shown),
+    peekable,
+    peekingAt,
+    setPeeking,
+    togglePeek,
+    rubyAt,
   };
 };
 
 /**
- * The header's toggles: readings, vowel marks and vertical text behind one button, so they take no
- * room above the card or the story (P12), where the profile offers a choice; then the sound switch (P6).
+ * The quick readings toggle in a lesson's or story's header when readings are set to "On demand":
+ * hidden at the start of each card or story step, and one tap (or Shift+Enter) shows or hides readings
+ * for the current one. A tap leaves the focus where it was, so Enter still checks and a text field
+ * keeps its on-screen keyboard; Tab reaches the button as any other.
  */
-export const HeaderToggles = ({ profile, toggles, open = false }: { readonly profile: OrthographyProfile | undefined; readonly toggles: Toggles; readonly open?: boolean }): JSX.Element => (
+export const ReadingsToggle = ({
+  on,
+  onChange,
+  scheme,
+}: {
+  readonly on: boolean;
+  readonly onChange: (on: boolean) => void;
+  readonly scheme: SchemeId;
+}): JSX.Element => {
+  const t = useTranslator();
+  return (
+    <ToggleButton
+      className={`${styles.iconButton} ${styles.peekButton}`}
+      isSelected={on}
+      onChange={onChange}
+      preventFocusOnPress
+      render={(button) => <button {...button} aria-keyshortcuts="Shift+Enter" />}
+      aria-label={t.format("player.readings.peek.toggle", { scheme: schemeName(t, scheme) })}
+      data-action="readings-peek"
+      data-readings-peek={on ? "on" : "off"}
+    >
+      {on ? <ReadingsOnIcon /> : <ReadingsOffIcon />}
+    </ToggleButton>
+  );
+};
+
+/**
+ * The header's toggles: an on-demand readings toggle when enabled, then readings, vowel marks and
+ * vertical text behind one button (P12) where the profile offers a choice, then the sound switch (P6).
+ */
+export const HeaderToggles = ({
+  profile,
+  toggles,
+  stepKey = "",
+  open = false,
+}: {
+  readonly profile: OrthographyProfile | undefined;
+  readonly toggles: Toggles;
+  readonly stepKey?: string;
+  readonly open?: boolean;
+}): JSX.Element => (
   <>
+    {toggles.peekable && toggles.readings.shown !== false && (
+      <ReadingsToggle on={toggles.peekingAt(stepKey)} onChange={(on) => toggles.setPeeking(stepKey, on)} scheme={toggles.readings.shown} />
+    )}
     {hasDisplayChoices(profile, toggles.readings, toggles.display) && <DisplayMenu profile={profile} readings={toggles.readings} display={toggles.display} defaultOpen={open} />}
     <SoundToggle on={toggles.sound} onChange={toggles.setSound} />
   </>
