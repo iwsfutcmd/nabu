@@ -13,11 +13,11 @@
  */
 import { readdirSync, readFileSync } from "node:fs";
 import { GATE_MIN_ADVERSARIAL, gateOf, accepts, productionAccept, type EvalResult } from "@nabu/core/ai";
-import { createGrader, type Grader } from "@nabu/core/lesson";
+import { createGrader, sentenceById, type Grader } from "@nabu/core/lesson";
 import type { EvalGate, EvalItem, JudgeOutput } from "@nabu/schema";
 import type { Courses } from "./ai/courses.ts";
 import { validAi, type Gateway } from "./ai/gateway.ts";
-import { judgeVars, sentenceOf } from "./ai/routes.ts";
+import { judgeVars } from "./ai/routes.ts";
 
 export const EVALS = new URL("../../../evals/", import.meta.url);
 
@@ -68,7 +68,7 @@ export const check = (loaded: readonly LoadedItem[], courses: Courses): string[]
       problems.push(`${at}: no course ${item.course} in ${item.orthography}`);
       continue;
     }
-    const sentence = sentenceOf(course, item.item);
+    const sentence = sentenceById(course, item.item);
     if (sentence === undefined) {
       problems.push(`${at}: no sentence ${item.item}`);
       continue;
@@ -110,7 +110,7 @@ export const run = async (loaded: readonly LoadedItem[], courses: Courses, gatew
   const groups = new Map<string, GroupResult["results"][number][]>();
   for (const { item } of loaded) {
     const course = courses.get(item.course, item.orthography);
-    const sentence = course === undefined ? undefined : sentenceOf(course, item.item);
+    const sentence = course === undefined ? undefined : sentenceById(course, item.item);
     const accept = sentence === undefined ? undefined : productionAccept(sentence, item.orthography);
     if (course === undefined || sentence === undefined || accept === undefined) continue;
     const res = await gateway.call<JudgeOutput>({
@@ -120,7 +120,7 @@ export const run = async (loaded: readonly LoadedItem[], courses: Courses, gatew
       subject,
       course: item.course,
       orthography: item.orthography,
-      vars: judgeVars(course, sentence, item.orthography, course.supportKey, accept, item.answer),
+      vars: await judgeVars(course, sentence, item.orthography, course.supportKey, accept, item.answer),
     });
     const verdict = res.ok ? res.value.output : undefined;
     groups.set(key(item), [...(groups.get(key(item)) ?? []), { id: item.id, category: item.category, expect: item.expect, accepted: verdict === undefined ? undefined : accepts(verdict), verdict }]);

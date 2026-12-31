@@ -13,8 +13,9 @@
 import { acceptForJudge, accepts, answerUnitsPrompt, checkTurn, explanationOf, gateOpen, judgeable, knownForms, productionAccept, provisionalOutcome, autoTokens, ROLEPLAY_HISTORY, textBase, type ExplanationContext, type TextBase } from "@nabu/core/ai";
 import { localDateOf } from "@nabu/core/game";
 import { replayFor } from "@nabu/core/learner";
-import { allSentences, sentenceNotes, sentenceRegisters, TEMPLATES, type CourseView, type TemplateId } from "@nabu/core/lesson";
+import { sentenceById, sentenceNotes, sentencePersons, sentenceRegisters, TEMPLATES, type CourseView, type TemplateId } from "@nabu/core/lesson";
 import { surfaceOf } from "@nabu/core/text";
+import { loadTranslator, personsMessages } from "@nabu/i18n";
 import type { AnswerSubmitted, BundleScenario, BundleSentence, EvalGate, ExplanationOutput, JudgeOutput, JudgeVerdict, OutcomeRevised, RoleplayOutput, RoleplayTurn, TaggedText } from "@nabu/schema";
 import { createHash } from "node:crypto";
 import type { Context, Hono } from "hono";
@@ -76,22 +77,31 @@ const failure = (c: Context, error: GatewayError) => {
  * What the judge prompt is filled with (§13.2): the course's own sentence and accept set, the answer
  * as data. The register is the sentence's where it tags one, else its course's (ADR 0147); every one
  * where it tags several (a Javanese sentence right in two speech levels, ADR 0175). What its author says of it ("of
- * someone you respect") stands after it in brackets, as the learner saw it under the prompt.
+ * someone you respect"), and who speaks and is spoken to (ADR 0056), stand after it in brackets, as the learner saw them
+ * under the prompt.
  */
-export const judgeVars = (course: CourseView, sentence: BundleSentence, orthography: string, supportKey: string, accept: string, raw: string): Record<string, string> => {
+export const judgeVars = async (course: CourseView, sentence: BundleSentence, orthography: string, supportKey: string, accept: string, raw: string): Promise<Record<string, string>> => {
   const support = sentence.translations[supportKey];
   return {
     from: languageName(support?.text.lang ?? supportKey),
     to: languageName(sentence.forms[orthography]?.text.lang ?? orthography),
-    prompt: [text(support?.text), ...sentenceNotes(sentence, supportKey).map((note) => `(${text(note)})`)].join(" "),
+    prompt: await promptShown(sentence, supportKey),
     accept: acceptForJudge(accept).join("\n"),
     register: (sentenceRegisters(sentence).length > 0 ? sentenceRegisters(sentence) : (course.registers ?? ["everyday"])).join(" or "),
     answer: asData(raw),
   };
 };
 
-export const sentenceOf = (course: CourseView, id: string): BundleSentence | undefined => allSentences(course).find((s) => s.id === id);
-const scenarioOf = (course: CourseView, id: string): BundleScenario | undefined => course.units.flatMap((u) => u.scenarios ?? []).find((s) => s.id === id);
+/** A sentence's meaning with what is told beside it under a prompt into the target: the persons, in the learner's language, then its author's words. */
+const promptShown = async (sentence: BundleSentence, supportKey: string): Promise<string> => {
+  const support = sentence.translations[supportKey]?.text;
+  const persons = personsMessages(sentencePersons(sentence));
+  const t = persons.length === 0 ? undefined : await loadTranslator(support?.lang ?? supportKey);
+  const told = [...(t === undefined ? [] : persons.map(({ id }) => t.format(id))), ...sentenceNotes(sentence, supportKey).map(text)];
+  return [text(support), ...told.map((note) => `(${note})`)].join(" ");
+};
+
+const scenarioOf = (course: CourseView, id: string): BundleScenario | undefined => (course.allUnits ?? course.units).flatMap((u) => u.scenarios ?? []).find((s) => s.id === id);
 const text = (t: TaggedText | undefined): string => (t === undefined ? "" : surfaceOf(t));
 
 /** An answer event from a request body, if it is valid and this user's. */
@@ -116,7 +126,7 @@ export const aiRoutes = (app: Hono<Env>, deps: AiDeps): void => {
     return c.json({
       judge: on && judgeOn(course, orthography),
       explain: on && !gateway.killed("explain", course, orthography),
-      roleplay: on && !gateway.killed("roleplay", course, orthography) && view.units.some((u) => (u.scenarios ?? []).length > 0),
+      roleplay: on && !gateway.killed("roleplay", course, orthography) && (view.allUnits ?? view.units).some((u) => (u.scenarios ?? []).length > 0),
     });
   });
 
@@ -126,7 +136,7 @@ export const aiRoutes = (app: Hono<Env>, deps: AiDeps): void => {
     if (e === undefined) return c.json({ error: "invalid-answer" }, 400);
     if (!judgeable(e)) return c.json({ error: "not-judgeable" }, 422);
     const course = courses.get(e.course, e.orthography);
-    const sentence = course === undefined ? undefined : sentenceOf(course, e.exercise.item);
+    const sentence = course === undefined ? undefined : sentenceById(course, e.exercise.item);
     const accept = sentence === undefined ? undefined : productionAccept(sentence, e.orthography);
     if (course === undefined || sentence === undefined || accept === undefined) return c.json({ error: "unknown-item" }, 404);
     if (!judgeOn(e.course, e.orthography)) return c.json({ verdict: null, reason: "off" });
@@ -139,7 +149,7 @@ export const aiRoutes = (app: Hono<Env>, deps: AiDeps): void => {
       course: e.course,
       orthography: e.orthography,
       cacheKey: [e.course, e.orthography, e.exercise.template, sentence.id, normalizedAnswer(courses, e.course, e.orthography, raw)],
-      vars: judgeVars(course, sentence, e.orthography, e.support, accept, raw),
+      vars: await judgeVars(course, sentence, e.orthography, e.support, accept, raw),
     });
     if (!result.ok) return failure(c, result.error);
     const { output, provenance } = result.value;
@@ -184,7 +194,7 @@ export const aiRoutes = (app: Hono<Env>, deps: AiDeps): void => {
     const raw = e.input.raw ?? "";
     if (!EXPLAINED.has(e.exercise.template) || e.outcome.kind.startsWith("CORRECT") || raw.trim() === "") return c.json({ error: "not-explainable" }, 422);
     const course = courses.get(e.course, e.orthography);
-    const sentence = course === undefined ? undefined : sentenceOf(course, e.exercise.item);
+    const sentence = course === undefined ? undefined : sentenceById(course, e.exercise.item);
     const target = sentence?.forms[e.orthography];
     const support = sentence?.translations[e.support];
     if (course === undefined || sentence === undefined || target === undefined || support === undefined) return c.json({ error: "unknown-item" }, 404);
@@ -207,7 +217,7 @@ export const aiRoutes = (app: Hono<Env>, deps: AiDeps): void => {
         support: languageName(new Intl.Locale(support.text.lang).language),
         from: languageName(intoTarget ? support.text.lang : target.text.lang),
         to: languageName(intoTarget ? target.text.lang : support.text.lang),
-        prompt: intoTarget ? text(support.text) : text(target.text),
+        prompt: intoTarget ? await promptShown(sentence, e.support) : text(target.text),
         solution,
         notes: e.outcome.notes.length === 0 ? "none" : e.outcome.notes.join(", "),
         answer: asData(raw),

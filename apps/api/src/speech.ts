@@ -18,7 +18,7 @@
  * logged, here or there. Calls count against a daily budget per learner (hashed id).
  */
 import { autoTokens, textBase } from "@nabu/core/ai";
-import { allSentences, createGrader, profileOf, type CourseView, type Grader } from "@nabu/core/lesson";
+import { createGrader, profileOf, sentenceById, type CourseView, type Grader } from "@nabu/core/lesson";
 import type { SpeechSetup } from "@nabu/schema";
 import { sql } from "drizzle-orm";
 import type { Hono } from "hono";
@@ -95,7 +95,7 @@ export const speechRoutes = (app: Hono<Env>, deps: SpeechDeps): void => {
   app.post("/v1/speech/score", async (c) => {
     const b = (await c.req.json().catch(() => undefined)) as Record<string, unknown> | undefined;
     const course = typeof b?.["course"] === "string" && typeof b["orthography"] === "string" ? courses.get(b["course"], b["orthography"]) : undefined;
-    const sentence = course === undefined ? undefined : allSentences(course).find((s) => s.id === b?.["item"]);
+    const sentence = course === undefined || typeof b?.["item"] !== "string" ? undefined : sentenceById(course, b["item"]);
     const form = sentence?.forms[course?.orthography ?? ""];
     const pcm = pcmOf(b?.["audio"], b?.["sampleRate"]);
     if (course === undefined || sentence === undefined || form === undefined) return c.json({ error: "unknown-item" }, 404);

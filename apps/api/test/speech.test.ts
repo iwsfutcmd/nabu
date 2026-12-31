@@ -74,6 +74,8 @@ describe("speech scoring", () => {
     reply = { status: 200, body: { transcript: "خداحافظ" } };
     const wrong = (await (await app.request("/v1/speech/score", request("POST", fa, token))).json()) as { words: { verdict: string } };
     expect(wrong.words.verdict).toBe("WRONG");
+    // A sentence of another track is found too (#799).
+    expect((await app.request("/v1/speech/score", request("POST", { ...fa, item: "s.cf01.32" }, token))).status).toBe(200);
   });
 
   it("sends the service what the orthography's profile says: the language, its recognizer and its phones", async () => {

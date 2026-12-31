@@ -8,11 +8,11 @@ import { readdirSync, readFileSync } from "node:fs";
 import type { EvalGate, JudgeVerdict, LearnerEvent, OrthographyId } from "@nabu/schema";
 import { ROLEPLAY_HISTORY } from "@nabu/core/ai";
 import { replay } from "@nabu/core/learner";
-import { onTrack, skillOf, type TemplateId } from "@nabu/core/lesson";
+import { sentenceById, skillOf, type TemplateId } from "@nabu/core/lesson";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createAccounts } from "../src/accounts.ts";
 import { createCourses } from "../src/ai/courses.ts";
-import { judgeVars, sentenceOf } from "../src/ai/routes.ts";
+import { judgeVars } from "../src/ai/routes.ts";
 import { createGateway, killSwitch, standalone, validAi, type Gateway } from "../src/ai/gateway.ts";
 import { asData, loadPrompt, placeholders, PROMPTS, render } from "../src/ai/prompts.ts";
 import { createProvider, providerFromEnv, type CompletionRequest, type Provider, type Transport } from "../src/ai/providers.ts";
@@ -189,11 +189,11 @@ const base = (course = "yue", orthography: OrthographyId = YUE) => ({
 });
 
 /** A typed answer to s.12 (我係學生 "I am a student") graded WRONG. */
-const typedAnswer = (raw: string, template: TemplateId = "translate-type.l1-l2"): LearnerEvent =>
+const typedAnswer = (raw: string, template: TemplateId = "translate-type.l1-l2", item = "s.12"): LearnerEvent =>
   ({
     ...base(),
     type: "answer_submitted",
-    exercise: { id: "x", template, item: "s.12", parts: ["lexeme:我", "lexeme:係", "lexeme:學生"] },
+    exercise: { id: "x", template, item, parts: ["lexeme:我", "lexeme:係", "lexeme:學生"] },
     attempt: 1,
     input: { method: "text", raw, latencyMs: 6000 },
     outcome: {
@@ -222,14 +222,18 @@ const sentence12 = (): string => {
 };
 
 describe("what the judge is told of a sentence", () => {
-  it("is what the learner was: the situation its author names stands beside the prompt (ADR 0147)", () => {
-    const whole = createCourses().get("fa", "fa-Arab/standard");
-    const course = whole === undefined ? undefined : onTrack(whole, "closed-first");
-    const sentence = course === undefined ? undefined : sentenceOf(course, "s.cf01.32");
+  it("is what the learner was: the situation its author names stands beside the prompt (ADR 0147)", async () => {
+    const course = createCourses().get("fa", "fa-Arab/standard");
+    // A sentence of the closed-first track, on the course as the server reads it (#799).
+    const sentence = course === undefined ? undefined : sentenceById(course, "s.cf01.32");
     if (course === undefined || sentence === undefined) throw new Error("no s.cf01.32");
-    const prompt = (s: typeof sentence): string | undefined => judgeVars(course, s, "fa-Arab/standard", "en", "x", "y")["prompt"];
-    expect(prompt(sentence)).toBe("He is Kaveh. (of someone you respect)");
-    expect(prompt({ ...sentence, tags: [] })).toBe("He is Kaveh.");
+    const prompt = async (s: typeof sentence): Promise<string | undefined> => (await judgeVars(course, s, "fa-Arab/standard", "en", "x", "y"))["prompt"];
+    expect(await prompt(sentence)).toBe("He is Kaveh. (of someone you respect)");
+    expect(await prompt({ ...sentence, tags: [] })).toBe("He is Kaveh.");
+    // Who speaks and is spoken to, in the words of the tags under the prompt (#800), before what its author says.
+    expect(await prompt({ ...sentence, tags: [...(sentence.tags ?? []), { persons: { speaker: "f", addressee: "sg", address: "polite" } }] })).toBe(
+      "He is Kaveh. (a woman speaking) (to one person) (polite) (of someone you respect)",
+    );
   });
 });
 
@@ -276,6 +280,18 @@ describe("the judge", () => {
     const queue = await app.request("/admin/v1/reports?status=pending", request("GET", undefined, ADMIN));
     const { reports } = (await queue.json()) as { reports: { answer: string; judge?: unknown; reports: number }[] };
     expect(reports.find((r) => r.answer === "我係個學生")).toMatchObject({ reports: 1, judge: { verdict: "accept" } });
+  });
+
+  it("judges and explains an answer to a sentence of another track, told who is spoken to (#799, #800)", async () => {
+    const { token } = await signUp();
+    const answer = typedAnswer("你哋個朋友", "translate-type.l1-l2", "s.cf03.23");
+    model.replies.push({ verdict: "reject", confidence: 0.99, category: "meaning-change" });
+    expect((await app.request("/v1/ai/judge", request("POST", { answer }, token))).status).toBe(200);
+    expect(model.prompts.at(-1)).toContain("Sentence: Your friend (to one person)\n");
+    model.replies.push({ segments: [{ kind: "support", text: "This is said to several people." }] });
+    expect((await app.request("/v1/ai/explain", request("POST", { answer }, token))).status).toBe(200);
+    expect(model.prompts.at(-1)).toContain("Your friend (to one person)");
+    expect((await app.request("/v1/ai/judge", request("POST", { answer: typedAnswer("x", "translate-type.l1-l2", "s.none") }, token))).status).toBe(404);
   });
 
   it("rejects below the threshold and on reject verdicts; never runs on tiles or right answers", async () => {
