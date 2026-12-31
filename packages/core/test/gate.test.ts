@@ -87,7 +87,7 @@ describe.each(POOLS)("gate cards on $label's pool", ({ view: course }) => {
   it("are made for every test, in both directions where the sentence can be produced", () => {
     expect(pool.length).toBeGreaterThan(0);
     expect(productions.length).toBeGreaterThan(0);
-    for (const { sentence } of pool) for (const test of sentence.tests ?? []) expect(makeGate(course, sentence, test, "understanding"), sentence.id).toBeDefined();
+    for (const { sentence } of pool) for (const test of sentence.tests ?? []) expect(makeGate(course, sentence, test, "understanding") !== undefined, sentence.id).toBe(test.kind !== "phrase");
   });
 
   it("find the words a production gate tests", () => {

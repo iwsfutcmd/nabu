@@ -83,3 +83,30 @@ def test_each_sentence_says_where_it_uses_a_rule(core_cli: CoreCli) -> None:
         if (p.atom, p.shows, p.decides) == (q.atom, q.shows, q.decides) and p.value != q.value
     ]
     assert {("1", "3"), ("Masc", "Fem"), ("Fem", "Masc"), ("Sing", "Plur")} <= set(moved)
+
+
+def test_a_gate_tests_a_rule_on_two_words_new_together(core_cli: CoreCli) -> None:
+    _diags, compiled = compiled_course(core_cli, "es")
+    assert compiled is not None and compiled.tokens is not None
+    tokens = compiled.tokens
+    forms = place(tokens, find(tokens, compiled.orthographies[0], core_cli), core_cli)
+    counted = count("es", tokens, compiled.units, forms, core_cli)
+    asked: set[tuple[str, str]] = set()
+    for u in compiled.units:
+        track = str(u.track) if u.track else "main"
+        for s in u.gates or []:
+            mine = [t for t in s.tests or [] if t.kind == "phrase"]
+            assert not mine or s.production
+            # A rule once a sentence, after what else it tests.
+            assert (s.tests or [])[-len(mine) :] == mine or not mine
+            assert len({t.target for t in mine}) == len(mine)
+            for t in mine:
+                counts = counted.atoms[t.target][track]
+                assert (str(t.host), str(t.with_)) in {f.pair for f in counts.fresh}
+                asked.add((track, t.target))
+    # Every rule with a new pair in a sentence asked in production has a gate.
+    made = {str(s.id) for u in compiled.units for s in u.gates or [] if s.production}
+    for atom, by in counted.atoms.items():
+        for track, c in by.items():
+            if c.lack() != "one-value" and any(f.item in made for f in c.fresh):
+                assert (track, atom) in asked

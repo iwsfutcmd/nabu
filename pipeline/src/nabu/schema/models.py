@@ -5600,7 +5600,7 @@ class BundleAtom(BaseModel):
 
 class BundleGateTest(BaseModel):
     """
-    One thing a gate sentence tests (ADR 0173): a rule's atom or a bound lexeme on a word the track's lessons and stories never write with it (`host`), a spelling's or reading's atom at a new site in its host's form, or a closed-class lexeme (or its own allomorph) in a sentence never seen. Every other gated part of the sentence must be learned, but those in `ready` (a cycle: each of their gates holds this target), which may stand at ready; a part no gate tests stands at ready as well.
+    One thing a gate sentence tests (ADR 0173): a rule's atom or a bound lexeme on a word the track's lessons and stories never write with it (`host`), a spelling's or reading's atom at a new site in its host's form, a closed-class lexeme (or its own allomorph) in a sentence never seen, or a rule of a phrase (`phrase`, asked in production alone) on two words no lesson, story or composed sentence of the track puts together so. Every other gated part of the sentence must be learned, but those in `ready` (a cycle: each of their gates holds this target), which may stand at ready; a part no gate tests stands at ready as well.
     """
 
     model_config = ConfigDict(
@@ -5610,13 +5610,22 @@ class BundleGateTest(BaseModel):
     target: Annotated[
         str,
         Field(
-            description="The atom or lexeme tested: lexeme:dat|after.endsIn=k, rule:uz-vowel-drop, spell:<profile>|…, reading:<scheme>|…, lexeme:abl."
+            description="The atom or lexeme tested: lexeme:dat|after.endsIn=k, rule:uz-vowel-drop, spell:<profile>|…, reading:<scheme>|…, lexeme:abl, phrase:amod|Gender."
         ),
     ]
-    kind: Literal["allomorph", "rule", "spell", "reading", "affix", "closed", "own"]
+    kind: Literal["allomorph", "rule", "spell", "reading", "affix", "closed", "own", "phrase"]
     host: Annotated[
         LexemeId | None,
-        Field(description="The word it is tested on, where its gate needs a new host."),
+        Field(
+            description="The word it is tested on, where its gate needs a new host; of a rule of a phrase, the word that shows it."
+        ),
+    ] = None
+    with_: Annotated[
+        LexemeId | None,
+        Field(
+            alias="with",
+            description="Of a rule of a phrase, the word that decides it (the noun an adjective agrees with).",
+        ),
     ] = None
     ready: Annotated[list[str] | None, Field(min_length=1)] = None
 

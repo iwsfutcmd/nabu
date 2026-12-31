@@ -5,9 +5,10 @@ An atom is a relation and what it decides (core `phraseAtoms`): an adjective tak
 gender (`phrase:amod|Gender`), a verb its subject's person (`phrase:nsubj|Person`), a subject the
 nominative (`phrase:nsubj|as`), an adjective its place (`phrase:amod|at`). An instance is a pair of
 words in that relation, and a new one a pair the learner has never seen together there. So, for
-each track: the pairs its lessons and its stories write, and those only its gate sentences do. Two
-new pairs establish a rule, each with another value where it has one, and, of a feature the noun
-has of its own (its gender), one of the two with a noun that hides it or misleads (es noche, mano).
+each track: the pairs its lessons and its stories write, and those only its gate sentences do (one
+a composed sentence writes is not new either). Two new pairs establish a rule, each with another
+value where it has one, and, of a feature the noun has of its own (its gender), one of the two with
+a noun that hides it or misleads (es noche, mano).
 What the gates lack for that is the atom's `lack`.
 
 Heads are the ones stated, found and placed (nabu.heads). Nothing here realises: core reads the
@@ -16,7 +17,7 @@ atoms."""
 from __future__ import annotations
 
 from collections import defaultdict
-from collections.abc import Iterable, Sequence
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
 from itertools import combinations
 from typing import Any, cast
@@ -66,7 +67,7 @@ class Counts:
         (no two of two values where one has a noun that does not show its own), or nothing (`ok`).
         `one-value` where the lessons write one value alone (mr's objects are all third persons):
         the course teaches an ending there, and no rule that chooses it."""
-        if len(self.values) == 1:
+        if not teaches(self.values):
             return "one-value"
         by_pair = {u.pair for u in self.fresh}
         if len(by_pair) < ESTABLISHING_PAIRS:
@@ -78,7 +79,7 @@ class Counts:
                 return "values"
             twos = differ
         if any(u.noun is not None for u in self.fresh) and not any(
-            u.noun in ("hides", "misleads") for t in twos for u in t
+            told_apart(u.noun) for t in twos for u in t
         ):
             return "noun"
         return "ok"
@@ -90,6 +91,30 @@ class Phrases:
     tracks: list[str]
     #: atom → track → its counts, on the tracks whose lessons write it.
     atoms: dict[str, dict[str, Counts]]
+
+
+def pair_of(shows: list[dict[str, Any]], decides: list[dict[str, Any]]) -> Pair | None:
+    """Two words, as the lexemes they are forms of."""
+    a, b = base_of(shows), base_of(decides)
+    return None if a is None or b is None else (str(a["lexeme"]), str(b["lexeme"]))
+
+
+def value_of(atom: Mapping[str, Any]) -> str | None:
+    """The value core's atom has there; a case a role asks (`as`) is one value by its nature, with
+    nothing to tell apart."""
+    value = atom.get("value") if atom["by"] != "as" else None
+    return None if value is None else str(value)
+
+
+def told_apart(noun: str | None) -> bool:
+    """Whether the deciding noun does not show its own value: agreement there is no rhyme."""
+    return noun in ("hides", "misleads")
+
+
+def teaches(values: set[str]) -> bool:
+    """Whether lessons writing these values of a rule teach one: with a single value they teach an
+    ending, and no rule that chooses it (mr's objects are all third persons)."""
+    return len(values) != 1
 
 
 def uses(report: TokenReport, forms: Sequence[FormHeads], cli: CoreCli) -> list[Use]:
@@ -110,35 +135,48 @@ def uses(report: TokenReport, forms: Sequence[FormHeads], cli: CoreCli) -> list[
     )
     out: list[Use] = []
     for f, found in zip(forms, results, strict=True):
-        bases = [base_of(s.written) for s in f.sites]
         for a in cast(list[dict[str, Any]], found):
-            shows, decides = bases[int(a["n"]) - 1], bases[int(a["with"]) - 1]
-            if shows is None or decides is None:
+            pair = pair_of(f.sites[int(a["n"]) - 1].written, f.sites[int(a["with"]) - 1].written)
+            if pair is None:
                 continue
-            # A case a role asks (`as`) is one value by its nature: nothing to tell apart there.
-            value = a.get("value") if a["by"] != "as" else None
             out.append(
                 Use(
                     str(a["atom"]),
                     f.item,
                     int(a["n"]),
                     int(a["with"]),
-                    (str(shows["lexeme"]), str(decides["lexeme"])),
-                    None if value is None else str(value),
+                    pair,
+                    value_of(a),
                     a.get("noun"),
                 )
             )
     return out
 
 
-def _kinds(units: Iterable[BundleUnit]) -> dict[str, tuple[str, str]]:
-    """Item id → its track, and whether it is a lesson's, a story's or a gate's."""
+def where_of(units: Iterable[BundleUnit]) -> dict[str, tuple[str, str]]:
+    """Item id → its track, and whether it is a lesson's, a story's, a gate's or a composed one."""
     out: dict[str, tuple[str, str]] = {}
     for u in units:
         track = str(u.track) if u.track else MAIN
         out.update({str(s.id): (track, "lesson") for s in u.sentences})
         out.update({str(s.id): (track, "gate") for s in u.gates or []})
         out.update({str(s.id): (track, "story") for s in u.stories or []})
+        out.update({str(s.id): (track, "composed") for s in u.composed or []})
+    return out
+
+
+def _composed(units: Iterable[BundleUnit]) -> set[tuple[str, str, Pair]]:
+    """The pairs the composed sentences write (as they ship, `phrases`): track, rule, pair."""
+    out: set[tuple[str, str, Pair]] = set()
+    for u in units:
+        track = str(u.track) if u.track else MAIN
+        for c in u.composed or []:
+            for form in c.forms.values():
+                tokens = form.text.model_dump(mode="json", by_alias=True)["tokens"]
+                for p in form.phrases or []:
+                    pair = pair_of(tokens[p.shows]["lexemes"], tokens[p.decides]["lexemes"])
+                    if pair is not None:
+                        out.add((track, p.atom, pair))
     return out
 
 
@@ -151,7 +189,8 @@ def count(
 ) -> Phrases:
     """Each rule of a phrase the course's lessons write, by track. `placed`: its forms in one
     orthography, with every head stated, found and placed (`nabu.heads.place`)."""
-    where = _kinds(units)
+    where = where_of(units)
+    composed = _composed(units)
     atoms: dict[str, dict[str, Counts]] = defaultdict(lambda: defaultdict(Counts))
     gates: list[tuple[str, Use]] = []
     for u in uses(report, placed, cli):
@@ -167,7 +206,9 @@ def count(
             counts.values.add(u.value)
     for track, u in gates:
         counts = atoms.get(u.atom, {}).get(track)
-        if counts is not None and u.pair not in counts.lessons and u.pair not in counts.stories:
+        if counts is None or u.pair in counts.lessons or u.pair in counts.stories:
+            continue
+        if (track, u.atom, u.pair) not in composed:
             counts.fresh.append(u)
     tracks = list(dict.fromkeys([MAIN, *(str(u.track) for u in units if u.track)]))
     return Phrases(

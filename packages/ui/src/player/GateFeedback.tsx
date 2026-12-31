@@ -8,7 +8,7 @@
  * nothing else. A claim the learner made (the session's `revised`) counts as the grade would have.
  */
 import type { Verdict } from "@nabu/core";
-import { gateMissOf, gateWrites } from "@nabu/core/learner";
+import { gateMiss, gateWrites } from "@nabu/core/learner";
 import { gateNames, isCorrect, labelParts, type CourseView, type GateCondition, type GateName, type GateProduce, type GateUnderstand, type Outcome } from "@nabu/core/lesson";
 import { orthographyName } from "@nabu/i18n";
 import { Fragment, type JSX, type ReactNode } from "react";
@@ -54,6 +54,10 @@ const NameOf = ({ name, course }: { readonly name: GateName; readonly course: Co
       return <>{t.format("player.gate.name.writing", { orthography: name.scheme === undefined ? orthographyName(t, course, name.orthography) : schemeName(t, name.scheme) })}</>;
     case "reading":
       return <>{t.format("player.gate.name.reading", { scheme: schemeName(t, name.scheme as SchemeId) })}</>;
+    case "phrase": {
+      const [words, what] = [`player.gate.phrase.words.${name.relation.replaceAll(":", "-")}`, `player.gate.phrase.what.${name.asks}`];
+      return <>{t.has(words) && t.has(what) ? t.format("player.gate.name.phrase", { words: t.format(words), what: t.format(what) }) : t.format("player.gate.name.unnamed")}</>;
+    }
     case "unnamed":
       return <>{t.format("player.gate.name.unnamed")}</>;
   }
@@ -102,7 +106,7 @@ export const GateFeedback = ({ ex, outcome, course, revised }: GateFeedbackProps
   const claimed = right && !isCorrect(outcome.verdict);
   // Right, but on a line that leaves out what the gate tests: right, and no more (never "missed").
   const passed = right && gateWrites(ex, outcome, course.profiles) !== false;
-  const miss = right ? undefined : gateMissOf(ex, outcome, course.profiles);
+  const miss = right ? undefined : gateMiss(ex, outcome, course);
   const state = passed ? "passed" : right ? "right" : miss?.tested === false ? "missed-other" : "missed";
   return (
     <div className={styles.gateFeedback} data-gate-feedback={state} data-gate-target={ex.gate.target} data-gate-claimed={claimed ? "" : undefined}>

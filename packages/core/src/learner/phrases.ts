@@ -14,11 +14,11 @@
  */
 import type { BundleComposed, BundleLexeme, BundlePhrase, LexemeId, PhraseCredit } from "@nabu/schema";
 import { lexemesById, type CourseView } from "../lesson/course.ts";
-import { isCorrect, type Exercise, type Outcome } from "../lesson/exercise.ts";
-import { baseIdOf } from "../lesson/lexemes.ts";
+import { isCorrect, type Exercise, type GateAsk, type Outcome } from "../lesson/exercise.ts";
+import { baseIdOf, partIdsOf } from "../lesson/lexemes.ts";
 import type { AlignOp, LexemeSwap } from "../match/grade.ts";
 import type { CompiledProfile } from "../profile/compile.ts";
-import { unitKey, wordStatuses, type WordOutcome } from "./credit.ts";
+import { gateAlsoOf, gateMissOf, unitKey, wordStatuses, type GateMiss, type WordOutcome } from "./credit.ts";
 
 /** A use of a rule, its two words as lexemes. */
 export interface PhrasePair {
@@ -163,4 +163,31 @@ export const phraseCredits = (ex: Exercise, outcome: Outcome, course: CourseView
     const shown = valueOf(use);
     return [{ atom: use.atom, shows, decides, ...(shown !== undefined && { value: shown }), ...(use.noun !== undefined && { noun: use.noun }), says: says() }];
   });
+};
+
+/** What an answer to a gate says of a rule of a phrase it tests; undefined where it does not say, or the target is no such rule. */
+const saysOf = (credits: readonly PhraseCredit[], asked: Pick<GateAsk, "target" | "host" | "with">): PhraseCredit["says"] | undefined =>
+  credits.find((c) => c.atom === asked.target && c.shows === asked.host && c.decides === asked.with)?.says;
+
+/**
+ * What a gate missed (`gateMissOf`), a rule of a phrase by what the answer says of it: missed only where the word has
+ * another value than the one that decides it asks, or stands on its other side. A wrong word there that says nothing of the
+ * rule (misspelled, another word), or that may be the noun's gender not known, misses the word instead.
+ */
+export const gateMiss = (ex: Exercise, outcome: Outcome, course: CourseView): GateMiss | undefined => {
+  const miss = gateMissOf(ex, outcome, course.profiles);
+  if (miss?.tested !== true || ex.template !== "gate-produce" || !ex.gate.target.startsWith("phrase:")) return miss;
+  // Nothing of the answer lined up: a miss that cannot be placed counts as both, as any gate's.
+  if (outcome.alignment?.some((op) => op.op === "match") !== true) return miss;
+  if (saysOf(phraseCredits(ex, outcome, course), ex.gate) === "missed") return miss;
+  const words = ex.tested.flatMap((i) => (ex.canonical.tokens[i] === undefined ? [] : partIdsOf(ex.canonical.tokens[i])));
+  return { tested: false, others: [...new Set([...miss.others, ...words.filter((p) => ex.parts.includes(p))])] };
+};
+
+/** What a gate's answer says of the other targets a pass counts for (`gateAlsoOf`), a rule of a phrase as `gateMiss` reads it. */
+export const gateAlso = (ex: Exercise, outcome: Outcome, course: CourseView): ReturnType<typeof gateAlsoOf> => {
+  const also = gateAlsoOf(ex, outcome, course.profiles);
+  if (ex.template !== "gate-produce" || outcome.alignment?.some((op) => op.op === "match") !== true || !also.missed.some((t) => t.startsWith("phrase:"))) return also;
+  const credits = phraseCredits(ex, outcome, course);
+  return { ...also, missed: also.missed.filter((t) => !t.startsWith("phrase:") || (ex.gate.also ?? []).some((a) => a.target === t && saysOf(credits, a) === "missed")) };
 };

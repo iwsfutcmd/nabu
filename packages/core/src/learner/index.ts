@@ -1,4 +1,4 @@
-export { askedParts, creditedParts, creditOf, facetOf, gateMissOf, gateWrites, type GateMiss, ratingOf, readingOf, type Rating } from "./credit.ts";
+export { askedParts, creditedParts, creditOf, facetOf, gateWrites, type GateMiss, ratingOf, readingOf, type Rating } from "./credit.ts";
 export { initialPerformance, PERFORMANCE_MODEL, predict, TEMPLATE_PRIORS, update, type Performance, type PredictionInput } from "./performance.ts";
 export { attemptOf, exerciseRefOf, learnerEventOf, placedParts, progressResetOf, type EventMeta, type SessionMeta } from "./events.ts";
 export { dueFacets, plan, plannable, PLANNER, practicableMistakes, predictExercise, type PlanOptions, type SessionPlan, type SessionRequest } from "./planner.ts";
@@ -60,4 +60,4 @@ export { gateCards, gateIndex, gateNeeds, hintFor, knownPart, learnedOf, nearest
 export { GATE } from "./gate-settings.ts";
 export { sentencesToUse, wordsToBuild, wordsToTell } from "./builds.ts";
 export { atomEstablished, atomKnown, ESTABLISHING_HOSTS, nounPart, pairKey, phraseRules, phraseWorth, remembersRules, replayAtoms, type AtomMemories, type AtomMemory, type PhraseNeeds, type PhraseShown } from "./atoms.ts";
-export { phraseCredits, phrasePairs, type PhrasePair } from "./phrases.ts";
+export { gateMiss, phraseCredits, phrasePairs, type PhrasePair } from "./phrases.ts";
