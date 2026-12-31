@@ -4309,10 +4309,10 @@ export interface AudioVoice {
    */
   readonly pauseTime?: number;
   /**
-   * What the voice reads instead of an item's text (item id: text in the orthography), for a reading the text does not settle: a homograph (نه is noh "nine" in the numbers drill, na "no" elsewhere: drill.numbers.9: نُه). Vowel marks where they settle it. It must have as many words as the item, so word timings still map. The full stop of `finalStop` is added after it.
+   * What the voice reads instead of an item's text (item id: text in the orthography), for a reading the text does not settle: a homograph (نه is noh "nine" in the numbers drill, na "no" elsewhere: drill.numbers.9: نُه). Vowel marks where they settle it. It must have as many words as the item, so word timings still map. The full stop of `finalStop` is added after it. null: the item has no clip, for a word nobody says alone (Slovak k, s, v, z: a consonant on the next word).
    */
   readonly spoken?: {
-    readonly [k: string]: string;
+    readonly [k: string]: string | null;
   };
   readonly orthography: OrthographyId;
   /**
@@ -4336,6 +4336,12 @@ export interface AudioCarrier {
    * The longest item the carrier says, in words: its lexical tokens, so a script written without spaces counts too.
    */
   readonly maxWords?: number;
+  /**
+   * Piper: the only items said in the carrier (their ids), whatever their length; every other item is said as it is, and its clip does not change when this list does. For a voice that says most lone words well and garbles a few: name the ones a listener rejected.
+   *
+   * @minItems 1
+   */
+  readonly items?: readonly string[];
 }
 /**
  * VoxCPM2: a sentence the voice says faster than `target` syllables (Han characters) a second is slowed toward it with Rubber Band, pitch and formants kept, by at most `maxStretch` (ADR 0094). A learner's normal pace, not the player's slow speed (ADR 0062). Word cards are cut from the carrier as they are.

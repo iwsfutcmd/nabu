@@ -87,3 +87,13 @@ samples anew. Sentences of one item are joined with 200 ms of silence.
   Iran's blind community, Nasl-e-Mana) is CC0. Its base checkpoint (SadeghK's amir voice) sits
   in an Apache-2.0 repository whose recordings come from a podcast, with no stated rights.
 - **The `onnx` package** joins the speech group (splitting the graph).
+
+## Amended 2026-12-31: a carrier for named items, and items with no clip
+
+The owner passed 343 of the 371 Slovak clips the round trip had held back and rejected 28 (#581): the voice says
+most lone words well and garbles a few. A carrier for every lone word would make each passed clip again, unheard.
+
+- **`carrier.items`** names the only items said in the carrier, whatever their length. The route is in those clips'
+  identities alone, so every other clip stays as it was.
+- **`spoken: {<item>: null}`** gives an item no clip. Slovak *k*, *s*, *v* and *z* are a consonant on the next word:
+  alone they are said only as names of letters, which would teach the wrong thing. The sentences they stand in say them.
