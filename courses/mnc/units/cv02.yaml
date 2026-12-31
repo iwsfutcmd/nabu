@@ -1065,6 +1065,22 @@ sentences:
   translations:
     en: These clothes are yours
   provenance: {author: 'llm:claude@mnc-gates-v1', status: draft}
+- id: s.cv02.83
+  node: mnc.cv02.have
+  gate: true
+  forms:
+    mnc-Mong/standard:
+      text: ᡨᡝᡵᡝ ᡳᠨᡩᠠᡥᡡᠨ ᡝᡥᡝ᠉
+      tokens: [{surface: ᡨᡝᡵᡝ, lexeme: tere, readings: {mollendorff: tere}, n: 1, head: 2, rel: det}, {surface: ᡳᠨᡩᠠᡥᡡᠨ, lexeme: indahūn, readings: {mollendorff: indahūn}, n: 2}, {surface: ᡝᡥᡝ, lexeme: ehe,
+          readings: {mollendorff: ehe}}]
+      reverse: ᡨᡝᡵᡝ ᡳᠨᡩᠠᡥᡡᠨ ᡝᡥᡝ
+    mnc-Latn/mollendorff:
+      text: Tere indahūn ehe.
+      tokens: [{surface: Tere, lexeme: tere, n: 1, head: 2, rel: det}, {surface: indahūn, lexeme: indahūn, n: 2}, {surface: ehe, lexeme: ehe}]
+      reverse: Tere indahūn ehe
+  translations:
+    en: That dog is bad.
+  provenance: {author: 'llm:claude@mnc-gates-phrases-v2', status: draft}
 stories:
 - id: mnc.story.cv02
   node: mnc.cv02.story

@@ -1427,6 +1427,23 @@ sentences:
   translations:
     en: Take the brush!
   provenance: {author: 'llm:claude@mnc-gates-v1', status: draft}
+- id: s.cv04.105
+  node: mnc.cv04.may
+  gate: true
+  forms:
+    mnc-Mong/standard:
+      text: ᠠᠮᠠ ᠨᡳᡴᠠᠨ ᡤᡳᠰᡠᠨ ᡨᠠᠴᡳᠮᠪᡳ᠉
+      tokens: [{surface: ᠠᠮᠠ, lexeme: ama, readings: {mollendorff: ama}}, {surface: ᠨᡳᡴᠠᠨ, lexeme: nikan, readings: {mollendorff: Nikan}, n: 2, head: 3, rel: nmod}, {surface: ᡤᡳᠰᡠᠨ, lexeme: gisun, readings: {
+            mollendorff: gisun}, n: 3, head: 4, rel: obj}, {surface: ᡨᠠᠴᡳᠮᠪᡳ, lexemes: [{lexeme: tacimbi, surface: ᡨᠠᠴᡳ, base: true, n: 4}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: tacimbi}}]
+      reverse: ᠠᠮᠠ ᠨᡳᡴᠠᠨ ᡤᡳᠰᡠᠨ ᡨᠠᠴᡳᠮᠪᡳ
+    mnc-Latn/mollendorff:
+      text: Ama Nikan gisun tacimbi.
+      tokens: [{surface: Ama, lexeme: ama}, {surface: Nikan, lexeme: nikan, n: 2, head: 3, rel: nmod}, {surface: gisun, lexeme: gisun, n: 3, head: 4, rel: obj}, {surface: tacimbi, lexemes: [{lexeme: tacimbi,
+              surface: taci, base: true, n: 4}, {lexeme: impf, surface: mbi}]}]
+      reverse: Ama Nikan gisun tacimbi
+  translations:
+    en: (Father|Dad) (is learning|learns|is studying|studies) Chinese.
+  provenance: {author: 'llm:claude@mnc-gates-phrases-v2', status: draft}
 stories:
 - id: mnc.story.cv04
   node: mnc.cv04.story
