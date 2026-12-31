@@ -11,25 +11,42 @@
  * purpose yet, so any supplied pair counts. Where the track's sentences write it on one word only, that word
  * supplied on two dates. A part no gate tests (an open-class lexeme, a zero) stands at ready once known (ADR
  * 0100), a zero always.
+ *
+ * A rule of a phrase (ADR 0172, amendment of 2026-12-30) stands on a pair of words (`pairKey`): ready once the word that
+ * shows it was supplied in two pairs, asked in production alone, and learned by that. It is tested last: no other
+ * target waits for it, and none gives up a sentence to it.
  */
 import type { BundleGateTest, BundleSentence, LexemeId, PartId } from "@nabu/schema";
 import { allSentences, type CourseView } from "../lesson/course.ts";
 import type { Facet, GateProduce, GateUnderstand } from "../lesson/exercise.ts";
-import { gateHint, gateSentences, makeGate, targetLexeme, type GateSentence } from "../lesson/gate.ts";
+import { directionsOf, gateHint, gateSentences, makeGate, targetLexeme, type GateSentence } from "../lesson/gate.ts";
+import { pairKey } from "./atoms.ts";
 import { GATE } from "./gate-settings.ts";
 import { PACE, type PaceBand } from "./pacing.ts";
+import { phrasePairs } from "./phrases.ts";
 import { cardKey, type LearnerState, type Supplied } from "./state.ts";
 import { NONE_OFF, skillsAsked } from "./words.ts";
 
 /** What the course's gates test, and where its sentences write each target. */
 export interface GateIndex {
-  /** Every target some gate sentence tests, with its kind. */
+  /** Every target some gate sentence tests, with its kind; the rules of phrases last. */
   readonly targets: ReadonlyMap<string, BundleGateTest["kind"]>;
-  /** For each target, the sentences (lesson and gate) that write it, by the word they write it on. */
-  readonly hosts: ReadonlyMap<string, ReadonlyMap<LexemeId, readonly string[]>>;
+  /** For each target, the sentences (lesson and gate) that write it, by the word they write it on (a phrase's rule: by the pair). */
+  readonly hosts: ReadonlyMap<string, ReadonlyMap<string, readonly string[]>>;
+  /** Where each gate sentence writes the targets: on which word, or pair of words. */
+  readonly places: ReadonlyMap<string, readonly Place[]>;
   /** Every gate sentence of the track. */
   readonly pool: readonly GateSentence[];
 }
+
+/** A target and what a sentence writes it on: a word, or a phrase's two. */
+interface Place {
+  readonly atom: string;
+  readonly host: string;
+}
+
+/** What a test needs never seen with its target: its word, or its two words. */
+const hostOf = (test: BundleGateTest): string | undefined => (test.host === undefined || test.with === undefined ? test.host : pairKey({ shows: test.host, decides: test.with }));
 
 const indexes = new WeakMap<CourseView, GateIndex>();
 
@@ -39,19 +56,22 @@ export const gateIndex = (course: CourseView): GateIndex => {
   if (index !== undefined) return index;
   const pool = gateSentences(course);
   const targets = new Map<string, BundleGateTest["kind"]>();
-  for (const { sentence } of pool) for (const t of sentence.tests ?? []) targets.set(t.target, t.kind);
-  const hosts = new Map<string, Map<LexemeId, string[]>>();
+  const tested = pool.flatMap(({ sentence }) => sentence.tests ?? []);
+  for (const t of [...tested.filter((x) => x.kind !== "phrase"), ...tested.filter((x) => x.kind === "phrase")]) targets.set(t.target, t.kind);
+  const pairs = phrasePairs(course);
+  const placesOf = (s: BundleSentence): readonly Place[] => [...(s.atoms ?? []), ...(pairs.get(s.id) ?? []).map((p): Place => ({ atom: p.atom, host: pairKey(p) }))];
+  const hosts = new Map<string, Map<string, string[]>>();
   const add = (s: BundleSentence): void => {
-    for (const { atom, host } of s.atoms ?? []) {
+    for (const { atom, host } of placesOf(s)) {
       if (!targets.has(atom)) continue;
-      const byHost = hosts.get(atom) ?? new Map<LexemeId, string[]>();
+      const byHost = hosts.get(atom) ?? new Map<string, string[]>();
       hosts.set(atom, byHost);
       byHost.set(host, [...(byHost.get(host) ?? []), s.id]);
     }
   };
   for (const s of allSentences(course)) add(s);
   for (const { sentence } of pool) add(sentence);
-  index = { targets, hosts, pool };
+  index = { targets, hosts, pool, places: new Map(pool.map(({ sentence }) => [sentence.id, placesOf(sentence)] as const)) };
   indexes.set(course, index);
   return index;
 };
@@ -83,16 +103,19 @@ export const readyOf = (course: CourseView, state: LearnerState, target: string,
   return dates.some((a, i) => dates.some((b, j) => i !== j && b.last > a.first));
 };
 
-/** Where the learner supplied a target in a sentence: on its host's word, or the lexeme it is (a form chosen). */
-const suppliedAt = (state: LearnerState, item: string, host: LexemeId, lexeme: LexemeId | undefined): readonly Supplied[] => [
+/** Where the learner supplied a target in a sentence: on its host's word (of a pair, the one that shows it), or the lexeme it is (a form chosen). */
+const suppliedAt = (state: LearnerState, item: string, place: string, lexeme: LexemeId | undefined): readonly Supplied[] => {
+  const host = place.split(" ")[0] as LexemeId;
+  return [
   ...(state.supplied[`${item}|${host}`] === undefined ? [] : [state.supplied[`${item}|${host}`] as Supplied]),
   ...(lexeme === undefined || lexeme === host || state.supplied[`${item}|${lexeme}`] === undefined ? [] : [state.supplied[`${item}|${lexeme}`] as Supplied]),
-];
+  ];
+};
 
-/** Whether a target is learned (§1): its gate passed `GATE.passes` times in each direction. */
+/** Whether a target is learned (§1): its gate passed `GATE.passes` times in each direction it is asked in. */
 export const learnedOf = (state: LearnerState, target: string): boolean => {
   const record = state.gates[target];
-  return record !== undefined && record.production.length >= GATE.passes && record.understanding.length >= GATE.passes;
+  return record !== undefined && directionsOf(target).every((d) => record[d].length >= GATE.passes);
 };
 
 /** How many local days lie between two ISO dates (YYYY-MM-DD). */
@@ -138,7 +161,7 @@ interface PoolEdge {
   readonly id: string;
   readonly target: string;
   readonly direction: Direction;
-  readonly host: LexemeId | undefined;
+  readonly host: string | undefined;
 }
 
 /** What is left to pass (a slot a pass, `target direction`), and the sentences that can still test each (`fresh`). */
@@ -151,16 +174,16 @@ const poolGraph = (index: GateIndex, state: LearnerState, shownOn: ShownOn): Poo
   const edges = new Map<string, PoolEdge[]>();
   for (const { sentence } of index.pool) {
     for (const test of sentence.tests ?? []) {
-      for (const direction of ["production", "understanding"] as const) {
+      for (const direction of directionsOf(test.target)) {
         if (!fresh(state, sentence, test, direction, shownOn)) continue;
         const key = `${test.target} ${direction}`;
-        edges.set(key, [...(edges.get(key) ?? []), { id: sentence.id, target: test.target, direction, host: test.host }]);
+        edges.set(key, [...(edges.get(key) ?? []), { id: sentence.id, target: test.target, direction, host: hostOf(test) }]);
       }
     }
   }
   const slots: string[] = [];
   for (const target of index.targets.keys())
-    for (const direction of ["production", "understanding"] as const) {
+    for (const direction of directionsOf(target)) {
       const left = GATE.passes - (state.gates[target]?.[direction].length ?? 0);
       for (let k = 0; k < left; k++) slots.push(`${target} ${direction}`);
     }
@@ -204,12 +227,14 @@ export interface GateReserve {
 }
 
 export const gateReserve = (course: CourseView, state: LearnerState): GateReserve => {
-  const index = gateIndex(course);
+  const whole = gateIndex(course);
+  // A placement test asks no rule of a phrase, and is held back by none (REVIEW).
+  const index: GateIndex = { ...whole, targets: new Map([...whole.targets].filter(([, kind]) => kind !== "phrase")) };
   const shownOn = shownOnOf(index, state);
   const graph = poolGraph(index, state, shownOn);
   const tests = new Map(
     index.pool.flatMap(({ sentence }) =>
-      (["production", "understanding"] as const).map((direction) => [`${sentence.id} ${direction}`, (sentence.tests ?? []).filter((t) => fresh(state, sentence, t, direction, shownOn))] as const),
+      (["production", "understanding"] as const).map((direction) => [`${sentence.id} ${direction}`, (sentence.tests ?? []).filter((t) => t.kind !== "phrase" && fresh(state, sentence, t, direction, shownOn))] as const),
     ),
   );
   return { graph, tests, taken: new Map(), shown: new Map(), owner: maximum(graph.slots, (slot) => (graph.edges.get(slot) ?? []).map((e) => e.id)) };
@@ -256,14 +281,17 @@ export const takeGate = (reserve: GateReserve, sentence: BundleSentence, directi
 };
 
 /** Words a gate has shown each target on (`target host`), with the gate sentences that showed them. */
-type ShownOn = ReadonlyMap<string, ReadonlySet<string>>;
+interface ShownOn {
+  readonly places: GateIndex["places"];
+  readonly by: ReadonlyMap<string, ReadonlySet<string>>;
+}
 
 const shownOnOf = (index: GateIndex, state: LearnerState): ShownOn => {
   const out = new Map<string, Set<string>>();
   for (const { sentence } of index.pool)
     if (state.gateSentences[sentence.id]?.shown !== undefined)
-      for (const { atom, host } of sentence.atoms ?? []) out.set(`${atom} ${host}`, (out.get(`${atom} ${host}`) ?? new Set()).add(sentence.id));
-  return out;
+      for (const { atom, host } of index.places.get(sentence.id) ?? []) out.set(`${atom} ${host}`, (out.get(`${atom} ${host}`) ?? new Set()).add(sentence.id));
+  return { places: index.places, by: out };
 };
 
 /**
@@ -276,8 +304,11 @@ const shownOnOf = (index: GateIndex, state: LearnerState): ShownOn => {
 const fresh = (state: LearnerState, sentence: BundleSentence, test: BundleGateTest, direction: Direction, shownOn: ShownOn): boolean => {
   const record = state.gateSentences[sentence.id];
   if (direction === "production" ? !sentence.production || record?.shown !== undefined : record?.answered !== undefined) return false;
-  if (test.host === undefined) return true;
-  const by = shownOn.get(`${test.target} ${test.host}`);
+  const host = hostOf(test);
+  if (host === undefined) return true;
+  // A rule of a phrase that this orthography does not show in the sentence is not tested there.
+  if (test.kind === "phrase" && shownOn.places.get(sentence.id)?.some((p) => p.atom === test.target && p.host === host) !== true) return false;
+  const by = shownOn.by.get(`${test.target} ${host}`);
   return by === undefined || (by.size === 1 && by.has(sentence.id));
 };
 
@@ -288,7 +319,8 @@ export interface OpenGate {
   readonly direction: Direction;
   /**
    * The sentence's other tests a pass counts for too (#101, the owner's answer to #34's question 4): each
-   * target open as `test`'s is (ready, not learned or passed in that direction, not waiting) on this sentence.
+   * target open as `test`'s is (ready, not learned or passed in that direction, not waiting) on this sentence; a
+   * phrase's rule wherever it is ready and the sentence new for it.
    */
   readonly also: readonly BundleGateTest[];
 }
@@ -356,14 +388,16 @@ export const openGates = (course: CourseView, state: LearnerState, options: Gate
   const opens = (target: string, direction: Direction): boolean => !learnedOf(state, target) && isReady(target) && !waiting(course, state, target, options.today, band) && !passedToday(target, direction);
   for (const target of index.targets.keys()) {
     if (learnedOf(state, target) || !isReady(target) || waiting(course, state, target, options.today, band)) continue;
-    for (const direction of ["production", "understanding"] as const) {
+    for (const direction of directionsOf(target)) {
       if (passedToday(target, direction)) continue;
       const candidates = index.pool.flatMap((g) => (g.sentence.tests ?? []).filter((t) => t.target === target && usable(g, t, direction)).map((test) => ({ g, test })));
       const mine = matched.get(`${target} ${direction}`);
       const rank = (id: string): number => (mine?.has(id) === true ? 0 : needed.has(id) ? 2 : 1) * 2 + (state.gateSentences[id]?.tried === undefined ? 0 : 1);
       const chosen = candidates.reduce<(typeof candidates)[number] | undefined>((best, c) => (best === undefined || rank(c.g.sentence.id) < rank(best.g.sentence.id) ? c : best), undefined);
       if (chosen !== undefined) {
-        const also = (chosen.g.sentence.tests ?? []).filter((t) => t.target !== target && opens(t.target, direction) && usable(chosen.g, t, direction));
+        // A rule of a phrase is asked by the way: the sentence can be asked, and what the answer says of the rule is read apart.
+        const testable = (t: BundleGateTest): boolean => (t.kind === "phrase" ? fresh(state, chosen.g.sentence, t, direction, shownOn) : usable(chosen.g, t, direction));
+        const also = (chosen.g.sentence.tests ?? []).filter((t) => t.target !== target && directionsOf(t.target).includes(direction) && opens(t.target, direction) && testable(t));
         out.push({ sentence: chosen.g.sentence, test: chosen.test, direction, also });
         break;
       }
@@ -412,7 +446,7 @@ export const nearestGates = (course: CourseView, state: LearnerState, options: G
     for (const test of sentence.tests ?? []) {
       order++;
       if (openable.has(test.target) || learnedOf(state, test.target) || !done.has(sentence.node) || !unit.nodes.some((n) => n.id === sentence.node)) continue;
-      if (!fresh(state, sentence, test, "production", shownOn) && !fresh(state, sentence, test, "understanding", shownOn)) continue;
+      if (!directionsOf(test.target).some((d) => fresh(state, sentence, test, d, shownOn))) continue;
       if (sentence.parts.some((p) => suspended.has(p)) || waiting(course, state, test.target, options.today, band)) continue;
       const kind = index.targets.get(test.target);
       const lexeme = targetLexeme(test.target);
@@ -455,12 +489,12 @@ export const gateNeeds = (course: CourseView, state: LearnerState, options: Gate
 /**
  * The hint a production gate gives on the retry after a miss of what it tests (§2): another word the
  * track's sentences write the target on, which the learner knows; none before a miss, or for a test with
- * no host.
+ * no host. None for a phrase's rule, which is no word's.
  */
 export const hintFor = (course: CourseView, state: LearnerState, gate: OpenGate, facetsOff: ReadonlySet<Facet> = NONE_OFF): LexemeId | undefined => {
-  if (gate.direction !== "production" || gate.test.host === undefined || state.gates[gate.test.target]?.missed === undefined) return undefined;
+  if (gate.direction !== "production" || gate.test.host === undefined || gate.test.kind === "phrase" || state.gates[gate.test.target]?.missed === undefined) return undefined;
   const hosts = [...(gateIndex(course).hosts.get(gate.test.target)?.keys() ?? [])];
-  return hosts.find((h) => h !== gate.test.host && knownPart(course, state, h, facetsOff));
+  return (hosts as readonly LexemeId[]).find((h) => h !== gate.test.host && knownPart(course, state, h, facetsOff));
 };
 
 /** The gate cards a session ends with (§2): the first `GATE.perSession` open gates the course can make. */

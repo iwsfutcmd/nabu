@@ -2856,21 +2856,25 @@ export interface BundleAtom {
   readonly host: LexemeId;
 }
 /**
- * One thing a gate sentence tests (ADR 0173): a rule's atom or a bound lexeme on a word the track's lessons and stories never write with it (`host`), a spelling's or reading's atom at a new site in its host's form, or a closed-class lexeme (or its own allomorph) in a sentence never seen. Every other gated part of the sentence must be learned, but those in `ready` (a cycle: each of their gates holds this target), which may stand at ready; a part no gate tests stands at ready as well.
+ * One thing a gate sentence tests (ADR 0173): a rule's atom or a bound lexeme on a word the track's lessons and stories never write with it (`host`), a spelling's or reading's atom at a new site in its host's form, a closed-class lexeme (or its own allomorph) in a sentence never seen, or a rule of a phrase (`phrase`, asked in production alone) on two words no lesson, story or composed sentence of the track puts together so. Every other gated part of the sentence must be learned, but those in `ready` (a cycle: each of their gates holds this target), which may stand at ready; a part no gate tests stands at ready as well.
  *
  * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
  * via the `definition` "BundleGateTest".
  */
 export interface BundleGateTest {
   /**
-   * The atom or lexeme tested: lexeme:dat|after.endsIn=k, rule:uz-vowel-drop, spell:<profile>|…, reading:<scheme>|…, lexeme:abl.
+   * The atom or lexeme tested: lexeme:dat|after.endsIn=k, rule:uz-vowel-drop, spell:<profile>|…, reading:<scheme>|…, lexeme:abl, phrase:amod|Gender.
    */
   readonly target: string;
-  readonly kind: "allomorph" | "rule" | "spell" | "reading" | "affix" | "closed" | "own";
+  readonly kind: "allomorph" | "rule" | "spell" | "reading" | "affix" | "closed" | "own" | "phrase";
   /**
    * A lexeme of a language's lexicon (ADR 0145): a meaning, a part of speech, lexical features and a paradigm; also a feature value with a meaning (PAST) and a function head (AGENT). Unique in its language.
    */
   readonly host?: string;
+  /**
+   * A lexeme of a language's lexicon (ADR 0145): a meaning, a part of speech, lexical features and a paradigm; also a feature value with a meaning (PAST) and a function head (AGENT). Unique in its language.
+   */
+  readonly with?: string;
   /**
    * @minItems 1
    */

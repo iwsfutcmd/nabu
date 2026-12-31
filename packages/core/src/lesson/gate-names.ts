@@ -8,7 +8,7 @@
  *   through `gloss.abbr.*` (dative; copula, third person, subject): never by its gloss, which cites its forms.
  * - A free lexeme (a closed-class word, or a word whose own allomorphs a gate tests) is the word itself.
  * - A written rule is its stored name; a spelling rule is writing its orthography; a reading rule, reading
- *   by its scheme.
+ *   by its scheme. A phrase's rule is its relation and what it decides, worded by the catalogs.
  * - A condition is read off the target's id (`after.endsIn=…`, `before.startsIn=…`, `after.with=lexeme:…`,
  *   `else`) where the language names its value; a rewrite's branch by its stored name. A condition with no
  *   name is left out: the atom is then named as its rule (REVIEW: spelling and reading atoms are, for now).
@@ -35,6 +35,8 @@ export type GateName =
   | { readonly kind: "writing"; readonly orthography: string; readonly scheme?: SchemeId | undefined }
   /** Reading by a scheme (its reading rules). */
   | { readonly kind: "reading"; readonly scheme: string }
+  /** A rule of a phrase (ADR 0172, amendment of 2026-12-30): two words' relation (UD's: amod) and what it decides, a feature (Gender), `as` (a case) or `at` (a side). */
+  | { readonly kind: "phrase"; readonly relation: string; readonly asks: string }
   /** A rule the data names nowhere. */
   | { readonly kind: "unnamed" };
 
@@ -164,6 +166,7 @@ export const gateNames = (course: CourseView, target: string, where?: GateText):
     const scheme = readingTraditions(course).find((id) => readingScheme(id)?.answer === orthography);
     return { rule: { kind: "writing", orthography, ...(scheme !== undefined && { scheme }) }, conditions: [] };
   }
+  if (head.startsWith("phrase:") && rest !== undefined) return { rule: { kind: "phrase", relation: head.slice("phrase:".length), asks: rest }, conditions: [] };
   if (head.startsWith("reading:")) return { rule: { kind: "reading", scheme: head.slice("reading:".length) }, conditions: [] };
   return { rule: { kind: "unnamed" }, conditions: [] };
 };

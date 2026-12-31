@@ -2148,7 +2148,7 @@
     },
     "feedback.note.sound-alike-pair": {
       "message": "The right sound, the wrong letter: {$expected}, not {$answer}.",
-      "description": "Feedback note (ADR 0142, ADR 0148), in place of feedback.note.sound-alike when the words are known: the learner wrote $answer, which sounds like $expected but is spelled with another of the letters that sound alike (Persian \u0633\u062f for \u0635\u062f, Spanish bolber for volver). $expected and $answer are words of the language being learned and are shown as they are."
+      "description": "Feedback note (ADR 0142, ADR 0148), in place of feedback.note.sound-alike when the words are known: the learner wrote $answer, which sounds like $expected but is spelled with another of the letters that sound alike (Persian سد for صد, Spanish bolber for volver). $expected and $answer are words of the language being learned and are shown as they are."
     },
     "feedback.note.spacing": {
       "message": "Watch the half-space (ZWNJ) inside this word.",
@@ -2798,6 +2798,10 @@
       "message": "the {$label} ending",
       "description": "What a checkpoint tested, when it is an ending or another piece joined to a word: {$label} names what the piece means in grammatical terms, each from gloss.abbr.* (\"dative\", \"first person singular possessive\", \"copula third person subject\")."
     },
+    "player.gate.name.phrase": {
+      "message": "{$words}: {$what}",
+      "description": "What a checkpoint tested, when it is a rule of how two words of a sentence go together: {$words} is a player.gate.phrase.words.* (\"an adjective and its noun\"), {$what} a player.gate.phrase.what.* (\"agreement in gender\"). It stands inside player.gate.missed-tested and player.gate.passed-rule. REVIEW."
+    },
     "player.gate.name.reading": {
       "message": "reading in {$scheme}",
       "description": "What a checkpoint tested, when it is how a word is read: {$scheme} is the name of the reading scheme (\"Pinyin\", \"Schluessel's transliteration\")."
@@ -2825,6 +2829,78 @@
     "player.gate.passed-rule": {
       "message": "It tested {$rule}.",
       "description": "After a checkpoint passed: what it tested. {$rule} is a name such as \"the word bu\", \"the ending: dative\", \"writing Arabic script\" or a rule's own name (\"joining endings to words\")."
+    },
+    "player.gate.phrase.words.nsubj": {
+      "message": "a verb and its subject",
+      "description": "In player.gate.name.phrase, the two words whose rule a checkpoint tested: a verb, or another word said of a subject, and that subject (UD nsubj). REVIEW."
+    },
+    "player.gate.phrase.words.det": {
+      "message": "an article or determiner and its noun",
+      "description": "In player.gate.name.phrase, the two words whose rule a checkpoint tested: an article, demonstrative or other determiner, and the noun it stands with (UD det). REVIEW."
+    },
+    "player.gate.phrase.words.amod": {
+      "message": "an adjective and its noun",
+      "description": "In player.gate.name.phrase, the two words whose rule a checkpoint tested: an adjective and the noun it describes (UD amod). REVIEW."
+    },
+    "player.gate.phrase.words.nummod": {
+      "message": "a numeral and its noun",
+      "description": "In player.gate.name.phrase, the two words whose rule a checkpoint tested: a numeral and the noun it counts (UD nummod). REVIEW."
+    },
+    "player.gate.phrase.words.case": {
+      "message": "a preposition or postposition and its noun",
+      "description": "In player.gate.name.phrase, the two words whose rule a checkpoint tested: a word such as \"in\" or \"from\", before or after its noun, and that noun (UD case). REVIEW."
+    },
+    "player.gate.phrase.words.xcomp": {
+      "message": "a subject and what is said of it",
+      "description": "In player.gate.name.phrase, the two words whose rule a checkpoint tested: a subject, and an adjective or noun said of it beside a word such as \"be\" (UD xcomp). REVIEW."
+    },
+    "player.gate.phrase.words.nmod-poss": {
+      "message": "a possessor and what is possessed",
+      "description": "In player.gate.name.phrase, the two words whose rule a checkpoint tested: the one who has something, and the thing had (UD nmod:poss). REVIEW."
+    },
+    "player.gate.phrase.words.expl-pv": {
+      "message": "a reflexive verb and its pronoun",
+      "description": "In player.gate.name.phrase, the two words whose rule a checkpoint tested: a verb used with a pronoun such as \"oneself\" that is part of it, and that pronoun (UD expl:pv). REVIEW."
+    },
+    "player.gate.phrase.words.cc": {
+      "message": "a conjunction and what it joins",
+      "description": "In player.gate.name.phrase, the two words whose rule a checkpoint tested: a word such as \"and\" or \"but\", and the word after or before it (UD cc). REVIEW."
+    },
+    "player.gate.phrase.words.advcl": {
+      "message": "a verb and one that depends on it",
+      "description": "In player.gate.name.phrase, the two words whose rule a checkpoint tested: the verb of a sentence, and the verb of a clause saying when, why or how (UD advcl). REVIEW."
+    },
+    "player.gate.phrase.words.advmod": {
+      "message": "an adverb and its word",
+      "description": "In player.gate.name.phrase, the two words whose rule a checkpoint tested: an adverb, and the word it says more about (UD advmod). REVIEW."
+    },
+    "player.gate.phrase.what.Person": {
+      "message": "agreement in person",
+      "description": "In player.gate.name.phrase, after the two words, what the rule says of them: the two words have the same person (first, second, third). REVIEW."
+    },
+    "player.gate.phrase.what.Number": {
+      "message": "agreement in number",
+      "description": "In player.gate.name.phrase, after the two words, what the rule says of them: the two words have the same number (singular, plural, dual). REVIEW."
+    },
+    "player.gate.phrase.what.Gender": {
+      "message": "agreement in gender",
+      "description": "In player.gate.name.phrase, after the two words, what the rule says of them: the two words have the same gender (masculine, feminine, neuter). REVIEW."
+    },
+    "player.gate.phrase.what.Case": {
+      "message": "agreement in case",
+      "description": "In player.gate.name.phrase, after the two words, what the rule says of them: the two words have the same case (nominative, accusative). REVIEW."
+    },
+    "player.gate.phrase.what.Animacy": {
+      "message": "agreement in animacy",
+      "description": "In player.gate.name.phrase, after the two words, what the rule says of them: the two words are both for living beings, or both for things. REVIEW."
+    },
+    "player.gate.phrase.what.as": {
+      "message": "the case one asks of the other",
+      "description": "In player.gate.name.phrase, after the two words, what the rule says of them: one of the two words must be in a certain case (a subject in the nominative). REVIEW."
+    },
+    "player.gate.phrase.what.at": {
+      "message": "which comes first",
+      "description": "In player.gate.name.phrase, after the two words, what the rule says of them: the order of the two words. REVIEW."
     },
     "player.gate.right": {
       "message": "That's right",

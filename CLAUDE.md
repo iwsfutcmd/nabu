@@ -653,6 +653,8 @@ Home in debug mode, and its notes are languages/arb/notes/rules.md.
 - Rules of phrases (ADR 0172, amendment of 2026-12-30: `phrase:amod|Gender`, `phrase:nsubj|at`) are kept there too: a form's `phrases` in the
   bundle (nabu/compiler/phrases.py, core `phraseAtoms`), what a typed answer says of each in `outcome.phrases` (learner/phrases.ts). A new
   instance is a pair of words; a gender miss is the noun's (`lexeme:mano|Gender`) until its gender was shown. Heads: `nabu heads`; counts: `nabu atoms`.
+  A gate tests one (kind `phrase`, `host` and `with`) in production alone (`directionsOf`), after every other target, mostly beside another's (`also`);
+  read what it missed with `gateMiss`, `gateAlso` (learner/phrases.ts), never `gateMissOf` alone.
 - UI: `GateView`, `GateFeedback` (never the answer; no report or claim beyond the gate's own). Names come from core
   `gateNames`, never an internal id. Colour `--nabu-color-gate-bg`.
 

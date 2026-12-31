@@ -11,8 +11,8 @@ import { displayedBefore, displayedIn, displayedWith } from "../lesson/displayed
 import type { Exercise, Outcome } from "../lesson/exercise.ts";
 import type { LessonEvent } from "../lesson/player.ts";
 import { TEMPLATES } from "../lesson/templates.ts";
-import { creditOf, gateAlsoOf, gateMissOf, gateWrites, practised, readingOf, TYPED_SENTENCE } from "./credit.ts";
-import { phraseCredits } from "./phrases.ts";
+import { creditOf, gateWrites, practised, readingOf, TYPED_SENTENCE } from "./credit.ts";
+import { gateAlso, gateMiss, phraseCredits } from "./phrases.ts";
 
 export { practised };
 
@@ -105,13 +105,13 @@ export const exerciseRefOf = (ex: Exercise): ExerciseRef => {
  * claim or the judge accepting a miss credits nothing of it either.
  */
 const gateOutcome = (ex: Exercise, graded: Outcome, course: CourseView): { readonly gate?: { tested: boolean; others: PartId[]; unwritten?: true; alsoUnwritten?: string[]; alsoMissed?: string[] } } => {
-  const also = gateAlsoOf(ex, graded, course.profiles);
+  const also = gateAlso(ex, graded, course);
   const extra = {
     ...(gateWrites(ex, graded, course.profiles) === false && { unwritten: true as const }),
     ...(also.unwritten.length > 0 && { alsoUnwritten: [...also.unwritten] }),
     ...(also.missed.length > 0 && { alsoMissed: [...also.missed] }),
   };
-  const miss = gateMissOf(ex, graded, course.profiles);
+  const miss = gateMiss(ex, graded, course);
   if (miss !== undefined) return { gate: { tested: miss.tested, others: [...miss.others], ...extra } };
   return Object.keys(extra).length > 0 ? { gate: { tested: false, others: [], ...extra } } : {};
 };

@@ -5,6 +5,7 @@
 import { createGrader, gateNames, gateSentences, gradeExercise, makeGate, start, step, type Draft, type Exercise, type GateProduce, type GateUnderstand, type PlayerState } from "@nabu/core/lesson";
 import { gateIndex } from "@nabu/core/learner";
 import { surfaceOf } from "@nabu/core/text";
+import { createTranslator, sourceCatalog } from "@nabu/i18n";
 import { describe, expect, it } from "vitest";
 import { LessonPlayer } from "../src/player/LessonPlayer.tsx";
 import { loadCourse } from "./course.ts";
@@ -80,6 +81,17 @@ describe("gate names", () => {
   it("names every chg target's rule (ADR 0173 §3a)", () => {
     const unnamed = [...gateIndex(course).targets.keys()].filter((target) => gateNames(course, target).rule.kind === "unnamed");
     expect(unnamed).toEqual([]);
+  });
+
+  it("words every rule of a phrase the courses' gates test (#756)", () => {
+    const messages = createTranslator({ locale: "en", catalogs: [sourceCatalog()] });
+    for (const id of ["es", "sk", "apc", "bar", "chg", "fa", "grc", "hbo", "jv", "lzh", "mnc", "mr", "tok", "uz", "yue"])
+      for (const target of gateIndex(loadCourse(id)).targets.keys()) {
+        const name = gateNames(course, target).rule;
+        if (name.kind !== "phrase") continue;
+        expect(messages.has(`player.gate.phrase.words.${name.relation.replaceAll(":", "-")}`), target).toBe(true);
+        expect(messages.has(`player.gate.phrase.what.${name.asks}`), target).toBe(true);
+      }
   });
 
   it("names a bound lexeme by its label, a free one as the word, a rule by its stored name", () => {
