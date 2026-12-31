@@ -8,7 +8,7 @@ cefr: A2
 nodes:
 - {id: apc.time.when, kind: lesson, introduces: ['lexeme:bukra', 'lexeme:emta', 'lexeme:sawa', 'lexeme:fadi', 'lexeme:mashghoul']}
 - {id: apc.time.days, kind: lesson, introduces: ['lexeme:nhar', 'lexeme:sabt', 'lexeme:a7ad', 'lexeme:jem3a', 'lexeme:hal', 'lexeme:khamis']}
-- {id: apc.time.clock, kind: lesson, introduces: ['lexeme:sa3a', 'lexeme:nos', 'lexeme:rebe3', 'lexeme:da2i2a', 'lexeme:stanna']}
+- {id: apc.time.clock, kind: lesson, introduces: ['lexeme:sa3a', 'lexeme:nos', 'lexeme:rebe3', 'lexeme:da2i2a', 'lexeme:natar']}
 - {id: apc.time.day-parts, kind: lesson, introduces: ['lexeme:2abel', 'lexeme:dohr', 'lexeme:ba3d', 'lexeme:lel']}
 - {id: apc.time.calendar, kind: lesson, introduces: ['lexeme:3otle', 'lexeme:kam', 'lexeme:shahr']}
 - {id: apc.time.story, kind: story}
@@ -333,13 +333,13 @@ sentences:
   - {persons: {addressee: m}}
   forms:
     apc-Arab/standard:
-      text: استنّى دقيقة.
-      tokens: [{surface: استنّى, lexemes: [{lexeme: stanna, base: true}, {lexeme: imp}, {lexeme: ms.verb}]}, {surface: دقيقة, lexemes: [{lexeme: da2i2a, base: true}, {lexeme: sg}]}]
-      reverse: (استنّى|استنا) دقيقة
+      text: نطر دقيقة.
+      tokens: [{surface: نطر, lexemes: [{lexeme: natar, base: true}, {lexeme: imp}, {lexeme: ms.verb}], vocalized: نْطُر}, {surface: دقيقة, lexemes: [{lexeme: da2i2a, base: true}, {lexeme: sg}]}]
+      reverse: (نطر|نطور) دقيقة
     apc-Latn/arabizi:
-      text: stanna da2i2a.
-      tokens: [{surface: stanna, lexemes: [{lexeme: stanna, base: true}, {lexeme: imp}, {lexeme: ms.verb}]}, {surface: da2i2a, lexemes: [{lexeme: da2i2a, base: true}, {lexeme: sg}]}]
-      reverse: (stanna|estanna|stana) (da2i2a|de2i2a|d2i2a)
+      text: ntor da2i2a.
+      tokens: [{surface: ntor, lexemes: [{lexeme: natar, base: true}, {lexeme: imp}, {lexeme: ms.verb}]}, {surface: da2i2a, lexemes: [{lexeme: da2i2a, base: true}, {lexeme: sg}]}]
+      reverse: (ntor|ntur|entor) (da2i2a|de2i2a|d2i2a)
   translations:
     en: |-
       Wait a minute.
@@ -590,13 +590,13 @@ sentences:
   - {persons: {addressee: f}}
   forms:
     apc-Arab/standard:
-      text: استنّي دقيقة.
-      tokens: [{surface: استنّي, lexemes: [{lexeme: stanna, base: true}, {lexeme: imp}, {lexeme: fs.verb}]}, {surface: دقيقة, lexemes: [{lexeme: da2i2a, base: true}, {lexeme: sg}]}]
-      reverse: استنّي دقيقة
+      text: نطري دقيقة.
+      tokens: [{surface: نطري, lexemes: [{lexeme: natar, base: true}, {lexeme: imp}, {lexeme: fs.verb}]}, {surface: دقيقة, lexemes: [{lexeme: da2i2a, base: true}, {lexeme: sg}]}]
+      reverse: نطري دقيقة
     apc-Latn/arabizi:
-      text: stanni da2i2a.
-      tokens: [{surface: stanni, lexemes: [{lexeme: stanna, base: true}, {lexeme: imp}, {lexeme: fs.verb}]}, {surface: da2i2a, lexemes: [{lexeme: da2i2a, base: true}, {lexeme: sg}]}]
-      reverse: (stanni|estanni|stanne|stani) (da2i2a|de2i2a|d2i2a)
+      text: ntori da2i2a.
+      tokens: [{surface: ntori, lexemes: [{lexeme: natar, base: true}, {lexeme: imp}, {lexeme: fs.verb}]}, {surface: da2i2a, lexemes: [{lexeme: da2i2a, base: true}, {lexeme: sg}]}]
+      reverse: (ntori|nturi|ntore|ntri|entori) (da2i2a|de2i2a|d2i2a)
   translations:
     en: |-
       Wait a minute.
@@ -608,13 +608,13 @@ sentences:
   - {persons: {addressee: pl}}
   forms:
     apc-Arab/standard:
-      text: استنّوا دقيقة.
-      tokens: [{surface: استنّوا, lexemes: [{lexeme: stanna, base: true}, {lexeme: imp}, {lexeme: pl.verb}]}, {surface: دقيقة, lexemes: [{lexeme: da2i2a, base: true}, {lexeme: sg}]}]
-      reverse: (استنّوا|استنّو) دقيقة
+      text: نطروا دقيقة.
+      tokens: [{surface: نطروا, lexemes: [{lexeme: natar, base: true}, {lexeme: imp}, {lexeme: pl.verb}]}, {surface: دقيقة, lexemes: [{lexeme: da2i2a, base: true}, {lexeme: sg}]}]
+      reverse: (نطروا|نطرو) دقيقة
     apc-Latn/arabizi:
-      text: stanno da2i2a.
-      tokens: [{surface: stanno, lexemes: [{lexeme: stanna, base: true}, {lexeme: imp}, {lexeme: pl.verb}]}, {surface: da2i2a, lexemes: [{lexeme: da2i2a, base: true}, {lexeme: sg}]}]
-      reverse: (stanno|estanno|stannu|stano) (da2i2a|de2i2a|d2i2a)
+      text: ntoro da2i2a.
+      tokens: [{surface: ntoro, lexemes: [{lexeme: natar, base: true}, {lexeme: imp}, {lexeme: pl.verb}]}, {surface: da2i2a, lexemes: [{lexeme: da2i2a, base: true}, {lexeme: sg}]}]
+      reverse: (ntoro|nturo|ntoru|ntro|entoro) (da2i2a|de2i2a|d2i2a)
   translations:
     en: |-
       Wait a minute.

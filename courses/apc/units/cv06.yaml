@@ -46,6 +46,7 @@ nodes:
   kind: lesson
   introduces:
   - lexeme:eshtara
+  - lexeme:na22a
   - lexeme:sou2
   - lexeme:7sab
   - lexeme:3mol-ma3rouf
@@ -467,6 +468,42 @@ sentences:
     en: What did Nour buy?
   provenance:
     author: llm:claude@apc-closed-first-v1
+    status: draft
+- id: s.cv06.379
+  node: apc.cv06.market
+  forms:
+    apc-Arab/standard:
+      text: نقّيت قميص أحمر.
+      tokens: [{surface: نقّيت, lexemes: [{lexeme: na22a, base: true}, {lexeme: perf-1sg}]}, {surface: قميص, lexemes: [{lexeme: 2amis, base: true}, {lexeme: sg}]}, {surface: أحمر, lexemes: [{lexeme: a7mar, base: true}, {lexeme: ms}]}]
+      reverse: '[أنا] نقّيت قميص أحمر'
+    apc-Latn/arabizi:
+      text: na22ayt 2amis a7mar.
+      tokens: [{surface: na22ayt, lexemes: [{lexeme: na22a, base: true}, {lexeme: perf-1sg}]}, {surface: 2amis, lexemes: [{lexeme: 2amis, base: true}, {lexeme: sg}]}, {surface: a7mar, lexemes: [{lexeme: a7mar, base: true}, {lexeme: ms}]}]
+      reverse: '[ana] na22ayt 2amis a7mar'
+  translations:
+    en: |-
+      I (chose|picked) a red shirt.
+      I('ve| have) (chosen|picked) a red shirt.
+  provenance:
+    author: llm:claude@apc-atoms-v2
+    status: draft
+- id: s.cv06.380
+  node: apc.cv06.market
+  forms:
+    apc-Arab/standard:
+      text: شو نقّت نور؟
+      tokens: [{surface: شو, lexeme: shu}, {surface: نقّت, lexemes: [{lexeme: na22a, base: true}, {lexeme: perf-3fs}]}, {surface: نور, lexeme: nour}]
+      reverse: شو نقّت نور
+    apc-Latn/arabizi:
+      text: shu na22et Nour?
+      tokens: [{surface: shu, lexeme: shu}, {surface: na22et, lexemes: [{lexeme: na22a, base: true}, {lexeme: perf-3fs}]}, {surface: Nour, lexeme: nour}]
+      reverse: shu na22et Nour
+  translations:
+    en: |-
+      What did Nour (choose|pick)?
+      (What has|What's) Nour (chosen|picked)?
+  provenance:
+    author: llm:claude@apc-atoms-v2
     status: draft
 - id: s.cv06.23
   node: apc.cv06.market

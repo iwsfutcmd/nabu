@@ -21,6 +21,9 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is pac
   lists its number's lexeme (ahwe + `sg`, wlad + `pl.noun`); an adjective or participle lists its agreement (kbire:
   kbir + `fs`; `ms`, `pl`); hayde, hiyye, enti still choose gender and number; in both scripts alike. So `iPlusOne`
   is 2. The verb-prefix contrast names verb forms (`forms`), so a noun's first letter stays a typo.
+- "Wait" is natar (نطر), never stanna, which is South Levantine (Kline 2022, p. 135; #587). "While" is pronoun + w + circumstance
+  (*ana w 3am ekol*, p. 177): the pronoun comes before w and is never left out; its w states `head` and `rel: cc`.
+- na22a (choose) is taught so that lessons write -ayt on two words (ghannayt, na22ayt); the gates ask it on khallayt: never put khallayt in a lesson.
 
 ## Audio
 - `pauseTime`: the woman's voice has 0.3, the man's none (it would remake approved lines). apc and fa keep no form clips.

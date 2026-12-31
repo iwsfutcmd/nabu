@@ -8,7 +8,7 @@ title:
 cefr: A2
 nodes:
 - {id: apc.past.i-went, kind: lesson, introduces: ['lexeme:perf-1sg', 'lexeme:mbere7', 'lexeme:mat3am', 'lexeme:sou2']}
-- {id: apc.past.you-did, kind: lesson, introduces: ['lexeme:eshtara', 'lexeme:zar', 'lexeme:sa7eb', 'lexeme:perf-2ms']}
+- {id: apc.past.you-did, kind: lesson, introduces: ['lexeme:eshtara', 'lexeme:na22a', 'lexeme:zar', 'lexeme:sa7eb', 'lexeme:perf-2ms']}
 - {id: apc.past.he-she, kind: lesson, introduces: ['lexeme:rje3', 'lexeme:wesel', 'lexeme:perf-3fs', 'lexeme:perf-3ms']}
 - {id: apc.past.we-ate, kind: lesson, introduces: ['lexeme:terwi2a', 'lexeme:ghada', 'lexeme:3asha', 'lexeme:madi', 'lexeme:perf-1pl']}
 - {id: apc.past.it-was, kind: lesson, introduces: ['lexeme:kan', 'lexeme:7afle', 'lexeme:ta3ban', 'lexeme:mabsout', 'lexeme:sa77']}
@@ -187,6 +187,45 @@ sentences:
       I bought bread and cheese.
       I've bought bread and cheese.
       You bought bread and cheese.
+- id: s.past.354
+  node: apc.past.you-did
+  forms:
+    apc-Arab/standard:
+      text: نقّيت المطعم.
+      tokens: [{surface: نقّيت, lexemes: [{lexeme: na22a, base: true}, {lexeme: perf-1sg}]}, {surface: المطعم, lexemes: [{lexeme: el, surface: ال}, {lexeme: mat3am, surface: مطعم, base: true}, {lexeme: sg}]}]
+      reverse: '[أنا] نقّيت المطعم'
+    apc-Latn/arabizi:
+      text: na22ayt el mat3am.
+      tokens: [{surface: na22ayt, lexemes: [{lexeme: na22a, base: true}, {lexeme: perf-1sg}]}, {surface: el, lexeme: el}, {surface: mat3am, lexemes: [{lexeme: mat3am, base: true}, {lexeme: sg}]}]
+      reverse: '[ana] na22ayt el mat3am'
+  translations:
+    en: |-
+      I('ve| have) chosen the restaurant.
+      I chose the restaurant.
+      I('ve| have|) picked the restaurant.
+  provenance:
+    author: llm:claude@apc-atoms-v2
+    status: draft
+- id: s.past.355
+  node: apc.past.you-did
+  tags:
+  - {persons: {addressee: m}}
+  forms:
+    apc-Arab/standard:
+      text: شو نقّيت؟
+      tokens: [{surface: شو, lexeme: shu}, {surface: نقّيت, lexemes: [{lexeme: na22a, base: true}, {lexeme: perf-2ms}]}]
+      reverse: '[إنت] شو نقّيت'
+    apc-Latn/arabizi:
+      text: shu na22ayt?
+      tokens: [{surface: shu, lexeme: shu}, {surface: na22ayt, lexemes: [{lexeme: na22a, base: true}, {lexeme: perf-2ms}]}]
+      reverse: '[enta] shu na22ayt'
+  translations:
+    en: |-
+      What did you (choose|pick)?
+      What have you (chosen|picked)?
+  provenance:
+    author: llm:claude@apc-atoms-v2
+    status: draft
 - id: s.past.10
   node: apc.past.you-did
   tags:
@@ -776,17 +815,17 @@ sentences:
   node: apc.past.you-pl
   forms:
     apc-Arab/standard:
-      text: مبارح استنيت.
-      tokens: [{surface: مبارح, lexeme: mbere7}, {surface: استنيت, lexemes: [{lexeme: stanna, surface: استني, base: true}, {lexeme: perf-1sg, surface: ت}], vocalized: اسْتَنَّيْت}]
+      text: مبارح نطرت.
+      tokens: [{surface: مبارح, lexeme: mbere7}, {surface: نطرت, lexemes: [{lexeme: natar, surface: نطر, base: true}, {lexeme: perf-1sg, surface: ت}]}]
       reverse: |-
-        مبارح [أنا] استنيت
-        [أنا] استنيت مبارح
+        مبارح [أنا] نطرت
+        [أنا] نطرت مبارح
     apc-Latn/arabizi:
-      text: mbere7 stannayt.
-      tokens: [{surface: mbere7, lexeme: mbere7}, {surface: stannayt, lexemes: [{lexeme: stanna, surface: stannay, base: true}, {lexeme: perf-1sg, surface: t}]}]
+      text: mbere7 natart.
+      tokens: [{surface: mbere7, lexeme: mbere7}, {surface: natart, lexemes: [{lexeme: natar, surface: natar, base: true}, {lexeme: perf-1sg, surface: t}]}]
       reverse: |-
-        mbere7 [ana] stannayt
-        [ana] stannayt mbere7
+        mbere7 [ana] natart
+        [ana] natart mbere7
   translations:
     en: |-
       Yesterday I waited.
