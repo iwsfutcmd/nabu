@@ -9,6 +9,8 @@
   words may share a quirk, and an ending that writes nothing on words never without it has no gate (#242).
 - Amended 2026-12-30 (last section; Accepted, the owner, 2026-12-31, [#552](https://github.com/iwsfutcmd/nabu/issues/552#issuecomment-8245152141); nothing of it is built yet): agreement, what a head marks, and order, as rules
   with a memory of their own (§8's last step, #756).
+- Amended 2026-12-31 (below; Accepted, the owner, 2026-12-31, [#787](https://github.com/iwsfutcmd/nabu/issues/787#issuecomment-8245152829), in chat: "Skip them"): the rules of
+  an orthography nobody types are no atoms.
 - Built (§8): step 1 (`nabu atoms`), steps 2 and 3 for chg (`rule:chg-linking-vowel`; every atom on two words of
   each track) and step 4 (atoms traced in core, `Realisation.allomorphs` and `Spelled.atoms`; each sentence's
   `atoms` in the bundles of the courses with gate sentences, then chg and jv, since every course, format 15); of §2, the fold's `supplied`,
@@ -477,6 +479,16 @@ slot whatever it costs would show more still on uz (7.2 and 6.0 before the new o
 much as the able one: some 30 words a month, most of them wrong.
 
 What is left of §8 is [#600](https://github.com/iwsfutcmd/nabu/issues/600).
+
+## Amendment of 2026-12-31 (Accepted; issue #787)
+
+A reading shown and never typed has spelling rules too: Persian's and Marathi's transcriptions are spelled from the form by
+their own statements. They were counted as atoms, so gates asked for them and each needed two words. A gate asks the taught
+language's word, so passing one said nothing of the Latin. The owner ([#787](https://github.com/iwsfutcmd/nabu/issues/787#issuecomment-8245152829), 2026-12-31): "Skip them."
+
+A `spell` statement that a reading scheme names as its `latin`, and in which no scheme takes an answer (`answer`), therefore
+names no atom: it has no memory, no gate and no two-word rule. The compiler still spells and checks every pinned reading by it
+(`shown_only`, nabu/atoms.py). Schluessel's, Möllendorff's and PUJL's stay, since learners give answers in them.
 
 ## Amendment of 2026-12-30 (Accepted 2026-12-31; issue #756)
 
