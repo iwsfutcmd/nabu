@@ -368,7 +368,7 @@ const PlayerView = (props: LessonPlayerProps & { readonly profile: OrthographyPr
   const listening = LISTENING.has(ex.template);
   const pairs = TEMPLATES[ex.template].modality.input === "pairs";
 
-  // Enter continues from the feedback and checks an answer (never mid-composition); R toggles on-demand readings; the quit dialog's keys are its own.
+  // Enter continues from the feedback and checks an answer (never mid-composition); Shift+Enter toggles on-demand readings; the quit dialog's keys are its own.
   keys.current =
     state.tag === "interrupted"
       ? undefined

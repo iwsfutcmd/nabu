@@ -6,6 +6,7 @@
   [0134](0134-required-marks.md) (Marks an answer must write: a transliteration's vowels)
 - Amended by: [ADR 0132](0132-a-choice-asks-one-thing.md)'s amendment of 2026-11-21 (a choice's words keep or lose their readings together)
 - Amended 2026-12-27 (Accepted, the owner, 2026-12-30, [#552](https://github.com/iwsfutcmd/nabu/issues/552#issuecomment-8234331402)): Jyutping too is typed only once read right by choice (below)
+- Amended 2026-12-31 (Proposed): readings on demand (below)
 - Amended by ADRs 0145–0151 (accepted 2026-11-20): [0148](0148-projections-and-misses.md) (a scheme's `variants`
   become stated correspondences; built 2026-11-22, ADR 0153: `variants` are gone)
 
@@ -226,3 +227,21 @@ there, 32% of them right. No other kind of card was both so common and so often 
 - **What it costs:** in the first month typing Jyutping becomes rare (0.3% of the closed-first track's cards, 0.1% of the
   main track's), as few words have been read right by choice by then. Choosing a reading stays as common as it was. A
   learner who wants to write Jyutping has yue-Latn/jyutping (ADR 0126).
+
+## Amendment: readings on demand (2026-12-31, Proposed)
+
+Manish Goregaokar asked for it ([#785](https://github.com/iwsfutcmd/nabu/pull/785)) for a learner of Marathi who is rusty at
+reading Devanagari: to try a sentence first, and fall back to its transcription. A tapped word's gloss gave one word's
+reading; nothing gave the whole sentence's without the display menu, twice a card.
+
+- **A fourth choice, On demand** (`DisplayChoice.readings: "peek"`), for every reading layer shown as ruby, one that
+  does not fade too. In a lesson or story such a layer's switch is therefore a choice as well: All words, On demand, Off.
+  No course starts on it.
+- **Readings start hidden on each card and story step.** A button in the header shows or hides them, over every word, for
+  that card or step alone. The next starts hidden again.
+- **Shift+Enter does what the button does.** It types nothing on any keyboard layout, so it works while a text field has the
+  focus, never during IME composition. A letter would need the layout that types it; Tab is how a keyboard reaches every
+  control. Where readings are not on demand it is Enter, as before.
+- **The button takes no focus when pressed,** so Enter still checks the answer and a phone's keyboard stays open.
+- **Nothing is recorded.** Showing the readings changes no grade and no memory: a reading card still hides the asked word's
+  reading until it is answered.

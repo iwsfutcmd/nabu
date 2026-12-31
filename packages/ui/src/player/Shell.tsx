@@ -29,18 +29,28 @@ export interface PlayerKeys {
   readonly enterFrom?: { readonly current: HTMLElement | null } | undefined;
   /** Where the card's view registers its number keys and Backspace, or undefined: no card now. */
   readonly shortcuts: { readonly current: Shortcuts | null } | undefined;
-  /** Toggle on-demand readings for the current card or story step (`R` key), when peek mode is active. */
+  /** Show or hide on-demand readings for the current card or story step (Shift+Enter), when that is how they show. */
   readonly toggleReadings?: (() => void) | undefined;
 }
 
 /**
  * A key the session takes: Enter checks and continues, number keys and Backspace go to the card's
- * view, and R toggles on-demand readings when enabled. Never during IME composition (§6.7), inside
- * a text field (it handles its own Enter), or in a dialog: the quit dialog, a correction's form, a
- * menu (P11). Their keys are theirs.
+ * view. Never during IME composition (§6.7), inside a text field (it handles its own Enter), or in a
+ * dialog: the quit dialog, a correction's form, a menu (P11). Their keys are theirs.
+ *
+ * Shift+Enter shows or hides on-demand readings, where they show so. It types nothing on any keyboard
+ * layout, so it works from a text field too, and from a focused button, which it does not press.
  */
 export const onPlayerKey = (e: globalThis.KeyboardEvent, keys: PlayerKeys): void => {
-  if (e.isComposing || e.keyCode === 229 || typingInField(e.target) || inDialog(e.target)) return;
+  if (e.isComposing || e.keyCode === 229 || inDialog(e.target)) return;
+  if (e.key === "Enter" && e.shiftKey && !e.ctrlKey && !e.metaKey && !e.altKey && keys.toggleReadings !== undefined) {
+    e.preventDefault();
+    e.stopPropagation();
+    // A held key repeats: once is enough.
+    if (!e.repeat) keys.toggleReadings();
+    return;
+  }
+  if (typingInField(e.target)) return;
   if (e.key === "Enter") {
     const control = e.target instanceof HTMLElement ? e.target.closest("button, a, [role=switch]") : null;
     if (control !== null && control !== keys.enterFrom?.current) return;
@@ -52,11 +62,6 @@ export const onPlayerKey = (e: globalThis.KeyboardEvent, keys: PlayerKeys): void
     return;
   }
   if (e.ctrlKey || e.metaKey || e.altKey) return;
-  if ((e.key === "r" || e.key === "R") && keys.toggleReadings !== undefined) {
-    e.preventDefault();
-    keys.toggleReadings();
-    return;
-  }
   const view = keys.shortcuts?.current;
   const digit = digitIndex(e.key);
   if (digit !== undefined && view?.digit !== undefined) {
@@ -117,7 +122,7 @@ export interface Toggles {
   readonly fade: boolean;
   /** Words read before keep what the script leaves unwritten (ADR 0141): the learner shows the layer so. */
   readonly open: boolean;
-  /** Readings are in on-demand mode: hidden per card/step until toggled via the header button or R. */
+  /** Readings are in on-demand mode: hidden per card/step until toggled by the header button or Shift+Enter. */
   readonly peekable: boolean;
   /** Whether readings are currently peeked on for `stepKey`. */
   readonly peekingAt: (stepKey: string) => boolean;
@@ -179,8 +184,9 @@ export const useToggles = (profile: OrthographyProfile | undefined, scope: "word
 
 /**
  * The quick readings toggle in a lesson's or story's header when readings are set to "On demand":
- * hidden at the start of each card or story step, and one tap (or the R key) shows or hides readings
- * for the current one.
+ * hidden at the start of each card or story step, and one tap (or Shift+Enter) shows or hides readings
+ * for the current one. A tap leaves the focus where it was, so Enter still checks and a text field
+ * keeps its on-screen keyboard; Tab reaches the button as any other.
  */
 export const ReadingsToggle = ({
   on,
@@ -197,6 +203,8 @@ export const ReadingsToggle = ({
       className={`${styles.iconButton} ${styles.peekButton}`}
       isSelected={on}
       onChange={onChange}
+      preventFocusOnPress
+      render={(button) => <button {...button} aria-keyshortcuts="Shift+Enter" />}
       aria-label={t.format("player.readings.peek.toggle", { scheme: schemeName(t, scheme) })}
       data-action="readings-peek"
       data-readings-peek={on ? "on" : "off"}

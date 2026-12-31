@@ -75,38 +75,62 @@ describe("on-demand readings keyboard shortcut", () => {
     vi.unstubAllGlobals();
   });
 
-  const keyEvent = (overrides: Partial<globalThis.KeyboardEvent> = {}): { readonly event: globalThis.KeyboardEvent; readonly prevented: ReturnType<typeof vi.fn> } => {
+  const keyEvent = (overrides: Partial<globalThis.KeyboardEvent> = {}): { readonly event: globalThis.KeyboardEvent; readonly prevented: ReturnType<typeof vi.fn>; readonly stopped: ReturnType<typeof vi.fn> } => {
     const prevented = vi.fn();
+    const stopped = vi.fn();
     return {
       prevented,
+      stopped,
       event: {
-        key: "r",
+        key: "Enter",
+        shiftKey: true,
+        repeat: false,
         isComposing: false,
-        keyCode: 82,
+        keyCode: 13,
         ctrlKey: false,
         metaKey: false,
         altKey: false,
         target: null,
         preventDefault: prevented,
-        stopPropagation: vi.fn(),
+        stopPropagation: stopped,
         ...overrides,
       } as unknown as globalThis.KeyboardEvent,
     };
   };
 
-  it("toggles on-demand readings on r or R", () => {
+  it("toggles on Shift+Enter, from a text field or a button too, and never checks the answer", () => {
     const toggleReadings = vi.fn();
-    for (const key of ["r", "R"]) {
-      const { event, prevented } = keyEvent({ key });
-      onPlayerKey(event, { enter: undefined, shortcuts: undefined, toggleReadings });
+    const enter = vi.fn();
+    const targets = [null, new FakeInputElement("text"), new FakeHtmlElement("BUTTON")] as unknown as readonly (EventTarget | null)[];
+    for (const target of targets) {
+      const { event, prevented, stopped } = keyEvent({ target });
+      onPlayerKey(event, { enter, shortcuts: undefined, toggleReadings });
       expect(prevented).toHaveBeenCalledTimes(1);
+      expect(stopped).toHaveBeenCalledTimes(1);
     }
-    expect(toggleReadings).toHaveBeenCalledTimes(2);
+    expect(toggleReadings).toHaveBeenCalledTimes(3);
+    expect(enter).not.toHaveBeenCalled();
   });
 
-  it("ignores modifiers, IME composition, text fields, dialogs, and sessions without peek mode", () => {
+  it("toggles once while the keys are held", () => {
     const toggleReadings = vi.fn();
-    const textInput = new FakeInputElement("text") as unknown as EventTarget;
+    const { event, prevented } = keyEvent({ repeat: true });
+    onPlayerKey(event, { enter: undefined, shortcuts: undefined, toggleReadings });
+    expect(prevented).toHaveBeenCalledTimes(1);
+    expect(toggleReadings).not.toHaveBeenCalled();
+  });
+
+  it("leaves Enter alone to check, and Shift+Enter too where readings are not on demand", () => {
+    const toggleReadings = vi.fn();
+    const enter = vi.fn();
+    onPlayerKey(keyEvent({ shiftKey: false }).event, { enter, shortcuts: undefined, toggleReadings });
+    onPlayerKey(keyEvent().event, { enter, shortcuts: undefined });
+    expect(enter).toHaveBeenCalledTimes(2);
+    expect(toggleReadings).not.toHaveBeenCalled();
+  });
+
+  it("ignores other modifiers, other keys, IME composition and dialogs", () => {
+    const toggleReadings = vi.fn();
     const dialogNode = new FakeHtmlElement("DIV", true) as unknown as EventTarget;
     for (const overrides of [
       { ctrlKey: true },
@@ -114,8 +138,7 @@ describe("on-demand readings keyboard shortcut", () => {
       { altKey: true },
       { isComposing: true },
       { keyCode: 229 },
-      { key: "x" },
-      { target: textInput },
+      { key: "r", keyCode: 82 },
       { target: dialogNode },
     ]) {
       const { event, prevented } = keyEvent(overrides);
@@ -123,9 +146,5 @@ describe("on-demand readings keyboard shortcut", () => {
       expect(prevented).not.toHaveBeenCalled();
     }
     expect(toggleReadings).not.toHaveBeenCalled();
-
-    const { event, prevented } = keyEvent();
-    onPlayerKey(event, { enter: undefined, shortcuts: undefined });
-    expect(prevented).not.toHaveBeenCalled();
   });
 });

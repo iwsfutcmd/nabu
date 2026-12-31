@@ -384,7 +384,7 @@ const ReaderView = (props: StoryReaderProps & { readonly profile: OrthographyPro
   };
 
   // Enter reads on, continues from a question's feedback and checks an answer (never mid-composition),
-  // from Continue too, which takes the focus as each line is read; R toggles on-demand readings; the quit dialog's keys are its own.
+  // from Continue too, which takes the focus as each line is read; Shift+Enter toggles on-demand readings; the quit dialog's keys are its own.
   keys.current = confirming
     ? undefined
     : {
