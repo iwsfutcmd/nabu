@@ -1,13 +1,15 @@
 /**
+ * What a card says of its sentence beside its meaning (ADR 0147: `toldOf`), and the speech level its answer is in.
+ *
  * How a prompt into the target names the speech level its answer is in (ADR 0175, the owner's answer 2: "Start with
  * level alone, then transition into situations, as to teach when to use which level"). A unit's `registerPrompt`
  * says how: `level` names the levels (the default), `situation` a situation that calls for one of them (the course's
  * `situations`), `mixed` either, by the sentence. The choice is seeded by the sentence's id, so a card asks the same
  * on every device and every visit.
  */
-import type { BundleSentence, BundleUnit, RegisterPrompt } from "@nabu/schema";
+import type { BundleSentence, BundleUnit, Persons, RegisterPrompt, TaggedText } from "@nabu/schema";
 import type { CourseView } from "./course.ts";
-import { promptRegisters } from "./lexemes.ts";
+import { promptRegisters, sentenceNotes, sentencePersons } from "./lexemes.ts";
 import { fnv1a } from "./rng.ts";
 
 export interface PromptLevel {
@@ -45,4 +47,20 @@ export const promptLevel = (course: CourseView, s: BundleSentence): PromptLevel 
   const named = mode === "situation" || (mode === "mixed" && seed % 2 === 1);
   const situation = named && fitting.length > 0 ? fitting[(seed >>> 1) % fitting.length] : undefined;
   return { registers, ...(situation !== undefined && { situation: situation.id }) };
+};
+
+/** What a card shows of a sentence's tags beside its meaning, whichever of its words it asks (ADR 0147). */
+export interface Told {
+  readonly persons?: Persons;
+  readonly notes?: readonly TaggedText[];
+}
+
+/**
+ * The sentence's speaker and addressee, and the situations its author wrote (in the support language), for an exercise
+ * that writes it, or a word of it, in the target language.
+ */
+export const toldOf = (course: CourseView, s: BundleSentence): Told => {
+  const persons = sentencePersons(s);
+  const notes = sentenceNotes(s, course.supportKey);
+  return { ...(persons !== undefined && { persons }), ...(notes.length > 0 && { notes }) };
 };
