@@ -600,7 +600,7 @@ composed sentences by them. The simulated learner of step 7 judges (3) and (4), 
   es, five such rules were learned so with no gate more. A placement test asks none (REVIEW).
 - *A session may ask one* (step 4): the composed sentence that uses a rule on a new word, one a session (§4, 4), may use a rule of a phrase
   on two words never seen together, once both were read, in every course that composes sentences. Of a rule not shown yet a noun that
-  does not show its gender comes first; of one shown, a pair that would establish it. Simulated for a month (es, sk; abilities 1.3 and 0.8, seed 41) the
-  share answered right stays within 2 points of what it was, and within 2 of the plan's own prediction. The strong learner of es is asked 53
-  sentences said again of somebody else where it was 21, the strong learner of sk 65 where it was 21.
+  does not show its gender comes first; of one shown, a pair that would establish it. A session may come out 2 points under its target for one
+  (`PHRASE_SLACK`), less than for a word built (5): at 5 a weak learner of es, simulated for a month on three seeds, fell from 79.3% right to 77.9, below
+  the line where practice takes over (78%); at 2 they keep 78.9. A strong learner is asked one in about half their sessions (sk) or each of them (es).
 - *A rule the lessons write with one value alone* (mr's objects, all third persons) chooses nothing, and has no memory.

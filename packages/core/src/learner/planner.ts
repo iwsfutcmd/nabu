@@ -201,6 +201,11 @@ const SKILL_START = 3;
  * tuned on the simulated learner who learns rules (test/rules-simulation.test.ts).
  */
 const RULE_SLACK = 0.05;
+/**
+ * The same for a sentence that shows a phrase's rule alone (#756): a whole one, asked in every course, so less. At `RULE_SLACK` a
+ * weak learner of es fell from 79.3% right to 77.9 over three seeds; held to the target alone, a strong one of sk was asked none. REVIEW.
+ */
+const PHRASE_SLACK = 0.02;
 const NO_PULL: ReadonlySet<string> = new Set();
 /** The skills that are shown by typing: a lexeme produced, a feature value chosen (ADR 0146). */
 const PRODUCED: ReadonlySet<Skill> = new Set<Skill>(["produce", "choose"]);
@@ -562,13 +567,17 @@ export const plan = (course: CourseView, state: LearnerState, request: SessionRe
   // Words the course never writes and composed sentences that use a rule on a new word, for the rules the learner has yet
   // to show, and words to tell apart for those not met so either (ADR 0172 §4).
   const using = new Set<string>();
+  const phrased = new Set<string>();
   if (script === undefined && options.atoms !== undefined && (request.mode === "lesson" || request.mode === "review")) {
     const date = options.today ?? now.slice(0, 10);
     if (!exclude.has("word-build")) pool = [...pool, ...wordsToBuild(course, state, options.atoms, date)];
     if (!exclude.has("transform")) {
       const aimed = sentencesToUse(course, state, options.atoms, date);
-      for (const ex of aimed) using.add(ex.id);
-      pool = [...pool.filter((ex) => !using.has(ex.id)), ...aimed];
+      for (const { ex, phrase } of aimed) {
+        using.add(ex.id);
+        if (phrase) phrased.add(ex.id);
+      }
+      pool = [...pool.filter((ex) => !using.has(ex.id)), ...aimed.map(({ ex }) => ex)];
     }
     if (!exclude.has("tell-apart")) pool = [...pool, ...wordsToTell(course, state, options.atoms, rng)];
   }
@@ -618,6 +627,8 @@ export const plan = (course: CourseView, state: LearnerState, request: SessionRe
     facetOf(c.ex.template) === facet && keysOf(c).some((k) => needs.has(k) && !covered.has(k));
   const shows = (c: Candidate, facet: Facet): boolean => !PART_TYPED.has(c.ex.template) && lacks(c, facet);
   const newWord = (c: Candidate): boolean => c.ex.template === "word-build" || using.has(c.ex.id);
+  // A sentence that would only show a phrase's rule.
+  const ofPhrases = (c: Candidate): boolean => phrased.has(c.ex.id);
   const builds = (c: Candidate): boolean => PART_TYPED.has(c.ex.template) && !newWord(c) && lacks(c, "produce");
   // Whether SKILL_START words have shown this skill (the fold's `shown`): until they have, the skill's
   // first card a session need not be affordable (below).
@@ -652,7 +663,16 @@ export const plan = (course: CourseView, state: LearnerState, request: SessionRe
   // The built word's slot, that of a word the course never writes, built or used in a composed sentence (ADR 0172 §4: the
   // one card that shows a rule), and that of a word told apart, which credits no word and so gains nothing by the scores.
   const toldApart = (c: Candidate): boolean => c.ex.template === "tell-apart";
-  const buildSlots = [builds, newWord, toldApart].filter((wanted) => candidates.some(wanted)).map((wanted) => ({ wanted, built: false }));
+  const buildSlots = [
+    { wanted: builds, ways: [{ of: builds, slack: 0 }] },
+    { wanted: newWord, ways: [{ of: (c: Candidate): boolean => newWord(c) && !ofPhrases(c), slack: RULE_SLACK }, { of: ofPhrases, slack: PHRASE_SLACK }] },
+    { wanted: toldApart, ways: [{ of: toldApart, slack: RULE_SLACK }] },
+  ]
+    .filter(({ wanted }) => candidates.some(wanted))
+    .map((slot) => ({ ...slot, built: false }));
+  /** The first of these slots still open that the session can afford a card for, and which cards those are. */
+  const buildingFrom = (remaining: readonly Candidate[]): ((c: Candidate) => boolean) | undefined =>
+    buildSlots.flatMap((x) => (x.built ? [] : x.ways)).find((way) => affordableOf(way.of, remaining, way.slack))?.of;
   const pullable = (c: Candidate): boolean => pulls(c) && sameOf(c.ex.template) < capOf(c.ex.template) && gated(c);
   const allowed = (c: Candidate): boolean => {
     const same = sameOf(c.ex.template);
@@ -767,7 +787,7 @@ export const plan = (course: CourseView, state: LearnerState, request: SessionRe
       ? quotas.filter((q) => q.picked < q.quota && (affordable(q.facet, remaining) || (q.first && q.picked === 0 && takeable(q.facet, remaining)))).sort((a, b) => a.picked / a.quota - b.picked / b.quota)[0]
       : undefined;
     // The built words' own slots: once the sentences' slots are settled (filled, or none left to fill).
-    const building = !mustPresent && owed === undefined && !builtWordsWait ? buildSlots.find((x) => !x.built && affordableOf(x.wanted, remaining, x.wanted === builds ? 0 : RULE_SLACK)) : undefined;
+    const building = !mustPresent && owed === undefined && !builtWordsWait ? buildingFrom(remaining) : undefined;
     // The nearest gate's skills come first (`pull` lists them so): a gate waiting on one skill is not passed over for
     // the words of one waiting on many.
     const pullKey =
@@ -788,7 +808,7 @@ export const plan = (course: CourseView, state: LearnerState, request: SessionRe
       if (pullKey === undefined ? !allowed(c) : !(pullable(c) && keysOf(c).includes(pullKey))) continue;
       if (mustPresent && !presents(c).some((part) => missing.includes(part))) continue;
       if (owed !== undefined && !shows(c, owed.facet)) continue;
-      if (building !== undefined && !building.wanted(c)) continue;
+      if (building !== undefined && !building(c)) continue;
       if (aimNow && !aims(c)) continue;
       if (aimSpoken && !(selfRated(c) && aims(c))) continue;
       const s = score(c);
