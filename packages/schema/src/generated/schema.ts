@@ -5848,7 +5848,7 @@ export interface SessionStarted {
    * IANA time zone of the device.
    */
   readonly tz: string;
-  readonly mode: "lesson" | "review" | "mistakes" | "placement" | "story";
+  readonly mode: "lesson" | "review" | "mistakes" | "placement" | "story" | "script";
   readonly node?: string;
   readonly seed: number;
   readonly exercises: number;
@@ -6249,7 +6249,7 @@ export interface SessionCompleted {
    * IANA time zone of the device.
    */
   readonly tz: string;
-  readonly mode: "lesson" | "review" | "mistakes" | "placement" | "story";
+  readonly mode: "lesson" | "review" | "mistakes" | "placement" | "story" | "script";
   readonly node?: string;
   readonly summary: SessionSummaryData;
   /**

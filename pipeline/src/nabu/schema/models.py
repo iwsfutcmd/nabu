@@ -6260,7 +6260,7 @@ class SessionStarted(BaseModel):
         ),
     ]
     tz: Annotated[str, Field(description="IANA time zone of the device.", min_length=1)]
-    mode: Literal["lesson", "review", "mistakes", "placement", "story"]
+    mode: Literal["lesson", "review", "mistakes", "placement", "story", "script"]
     node: Annotated[str | None, Field(min_length=1)] = None
     seed: Annotated[int, Field(ge=0)]
     exercises: Annotated[int, Field(ge=0)]
@@ -6503,7 +6503,7 @@ class SessionCompleted(BaseModel):
         ),
     ]
     tz: Annotated[str, Field(description="IANA time zone of the device.", min_length=1)]
-    mode: Literal["lesson", "review", "mistakes", "placement", "story"]
+    mode: Literal["lesson", "review", "mistakes", "placement", "story", "script"]
     node: Annotated[str | None, Field(min_length=1)] = None
     summary: SessionSummaryData
     placed: Annotated[
