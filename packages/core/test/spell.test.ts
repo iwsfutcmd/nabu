@@ -172,6 +172,7 @@ const JOINED = 125;
  * forn, sokhn, nafs, dakhl: each waits until a line for it is proved to merge no two forms), ba3d.some's ba3ed, and
  * 2abelma's cluster inside the word. 2asir (#39) adds 2: its initial ق left out before the consonant that
  * follows (sir, seer), which the statement's initial ق (before a vowel) does not take.
+ * Then 1 more helping vowel (#787): ra2y, also ra2ey.
  */
 const WAITING: Readonly<Record<string, number>> = {
   "article": 4,
@@ -186,7 +187,7 @@ const WAITING: Readonly<Record<string, number>> = {
   "article+u-ou": 1,
   "e-i+helping-vowel": 5,
   "e-i+q-initial": 1,
-  "helping-vowel": 22,
+  "helping-vowel": 23,
   "helping-vowel+o-u": 5,
   "helping-vowel+q-initial": 2,
   "i-ee+q-initial": 1,
