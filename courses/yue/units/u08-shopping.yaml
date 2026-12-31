@@ -1150,6 +1150,25 @@ sentences:
   provenance:
     author: llm:claude@yue-gates-v1
     status: draft
+- id: s.u08.67
+  node: yue.pay
+  gate: true
+  forms:
+    yue-Hant-HK/standard:
+      text: 呢隻鞋好大。
+      tokens: [{surface: 呢隻, lexemes: [{lexeme: 呢, surface: 呢}, {lexeme: 隻, surface: 隻, base: true, n: 2, head: 3, rel: clf}], readings: {jyutping: ni1 zek3}}, {surface: 鞋, lexeme: 鞋, readings: {jyutping: haai4},
+          n: 3}, {surface: 好, lexeme: 好, readings: {jyutping: hou2}}, {surface: 大, lexeme: 大, readings: {jyutping: daai6}}]
+      reverse: 呢隻鞋好大
+    yue-Latn/jyutping:
+      text: ni1 zek3 haai4 hou2 daai6.
+      tokens: [{surface: ni1 zek3, lexemes: [{lexeme: 呢, surface: 'ni1 '}, {lexeme: 隻, surface: zek3, base: true, n: 2, head: 3, rel: clf}], readings: {characters: 呢隻}}, {surface: haai4, lexeme: 鞋, readings: {
+            characters: 鞋}, n: 3}, {surface: hou2, lexeme: 好, readings: {characters: 好}}, {surface: daai6, lexeme: 大, readings: {characters: 大}}]
+      reverse: ni1 zek3 haai4 hou2 daai6
+  translations:
+    en: This shoe is (very big|big|very large|large).
+  provenance:
+    author: llm:claude@yue-gates-phrases-v1
+    status: draft
 stories:
 - id: yue.story.market
   node: yue.shopping-story
