@@ -40,11 +40,11 @@ export const idFactory = (prefix = 0): (() => string) => {
 export interface EventFactory {
   readonly at: (iso: string) => void;
   readonly session: () => string;
-  readonly started: (mode: "lesson" | "review" | "mistakes", node: string | undefined, exercises: number) => LearnerEvent;
+  readonly started: (mode: "lesson" | "review" | "mistakes" | "script", node: string | undefined, exercises: number) => LearnerEvent;
   /** A card presented, with what it displays (ADR 0146), as the player logs it. */
   readonly presented: (ex: Exercise, prediction?: Prediction) => LearnerEvent;
   readonly answer: (ex: Exercise, correct: boolean, attempt: number, latencyMs?: number, prediction?: Prediction) => LearnerEvent;
-  readonly completed: (mode: "lesson" | "review" | "mistakes", node: string | undefined, summary: { exercises: number; correctFirstTry: number; retries: number }) => LearnerEvent;
+  readonly completed: (mode: "lesson" | "review" | "mistakes" | "script", node: string | undefined, summary: { exercises: number; correctFirstTry: number; retries: number }) => LearnerEvent;
 }
 
 /**

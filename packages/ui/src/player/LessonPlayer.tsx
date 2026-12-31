@@ -179,7 +179,7 @@ export interface LessonPlayerProps {
 }
 
 /** A session's kind, as the app plans it. */
-export type SessionKind = "lesson" | "review" | "mistakes" | "placement";
+export type SessionKind = "lesson" | "review" | "mistakes" | "placement" | "script";
 
 /**
  * The answers of a session a language model accepted on a second check (M10), in the order they
@@ -198,6 +198,7 @@ const FINISHED: Readonly<Record<SessionKind, MessageId>> = {
   lesson: "player.finished.title",
   review: "player.finished.title.review",
   mistakes: "player.finished.title.mistakes",
+  script: "player.finished.title.mistakes",
   placement: "player.finished.title.placement",
 };
 
@@ -210,6 +211,7 @@ const QUIT: Readonly<Record<SessionKind, { readonly title: MessageId; readonly k
   lesson: { title: "player.quit.title", kept: "player.quit.kept" },
   review: { title: "player.quit.title.practice", kept: "player.quit.kept.practice" },
   mistakes: { title: "player.quit.title.practice", kept: "player.quit.kept.practice" },
+  script: { title: "player.quit.title.practice", kept: "player.quit.kept.practice" },
   placement: { title: "player.quit.title.practice", kept: "player.quit.kept.practice" },
 };
 

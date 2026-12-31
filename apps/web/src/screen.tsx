@@ -39,6 +39,7 @@ export const nodeName = (t: Translator, course: CourseView, node: string): strin
 export const sessionName = (t: Translator, request: SessionRequest, course: CourseView | undefined): string => {
   if (request.mode === "review") return t.format("app.practice.review");
   if (request.mode === "mistakes") return t.format("app.practice.mistakes");
+  if (request.mode === "script") return t.format("app.practice.script");
   if (request.mode === "placement") return t.format("app.session.placement");
   if (course === undefined) return t.format("app.lessons.title");
   const letters = scriptNodes(course).findIndex((s) => s.node.id === request.node);

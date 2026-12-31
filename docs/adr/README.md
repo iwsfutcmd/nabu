@@ -195,5 +195,6 @@ ADR ("the owner's rulings") does not accept the ADR itself. #552 lists the ADRs 
 | [0196](0196-pronunciation-in-katantra.md) | How a reading is said, romanized, spelled, cited and got from a written word is its scheme's `rewrites`, run by the engine (amends 0082, 0086, 0087, 0088, 0109, 0193); a voice's own signs stay here, as data; full stops, sitelen pona's logographs and Cantonese sound-alike spellings are read from Katantra | Accepted |
 | [0197](0197-composing-in-katantra.md) | A composed sentence is written whole by the engine, or refused with why (amends 0171, 0196): Katantra's `sentence-swaps` and `sentence-variants`, given the course's sentences; `nabu.compose` says which words and lexemes to try and what is untaught | Accepted |
 | [0198](0198-a-rule-left-out-is-an-error.md) | An answer that is the right word with one of its rules left out is an error of that rule (label `rule`), never a typo, taught or not (amends 0148): the engine says what leaving a rule out gives, the compiler ships it with each word (`skipped`), the grader reads it before the typo budget | Accepted |
+| [0199](0199-practising-the-script.md) | A practice session of the script by itself, its letters and words known least first, started by the learner and never due (amends 0088) | Proposed |
 
 Template: [0000-template.md](0000-template.md).

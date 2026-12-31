@@ -220,7 +220,7 @@
           "type": "string",
           "minLength": 1
         },
-        "mode": { "type": "string", "enum": ["lesson", "review", "mistakes", "placement", "story"] },
+        "mode": { "type": "string", "enum": ["lesson", "review", "mistakes", "placement", "story", "script"] },
         "node": { "type": "string", "minLength": 1 },
         "seed": { "type": "integer", "minimum": 0 },
         "exercises": { "type": "integer", "minimum": 0 },
@@ -592,7 +592,7 @@
           "type": "string",
           "minLength": 1
         },
-        "mode": { "type": "string", "enum": ["lesson", "review", "mistakes", "placement", "story"] },
+        "mode": { "type": "string", "enum": ["lesson", "review", "mistakes", "placement", "story", "script"] },
         "node": { "type": "string", "minLength": 1 },
         "summary": { "$ref": "#/$defs/SessionSummaryData" },
         "placed": {

@@ -397,7 +397,7 @@ const gateOf = (sorted: readonly GameInput[], modes: ReadonlyMap<string, Mode>, 
     const t = Date.parse(e.clientTime);
     regen(t);
     const mode = e.type === "session_completed" ? e.mode : "session" in e ? modes.get(e.session) : undefined;
-    const practice = mode === "review" || mode === "mistakes";
+    const practice = mode === "review" || mode === "mistakes" || mode === "script";
     if (e.type === "session_completed" && e.summary.completed && practice && (policy.policy === "energy" || policy.refillByPractice)) {
       // Practising always restores the gate (§12.3).
       value = policy.max;

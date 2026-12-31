@@ -23,7 +23,7 @@ import type { Exercise, Facet, Skill, SkillRef, TemplateId } from "../lesson/exe
 import { courseExclusions, speechExclusions, type SpeechSupport } from "../lesson/exclusions.ts";
 import { lessonNodes, sentencesOf } from "../lesson/nodes.ts";
 import { seededRng } from "../lesson/rng.ts";
-import { scriptCandidates, scriptNodes } from "../lesson/script.ts";
+import { scriptCandidates, scriptNodes, scriptPractice } from "../lesson/script.ts";
 import { readingTradition, traditionKey } from "../lesson/traditions.ts";
 import { LEXEME_LISTENING, LEXEME_TEMPLATES, makeTellApart, makeWordBuild, SENTENCE_TEMPLATES, skillOf, TEMPLATES, type MakeContext } from "../lesson/templates.ts";
 import { askedParts, creditedParts, facetOf, readingOf } from "./credit.ts";
@@ -47,6 +47,7 @@ export type SessionRequest =
   | { readonly mode: "lesson"; readonly node: string }
   | { readonly mode: "review" }
   | { readonly mode: "mistakes" }
+  | { readonly mode: "script" }
   | { readonly mode: "placement" };
 
 export interface PlanOptions {
@@ -427,10 +428,11 @@ export const practicableMistakes = (
 
 /**
  * Whether the course can plan this request. A lesson request names one of the course's lesson or
- * script nodes; an old link may name one a newer course no longer has, which `plan` refuses.
+ * script nodes; an old link may name one a newer course no longer has, which `plan` refuses. The script is practised only
+ * where the orthography has a track for it.
  */
 export const plannable = (course: CourseView, request: SessionRequest): boolean =>
-  request.mode !== "lesson" || scriptNodes(course).some((n) => n.node.id === request.node) || lessonNodes(course).some((n) => n.node.id === request.node);
+  request.mode === "script" ? scriptNodes(course).length > 0 : request.mode !== "lesson" || scriptNodes(course).some((n) => n.node.id === request.node) || lessonNodes(course).some((n) => n.node.id === request.node);
 
 export const plan = (course: CourseView, state: LearnerState, request: SessionRequest, options: PlanOptions): SessionPlan => {
   const rng = seededRng(options.seed);
@@ -473,6 +475,13 @@ export const plan = (course: CourseView, state: LearnerState, request: SessionRe
       : NO_PULL;
   /** How well a part is known on the reading side: a lexeme recognized, a feature value read off. */
   const recall = (part: string): number => retrievability(state, part, readingSkill(part), orthography, now);
+
+  // The script practised by itself (ADR 0199): started by the learner only, and nothing in it is ever due.
+  if (request.mode === "script") {
+    const weak = (letter: string, skill: "read-script" | "write-script"): number => retrievability(state, letter, skill, orthography, now, skill === "read-script" ? traditionCards : undefined);
+    const exercises = scriptPractice({ course, rng, introduced: [], reading }, new Set(state.completedNodes), weak, exclude);
+    return { request, exercises, predictions: exercises.map((ex) => predictExercise(state, ex, orthography, now)), planner: PLANNER };
+  }
 
   // What a card asks the learner to have met: a pronunciation card's word (ADR 0095), else its parts.
   const wordOf = (ex: Exercise): readonly string[] =>

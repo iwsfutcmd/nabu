@@ -478,6 +478,7 @@ Home in debug mode, and its notes are languages/arb/notes/rules.md.
   no sentence spells needs its entry's `readings` (`script.missing-reading`).
 - Its templates (letter-read, letter-pairs, word-read, word-write; lesson/script.ts) are built only for script nodes:
   never add them to SENTENCE_TEMPLATES. Letter-read distractors: the node's letters first, then same cluster length.
+- Session mode `script` (ADR 0199, Proposed; `scriptPractice`) mixes the done nodes' letters and words, known least first; never due, never offered by Continue.
 - The row (`scriptPathOf`) never gates units; a script node is planned as a lesson. Letters are not glossary entries.
 - Letters and marks come from the profile (core-cli `letters`, `unicode-set`); a form with no letter is `script.no-letter`.
   An abugida's signs are `scriptTrack.marks` (never `match.marks`); `scriptTrack.subjoins` makes the next letter its own.

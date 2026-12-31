@@ -162,6 +162,27 @@ test.describe("the course path", { tag: "@keyboard-only" }, () => {
   });
 });
 
+test("the script is practised by itself once a letters lesson is done, and plays through (ADR 0199)", async ({ page }, info) => {
+  const mode = info.project.name as Mode;
+  const course = loadCourse("grc", "grc-Grek/polytonic");
+  await page.clock.setFixedTime(NOW);
+  await page.goto(pathUrl(course, SEED));
+  const letters = page.locator("[data-practice-mode=script]");
+  await expect(page.locator("[data-practice-mode=review]")).toBeVisible();
+  await expect(letters).toHaveCount(0);
+  const log = placedOutOf(course, scriptNodes(course).slice(0, 2).map((n) => n.node.id), new Date(NOW.getTime() - DAY));
+  await seedLog(page, log);
+  await page.goto(pathUrl(course, SEED));
+  await expect(letters).toHaveText("Letters");
+  await activate(page, mode, "[data-practice-mode=script]");
+  await expect(page.locator("[data-screen-heading]")).toHaveText("Letters");
+  const exercises = planned(course, log, { mode: "script" }, NOW, SEED);
+  const played = await playSession(page, exercises, mode);
+  expect(played.seen).toEqual(exercises.map((ex) => ex.id));
+  expect(played.violations).toEqual([]);
+  await expect(page.getByRole("heading", { name: "Practice complete!" })).toBeVisible();
+});
+
 test("after placement, finished units fold away and open again; the page opens at Continue's lesson (S2)", async ({ page }, info) => {
   const mode = info.project.name as Mode;
   const course = loadCourse("es", "es-Latn/standard");

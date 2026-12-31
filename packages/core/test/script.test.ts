@@ -4,7 +4,8 @@
  */
 import { describe, expect, it } from "vitest";
 import type { LearnerEvent } from "@nabu/schema";
-import { emptyLearnerState, pathOf, plan, replay, scriptPathOf } from "../src/learner/index.ts";
+import { cardKey, emptyLearnerState, pathOf, plan, replay, scriptPathOf } from "../src/learner/index.ts";
+import { reviewed } from "../src/learner/state.ts";
 import { createGrader } from "../src/lesson/course.ts";
 import type { Exercise, Response } from "../src/lesson/exercise.ts";
 import { lessonNodes } from "../src/lesson/nodes.ts";
@@ -276,5 +277,39 @@ describe("script track: aksara Jawa (jv)", () => {
         if (ex.template === "letter-read" || ex.template === "word-read") for (const o of ex.options) expect(allowed).toContain(surfaceOf(o));
       }
     }
+  });
+});
+
+describe("practising the script by itself (ADR 0199)", () => {
+  const now = "2026-12-31T09:00:00.000Z";
+  for (const id of ["grc", "chg", "jv", "mr"])
+    it(`${id}: letters and words of the nodes done, and nothing else`, () => {
+      const course = loadCourse(id);
+      const track = scriptNodes(course);
+      const done = track.slice(0, 3);
+      const state = { ...emptyLearnerState(), completedNodes: done.map((n) => n.node.id) };
+      const items = new Set(done.flatMap((n) => [...n.node.alphabet.letters, ...n.node.alphabet.lexemes]).map((i) => i.id));
+      const made = plan(course, state, { mode: "script" }, { now, seed: 5 });
+      expect(made.exercises.length).toBeGreaterThanOrEqual(8);
+      expect(new Set(made.exercises.map((ex) => ex.id)).size).toBe(made.exercises.length);
+      expect(made.predictions).toHaveLength(made.exercises.length);
+      for (const ex of made.exercises) {
+        expect(SCRIPT_TEMPLATES.has(ex.template), ex.id).toBe(true);
+        expect(items.has(ex.item), ex.id).toBe(true);
+      }
+      expect(made).toEqual(plan(course, state, { mode: "script" }, { now, seed: 5 }));
+      expect(plan(course, emptyLearnerState(), { mode: "script" }, { now, seed: 5 }).exercises).toEqual([]);
+    });
+
+  it("asks the letters known least first", () => {
+    const course = loadCourse("grc");
+    const track = scriptNodes(course).slice(0, 3);
+    const letters = track.flatMap((n) => n.node.alphabet.letters);
+    const card = (at: string) => reviewed(reviewed(undefined, true, at), true, at);
+    const weak = letters.slice(0, 4);
+    const known = letters.filter((l) => !weak.includes(l) && !l.letters.some((x) => weak.some((w) => w.letters.includes(x))));
+    const cards = Object.fromEntries(known.flatMap((l) => l.letters).map((part) => [cardKey(part, "read-script", course.orthography), card("2026-12-30T09:00:00.000Z")]));
+    const made = plan(course, { ...emptyLearnerState(), completedNodes: track.map((n) => n.node.id), cards }, { mode: "script" }, { now, seed: 5 });
+    expect(new Set(made.exercises.filter((ex) => ex.template === "letter-read").map((ex) => ex.item))).toEqual(new Set(weak.map((l) => l.id)));
   });
 });
