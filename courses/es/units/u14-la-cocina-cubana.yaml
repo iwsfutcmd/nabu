@@ -1078,35 +1078,6 @@ sentences:
   provenance:
     author: llm:claude@es-gates-v1
     status: draft
-- id: s.u14.76
-  node: es.u14.no-abras
-  gate: true
-  forms:
-    es-Latn/standard:
-      text: Yo cocino y mami mira la novela.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: cocino, lexemes: [{lexeme: cocinar, surface: cocin, base: true}, {lexeme: pres.1sg, surface: o}]}, {surface: y, lexeme: y, n: 4, head: 5, rel: cc}, {
-          surface: mami, lexemes: [{lexeme: mami, base: true, n: 5}, {lexeme: sg}]}, {surface: mira, lexemes: [{lexeme: mirar, surface: mir, base: true}, {lexeme: pres, surface: a}, {lexeme: 3sg}]}, {surface: la,
-          lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: novela, lexemes: [{lexeme: novela, base: true}, {lexeme: sg}]}]
-      reverse: Yo cocino y mami mira la novela
-  translations:
-    en: (I cook|I'm cooking) and (Mom|Mum) (watches|is watching) the (soap opera|soap|novela).
-  provenance:
-    author: llm:claude@es-gates-phrases-v1
-    status: draft
-- id: s.u14.77
-  node: es.u14.no-abras
-  gate: true
-  forms:
-    es-Latn/standard:
-      text: Yo trabajo y papi cocina.
-      tokens: [{surface: Yo, lexeme: yo}, {surface: trabajo, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres.1sg}]}, {surface: y, lexeme: y, n: 3, head: 4, rel: cc}, {surface: papi, lexemes: [{
-              lexeme: papi, base: true, n: 4}, {lexeme: sg}]}, {surface: cocina, lexemes: [{lexeme: cocinar, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
-      reverse: Yo trabajo y papi cocina
-  translations:
-    en: I work and Dad cooks.
-  provenance:
-    author: llm:claude@es-gates-phrases-v1
-    status: draft
 stories:
 - id: es.story.u14
   node: es.u14.story

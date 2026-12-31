@@ -494,7 +494,7 @@ names no atom: it has no memory, no gate and no two-word rule. The compiler stil
 
 §8's last step: the rules of phrases and of order. Drafted by a session. The owner asked to dig deeper into its three questions
 ([#552](https://github.com/iwsfutcmd/nabu/issues/552#issuecomment-8234331402)), and said of the answers worked out then, 2026-12-30:
-"Your answers sound good." This text is rewritten by them (at the end). Accepted by the owner on 2026-12-31. What is built: steps 0 to 4 and the choice between a preposition's two cases ("As built", at the end); not yet the sentences for the rules a course's gates are short of.
+"Your answers sound good." This text is rewritten by them (at the end). Accepted by the owner on 2026-12-31. What is built: steps 0 to 4, the choice between a preposition's two cases, and the sentences for the rules the courses' gates were short of ("As built", at the end).
 
 **What is a rule here, and what is a word's own.** §1's line holds: what the data derives is a rule's, what an entry lists
 is the lexeme's. So
