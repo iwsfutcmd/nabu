@@ -10,7 +10,8 @@ where it stands on each stage:
   base's own values, its part of speech or its form; issue #102).
 - **P** the phrase merge: whether language.yaml states `phrase` and which of its mechanisms
   (`agrees`, `as`, `marks`, …), the words `nabu heads` leaves unsettled or fails on, those that
-  agree with a noun and whose place beside it leaves open which (`placeOpen`), the
+  agree with a noun and whose place beside it leaves open which (`placeOpen`), per
+  track the rules of phrases its gate sentences cannot establish (`rulesUngated`: nabu.phrases), the
   conformance vectors of the phrase ops for the language, and `grading.variant-missing`.
 - **C** composed sentences: `composed`, `lexicalSwaps`, and the composed sentences the bundle
   ships.
@@ -43,6 +44,7 @@ from nabu.corecli import CoreCli
 from nabu.gates import measure
 from nabu.heads import find, place
 from nabu.paths import KATANTRA, REPO
+from nabu.phrases import count, lacking
 
 #: The committed record of every course's report.
 RECORD = REPO / "docs" / "parity" / "record.json"
@@ -155,11 +157,18 @@ def parity(compiled: Compiled, diags: Diagnostics, cli: CoreCli) -> dict[str, An
     if heads is None and phrase and compiled.tokens is not None:
         heads = find(compiled.tokens, compiled.orthographies[0], cli)
     placed = place(compiled.tokens, heads, cli) if heads and compiled.tokens is not None else []
+    # What the gates lack to establish a rule of a phrase (ADR 0172, amendment of 2026-12-30).
+    of_phrases = (
+        lacking(count(course.id, compiled.tokens, compiled.units, placed, cli))
+        if placed and compiled.tokens is not None
+        else None
+    )
     p = {
         "phrase": _mechanisms(phrase) if phrase else None,
         "unsettled": sum(len(f.unsettled) for f in heads) if heads else 0,
         "joined": sum(len(f.joined) for f in heads) if heads else 0,
         "placeOpen": sum(len(f.open) for f in placed),
+        "rulesUngated": of_phrases,
         "headErrors": sum(1 for f in heads if f.error is not None) if heads else 0,
         "vectors": phrase_vectors(lang.code),
         "variantMissing": lints["grading.variant-missing"],
@@ -231,6 +240,8 @@ def format_report(course: str, rep: Mapping[str, Any]) -> list[str]:
         f" head errors {p['headErrors']}; phrase vectors {p['vectors']};"
         f" variants missing {p['variantMissing']}"
     )
+    for track, n in cast(Mapping[str, int], p["rulesUngated"] or {}).items():
+        lines.append(f"     {track}: rules of phrases its gates cannot establish {n}")
     swaps = c["lexicalSwaps"]
     lines.append(
         f"C  composed: {'yes' if c['composed'] else 'no'}; lexicalSwaps:"

@@ -673,13 +673,18 @@ def atoms_command(
     core names them and says which each token took. For each: the lesson words written taking it,
     the story words, and the lexemes the track introduces whose paradigm takes it (askable), as
     written/stories/askable per track, `!` where a track writes it on fewer than two words. Then
-    the alternations stated alike on three or more lexemes. Reports only: nothing is changed."""
+    the alternations stated alike on three or more lexemes. Last the rules of phrases (agreement,
+    government, order: nabu.phrases): the pairs of words that show each in the track's lessons
+    and stories, the new ones its gate sentences hold, and what those lack to establish it. Reports
+    only: nothing is changed."""
     import json
 
+    from nabu import phrases
     from nabu.analyzers import analyzers_by_tool
     from nabu.atoms import format_report, report, scheme_relations, summary
     from nabu.compiler import compile_course, load_profiles
     from nabu.corecli import CoreCli
+    from nabu.heads import find, place
 
     profiles = load_profiles()
     with CoreCli() as cli:
@@ -693,12 +698,19 @@ def atoms_command(
         result = report(
             course.name, compiled.tokens, compiled.units, compiled.lexicon, cli, schemes, answers
         )
-    for line in format_report(result):
+        found = compiled.heads or find(compiled.tokens, compiled.orthographies[0], cli)
+        of_phrases = phrases.count(
+            course.name,
+            compiled.tokens,
+            compiled.units,
+            place(compiled.tokens, found, cli),
+            cli,
+        )
+    for line in [*format_report(result), *phrases.format_report(of_phrases)]:
         typer.echo(line)
     if json_out is not None:
-        json_out.write_text(
-            json.dumps(summary(result), ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
-        )
+        data = {**summary(result), "phrases": phrases.summary(of_phrases)}
+        json_out.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 
 @app.command("heads")
