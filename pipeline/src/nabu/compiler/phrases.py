@@ -133,7 +133,11 @@ def _use(atom: Mapping[str, Any], at: Sequence[int]) -> BundlePhrase:
             "atom": atom["atom"],
             "shows": at[int(atom["n"]) - 1],
             "decides": at[int(atom["with"]) - 1],
-            **{k: atom[k] for k in ("feature", "value", "noun") if atom.get(k) is not None},
+            **{
+                k: atom[k]
+                for k in ("feature", "value", "meaning", "noun")
+                if atom.get(k) is not None
+            },
         }
     )
 

@@ -61,8 +61,11 @@ const indexOf = (course: CourseView): PhraseIndex => {
   return index;
 };
 
-/** A case a relation asks for is one value by its nature: nothing to tell apart (`phrase:nsubj|as`). */
-const valueOf = (p: BundlePhrase): string | undefined => (p.atom.endsWith("|as") ? undefined : p.value);
+/**
+ * What two uses of a rule may differ by: the value, or its meaning where a word chooses between two by meaning (sk *na*: goal, location).
+ * A case a relation asks for is one value by its nature: nothing to tell apart (`phrase:nsubj|as`).
+ */
+const valueOf = (p: BundlePhrase): string | undefined => (p.atom.endsWith("|as") ? undefined : (p.meaning ?? p.value));
 
 /** The pairs of words each sentence of the course shows a rule of a phrase on, by its id. */
 export const phrasePairs = (course: CourseView): ReadonlyMap<string, readonly PhrasePair[]> => indexOf(course).pairs;
