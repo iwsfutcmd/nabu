@@ -43,6 +43,12 @@
   cursor: pointer;
 }
 
+.peekButton[data-selected] {
+  color: var(--nabu-color-accent);
+  border-color: var(--nabu-color-accent);
+  box-shadow: inset 0 0 0 1px var(--nabu-color-accent);
+}
+
 .progress {
   flex: 1;
 }

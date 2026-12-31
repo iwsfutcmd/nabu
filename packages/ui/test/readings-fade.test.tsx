@@ -3,18 +3,21 @@
  * words whose reading the learner has yet to show on a reading card, and leaves the others bare, in
  * a lesson or story that shows readings so. Cantonese and Chaghatay start that way.
  */
+import { allSentences, createGrader, sampleExercise, seededRng, start, step, type Exercise, type Outcome, type Response } from "@nabu/core/lesson";
 import { readProfile } from "@nabu/core/read-profile";
-import { allSentences, type Exercise, type Outcome, type Response } from "@nabu/core/lesson";
+import { allStories, startStory, storyScript } from "@nabu/core/story";
 import type { OrthographyProfile, SchemeId, TaggedText } from "@nabu/schema";
 import type { JSX } from "react";
 import { describe, expect, it } from "vitest";
 import { DEMO_ORTHOGRAPHIES } from "../src/demo/profiles.ts";
 import { ChoiceWords, FadeReadings, WordStatusProvider } from "../src/marks.tsx";
-import { useDisplay } from "../src/player/Display.tsx";
+import { useDisplay, type DisplayChoice } from "../src/player/Display.tsx";
 import { Feedback } from "../src/player/Feedback.tsx";
 import { GlossContent, useGlosses } from "../src/player/Gloss.tsx";
+import { LessonPlayer } from "../src/player/LessonPlayer.tsx";
 import { defaultReadingWords, defaultRuby, ReadingsControl, useReadings } from "../src/player/Readings.tsx";
-import { useToggles } from "../src/player/Shell.tsx";
+import { ReadingsToggle, useToggles } from "../src/player/Shell.tsx";
+import { StoryReader } from "../src/story/StoryReader.tsx";
 import { T } from "../src/T.tsx";
 import { loadCourse } from "./course.ts";
 import { render } from "./render.tsx";
@@ -65,13 +68,147 @@ describe("readings before the learner chooses (ADR 0131)", () => {
     return <ReadingsControl readings={readings} words={{ shown: display.readings, choose: display.setReadings }} />;
   };
 
-  it("are a choice for a layer that fades: All words, New words, Unwritten (its scheme says what is), Off, under its name", () => {
+  it("are a choice for a layer that fades: All words, New words, Unwritten (its scheme says what is), On demand, Off, under its name", () => {
     const html = render(<Control />);
-    expect([...html.matchAll(/data-reading="([^"]+)"/gu)].map((m) => m[1])).toEqual(["all", "new", "open", "off"]);
-    for (const label of ["Jyutping", "All words", "New words", "Unwritten", "Off"]) expect(html).toContain(label);
+    expect([...html.matchAll(/data-reading="([^"]+)"/gu)].map((m) => m[1])).toEqual(["all", "new", "open", "peek", "off"]);
+    for (const label of ["Jyutping", "All words", "New words", "Unwritten", "On demand", "Off"]) expect(html).toContain(label);
     expect(html).toContain('data-readings-shown="new"');
     expect(html).not.toContain('role="switch"');
     expect(render(<Control chosen={false} />)).toContain('data-readings-shown="off"');
+  });
+});
+
+describe("on-demand readings (peek mode)", () => {
+  const mr = readProfile("mr-Deva/standard");
+  const yueLatn = readProfile("yue-Latn/jyutping");
+  const MR_SCHEME = "marathi-transcription" as SchemeId;
+
+  const ControlFor = ({
+    profile,
+    chosen,
+    display,
+  }: {
+    readonly profile: OrthographyProfile | undefined;
+    readonly chosen?: SchemeId | false;
+    readonly display?: DisplayChoice;
+  }): JSX.Element => {
+    const readings = useReadings(profile, chosen);
+    const disp = useDisplay(profile, "wordbank", undefined, display, undefined);
+    return <ReadingsControl readings={readings} words={{ shown: disp.readings, choose: disp.setReadings }} />;
+  };
+
+  it("offers On demand for Marathi, multi-layer profiles (Classical Chinese), and non-fading ruby layers (Jyutping characters)", () => {
+    const mrHtml = render(<ControlFor profile={mr} chosen={MR_SCHEME} display={{ readings: "peek" }} />);
+    expect([...mrHtml.matchAll(/data-reading="([^"]+)"/gu)].map((m) => m[1])).toEqual(["all", "new", "peek", "off"]);
+    expect(mrHtml).toContain("On demand");
+    expect(mrHtml).toContain('data-readings-shown="peek"');
+
+    const lzhHtml = render(<ControlFor profile={lzh} chosen={"pinyin" as SchemeId} display={{ readings: "peek" }} />);
+    expect([...lzhHtml.matchAll(/data-reading-words-choice="([^"]+)"/gu)].map((m) => m[1])).toEqual(["all", "new", "open", "peek"]);
+    expect(lzhHtml).toContain('data-reading-words="peek"');
+
+    const yueLatnHtml = render(<ControlFor profile={yueLatn} chosen={"characters" as SchemeId} display={{ readings: "peek" }} />);
+    expect([...yueLatnHtml.matchAll(/data-reading="([^"]+)"/gu)].map((m) => m[1])).toEqual(["all", "peek", "off"]);
+    expect(yueLatnHtml).toContain('data-readings-shown="peek"');
+  });
+
+  it("shows the quick header toggle in Marathi lessons only in On demand mode, starting with readings hidden", () => {
+    const mrCourse = loadCourse("mr", "mr-Deva/standard");
+    const ex = sampleExercise(mrCourse, "choose-translation", 7);
+    if (ex === undefined) throw new Error("mr has a choose-translation card");
+    const [answering] = step(start("lesson", [ex])[0], { tag: "ready" });
+    const play = (extra: { reading?: SchemeId | false; display?: DisplayChoice }): string =>
+      render(
+        <LessonPlayer
+          course={mrCourse}
+          lessonId="lesson"
+          exercises={[ex]}
+          grader={createGrader(mrCourse)}
+          imageUrl={(p) => p}
+          language="Marathi"
+          initialState={answering}
+          {...extra}
+        />,
+      );
+
+    // Default (off): no quick toggle, no ruby.
+    const offHtml = play({});
+    expect(offHtml).not.toContain('data-action="readings-peek"');
+    expect(rts(offHtml)).toEqual([]);
+
+    // All words: no quick toggle, ruby shown.
+    const allHtml = play({ reading: MR_SCHEME, display: { readings: "all" } });
+    expect(allHtml).not.toContain('data-action="readings-peek"');
+    expect(rts(allHtml).length).toBeGreaterThan(0);
+
+    // On demand: quick toggle appears in header, readings start hidden on the card.
+    const peekHtml = play({ reading: MR_SCHEME, display: { readings: "peek" } });
+    expect(peekHtml).toContain('data-action="readings-peek"');
+    expect(peekHtml).toContain('data-readings-peek="off"');
+    expect(peekHtml).toContain('aria-label="Show \u2068Transcription\u2069"');
+    expect(rts(peekHtml)).toEqual([]);
+  });
+
+  it("shows the quick header toggle in stories in On demand mode, starting with readings hidden", () => {
+    const mrCourse = loadCourse("mr", "mr-Deva/standard");
+    const [story] = allStories(mrCourse);
+    if (story === undefined) throw new Error("mr has a story");
+    const script = storyScript(mrCourse, story, seededRng(7));
+    const html = render(
+      <StoryReader
+        course={mrCourse}
+        script={script}
+        grader={createGrader(mrCourse)}
+        imageUrl={(p) => p}
+        language="Marathi"
+        initialState={startStory(script)[0]}
+        sound={false}
+        reading={MR_SCHEME}
+        display={{ readings: "peek" }}
+      />,
+    );
+    expect(html).toContain('data-action="readings-peek"');
+    expect(html).toContain('data-readings-peek="off"');
+    expect(rts(html)).toEqual([]);
+  });
+
+  it("renders ReadingsToggle with its on/off icons and scheme label", () => {
+    const off = render(<ReadingsToggle on={false} onChange={() => undefined} scheme={MR_SCHEME} />);
+    expect(off).toContain('data-action="readings-peek"');
+    expect(off).toContain('data-readings-peek="off"');
+    expect(off).toContain('data-icon="readings-off"');
+    expect(off).toContain('aria-label="Show \u2068Transcription\u2069"');
+
+    const on = render(<ReadingsToggle on onChange={() => undefined} scheme={JYUTPING} />);
+    expect(on).toContain('data-readings-peek="on"');
+    expect(on).toContain('data-icon="readings-on"');
+    expect(on).toContain('aria-label="Show \u2068Jyutping\u2069"');
+  });
+
+  it("disables fading and hides readings until peeked in useToggles", () => {
+    const Probe = ({ reading, display }: { readonly reading?: SchemeId | false; readonly display?: DisplayChoice }): JSX.Element => {
+      const t = useToggles(yue, "wordbank", { reading, display });
+      return (
+        <output
+          data-peekable={String(t.peekable)}
+          data-fade={String(t.fade)}
+          data-open={String(t.open)}
+          data-ruby={String(t.rubyAt("0:c1"))}
+          data-gloss={String(t.glossRuby)}
+        />
+      );
+    };
+    const html = render(<Probe reading={JYUTPING} display={{ readings: "peek" }} />);
+    expect(html).toContain('data-peekable="true"');
+    expect(html).toContain('data-fade="false"');
+    expect(html).toContain('data-open="false"');
+    expect(html).toContain('data-ruby="false"');
+    expect(html).toContain('data-gloss="jyutping"');
+
+    // Turning readings off disables peekable even if display.readings was "peek".
+    const off = render(<Probe reading={false} display={{ readings: "peek" }} />);
+    expect(off).toContain('data-peekable="false"');
+    expect(off).toContain('data-ruby="false"');
   });
 });
 

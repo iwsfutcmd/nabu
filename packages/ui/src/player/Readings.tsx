@@ -33,9 +33,10 @@ export const rubyLayersOf = (profile: OrthographyProfile | undefined): readonly 
 
 /**
  * Readings over every word, or only over the words whose reading the learner has yet to show (ADR
- * 0131), or those and, over the words read before, only what the script leaves unwritten (ADR 0141).
+ * 0131), or those and, over the words read before, only what the script leaves unwritten (ADR 0141),
+ * or on demand (hidden at the start of each card or story step, toggled rapidly from the header).
  */
-export type ReadingWords = "all" | "new" | "open";
+export type ReadingWords = "all" | "new" | "open" | "peek";
 
 /** Whether a reading layer may show over new words only: its reading is a skill the fold witnesses (ADR 0131). */
 export const fades = (layer: AnnotationLayer | undefined): boolean => layer?.fade === "by-facet";
@@ -88,30 +89,40 @@ export interface WordsChoice {
   readonly choose: (words: ReadingWords) => void;
 }
 
-const WORDS: readonly (readonly [ReadingWords, "player.readings.all" | "player.readings.new" | "player.readings.open"])[] = [
+const WORDS: readonly (readonly [ReadingWords, "player.readings.all" | "player.readings.new" | "player.readings.open" | "player.readings.peek"])[] = [
   ["all", "player.readings.all"],
   ["new", "player.readings.new"],
   ["open", "player.readings.open"],
+  ["peek", "player.readings.peek"],
 ];
 
-/** The word choices a layer offers: "open" only where its scheme says what the script leaves unwritten (ADR 0141). */
-const wordsFor = (scheme: SchemeId | undefined): typeof WORDS => WORDS.filter(([value]) => value !== "open" || (scheme !== undefined && hasOpenLetters(scheme)));
+const isReadingWords = (key: Key | undefined): key is ReadingWords => key === "all" || key === "new" || key === "open" || key === "peek";
+
+/** The word choices a layer offers: "new" where it fades, "open" where its scheme says what is unwritten (ADR 0141), and "peek" for on-demand toggling. */
+const wordsFor = (scheme: SchemeId | undefined, layerFades: boolean): typeof WORDS =>
+  WORDS.filter(([value]) => {
+    if (value === "new") return layerFades;
+    if (value === "open") return layerFades && scheme !== undefined && hasOpenLetters(scheme);
+    return true;
+  });
 
 /** The name of a reading scheme in the UI language, from its data (ADR 0109): Pinyin, Jyutping, Middle Chinese (Baxter). */
 export const schemeName = (t: ReturnType<typeof useTranslator>, scheme: SchemeId): string => nameOfScheme(t, readingScheme(scheme)?.names) ?? scheme;
 
 /**
- * The readings control: a switch for one layer, a choice of layers (or none) for several. A layer
- * that fades, given `words`, adds where it shows: one such layer is a choice of All words, New
- * words and Off under its name; among several, the words choice follows the layer chosen.
+ * The readings control: a switch for one layer (outside a session), a choice of layers (or none)
+ * for several. Given `words` (in a lesson or story's display menu), a layer also offers when it
+ * shows: All words, New words / Unwritten (where it fades), On demand (hidden per card with a quick
+ * header toggle), and Off.
  */
 export const ReadingsControl = ({ readings, words }: { readonly readings: Readings; readonly words?: WordsChoice | undefined }): JSX.Element | null => {
   const t = useTranslator();
   const { layers, shown, choose } = readings;
   const only = layers.length === 1 ? layers[0] : undefined;
-  if (only !== undefined && words !== undefined && fades(only)) {
+  if (only !== undefined && words !== undefined) {
     const label = schemeName(t, only.scheme);
-    const selected = shown === false ? OFF : words.shown;
+    const available = wordsFor(only.scheme, fades(only));
+    const selected = shown === false ? OFF : available.some(([value]) => value === words.shown) ? words.shown : "all";
     return (
       <div className={styles.readings} data-toggle="readings" data-readings-shown={selected}>
         <span className={styles.readingsLabel} aria-hidden="true">
@@ -126,13 +137,13 @@ export const ReadingsControl = ({ readings, words }: { readonly readings: Readin
           onSelectionChange={(keys: Set<Key>) => {
             const [key] = [...keys];
             if (key === OFF) choose(false);
-            else if (key === "all" || key === "new" || key === "open") {
+            else if (isReadingWords(key)) {
               words.choose(key);
               choose(only.scheme);
             }
           }}
         >
-          {wordsFor(only.scheme).map(([value, message]) => (
+          {available.map(([value, message]) => (
             <ToggleButton key={value} id={value} className={styles.segment} data-reading={value}>
               {t.format(message)}
             </ToggleButton>
@@ -181,29 +192,31 @@ export const ReadingsControl = ({ readings, words }: { readonly readings: Readin
           </ToggleButton>
         ))}
       </ToggleButtonGroup>
-      {words !== undefined && fades(layers.find((l) => l.scheme === shown)) && <WordsControl words={words} scheme={shown === false ? undefined : shown} />}
+      {words !== undefined && shown !== false && <WordsControl words={words} scheme={shown} layerFades={fades(layers.find((l) => l.scheme === shown))} />}
     </div>
   );
 };
 
-/** Over which words the layer chosen among several shows (ADR 0131): All words or New words. */
-const WordsControl = ({ words, scheme }: { readonly words: WordsChoice; readonly scheme: SchemeId | undefined }): JSX.Element => {
+/** Over which words the layer chosen among several shows (ADR 0131): All words, New words, Unwritten or On demand. */
+const WordsControl = ({ words, scheme, layerFades }: { readonly words: WordsChoice; readonly scheme: SchemeId; readonly layerFades: boolean }): JSX.Element => {
   const t = useTranslator();
   const label = t.format("player.readings.words");
+  const available = wordsFor(scheme, layerFades);
+  const selected = available.some(([value]) => value === words.shown) ? words.shown : "all";
   return (
     <ToggleButtonGroup
       className={styles.segments}
       aria-label={label}
       selectionMode="single"
       disallowEmptySelection
-      selectedKeys={[words.shown]}
+      selectedKeys={[selected]}
       onSelectionChange={(keys: Set<Key>) => {
         const [key] = [...keys];
-        if (key === "all" || key === "new" || key === "open") words.choose(key);
+        if (isReadingWords(key)) words.choose(key);
       }}
-      data-reading-words={words.shown}
+      data-reading-words={selected}
     >
-      {wordsFor(scheme).map(([value, message]) => (
+      {available.map(([value, message]) => (
         <ToggleButton key={value} id={value} className={styles.segment} data-reading-words-choice={value}>
           {t.format(message)}
         </ToggleButton>
