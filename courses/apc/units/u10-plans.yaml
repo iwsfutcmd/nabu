@@ -10,7 +10,7 @@ nodes:
 - {id: apc.plans.going, kind: lesson, introduces: ['lexeme:ta', 'lexeme:lele', 'lexeme:tele3', 'lexeme:ptcp']}
 - {id: apc.plans.weather, kind: lesson, introduces: ['lexeme:ta2s', 'lexeme:shob', 'lexeme:bard', 'lexeme:shams', 'lexeme:matar', 'lexeme:talj']}
 - {id: apc.plans.friends, kind: lesson, introduces: ['lexeme:nehna', 'lexeme:shabeb', 'lexeme:sahra', 'lexeme:7abib']}
-- {id: apc.plans.maybe, kind: lesson, introduces: ['lexeme:inshalla', 'lexeme:mumken', 'lexeme:3eref', 'lexeme:akid']}
+- {id: apc.plans.maybe, kind: lesson, introduces: ['lexeme:inshalla', 'lexeme:mumken', 'lexeme:3eref', 'lexeme:akid', 'lexeme:ra2y']}
 - {id: apc.plans.expressions, kind: lesson, introduces: ['lexeme:ya3ni', 'lexeme:khalas', 'lexeme:ma3lesh', 'lexeme:walla', 'lexeme:ya-reit', 'lexeme:mazbout', 'lexeme:ahla-w-sahla']}
 - {id: apc.plans.story, kind: story}
 sentences:
@@ -414,6 +414,48 @@ sentences:
     en: |-
       (Sure|Of course), we('ll| will) go together.
       (Sure|Of course), let's go together.
+- id: s.plans.67
+  node: apc.plans.maybe
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: شو رأيك؟
+      tokens: [{surface: شو, lexeme: shu}, {surface: رأيك, lexemes: [{lexeme: ra2y, surface: رأي, base: true}, {lexeme: sg}, {lexeme: poss-2ms, surface: ك}], vocalized: رَأْيَك}]
+      reverse: شو رأيك
+    apc-Latn/arabizi:
+      text: shu ra2yak?
+      tokens: [{surface: shu, lexeme: shu}, {surface: ra2yak, lexemes: [{lexeme: ra2y, surface: ra2y, base: true}, {lexeme: sg}, {lexeme: poss-2ms, surface: ak}]}]
+      reverse: shu ra2yak
+  translations:
+    en: |-
+      What do you think?
+      What's your opinion?
+      What is your opinion?
+  provenance:
+    author: llm:claude@apc-second-words-v1
+    status: draft
+- id: s.plans.68
+  node: apc.plans.maybe
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    apc-Arab/standard:
+      text: شو رأيك بالفيلم؟
+      tokens: [{surface: شو, lexeme: shu}, {surface: رأيك, lexemes: [{lexeme: ra2y, surface: رأي, base: true}, {lexeme: sg}, {lexeme: poss-2fs, surface: ك}], vocalized: رَأْيِك}, {surface: بالفيلم, lexemes: [{lexeme: b, surface: ب}, {lexeme: el, surface: ال}, {lexeme: film, surface: فيلم, base: true}, {lexeme: sg}]}]
+      reverse: شو رأيك بالفيلم
+    apc-Latn/arabizi:
+      text: shu ra2yek bel film?
+      tokens: [{surface: shu, lexeme: shu}, {surface: ra2yek, lexemes: [{lexeme: ra2y, surface: ra2y, base: true}, {lexeme: sg}, {lexeme: poss-2fs, surface: ek}]}, {surface: bel, lexemes: [{lexeme: b, surface: b, base: true}, {lexeme: el, surface: el}]}, {surface: film, lexemes: [{lexeme: film, base: true}, {lexeme: sg}]}]
+      reverse: shu ra2yek bel film
+  translations:
+    en: |-
+      What do you think (of|about) the (film|movie)?
+  provenance:
+    author: llm:claude@apc-second-words-v1
+    status: draft
 - id: s.plans.22
   node: apc.plans.expressions
   forms:
