@@ -93,7 +93,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἡ οἰκία διπλῆ ἐστιν.
-      tokens: [{surface: ἡ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: fs.nom}], readings: {attic: ἡ}}, {surface: οἰκία, lexemes: [{lexeme: oikia, base: true, n: 2}, {lexeme: nom.sg}], readings: {attic: οἰκῐ́ᾱ}}, {surface: διπλῆ, lexemes: [{lexeme: diplous, base: true, n: 3, head: 2, rel: amod}, {lexeme: fs.nom}], readings: {attic: δῐπλῆ}}, {surface: ἐστιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐν}}]
+      tokens: [{surface: ἡ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: fs.nom}], readings: {attic: ἡ}}, {surface: οἰκία, lexemes: [{lexeme: oikia, base: true, n: 2}, {lexeme: nom.sg}], readings: {attic: οἰκῐ́ᾱ}}, {surface: διπλῆ, lexemes: [{lexeme: diplous, base: true, n: 3, head: 4, rel: xcomp}, {lexeme: fs.nom}], readings: {attic: δῐπλῆ}}, {surface: ἐστιν, lexemes: [{lexeme: eimi, base: true, n: 4}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐν}}]
       reverse: |-
         ἡ οἰκία διπλῆ ἐστιν
         διπλῆ ἐστιν ἡ οἰκία
@@ -1197,8 +1197,8 @@ sentences:
     grc-Grek/polytonic:
       text: ἡ ἡμέρα ἴση ἐστίν.
       tokens: [{surface: ἡ, lexemes: [{lexeme: ho, base: true}, {lexeme: fs.nom}], readings: {attic: ἡ}}, {surface: ἡμέρα, lexemes: [{lexeme: hemera, base: true}, {lexeme: nom.sg}], readings: {
-            attic: ἡμέρᾱ}}, {surface: ἴση, lexemes: [{lexeme: isos, surface: ἴσ, base: true}, {lexeme: fs.nom, surface: η}], readings: {attic: ῐ̓́ση}}, {surface: ἐστίν, lexemes: [{lexeme: eimi,
-              base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐ́ν}}]
+            attic: ἡμέρᾱ}}, {surface: ἴση, lexemes: [{lexeme: isos, surface: ἴσ, base: true, n: 3, head: 5, rel: xcomp}, {lexeme: fs.nom, surface: η}], readings: {attic: ῐ̓́ση}}, {surface: ἐστίν, lexemes: [{lexeme: eimi,
+              base: true, n: 5}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐ́ν}}]
       reverse: ἡ ἡμέρα ἴση ἐστίν
   translations:
     en: The day is equal.

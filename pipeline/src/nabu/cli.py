@@ -708,12 +708,14 @@ def heads_command(
     """The heads the merge finds for the course's words (core `findHeads`, over language.yaml's
     `phrase`): each word attached onto another where the two, merged, are what the form writes and
     the head marks the word (chg's verb its subject's person), and the words left unsettled (two
-    heads would take them). In the course's first orthography; nothing for a language that states
+    heads would take them). Then the articles, adjectives and prepositions, which agree with their
+    noun and prove nothing by it, by their place beside it, and those it leaves open
+    (`placeHeads`). In the course's first orthography; nothing for a language that states
     no `phrase`. The review list composed sentences stand on."""
     from nabu.analyzers import analyzers_by_tool
     from nabu.compiler import compile_course, load_profiles
     from nabu.corecli import CoreCli
-    from nabu.heads import find, format_report
+    from nabu.heads import find, format_report, place
 
     profiles = load_profiles()
     with CoreCli() as cli:
@@ -727,6 +729,7 @@ def heads_command(
             typer.echo(f"{course}: its language states no `phrase`")
             return
         forms = find(compiled.tokens, compiled.orthographies[0], cli)
+        forms = place(compiled.tokens, forms, cli)
     for line in format_report(forms):
         typer.echo(line)
 

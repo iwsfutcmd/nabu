@@ -8209,6 +8209,7 @@ class OrItem(BaseModel):
     )
     pos: Annotated[list[PartOfSpeech] | None, Field(min_length=1)] = None
     before: BeforeWord | None = None
+    own: UdFeatures | None = None
     has: UdFeatures | None = None
     needs: Annotated[list[str] | None, Field(min_length=1)] = None
     lacks: Annotated[list[str] | None, Field(min_length=1)] = None
@@ -8253,6 +8254,12 @@ class MergeOn(BaseModel):
         UdFeatures | None,
         Field(
             description="Values the word ends up with from its base or its other lexemes (hbo's perfect endings onto Aspect=Perf). Another value is an error; none yet, the word still needs it."
+        ),
+    ] = None
+    own: Annotated[
+        UdFeatures | None,
+        Field(
+            description="In a phrase, values the word itself has, its phrase read as an agreeing word reads it (what is brought onto it, what its part of speech is by default): the subject of an adjective is definite in apc and hbo (el bet kbir, the house is big; bet kbir, a big house, is no sentence). Without them it is refused this host."
         ),
     ] = None
     needs: Annotated[

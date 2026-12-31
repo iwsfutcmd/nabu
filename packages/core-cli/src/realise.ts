@@ -11,7 +11,7 @@
  */
 import { readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { atomInventory, compileLanguage, disagreements, findHeads, FORMAT, openGrammar, frameRoles, paradigm, realise, phraseVariants, putsAt, realisePhrase, realiseToken, registersOf, stressFromEnd, swapsAt, tokenHosts, type CompiledLanguage, type Grammar, type PhraseWord, type Said, type WrittenLexeme } from "@nabu/core/lexicon";
+import { atomInventory, compileLanguage, disagreements, findHeads, FORMAT, openGrammar, frameRoles, paradigm, realise, phraseAtoms, phraseVariants, placeHeads, putsAt, realisePhrase, realiseToken, registersOf, stressFromEnd, swapsAt, tokenHosts, type CompiledLanguage, type Grammar, type PhraseWord, type Said, type WrittenLexeme } from "@nabu/core/lexicon";
 import type { LanguageDeclaration, Lexicon, UdFeatures } from "@nabu/schema";
 import { parse } from "yaml";
 import { checked, LANGUAGES, loadGlossLabels } from "./load.ts";
@@ -119,7 +119,7 @@ const lexemeArg = (args: Args): string => {
 /** What a sentence was asked by: its language and text. */
 const isSaid = (x: unknown): x is Said => typeof x === "object" && x !== null && "lang" in x && typeof x.lang === "string" && "text" in x && typeof x.text === "string";
 
-/** A phrase's words as realise-phrase and find-heads take them: [{ n, lexemes: [{ lexeme, feats?, base? }], head?, rel? }]. */
+/** A phrase's words as realise-phrase and find-heads take them: [{ n, lexemes: [{ lexeme, feats?, base? }], head?, rel?, apart? }]. */
 const phraseWords = (a: Args): PhraseWord[] => {
   const given = a["words"];
   if (!Array.isArray(given)) throw new Error('"words" must be an array of { n, lexemes, head?, rel? }');
@@ -133,7 +133,7 @@ const phraseWords = (a: Args): PhraseWord[] => {
     });
     if (o["head"] !== undefined && typeof o["head"] !== "number") throw new Error('"head" must be a word\'s n');
     if (o["rel"] !== undefined && typeof o["rel"] !== "string") throw new Error('"rel" must be a relation');
-    return { n: o["n"], lexemes, ...(typeof o["head"] === "number" && { head: o["head"] }), ...(typeof o["rel"] === "string" && { rel: o["rel"] }) };
+    return { n: o["n"], lexemes, ...(typeof o["head"] === "number" && { head: o["head"] }), ...(typeof o["rel"] === "string" && { rel: o["rel"] }), ...(o["apart"] === true && { apart: true }) };
   });
   return words;
 };
@@ -172,6 +172,10 @@ export const REALISE_OPS: Readonly<Record<string, (args: Args) => unknown>> = {
   },
   /** The heads of a phrase's words that state none (`words` as realise-phrase's), found by the merge: each word attached where the two merged are what is written and the head marks it; the rest unsettled, and those two heads share (`shared`). `spellings: false` as realise-token's. */
   "find-heads": (a) => findHeads(languageOf(a), phraseWords(a), options(a)),
+  /** The heads of a phrase's words that agree with a noun and state none (`words` with the heads find-heads found; `apart` where a mark parts a word from the last), by their place beside it; `open` where another reading suits as well. */
+  "place-heads": (a) => placeHeads(languageOf(a), phraseWords(a), options(a)),
+  /** Each place a phrase's words (with their heads, found and placed) use a rule of a phrase: `atom` (`phrase:amod|Gender`), the word it is said of (`n`) and the one that decides it (`with`), with the value, the lexemes that bring it (`endings`) and whether that word shows its own (`noun`); ADR 0172's amendment of 2026-12-30. */
+  "phrase-atoms": (a) => phraseAtoms(languageOf(a), phraseWords(a), options(a)),
   /** The adjectives of a phrase (`words` as realise-phrase's) that stand between an article or a preposition and its noun in a form those two refuse (#770). */
   disagreements: (a) => disagreements(languageOf(a), phraseWords(a), options(a)),
   /** The role each slot of a lexeme's frame plays (`lexeme`; ADR 0190), by the language's `roles` or the slot's own, in the frame's order. */
