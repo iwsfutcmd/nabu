@@ -1384,11 +1384,12 @@ sentences:
       text: ایشان معلم هستند.
       tokens: [{surface: ایشان, lexeme: ishan, readings: {persian-transcription: išān}}, {surface: معلم, lexeme: moallem, readings: {persian-transcription: moʿallem}}, {surface: هستند, lexemes: [{lexeme: budan,
               surface: هست, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: hástand}}]
-      reverse: |-
-        ایشان معلم هستند
-        معلم هستند
+      reverse: "[ایشان] معلم هستند\nآن\u200cها معلم هستند"
   translations:
-    en: They are teachers.
+    en: |-
+      They are teachers.
+      He is a teacher.
+      She is a teacher.
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
@@ -1400,11 +1401,12 @@ sentences:
       text: ایشان پزشک هستند.
       tokens: [{surface: ایشان, lexeme: ishan, readings: {persian-transcription: išān}}, {surface: پزشک, lexeme: pezeshk, readings: {persian-transcription: pezešk}}, {surface: هستند, lexemes: [{lexeme: budan,
               surface: هست, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: hástand}}]
-      reverse: |-
-        ایشان پزشک هستند
-        پزشک هستند
+      reverse: "[ایشان] پزشک هستند\nآن\u200cها پزشک هستند"
   translations:
-    en: They are doctors.
+    en: |-
+      They are doctors.
+      He is a doctor.
+      She is a doctor.
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
@@ -2788,6 +2790,25 @@ sentences:
     en: This is the easiest lesson.
   provenance:
     author: llm:claude@fa-gates-v1
+    status: draft
+- id: s.cv06.178
+  node: fa.cv06.job
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: ایشان معلمِ من هستند.
+      tokens: [{surface: ایشان, lexeme: ishan.formal, n: 1, head: 5, rel: nsubj, readings: {persian-transcription: išān}}, {surface: معلمِ, lexemes: [{lexeme: moallem, surface: معلمِ, base: true, n: 2, head: 5, rel: xcomp}, {lexeme: ezafe, surface: ''}], readings: {
+            persian-transcription: moʿallem-e}}, {surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: هستند, lexemes: [{lexeme: budan, surface: هست, base: true, n: 5}, {lexeme: pres},
+            {lexeme: 3pl, surface: ند}], readings: {persian-transcription: hástand}}]
+      reverse: |-
+        [ایشان] معلمِ من هستند
+        [او] معلمِ من است
+        [ایشان] معلمم هستند
+        [او] معلمم است
+  translations:
+    en: (He|She) is my teacher.
+  provenance:
+    author: llm:claude@fa-two-ishan
     status: draft
 stories:
 - id: fa.story.cv06

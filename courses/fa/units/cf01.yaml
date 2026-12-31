@@ -44,6 +44,7 @@ nodes:
   - lexeme:pl
   - lexeme:3pl
   - lexeme:ishan
+  - lexeme:ishan.formal
   - lexeme:va
 - id: fa.cf01.not
   kind: lesson
@@ -389,6 +390,22 @@ sentences:
   provenance:
     author: llm:claude@fa-closed-first-v1
     status: draft
+- id: s.cf01.32
+  node: fa.cf01.you-they
+  forms:
+    fa-Arab/standard:
+      text: ایشان کاوه هستند.
+      tokens: [{surface: ایشان, lexeme: ishan.formal, n: 1, head: 3, rel: nsubj, readings: {persian-transcription: išān}}, {surface: کاوه, lexeme: kaveh, n: 2, head: 3, rel: xcomp, readings: {persian-transcription: kāve}}, {surface: هستند, lexemes: [{lexeme: budan, surface: هست, base: true, n: 3}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: hástand}}]
+      reverse: |-
+        [ایشان] کاوه هستند
+        [او] کاوه است
+  translations:
+    en: |-
+      He is Kaveh.
+      He's Kaveh.
+  provenance:
+    author: llm:claude@fa-two-ishan
+    status: draft
 - id: s.cf01.24
   node: fa.cf01.not
   forms:
@@ -500,6 +517,23 @@ sentences:
       This woman isn't Nasrin.
   provenance:
     author: llm:claude@fa-closed-first-v1
+    status: draft
+- id: s.cf01.33
+  node: fa.cf01.not
+  forms:
+    fa-Arab/standard:
+      text: ایشان نسرین نیستند.
+      tokens: [{surface: ایشان, lexeme: ishan.formal, n: 1, head: 3, rel: nsubj, readings: {persian-transcription: išān}}, {surface: نسرین, lexeme: nasrin, n: 2, head: 3, rel: xcomp, readings: {persian-transcription: nasrin}}, {surface: نیستند, lexemes: [{lexeme: neg}, {lexeme: budan, surface: نیست, base: true, n: 3}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: nístand}}]
+      reverse: |-
+        [ایشان] نسرین نیستند
+        [او] نسرین نیست
+  translations:
+    en: |-
+      She is not Nasrin.
+      She isn't Nasrin.
+      She's not Nasrin.
+  provenance:
+    author: llm:claude@fa-two-ishan
     status: draft
 - id: s.cf01.31
   node: fa.cf01.not

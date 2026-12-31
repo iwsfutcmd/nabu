@@ -573,11 +573,12 @@ sentences:
       text: ایشان دانشجو هستند.
       tokens: [{surface: ایشان, lexeme: ishan, readings: {persian-transcription: išān}}, {surface: دانشجو, lexeme: daneshju, readings: {persian-transcription: dānešju}}, {surface: هستند, lexemes: [{lexeme: budan,
               surface: هست, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: hástand}}]
-      reverse: |-
-        ایشان دانشجو هستند
-        دانشجو هستند
+      reverse: "[ایشان] دانشجو هستند\nآن\u200cها دانشجو هستند"
   translations:
-    en: They are students.
+    en: |-
+      They are students.
+      He is a student.
+      She is a student.
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
