@@ -5,7 +5,7 @@
  * onto. A choice that asks one thing (ADR 0132) asks a token by its base (which lexeme) or by
  * everything else about it (which form). Pure; shared by lessons, stories, credit and the word list.
  */
-import type { BundleLexeme, BundleTag, FormKey, LexemeId, PartId, Persons, Question, Token, UdFeatures, WrittenLexeme } from "@nabu/schema";
+import type { BundleLexeme, BundleTag, FormKey, LexemeId, PartId, Persons, Question, TaggedText, Token, UdFeatures, WrittenLexeme } from "@nabu/schema";
 
 export type { Question };
 
@@ -17,6 +17,16 @@ export const sentencePersons = (s: { readonly tags?: readonly BundleTag[] | unde
   for (const tag of s.tags ?? []) if ("persons" in tag) return tag.persons;
   return undefined;
 };
+
+/**
+ * What a sentence's authored situations say of it in the learner's language ("of someone you respect", "(every day)"; ADR
+ * 0147), in the order it lists them: what its answer must say and its translation leaves open, where no closed set has it.
+ */
+export const sentenceNotes = (s: { readonly tags?: readonly BundleTag[] | undefined }, supportKey: string): readonly TaggedText[] =>
+  (s.tags ?? []).flatMap((tag) => {
+    const note = "situation" in tag ? tag.situation[supportKey] : undefined;
+    return note === undefined ? [] : [note];
+  });
 
 /** Every register a sentence's tags say it is right in: a Javanese sentence may be right in several levels (ADR 0175). */
 export const sentenceRegisters = (s: { readonly tags?: readonly BundleTag[] | undefined }): readonly string[] =>

@@ -57,13 +57,13 @@ describe("card links", () => {
 
   it("refuses a card of another link format or bundle format", async () => {
     const exercise = card("fa");
-    expect(await decodeCard(await deflated(JSON.stringify({ format: 5, bundle: BUNDLE_FORMAT, exercise })))).toStrictEqual(exercise);
+    expect(await decodeCard(await deflated(JSON.stringify({ format: 6, bundle: BUNDLE_FORMAT, exercise })))).toStrictEqual(exercise);
     // Format 1 carried a vocalize-build card's optional marks by letter, before the rules had conditions; format 2 had
     // no gap-fill asking one place of a word (`place`, ADR 0159 step 4); format 3 no speech levels a prompt into the
     // target names (`registers`, ADR 0175); format 4 no situation named in their place (`situation`, ADR 0175).
     for (const format of [1, 2, 3, 4, 6])
       expect(await decodeCard(await deflated(JSON.stringify({ format, bundle: BUNDLE_FORMAT, exercise })))).toBeUndefined();
-    expect(await decodeCard(await deflated(JSON.stringify({ format: 5, bundle: BUNDLE_FORMAT - 1, exercise })))).toBeUndefined();
-    expect(await decodeCard(await deflated(JSON.stringify({ format: 5, exercise })))).toBeUndefined();
+    expect(await decodeCard(await deflated(JSON.stringify({ format: 6, bundle: BUNDLE_FORMAT - 1, exercise })))).toBeUndefined();
+    expect(await decodeCard(await deflated(JSON.stringify({ format: 6, exercise })))).toBeUndefined();
   });
 });

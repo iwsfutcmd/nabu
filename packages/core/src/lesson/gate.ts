@@ -6,8 +6,8 @@
 import type { BundleGateTest, BundleLexeme, BundleSentence, BundleUnit, LexemeId, TaggedText, Token } from "@nabu/schema";
 import { lexemesById, type CourseView } from "./course.ts";
 import type { GateAsk, GateProduce, GateUnderstand } from "./exercise.ts";
-import { lexemesOf, sentencePersons } from "./lexemes.ts";
-import { promptLevel } from "./situations.ts";
+import { lexemesOf } from "./lexemes.ts";
+import { promptLevel, toldOf } from "./situations.ts";
 
 /** One gate sentence with its unit, as the view's track reads it. */
 export interface GateSentence {
@@ -98,7 +98,6 @@ export const makeGate = (
       canonical: translation.text,
     };
   if (!sentence.production || form.reverse === undefined) return undefined;
-  const persons = sentencePersons(sentence);
   const level = promptLevel(course, sentence);
   return {
     template: "gate-produce",
@@ -108,7 +107,7 @@ export const makeGate = (
     orthography: course.orthography,
     gate,
     prompt: translation.text,
-    ...(persons !== undefined && { persons }),
+    ...toldOf(course, sentence),
     ...level,
     accept: form.reverse,
     canonical: form.text,

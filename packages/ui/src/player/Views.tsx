@@ -530,6 +530,7 @@ export const CharReadView = (
             word={ex.word}
             translation={ex.translation ?? ex.prompt}
             persons={ex.persons}
+            notes={ex.notes}
             ruby={props.ruby}
             ids={props.ids}
             taps={tapsOn(props, "sentence", ex.prompt, "answered")}
@@ -657,7 +658,7 @@ export const GapFillView = (props: Props<GapFill>): JSX.Element => {
         id={partId(props.ids, "hint")}
       >
         <T as="p" text={ex.hint} />
-        <PersonsNote persons={ex.persons} registers={ex.registers} situation={ex.situation} answered={props.outcome !== undefined} prompt={ex.hint} />
+        <PersonsNote persons={ex.persons} notes={ex.notes} registers={ex.registers} situation={ex.situation} answered={props.outcome !== undefined} prompt={ex.hint} />
         {/* A spelling choice gives the word's sound (ADR 0142): which of its spellings is the word's. */}
         {ex.reading !== undefined && (
           <p data-spelling-reading="">
@@ -1351,15 +1352,19 @@ const SITUATION: Readonly<Record<string, MessageId>> = {
  * And the speech levels the answer is in, where its course teaches several (Javanese ngoko lugu,
  * krama alus: ADR 0175), one tag naming them all ("ngoko lugu or ngoko alus"); or a situation that calls for one of
  * them ("to your teacher"), and once the card is answered the levels beside it, so the learner sees which fits.
+ * And what the sentence's author wrote where no closed set has it ("of someone you respect", ADR 0147): course data in
+ * the support language, so shown through <T>, never from the catalog.
  */
 const PersonsNote = ({
   persons,
+  notes = [],
   registers,
   situation,
   answered = false,
   prompt,
 }: {
   readonly persons: Persons | undefined;
+  readonly notes?: readonly TaggedText[] | undefined;
   readonly registers?: readonly string[] | undefined;
   readonly situation?: string | undefined;
   readonly answered?: boolean;
@@ -1367,7 +1372,7 @@ const PersonsNote = ({
 }): JSX.Element | null => {
   const t = useTranslator();
   const levels = registers ?? [];
-  if (persons === undefined && levels.length === 0) return null;
+  if (persons === undefined && notes.length === 0 && levels.length === 0) return null;
   // A level or a situation no message names is shown by its id: a course's registers and situations are data.
   const levelText = (): string =>
     new Intl.ListFormat(t.formattingLocale, { type: "disjunction" }).format(
@@ -1412,6 +1417,11 @@ const PersonsNote = ({
           {text}
         </span>
       ))}
+      {notes.map((note, i) => (
+        <span key={`note:${String(i)}`} className={styles.personTag} data-note="">
+          <T text={note} />
+        </span>
+      ))}
     </p>
   );
 };
@@ -1436,7 +1446,7 @@ export const TilesView = (props: Props<TranslateTap>): JSX.Element => {
           data-ink-container="prompt"
         >
           <T as="p" text={ex.prompt} />
-          <PersonsNote persons={ex.persons} registers={ex.registers} situation={ex.situation} answered={props.outcome !== undefined} prompt={ex.prompt} />
+          <PersonsNote persons={ex.persons} notes={ex.notes} registers={ex.registers} situation={ex.situation} answered={props.outcome !== undefined} prompt={ex.prompt} />
         </div>
       )}
       {ex.template !== "translate-tap.l2-l1" && <AnswerAudio props={props} />}
@@ -1499,7 +1509,7 @@ export const GateView = (props: Props<GateProduce | GateUnderstand>): JSX.Elemen
     <div className={styles.body} data-gate={ex.gate.direction}>
       <div className={styles.prompt} role="group" aria-label={t.format("exercise.prompt.label")} id={partId(props.ids, "prompt")} data-ink-container="prompt">
         <T as="p" text={ex.prompt} />
-        {produce && <PersonsNote persons={ex.persons} registers={ex.registers} situation={ex.situation} answered={props.outcome !== undefined} prompt={ex.prompt} />}
+        {produce && <PersonsNote persons={ex.persons} notes={ex.notes} registers={ex.registers} situation={ex.situation} answered={props.outcome !== undefined} prompt={ex.prompt} />}
       </div>
       {produce && ex.hint !== undefined && (
         <p className={styles.hint} id={partId(props.ids, "hint")} data-gate-hint="">
@@ -1529,7 +1539,7 @@ export const TranslateTypeView = (props: Props<TranslateType>): JSX.Element => {
         data-ink-container="prompt"
       >
         <T as="p" text={ex.prompt} />
-        <PersonsNote persons={ex.persons} registers={ex.registers} situation={ex.situation} answered={props.outcome !== undefined} prompt={ex.prompt} />
+        <PersonsNote persons={ex.persons} notes={ex.notes} registers={ex.registers} situation={ex.situation} answered={props.outcome !== undefined} prompt={ex.prompt} />
       </div>
       <AnswerAudio props={props} />
       <TypedAnswer
@@ -1581,7 +1591,7 @@ export const CompleteTranslationView = (
         id={partId(props.ids, "hint")}
       >
         <T as="p" text={ex.prompt} />
-        <PersonsNote persons={ex.persons} registers={ex.registers} situation={ex.situation} answered={props.outcome !== undefined} prompt={ex.prompt} />
+        <PersonsNote persons={ex.persons} notes={ex.notes} registers={ex.registers} situation={ex.situation} answered={props.outcome !== undefined} prompt={ex.prompt} />
       </div>
       <AnswerAudio props={props} />
       <GapSentence
@@ -1641,7 +1651,7 @@ export const PartsWholeView = (props: Props<PartsWhole>): JSX.Element => {
         id={partId(props.ids, "hint")}
       >
         <T as="p" text={ex.hint} />
-        <PersonsNote persons={ex.persons} prompt={ex.hint} />
+        <PersonsNote persons={ex.persons} notes={ex.notes} prompt={ex.hint} />
       </div>
       <GapSentence
         before={ex.before}
@@ -1843,6 +1853,7 @@ const WordInSentence = ({
   word,
   translation,
   persons,
+  notes,
   registers,
   ruby,
   ids,
@@ -1854,6 +1865,8 @@ const WordInSentence = ({
   translation: TaggedText;
   /** Who speaks and who is spoken to: a word's marks or reading can be its person (كيفَك, كيفِك). */
   persons: Persons | undefined;
+  /** What else its author says of the sentence, in the support language (ADR 0147). */
+  notes?: readonly TaggedText[] | undefined;
   /** The speech levels the sentence is in, where a card asks the learner to write it (transform, ADR 0175). */
   registers?: readonly string[] | undefined;
   /** The reading layer shown (the learner's choice), or none: cards that ask a word's marks show the sentence bare. */
@@ -1892,7 +1905,7 @@ const WordInSentence = ({
         data-pronounce-meaning=""
       >
         <T as="p" text={translation} />
-        <PersonsNote persons={persons} registers={registers} prompt={translation} />
+        <PersonsNote persons={persons} notes={notes} registers={registers} prompt={translation} />
       </div>
     </>
   );
@@ -1932,6 +1945,7 @@ export const VocalizeView = (props: Props<Vocalize>): JSX.Element => {
         word={ex.word}
         translation={ex.translation}
         persons={ex.persons}
+        notes={ex.notes}
         ruby={false}
         ids={props.ids}
         taps={tapsOn(props, "sentence", ex.prompt, "answered")}
@@ -2050,6 +2064,7 @@ export const VocalizeBuildView = (props: Props<VocalizeBuild>): JSX.Element => {
         word={ex.word}
         translation={ex.translation}
         persons={ex.persons}
+        notes={ex.notes}
         ruby={false}
         ids={props.ids}
         taps={tapsOn(props, "sentence", ex.prompt, "answered")}
@@ -2158,6 +2173,7 @@ export const TranscribeView = (props: Props<Transcribe>): JSX.Element => {
         word={ex.word}
         translation={ex.translation}
         persons={ex.persons}
+        notes={ex.notes}
         ruby={props.ruby}
         ids={props.ids}
         taps={tapsOn(props, "sentence", ex.prompt, "answered")}
@@ -2251,7 +2267,7 @@ export const LevelChangeView = (props: Props<LevelChange>): JSX.Element => {
         data-level-change-to=""
       >
         <p className={styles.aboutLabel}>{t.format("player.level-change.to.label")}</p>
-        <PersonsNote persons={ex.persons} registers={ex.registers} situation={ex.situation} answered={answered} prompt={ex.prompt} />
+        <PersonsNote persons={ex.persons} notes={ex.notes} registers={ex.registers} situation={ex.situation} answered={answered} prompt={ex.prompt} />
       </div>
       <TypedAnswer
         props={props}

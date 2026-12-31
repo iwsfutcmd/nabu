@@ -16,7 +16,7 @@ import { tilesOf } from "./tiles.ts";
 import { courseHomophones, otherSpellings } from "./spellings.ts";
 import { readingTradition, traditionKey } from "./traditions.ts";
 import { allSentences, composedFrom, labelOf, lexemesById, lexemesInOrder, marked, profileOf, spellingsIn, unitIndexOf, type CourseView, type Grader } from "./course.ts";
-import { type PromptLevel, promptLevel } from "./situations.ts";
+import { promptLevel, toldOf, type PromptLevel, type Told } from "./situations.ts";
 import { askedOfToken, baseIdOf, baseOf, bound, effectiveFeats, featureId, formPartsOf, formSignature, kindOf, lexemeIdsOf, lexemesOf, mergedBase, partIdsOf, promptRegisters, sameKind, sentencePersons, wordLexemesOf } from "./lexemes.ts";
 import type {
   CharRead,
@@ -363,24 +363,17 @@ const formOf = (course: CourseView, s: BundleSentence): { readonly text: TaggedT
 const translationOf = (course: CourseView, s: BundleSentence): { readonly text: TaggedText; readonly accept: string } | undefined =>
   s.translations[course.supportKey];
 
-/** The sentence's speaker and addressee, for an exercise that writes it in the target language. */
-const personsOf = (s: BundleSentence): { readonly persons?: Persons } => {
-  const persons = sentencePersons(s);
-  return persons === undefined ? {} : { persons };
-};
-
 /**
- * What a prompt into the target says the answer must be (ADR 0147): the speaker and addressee, and the speech levels
- * (ADR 0175), for an exercise whose answer writes the sentence's words.
+ * What a prompt into the target says the answer must be (ADR 0147): the speaker and addressee, the situations its author
+ * wrote, and the speech levels (ADR 0175), for an exercise whose answer writes the sentence's words.
  */
-const promptTagsOf = (course: CourseView, s: BundleSentence): { readonly persons?: Persons } & PromptLevel => {
-  const persons = sentencePersons(s);
-  return { ...(persons !== undefined && { persons }), ...promptLevel(course, s) };
-};
+const promptTagsOf = (course: CourseView, s: BundleSentence): Told & PromptLevel => ({ ...toldOf(course, s), ...promptLevel(course, s) });
 
 /**
  * The same for a composed sentence (ADR 0171): its source's persons, and the speech levels the composed sentence is
- * said in (its own `tags`: an honour swap may move it to other levels than its source's; none, every level).
+ * said in (its own `tags`: an honour swap may move it to other levels than its source's; none, every level). Not its
+ * source's authored situations: another subject can make one false ("of someone you respect"), and what it says of the
+ * rest the card shows already, in the source's own words.
  */
 const composedPromptTagsOf = (course: CourseView, s: BundleSentence, c: BundleComposed): { readonly persons?: Persons } & PromptLevel => {
   const persons = sentencePersons(s);
@@ -1445,7 +1438,7 @@ export const makePartsWhole = (ctx: MakeContext, s: BundleSentence): PartsWhole 
       wordParts: parts,
       whole: single(form.text, token),
       accept,
-      ...personsOf(s),
+      ...toldOf(ctx.course, s),
     };
   }
   return undefined;
@@ -1761,7 +1754,7 @@ export const makeSpellingChoice = (ctx: MakeContext, s: BundleSentence): GapFill
       options,
       answer,
       ...(reading === undefined || scheme === undefined ? {} : { reading: readingText(scheme, reading) }),
-      ...personsOf(s),
+      ...toldOf(ctx.course, s),
     };
   }
   return undefined;
@@ -1902,7 +1895,7 @@ export const makeCharRead = (ctx: MakeContext, s: BundleSentence): CharRead | un
     id: id("char-read", `${s.id}:${target.surface}`),
     item: s.id,
     parts: s.parts,
-    ...personsOf(s),
+    ...toldOf(ctx.course, s),
     orthography: options[0]?.orthography ?? ctx.course.orthography,
     prompt: { ...form.text, tokens: form.text.tokens.map(withoutTile) },
     word,
@@ -1946,7 +1939,7 @@ export const makeReadingFeature = (ctx: MakeContext, s: BundleSentence): CharRea
     id: id("reading-feature", `${s.id}:${target.surface}`),
     item: s.id,
     parts: s.parts,
-    ...personsOf(s),
+    ...toldOf(ctx.course, s),
     orthography: options[0]?.orthography ?? ctx.course.orthography,
     prompt: { ...form.text, tokens: form.text.tokens.map(withoutTile) },
     word,
@@ -2323,7 +2316,7 @@ export const makeVocalize = (ctx: MakeContext, s: BundleSentence): Vocalize | un
     id: id("vocalize", s.id),
     item: s.id,
     parts: s.parts,
-    ...personsOf(s),
+    ...toldOf(ctx.course, s),
     orthography: ctx.course.orthography,
     prompt: { ...form.text, tokens: form.text.tokens.map(bare) },
     word,
@@ -2373,7 +2366,7 @@ export const makeVocalizeBuild = (ctx: MakeContext, s: BundleSentence): Vocalize
     id: id("vocalize-build", s.id),
     item: s.id,
     parts: s.parts,
-    ...personsOf(s),
+    ...toldOf(ctx.course, s),
     orthography: ctx.course.orthography,
     prompt: { ...form.text, tokens: form.text.tokens.map(bare) },
     word,
@@ -2405,7 +2398,7 @@ export const makeTranscribe = (ctx: MakeContext, s: BundleSentence): Transcribe 
     id: id("transcribe", s.id),
     item: s.id,
     parts: s.parts,
-    ...personsOf(s),
+    ...toldOf(ctx.course, s),
     orthography: reading.orthography,
     prompt: { ...form.text, tokens: form.text.tokens.map(withoutTile) },
     word,
@@ -2530,17 +2523,18 @@ const sentencesOfNode = (course: CourseView, node: string): readonly BundleSente
 
 /**
  * The same sentence in other speech levels (ADR 0175): sentences of its node that say what it says (the same
- * translations, the same persons) in levels it is not right in. A course writes a line's meaning once and spells it in
+ * translations, the same persons and situations) in levels it is not right in. A course writes a line's meaning once and spells it in
  * each level, so these are that line's other spellings; nothing links them but what they say.
  */
 export const levelCounterparts = (course: CourseView, s: BundleSentence): readonly BundleSentence[] => {
   const own = new Set(promptRegisters(course.registers, s) ?? []);
   if (own.size === 0) return [];
-  const meaning = JSON.stringify([s.translations, sentencePersons(s) ?? null]);
+  const meaningOf = (x: BundleSentence): string => JSON.stringify([x.translations, toldOf(course, x)]);
+  const meaning = meaningOf(s);
   return sentencesOfNode(course, s.node).filter((o) => {
     if (o.id === s.id) return false;
     const levels = promptRegisters(course.registers, o) ?? [];
-    return levels.length > 0 && levels.every((r) => !own.has(r)) && JSON.stringify([o.translations, sentencePersons(o) ?? null]) === meaning;
+    return levels.length > 0 && levels.every((r) => !own.has(r)) && meaningOf(o) === meaning;
   });
 };
 
@@ -2576,7 +2570,7 @@ export const makeLevelChange = (ctx: MakeContext, s: BundleSentence): LevelChang
     prompt: shown.text,
     fromRegisters,
     translation: translation.text,
-    ...personsOf(s),
+    ...toldOf(ctx.course, s),
     registers: level.registers,
     ...(level.situation !== undefined && { situation: level.situation }),
     accept: form.reverse,
