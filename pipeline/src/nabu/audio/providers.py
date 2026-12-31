@@ -92,6 +92,8 @@ class Request:
     #: choose (`item_settings`), and never its seed.
     kind: Kind = "sentence"
     words: int = 1
+    #: The item's id: what a carrier that names its `items` goes by. Never in the seed.
+    item: str = ""
 
 
 @dataclass(frozen=True)
@@ -229,7 +231,10 @@ class PiperProvider:
     durations set from it, and cut out (nabu.audio.carrier). So is any sentence of a longer item
     that the model would collapse (`carrier.collapses`); the item's other sentences are said as
     they are. `item_settings` names that route, so only the items it changes have new
-    identities."""
+    identities.
+
+    A carrier that names its `items` says those alone, whatever their length, and the route is
+    in their identity only: every other clip stays as it was."""
 
     name = "piper"
     seeded = True
@@ -243,6 +248,8 @@ class PiperProvider:
         carrier = voice.carrier if voice is not None else None
         self.carrier = carrier.text if carrier is not None else None
         self.max_words = carrier.maxWords if carrier is not None else 0
+        named = carrier.items if carrier is not None else None
+        self.named = frozenset(named) if named is not None else None
 
     def version(self) -> str:
         from importlib.metadata import version
@@ -255,21 +262,21 @@ class PiperProvider:
         return f"{repo}#{revision}+piper-{package}"
 
     def settings(self) -> dict[str, Any]:
-        if self.model is None and self.carrier is None:
+        everywhere = self.carrier is not None and self.named is None
+        if self.model is None and not everywhere:
             return {}
         out: dict[str, Any] = {
             "sentenceGapMs": self.SENTENCE_GAP_MS,
             "noiseScale": self.NOISE_SCALE,
         }
-        if self.carrier is not None:
-            from nabu.audio import carrier
-
-            out["carrier"] = {
-                "text": self.carrier,
-                "maxWords": self.max_words,
-                "method": carrier.METHOD,
-            }
+        if everywhere:
+            out["carrier"] = {"maxWords": self.max_words} | self._method()
         return out
+
+    def _method(self) -> dict[str, Any]:
+        from nabu.audio import carrier
+
+        return {"text": self.carrier, "method": carrier.METHOD}
 
     def speed(self, rate: float) -> float:
         return rate
@@ -336,8 +343,11 @@ class PiperProvider:
         return carrier.floors([inv[i] for i in alone], self._frames(voice, alone))
 
     def _short(self, r: Request) -> bool:
-        """Whether the item is said in the carrier: one of at most `maxWords` words."""
-        return self.carrier is not None and r.words <= self.max_words
+        """Whether the item is said in the carrier: one it names, else one of at most `maxWords`
+        words."""
+        if self.carrier is None:
+            return False
+        return r.item in self.named if self.named is not None else r.words <= self.max_words
 
     def _route(self, engine: Any, voice: str, r: Request) -> list[tuple[str, bool]] | None:
         """A longer item's sentences, each with whether the model would collapse it (then it is
@@ -345,7 +355,7 @@ class PiperProvider:
         splits it (then the item is said as it is)."""
         from nabu.audio import carrier
 
-        if self.carrier is None or self._short(r):
+        if self.carrier is None or self.named is not None or self._short(r):
             return None
         text = r.input
         parts = carrier.sentences(text)
@@ -364,7 +374,11 @@ class PiperProvider:
     def item_settings(self, request: Request) -> dict[str, Any]:
         """What shapes this item's clip beyond `settings`: the route through its sentences, when a
         sentence goes through the carrier. Empty otherwise, so other clips keep their identity."""
-        if self.voice is None or self.carrier is None or self._short(request):
+        if self.voice is None or self.carrier is None:
+            return {}
+        if self._short(request):
+            return {} if self.named is None else {"carrier": self._method()}
+        if self.named is not None:
             return {}
         engine, _raw = self._engine(self.voice, self.model)
         route = self._route(engine, self.voice, request)

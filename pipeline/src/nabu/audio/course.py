@@ -99,7 +99,7 @@ class Item:
 
     def request(self, voice: str, rate: float = 1.0, take: int = 0) -> Request:
         """What a provider is asked to say for it."""
-        return Request(self.input, voice, rate, take, self.kind, self.words)
+        return Request(self.input, voice, rate, take, self.kind, self.words, self.item)
 
 
 @dataclass(frozen=True)
@@ -279,17 +279,19 @@ def form_readings(tokens: Sequence[TokenModel], scheme: str) -> list[str] | None
 _WORD = regex.compile(r"[\p{L}\p{M}\p{N}\p{Cf}]+")
 
 
-def _spoken(items: list[Item], spoken: dict[str, str]) -> list[Item]:
+def _spoken(items: list[Item], spoken: Mapping[str, str | None]) -> list[Item]:
     """Items read as the voice's `spoken` says (a homograph's reading), their word spans moved
-    onto its words, which must be as many as the item's."""
+    onto its words, which must be as many as the item's; without those it says nothing for."""
     by_id = {i.item: i for i in items}
     unknown = sorted(set(spoken) - set(by_id))
     if unknown:
         raise ValueError(f"spoken: no item {', '.join(unknown)} for this voice")
     out: list[Item] = []
     for item in items:
-        text = spoken.get(item.item)
+        text = spoken.get(item.item, item.input)
         if text is None:
+            continue
+        if item.item not in spoken:
             out.append(item)
             continue
         words = list(_WORD.finditer(text))

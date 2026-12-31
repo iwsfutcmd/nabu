@@ -128,6 +128,25 @@ def test_a_carrier_voice_says_so_in_its_settings() -> None:
     assert PiperProvider().settings() == {}
 
 
+def test_a_carrier_that_names_its_items_leaves_every_other_clip_as_it_was() -> None:
+    """The route is in the named items' identities alone (ADR 0065, 2026-12-31)."""
+
+    def piper(**extra: Any) -> PiperProvider:
+        fields = {"id": "lili", "provider": "piper", "voice": "lili", "license": "MIT"}
+        model = {"model": "rhasspy/piper-voices@" + "a" * 40}
+        where = {"orthography": "sk-Latn/standard", "reading": "text"}
+        return PiperProvider(AudioVoice.model_validate(fields | model | where | extra))
+
+    plain = piper()
+    named = piper(carrier={"text": "Zopakuj po mne, ", "items": ["lexeme:od"]})
+    assert named.settings() == plain.settings()
+    od = Request("od.", "lili", item="lexeme:od")
+    assert named.item_settings(od) == {
+        "carrier": {"text": "Zopakuj po mne, ", "method": carrier.METHOD}
+    }
+    assert named.item_settings(Request("do.", "lili", item="lexeme:do")) == {}
+
+
 def test_the_split_reads_and_takes_the_frames() -> None:
     onnx: Any = pytest.importorskip("onnx")
     ort: Any = pytest.importorskip("onnxruntime")

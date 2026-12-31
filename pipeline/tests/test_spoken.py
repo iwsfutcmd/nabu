@@ -51,6 +51,13 @@ def test_a_homograph_is_read_as_spoken(units: Content) -> None:
     assert said["drill.numbers.9"].expected == plain["drill.numbers.9"].expected
 
 
+def test_an_item_nobody_says_alone_has_no_clip(units: Content) -> None:
+    items = {i.item for i in plan(units, voice())[0]}
+    assert {i.item for i in plan(units, voice(spoken={"lexeme:na": None}))[0]} == items - {
+        "lexeme:na"
+    }
+
+
 def test_spoken_for_an_unknown_item_is_refused(units: Content) -> None:
     with pytest.raises(ValueError, match=r"no item drill\.numbers\.99"):
         plan(units, voice(spoken={"drill.numbers.99": "نود و نه"}))

@@ -1534,7 +1534,10 @@ type Distractors = Annotated[
 type Cefr = Annotated[Literal["A1", "A2", "B1", "B2", "C1", "C2"], Field(title="Cefr")]
 
 
-type SpokenAdditionalProperty = Annotated[str, Field(min_length=1)]
+type SpokenAdditionalProperty = Annotated[str | None, Field(min_length=1)]
+
+
+type Item = Annotated[str, Field(min_length=1)]
 
 
 class AudioCarrier(BaseModel):
@@ -1560,6 +1563,13 @@ class AudioCarrier(BaseModel):
             ge=1,
         ),
     ] = 2
+    items: Annotated[
+        list[Item] | None,
+        Field(
+            description="Piper: the only items said in the carrier (their ids), whatever their length; every other item is said as it is, and its clip does not change when this list does. For a voice that says most lone words well and garbles a few: name the ones a listener rejected.",
+            min_length=1,
+        ),
+    ] = None
 
 
 class AudioPace(BaseModel):
@@ -5950,7 +5960,7 @@ class AudioVoice(BaseModel):
     spoken: Annotated[
         dict[Annotated[str, StringConstraints(min_length=1)], SpokenAdditionalProperty] | None,
         Field(
-            description='What the voice reads instead of an item\'s text (item id: text in the orthography), for a reading the text does not settle: a homograph (نه is noh "nine" in the numbers drill, na "no" elsewhere: drill.numbers.9: نُه). Vowel marks where they settle it. It must have as many words as the item, so word timings still map. The full stop of `finalStop` is added after it.'
+            description='What the voice reads instead of an item\'s text (item id: text in the orthography), for a reading the text does not settle: a homograph (نه is noh "nine" in the numbers drill, na "no" elsewhere: drill.numbers.9: نُه). Vowel marks where they settle it. It must have as many words as the item, so word timings still map. The full stop of `finalStop` is added after it. null: the item has no clip, for a word nobody says alone (Slovak k, s, v, z: a consonant on the next word).'
         ),
     ] = None
     orthography: OrthographyId
