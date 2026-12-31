@@ -1,0 +1,60 @@
+"""The rules of phrases a course teaches, and what its gates lack to ask them (nabu.phrases)."""
+
+from __future__ import annotations
+
+from nabu.heads import find, place
+from nabu.phrases import Counts, Use, count, uses
+
+from .conftest import CoreCli, compiled_course
+
+
+def _counts(*fresh: tuple[str, str, str | None, str | None]) -> Counts:
+    """An atom the lessons write in two values, with these new pairs in the gates."""
+    made = [
+        Use("phrase:amod|Gender", f"g.{i}", 2, 1, (shows, decides), value, noun)
+        for i, (shows, decides, value, noun) in enumerate(fresh)
+    ]
+    return Counts(values={"Fem", "Masc"}, fresh=made)
+
+
+def test_two_new_pairs_of_two_values_one_not_showing_its_own() -> None:
+    house = ("blanco", "casa", "Fem", "shows")
+    dog = ("blanco", "perro", "Masc", "shows")
+    hand = ("blanco", "mano", "Fem", "misleads")
+    night = ("negro", "noche", "Fem", "hides")
+    assert _counts().lack() == "pairs"
+    # One pair twice is one instance.
+    assert _counts(house, house).lack() == "pairs"
+    assert _counts(house, night).lack() == "values"
+    # casa blanca, perro blanco: rhymed, not agreed with.
+    assert _counts(house, dog).lack() == "noun"
+    assert _counts(dog, hand).lack() == "ok"
+    # The noun that hides must be one of the two that differ.
+    assert _counts(house, night, ("negro", "gato", "Masc", "shows")).lack() == "ok"
+
+
+def test_a_side_has_no_value_and_a_person_no_noun_to_hide_it() -> None:
+    a, b = ("kloa", "Hund", None, None), ("kloa", "Haus", None, None)
+    side = Counts(fresh=_counts(a, b).fresh)
+    assert side.lack() == "ok"
+    assert _counts(("komm", "i", "1", None), ("komm", "du", "2", None)).lack() == "ok"
+    # What the lessons write in one value alone is an ending there, no rule.
+    assert Counts(values={"3"}, fresh=side.fresh).lack() == "one-value"
+
+
+def test_spanish_rules_are_counted_by_track(core_cli: CoreCli) -> None:
+    _diags, compiled = compiled_course(core_cli, "es")
+    assert compiled is not None and compiled.tokens is not None
+    tokens = compiled.tokens
+    forms = place(tokens, find(tokens, compiled.orthographies[0], core_cli), core_cli)
+    # la mano: the article shows what the noun does not.
+    hand = [u for u in uses(tokens, forms, core_cli) if u.pair == ("lexeme:el", "lexeme:mano")]
+    assert {(u.atom, u.value, u.noun) for u in hand} >= {("phrase:det|Gender", "Fem", "misleads")}
+    counted = count("es", tokens, compiled.units, forms, core_cli)
+    assert counted.tracks == ["main", "closed-first"]
+    for by in counted.atoms.values():
+        for c in by.values():
+            assert c.lessons
+            # What a gate shows is new: no lesson or story of its track writes the pair.
+            assert not {u.pair for u in c.fresh} & (set(c.lessons) | set(c.stories))
+    assert counted.atoms["phrase:nsubj|Person"]["main"].lack() == "ok"
