@@ -34,7 +34,8 @@ nodes:
   - lexeme:nigh
 - id: mr.u09.plans
   kind: lesson
-  introduces: []
+  introduces:
+  - lexeme:apan.formal
 - {id: mr.u09.story, kind: story}
 sentences:
 - id: s.u09.1
@@ -623,6 +624,38 @@ sentences:
   translations:
     en: Seema meets (her|a|the) friend.
   provenance: {author: 'llm:claude@mr-atoms-v1', status: draft}
+- id: s.u09.893
+  node: mr.u09.plans
+  tags:
+  - {persons: {addressee: sg, address: polite}}
+  forms:
+    mr-Deva/standard:
+      text: आपण मराठी बोलता का?
+      tokens: [{surface: आपण, lexemes: [{lexeme: apan.formal, base: true}, {lexeme: dir}], readings: {marathi-transcription: āpaṇ}}, {surface: मराठी, lexemes: [{lexeme: marathi, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: marāṭhī}}, {surface: बोलता, lexemes: [{lexeme: bol, base: true}, {lexeme: prs}, {lexeme: 2pl}], readings: {marathi-transcription: boltā}}, {surface: का, lexeme: ka.q, readings: {marathi-transcription: kā}}]
+      reverse: |-
+        आपण मराठी बोलता का?
+        तुम्ही मराठी बोलता का?
+        मराठी बोलता का?
+  translations:
+    en: Do you speak Marathi?
+  provenance: {author: 'llm:claude@mr-apan-formal-v1', status: draft}
+- id: s.u09.894
+  node: mr.u09.plans
+  tags:
+  - {persons: {addressee: pl, address: polite}}
+  forms:
+    mr-Deva/standard:
+      text: आपण उद्या याल का?
+      tokens: [{surface: आपण, lexemes: [{lexeme: apan.formal, base: true}, {lexeme: dir}], readings: {marathi-transcription: āpaṇ}}, {surface: उद्या, lexeme: udya, readings: {marathi-transcription: udyā}}, {surface: याल, lexemes: [{lexeme: ye, base: true}, {lexeme: fut}, {lexeme: 2pl}], readings: {marathi-transcription: yāl}}, {surface: का, lexeme: ka.q, readings: {marathi-transcription: kā}}]
+      reverse: |-
+        आपण उद्या याल का?
+        तुम्ही उद्या याल का?
+        उद्या याल का?
+        उद्या आपण याल का?
+        उद्या तुम्ही याल का?
+  translations:
+    en: Will you (|all )come tomorrow?
+  provenance: {author: 'llm:claude@mr-apan-formal-v1', status: draft}
 - id: s.u09.41
   node: mr.u09.plans
   gate: true
@@ -1504,6 +1537,59 @@ sentences:
   translations:
     en: (|You )(Become|become) a doctor
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.u09.895
+  node: mr.u09.plans
+  gate: true
+  tags:
+  - {persons: {addressee: sg, address: polite}}
+  forms:
+    mr-Deva/standard:
+      text: आपण कुठे राहता?
+      tokens: [{surface: आपण, lexemes: [{lexeme: apan.formal, base: true}, {lexeme: dir}], readings: {marathi-transcription: āpaṇ}}, {surface: कुठे, lexeme: kuthe, readings: {marathi-transcription: kuṭhe}},
+        {surface: राहता, lexemes: [{lexeme: rah, base: true}, {lexeme: prs}, {lexeme: 2pl}], readings: {marathi-transcription: rāhtā}}]
+      reverse: |-
+        आपण कुठे राहता?
+        तुम्ही कुठे राहता
+        कुठे राहता?
+  translations:
+    en: Where (do you live|are you living)?
+  provenance: {author: 'llm:claude@mr-apan-formal-v1', status: draft}
+- id: s.u09.896
+  node: mr.u09.plans
+  gate: true
+  tags:
+  - {persons: {addressee: sg, address: polite}}
+  forms:
+    mr-Deva/standard:
+      text: आपण पुण्याला जाल का?
+      tokens: [{surface: आपण, lexemes: [{lexeme: apan.formal, base: true}, {lexeme: dir}], readings: {marathi-transcription: āpaṇ}}, {surface: पुण्याला, lexemes: [{lexeme: pune, surface: पुण्या, base: true},
+            {lexeme: obl.sg}, {lexeme: la, surface: ला}], readings: {marathi-transcription: puṇyālā}}, {surface: जाल, lexemes: [{lexeme: ja, surface: जा, base: true}, {lexeme: fut}, {lexeme: 2pl, surface: ल}],
+          readings: {marathi-transcription: jāl}}, {surface: का, lexeme: ka.q, readings: {marathi-transcription: kā}}]
+      reverse: |-
+        आपण पुण्याला जाल का?
+        तुम्ही पुण्याला जाल का
+        पुण्याला जाल का?
+  translations:
+    en: Will you go to Pune?
+  provenance: {author: 'llm:claude@mr-apan-formal-v1', status: draft}
+- id: s.u09.897
+  node: mr.u09.plans
+  gate: true
+  tags:
+  - {persons: {addressee: pl, address: polite}}
+  forms:
+    mr-Deva/standard:
+      text: आपण कॉफी पिता का?
+      tokens: [{surface: आपण, lexemes: [{lexeme: apan.formal, base: true}, {lexeme: dir}], readings: {marathi-transcription: āpaṇ}}, {surface: कॉफी, lexemes: [{lexeme: kophi, base: true}, {lexeme: dir.sg}],
+          readings: {marathi-transcription: kôphī}}, {surface: पिता, lexemes: [{lexeme: pi, base: true}, {lexeme: prs}, {lexeme: 2pl}], readings: {marathi-transcription: pitā}}, {surface: का, lexeme: ka.q,
+          readings: {marathi-transcription: kā}}]
+      reverse: |-
+        आपण कॉफी पिता का?
+        तुम्ही कॉफी पिता का
+        कॉफी पिता का?
+  translations:
+    en: (Do you drink|Are you drinking) coffee?
+  provenance: {author: 'llm:claude@mr-apan-formal-v1', status: draft}
 stories:
 - id: mr.story.u09
   node: mr.u09.story

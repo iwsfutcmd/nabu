@@ -94,13 +94,6 @@ EXPECTED_WARNINGS = {
         # ḥaqqgä (s.18.30): Schluessel reads the dative after qq voiced; the rules give ḥaqqkä.
         ("form.reading", "lexeme:dargah-haqq+lexeme:dat chg-Latn/schluessel"),
     },
-    "mr": {
-        # The polite "you" said as "we" is: known of the language, not yet taught (#776).
-        (
-            "track.closed-untaught",
-            "closed-first never introduces the closed lexeme lexeme:apan.formal",
-        ),
-    },
 }
 TOOLS = {
     "fa": ["hazm", "icu"],

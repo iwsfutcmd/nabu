@@ -25,6 +25,7 @@ nodes:
   introduces:
   - lexeme:kon
   - lexeme:2pl
+  - lexeme:apan.formal
 - id: mr.cf02.what
   kind: lesson
   introduces:
@@ -226,6 +227,36 @@ sentences:
   translations:
     en: Who are you(| all)?
   provenance: {author: 'llm:claude@mr-draft-v1', status: draft}
+- id: s.cf02.37
+  node: mr.cf02.who
+  tags:
+  - {persons: {addressee: sg, address: polite}}
+  forms:
+    mr-Deva/standard:
+      text: आपण कोण आहात?
+      tokens: [{surface: आपण, lexemes: [{lexeme: apan.formal, base: true}, {lexeme: dir}], readings: {marathi-transcription: āpaṇ}}, {surface: कोण, lexemes: [{lexeme: kon, base: true}, {lexeme: dir}], readings: {marathi-transcription: koṇ}}, {surface: आहात, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 2pl}], readings: {marathi-transcription: āhāt}}]
+      reverse: |-
+        आपण कोण आहात?
+        तुम्ही कोण आहात?
+        कोण आहात?
+  translations:
+    en: Who are you?
+  provenance: {author: 'llm:claude@mr-apan-formal-v1', status: draft}
+- id: s.cf02.38
+  node: mr.cf02.who
+  tags:
+  - {persons: {addressee: pl, address: polite}}
+  forms:
+    mr-Deva/standard:
+      text: आपण शिक्षक आहात का?
+      tokens: [{surface: आपण, lexemes: [{lexeme: apan.formal, base: true}, {lexeme: dir}], readings: {marathi-transcription: āpaṇ}}, {surface: शिक्षक, lexemes: [{lexeme: shikshak, base: true}, {lexeme: dir.pl}], readings: {marathi-transcription: śikṣak}}, {surface: आहात, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 2pl}], readings: {marathi-transcription: āhāt}}, {surface: का, lexeme: ka.q, readings: {marathi-transcription: kā}}]
+      reverse: |-
+        आपण शिक्षक आहात का?
+        तुम्ही शिक्षक आहात का?
+        शिक्षक आहात का?
+  translations:
+    en: Are you (|all )teachers?
+  provenance: {author: 'llm:claude@mr-apan-formal-v1', status: draft}
 - id: s.cf02.15
   node: mr.cf02.who
   forms:
@@ -499,3 +530,39 @@ sentences:
   translations:
     en: Is this a book?
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.cf02.39
+  node: mr.cf02.what
+  gate: true
+  tags:
+  - {persons: {addressee: sg, address: polite}}
+  forms:
+    mr-Deva/standard:
+      text: आपण राहुल आहात का?
+      tokens: [{surface: आपण, lexemes: [{lexeme: apan.formal, base: true}, {lexeme: dir}], readings: {marathi-transcription: āpaṇ}}, {surface: राहुल, lexemes: [{lexeme: rahul, base: true}, {lexeme: dir.sg}],
+          readings: {marathi-transcription: rāhul}}, {surface: आहात, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 2pl}], readings: {marathi-transcription: āhāt}}, {surface: का, lexeme: ka.q,
+          readings: {marathi-transcription: kā}}]
+      reverse: |-
+        आपण राहुल आहात का?
+        तुम्ही राहुल आहात का
+        राहुल आहात का?
+  translations:
+    en: Are you Rahul?
+  provenance: {author: 'llm:claude@mr-apan-formal-v1', status: draft}
+- id: s.cf02.40
+  node: mr.cf02.what
+  gate: true
+  tags:
+  - {persons: {addressee: pl, address: polite}}
+  forms:
+    mr-Deva/standard:
+      text: आपण विद्यार्थी आहात का?
+      tokens: [{surface: आपण, lexemes: [{lexeme: apan.formal, base: true}, {lexeme: dir}], readings: {marathi-transcription: āpaṇ}}, {surface: विद्यार्थी, lexemes: [{lexeme: vidyarthi, base: true}, {lexeme: dir.pl}],
+          readings: {marathi-transcription: vidyārthī}}, {surface: आहात, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 2pl}], readings: {marathi-transcription: āhāt}}, {surface: का, lexeme: ka.q,
+          readings: {marathi-transcription: kā}}]
+      reverse: |-
+        आपण विद्यार्थी आहात का?
+        तुम्ही विद्यार्थी आहात का
+        विद्यार्थी आहात का?
+  translations:
+    en: Are you students?
+  provenance: {author: 'llm:claude@mr-apan-formal-v1', status: draft}
