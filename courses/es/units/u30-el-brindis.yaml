@@ -644,6 +644,57 @@ sentences:
   provenance:
     author: llm:claude@es-gates-v1
     status: draft
+- id: s.u30.52
+  node: es.u30.levantemos
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Abuela compró una mesa nueva.
+      tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: compró, lexemes: [{lexeme: comprar, base: true}, {lexeme: pret.3sg}]}, {surface: una, lexemes: [{lexeme: un,
+              base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: mesa, lexemes: [{lexeme: mesa, base: true}, {lexeme: sg}]}, {surface: nueva, lexemes: [{lexeme: nuevo, base: true}, {lexeme: fem}, {lexeme: sg}]}]
+      reverse: Abuela compró una mesa nueva
+  translations:
+    en: (Grandma|Grandmother) bought a new table.
+  provenance:
+    author: llm:claude@es-gates-phrases-v1
+    status: draft
+- id: s.u30.53
+  node: es.u30.levantemos
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Yo cocino, y él mira la novela.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: cocino, lexemes: [{lexeme: cocinar, surface: cocin, base: true}, {lexeme: pres.1sg, surface: o}]}, {surface: y, lexeme: y, n: 4, head: 5, rel: cc}, {
+          surface: él, lexeme: él, n: 5}, {surface: mira, lexemes: [{lexeme: mirar, surface: mir, base: true}, {lexeme: pres, surface: a}, {lexeme: 3sg}]}, {surface: la, lexemes: [{lexeme: el, base: true},
+            {lexeme: fem}, {lexeme: sg}]}, {surface: novela, lexemes: [{lexeme: novela, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Yo cocino, y él mira la novela
+        cocino, y él mira la novela
+  translations:
+    en: (I cook|I'm cooking), and he (watches|is watching|'s watching) the (soap opera|soap|novela).
+  provenance:
+    author: llm:claude@es-gates-phrases-v1
+    status: draft
+- id: s.u30.54
+  node: es.u30.levantemos
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+      address: polite
+  forms:
+    es-Latn/standard:
+      text: Yo trabajo, y usted come.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: trabajo, lexemes: [{lexeme: trabajar, base: true}, {lexeme: pres.1sg}]}, {surface: y, lexeme: y, n: 3, head: 4, rel: cc}, {surface: usted, lexeme: usted,
+          n: 4}, {surface: come, lexemes: [{lexeme: comer, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
+      reverse: |-
+        Yo trabajo, y usted come
+        trabajo, y usted come
+  translations:
+    en: (I work|I'm working), and you (eat|are eating|'re eating).
+  provenance:
+    author: llm:claude@es-gates-phrases-v1
+    status: draft
 stories:
 - id: es.story.u30
   node: es.u30.story

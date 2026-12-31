@@ -1183,6 +1183,44 @@ sentences:
   provenance:
     author: llm:claude@apc-gates-spelling-v1
     status: draft
+- id: s.trip.402
+  node: apc.trip.you-they
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: بدّي شنطة كبيرة.
+      tokens: [{surface: بدّي, lexemes: [{lexeme: badd, surface: بدّ, base: true}, {lexeme: poss-1sg, surface: ي}]}, {surface: شنطة, lexemes: [{lexeme: shanta, base: true}, {lexeme: sg}]}, {surface: كبيرة,
+          lexemes: [{lexeme: kbir, base: true}, {lexeme: fs}]}]
+      reverse: بدّي شنطة كبيرة
+    apc-Latn/arabizi:
+      text: baddi shanta kbire.
+      tokens: [{surface: baddi, lexemes: [{lexeme: badd, surface: badd, base: true}, {lexeme: poss-1sg, surface: i}]}, {surface: shanta, lexemes: [{lexeme: shanta, base: true}, {lexeme: sg}]}, {surface: kbire,
+          lexemes: [{lexeme: kbir, base: true}, {lexeme: fs}]}]
+      reverse: baddi shanta kbire
+  translations:
+    en: I want a big bag.
+  provenance:
+    author: llm:claude@apc-gates-phrases-v1
+    status: draft
+- id: s.trip.403
+  node: apc.trip.you-they
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: عندي كتابين غاليين.
+      tokens: [{surface: عندي, lexemes: [{lexeme: 3end, surface: عند, base: true}, {lexeme: poss-1sg, surface: ي}]}, {surface: كتابين, lexemes: [{lexeme: ktab, surface: كتاب, base: true}, {lexeme: dual,
+              surface: ين}], vocalized: كْتابين}, {surface: غاليين, lexemes: [{lexeme: ghali, surface: غالي, base: true}, {lexeme: pl, surface: ين}], vocalized: غالْيين}]
+      reverse: عندي كتابين غاليين
+    apc-Latn/arabizi:
+      text: 3endi ktaben ghalyin.
+      tokens: [{surface: 3endi, lexemes: [{lexeme: 3end, surface: 3end, base: true}, {lexeme: poss-1sg, surface: i}]}, {surface: ktaben, lexemes: [{lexeme: ktab, surface: ktabe, base: true}, {lexeme: dual,
+              surface: n}]}, {surface: ghalyin, lexemes: [{lexeme: ghali, surface: ghaly, base: true}, {lexeme: pl, surface: in}]}]
+      reverse: 3endi ktaben ghalyin
+  translations:
+    en: I have two expensive books.
+  provenance:
+    author: llm:claude@apc-gates-phrases-v2
+    status: draft
 stories:
 - id: apc.story.village
   node: apc.trip.story

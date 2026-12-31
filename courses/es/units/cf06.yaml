@@ -616,3 +616,19 @@ sentences:
   provenance:
     author: llm:claude@es-gates-v1
     status: draft
+- id: s.cf06.41
+  node: es.cf06.by-for
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Yo quiero una mesa nueva.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres.1sg}]}, {surface: una, lexemes: [{lexeme: un, base: true}, {lexeme: fem}, {lexeme: sg}]},
+        {surface: mesa, lexemes: [{lexeme: mesa, base: true}, {lexeme: sg}]}, {surface: nueva, lexemes: [{lexeme: nuevo, base: true}, {lexeme: fem}, {lexeme: sg}]}]
+      reverse: |-
+        Yo quiero una mesa nueva
+        quiero una mesa nueva
+  translations:
+    en: I want a new table.
+  provenance:
+    author: llm:claude@es-gates-phrases-v1
+    status: draft

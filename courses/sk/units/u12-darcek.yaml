@@ -993,6 +993,68 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-katantra-9
     status: draft
+- id: s.u12.79
+  node: sk.u12.pomoct
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: My sme študenti.
+      tokens: [{surface: My, lexemes: [{lexeme: my, base: true}, {lexeme: nom}]}, {surface: sme, lexemes: [{lexeme: byť, base: true, n: 2}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: študenti, lexemes: [
+            {lexeme: študent, base: true, n: 3, head: 2, rel: xcomp}, {lexeme: nom.pl}]}]
+      reverse: |-
+        My sme študenti
+        sme študenti
+  translations:
+    en: (We're|We are) students.
+  provenance:
+    author: llm:claude@sk-gates-phrases-v1
+    status: draft
+- id: s.u12.80
+  node: sk.u12.pomoct
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: My sme žiaci.
+      tokens: [{surface: My, lexemes: [{lexeme: my, base: true}, {lexeme: nom}]}, {surface: sme, lexemes: [{lexeme: byť, base: true, n: 2}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: žiaci, lexemes: [{
+              lexeme: žiak, surface: žiac, base: true, n: 3, head: 2, rel: xcomp}, {lexeme: nom.pl, surface: i}]}]
+      reverse: |-
+        My sme žiaci
+        sme žiaci
+  translations:
+    en: (We're|We are) (pupils|students|schoolchildren).
+  provenance:
+    author: llm:claude@sk-gates-phrases-v1
+    status: draft
+- id: s.u12.81
+  node: sk.u12.pomoct
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: My hľadáme byt.
+      tokens: [{surface: My, lexemes: [{lexeme: my, base: true}, {lexeme: nom}]}, {surface: hľadáme, lexemes: [{lexeme: hľadať, surface: hľad, base: true}, {lexeme: pres, surface: á}, {lexeme: 1pl, surface: me}]},
+        {surface: byt, lexemes: [{lexeme: byt, base: true}, {lexeme: acc.sg}]}]
+      reverse: |-
+        My hľadáme byt
+        hľadáme byt
+  translations:
+    en: (We're|We are) looking for (a flat|an apartment).
+  provenance:
+    author: llm:claude@sk-gates-phrases-v1
+    status: draft
+- id: s.u12.82
+  node: sk.u12.pomoct
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Byt má dva balkóny.
+      tokens: [{surface: Byt, lexemes: [{lexeme: byt, base: true}, {lexeme: nom.sg}]}, {surface: má, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dva, lexemes: [{lexeme: dva,
+              base: true}, {lexeme: mp.dir.inan}]}, {surface: balkóny, lexemes: [{lexeme: balkón, surface: balkón, base: true}, {lexeme: acc.pl, surface: y}]}]
+      reverse: Byt má dva balkóny
+  translations:
+    en: The (flat|apartment) has two balconies.
+  provenance:
+    author: llm:claude@sk-gates-phrases-v1
+    status: draft
 stories:
 - id: sk.story.u12
   node: sk.u12.story

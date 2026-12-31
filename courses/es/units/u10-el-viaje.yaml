@@ -757,6 +757,21 @@ sentences:
   provenance:
     author: llm:claude@es-gates-v1
     status: draft
+- id: s.u10.55
+  node: es.u10.para-marisol
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Mami tiene una maleta roja.
+      tokens: [{surface: Mami, lexemes: [{lexeme: mami, base: true}, {lexeme: sg}]}, {surface: tiene, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: una, lexemes: [{lexeme: un,
+              base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: maleta, lexemes: [{lexeme: maleta, base: true}, {lexeme: sg}]}, {surface: roja, lexemes: [{lexeme: rojo, base: true}, {lexeme: fem}, {
+              lexeme: sg}]}]
+      reverse: Mami tiene una maleta roja
+  translations:
+    en: (Mom|Mum) has a red suitcase.
+  provenance:
+    author: llm:claude@es-gates-phrases-v1
+    status: draft
 stories:
 - id: es.story.u10
   node: es.u10.story

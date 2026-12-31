@@ -588,6 +588,59 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-katantra-9
     status: draft
+- id: s.u04.53
+  node: sk.u04.pocet
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Moja sestra je lekárka.
+      tokens: [{surface: Moja, lexemes: [{lexeme: môj, base: true}, {lexeme: fs.nom}]}, {surface: sestra, lexemes: [{lexeme: sestra, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť,
+              base: true, n: 3}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: lekárka, lexemes: [{lexeme: lekárka, base: true, n: 4, head: 3, rel: xcomp}, {lexeme: nom.sg}]}]
+      reverse: Moja sestra je lekárka
+  translations:
+    en: My sister is a doctor.
+  provenance:
+    author: llm:claude@sk-gates-phrases-v1
+    status: draft
+- id: s.u04.54
+  node: sk.u04.pocet
+  gate: true
+  tags:
+  - persons:
+      address: polite
+  forms:
+    sk-Latn/standard:
+      text: Vy ste pani Tóthová?
+      tokens: [{surface: Vy, lexemes: [{lexeme: vy.formal, base: true}, {lexeme: nom}]}, {surface: ste, lexemes: [{lexeme: byť, base: true, n: 2}, {lexeme: pres}, {lexeme: 2pl}]}, {surface: pani, lexemes: [
+            {lexeme: pani, base: true, n: 3, head: 2, rel: xcomp}, {lexeme: nom.sg}]}, {surface: Tóthová, lexemes: [{lexeme: tóthová, base: true}, {lexeme: nom.sg}]}]
+      reverse: |-
+        Vy ste pani Tóthová
+        ste pani Tóthová
+  translations:
+    en: Are you (Mrs|Ms) Tóthová?
+  provenance:
+    author: llm:claude@sk-gates-phrases-v1
+    status: draft
+- id: s.u04.55
+  node: sk.u04.pocet
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+      address: polite
+  forms:
+    sk-Latn/standard:
+      text: Vy ste učiteľ?
+      tokens: [{surface: Vy, lexemes: [{lexeme: vy.formal, base: true}, {lexeme: nom}]}, {surface: ste, lexemes: [{lexeme: byť, base: true, n: 2}, {lexeme: pres}, {lexeme: 2pl}]}, {surface: učiteľ, lexemes: [
+            {lexeme: učiteľ, base: true, n: 3, head: 2, rel: xcomp}, {lexeme: nom.sg}]}]
+      reverse: |-
+        Vy ste učiteľ
+        ste učiteľ
+  translations:
+    en: Are you a teacher?
+  provenance:
+    author: llm:claude@sk-gates-phrases-v1
+    status: draft
 stories:
 - id: sk.story.u04
   node: sk.u04.story

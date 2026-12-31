@@ -594,6 +594,36 @@ sentences:
   provenance:
     author: llm:claude@es-gates-v1
     status: draft
+- id: s.u12.46
+  node: es.u12.antes
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: De niño, papi vivía en Matanzas.
+      tokens: [{surface: De, lexeme: de}, {surface: niño, lexemes: [{lexeme: niño, base: true, n: 2, head: 4, rel: advcl}, {lexeme: masc}, {lexeme: sg}]}, {surface: papi, lexemes: [{lexeme: papi, base: true},
+            {lexeme: sg}]}, {surface: vivía, lexemes: [{lexeme: vivir, base: true, n: 4}, {lexeme: impf}, {lexeme: sg.verb}]}, {surface: en, lexeme: en}, {surface: Matanzas, lexeme: matanzas}]
+      reverse: De niño, papi vivía en Matanzas
+  translations:
+    en: As a child, Dad lived in Matanzas.
+  provenance:
+    author: llm:claude@es-gates-phrases-v1
+    status: draft
+- id: s.u12.47
+  node: es.u12.antes
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: De niños, mis tíos vivían en el campo.
+      tokens: [{surface: De, lexeme: de}, {surface: niños, lexemes: [{lexeme: niño, base: true, n: 2, head: 6, rel: advcl}, {lexeme: masc}, {lexeme: pl}]}, {surface: mis, lexemes: [{lexeme: mi, base: true},
+            {lexeme: masc}, {lexeme: pl}]}, {surface: tíos, lexemes: [{lexeme: tío, surface: tío, base: true}, {lexeme: masc}, {lexeme: pl, surface: s}]}, {surface: vivían, lexemes: [{lexeme: vivir, base: true,
+              n: 6}, {lexeme: impf}, {lexeme: 3pl}]}, {surface: en, lexeme: en}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: campo, lexemes: [{lexeme: campo,
+              base: true}, {lexeme: sg}]}]
+      reverse: De niños, mis tíos vivían en el campo
+  translations:
+    en: As children, my uncles lived in the countryside.
+  provenance:
+    author: llm:claude@es-gates-phrases-v1
+    status: draft
 stories:
 - id: es.story.u12
   node: es.u12.story

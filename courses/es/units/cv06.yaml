@@ -801,6 +801,38 @@ sentences:
   provenance:
     author: llm:claude@es-gates-v1
     status: draft
+- id: s.cv06.54
+  node: es.cv06.present
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ella quiere una flor roja.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: quiere, lexemes: [{lexeme: querer, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: una, lexemes: [{lexeme: un, base: true}, {lexeme: fem},
+            {lexeme: sg}]}, {surface: flor, lexemes: [{lexeme: flor, base: true}, {lexeme: sg}]}, {surface: roja, lexemes: [{lexeme: rojo, base: true}, {lexeme: fem}, {lexeme: sg}]}]
+      reverse: |-
+        Ella quiere una flor roja
+        quiere una flor roja
+  translations:
+    en: She wants a red flower.
+  provenance:
+    author: llm:claude@es-gates-phrases-v1
+    status: draft
+- id: s.cv06.55
+  node: es.cv06.present
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Yo veo una flor roja.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: veo, lexemes: [{lexeme: ver, base: true}, {lexeme: pres.1sg}]}, {surface: una, lexemes: [{lexeme: un, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: flor,
+          lexemes: [{lexeme: flor, base: true}, {lexeme: sg}]}, {surface: roja, lexemes: [{lexeme: rojo, base: true}, {lexeme: fem}, {lexeme: sg}]}]
+      reverse: |-
+        Yo veo una flor roja
+        veo una flor roja
+  translations:
+    en: I see a red flower.
+  provenance:
+    author: llm:claude@es-gates-phrases-v1
+    status: draft
 stories:
 - id: es.story.cv06
   node: es.cv06.story

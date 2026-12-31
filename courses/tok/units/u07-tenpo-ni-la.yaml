@@ -738,6 +738,25 @@ sentences:
   provenance:
     author: llm:claude@tok-gates-v1
     status: draft
+- id: s.u07.43
+  node: tok.u07.but
+  gate: true
+  forms:
+    tok-Latn/standard:
+      text: soweli li lukin e sike.
+      tokens: [{surface: soweli, lexeme: soweli, readings: {lasina: soweli}}, {surface: li, lexeme: li, readings: {lasina: li}}, {surface: lukin, lexeme: lukin, readings: {lasina: lukin}}, {surface: e,
+          lexeme: e, readings: {lasina: e}}, {surface: sike, lexeme: sike, readings: {lasina: sike}}]
+      reverse: soweli li lukin e sike
+    tok-Qaap/sitelen-pona:
+      text: 󱥢󱤧󱤮󱤉󱥜
+      tokens: [{surface: 󱥢, lexeme: soweli, readings: {lasina: soweli}}, {surface: 󱤧, lexeme: li, readings: {lasina: li}}, {surface: 󱤮, lexeme: lukin, readings: {lasina: lukin}}, {surface: 󱤉, lexeme: e,
+          readings: {lasina: e}}, {surface: 󱥜, lexeme: sike, readings: {lasina: sike}}]
+      reverse: 󱥢󱤧󱤮󱤉󱥜
+  translations:
+    en: (The|An) (animal|dog|cat) (sees|is looking at|looks at) (the|a) (ball|circle|wheel).
+  provenance:
+    author: llm:claude@tok-gates-phrases-v1
+    status: draft
 stories:
 - id: tok.story.plans-and-memories
   node: tok.u07.story

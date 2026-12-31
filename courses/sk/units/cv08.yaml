@@ -1928,6 +1928,20 @@ sentences:
   provenance:
     author: llm:claude@sk-second-words-v3
     status: draft
+- id: s.cv08.140
+  node: sk.cv08.seasons
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Ideme na chatu.
+      tokens: [{surface: Ideme, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: na, lexeme: na}, {surface: chatu, lexemes: [{lexeme: chata, surface: chat, base: true}, {
+              lexeme: acc.sg, surface: u}]}]
+      reverse: Ideme na chatu
+  translations:
+    en: (We're|We are) going to the (cottage|cabin|chalet).
+  provenance:
+    author: llm:claude@sk-gates-phrases-v1
+    status: draft
 stories:
 - id: sk.story.cv08
   node: sk.cv08.story

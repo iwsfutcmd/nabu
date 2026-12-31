@@ -680,6 +680,22 @@ sentences:
   provenance:
     author: llm:claude@es-gates-v1
     status: draft
+- id: s.u08.55
+  node: es.u08.el-agro
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Yo necesito una jaba blanca.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: necesito, lexemes: [{lexeme: necesitar, base: true}, {lexeme: pres.1sg}]}, {surface: una, lexemes: [{lexeme: un, base: true}, {lexeme: fem}, {lexeme: sg}]},
+        {surface: jaba, lexemes: [{lexeme: jaba, base: true}, {lexeme: sg}]}, {surface: blanca, lexemes: [{lexeme: blanco, base: true}, {lexeme: fem}, {lexeme: sg}]}]
+      reverse: |-
+        Yo necesito una jaba blanca
+        necesito una jaba blanca
+  translations:
+    en: I need a white bag.
+  provenance:
+    author: llm:claude@es-gates-phrases-v1
+    status: draft
 stories:
 - id: es.story.u08
   node: es.u08.story

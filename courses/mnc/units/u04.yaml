@@ -855,6 +855,56 @@ sentences:
   translations:
     en: The horse is here
   provenance: {author: 'llm:claude@mnc-gates-v1', status: draft}
+- id: s.u04.49
+  node: mnc.u04.buy
+  gate: true
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    mnc-Mong/standard:
+      text: ᠰᡳ ᠠᡳ ᡥᡡᠯᠠᠮᠪᡳ᠉
+      tokens: [{surface: ᠰᡳ, lexeme: si, readings: {mollendorff: si}}, {surface: ᠠᡳ, lexeme: ai, readings: {mollendorff: ai}, n: 2, head: 3, rel: obj}, {surface: ᡥᡡᠯᠠᠮᠪᡳ, lexemes: [{lexeme: hūlambi, surface: ᡥᡡᠯᠠ,
+              base: true, n: 3}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: hūlambi}}]
+      reverse: ᠰᡳ ᠠᡳ ᡥᡡᠯᠠᠮᠪᡳ
+    mnc-Latn/mollendorff:
+      text: Si ai hūlambi?
+      tokens: [{surface: Si, lexeme: si}, {surface: ai, lexeme: ai, n: 2, head: 3, rel: obj}, {surface: hūlambi, lexemes: [{lexeme: hūlambi, surface: hūla, base: true, n: 3}, {lexeme: impf, surface: mbi}]}]
+      reverse: Si ai hūlambi
+  translations:
+    en: What (are you reading|do you read|will you read)?
+  provenance: {author: 'llm:claude@mnc-gates-phrases-v1', status: draft}
+- id: s.u04.50
+  node: mnc.u04.buy
+  gate: true
+  forms:
+    mnc-Mong/standard:
+      text: ᡝᡵᡝ ᠴᠠᡳ ᠰᠠᡳᠨ᠉
+      tokens: [{surface: ᡝᡵᡝ, lexeme: ere, readings: {mollendorff: ere}, n: 1, head: 2, rel: det}, {surface: ᠴᠠᡳ, lexeme: cai, readings: {mollendorff: cai}, n: 2}, {surface: ᠰᠠᡳᠨ, lexeme: sain, readings: {
+            mollendorff: sain}}]
+      reverse: ᡝᡵᡝ ᠴᠠᡳ ᠰᠠᡳᠨ
+    mnc-Latn/mollendorff:
+      text: Ere cai sain.
+      tokens: [{surface: Ere, lexeme: ere, n: 1, head: 2, rel: det}, {surface: cai, lexeme: cai, n: 2}, {surface: sain, lexeme: sain}]
+      reverse: Ere cai sain
+  translations:
+    en: This tea is good.
+  provenance: {author: 'llm:claude@mnc-gates-phrases-v2', status: draft}
+- id: s.u04.51
+  node: mnc.u04.buy
+  gate: true
+  forms:
+    mnc-Mong/standard:
+      text: ᡨᡝᡵᡝ ᠪᡠᡩᠠ ᡝᡥᡝ᠉
+      tokens: [{surface: ᡨᡝᡵᡝ, lexeme: tere, readings: {mollendorff: tere}, n: 1, head: 2, rel: det}, {surface: ᠪᡠᡩᠠ, lexeme: buda, readings: {mollendorff: buda}, n: 2}, {surface: ᡝᡥᡝ, lexeme: ehe, readings: {
+            mollendorff: ehe}}]
+      reverse: ᡨᡝᡵᡝ ᠪᡠᡩᠠ ᡝᡥᡝ
+    mnc-Latn/mollendorff:
+      text: Tere buda ehe.
+      tokens: [{surface: Tere, lexeme: tere, n: 1, head: 2, rel: det}, {surface: buda, lexeme: buda, n: 2}, {surface: ehe, lexeme: ehe}]
+      reverse: Tere buda ehe
+  translations:
+    en: That (food|meal|rice) is bad.
+  provenance: {author: 'llm:claude@mnc-gates-phrases-v2', status: draft}
 stories:
 - id: mnc.story.u04
   node: mnc.u04.story

@@ -766,6 +766,29 @@ sentences:
   provenance:
     author: llm:claude@uz-gates-v1
     status: draft
+- id: s.home.48
+  node: uz.home.cat
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: Mening telefonim yangi.
+      tokens: [{surface: Mening, lexemes: [{lexeme: men, surface: Men, base: true}, {lexeme: gen, surface: ing}]}, {surface: telefonim, lexemes: [{lexeme: telefon, surface: telefon, base: true}, {lexeme: poss-1sg,
+              surface: im}, {lexeme: nom}]}, {surface: yangi, lexeme: yangi}]
+      reverse: |-
+        Mening telefonim yangi
+        telefonim yangi
+    uz-Cyrl/standard:
+      text: Менинг телефоним янги.
+      tokens: [{surface: Менинг, lexemes: [{lexeme: men, surface: Мен, base: true}, {lexeme: gen, surface: инг}]}, {surface: телефоним, lexemes: [{lexeme: telefon, surface: телефон, base: true}, {lexeme: poss-1sg,
+              surface: им}, {lexeme: nom}]}, {surface: янги, lexeme: yangi}]
+      reverse: |-
+        Менинг телефоним янги
+        телефоним янги
+  translations:
+    en: My phone is new.
+  provenance:
+    author: llm:claude@uz-gates-phrases-v1
+    status: draft
 stories:
 - id: uz.story.home
   node: uz.home.story

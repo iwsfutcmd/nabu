@@ -1090,6 +1090,68 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-katantra-9
     status: draft
+- id: s.u10.87
+  node: sk.u10.rok
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Ideme za hotel.
+      tokens: [{surface: Ideme, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: za, lexeme: za}, {surface: hotel, lexemes: [{lexeme: hotel, base: true}, {lexeme: acc.sg}]}]
+      reverse: Ideme za hotel
+  translations:
+    en: (We're|We are) going behind the hotel.
+  provenance:
+    author: llm:claude@sk-gates-phrases-v1
+    status: draft
+- id: s.u10.88
+  node: sk.u10.rok
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Babka bola učiteľka.
+      tokens: [{surface: Babka, lexemes: [{lexeme: babka, base: true}, {lexeme: nom.sg}]}, {surface: bola, lexemes: [{lexeme: byť, base: true, n: 2}, {lexeme: pst.f}]}, {surface: učiteľka, lexemes: [{lexeme: učiteľka,
+              base: true, n: 3, head: 2, rel: xcomp}, {lexeme: nom.sg}]}]
+      reverse: Babka bola učiteľka
+  translations:
+    en: Grandma was a teacher.
+  provenance:
+    author: llm:claude@sk-gates-phrases-v1
+    status: draft
+- id: s.u10.89
+  node: sk.u10.rok
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Ja hľadám hotel.
+      tokens: [{surface: Ja, lexemes: [{lexeme: ja, base: true}, {lexeme: nom}]}, {surface: hľadám, lexemes: [{lexeme: hľadať, surface: hľad, base: true}, {lexeme: pres, surface: á}, {lexeme: 1sg, surface: m}]},
+        {surface: hotel, lexemes: [{lexeme: hotel, base: true}, {lexeme: acc.sg}]}]
+      reverse: |-
+        Ja hľadám hotel
+        hľadám hotel
+  translations:
+    en: (I'm|I am) looking for a hotel.
+  provenance:
+    author: llm:claude@sk-gates-phrases-v1
+    status: draft
+- id: s.u10.90
+  node: sk.u10.rok
+  gate: true
+  tags:
+  - persons:
+      addressee: sg
+  forms:
+    sk-Latn/standard:
+      text: Ty hľadáš hotel?
+      tokens: [{surface: Ty, lexemes: [{lexeme: ty, base: true}, {lexeme: nom}]}, {surface: hľadáš, lexemes: [{lexeme: hľadať, surface: hľad, base: true}, {lexeme: pres, surface: á}, {lexeme: 2sg, surface: š}]},
+        {surface: hotel, lexemes: [{lexeme: hotel, base: true}, {lexeme: acc.sg}]}]
+      reverse: |-
+        Ty hľadáš hotel
+        hľadáš hotel
+  translations:
+    en: Are you looking for a hotel?
+  provenance:
+    author: llm:claude@sk-gates-phrases-v1
+    status: draft
 stories:
 - id: sk.story.u10
   node: sk.u10.story

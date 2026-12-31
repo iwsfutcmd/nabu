@@ -1079,6 +1079,20 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-katantra-9
     status: draft
+- id: s.u07.85
+  node: sk.u07.videt
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Mačka spí pod lampou.
+      tokens: [{surface: Mačka, lexemes: [{lexeme: mačka, surface: Mačk, base: true}, {lexeme: nom.sg, surface: a}]}, {surface: spí, lexemes: [{lexeme: spať, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
+        {surface: pod, lexeme: pod}, {surface: lampou, lexemes: [{lexeme: lampa, surface: lamp, base: true}, {lexeme: ins.sg, surface: ou}]}]
+      reverse: Mačka spí pod lampou
+  translations:
+    en: The cat (is sleeping|sleeps) under the lamp.
+  provenance:
+    author: llm:claude@sk-gates-phrases-v1
+    status: draft
 stories:
 - id: sk.story.u07
   node: sk.u07.story

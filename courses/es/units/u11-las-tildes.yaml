@@ -851,6 +851,22 @@ sentences:
   provenance:
     author: llm:claude@es-gates-v1
     status: draft
+- id: s.u11.64
+  node: es.u11.hablo-hablo
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Yo quiero un teléfono barato.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: quiero, lexemes: [{lexeme: querer, base: true}, {lexeme: pres.1sg}]}, {surface: un, lexemes: [{lexeme: un, base: true}, {lexeme: masc}, {lexeme: sg}]},
+        {surface: teléfono, lexemes: [{lexeme: teléfono, base: true}, {lexeme: sg}]}, {surface: barato, lexemes: [{lexeme: barato, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      reverse: |-
+        Yo quiero un teléfono barato
+        quiero un teléfono barato
+  translations:
+    en: I want a cheap phone.
+  provenance:
+    author: llm:claude@es-gates-phrases-v1
+    status: draft
 stories:
 - id: es.story.u11
   node: es.u11.story

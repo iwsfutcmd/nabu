@@ -661,6 +661,25 @@ sentences:
   provenance:
     author: llm:claude@tok-gates-v1
     status: draft
+- id: s.u08.41
+  node: tok.u08.fight
+  gate: true
+  forms:
+    tok-Latn/standard:
+      text: mi lukin e esun.
+      tokens: [{surface: mi, lexeme: mi, readings: {lasina: mi}}, {surface: lukin, lexeme: lukin, readings: {lasina: lukin}}, {surface: e, lexeme: e, readings: {lasina: e}}, {surface: esun, lexeme: esun,
+          readings: {lasina: esun}}]
+      reverse: mi lukin e esun
+    tok-Qaap/sitelen-pona:
+      text: 󱤴󱤮󱤉󱤋
+      tokens: [{surface: 󱤴, lexeme: mi, readings: {lasina: mi}}, {surface: 󱤮, lexeme: lukin, readings: {lasina: lukin}}, {surface: 󱤉, lexeme: e, readings: {lasina: e}}, {surface: 󱤋, lexeme: esun, readings: {
+            lasina: esun}}]
+      reverse: 󱤴󱤮󱤉󱤋
+  translations:
+    en: (I see|I'm looking at|I look at) (the|a) (shop|store|market).
+  provenance:
+    author: llm:claude@tok-gates-phrases-v1
+    status: draft
 stories:
 - id: tok.story.at-the-market
   node: tok.u08.story

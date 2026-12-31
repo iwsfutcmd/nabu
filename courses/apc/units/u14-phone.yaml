@@ -1397,6 +1397,25 @@ sentences:
   provenance:
     author: llm:claude@apc-gates-v4
     status: draft
+- id: s.phone.380
+  node: apc.phone.send
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: عندي سيارتين معطلين.
+      tokens: [{surface: عندي, lexemes: [{lexeme: 3end, surface: عند, base: true}, {lexeme: poss-1sg, surface: ي}]}, {surface: سيارتين, lexemes: [{lexeme: siyyara, surface: سيارت, base: true}, {lexeme: dual,
+              surface: ين}], vocalized: سِيّارْتين}, {surface: معطلين, lexemes: [{lexeme: m3attal, surface: معطل, base: true}, {lexeme: pl, surface: ين}], vocalized: مْعَطّْلين}]
+      reverse: عندي سيارتين معطلين
+    apc-Latn/arabizi:
+      text: 3endi seyyarten m3attlin.
+      tokens: [{surface: 3endi, lexemes: [{lexeme: 3end, surface: 3end, base: true}, {lexeme: poss-1sg, surface: i}]}, {surface: seyyarten, lexemes: [{lexeme: siyyara, surface: seyyarte, base: true}, {
+              lexeme: dual, surface: n}]}, {surface: m3attlin, lexemes: [{lexeme: m3attal, surface: m3attl, base: true}, {lexeme: pl, surface: in}]}]
+      reverse: 3endi seyyarten m3attlin
+  translations:
+    en: I have two (broken-down|broken) cars.
+  provenance:
+    author: llm:claude@apc-gates-phrases-v2
+    status: draft
 stories:
 - id: apc.story.teta-calls
   node: apc.phone.story

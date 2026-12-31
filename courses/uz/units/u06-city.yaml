@@ -1038,6 +1038,52 @@ sentences:
   provenance:
     author: llm:claude@uz-gates-v1
     status: draft
+- id: s.city.60
+  node: uz.city.town
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: Bizning mashinamiz katta.
+      tokens: [{surface: Bizning, lexemes: [{lexeme: biz, surface: Biz, base: true}, {lexeme: gen, surface: ning}]}, {surface: mashinamiz, lexemes: [{lexeme: mashina, surface: mashina, base: true}, {lexeme: poss-1pl,
+              surface: miz}, {lexeme: nom}]}, {surface: katta, lexeme: katta}]
+      reverse: |-
+        Bizning mashinamiz katta
+        mashinamiz katta
+    uz-Cyrl/standard:
+      text: Бизнинг машинамиз катта.
+      tokens: [{surface: Бизнинг, lexemes: [{lexeme: biz, surface: Биз, base: true}, {lexeme: gen, surface: нинг}]}, {surface: машинамиз, lexemes: [{lexeme: mashina, surface: машина, base: true}, {lexeme: poss-1pl,
+              surface: миз}, {lexeme: nom}]}, {surface: катта, lexeme: katta}]
+      reverse: |-
+        Бизнинг машинамиз катта
+        машинамиз катта
+  translations:
+    en: Our car is (big|large).
+  provenance:
+    author: llm:claude@uz-gates-phrases-v1
+    status: draft
+- id: s.city.61
+  node: uz.city.town
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: Bizning maktabimiz katta.
+      tokens: [{surface: Bizning, lexemes: [{lexeme: biz, surface: Biz, base: true}, {lexeme: gen, surface: ning}]}, {surface: maktabimiz, lexemes: [{lexeme: maktab, surface: maktab, base: true}, {lexeme: poss-1pl,
+              surface: imiz}, {lexeme: nom}]}, {surface: katta, lexeme: katta}]
+      reverse: |-
+        Bizning maktabimiz katta
+        maktabimiz katta
+    uz-Cyrl/standard:
+      text: Бизнинг мактабимиз катта.
+      tokens: [{surface: Бизнинг, lexemes: [{lexeme: biz, surface: Биз, base: true}, {lexeme: gen, surface: нинг}]}, {surface: мактабимиз, lexemes: [{lexeme: maktab, surface: мактаб, base: true}, {lexeme: poss-1pl,
+              surface: имиз}, {lexeme: nom}]}, {surface: катта, lexeme: katta}]
+      reverse: |-
+        Бизнинг мактабимиз катта
+        мактабимиз катта
+  translations:
+    en: Our school is (big|large).
+  provenance:
+    author: llm:claude@uz-gates-phrases-v1
+    status: draft
 stories:
 - id: uz.story.city
   node: uz.city.story

@@ -1293,6 +1293,66 @@ sentences:
   provenance:
     author: llm:claude@apc-gates-v1
     status: draft
+- id: s.past.356
+  node: apc.past.you-pl
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: جدّو تعبان.
+      tokens: [{surface: جدّو, lexemes: [{lexeme: jeddo, base: true}, {lexeme: sg}]}, {surface: تعبان, lexemes: [{lexeme: ta3ban, base: true}, {lexeme: ms}]}]
+      reverse: جدّو تعبان
+    apc-Latn/arabizi:
+      text: jeddo ta3ban.
+      tokens: [{surface: jeddo, lexemes: [{lexeme: jeddo, base: true}, {lexeme: sg}]}, {surface: ta3ban, lexemes: [{lexeme: ta3ban, base: true}, {lexeme: ms}]}]
+      reverse: jeddo ta3ban
+  translations:
+    en: Grandpa is tired.
+  provenance:
+    author: llm:claude@apc-gates-phrases-v1
+    status: draft
+- id: s.past.357
+  node: apc.past.you-pl
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: تيتا تعبانة.
+      tokens: [{surface: تيتا, lexemes: [{lexeme: teta, base: true}, {lexeme: sg}]}, {surface: تعبانة, lexemes: [{lexeme: ta3ban, base: true}, {lexeme: fs}]}]
+      reverse: تيتا تعبانة
+    apc-Latn/arabizi:
+      text: teta ta3bane.
+      tokens: [{surface: teta, lexemes: [{lexeme: teta, base: true}, {lexeme: sg}]}, {surface: ta3bane, lexemes: [{lexeme: ta3ban, base: true}, {lexeme: fs}]}]
+      reverse: teta ta3bane
+  translations:
+    en: Grandma is tired.
+  provenance:
+    author: llm:claude@apc-gates-phrases-v1
+    status: draft
+- id: s.past.358
+  node: apc.past.you-pl
+  gate: true
+  tags:
+  - persons:
+      addressee: pl
+  forms:
+    apc-Arab/standard:
+      text: إنتو أكلتوا الخبز؟
+      tokens: [{surface: إنتو, lexeme: ento}, {surface: أكلتوا, lexemes: [{lexeme: akal, base: true}, {lexeme: perf-2pl}]}, {surface: الخبز, lexemes: [{lexeme: el, surface: ال}, {lexeme: khebz, surface: خبز,
+              base: true}, {lexeme: sg}]}]
+      reverse: |-
+        إنتو أكلتوا الخبز
+        أكلتوا الخبز
+    apc-Latn/arabizi:
+      text: ento akalto elkhebz?
+      tokens: [{surface: ento, lexeme: ento}, {surface: akalto, lexemes: [{lexeme: akal, base: true}, {lexeme: perf-2pl}]}, {surface: elkhebz, lexemes: [{lexeme: el, surface: el, base: true}, {lexeme: khebz,
+              surface: khebz}, {lexeme: sg}]}]
+      reverse: |-
+        ento akalto elkhebz
+        akalto elkhebz
+  translations:
+    en: Did you eat the bread?
+  provenance:
+    author: llm:claude@apc-gates-phrases-v1
+    status: draft
 stories:
 - id: apc.story.weekend
   node: apc.past.story

@@ -1464,6 +1464,38 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
+- id: s.cv01.88
+  node: fa.cv01.mr
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: ایشان رضا هستند.
+      tokens: [{surface: ایشان, lexeme: ishan.formal, readings: {persian-transcription: išān}}, {surface: رضا, lexeme: reza, readings: {persian-transcription: rezā}, n: 2, head: 3, rel: xcomp}, {surface: هستند,
+          lexemes: [{lexeme: budan, surface: هست, base: true, n: 3}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: hástand}}]
+      reverse: |-
+        ایشان رضا هستند
+        رضا هستند
+  translations:
+    en: He is Reza.
+  provenance:
+    author: llm:claude@fa-gates-phrases-v1
+    status: draft
+- id: s.cv01.89
+  node: fa.cv01.mr
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: ایشان علی نیستند.
+      tokens: [{surface: ایشان, lexeme: ishan.formal, readings: {persian-transcription: išān}}, {surface: علی, lexeme: ali, readings: {persian-transcription: ʿali}, n: 2, head: 3, rel: xcomp}, {surface: نیستند,
+          lexemes: [{lexeme: neg}, {lexeme: budan, surface: نیست, base: true, n: 3}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: nístand}}]
+      reverse: |-
+        ایشان علی نیستند
+        علی نیستند
+  translations:
+    en: He (is not|isn't) Ali.
+  provenance:
+    author: llm:claude@fa-gates-phrases-v1
+    status: draft
 stories:
 - id: fa.story.cv01
   node: fa.cv01.story
