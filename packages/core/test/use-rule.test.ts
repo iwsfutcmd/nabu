@@ -4,7 +4,8 @@
  */
 import type { AnswerSubmitted, LearnerEvent } from "@nabu/schema";
 import { describe, expect, it } from "vitest";
-import { atomEstablished, plan, replay, replayAtoms, sentencesToUse } from "../src/learner/index.ts";
+import { atomEstablished, pairKey, phraseWorth, plan, remembersRules, replay, replayAtoms, sentencesToUse, type AtomMemory } from "../src/learner/index.ts";
+import { pairsAsked, type PhrasePair } from "../src/learner/phrases.ts";
 import { onTrack, transformInto, type CourseView, type Transform } from "../src/lesson/index.ts";
 import { eventFactory, loadCourse } from "./learner-fixtures.ts";
 import { simulate } from "./simulator.ts";
@@ -73,13 +74,67 @@ describe("a session with rules to use", () => {
     const offered = sentencesToUse(uz, state, atoms, today);
     expect(offered.length).toBeGreaterThan(0);
     for (const ex of offered) {
-      const use = byId.get(ex.composed);
-      if (use === undefined) throw new Error(ex.composed);
-      expect(state.completedNodes).toContain(use.c.node);
-      expect(use.atoms.some(({ atom, host }) => !atomEstablished(atoms.get(atom)) && atoms.get(atom)?.seen[host] === undefined), ex.id).toBe(true);
+      const c = uz.units.flatMap((u) => u.composed ?? []).find((x) => x.id === ex.composed);
+      if (c === undefined) throw new Error(ex.composed);
+      expect(state.completedNodes).toContain(c.node);
+      const evidence = [...(byId.get(c.id)?.atoms ?? []), ...pairsAsked(uz, c).map((p) => ({ atom: p.atom, host: pairKey(p) }))];
+      expect(evidence.some(({ atom, host }) => !atomEstablished(atoms.get(atom)) && atoms.get(atom)?.seen[host] === undefined), ex.id).toBe(true);
     }
     expect(new Set(offered.map((ex) => ex.id)).size).toBe(offered.length);
     const planned = plan(onTrack(uz, "main"), state, { mode: "review" }, { now: `${today}T09:00:00.000Z`, today, seed: 3, atoms });
     expect(new Set(planned.exercises.map((ex) => ex.id)).size).toBe(planned.exercises.length);
+  });
+});
+
+describe("a session with a phrase's rule to use (#756)", () => {
+  const es = loadCourse("es", "es-Latn/standard");
+  const events: LearnerEvent[] = [];
+  simulate("es", "es-Latn/standard", 41, 1.3, (e) => events.push(e), { days: 14, gates: true });
+  const composed = new Map(es.units.flatMap((u) => u.composed ?? []).map((c) => [c.id, c]));
+
+  it("offers sentences whose change shows a rule not established on two words never seen together", () => {
+    expect(es.builds).not.toBe(true);
+    expect(remembersRules(es)).toBe(true);
+    const state = replay(events);
+    const atoms = replayAtoms(es, events);
+    const offered = sentencesToUse(es, state, atoms, "2026-01-20");
+    expect(offered.length).toBeGreaterThan(0);
+    for (const ex of offered) {
+      const c = composed.get(ex.composed);
+      if (c === undefined) throw new Error(ex.composed);
+      expect(state.completedNodes).toContain(c.node);
+      const fresh = pairsAsked(es, c).filter((p) => !atomEstablished(atoms.get(p.atom)) && atoms.get(p.atom)?.seen[pairKey(p)] === undefined);
+      expect(fresh.length, ex.id).toBeGreaterThan(0);
+      for (const p of fresh) expect(p.value, ex.id).toBeDefined();
+    }
+  });
+
+  it("asks only of a word the change makes", () => {
+    for (const c of composed.values()) {
+      const changed = c.forms[es.orthography]?.phrases?.filter((p) => c.forms[es.orthography]?.changed.includes(p.shows)) ?? [];
+      expect(pairsAsked(es, c).length).toBeLessThanOrEqual(changed.length);
+    }
+  });
+});
+
+describe("what a pair of words is worth to a phrase's rule", () => {
+  const pair = (shows: string, value: string, noun: PhrasePair["noun"]): PhrasePair => ({ atom: "phrase:amod|Gender", shows, decides: `n-${shows}`, value, noun });
+  const memory = (took: readonly PhrasePair[]): AtomMemory => ({
+    shown: Object.fromEntries(took.map((p, i) => [pairKey(p), `2026-01-0${i + 1}`])),
+    seen: {},
+    told: {},
+    phrase: { needs: { values: true, noun: true }, took: Object.fromEntries(took.map((p) => [pairKey(p), { value: p.value, noun: p.noun }])) },
+  }) as unknown as AtomMemory;
+
+  it("is a noun that does not show its own, first", () => {
+    expect(phraseWorth(undefined, pair("a", "Fem", "hides"))).toBe(1);
+    expect(phraseWorth(undefined, pair("a", "Fem", "shows"))).toBe(0);
+  });
+
+  it("is then what would establish it: another value, and such a noun once", () => {
+    const one = memory([pair("a", "Fem", "hides")]);
+    expect(phraseWorth(one, pair("b", "Masc", "shows"))).toBe(1);
+    expect(phraseWorth(one, pair("b", "Fem", "shows"))).toBe(0);
+    expect(phraseWorth(memory([pair("a", "Fem", "shows")]), pair("b", "Masc", "shows"))).toBe(0);
   });
 });

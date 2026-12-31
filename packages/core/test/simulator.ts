@@ -7,20 +7,25 @@
  * for the calibration notebook (pipeline/notebooks/calibration.py).
  */
 import type { LearnerEvent } from "@nabu/schema";
-import { creditedParts } from "../src/learner/credit.ts";
+import { creditedParts, rightOutcome } from "../src/learner/credit.ts";
 import {
   applyEvents,
   dueFacets,
   emptyLearnerState,
   languageSkills,
+  pairKey,
   paceOf,
   PERFORMANCE_MODEL,
+  phraseCredits,
+  phrasePairs,
+  phraseRules,
   placedParts,
   placementEvidence,
   placementOf,
   placementTest,
   plan,
   practiceFirst,
+  remembersRules,
   replayAtoms,
   type LearnerState,
 } from "../src/learner/index.ts";
@@ -63,6 +68,8 @@ interface Rules {
 /** How likely a learner who neither knows the atom nor recalls the form is to write it: seldom, but for the elsewhere form. REVIEW */
 const GUESSED = 0.2;
 const GUESSED_ELSE = 0.6;
+/** How likely a learner who does not know that a word agrees, or where it stands, is to have it right: one value of two or three, one side of two. REVIEW */
+const GUESSED_VALUE = 0.5;
 /** What a word supplied right, or told apart, teaches beside one read; and one met before beside a new one. REVIEW */
 const SUPPLIED = 3;
 const AGAIN = 0.2;
@@ -70,20 +77,27 @@ const AGAIN = 0.2;
 /** The chance that every ending the card has the learner supply comes out right. */
 const rulesP = (rules: Rules, ex: Exercise, now: number): number => {
   if (!supplies(ex.template, "asks" in ex ? ex.asks : undefined) && ex.template !== "tell-apart") return 1;
-  return atomsOf(rules.course, ex).reduce((p, { atom, host }) => {
-    if (rules.known.has(atom)) return p;
+  const chance = (atom: string, host: string, guessed: number): number => {
+    if (rules.known.has(atom)) return 1;
     const form = rules.forms.get(`${atom} ${host}`);
     const recalled = form === undefined ? 0 : Math.pow(0.9, (now - form.last) / DAY / form.s);
-    const guessed = atom.endsWith("|else") ? GUESSED_ELSE : GUESSED;
-    return p * (recalled + (1 - recalled) * guessed);
-  }, 1);
+    return recalled + (1 - recalled) * guessed;
+  };
+  const words = atomsOf(rules.course, ex).reduce((p, { atom, host }) => p * chance(atom, host, atom.endsWith("|else") ? GUESSED_ELSE : GUESSED), 1);
+  // The rules of its phrases the card has them supply, each pair of words once.
+  const taught = phraseRules(rules.course);
+  const pairs = new Map(phraseCredits(ex, rightOutcome(ex, rules.course.profiles), rules.course).flatMap((c) => (taught.has(c.atom) ? [[`${c.atom} ${pairKey(c)}`, c] as const] : [])));
+  return [...pairs.values()].reduce((p, c) => p * chance(c.atom, pairKey(c), GUESSED_VALUE), words);
 };
 
 const learnRules = (rules: Rules, ex: Exercise, correct: boolean, now: number): void => {
   const works = correct && (supplies(ex.template, "asks" in ex ? ex.asks : undefined) || ex.template === "tell-apart");
   // A gate missed shows nothing (ADR 0173 §2).
   if (!correct && (ex.template === "gate-produce" || ex.template === "gate-understand")) return;
-  for (const { atom, host } of atomsOf(rules.course, ex)) {
+  const taught = phraseRules(rules.course);
+  const pairs = (phrasePairs(rules.course).get("composed" in ex && ex.composed !== undefined ? ex.composed : ex.item) ?? []).filter((p) => taught.has(p.atom));
+  const met = new Map([...atomsOf(rules.course, ex), ...pairs.map((p) => ({ atom: p.atom, host: pairKey(p) }))].map((m) => [`${m.atom} ${m.host}`, m] as const));
+  for (const { atom, host } of met.values()) {
     const key = `${atom} ${host}`;
     const form = rules.forms.get(key);
     rules.forms.set(key, { s: form === undefined ? 1 : correct ? form.s * 1.5 : Math.max(0.3, form.s * 0.6), last: now });
@@ -305,7 +319,7 @@ export const simulate = (
       const practice = pace !== undefined && pace.due > 0 && (practiceFirst(pace) || next === undefined);
       if (!practice && next === undefined && dueFacets(course, state, iso()).length < 3) continue;
       const request = next !== undefined && !practice ? ({ mode: "lesson", node: next } as const) : ({ mode: "review" } as const);
-      const p = plan(course, state, request, { now: iso(), today: iso().slice(0, 10), seed: seed * 1000 + day * hours.length + slot, pace: pace?.band, gates: options.gates, atoms: course.builds === true ? replayAtoms(course, log) : undefined, ...(options.exclude === undefined ? {} : { exclude: options.exclude }) });
+      const p = plan(course, state, request, { now: iso(), today: iso().slice(0, 10), seed: seed * 1000 + day * hours.length + slot, pace: pace?.band, gates: options.gates, atoms: remembersRules(course) ? replayAtoms(course, log) : undefined, ...(options.exclude === undefined ? {} : { exclude: options.exclude }) });
       if (p.exercises.length === 0) continue;
       sessions++;
       if (request.mode === "lesson") lessons++;

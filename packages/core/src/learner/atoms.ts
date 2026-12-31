@@ -85,6 +85,24 @@ export const atomEstablished = (memory: AtomMemory | undefined): boolean => {
 export const atomKnown = (memory: AtomMemory | undefined, now: string): boolean =>
   atomEstablished(memory) && memory?.card !== undefined && recallOf(memory.card, now) >= DESIRED_RETENTION;
 
+/** Whether a pair more would establish a phrase's rule, or would tell most of one not shown yet: with a noun that does not show its own. */
+export const phraseWorth = (memory: AtomMemory | undefined, pair: PhrasePair): number => {
+  const took = memory?.phrase?.took;
+  if (memory?.phrase === undefined || took === undefined || Object.keys(took).length === 0) return pair.noun === "hides" || pair.noun === "misleads" ? 1 : 0;
+  const key = pairKey(pair);
+  const more = { ...memory, shown: { ...memory.shown, [key]: "" }, phrase: { ...memory.phrase, took: { ...took, [key]: { ...(pair.value !== undefined && { value: pair.value }), ...(pair.noun !== undefined && { noun: pair.noun }) } } } };
+  return atomEstablished(more) ? 1 : 0;
+};
+
+/** The rules of phrases a course teaches, each with what establishes it. */
+export const phraseRules = (course: CourseView): ReadonlyMap<string, PhraseNeeds> => atomIndex(course).phrases;
+
+/**
+ * Whether a session's plan reads the rules' memories (`plan`'s `atoms`): the course has words to build, or sentences composed by
+ * its rules that show a phrase's. The caller replays the log for them only then.
+ */
+export const remembersRules = (course: CourseView): boolean => course.builds === true || (phraseRules(course).size > 0 && course.units.some((u) => (u.composed ?? []).length > 0));
+
 interface AtomIndex {
   /** The atoms each sentence writes, by its id (a lesson's, a gate's, a composed one's; a word's to build), on which word. */
   readonly bySentence: ReadonlyMap<string, readonly BundleAtom[]>;

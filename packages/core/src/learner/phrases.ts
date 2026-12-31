@@ -12,7 +12,7 @@
  * - Of a value the noun has of its own (its gender), the answer's other words are read first: one of them right, the
  *   others are agreement's misses; all of them on one other value, it is the noun's miss. One word alone may be either.
  */
-import type { BundleLexeme, BundlePhrase, LexemeId, PhraseCredit } from "@nabu/schema";
+import type { BundleComposed, BundleLexeme, BundlePhrase, LexemeId, PhraseCredit } from "@nabu/schema";
 import { lexemesById, type CourseView } from "../lesson/course.ts";
 import { isCorrect, type Exercise, type Outcome } from "../lesson/exercise.ts";
 import { baseIdOf } from "../lesson/lexemes.ts";
@@ -66,6 +66,16 @@ const valueOf = (p: BundlePhrase): string | undefined => (p.atom.endsWith("|as")
 
 /** The pairs of words each sentence of the course shows a rule of a phrase on, by its id. */
 export const phrasePairs = (course: CourseView): ReadonlyMap<string, readonly PhrasePair[]> => indexOf(course).pairs;
+
+/** The pairs a sentence said again of somebody else asks: those a word its change makes shows by its form (its other words are shown). */
+export const pairsAsked = (course: CourseView, composed: BundleComposed): readonly PhrasePair[] => {
+  const form = composed.forms[course.orthography];
+  if (form?.phrases === undefined) return [];
+  const changed = new Set(form.changed);
+  const pairs = indexOf(course).pairs.get(composed.id) ?? [];
+  // A use whose words name no lexeme has no pair, and the two lists run apart: rare enough to ask nothing of it.
+  return pairs.length === form.phrases.length ? pairs.filter((_, i) => form.phrases?.[i]?.feature !== undefined && changed.has(form.phrases[i].shows)) : [];
+};
 
 type Said = "right" | "wrong" | undefined;
 

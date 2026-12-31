@@ -92,8 +92,8 @@ export interface PlanOptions {
   readonly gates?: boolean | undefined;
   /**
    * What the learner has shown of each rule's atoms (`replayAtoms`, ADR 0172 §2): with it, a lesson or review of a
-   * course that has words to build (§4, `builds`) may ask one. The learner state holds no atoms, so a caller that
-   * gives none plans none.
+   * course that has words to build (§4, `builds`), or sentences composed that show a phrase's rule, may ask one. The
+   * learner state holds no atoms, so a caller that gives none plans none (`remembersRules` says where they are read).
    */
   readonly atoms?: AtomMemories | undefined;
 }

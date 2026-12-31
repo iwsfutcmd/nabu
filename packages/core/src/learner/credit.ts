@@ -395,7 +395,7 @@ export const practised = (course: CourseView, skill: string): boolean => skill !
  * The outcome of an answer exactly right: what the card's answer is, and, for a typed answer, every
  * unit of its canonical text matched (as the grade lines up an answer typed as shown).
  */
-const rightOutcome = (ex: Exercise, profiles: ReadonlyMap<string, CompiledProfile>): Outcome => {
+export const rightOutcome = (ex: Exercise, profiles: ReadonlyMap<string, CompiledProfile>): Outcome => {
   if (ex.template !== "translate-type.l1-l2" && ex.template !== "listen-type" && ex.template !== "compose-gloss" && ex.template !== "gate-produce") return { verdict: "CORRECT", notes: [] };
   const profile = profiles.get(ex.orthography);
   // Tests hand in cards of their own making, some with no canonical answer.
