@@ -41,6 +41,8 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is pac
   tenký (-ký comparative, main), žiak (k → c plural, both), október (stroj, main), priniesť (niesť's root, main),
   telefonovať (-uj-, main); on closed-first žiť, povedať, prečítať, ľahký, angličan, prísť, pomôcť, cestovať, mráz
   (shortening). prečítať has `passive-ny`. Their gates: extra5.txt, extra6.txt. REVIEW.
+  Soft consonants before e and i (`llm:claude@sk-second-words-v1`, edited in the units): closed-first chodiť (vidieť, ď),
+  chutiť (svietiť, ť), v posteli (učiteľ, ľ). REVIEW.
 - Gate pools (#87): `llm:claude@sk-gates-v1`, written by `nabu gates build` from the library's specs
   (`nabu/notes/sk/gates/`: README, gen.py, closed.py, words.py, dump.py, sk.txt, extra*.txt). Rebuild with `nabu gates
   unwrite ... --author llm:claude@sk-gates-v1` and then build again. The specs are the source, not the gate YAML.

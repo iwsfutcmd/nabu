@@ -26,6 +26,7 @@ nodes:
   - lexeme:cibuľa
   - lexeme:lacný
   - lexeme:drahý
+  - lexeme:chutiť
 - id: sk.cv06.price
   kind: lesson
   introduces:
@@ -198,6 +199,30 @@ sentences:
     en: The potatoes are expensive.
   provenance:
     author: llm:claude@sk-closed-first-v1
+    status: draft
+- id: s.cv06.153
+  node: sk.cv06.vegetables
+  forms:
+    sk-Latn/standard:
+      text: Jablko chutí dobre.
+      tokens: [{surface: Jablko, lexemes: [{lexeme: jablko, base: true}, {lexeme: nom.sg}]}, {surface: chutí, lexemes: [{lexeme: chutiť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: dobre, lexeme: dobre}]
+      reverse: (Jablko chutí dobre|Jablko dobre chutí)
+  translations:
+    en: The apple tastes good.
+  provenance:
+    author: llm:claude@sk-second-words-v1
+    status: draft
+- id: s.cv06.154
+  node: sk.cv06.vegetables
+  forms:
+    sk-Latn/standard:
+      text: Hrušky chutia dobre.
+      tokens: [{surface: Hrušky, lexemes: [{lexeme: hruška, base: true}, {lexeme: nom.pl}]}, {surface: chutia, lexemes: [{lexeme: chutiť, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: dobre, lexeme: dobre}]
+      reverse: (Hrušky chutia dobre|Hrušky dobre chutia)
+  translations:
+    en: The pears taste good.
+  provenance:
+    author: llm:claude@sk-second-words-v1
     status: draft
 - id: s.cv06.13
   node: sk.cv06.price
