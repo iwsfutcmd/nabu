@@ -112,9 +112,9 @@ type WordStatus = "right" | "spelling" | "form" | "scope" | "absent" | "wrong";
  * learner), so a word none of whose units has one is a word that answer does not have: absent where
  * it is an optional part that answer leaves out (`omitted`, the grade's), else wrong.
  */
-const wordStatuses = (canonical: TaggedText, alignment: readonly AlignOp[], profile: CompiledProfile, omitted: readonly string[] = []): readonly WordOutcome[] => lineUp(canonical, alignment, profile, omitted).words;
+export const wordStatuses = (canonical: TaggedText, alignment: readonly AlignOp[], profile: CompiledProfile, omitted: readonly string[] = []): readonly WordOutcome[] => lineUp(canonical, alignment, profile, omitted).words;
 
-interface WordOutcome {
+export interface WordOutcome {
   readonly token: Token;
   readonly index: number;
   readonly status: WordStatus;
@@ -123,12 +123,15 @@ interface WordOutcome {
   readonly partly?: true;
 }
 
+/** A unit as words are compared by it: folded, without the marks a course's vocalization adds. */
+export const unitKey = (profile: CompiledProfile) => (unit: string): string => {
+  const folded = profile.fold(unit);
+  return profile.marks?.strip(folded) ?? folded;
+};
+
 /** `wordStatuses`, with the units of the accepted answer (as `key` folds them) that are no word's of the canonical one. */
 const lineUp = (canonical: TaggedText, alignment: readonly AlignOp[], profile: CompiledProfile, omitted: readonly string[]): { readonly words: readonly WordOutcome[]; readonly others: readonly string[] } => {
-  const key = (unit: string): string => {
-    const folded = profile.fold(unit);
-    return profile.marks?.strip(folded) ?? folded;
-  };
+  const key = unitKey(profile);
   const optional = new Set(omitted.map(key));
   const byUnit = new Map<string, AlignOp[]>();
   for (const op of alignment) {

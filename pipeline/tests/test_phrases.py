@@ -58,3 +58,28 @@ def test_spanish_rules_are_counted_by_track(core_cli: CoreCli) -> None:
             # What a gate shows is new: no lesson or story of its track writes the pair.
             assert not {u.pair for u in c.fresh} & (set(c.lessons) | set(c.stories))
     assert counted.atoms["phrase:nsubj|Person"]["main"].lack() == "ok"
+
+
+def test_each_sentence_says_where_it_uses_a_rule(core_cli: CoreCli) -> None:
+    _diags, compiled = compiled_course(core_cli, "es")
+    assert compiled is not None
+    orth = compiled.orthographies[0]
+    lessons = {s.id: s.forms[orth] for u in compiled.units for s in u.sentences}
+    form = lessons["s.u04.10"]  # Me gustan los frijoles negros.
+    said = {
+        (p.atom, form.text.tokens[p.shows].surface, form.text.tokens[p.decides].surface): p
+        for p in form.phrases or []
+    }
+    gender = said[("phrase:amod|Gender", "negros", "frijoles")]
+    assert (gender.feature, gender.value, gender.noun) == ("Gender", "Masc", "hides")
+    assert said[("phrase:nsubj|Number", "gustan", "frijoles")].value == "Plur"
+    # A composed sentence's are read off its own words: the values its new word asks for.
+    moved = [
+        (p.value, q.value)
+        for u in compiled.units
+        for c in u.composed or []
+        for p in lessons[c.from_].phrases or []
+        for q in c.forms[orth].phrases or []
+        if (p.atom, p.shows, p.decides) == (q.atom, q.shows, q.decides) and p.value != q.value
+    ]
+    assert {("1", "3"), ("Masc", "Fem"), ("Fem", "Masc"), ("Sing", "Plur")} <= set(moved)

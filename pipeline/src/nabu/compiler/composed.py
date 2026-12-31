@@ -407,6 +407,10 @@ def compose_into(
         parts += [u for u in dict.fromkeys(str(u) for u in s.uses or []) if u not in parts]
         short = lexeme.removeprefix(LEXEME) + ("" if plain_id[key[:4]] == key else chosen)
         placed[f"{item}.c{first.n}-{short}"] = order[key]
+        for orth in orthographies:
+            compiled.composed_words[(f"{item}.c{first.n}-{short}", orth)] = {
+                t.n: t.lexemes for t in forms[orth].changed
+            }
         pending.append(
             (
                 ui,

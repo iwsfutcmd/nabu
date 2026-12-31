@@ -114,6 +114,21 @@
         }
       }
     },
+    "PhraseCredit": {
+      "title": "PhraseCredit",
+      "description": "What a typed answer says of one use of a phrase's rule (ADR 0172, amendment of 2026-12-30), the two words named by their lexemes, so that a later bundle reads it too.",
+      "type": "object",
+      "required": ["atom", "shows", "decides", "says"],
+      "additionalProperties": false,
+      "properties": {
+        "atom": { "description": "The rule: phrase:amod|Gender, phrase:nsubj|at.", "type": "string", "pattern": "^phrase:" },
+        "shows": { "description": "The lexeme of the word that shows it.", "$ref": "common.schema.json#/$defs/LexemeId" },
+        "decides": { "description": "The lexeme of the word that decides it.", "$ref": "common.schema.json#/$defs/LexemeId" },
+        "value": { "type": "string" },
+        "noun": { "description": "What the deciding noun's form shows of a value it has of its own (a bundle's `BundlePhrase`).", "enum": ["shows", "misleads", "hides"] },
+        "says": { "description": "right: the word takes the value, or stands on the side, the other decides. missed: another value, or the other side, though the answer shows the value is known (la mano blanco). noun: all that agrees with the noun agrees on another value (el mano blanco), a miss of the noun's own. either: one word alone with another value of the noun's own (mano blanco), which what the learner showed of the noun before tells apart.", "enum": ["right", "missed", "noun", "either"] }
+      }
+    },
     "PartCredit": {
       "title": "PartCredit",
       "description": "What one answer says of one part (ADR 0146: credit is per part, and only where the card made the learner supply it): right, wrong, or given (handed over, so no evidence).",
@@ -433,6 +448,12 @@
               "type": "array",
               "uniqueItems": true,
               "items": { "type": "string", "minLength": 1 }
+            },
+            "phrases": {
+              "description": "What the answer says of each rule of a phrase its sentence uses (ADR 0172, amendment of 2026-12-30): an adjective's agreement with its noun, a subject's side of its verb. Only of a sentence typed, and only where the words say something of it.",
+              "type": "array",
+              "minItems": 1,
+              "items": { "$ref": "#/$defs/PhraseCredit" }
             },
             "parts": {
               "type": "array",

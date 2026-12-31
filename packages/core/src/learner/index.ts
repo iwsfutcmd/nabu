@@ -59,4 +59,5 @@ export { closedPhaseUnits, closedProgress, hasClosedClasses, type ClosedGroup, t
 export { gateCards, gateIndex, gateNeeds, hintFor, knownPart, learnedOf, nearestGates, openGates, readyOf, standingOf, suspendedParts, type GateIndex, type GateOptions, type NearGate, type OpenGate, type Standing } from "./gate.ts";
 export { GATE } from "./gate-settings.ts";
 export { sentencesToUse, wordsToBuild, wordsToTell } from "./builds.ts";
-export { atomEstablished, atomKnown, ESTABLISHING_HOSTS, replayAtoms, type AtomMemories, type AtomMemory } from "./atoms.ts";
+export { atomEstablished, atomKnown, ESTABLISHING_HOSTS, nounPart, pairKey, replayAtoms, type AtomMemories, type AtomMemory, type PhraseNeeds, type PhraseShown } from "./atoms.ts";
+export { phraseCredits, phrasePairs, type PhrasePair } from "./phrases.ts";

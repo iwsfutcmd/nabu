@@ -12,6 +12,7 @@ import type { Exercise, Outcome } from "../lesson/exercise.ts";
 import type { LessonEvent } from "../lesson/player.ts";
 import { TEMPLATES } from "../lesson/templates.ts";
 import { creditOf, gateAlsoOf, gateMissOf, gateWrites, practised, readingOf, TYPED_SENTENCE } from "./credit.ts";
+import { phraseCredits } from "./phrases.ts";
 
 export { practised };
 
@@ -154,6 +155,7 @@ export const learnerEventOf = (
       return { ...base, type: "exercise_presented", exercise: exerciseRefOf(e.ex), ...(extra.prediction === undefined ? {} : { prediction: extra.prediction }), displayed: displayedBefore(course, e.ex, e.beside) };
     case "answer_submitted": {
       const response = e.response;
+      const phrases = phraseCredits(e.ex, e.graded, course);
       return {
         ...base,
         type: "answer_submitted",
@@ -175,6 +177,7 @@ export const learnerEventOf = (
           ...(e.graded.correspondences !== undefined && e.graded.correspondences.length > 0 ? { correspondences: [...e.graded.correspondences] } : {}),
           parts: creditOf(e.ex, e.graded, course.profiles, lexemesById(course), spelledIn(course, e.ex)).filter((c) => practised(course, c.skill)),
           ...gateOutcome(e.ex, e.graded, course),
+          ...(phrases.length > 0 && { phrases: [...phrases] }),
         },
         ...(extra.prediction === undefined ? {} : { prediction: extra.prediction }),
         // What the answer adds to what the card showed: its solution, what the answered card reveals.

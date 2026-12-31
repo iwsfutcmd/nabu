@@ -18,7 +18,7 @@
  * - An atom only named otherwise now (`renamed`: a gate's target is one) is read by its new name first.
  * - What a part says of its lexeme after a bar (a stem, a class) moves only with a lexeme that has one successor.
  */
-import type { ExerciseRef, LearnerEvent, Moved, PartCredit, PartId } from "@nabu/schema";
+import type { ExerciseRef, LearnerEvent, LexemeId, Moved, PartCredit, PartId } from "@nabu/schema";
 import type { CourseView } from "../lesson/course.ts";
 import { replay, type LearnerState } from "./state.ts";
 
@@ -91,6 +91,7 @@ const asNamedNow = (events: readonly LearnerEvent[], names: Readonly<Record<stri
           outcome: {
             ...e.outcome,
             parts: e.outcome.parts.map((c) => ({ ...c, part: to(c.part) })),
+            ...(e.outcome.phrases !== undefined && { phrases: e.outcome.phrases.map((p) => ({ ...p, shows: to(p.shows), decides: to(p.decides) })) }),
             ...(gate !== undefined && {
               gate: {
                 ...gate,
@@ -146,11 +147,13 @@ const asMoved = (events: readonly LearnerEvent[], course: CourseView, table: Non
         return { ...e, exercise: refOf(e.exercise) };
       case "answer_submitted": {
         const to = inItem(itemOf(e.exercise));
-        const { gate } = e.outcome;
+        const { gate, phrases } = e.outcome;
+        // A word of a pair is one lexeme: the one that stands in its place there.
+        const word = (id: LexemeId): LexemeId => (to(id)[0]) ?? id;
         return {
           ...e,
           exercise: refOf(e.exercise),
-          outcome: { ...e.outcome, parts: credits(e.outcome.parts, to), ...(gate !== undefined && { gate: { ...gate, others: unique(gate.others.flatMap(to)) } }) },
+          outcome: { ...e.outcome, parts: credits(e.outcome.parts, to), ...(phrases !== undefined && { phrases: phrases.map((p) => ({ ...p, shows: word(p.shows), decides: word(p.decides) })) }), ...(gate !== undefined && { gate: { ...gate, others: unique(gate.others.flatMap(to)) } }) },
         };
       }
       case "outcome_revised":
