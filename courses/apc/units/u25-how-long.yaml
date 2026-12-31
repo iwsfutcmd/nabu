@@ -1,5 +1,5 @@
 # Fixture course (apc), unit 25: how long, just, yet, ever (Kline, chapter 18). sar with -la- and a person's
-# ending for how long something has gone on (sarlo sa3a 3am yestanna; sarla zamen ma zaret teta), with the rest of the
+# ending for how long something has gone on (sarlo sa3a 3am yentor; sarla zamen ma zaret teta), with the rest of the
 # endings (-lo, -la, -lna, -lik, -lkon, -lon); ba3d with an ending and a participle for what has just happened
 # (ba3dni wasel), and with ma and the past for what has not happened yet (ba3dni ma akalt); shi marra (ever), wala
 # marra (never) and sar with a participle (saro ray7in marrten); 2abelma and ba3dma (before, after). Drafted by an LLM
@@ -21,13 +21,13 @@ sentences:
   node: apc.long.since
   forms:
     apc-Arab/standard:
-      text: صارله ساعة عم يستنى.
-      tokens: [{surface: صارله, lexemes: [{lexeme: sar, surface: صار, base: true}, {lexeme: perf-3ms}, {lexeme: la-3ms, surface: له}]}, {surface: ساعة, lexemes: [{lexeme: sa3a, base: true}, {lexeme: sg}]}, {surface: عم, lexeme: 3am}, {surface: يستنى, lexemes: [{lexeme: sub}, {lexeme: impf-3}, {lexeme: stanna, base: true}, {lexeme: ms.verb}]}]
-      reverse: صارله ساعة عم يستنى
+      text: صارله ساعة عم ينطر.
+      tokens: [{surface: صارله, lexemes: [{lexeme: sar, surface: صار, base: true}, {lexeme: perf-3ms}, {lexeme: la-3ms, surface: له}]}, {surface: ساعة, lexemes: [{lexeme: sa3a, base: true}, {lexeme: sg}]}, {surface: عم, lexeme: 3am}, {surface: ينطر, lexemes: [{lexeme: sub}, {lexeme: impf-3}, {lexeme: natar, base: true}, {lexeme: ms.verb}]}]
+      reverse: صارله ساعة عم ينطر
     apc-Latn/arabizi:
-      text: sarlo sa3a 3am yestanna.
-      tokens: [{surface: sarlo, lexemes: [{lexeme: sar, surface: sar, base: true}, {lexeme: perf-3ms}, {lexeme: la-3ms, surface: lo}]}, {surface: sa3a, lexemes: [{lexeme: sa3a, base: true}, {lexeme: sg}]}, {surface: 3am, lexeme: 3am}, {surface: yestanna, lexemes: [{lexeme: sub}, {lexeme: impf-3}, {lexeme: stanna, base: true}, {lexeme: ms.verb}]}]
-      reverse: sarlo sa3a 3am yestanna
+      text: sarlo sa3a 3am yentor.
+      tokens: [{surface: sarlo, lexemes: [{lexeme: sar, surface: sar, base: true}, {lexeme: perf-3ms}, {lexeme: la-3ms, surface: lo}]}, {surface: sa3a, lexemes: [{lexeme: sa3a, base: true}, {lexeme: sg}]}, {surface: 3am, lexeme: 3am}, {surface: yentor, lexemes: [{lexeme: sub}, {lexeme: impf-3}, {lexeme: natar, base: true}, {lexeme: ms.verb}]}]
+      reverse: sarlo sa3a 3am yentor
   translations:
     en: He('s| has) been waiting (for|) an hour.
 - id: s.long.2
@@ -176,13 +176,13 @@ sentences:
   - {persons: {addressee: m}}
   forms:
     apc-Arab/standard:
-      text: قدّيش صارلك عم تستنى؟
-      tokens: [{surface: قدّيش, lexeme: 2addesh}, {surface: صارلك, lexemes: [{lexeme: sar, surface: صار, base: true}, {lexeme: perf-3ms}, {lexeme: la-2ms, surface: لك}], vocalized: صارْلَك}, {surface: عم, lexeme: 3am}, {surface: تستنى, lexemes: [{lexeme: sub}, {lexeme: impf-2}, {lexeme: stanna, base: true}, {lexeme: ms.verb}]}]
-      reverse: قدّيش صارلك عم تستنى
+      text: قدّيش صارلك عم تنطر؟
+      tokens: [{surface: قدّيش, lexeme: 2addesh}, {surface: صارلك, lexemes: [{lexeme: sar, surface: صار, base: true}, {lexeme: perf-3ms}, {lexeme: la-2ms, surface: لك}], vocalized: صارْلَك}, {surface: عم, lexeme: 3am}, {surface: تنطر, lexemes: [{lexeme: sub}, {lexeme: impf-2}, {lexeme: natar, base: true}, {lexeme: ms.verb}]}]
+      reverse: قدّيش صارلك عم تنطر
     apc-Latn/arabizi:
-      text: 2addesh sarlak 3am testanna?
-      tokens: [{surface: 2addesh, lexeme: 2addesh}, {surface: sarlak, lexemes: [{lexeme: sar, surface: sar, base: true}, {lexeme: perf-3ms}, {lexeme: la-2ms, surface: lak}]}, {surface: 3am, lexeme: 3am}, {surface: testanna, lexemes: [{lexeme: sub}, {lexeme: impf-2}, {lexeme: stanna, base: true}, {lexeme: ms.verb}]}]
-      reverse: 2addesh sarlak 3am testanna
+      text: 2addesh sarlak 3am tentor?
+      tokens: [{surface: 2addesh, lexeme: 2addesh}, {surface: sarlak, lexemes: [{lexeme: sar, surface: sar, base: true}, {lexeme: perf-3ms}, {lexeme: la-2ms, surface: lak}]}, {surface: 3am, lexeme: 3am}, {surface: tentor, lexemes: [{lexeme: sub}, {lexeme: impf-2}, {lexeme: natar, base: true}, {lexeme: ms.verb}]}]
+      reverse: 2addesh sarlak 3am tentor
   translations:
     en: How long have you been waiting?
 - id: s.long.11
@@ -760,13 +760,13 @@ stories:
       speaker: sami
       forms:
         apc-Arab/standard:
-          text: مايا! صارْلي ساعَة عَم اِسْتَنّى!
+          text: مايا! صارْلي ساعَة عَم اِنْطُر!
           tokens: [{surface: مايا, lexeme: maya}, {surface: صارْلي, lexemes: [{lexeme: sar, surface: صارْ, base: true}, {lexeme: perf-3ms}, {lexeme: la-1sg, surface: لي}]},
-            {surface: ساعَة, lexemes: [{lexeme: sa3a, base: true}, {lexeme: sg}]}, {surface: عَم, lexeme: 3am}, {surface: اِسْتَنّى, lexemes: [{lexeme: sub}, {lexeme: impf-1sg}, {lexeme: stanna, base: true}]}]
+            {surface: ساعَة, lexemes: [{lexeme: sa3a, base: true}, {lexeme: sg}]}, {surface: عَم, lexeme: 3am}, {surface: اِنْطُر, lexemes: [{lexeme: sub}, {lexeme: impf-1sg}, {lexeme: natar, base: true}]}]
         apc-Latn/arabizi:
-          text: Maya! sarli sa3a 3am estanna!
+          text: Maya! sarli sa3a 3am entor!
           tokens: [{surface: Maya, lexeme: maya}, {surface: sarli, lexemes: [{lexeme: sar, surface: sar, base: true}, {lexeme: perf-3ms}, {lexeme: la-1sg, surface: li}]},
-            {surface: sa3a, lexemes: [{lexeme: sa3a, base: true}, {lexeme: sg}]}, {surface: 3am, lexeme: 3am}, {surface: estanna, lexemes: [{lexeme: sub}, {lexeme: impf-1sg}, {lexeme: stanna, base: true}]}]
+            {surface: sa3a, lexemes: [{lexeme: sa3a, base: true}, {lexeme: sg}]}, {surface: 3am, lexeme: 3am}, {surface: entor, lexemes: [{lexeme: sub}, {lexeme: impf-1sg}, {lexeme: natar, base: true}]}]
       translations:
         en: Maya! I've been waiting for an hour!
   - line:
@@ -846,12 +846,12 @@ stories:
       - lexeme:da2i2a
       forms:
         apc-Arab/standard:
-          text: صارْلَك ساعَة عَم تِسْتَنّى؟ يا حَرام!
-          tokens: [{surface: صارْلَك, lexemes: [{lexeme: sar, surface: صارْ, base: true}, {lexeme: perf-3ms}, {lexeme: la-2ms, surface: لَك}]}, {surface: ساعَة, lexemes: [{lexeme: sa3a, base: true}, {lexeme: sg}]}, {surface: عَم, lexeme: 3am}, {surface: تِسْتَنّى, lexemes: [{lexeme: sub}, {lexeme: impf-2}, {lexeme: stanna, base: true}, {lexeme: ms.verb}]}, {surface: يا,
+          text: صارْلَك ساعَة عَم تِنْطُر؟ يا حَرام!
+          tokens: [{surface: صارْلَك, lexemes: [{lexeme: sar, surface: صارْ, base: true}, {lexeme: perf-3ms}, {lexeme: la-2ms, surface: لَك}]}, {surface: ساعَة, lexemes: [{lexeme: sa3a, base: true}, {lexeme: sg}]}, {surface: عَم, lexeme: 3am}, {surface: تِنْطُر, lexemes: [{lexeme: sub}, {lexeme: impf-2}, {lexeme: natar, base: true}, {lexeme: ms.verb}]}, {surface: يا,
               lexeme: ya-7aram}, {surface: حَرام, lexeme: ya-7aram}]
         apc-Latn/arabizi:
-          text: sarlak sa3a 3am testanna? ya 7aram!
-          tokens: [{surface: sarlak, lexemes: [{lexeme: sar, surface: sar, base: true}, {lexeme: perf-3ms}, {lexeme: la-2ms, surface: lak}]}, {surface: sa3a, lexemes: [{lexeme: sa3a, base: true}, {lexeme: sg}]}, {surface: 3am, lexeme: 3am}, {surface: testanna, lexemes: [{lexeme: sub}, {lexeme: impf-2}, {lexeme: stanna, base: true}, {lexeme: ms.verb}]}, {surface: ya,
+          text: sarlak sa3a 3am tentor? ya 7aram!
+          tokens: [{surface: sarlak, lexemes: [{lexeme: sar, surface: sar, base: true}, {lexeme: perf-3ms}, {lexeme: la-2ms, surface: lak}]}, {surface: sa3a, lexemes: [{lexeme: sa3a, base: true}, {lexeme: sg}]}, {surface: 3am, lexeme: 3am}, {surface: tentor, lexemes: [{lexeme: sub}, {lexeme: impf-2}, {lexeme: natar, base: true}, {lexeme: ms.verb}]}, {surface: ya,
               lexeme: ya-7aram}, {surface: 7aram, lexeme: ya-7aram}]
       translations:
         en: You've been waiting for an hour? You poor thing!

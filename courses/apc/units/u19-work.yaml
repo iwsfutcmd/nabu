@@ -794,21 +794,18 @@ sentences:
       addressee: m
   forms:
     apc-Arab/standard:
-      text: دقتلك هي وعم تستنى الباص.
+      text: دقتلك هي وعم تنطر الباص.
       tokens: [{surface: دقتلك, lexemes: [{lexeme: de22, surface: دق, base: true, n: 1}, {lexeme: perf-3fs, surface: ت}, {lexeme: la-2ms, surface: لك}], vocalized: دَقِّتْلَك}, {surface: هي, lexeme: hiyye, n: 4, head: 1, rel: nsubj}, {
-          surface: وعم, lexemes: [{lexeme: w, surface: و}, {lexeme: 3am, surface: عم, base: true}], vocalized: وعَم}, {surface: تستنى, lexemes: [{lexeme: sub}, {lexeme: impf-3fs}, {lexeme: stanna, base: true}]},
+          surface: وعم, lexemes: [{lexeme: w, surface: و, n: 5, head: 7, rel: cc}, {lexeme: 3am, surface: عم, base: true}], vocalized: وعَم}, {surface: تنطر, lexemes: [{lexeme: sub}, {lexeme: impf-3fs}, {lexeme: natar, base: true, n: 7}]},
         {surface: الباص, lexemes: [{lexeme: el, surface: ال}, {lexeme: bus, surface: باص, base: true}, {lexeme: sg}]}]
       reverse: |-
-        دقتلك هي وعم تستنى الباص
-        دقتلك وعم تستنى الباص
+        دقتلك هي وعم تنطر الباص
     apc-Latn/arabizi:
-      text: da22etlak hiyye w 3am testanna el bus.
-      tokens: [{surface: da22etlak, lexemes: [{lexeme: de22, surface: da22e, base: true, n: 1}, {lexeme: perf-3fs, surface: t}, {lexeme: la-2ms, surface: lak}]}, {surface: hiyye, lexeme: hiyye, n: 4, head: 1, rel: nsubj}, {surface: w,
-          lexeme: w}, {surface: 3am, lexeme: 3am}, {surface: testanna, lexemes: [{lexeme: sub}, {lexeme: impf-3fs}, {lexeme: stanna, base: true}]}, {surface: el, lexeme: el}, {surface: bus, lexemes: [{
+      text: da22etlak hiyye w 3am tentor el bus.
+      tokens: [{surface: da22etlak, lexemes: [{lexeme: de22, surface: da22e, base: true, n: 1}, {lexeme: perf-3fs, surface: t}, {lexeme: la-2ms, surface: lak}]}, {surface: hiyye, lexeme: hiyye, n: 4, head: 1, rel: nsubj}, {surface: w, lexeme: w, n: 5, head: 7, rel: cc}, {surface: 3am, lexeme: 3am}, {surface: tentor, lexemes: [{lexeme: sub}, {lexeme: impf-3fs}, {lexeme: natar, base: true, n: 7}]}, {surface: el, lexeme: el}, {surface: bus, lexemes: [{
               lexeme: bus, base: true}, {lexeme: sg}]}]
       reverse: |-
-        da22etlak hiyye w 3am testanna el bus
-        da22etlak w 3am testanna el bus
+        da22etlak hiyye w 3am tentor el bus
   translations:
     en: She called you while she was waiting for the bus.
   provenance:
