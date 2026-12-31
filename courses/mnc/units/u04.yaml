@@ -863,12 +863,12 @@ sentences:
   forms:
     mnc-Mong/standard:
       text: ᠰᡳ ᠠᡳ ᡥᡡᠯᠠᠮᠪᡳ᠉
-      tokens: [{surface: ᠰᡳ, lexeme: si, readings: {mollendorff: si}}, {surface: ᠠᡳ, lexeme: ai, readings: {mollendorff: ai}}, {surface: ᡥᡡᠯᠠᠮᠪᡳ, lexemes: [{lexeme: hūlambi, surface: ᡥᡡᠯᠠ, base: true},
-            {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: hūlambi}}]
+      tokens: [{surface: ᠰᡳ, lexeme: si, readings: {mollendorff: si}}, {surface: ᠠᡳ, lexeme: ai, readings: {mollendorff: ai}, n: 2, head: 3, rel: obj}, {surface: ᡥᡡᠯᠠᠮᠪᡳ, lexemes: [{lexeme: hūlambi, surface: ᡥᡡᠯᠠ,
+              base: true, n: 3}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: hūlambi}}]
       reverse: ᠰᡳ ᠠᡳ ᡥᡡᠯᠠᠮᠪᡳ
     mnc-Latn/mollendorff:
       text: Si ai hūlambi?
-      tokens: [{surface: Si, lexeme: si}, {surface: ai, lexeme: ai}, {surface: hūlambi, lexemes: [{lexeme: hūlambi, surface: hūla, base: true}, {lexeme: impf, surface: mbi}]}]
+      tokens: [{surface: Si, lexeme: si}, {surface: ai, lexeme: ai, n: 2, head: 3, rel: obj}, {surface: hūlambi, lexemes: [{lexeme: hūlambi, surface: hūla, base: true, n: 3}, {lexeme: impf, surface: mbi}]}]
       reverse: Si ai hūlambi
   translations:
     en: What (are you reading|do you read|will you read)?

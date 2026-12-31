@@ -1244,7 +1244,8 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Pôjde i Lucka.
-      tokens: [{surface: Pôjde, lexemes: [{lexeme: ísť, base: true}, {lexeme: fut}, {lexeme: 3sg}]}, {surface: i, lexeme: i}, {surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}]
+      tokens: [{surface: Pôjde, lexemes: [{lexeme: ísť, base: true}, {lexeme: fut}, {lexeme: 3sg}]}, {surface: i, lexeme: i, n: 2, head: 3, rel: advmod}, {surface: Lucka, lexemes: [{lexeme: lucka, base: true,
+              n: 3}, {lexeme: nom.sg}]}]
       reverse: Pôjde i Lucka
   translations:
     en: Lucka will (go|come) too.
@@ -1257,8 +1258,8 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Ani Samko nechce spať.
-      tokens: [{surface: Ani, lexeme: ani}, {surface: Samko, lexemes: [{lexeme: samko, base: true}, {lexeme: nom.sg}]}, {surface: nechce, lexemes: [{lexeme: neg, surface: ne}, {lexeme: chcieť, surface: chc,
-              base: true}, {lexeme: pres, surface: e}, {lexeme: 3sg}]}, {surface: spať, lexemes: [{lexeme: spať, base: true}, {lexeme: inf}]}]
+      tokens: [{surface: Ani, lexeme: ani, n: 1, head: 2, rel: advmod}, {surface: Samko, lexemes: [{lexeme: samko, base: true, n: 2}, {lexeme: nom.sg}]}, {surface: nechce, lexemes: [{lexeme: neg, surface: ne},
+            {lexeme: chcieť, surface: chc, base: true}, {lexeme: pres, surface: e}, {lexeme: 3sg}]}, {surface: spať, lexemes: [{lexeme: spať, base: true}, {lexeme: inf}]}]
       reverse: Ani Samko nechce spať
   translations:
     en: Samko (doesn't|does not) want to sleep either.
@@ -1271,8 +1272,8 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Ani Rudo nechce spať.
-      tokens: [{surface: Ani, lexeme: ani}, {surface: Rudo, lexemes: [{lexeme: rudo, base: true}, {lexeme: nom.sg}]}, {surface: nechce, lexemes: [{lexeme: neg, surface: ne}, {lexeme: chcieť, surface: chc,
-              base: true}, {lexeme: pres, surface: e}, {lexeme: 3sg}]}, {surface: spať, lexemes: [{lexeme: spať, base: true}, {lexeme: inf}]}]
+      tokens: [{surface: Ani, lexeme: ani, n: 1, head: 2, rel: advmod}, {surface: Rudo, lexemes: [{lexeme: rudo, base: true, n: 2}, {lexeme: nom.sg}]}, {surface: nechce, lexemes: [{lexeme: neg, surface: ne},
+            {lexeme: chcieť, surface: chc, base: true}, {lexeme: pres, surface: e}, {lexeme: 3sg}]}, {surface: spať, lexemes: [{lexeme: spať, base: true}, {lexeme: inf}]}]
       reverse: Ani Rudo nechce spať
   translations:
     en: Rudo (doesn't|does not) want to sleep either.

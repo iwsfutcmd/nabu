@@ -910,3 +910,40 @@ def test_a_line_naming_its_unit_may_use_what_the_unit_introduces(tmp_path: Path)
     )
     assert _introduced(unit) == {"lexeme:a": "n1", "lexeme:b": "n1", "lexeme:c": "n2"}
     assert _node_order(unit) == ["n1", "n2", "n3"]
+
+
+def test_a_spec_word_may_state_its_head() -> None:
+    """#756: `word>3:rel` says what a word depends on, on the lexeme that brings it where an
+    orthography writes two of the spec's words as one."""
+    from nabu import gate_builder as gb
+
+    spec = gb.parse_words("wesel+perf-3fs hiyye w>4:cc ta3ban+fs .")
+    assert [w.depends for w in spec] == [None, None, (4, "cc"), None]
+
+    def bound(lexeme: str) -> bool:
+        return lexeme in ("fs", "perf-3fs")
+
+    # A bound lexeme with a piece of its own has a number, as the compiler counts.
+    weslet = [{"lexeme": "wesel", "base": True}, {"lexeme": "perf-3fs", "surface": "et"}]
+    apart: list[dict[str, object]] = [
+        {"surface": "weslet", "lexemes": weslet},
+        {"surface": "hiyye", "lexeme": "hiyye"},
+        {"surface": "w", "lexeme": "w"},
+        {"surface": "ta3bane", "lexemes": [{"lexeme": "ta3ban", "base": True}, {"lexeme": "fs"}]},
+    ]
+    gb.state_heads(spec, spec, apart, bound)
+    assert apart[2] == {"surface": "w", "lexeme": "w", "n": 4, "head": 5, "rel": "cc"}
+    assert apart[3]["lexemes"] == [{"lexeme": "ta3ban", "base": True, "n": 5}, {"lexeme": "fs"}]
+    joined: list[dict[str, object]] = [
+        {"surface": "وتعبانة", "lexemes": [{"lexeme": "w"}, {"lexeme": "ta3ban", "base": True}]},
+    ]
+    spec[2].depends = (2, "cc")
+    one = gb.Word([*spec[2].lexemes, *spec[3].lexemes], parts=spec[2:])
+    gb.state_heads(spec[2:], [one], joined, bound)
+    assert joined[0]["lexemes"] == [
+        {"lexeme": "w", "n": 1, "head": 2, "rel": "cc"},
+        {"lexeme": "ta3ban", "base": True, "n": 2},
+    ]
+    for wrong in ("w>5:cc ta3ban+fs", "w>1:cc ta3ban+fs", "w>cc ta3ban+fs"):
+        with pytest.raises(gb.SpecError):
+            gb.parse_words(wrong)

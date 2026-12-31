@@ -1470,8 +1470,8 @@ sentences:
   forms:
     fa-Arab/standard:
       text: ایشان رضا هستند.
-      tokens: [{surface: ایشان, lexeme: ishan.formal, readings: {persian-transcription: išān}}, {surface: رضا, lexeme: reza, readings: {persian-transcription: rezā}}, {surface: هستند, lexemes: [{lexeme: budan,
-              surface: هست, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: hástand}}]
+      tokens: [{surface: ایشان, lexeme: ishan.formal, readings: {persian-transcription: išān}}, {surface: رضا, lexeme: reza, readings: {persian-transcription: rezā}, n: 2, head: 3, rel: xcomp}, {surface: هستند,
+          lexemes: [{lexeme: budan, surface: هست, base: true, n: 3}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: hástand}}]
       reverse: |-
         ایشان رضا هستند
         رضا هستند
@@ -1486,8 +1486,8 @@ sentences:
   forms:
     fa-Arab/standard:
       text: ایشان علی نیستند.
-      tokens: [{surface: ایشان, lexeme: ishan.formal, readings: {persian-transcription: išān}}, {surface: علی, lexeme: ali, readings: {persian-transcription: ʿali}}, {surface: نیستند, lexemes: [{lexeme: neg},
-            {lexeme: budan, surface: نیست, base: true}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: nístand}}]
+      tokens: [{surface: ایشان, lexeme: ishan.formal, readings: {persian-transcription: išān}}, {surface: علی, lexeme: ali, readings: {persian-transcription: ʿali}, n: 2, head: 3, rel: xcomp}, {surface: نیستند,
+          lexemes: [{lexeme: neg}, {lexeme: budan, surface: نیست, base: true, n: 3}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: nístand}}]
       reverse: |-
         ایشان علی نیستند
         علی نیستند

@@ -611,13 +611,33 @@ sentences:
   forms:
     sk-Latn/standard:
       text: Vy ste pani Tóthová?
-      tokens: [{surface: Vy, lexemes: [{lexeme: vy.formal, base: true}, {lexeme: nom}]}, {surface: ste, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 2pl}]}, {surface: pani, lexemes: [{
-              lexeme: pani, base: true}, {lexeme: nom.sg}]}, {surface: Tóthová, lexemes: [{lexeme: tóthová, base: true}, {lexeme: nom.sg}]}]
+      tokens: [{surface: Vy, lexemes: [{lexeme: vy.formal, base: true}, {lexeme: nom}]}, {surface: ste, lexemes: [{lexeme: byť, base: true, n: 2}, {lexeme: pres}, {lexeme: 2pl}]}, {surface: pani, lexemes: [
+            {lexeme: pani, base: true, n: 3, head: 2, rel: xcomp}, {lexeme: nom.sg}]}, {surface: Tóthová, lexemes: [{lexeme: tóthová, base: true}, {lexeme: nom.sg}]}]
       reverse: |-
         Vy ste pani Tóthová
         ste pani Tóthová
   translations:
     en: Are you (Mrs|Ms) Tóthová?
+  provenance:
+    author: llm:claude@sk-gates-phrases-v1
+    status: draft
+- id: s.u04.55
+  node: sk.u04.pocet
+  gate: true
+  tags:
+  - persons:
+      addressee: m
+      address: polite
+  forms:
+    sk-Latn/standard:
+      text: Vy ste učiteľ?
+      tokens: [{surface: Vy, lexemes: [{lexeme: vy.formal, base: true}, {lexeme: nom}]}, {surface: ste, lexemes: [{lexeme: byť, base: true, n: 2}, {lexeme: pres}, {lexeme: 2pl}]}, {surface: učiteľ, lexemes: [
+            {lexeme: učiteľ, base: true, n: 3, head: 2, rel: xcomp}, {lexeme: nom.sg}]}]
+      reverse: |-
+        Vy ste učiteľ
+        ste učiteľ
+  translations:
+    en: Are you a teacher?
   provenance:
     author: llm:claude@sk-gates-phrases-v1
     status: draft

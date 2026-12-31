@@ -897,3 +897,21 @@ sentences:
   translations:
     en: Sit here!
   provenance: {author: 'llm:claude@mnc-gates-v1', status: draft}
+- id: s.cf07.53
+  node: mnc.cf07.may
+  gate: true
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    mnc-Mong/standard:
+      text: ᠰᡳ ᠠᡳ ᠠᡵᠠᠮᠪᡳ᠉
+      tokens: [{surface: ᠰᡳ, lexeme: si, readings: {mollendorff: si}}, {surface: ᠠᡳ, lexeme: ai, readings: {mollendorff: ai}, n: 2, head: 3, rel: obj}, {surface: ᠠᡵᠠᠮᠪᡳ, lexemes: [{lexeme: arambi, surface: ᠠᡵᠠ,
+              base: true, n: 3}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: arambi}}]
+      reverse: ᠰᡳ ᠠᡳ ᠠᡵᠠᠮᠪᡳ
+    mnc-Latn/mollendorff:
+      text: Si ai arambi?
+      tokens: [{surface: Si, lexeme: si}, {surface: ai, lexeme: ai, n: 2, head: 3, rel: obj}, {surface: arambi, lexemes: [{lexeme: arambi, surface: ara, base: true, n: 3}, {lexeme: impf, surface: mbi}]}]
+      reverse: Si ai arambi
+  translations:
+    en: What (are you writing|do you write|will you write)?
+  provenance: {author: 'llm:claude@mnc-gates-phrases-v1', status: draft}
