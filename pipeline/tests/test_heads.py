@@ -77,8 +77,8 @@ def test_a_subject_two_clauses_share_is_told(core_cli: CoreCli) -> None:
     assert es["s.u10.49"].shared == {1}
     assert es["s.cf08.33"].found == [Relation(1, 2, "nsubj"), Relation(4, 5, "nsubj")]
     assert not es["s.cf08.33"].shared
-    # Stated by the source, for the merge finds two: apc my family is small, but sweet. Not I want a hot
-    # coffee, I'm cold: the coffee is what is hot, never I.
+    # Stated by the source, for the merge finds two: apc my family is small, but sweet. Not I want
+    # a hot coffee, I'm cold: the coffee is what is hot, never I.
     _diags, compiled = compiled_course(core_cli, "apc")
     assert compiled is not None and compiled.tokens is not None
     apc = {f.item: f for f in find(compiled.tokens, "apc-Arab/standard", core_cli)}
