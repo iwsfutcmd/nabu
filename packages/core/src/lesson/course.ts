@@ -100,7 +100,9 @@ export interface CourseFiles {
 }
 
 /**
- * The bundle format this build reads (the manifest's `formatVersion`): 26, format 25 with what the course's words would be
+ * The bundle format this build reads (the manifest's `formatVersion`): 27, format 26 with where each
+ * sentence uses a rule of a phrase (ADR 0172, amendment of 2026-12-30: a form's `phrases`, which the rules' memories
+ * read). 26 was format 25 with what the course's words would be
  * with a rule left out (ADR 0198: the lexicon's `skipped`, which grading reads). 25 was format 24 with the words a
  * build card asks and those to tell apart (ADR 0172 §4: a unit's `builds` and `contrasts`, the manifest's `builds`). 24 was format 23 with the names of
  * what lexemes have of their own (the lexicon's `ownLabels`, ADR 0177: the gloss dialog). 23 was format 22 with a composed sentence known to
