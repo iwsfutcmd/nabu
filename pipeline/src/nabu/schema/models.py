@@ -8695,7 +8695,7 @@ class Lexeme(BaseModel):
     frame: Annotated[
         dict[UdRelation, FrameSlot] | None,
         Field(
-            description="What it takes as a head (ADR 0186: a verb, a predicate, an adposition), by UD relation: its valency; REVIEW. A slot licenses the relation for the words that fit it (core `realisePhrase`, `findHeads`); what it requires grammatically blocks a swap that breaks it (`putsAt`, `swapsAt`); what it `expects` only marks one absurd.",
+            description="What it takes as a head (ADR 0186: a verb, a predicate, an adposition), by UD relation: its valency; REVIEW. A slot licenses the relation for the words that fit it (core `realisePhrase`, `findHeads`); what it requires grammatically blocks a swap that breaks it (`putsAt`, `swapsAt`); what it `expects` only marks one absurd. A frame with no `nsubj` is an impersonal's (es hay): no noun is its subject.",
             min_length=1,
         ),
     ] = None
