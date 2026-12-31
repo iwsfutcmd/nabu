@@ -1866,6 +1866,34 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-katantra-9
     status: draft
+- id: s.u06.145
+  node: sk.u06.pozvat
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Mačka ide pod gauč.
+      tokens: [{surface: Mačka, lexemes: [{lexeme: mačka, surface: Mačk, base: true}, {lexeme: nom.sg, surface: a}]}, {surface: ide, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 3sg}]},
+        {surface: pod, lexeme: pod}, {surface: gauč, lexemes: [{lexeme: gauč, base: true}, {lexeme: acc.sg}]}]
+      reverse: Mačka ide pod gauč
+  translations:
+    en: The cat (is going|goes) under the (couch|sofa).
+  provenance:
+    author: llm:claude@sk-gates-phrases-v1
+    status: draft
+- id: s.u06.146
+  node: sk.u06.pozvat
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Mám jeden lístok.
+      tokens: [{surface: Mám, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: jeden, lexemes: [{lexeme: jeden, base: true}, {lexeme: ms.acc.inan}]}, {surface: lístok, lexemes: [
+            {lexeme: lístok, base: true}, {lexeme: acc.sg}]}]
+      reverse: Mám jeden lístok
+  translations:
+    en: I have one ticket.
+  provenance:
+    author: llm:claude@sk-gates-phrases-v1
+    status: draft
 stories:
 - id: sk.story.u06
   node: sk.u06.story

@@ -590,6 +590,22 @@ sentences:
   provenance:
     author: llm:claude@es-gates-v1
     status: draft
+- id: s.u27.50
+  node: es.u27.rosa-blanca
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Yo leí un libro viejo.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: leí, lexemes: [{lexeme: leer, surface: le, base: true}, {lexeme: pret.1sg, surface: í}]}, {surface: un, lexemes: [{lexeme: un, base: true}, {lexeme: masc},
+            {lexeme: sg}]}, {surface: libro, lexemes: [{lexeme: libro, base: true}, {lexeme: sg}]}, {surface: viejo, lexemes: [{lexeme: viejo, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      reverse: |-
+        Yo leí un libro viejo
+        leí un libro viejo
+  translations:
+    en: I read an old book.
+  provenance:
+    author: llm:claude@es-gates-phrases-v1
+    status: draft
 stories:
 - id: es.story.u27
   node: es.u27.story

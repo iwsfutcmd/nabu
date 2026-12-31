@@ -908,6 +908,23 @@ sentences:
   provenance:
     author: llm:claude@apc-gates-spelling-v1
     status: draft
+- id: s.cv03.357
+  node: apc.cv03.live
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: هيدا بيت كبير.
+      tokens: [{surface: هيدا, lexeme: hayda}, {surface: بيت, lexemes: [{lexeme: bet, base: true}, {lexeme: sg}]}, {surface: كبير, lexemes: [{lexeme: kbir, base: true}, {lexeme: ms}]}]
+      reverse: هيدا بيت كبير
+    apc-Latn/arabizi:
+      text: hayda bet kbir.
+      tokens: [{surface: hayda, lexeme: hayda}, {surface: bet, lexemes: [{lexeme: bet, base: true}, {lexeme: sg}]}, {surface: kbir, lexemes: [{lexeme: kbir, base: true}, {lexeme: ms}]}]
+      reverse: hayda bet kbir
+  translations:
+    en: This is a big house.
+  provenance:
+    author: llm:claude@apc-gates-phrases-v1
+    status: draft
 stories:
 - id: apc.story.cv03
   node: apc.cv03.story

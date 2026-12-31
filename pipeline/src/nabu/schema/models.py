@@ -419,44 +419,6 @@ class Convert(BaseModel):
     to: str
 
 
-class BundlePhrase(BaseModel):
-    """
-    One place a sentence uses a rule of a phrase (core `phraseAtoms`; ADR 0172, amendment of 2026-12-30): two words in a relation, one of which shows the rule by its form or its side of the other. Only where something is at stake: a value the word would write otherwise if it were another.
-    """
-
-    model_config = ConfigDict(
-        extra="forbid",
-        frozen=True,
-    )
-    atom: Annotated[
-        str,
-        Field(
-            description="The rule, a relation and what it decides: phrase:amod|Gender (an adjective takes its noun's gender), phrase:nsubj|as (a subject stands in the nominative), phrase:amod|at (an adjective stands before its noun).",
-            pattern="^phrase:",
-        ),
-    ]
-    shows: Annotated[
-        int, Field(description="The token whose form or place shows it, by index in `text`.", ge=0)
-    ]
-    decides: Annotated[
-        int,
-        Field(
-            description="The token that decides it: the noun an adjective agrees with, a verb's subject.",
-            ge=0,
-        ),
-    ]
-    feature: Annotated[
-        str | None, Field(description="The feature of the token that shows it; absent for a side.")
-    ] = None
-    value: Annotated[str | None, Field(description="That feature's value there.")] = None
-    noun: Annotated[
-        Literal["shows", "misleads", "hides"] | None,
-        Field(
-            description="Of a value the deciding noun has of its own (its gender): whether the noun ends as what agrees with that value does (`shows`: casa blanca), as what agrees with another (`misleads`: mano blanca), or as neither (`hides`: noche blanca)."
-        ),
-    ] = None
-
-
 type CreditId = Annotated[
     str,
     Field(
@@ -1847,6 +1809,20 @@ class GlossLabels1(BaseModel):
     )
     label: Annotated[str, Field(pattern="^[A-Z0-9]+([./][A-Z0-9]+)*$")]
     why: Annotated[str, Field(min_length=1)]
+
+
+class Choices(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    between: Annotated[list[Slug], Field(min_length=2)]
+    not_: Annotated[list[Slug] | None, Field(alias="not", min_length=1)] = None
+    name: Annotated[
+        dict[str, NameAdditionalProperty],
+        Field(description="What a learner is told it is, by support language.", min_length=1),
+    ]
+    notes: Annotated[dict[str, NotesAdditionalProperty] | None, Field(min_length=1)] = None
 
 
 class SemanticClasses(BaseModel):
@@ -3423,6 +3399,9 @@ class FrameSlot(BaseModel):
 
 
 type Require = Annotated[str, Field(pattern="^[A-Z][A-Za-z0-9]*(\\[[a-z0-9]+\\])?$")]
+
+
+type GovernsAdditionalProperty = Annotated[dict[Slug, UdFeatures], Field(min_length=2)]
 
 
 type Quirk = Annotated[str, Field(pattern="^(lexeme|rule|spell|reading):[^|]+\\|.+$")]
@@ -5596,6 +5575,50 @@ class BundleAtom(BaseModel):
     )
     atom: str
     host: LexemeId
+
+
+class BundlePhrase(BaseModel):
+    """
+    One place a sentence uses a rule of a phrase (core `phraseAtoms`; ADR 0172, amendment of 2026-12-30): two words in a relation, one of which shows the rule by its form or its side of the other. Only where something is at stake: a value the word would write otherwise if it were another.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+    atom: Annotated[
+        str,
+        Field(
+            description="The rule, a relation and what it decides: phrase:amod|Gender (an adjective takes its noun's gender), phrase:nsubj|as (a subject stands in the nominative), phrase:amod|at (an adjective stands before its noun), phrase:case|motion (which of its two cases a preposition gives its noun: where to, or where).",
+            pattern="^phrase:",
+        ),
+    ]
+    shows: Annotated[
+        int, Field(description="The token whose form or place shows it, by index in `text`.", ge=0)
+    ]
+    decides: Annotated[
+        int,
+        Field(
+            description="The token that decides it: the noun an adjective agrees with, a verb's subject.",
+            ge=0,
+        ),
+    ]
+    feature: Annotated[
+        str | None, Field(description="The feature of the token that shows it; absent for a side.")
+    ] = None
+    value: Annotated[str | None, Field(description="That feature's value there.")] = None
+    meaning: Annotated[
+        Slug | None,
+        Field(
+            description="Of a rule that chooses between two values one word governs (phrase:case|motion: sk na), what this one means there: goal, location. Two of the rule's uses differ by it, never by the value alone (sk na takes the locative for where, pod the instrumental)."
+        ),
+    ] = None
+    noun: Annotated[
+        Literal["shows", "misleads", "hides"] | None,
+        Field(
+            description="Of a value the deciding noun has of its own (its gender): whether the noun ends as what agrees with that value does (`shows`: casa blanca), as what agrees with another (`misleads`: mano blanca), or as neither (`hides`: noche blanca)."
+        ),
+    ] = None
 
 
 class BundleGateTest(BaseModel):
@@ -8775,6 +8798,14 @@ class Lexeme(BaseModel):
             description="It has no accent of its own: it leans on the word before it, whose accent it may change, and takes one only where the sentence calls for it (grc τις, γε: CGCG 24.33-24.39). A form of it may be enclitic alone (`LexemeForm.enclitic`). Read only by the pipeline: a profile's `writing.beside` writes a word, and the words beside it, by it (`nabu gates build`). REVIEW."
         ),
     ] = None
+    governs: Annotated[
+        dict[Slug, GovernsAdditionalProperty] | None,
+        Field(
+            description="Of a word that governs one of two values (its own `feats`: Case=Acc,Loc), the choice that decides between them (language.yaml `choices`) and the value each meaning takes (sk na: motion, goal Case=Acc, location Case=Loc). REVIEW.",
+            max_length=1,
+            min_length=1,
+        ),
+    ] = None
     semantic: Annotated[
         list[Slug] | None,
         Field(
@@ -9939,6 +9970,13 @@ class LanguageDeclaration(BaseModel):
         | None,
         Field(
             description="Where a UD value covers two meanings and this language means the other (ADR 0164): the gloss label its Leipzig line writes in place of the shared table's (languages/gloss-labels.yaml), with why. grc: Aspect=Perf is the perfect, PRF, not a perfective. Several values joined by + are labelled together where a word has each (grc: Tense=Past+Aspect=Perf, the aorist, AOR).",
+            min_length=1,
+        ),
+    ] = None
+    choices: Annotated[
+        dict[Slug, Choices] | None,
+        Field(
+            description="What chooses between the two values some words of the language govern alike, each choice a rule by itself (Nabu's ADR 0172: sk na, nad and pod take the accusative of where to, and another case of where): `between`, its meanings; `not`, the semantic classes of a noun it says nothing of (a time is no place). A lexeme's `governs` says which value each meaning takes there. A word whose two values differ otherwise (sk o, about, at an hour) names no choice: it is learned with the word. REVIEW.",
             min_length=1,
         ),
     ] = None

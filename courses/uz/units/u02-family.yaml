@@ -643,6 +643,29 @@ sentences:
   provenance:
     author: llm:claude@uz-gates-v1
     status: draft
+- id: s.family.39
+  node: uz.family.and-you
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: Bizning otamiz oʻqituvchi.
+      tokens: [{surface: Bizning, lexemes: [{lexeme: biz, surface: Biz, base: true}, {lexeme: gen, surface: ning}]}, {surface: otamiz, lexemes: [{lexeme: ota, surface: ota, base: true}, {lexeme: poss-1pl,
+              surface: miz}, {lexeme: nom}]}, {surface: oʻqituvchi, lexemes: [{lexeme: oqituvchi, base: true}, {lexeme: nom}]}]
+      reverse: |-
+        Bizning otamiz oʻqituvchi
+        otamiz oʻqituvchi
+    uz-Cyrl/standard:
+      text: Бизнинг отамиз ўқитувчи.
+      tokens: [{surface: Бизнинг, lexemes: [{lexeme: biz, surface: Биз, base: true}, {lexeme: gen, surface: нинг}]}, {surface: отамиз, lexemes: [{lexeme: ota, surface: ота, base: true}, {lexeme: poss-1pl,
+              surface: миз}, {lexeme: nom}]}, {surface: ўқитувчи, lexemes: [{lexeme: oqituvchi, base: true}, {lexeme: nom}]}]
+      reverse: |-
+        Бизнинг отамиз ўқитувчи
+        отамиз ўқитувчи
+  translations:
+    en: Our (father|dad) is a teacher.
+  provenance:
+    author: llm:claude@uz-gates-phrases-v1
+    status: draft
 stories:
 - id: uz.story.family
   node: uz.family.story

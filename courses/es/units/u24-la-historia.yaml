@@ -561,6 +561,20 @@ sentences:
   provenance:
     author: llm:claude@es-gates-v1
     status: draft
+- id: s.u24.47
+  node: es.u24.juntos
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Mi novio se va.
+      tokens: [{surface: Mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: novio, lexemes: [{lexeme: novio, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: se, lexeme: se},
+        {surface: va, lexemes: [{lexeme: irse, base: true}, {lexeme: pres}, {lexeme: 3sg}]}]
+      reverse: Mi novio se va
+  translations:
+    en: My boyfriend (is leaving|leaves).
+  provenance:
+    author: llm:claude@es-gates-phrases-v1
+    status: draft
 stories:
 - id: es.story.u24
   node: es.u24.story

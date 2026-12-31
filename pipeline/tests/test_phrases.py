@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from nabu.heads import find, place
-from nabu.phrases import Counts, Use, count, uses
+from nabu.phrases import Counts, Use, count, uses, value_of
 
 from .conftest import CoreCli, compiled_course
 
@@ -110,3 +110,11 @@ def test_a_gate_tests_a_rule_on_two_words_new_together(core_cli: CoreCli) -> Non
         for track, c in by.items():
             if c.lack() != "one-value" and any(f.item in made for f in c.fresh):
                 assert (track, atom) in asked
+
+
+def test_a_choice_between_two_cases_differs_by_meaning() -> None:
+    """sk na takes the locative for where, pod the instrumental: one value, not two."""
+    chooses = {"atom": "phrase:case|motion", "by": "chooses", "feature": "Case"}
+    where = [{**chooses, "value": v, "meaning": "location"} for v in ("Loc", "Ins")]
+    assert {value_of(a) for a in where} == {"location"}
+    assert value_of({**chooses, "value": "Acc", "meaning": "goal"}) == "goal"

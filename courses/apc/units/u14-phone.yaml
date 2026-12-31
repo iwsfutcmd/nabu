@@ -1397,6 +1397,26 @@ sentences:
   provenance:
     author: llm:claude@apc-gates-v4
     status: draft
+- id: s.phone.380
+  node: apc.phone.send
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: دقتلي هي وعم تشرب قهوة.
+      tokens: [{surface: دقتلي, lexemes: [{lexeme: de22, surface: دقت, base: true}, {lexeme: perf-3fs}, {lexeme: la-1sg, surface: لي}]}, {surface: هي, lexeme: hiyye}, {surface: وعم, lexemes: [{lexeme: w,
+              surface: و}, {lexeme: 3am, surface: عم, base: true}], vocalized: وعَم}, {surface: تشرب, lexemes: [{lexeme: sub}, {lexeme: impf-3fs}, {lexeme: shereb, base: true}]}, {surface: قهوة, lexemes: [
+            {lexeme: ahwe, base: true}, {lexeme: sg}]}]
+      reverse: دقتلي هي وعم تشرب قهوة
+    apc-Latn/arabizi:
+      text: da22etli hiyye w 3am tishrab ahwe.
+      tokens: [{surface: da22etli, lexemes: [{lexeme: de22, surface: da22et, base: true}, {lexeme: perf-3fs}, {lexeme: la-1sg, surface: li}]}, {surface: hiyye, lexeme: hiyye}, {surface: w, lexeme: w}, {
+          surface: 3am, lexeme: 3am}, {surface: tishrab, lexemes: [{lexeme: sub}, {lexeme: impf-3fs}, {lexeme: shereb, base: true}]}, {surface: ahwe, lexemes: [{lexeme: ahwe, base: true}, {lexeme: sg}]}]
+      reverse: da22etli hiyye w 3am tishrab ahwe
+  translations:
+    en: She called me while she was drinking coffee.
+  provenance:
+    author: llm:claude@apc-gates-phrases-v1
+    status: draft
 stories:
 - id: apc.story.teta-calls
   node: apc.phone.story

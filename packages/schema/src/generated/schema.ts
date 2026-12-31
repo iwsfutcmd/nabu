@@ -209,6 +209,10 @@ export type RegisterPrompt = "level" | "mixed" | "situation";
  */
 export type TeachableId = string;
 /**
+ * Of a rule that chooses between two values one word governs (phrase:case|motion: sk na), what this one means there: goal, location. Two of the rule's uses differ by it, never by the value alone (sk na takes the locative for where, pod the instrumental).
+ */
+export type Slug1 = string;
+/**
  * One tag of a prompt (ADR 0147): what the answer must say and the prompt leaves open. A value from a closed set, rendered from the UI catalog (persons, register, variety), or an authored situation in each support language. Exactly one of the four. A variety is derived by the compiler from the course's and is never authored.
  *
  * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
@@ -380,11 +384,11 @@ export type UdFeatures5 = Readonly<Record<string, string>>;
 /**
  * In a phrase, only a word whose own base is of this semantic class (its lexicon `semantic`, language.yaml `semanticClasses`, ADR 0186): read off the word that merges, never its host (the owner on #453, 2026-12-20: es familia and sk rodina, nouns of the semantic class `group`, keep their own number as a predicate). Another word is refused this host.
  */
-export type Slug1 = string;
+export type Slug2 = string;
 /**
  * In a phrase, only a word whose own base is not of this semantic class (`semantic`, the other way): sk's predicate noun takes its subject's number unless it is a group noun (sme bratia, but sme rodina).
  */
-export type Slug2 = string;
+export type Slug3 = string;
 /**
  * A word's lexical features as Universal Dependencies spells them, feature name to value (ADR 0132): NounType Clf for a classifier, PronType Dem, PartType Mod. Inflection is not here: it is the token's form signature. A word question offers only words with the answer's features, exactly.
  */
@@ -487,7 +491,7 @@ export type PromptTag =
 /**
  * The path node (kind story) the story is read at.
  */
-export type Slug3 = string;
+export type Slug4 = string;
 /**
  * An SPDX license expression.
  */
@@ -499,7 +503,7 @@ export type Spdx3 = string;
 /**
  * The path node a learner completes before the scenario opens.
  */
-export type Slug4 = string;
+export type Slug5 = string;
 /**
  * An SPDX license expression.
  */
@@ -559,11 +563,11 @@ export type UdFeatures10 = Readonly<Record<string, string>>;
 /**
  * It belongs to this class of its language.
  */
-export type Slug5 = string;
+export type Slug6 = string;
 /**
  * It does not belong to this class of its language (hbo: a geminate noun keeps the qamets that reduction takes from others). Passed over with blocking off, as `class` is: a learner regularising applies the rule.
  */
-export type Slug6 = string;
+export type Slug7 = string;
 /**
  * A word's lexical features as Universal Dependencies spells them, feature name to value (ADR 0132): NounType Clf for a classifier, PronType Dem, PartType Mod. Inflection is not here: it is the token's form signature. A word question offers only words with the answer's features, exactly.
  */
@@ -575,11 +579,11 @@ export type UdFeatures12 = Readonly<Record<string, string>>;
 /**
  * Of a token: it stands in this context, which changes how it is said or written and is no feature value (hbo: `pause` and `nesiga`, as its `context` says; `bound`, joined to the next word by a maqaf). Read by a rewrite's `when`.
  */
-export type Slug7 = string;
+export type Slug8 = string;
 /**
  * It holds only of a token that stands in this context (its `context`: hbo pause), as a stem template's `context` does; listed before the allomorph used elsewhere, it is chosen there first. hbo הִנֵּ- before -nî in pause, הִנְ- elsewhere (JM § 102k).
  */
-export type Slug8 = string;
+export type Slug9 = string;
 /**
  * A word's lexical features as Universal Dependencies spells them, feature name to value (ADR 0132): NounType Clf for a classifier, PronType Dem, PartType Mod. Inflection is not here: it is the token's form signature. A word question offers only words with the answer's features, exactly.
  */
@@ -622,7 +626,7 @@ export type UdFeatures18 = Readonly<Record<string, string>>;
 /**
  * The token's context it holds in, as a rewrite's `when` reads it (hbo's pausal stems: the vowel before a vowel ending kept, JM § 32d); more specific than a template without one.
  */
-export type Slug9 = string;
+export type Slug10 = string;
 /**
  * Where the template is a thing a learner gets right or wrong of its own (a hollow verb's short past stem), the branch it is of the realisation rule that takes it: rule:apc-perfect|hollow-short.
  */
@@ -2801,7 +2805,7 @@ export interface BundleSentence {
  */
 export interface BundlePhrase {
   /**
-   * The rule, a relation and what it decides: phrase:amod|Gender (an adjective takes its noun's gender), phrase:nsubj|as (a subject stands in the nominative), phrase:amod|at (an adjective stands before its noun).
+   * The rule, a relation and what it decides: phrase:amod|Gender (an adjective takes its noun's gender), phrase:nsubj|as (a subject stands in the nominative), phrase:amod|at (an adjective stands before its noun), phrase:case|motion (which of its two cases a preposition gives its noun: where to, or where).
    */
   readonly atom: string;
   /**
@@ -2820,6 +2824,7 @@ export interface BundlePhrase {
    * That feature's value there.
    */
   readonly value?: string;
+  readonly meaning?: Slug1;
   /**
    * Of a value the deciding noun has of its own (its gender): whether the noun ends as what agrees with that value does (`shows`: casa blanca), as what agrees with another (`misleads`: mano blanca), or as neither (`hides`: noche blanca).
    */
@@ -3469,8 +3474,8 @@ export interface MergeOn {
    * @minItems 1
    */
   readonly agrees?: readonly string[];
-  readonly semantic?: Slug1;
-  readonly notSemantic?: Slug2;
+  readonly semantic?: Slug2;
+  readonly notSemantic?: Slug3;
   /**
    * In a phrase, the host's base lists this word's base under this key of its lexicon entry (government by lexeme, the owner on #97: a yue classifier merges onto a noun that lists it under `classifiers`). Another word is refused.
    */
@@ -4030,7 +4035,7 @@ export interface TokenLexeme {
  */
 export interface StorySource {
   readonly id: string;
-  readonly node: Slug3;
+  readonly node: Slug4;
   /**
    * The title per support language (key: e.g. en).
    */
@@ -4152,7 +4157,7 @@ export interface StoryChoiceSource {
  */
 export interface ScenarioSource {
   readonly id: string;
-  readonly after: Slug4;
+  readonly after: Slug5;
   /**
    * Per support language (key: e.g. en).
    */
@@ -4496,6 +4501,14 @@ export interface Lexeme {
    */
   readonly enclitic?: true;
   /**
+   * Of a word that governs one of two values (its own `feats`: Case=Acc,Loc), the choice that decides between them (language.yaml `choices`) and the value each meaning takes (sk na: motion, goal Case=Acc, location Case=Loc). REVIEW.
+   */
+  readonly governs?: {
+    readonly [k: string]: {
+      readonly [k: string]: UdFeatures1;
+    };
+  };
+  /**
    * The semantic classes it belongs to (ADR 0186: person, animal, food, drink, place, time, weather...), from its language's `semanticClasses`; REVIEW. A head's frame says which classes make sense in each of its slots (`expects`); a composed sentence that puts a noun outside them is marked absurd, never refused. A part of speech's `bare` (language.yaml `phrase`) says which classes stand with nothing that determines them.
    *
    * @minItems 1
@@ -4706,8 +4719,8 @@ export interface Condition {
    * The lexical form begins with this.
    */
   readonly starts?: string;
-  readonly class?: Slug5;
-  readonly notClass?: Slug6;
+  readonly class?: Slug6;
+  readonly notClass?: Slug7;
   /**
    * Its lexical form (for an allomorph's `after`, what it follows) ends in what this pattern matches: a rewrite's pattern ({C}: a letter of the notation's set C).
    */
@@ -4734,7 +4747,7 @@ export interface Condition {
    */
   readonly notWith?: readonly LexemeId[];
   readonly own?: UdFeatures12;
-  readonly context?: Slug7;
+  readonly context?: Slug8;
 }
 /**
  * One form of a lexeme by context (`after`, `before`, `base`). With no condition it is the one used elsewhere, or one whose condition no one has stated yet. It has `form`, or the spellings pinned until its language has a lexical-form notation; or it is `none`.
@@ -4759,7 +4772,7 @@ export interface Allomorph {
   readonly after?: Condition1;
   readonly before?: Condition2;
   readonly base?: BaseForm;
-  readonly context?: Slug8;
+  readonly context?: Slug9;
   /**
    * true: a form the language's writers use beside the one the conditions choose, where its own conditions hold (anywhere, with none): a scribe's other spelling of a suffix (chg's locative دا beside ده), or a form the course writes where no condition tells it from the other (hbo בַּ, the preposition with an article its tokens do not list). Never the one chosen: a token's realisation gives it as an alternative.
    */
@@ -4793,8 +4806,8 @@ export interface Condition1 {
    * The lexical form begins with this.
    */
   readonly starts?: string;
-  readonly class?: Slug5;
-  readonly notClass?: Slug6;
+  readonly class?: Slug6;
+  readonly notClass?: Slug7;
   /**
    * Its lexical form (for an allomorph's `after`, what it follows) ends in what this pattern matches: a rewrite's pattern ({C}: a letter of the notation's set C).
    */
@@ -4821,7 +4834,7 @@ export interface Condition1 {
    */
   readonly notWith?: readonly LexemeId[];
   readonly own?: UdFeatures12;
-  readonly context?: Slug7;
+  readonly context?: Slug8;
 }
 /**
  * What a default, an allomorph or (later) a rule's branch looks at in a lexeme or a base (ADR 0148: a rule's conditions). Every key given must hold. A first, small set: it grows with the rule format, which is not designed yet.
@@ -4836,8 +4849,8 @@ export interface Condition2 {
    * The lexical form begins with this.
    */
   readonly starts?: string;
-  readonly class?: Slug5;
-  readonly notClass?: Slug6;
+  readonly class?: Slug6;
+  readonly notClass?: Slug7;
   /**
    * Its lexical form (for an allomorph's `after`, what it follows) ends in what this pattern matches: a rewrite's pattern ({C}: a letter of the notation's set C).
    */
@@ -4864,7 +4877,7 @@ export interface Condition2 {
    */
   readonly notWith?: readonly LexemeId[];
   readonly own?: UdFeatures12;
-  readonly context?: Slug7;
+  readonly context?: Slug8;
 }
 /**
  * Of its token's base lexeme (ADR 0158), on either side of it: its lexical form ends so (`ends`), or in what this pattern matches (`endsIn`), as a realisation rule's `when` reads a lexeme's form (whole, or up to its first boundary), whatever stem a rule's `strip` or a listed form makes of it, and with blocking off too: a lemma's ending is no class to pass over (grc's middle endings after a verb cited in -ομαι, a second-declension ending after a noun cited in -ος).
@@ -5025,6 +5038,30 @@ export interface LanguageDeclaration {
     readonly [k: string]: {
       readonly label: string;
       readonly why: string;
+    };
+  };
+  /**
+   * What chooses between the two values some words of the language govern alike, each choice a rule by itself (Nabu's ADR 0172: sk na, nad and pod take the accusative of where to, and another case of where): `between`, its meanings; `not`, the semantic classes of a noun it says nothing of (a time is no place). A lexeme's `governs` says which value each meaning takes there. A word whose two values differ otherwise (sk o, about, at an hour) names no choice: it is learned with the word. REVIEW.
+   */
+  readonly choices?: {
+    readonly [k: string]: {
+      /**
+       * @minItems 2
+       */
+      readonly between: readonly Slug[];
+      /**
+       * @minItems 1
+       */
+      readonly not?: readonly Slug[];
+      /**
+       * What a learner is told it is, by support language.
+       */
+      readonly name: {
+        readonly [k: string]: string;
+      };
+      readonly notes?: {
+        readonly [k: string]: string;
+      };
     };
   };
   /**
@@ -5485,7 +5522,7 @@ export interface Stem {
    * @minItems 1
    */
   readonly lacks?: readonly string[];
-  readonly context?: Slug9;
+  readonly context?: Slug10;
   readonly template?: string;
   /**
    * true: where it fits, the base has no such stem and the word cannot be made (a gap, as an allomorph's `none`: apc's hollow Form I verbs have no passive participle, Kline 2022 p. 140). It wins as a template would, so a stem choice never falls back past it to its next id; core `realise` gives no-rule, so no paradigm, atom or gate asks the cell. No `template` or `branch`.
@@ -5605,8 +5642,8 @@ export interface Condition3 {
    * The lexical form begins with this.
    */
   readonly starts?: string;
-  readonly class?: Slug5;
-  readonly notClass?: Slug6;
+  readonly class?: Slug6;
+  readonly notClass?: Slug7;
   /**
    * Its lexical form (for an allomorph's `after`, what it follows) ends in what this pattern matches: a rewrite's pattern ({C}: a letter of the notation's set C).
    */
@@ -5633,7 +5670,7 @@ export interface Condition3 {
    */
   readonly notWith?: readonly LexemeId[];
   readonly own?: UdFeatures12;
-  readonly context?: Slug7;
+  readonly context?: Slug8;
 }
 /**
  * A part of speech in a phrase: the hosts a word of it merges onto (`on`, each with its `rel`; the first that takes the host's phrase is the one), what it brings onto the phrase it heads (`realises`, standing outside its own word's values), and what that phrase has where its word has no value (`default`: a Persian noun with no plural ending is singular).

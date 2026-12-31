@@ -494,7 +494,7 @@ names no atom: it has no memory, no gate and no two-word rule. The compiler stil
 
 §8's last step: the rules of phrases and of order. Drafted by a session. The owner asked to dig deeper into its three questions
 ([#552](https://github.com/iwsfutcmd/nabu/issues/552#issuecomment-8234331402)), and said of the answers worked out then, 2026-12-30:
-"Your answers sound good." This text is rewritten by them (at the end). Accepted by the owner on 2026-12-31. What is built: steps 0 to 4 ("As built", at the end); not yet the sentences for the rules a course's gates are short of, nor the choice between a preposition's two cases.
+"Your answers sound good." This text is rewritten by them (at the end). Accepted by the owner on 2026-12-31. What is built: steps 0 to 4 and the choice between a preposition's two cases ("As built", at the end); not yet the sentences for the rules a course's gates are short of.
 
 **What is a rule here, and what is a word's own.** §1's line holds: what the data derives is a rule's, what an entry lists
 is the lexeme's. So
@@ -603,4 +603,8 @@ composed sentences by them. The simulated learner of step 7 judges (3) and (4), 
   does not show its gender comes first; of one shown, a pair that would establish it. A session may come out 2 points under its target for one
   (`PHRASE_SLACK`), less than for a word built (5): at 5 a weak learner of es, simulated for a month on three seeds, fell from 79.3% right to 77.9, below
   the line where practice takes over (78%); at 2 they keep 78.9. A strong learner is asked one in about half their sessions (sk) or each of them (es).
+- *A preposition's two cases* are data (Katantra: language.yaml `choices`, a preposition's `governs`): `phrase:case|motion`, whose values are its
+  meanings, `goal` and `location`, for sk *na*, *nad*, *pod*, *pred*, *za* and *medzi*. Not *v*: its accusative says when. Nothing is said of a
+  noun that is a time, a food or a drink (*na jar*, *na kávu*). A noun must show it by its form, so bar has none: only its articles have cases,
+  and theirs is agreement. A choice one preposition alone makes (grc *ἐπί*) stays that word's own. REVIEW.
 - *A rule the lessons write with one value alone* (mr's objects, all third persons) chooses nothing, and has no memory.

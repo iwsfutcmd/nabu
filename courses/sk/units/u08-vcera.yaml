@@ -981,6 +981,19 @@ sentences:
   provenance:
     author: llm:claude@sk-second-words-v3
     status: draft
+- id: s.u08.78
+  node: sk.u08.minule
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Ideme na film.
+      tokens: [{surface: Ideme, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: na, lexeme: na}, {surface: film, lexemes: [{lexeme: film, base: true}, {lexeme: acc.sg}]}]
+      reverse: Ideme na film
+  translations:
+    en: (We're|We are) going to a (film|movie).
+  provenance:
+    author: llm:claude@sk-gates-phrases-v1
+    status: draft
 stories:
 - id: sk.story.u08
   node: sk.u08.story

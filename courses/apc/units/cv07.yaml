@@ -1122,6 +1122,25 @@ sentences:
   provenance:
     author: llm:claude@apc-dual-v1
     status: draft
+- id: s.cv07.148
+  node: apc.cv07.village
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: بدّي شاي سخن.
+      tokens: [{surface: بدّي, lexemes: [{lexeme: badd, surface: بدّ, base: true}, {lexeme: poss-1sg, surface: ي}]}, {surface: شاي, lexemes: [{lexeme: shay, base: true}, {lexeme: sg}]}, {surface: سخن, lexemes: [
+            {lexeme: sokhn, base: true}, {lexeme: ms}], vocalized: سُخُن}]
+      reverse: بدّي شاي سخن
+    apc-Latn/arabizi:
+      text: baddi shay sokhn.
+      tokens: [{surface: baddi, lexemes: [{lexeme: badd, surface: badd, base: true}, {lexeme: poss-1sg, surface: i}]}, {surface: shay, lexemes: [{lexeme: shay, base: true}, {lexeme: sg}]}, {surface: sokhn,
+          lexemes: [{lexeme: sokhn, base: true}, {lexeme: ms}]}]
+      reverse: baddi shay sokhn
+  translations:
+    en: I want hot tea.
+  provenance:
+    author: llm:claude@apc-gates-phrases-v1
+    status: draft
 stories:
 - id: apc.story.cv07
   node: apc.cv07.story

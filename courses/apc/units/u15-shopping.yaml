@@ -916,6 +916,25 @@ sentences:
   provenance:
     author: llm:claude@apc-gates-v4
     status: draft
+- id: s.shop.402
+  node: apc.shop.try
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: بدي بنطلون أسود.
+      tokens: [{surface: بدي, lexemes: [{lexeme: badd, surface: بد, base: true}, {lexeme: poss-1sg, surface: ي}]}, {surface: بنطلون, lexemes: [{lexeme: bantalon, base: true}, {lexeme: sg}], vocalized: بَنْطَلون},
+        {surface: أسود, lexemes: [{lexeme: aswad, base: true}, {lexeme: ms}]}]
+      reverse: بدي بنطلون أسود
+    apc-Latn/arabizi:
+      text: baddi bantalon aswad.
+      tokens: [{surface: baddi, lexemes: [{lexeme: badd, surface: badd, base: true}, {lexeme: poss-1sg, surface: i}]}, {surface: bantalon, lexemes: [{lexeme: bantalon, base: true}, {lexeme: sg}]}, {surface: aswad,
+          lexemes: [{lexeme: aswad, base: true}, {lexeme: ms}]}]
+      reverse: baddi bantalon aswad
+  translations:
+    en: I want black (pants|trousers).
+  provenance:
+    author: llm:claude@apc-gates-phrases-v1
+    status: draft
 stories:
 - id: apc.story.dress
   node: apc.shop.story

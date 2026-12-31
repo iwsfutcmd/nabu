@@ -1183,6 +1183,25 @@ sentences:
   provenance:
     author: llm:claude@apc-gates-spelling-v1
     status: draft
+- id: s.trip.402
+  node: apc.trip.you-they
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: بدّي شنطة كبيرة.
+      tokens: [{surface: بدّي, lexemes: [{lexeme: badd, surface: بدّ, base: true}, {lexeme: poss-1sg, surface: ي}]}, {surface: شنطة, lexemes: [{lexeme: shanta, base: true}, {lexeme: sg}]}, {surface: كبيرة,
+          lexemes: [{lexeme: kbir, base: true}, {lexeme: fs}]}]
+      reverse: بدّي شنطة كبيرة
+    apc-Latn/arabizi:
+      text: baddi shanta kbire.
+      tokens: [{surface: baddi, lexemes: [{lexeme: badd, surface: badd, base: true}, {lexeme: poss-1sg, surface: i}]}, {surface: shanta, lexemes: [{lexeme: shanta, base: true}, {lexeme: sg}]}, {surface: kbire,
+          lexemes: [{lexeme: kbir, base: true}, {lexeme: fs}]}]
+      reverse: baddi shanta kbire
+  translations:
+    en: I want a big bag.
+  provenance:
+    author: llm:claude@apc-gates-phrases-v1
+    status: draft
 stories:
 - id: apc.story.village
   node: apc.trip.story

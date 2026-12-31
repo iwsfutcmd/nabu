@@ -855,6 +855,24 @@ sentences:
   translations:
     en: The horse is here
   provenance: {author: 'llm:claude@mnc-gates-v1', status: draft}
+- id: s.u04.49
+  node: mnc.u04.buy
+  gate: true
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    mnc-Mong/standard:
+      text: ᠰᡳ ᠠᡳ ᡥᡡᠯᠠᠮᠪᡳ᠉
+      tokens: [{surface: ᠰᡳ, lexeme: si, readings: {mollendorff: si}}, {surface: ᠠᡳ, lexeme: ai, readings: {mollendorff: ai}}, {surface: ᡥᡡᠯᠠᠮᠪᡳ, lexemes: [{lexeme: hūlambi, surface: ᡥᡡᠯᠠ, base: true},
+            {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: hūlambi}}]
+      reverse: ᠰᡳ ᠠᡳ ᡥᡡᠯᠠᠮᠪᡳ
+    mnc-Latn/mollendorff:
+      text: Si ai hūlambi?
+      tokens: [{surface: Si, lexeme: si}, {surface: ai, lexeme: ai}, {surface: hūlambi, lexemes: [{lexeme: hūlambi, surface: hūla, base: true}, {lexeme: impf, surface: mbi}]}]
+      reverse: Si ai hūlambi
+  translations:
+    en: What (are you reading|do you read|will you read)?
+  provenance: {author: 'llm:claude@mnc-gates-phrases-v1', status: draft}
 stories:
 - id: mnc.story.u04
   node: mnc.u04.story
