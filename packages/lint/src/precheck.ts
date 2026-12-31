@@ -122,7 +122,8 @@ export const checksFor = (
     if (module !== undefined && pipelineTests.includes(`tests/test_${module}.py`)) pytest.add(`tests/test_${module}.py`);
     // A deleted test file is a changed path too, and is not run.
     if (pipelineTests.includes(file.slice("pipeline/".length)) && /^pipeline\/tests\/test_[a-z_0-9]+\.py$/u.test(file)) pytest.add(file.slice("pipeline/".length));
-    if (/^(?:packages|apps)\/[^/]+\/test\/.+\.test\.tsx?$/u.test(file)) vitest.add(file);
+    // apps/web keeps its own in tests/unit, beside Playwright's tests/e2e, which CI runs.
+    if (/^(?:packages|apps)\/[^/]+\/(?:test|tests\/unit)\/.+\.test\.tsx?$/u.test(file)) vitest.add(file);
   }
 
   const listed = everyCourse ? courses.map((c) => c.id) : [...touched];

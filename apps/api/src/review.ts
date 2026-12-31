@@ -20,6 +20,7 @@
  * exports them (GET /admin/v1/signoffs) and `nabu review apply` writes them into the source, which
  * still checks each against what the source compiles to now.
  */
+import { sentenceById } from "@nabu/core/lesson";
 import type { CorrectionStatus, ReportStatus, SignOff, SignOffs } from "@nabu/schema";
 import { and, asc, eq, sql } from "drizzle-orm";
 import type { Context, Hono } from "hono";
@@ -283,7 +284,7 @@ export const reviewRoutes = (app: Hono<Env>, { db, courses, now }: ReviewDeps): 
     if (text === "" || Buffer.byteLength(text) > MAX_ANSWER_BYTES) return c.json({ error: "invalid-answer" }, 400);
     if (note !== undefined && (typeof note !== "string" || Buffer.byteLength(note) > MAX_ANSWER_BYTES)) return c.json({ error: "invalid-request" }, 400);
     const view = courses.get(course as string, orthography);
-    const sentence = view?.units.flatMap((u) => u.sentences).find((s) => s.id === item);
+    const sentence = view === undefined ? undefined : sentenceById(view, item);
     // Only target-language answers become accept-set entries (`nabu reports promote`): the form's `reverse`.
     if (sentence?.forms[orthography]?.reverse === undefined) return c.json({ error: "no-accept-set" }, 404);
     const id = await addAccepted(db, courses, { course: course as string, orthography, item, answer: text, note }, now());

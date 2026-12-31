@@ -55,6 +55,7 @@ import { surfaceOf, textOfSurface, wordAt, wordIndexes } from "@nabu/core/text";
 import {
   directionOf,
   orthographyName,
+  personsMessages,
   toneName,
   type MessageId,
 } from "@nabu/i18n";
@@ -1315,24 +1316,6 @@ const WordBank = ({
   );
 };
 
-const SPEAKER: Readonly<Record<NonNullable<Persons["speaker"]>, MessageId>> = {
-  m: "player.persons.speaker.m",
-  f: "player.persons.speaker.f",
-};
-const ADDRESS: Readonly<Record<NonNullable<Persons["address"]>, MessageId>> = {
-  familiar: "player.persons.address.familiar",
-  polite: "player.persons.address.polite",
-};
-const ADDRESSEE: Readonly<
-  Record<NonNullable<Persons["addressee"]>, MessageId>
-> = {
-  m: "player.persons.addressee.m",
-  f: "player.persons.addressee.f",
-  sg: "player.persons.addressee.sg",
-  du: "player.persons.addressee.du",
-  pl: "player.persons.addressee.pl",
-};
-
 /** A situation that calls for a speech level (ADR 0175), named in its place by a unit whose prompts name situations. */
 const SITUATION: Readonly<Record<string, MessageId>> = {
   friend: "player.situation.friend",
@@ -1387,9 +1370,7 @@ const PersonsNote = ({
         ? t.format("player.situation.level", { situation: situationText, level: levelText() })
         : situationText;
   const tags = [
-    ...(persons?.speaker === undefined ? [] : [{ key: "speaker", text: t.format(SPEAKER[persons.speaker]) }]),
-    ...(persons?.addressee === undefined ? [] : [{ key: "addressee", text: t.format(ADDRESSEE[persons.addressee]) }]),
-    ...(persons?.address === undefined ? [] : [{ key: "address", text: t.format(ADDRESS[persons.address]) }]),
+    ...personsMessages(persons).map(({ key, id }) => ({ key: key, text: t.format(id) })),
     ...(levels.length === 0
       ? []
       : [
