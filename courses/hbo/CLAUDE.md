@@ -115,9 +115,9 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is pac
   written once (`rule:hbo-ending-once`, split from נתן's nun) on כָּרַתָּ (main) and נָתַנּוּ (closed-first) beside מַתִּי.
   Katantra#29's verb rules (lessons `llm:claude@hbo-undoubled-v1`, gates `llm:claude@hbo-gates-v13`): lessons write לָקַח for the
   nun that leaves no doubling (וַיִּקְחוּ), gates נָשָׂא (וַיִּשְׂאוּ; taught on closed-first only as נָשָׂא), so no lesson may write יִשְׂאוּ;
-  לִהְיוֹת is asked by gates of its own. ברך's hataf (`rule:hbo-hataf|resh`) is its alone and waits for the owner (#723).
+  לִהְיוֹת is asked by gates of its own. ברך's hataf (`rule:hbo-hataf|resh`) is that verb's own (`quirks`; the owner, 2026-12-31, #723).
   One ending for number and state (ADR 0167; gates `llm:claude@hbo-one-ending-gates-v1`): lessons write -ôṯ before an owner on
-  צָבָא and gates ask גּוֹרָל (closed-first; main's gates ask צָבָא), צִדְקַת is a gate's alone. The -î of אֲבִי, אֲחִי has no gate: no third word (#738).
+  צָבָא and gates ask גּוֹרָל (closed-first; main's gates ask צָבָא), צִדְקַת is a gate's alone. The -î of אֲבִי, אֲחִי is those two words' own (`quirks`; the owner, 2026-12-31, #738), so no gate is asked for.
 
 ## Closed-first track
 - hbo's closed-first track: units/cf01-cf11 and cv01-cv08, drafted sentences (the owner, 2026-12-01); readings the

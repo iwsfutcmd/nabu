@@ -264,13 +264,17 @@ def test_hbo_final_letters_are_their_ordinary_ones_and_the_name_reads_by_itself(
         "reading:tiberian|\u05d9\u05d4\u05d5\u05d4=\u02be\u1e0f\u014dn\u0101y": yhwh,
         # Two words' (2026-12-25): no other noun loses its vowel so before a suffix.
         "rule:hbo-short-tsere|suffix": {"lexeme:ben", "lexeme:shem"},
+        # Two words' (2026-12-31, #738): no other noun is free and has the -\u00ee before an owner.
+        "lexeme:sg.cons|after.class=construct-i": {"lexeme:av", "lexeme:ah"},
+        # One verb's (2026-12-31, #723).
+        "rule:hbo-hataf|resh": {"lexeme:barakh"},
     }
     # Two letters that are the same written once: every verb's, never natan's own.
     once = r.hosts_of("rule", "rule:hbo-ending-once|once")
     assert {"lexeme:mut", "lexeme:karat"} <= once
     needs = measure(r, compiled.lexicon, None)
     for atom, names in r.quirks.items():
-        kind = atom.split(":", 1)[0]
+        kind = next(k for k, atoms in r.atoms.items() if atom in atoms)
         assert r.quirk(kind, atom)
         assert r.status(kind, atom, MAIN) in {"quirk", "ok"}
         assert r.hosts_of(kind, atom) == names
@@ -294,8 +298,6 @@ def test_hbo_final_letters_are_their_ordinary_ones_and_the_name_reads_by_itself(
         ("rule:hbo-iii-he-noun|apparent-plural", "closed-first"),
         ("rule:hbo-construct|hataf", "closed-first"),
         ("rule:hbo-conjunction|yod", "closed-first"),
-        # barakh alone in Hebrew, written by no lesson: a quirk only by the owner's call (#723).
-        ("rule:hbo-hataf|resh", MAIN),
         (
             "spell:hbo-Hebr/tiberian|find=\u05bb;after=[\u05d0-\u05ea][\u05bc\u05c1\u05c2]*",
             "closed-first",
