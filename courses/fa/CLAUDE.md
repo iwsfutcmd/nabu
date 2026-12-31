@@ -35,4 +35,7 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is pac
 - شما is two lexemes, said and written alike (katantra#10): `shoma`, to several people, and `shoma.formal`, to one person politely.
   A token names the one its line's `persons` tag says (`addressee: pl`, or `address: polite`); a new line with شما needs that
   tag. The main track meets the polite one in intro and the plural in u03. The generator's specs still say `shoma` for both.
+- ایشان is two in the same way (katantra#61): `ishan`, they, and `ishan.formal`, he or she with respect; only the closed-first
+  track teaches them. No tag tells them apart, so a line with the polite one has a name or a singular possessed noun that does
+  (ایشان کاوه هستند), and its `reverse` takes او with its verb too, as "he" and "she" leave the respect open.
 - پروانه (#30) stands beside شلوار as the second word whose و says v after a consonant.
