@@ -3813,6 +3813,65 @@ sentences:
   provenance:
     author: llm:claude@fa-gates-v1
     status: draft
+- id: s.past.571
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "آن\u200cها فارسی نیاموختند."
+      tokens: [{surface: "آن\u200cها", lexemes: [{lexeme: an, surface: "آن\u200c", base: true}, {lexeme: pl, surface: ها}], readings: {persian-transcription: ān-hā}}, {surface: فارسی, lexeme: farsi, readings: {persian-transcription: fārsi}},
+        {surface: نیاموختند, lexemes: [{lexeme: neg, surface: نی}, {lexeme: amukhtan, surface: اموخت, base: true}, {lexeme: past}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: ná-yāmuxtand},
+          vocalized: نَیاموختَند}]
+      reverse: "آن\u200cها فارسی نیاموختند"
+  translations:
+    en: They (didn't|did not) learn Persian.
+  provenance:
+    author: llm:claude@fa-gates-spelling-v1
+    status: draft
+- id: s.past.572
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "من فارسی نیاموخته\u200cام."
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}}, {surface: فارسی, lexeme: farsi, readings: {persian-transcription: fārsi}}, {surface: "نیاموخته\u200cام", lexemes: [{lexeme: neg,
+              surface: نی}, {lexeme: amukhtan, surface: اموخت, base: true}, {lexeme: ptcp, surface: "ه\u200c"}, {lexeme: 1sg, surface: ام}], readings: {persian-transcription: ná-yāmuxte-am}, vocalized: "نَیاموختِه\u200cاَم"}]
+      reverse: "من فارسی نیاموخته\u200cام\nفارسی نیاموخته\u200cام"
+  translations:
+    en: I (haven't|have not) learned Persian.
+  provenance:
+    author: llm:claude@fa-gates-spelling-v1
+    status: draft
+- id: s.past.573
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "من می\u200cتوانم فارسی بیاموزم."
+      tokens: [{surface: من, lexeme: man, readings: {persian-transcription: man}, n: 1, head: 3, rel: nsubj}, {surface: "می\u200cتوانم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: tavanestan, surface: توان, base: true, n: 3}, {lexeme: pres},
+            {lexeme: 1sg, surface: م}], readings: {persian-transcription: mí-tavānam}}, {surface: فارسی, lexeme: farsi, readings: {persian-transcription: fārsi}}, {surface: بیاموزم, lexemes: [{lexeme: subj,
+              surface: بی}, {lexeme: amukhtan, surface: اموز, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: bí-yāmuzam}, vocalized: بیاموزَم}]
+      reverse: "من می\u200cتوانم فارسی بیاموزم\nمی\u200cتوانم فارسی بیاموزم"
+  translations:
+    en: I can learn Persian.
+  provenance:
+    author: llm:claude@fa-gates-spelling-v1
+    status: draft
+- id: s.past.574
+  node: fa.past.perfect
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: "او می\u200cتواند فارسی بیاموزد."
+      tokens: [{surface: او, lexeme: u, readings: {persian-transcription: u}, n: 1, head: 3, rel: nsubj}, {surface: "می\u200cتواند", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: tavanestan, surface: توان, base: true, n: 3}, {lexeme: pres},
+            {lexeme: 3sg, surface: د}], readings: {persian-transcription: mí-tavānad}, vocalized: "می\u200cتَوانَد"}, {surface: فارسی, lexeme: farsi, readings: {persian-transcription: fārsi}}, {surface: بیاموزد,
+          lexemes: [{lexeme: subj, surface: بی}, {lexeme: amukhtan, surface: اموز, base: true}, {lexeme: pres}, {lexeme: 3sg, surface: د}], readings: {persian-transcription: bí-yāmuzad}, vocalized: بیاموزَد}]
+      reverse: "او می\u200cتواند فارسی بیاموزد\nمی\u200cتواند فارسی بیاموزد"
+  translations:
+    en: (He|She) can learn Persian.
+  provenance:
+    author: llm:claude@fa-gates-spelling-v1
+    status: draft
 stories:
 - id: fa.story.weekend
   node: fa.past.story

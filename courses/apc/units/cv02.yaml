@@ -1174,6 +1174,44 @@ sentences:
   provenance:
     author: llm:claude@apc-gates-v1
     status: draft
+- id: s.cv02.178
+  node: apc.cv02.meals
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: بدّي اشرب قهوة.
+      tokens: [{surface: بدّي, lexemes: [{lexeme: badd, surface: بدّ, base: true}, {lexeme: poss-1sg, surface: ي}]}, {surface: اشرب, lexemes: [{lexeme: sub}, {lexeme: impf-1sg, surface: ا}, {lexeme: shereb,
+              surface: شرب, base: true}], vocalized: اِشْرَب}, {surface: قهوة, lexemes: [{lexeme: ahwe, base: true}, {lexeme: sg}]}]
+      reverse: بدّي اشرب قهوة
+    apc-Latn/arabizi:
+      text: baddi eshrab ahwe.
+      tokens: [{surface: baddi, lexemes: [{lexeme: badd, surface: badd, base: true}, {lexeme: poss-1sg, surface: i}]}, {surface: eshrab, lexemes: [{lexeme: sub}, {lexeme: impf-1sg, surface: e}, {lexeme: shereb,
+              surface: shrab, base: true}]}, {surface: ahwe, lexemes: [{lexeme: ahwe, base: true}, {lexeme: sg}]}]
+      reverse: baddi eshrab ahwe
+  translations:
+    en: I want to drink coffee.
+  provenance:
+    author: llm:claude@apc-gates-spelling-v1
+    status: draft
+- id: s.cv02.179
+  node: apc.cv02.meals
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: المنقوشة مش مأكولة.
+      tokens: [{surface: المنقوشة, lexemes: [{lexeme: el, surface: ال}, {lexeme: man2oushe, surface: منقوشة, base: true}, {lexeme: sg}]}, {surface: مش, lexeme: mish}, {surface: مأكولة, lexemes: [{lexeme: akal,
+              surface: مأكول, base: true}, {lexeme: ptcp}, {lexeme: fs, surface: ة}, {lexeme: pass}], vocalized: مَأْكولِة}]
+      reverse: المنقوشة مش مأكولة
+    apc-Latn/arabizi:
+      text: elman2ushe mish ma2kule.
+      tokens: [{surface: elman2ushe, lexemes: [{lexeme: el, surface: el, base: true}, {lexeme: man2oushe, surface: man2ushe}, {lexeme: sg}]}, {surface: mish, lexeme: mish}, {surface: ma2kule, lexemes: [
+            {lexeme: akal, surface: ma2kule, base: true}, {lexeme: fs}, {lexeme: ptcp}, {lexeme: pass}]}]
+      reverse: elman2ushe mish ma2kule
+  translations:
+    en: The man'oushe (hasn't been|isn't) eaten.
+  provenance:
+    author: llm:claude@apc-gates-spelling-v1
+    status: draft
 stories:
 - id: apc.story.cv02
   node: apc.cv02.story

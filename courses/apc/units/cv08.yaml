@@ -1188,6 +1188,44 @@ sentences:
   provenance:
     author: llm:claude@apc-gates-24
     status: draft
+- id: s.cv08.625
+  node: apc.cv08.know
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: بدّي اعرف.
+      tokens: [{surface: بدّي, lexemes: [{lexeme: badd, surface: بدّ, base: true}, {lexeme: poss-1sg, surface: ي}]}, {surface: اعرف, lexemes: [{lexeme: sub}, {lexeme: impf-1sg, surface: ا}, {lexeme: 3eref,
+              surface: عرف, base: true}], vocalized: اَعْرِف}]
+      reverse: بدّي اعرف
+    apc-Latn/arabizi:
+      text: baddi a3ref.
+      tokens: [{surface: baddi, lexemes: [{lexeme: badd, surface: badd, base: true}, {lexeme: poss-1sg, surface: i}]}, {surface: a3ref, lexemes: [{lexeme: sub}, {lexeme: impf-1sg, surface: a}, {lexeme: 3eref,
+              surface: 3ref, base: true}]}]
+      reverse: baddi a3ref
+  translations:
+    en: I want to know.
+  provenance:
+    author: llm:claude@apc-gates-spelling-v1
+    status: draft
+- id: s.cv08.626
+  node: apc.cv08.know
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: الأكل مش مأكول.
+      tokens: [{surface: الأكل, lexemes: [{lexeme: el, surface: ال}, {lexeme: akl, surface: أكل, base: true}, {lexeme: sg}]}, {surface: مش, lexeme: mish}, {surface: مأكول, lexemes: [{lexeme: akal, base: true},
+            {lexeme: ptcp}, {lexeme: ms}, {lexeme: pass}], vocalized: مَأْكول}]
+      reverse: الأكل مش مأكول
+    apc-Latn/arabizi:
+      text: elakl mish ma2kul.
+      tokens: [{surface: elakl, lexemes: [{lexeme: el, surface: el, base: true}, {lexeme: akl, surface: akl}, {lexeme: sg}]}, {surface: mish, lexeme: mish}, {surface: ma2kul, lexemes: [{lexeme: akal, base: true},
+            {lexeme: ptcp}, {lexeme: ms}, {lexeme: pass}]}]
+      reverse: elakl mish ma2kul
+  translations:
+    en: The food (hasn't been|isn't) eaten.
+  provenance:
+    author: llm:claude@apc-gates-spelling-v1
+    status: draft
 stories:
 - id: apc.story.cv08
   node: apc.cv08.story

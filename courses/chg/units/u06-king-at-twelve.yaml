@@ -1826,6 +1826,36 @@ sentences:
   provenance:
     author: llm:claude@chg-gates-v1
     status: draft
+- id: s.06.127
+  node: chg.u06.dates
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: "من روزه\u200cنی توتتوم."
+      tokens: [{surface: من, lexemes: [{lexeme: man, base: true}, {lexeme: nom}], readings: {schluessel: män}}, {surface: "روزه\u200cنی", lexemes: [{lexeme: roza, surface: "روزه\u200c", base: true}, {lexeme: acc,
+              surface: نی}], readings: {schluessel: roza·ni}}, {surface: توتتوم, lexemes: [{lexeme: tut, surface: توت, base: true}, {lexeme: past, surface: تو}, {lexeme: pp1s, surface: م}], readings: {
+            schluessel: tuttum}}]
+      reverse: "من روزه\u200cنی توتتوم\nروزه\u200cنی توتتوم"
+  translations:
+    en: I (fasted|kept the fast).
+  provenance:
+    author: llm:claude@chg-gates-spelling-v1
+    status: draft
+- id: s.06.128
+  node: chg.u06.dates
+  gate: true
+  forms:
+    chg-Arab/standard:
+      text: "اولار روزه\u200cنی توتتیلار."
+      tokens: [{surface: اولار, lexemes: [{lexeme: ular, base: true}, {lexeme: nom}], readings: {schluessel: ular}}, {surface: "روزه\u200cنی", lexemes: [{lexeme: roza, surface: "روزه\u200c", base: true}, {lexeme: acc,
+              surface: نی}], readings: {schluessel: roza·ni}}, {surface: توتتیلار, lexemes: [{lexeme: tut, surface: توت, base: true}, {lexeme: past, surface: تی}, {lexeme: p3}, {lexeme: p3pl, surface: لار}],
+          readings: {schluessel: tuttilar}}]
+      reverse: "اولار روزه\u200cنی توتتیلار\nاولار روزه\u200cنی توتتی\nروزه\u200cنی توتتیلار\nروزه\u200cنی توتتی"
+  translations:
+    en: They (fasted|kept the fast).
+  provenance:
+    author: llm:claude@chg-gates-spelling-v1
+    status: draft
 stories:
 - id: chg.story.king-at-twelve
   node: chg.u06.story
