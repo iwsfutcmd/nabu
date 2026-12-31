@@ -32,7 +32,8 @@ at a word's start or end, as the spec's marks: each orthography writes them by i
 where its English does, else `.`; where the orthography opens such a sentence with a mark of its own
 (`writing.opens`: Spanish ¿ ¡), a sentence the spec opens with none takes it.
 Tags: `addressee=sg`, `speaker=f`, `address=polite` (persons),
-`register=<id>` (one entry each).
+`register=<id>` (one entry each), `situation="of someone you respect"` (ADR 0147: said under the
+prompt, in the course's support language as the English is; quoted, for its spaces).
 
 How a sentence is written (`assemble`, core's `write-sentence`): words joined by the profile's
 `wordMark` or its `writing.space` (a space unless it says otherwise), a written mark followed by
@@ -186,10 +187,17 @@ def parse_words(text: str) -> list[Word]:
     return words
 
 
+def tag_items(text: str) -> list[str]:
+    """The tags of a spec line, apart: a quoted value keeps its spaces."""
+    return re.findall(r'(?:[^\s"]|"[^"]*"?)+', text)
+
+
 def parse_tags(text: str) -> list[dict[str, Any]]:
+    """A line's tags as its sentence has them, but for a situation, whose text is the author's
+    until `build` says in which language (the course's support)."""
     persons: dict[str, str] = {}
     out: list[dict[str, Any]] = []
-    for item in text.split():
+    for item in tag_items(text):
         key, sep, value = item.partition("=")
         if not sep or not value:
             raise SpecError(f"a tag is key=value: {item!r}")
@@ -197,8 +205,15 @@ def parse_tags(text: str) -> list[dict[str, Any]]:
             persons[key] = value
         elif key == "register":
             out.append({"register": value})
+        elif key == "situation":
+            said = re.fullmatch(r'"([^"]*\S[^"]*)"', value)
+            if said is None:
+                raise SpecError(f'a situation is quoted: situation="...", not {value}')
+            out.append({"situation": unicodedata.normalize("NFC", said.group(1).strip())})
         else:
-            raise SpecError(f"unknown tag {key!r} (speaker, addressee, address, register)")
+            raise SpecError(
+                f"unknown tag {key!r} (speaker, addressee, address, register, situation)"
+            )
     return ([{"persons": persons}] if persons else []) + out
 
 
@@ -232,7 +247,7 @@ def parse_spec(text: str) -> list[SpecLine]:
             bits = line.split(" | ")
             if len(bits) < 2:
                 raise SpecError("a sentence is `words | English` or `words | English | tags`")
-            tagged = len(bits) > 2 and all("=" in x for x in bits[-1].split())
+            tagged = len(bits) > 2 and all("=" in x for x in tag_items(bits[-1]))
             words = parse_words(bits[0])
             english = " | ".join(bits[1:-1] if tagged else bits[1:]).strip()
             if not english:
@@ -1587,7 +1602,12 @@ def build(
             texts[orth] = written.text
         sentence: dict[str, Any] = {"id": sid, "node": node, **({} if lessons else {"gate": True})}
         if spec.tags:
-            sentence["tags"] = copy.deepcopy(spec.tags)
+            sentence["tags"] = [
+                {"situation": {course.support: t["situation"]}}
+                if "situation" in t
+                else copy.deepcopy(t)
+                for t in spec.tags
+            ]
         sentence |= {
             "forms": forms,
             "translations": {course.support: spec.english},

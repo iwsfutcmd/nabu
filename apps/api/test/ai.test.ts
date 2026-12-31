@@ -8,10 +8,11 @@ import { readdirSync, readFileSync } from "node:fs";
 import type { EvalGate, JudgeVerdict, LearnerEvent, OrthographyId } from "@nabu/schema";
 import { ROLEPLAY_HISTORY } from "@nabu/core/ai";
 import { replay } from "@nabu/core/learner";
-import { skillOf, type TemplateId } from "@nabu/core/lesson";
+import { onTrack, skillOf, type TemplateId } from "@nabu/core/lesson";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createAccounts } from "../src/accounts.ts";
 import { createCourses } from "../src/ai/courses.ts";
+import { judgeVars, sentenceOf } from "../src/ai/routes.ts";
 import { createGateway, killSwitch, standalone, validAi, type Gateway } from "../src/ai/gateway.ts";
 import { asData, loadPrompt, placeholders, PROMPTS, render } from "../src/ai/prompts.ts";
 import { createProvider, providerFromEnv, type CompletionRequest, type Provider, type Transport } from "../src/ai/providers.ts";
@@ -219,6 +220,18 @@ const sentence12 = (): string => {
   const unit = JSON.parse(readFileSync(new URL(file ?? "", dir), "utf8")) as { sentences: { id: string; forms: Record<string, { reverse?: string }> }[] };
   return unit.sentences.find((s) => s.id === "s.12")?.forms[YUE]?.reverse ?? "";
 };
+
+describe("what the judge is told of a sentence", () => {
+  it("is what the learner was: the situation its author names stands beside the prompt (ADR 0147)", () => {
+    const whole = createCourses().get("fa", "fa-Arab/standard");
+    const course = whole === undefined ? undefined : onTrack(whole, "closed-first");
+    const sentence = course === undefined ? undefined : sentenceOf(course, "s.cf01.32");
+    if (course === undefined || sentence === undefined) throw new Error("no s.cf01.32");
+    const prompt = (s: typeof sentence): string | undefined => judgeVars(course, s, "fa-Arab/standard", "en", "x", "y")["prompt"];
+    expect(prompt(sentence)).toBe("He is Kaveh. (of someone you respect)");
+    expect(prompt({ ...sentence, tags: [] })).toBe("He is Kaveh.");
+  });
+});
 
 describe("status", () => {
   it("says what this instance offers per course; nothing without a model", async () => {

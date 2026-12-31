@@ -13,7 +13,7 @@
 import { acceptForJudge, accepts, answerUnitsPrompt, checkTurn, explanationOf, gateOpen, judgeable, knownForms, productionAccept, provisionalOutcome, autoTokens, ROLEPLAY_HISTORY, textBase, type ExplanationContext, type TextBase } from "@nabu/core/ai";
 import { localDateOf } from "@nabu/core/game";
 import { replayFor } from "@nabu/core/learner";
-import { allSentences, sentenceRegisters, TEMPLATES, type CourseView, type TemplateId } from "@nabu/core/lesson";
+import { allSentences, sentenceNotes, sentenceRegisters, TEMPLATES, type CourseView, type TemplateId } from "@nabu/core/lesson";
 import { surfaceOf } from "@nabu/core/text";
 import type { AnswerSubmitted, BundleScenario, BundleSentence, EvalGate, ExplanationOutput, JudgeOutput, JudgeVerdict, OutcomeRevised, RoleplayOutput, RoleplayTurn, TaggedText } from "@nabu/schema";
 import { createHash } from "node:crypto";
@@ -75,14 +75,15 @@ const failure = (c: Context, error: GatewayError) => {
 /**
  * What the judge prompt is filled with (§13.2): the course's own sentence and accept set, the answer
  * as data. The register is the sentence's where it tags one, else its course's (ADR 0147); every one
- * where it tags several (a Javanese sentence right in two speech levels, ADR 0175).
+ * where it tags several (a Javanese sentence right in two speech levels, ADR 0175). What its author says of it ("of
+ * someone you respect") stands after it in brackets, as the learner saw it under the prompt.
  */
 export const judgeVars = (course: CourseView, sentence: BundleSentence, orthography: string, supportKey: string, accept: string, raw: string): Record<string, string> => {
   const support = sentence.translations[supportKey];
   return {
     from: languageName(support?.text.lang ?? supportKey),
     to: languageName(sentence.forms[orthography]?.text.lang ?? orthography),
-    prompt: text(support?.text),
+    prompt: [text(support?.text), ...sentenceNotes(sentence, supportKey).map((note) => `(${text(note)})`)].join(" "),
     accept: acceptForJudge(accept).join("\n"),
     register: (sentenceRegisters(sentence).length > 0 ? sentenceRegisters(sentence) : (course.registers ?? ["everyday"])).join(" or "),
     answer: asData(raw),

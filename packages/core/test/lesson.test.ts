@@ -4,8 +4,10 @@ import {
   allLexemes,
   allSentences,
   cardGallery,
+  composedFrom,
   countsAs,
   createGrader,
+  gateSentences,
   gradeExercise,
   cameBack,
   isCorrect,
@@ -14,7 +16,9 @@ import {
   lexemesById,
   lexemesInOrder,
   LISTENING,
+  makeGate,
   missedOf,
+  onTrack,
   placedBy,
   progressOf,
   promptOf,
@@ -22,6 +26,7 @@ import {
   retryOf,
   runTest,
   seededRng,
+  sentenceNotes,
   solutionOf,
   start,
   step,
@@ -39,7 +44,7 @@ import { pathNodes } from "../src/learner/path.ts";
 import { plan } from "../src/learner/planner.ts";
 import { emptyLearnerState } from "../src/learner/state.ts";
 import { placementTest } from "../src/learner/placement.ts";
-import { makeMatchPairs, makeReadingDisambiguation, makeTapL1L2, makeTapL2L1, makeTranslateType, SENTENCE_TEMPLATES } from "../src/lesson/templates.ts";
+import { makeMatchPairs, makeReadingDisambiguation, makeTapL1L2, makeTapL2L1, makeTranslateType, SENTENCE_TEMPLATES, transformInto } from "../src/lesson/templates.ts";
 import { closestAnswer, nearMiss } from "../src/lesson/diff.ts";
 import { letterVariants } from "../src/match/pronounce.ts";
 import { surfaceOf } from "../src/text/index.ts";
@@ -137,6 +142,44 @@ describe("who speaks and who is spoken to (persons)", () => {
     const ex = SENTENCE_TEMPLATES["gap-fill"]?.({ course, rng: seededRng(1), introduced: s.parts }, s);
     expect(ex?.template).toBe("gap-fill");
     expect(ex && "persons" in ex ? ex.persons : undefined).toEqual({ addressee: "pl" });
+  });
+});
+
+describe("what a sentence's author says of it (an authored situation, ADR 0147)", () => {
+  const course = onTrack(loadCourse("fa", "fa-Arab/standard"), "closed-first");
+  const s = allSentences(course).find((x) => x.id === "s.cf01.32");
+  if (s === undefined) throw new Error("no s.cf01.32");
+  const ctx = { course, rng: seededRng(1), introduced: s.parts };
+  const notes = (ex: object | undefined): readonly string[] | undefined => (ex !== undefined && "notes" in ex ? (ex.notes as readonly TaggedText[]).map(surfaceOf) : undefined);
+
+  it("asks for the polite ایشان: 'He is Kaveh', of someone you respect, is never او", () => {
+    const ex = SENTENCE_TEMPLATES["translate-type.l1-l2"]?.(ctx, s);
+    if (ex?.template !== "translate-type.l1-l2") throw new Error("not typed");
+    expect(notes(ex)).toEqual(["of someone you respect"]);
+    expect(ex.notes?.[0]?.lang).toBe("en-Latn");
+    const grader = createGrader(course);
+    const verdict = (text: string): boolean => isCorrect(gradeExercise(ex, { tag: "text", text }, grader).verdict);
+    expect(verdict("ایشان کاوه هستند")).toBe(true);
+    expect(verdict("او کاوه است")).toBe(false);
+  });
+
+  it("goes with a gate that asks for the sentence, and never with a card whose answer is the support language's", () => {
+    const gate = gateSentences(course).find((g) => g.sentence.id === "s.cf02.34")?.sentence;
+    if (gate === undefined) throw new Error("no s.cf02.34");
+    expect(notes(makeGate(course, gate, { target: "lexeme:ishan.formal", kind: "closed" }, "production"))).toEqual(["of someone you respect"]);
+    expect(notes(makeGate(course, gate, { target: "lexeme:ishan.formal", kind: "closed" }, "understanding"))).toBeUndefined();
+    expect(notes(SENTENCE_TEMPLATES["translate-tap.l2-l1"]?.(ctx, s))).toBeUndefined();
+  });
+
+  it("stays off a sentence composed from it: another subject may make it false", () => {
+    const composed = composedFrom(course, s.id).flatMap((c) => transformInto(course, s, c) ?? []);
+    expect(composed.length).toBeGreaterThan(0);
+    for (const ex of composed) expect(notes(ex)).toBeUndefined();
+  });
+
+  it("is said only in the learner's own language", () => {
+    expect(sentenceNotes(s, "ar")).toEqual([]);
+    expect(notes(SENTENCE_TEMPLATES["translate-type.l1-l2"]?.(ctx, { ...s, tags: [] }))).toBeUndefined();
   });
 });
 
