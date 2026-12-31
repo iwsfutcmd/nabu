@@ -1,6 +1,6 @@
 # 0198. A rule left out is an error, never a typo
 
-- Status: Proposed
+- Status: Accepted (the owner, 2026-12-31, [#552](https://github.com/iwsfutcmd/nabu/issues/552#issuecomment-8245152141): "Accepted: 0198 …")
 - Date: 2026-12-30
 - Amends: [0148](0148-projections-and-misses.md) (what a slip is, and a label more: `rule`)
 - Builds on: [0172](0172-the-gate.md) §4 (a word's rivals, which the build cards ask)
