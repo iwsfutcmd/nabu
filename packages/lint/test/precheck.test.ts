@@ -65,6 +65,11 @@ describe("precheck: the checks a diff can break (#405)", () => {
     ]);
   });
 
+  it("a changed unit test of the web app runs itself; an e2e one is CI's (#804)", () => {
+    const files = ["apps/web/tests/unit/card-link.test.ts", "apps/web/tests/e2e/lesson.spec.ts", "apps/web/tests/e2e/csp.test.ts"];
+    expect(checksFor(files, COURSES, TESTS).find((c) => c.kind === "vitest")).toEqual({ kind: "vitest", files: ["apps/web/tests/unit/card-link.test.ts"] });
+  });
+
   it("schemas, catalogs, vectors and grading code each reach their check", () => {
     expect(kinds(["schemas/course-source.schema.json"])).toEqual(["codegen"]);
     expect(kinds(["packages/i18n/messages/en.json"])).toEqual(["catalogs"]);
