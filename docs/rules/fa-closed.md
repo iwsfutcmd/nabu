@@ -80,7 +80,8 @@ the main track's words (امروز, شنبه, for چندشنبه).
 | PRON | ishan | ایشان | they (of people); he, she (polite) | cf01 | fa.cf01.you-they |
 | PRON | ma | ما | we; our (after a noun) | cf01 | fa.cf01.he-we |
 | PRON | man | من | I; me; my (after a noun) | cf01 | fa.cf01.i-you |
-| PRON | shoma | شما | you (polite, or more than one) | cf01 | fa.cf01.you-they |
+| PRON | shoma | شما | you (several people) | cf01 | fa.cf01.you-they |
+| PRON | shoma.formal | شما | you (one person, politely) | cf01 | fa.cf01.you-they |
 | PRON | to | تو | you (one person, familiar) | cf01 | fa.cf01.i-you |
 | PRON | u | او | he; she | cf01 | fa.cf01.he-we |
 | PRON | chist | چیست | what is …? | cf02 | fa.cf02.where |
@@ -234,4 +235,4 @@ the main track's words (امروز, شنبه, for چندشنبه).
 | bound | inf.short | (unwritten) | the short infinitive: the past stem (رفت in خواهم رفت, I will go) | cf11 | fa.cf11.will |
 | bound | ptcp | ه | -e: the past participle (نوشته, written) | cf11 | fa.cf11.has-written |
 
-156 closed lexemes.
+157 closed lexemes.

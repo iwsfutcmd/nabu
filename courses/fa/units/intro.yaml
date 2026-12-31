@@ -11,7 +11,7 @@ nodes:
 - {id: fa.names, kind: lesson, introduces: ['lexeme:maryam', 'lexeme:ali', 'lexeme:va', 'lexeme:budan', 'lexeme:in', 'lexeme:3sg.zero', 'lexeme:pres']}
 - {id: fa.i-am, kind: lesson, introduces: ['lexeme:1sg', 'lexeme:man', 'lexeme:2sg', 'lexeme:to']}
 - {id: fa.book, kind: lesson, introduces: ['lexeme:ketab', 'lexeme:ezafe', 'lexeme:esm', 'lexeme:chist', 'lexeme:khub', 'lexeme:kheyli']}
-- {id: fa.polite, kind: lesson, introduces: ['lexeme:2pl', 'lexeme:shoma', 'lexeme:3pl']}
+- {id: fa.polite, kind: lesson, introduces: ['lexeme:2pl', 'lexeme:shoma.formal', 'lexeme:3pl']}
 - {id: fa.plural, kind: lesson, introduces: ['lexeme:pl', 'grapheme:zwnj']}
 - {id: fa.story, kind: story}
 sentences:
@@ -275,7 +275,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: شما خوب هستید؟
-      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: خوب, lexeme: khub, readings: {persian-transcription: xub}}, {surface: هستید, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: hástid}}]
+      tokens: [{surface: شما, lexeme: shoma.formal, readings: {persian-transcription: šomā}}, {surface: خوب, lexeme: khub, readings: {persian-transcription: xub}}, {surface: هستید, lexemes: [{lexeme: budan, surface: هست, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: hástid}}]
       reverse: |-
         [شما] (خوب هستید|خوبید)
         (حال شما|حالتان) (خوب است|خوبه)

@@ -33,7 +33,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: "شما چه می\u200cخواهید؟"
-      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: چه, lexeme: che, readings: {persian-transcription: če}}, {surface: "می\u200cخواهید", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: mí-xāhid}}]
+      tokens: [{surface: شما, lexeme: shoma.formal, readings: {persian-transcription: šomā}}, {surface: چه, lexeme: che, readings: {persian-transcription: če}}, {surface: "می\u200cخواهید", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: mí-xāhid}}]
       reverse: "[شما] (چه|چی) می\u200cخواهید\nشما چه چیزی می\u200cخواهید"
   translations:
     en: |-
@@ -356,7 +356,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: "پول را به شما می\u200cدهم."
-      tokens: [{surface: پول, lexeme: pool, readings: {persian-transcription: pul}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}}, {surface: به, lexeme: be, readings: {persian-transcription: be}}, {surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: "می\u200cدهم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: dadan, surface: ده, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: mí-daham}}]
+      tokens: [{surface: پول, lexeme: pool, readings: {persian-transcription: pul}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}}, {surface: به, lexeme: be, readings: {persian-transcription: be}}, {surface: شما, lexeme: shoma.formal, readings: {persian-transcription: šomā}}, {surface: "می\u200cدهم", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: dadan, surface: ده, base: true}, {lexeme: pres}, {lexeme: 1sg, surface: م}], readings: {persian-transcription: mí-daham}}]
       reverse: "[من] پول را به شما می\u200cدهم\nمن پول را به شما خواهم داد"
   translations:
     en: |-
@@ -669,7 +669,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: "شما چه می\u200cکنید؟"
-      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: چه, lexeme: che, readings: {persian-transcription: če}}, {surface: "می\u200cکنید", lexemes: [{lexeme: mi, surface: "می\u200c"},
+      tokens: [{surface: شما, lexeme: shoma.formal, readings: {persian-transcription: šomā}}, {surface: چه, lexeme: che, readings: {persian-transcription: če}}, {surface: "می\u200cکنید", lexemes: [{lexeme: mi, surface: "می\u200c"},
             {lexeme: kardan, surface: کن, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: mí-konid}}]
       reverse: "شما چه می\u200cکنید\nچه می\u200cکنید"
   translations:
@@ -928,7 +928,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: "شما اتاق را می\u200cبینید."
-      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: اتاق, lexeme: otagh, readings: {persian-transcription: otāq}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
+      tokens: [{surface: شما, lexeme: shoma.formal, readings: {persian-transcription: šomā}}, {surface: اتاق, lexeme: otagh, readings: {persian-transcription: otāq}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
         {surface: "می\u200cبینید", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: didan, surface: بین, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: mí-binid}}]
       reverse: "شما اتاق را می\u200cبینید\nاتاق را می\u200cبینید"
   translations:
@@ -989,7 +989,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: شما متروی دارید.
-      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: متروی, lexemes: [{lexeme: metro, surface: مترو, base: true}, {lexeme: indef, surface: ی}], readings: {persian-transcription: metro-i},
+      tokens: [{surface: شما, lexeme: shoma.formal, readings: {persian-transcription: šomā}}, {surface: متروی, lexemes: [{lexeme: metro, surface: مترو, base: true}, {lexeme: indef, surface: ی}], readings: {persian-transcription: metro-i},
           vocalized: مِترُوی}, {surface: دارید, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: dā́rid}}]
       reverse: |-
         شما متروی دارید
@@ -1259,7 +1259,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: "شما می\u200cخواهید کتاب را بیاورید."
-      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}, n: 1, head: 3, rel: nsubj}, {surface: "می\u200cخواهید", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true, n: 3}, {lexeme: pres},
+      tokens: [{surface: شما, lexeme: shoma.formal, readings: {persian-transcription: šomā}, n: 1, head: 3, rel: nsubj}, {surface: "می\u200cخواهید", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: khastan, surface: خواه, base: true, n: 3}, {lexeme: pres},
             {lexeme: 2pl, surface: ید}], readings: {persian-transcription: mí-xāhid}}, {surface: کتاب, lexeme: ketab, readings: {persian-transcription: ketāb}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
         {surface: بیاورید, lexemes: [{lexeme: subj, surface: بی}, {lexeme: avardan, surface: اور, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: bí-yāvarid},
           vocalized: بیاوَرید}]
@@ -1345,7 +1345,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: "شما پول می\u200cدهید."
-      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: پول, lexeme: pool, readings: {persian-transcription: pul}}, {surface: "می\u200cدهید", lexemes: [{lexeme: mi, surface: "می\u200c"},
+      tokens: [{surface: شما, lexeme: shoma.formal, readings: {persian-transcription: šomā}}, {surface: پول, lexeme: pool, readings: {persian-transcription: pul}}, {surface: "می\u200cدهید", lexemes: [{lexeme: mi, surface: "می\u200c"},
             {lexeme: dadan, surface: ده, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: mí-dahid}}]
       reverse: "شما پول می\u200cدهید\nپول می\u200cدهید"
   translations:
@@ -1425,7 +1425,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: "شما آشپزخانه\u200cای دارید."
-      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: "آشپزخانه\u200cای", lexemes: [{lexeme: ashpazkhane, surface: "آشپزخانه\u200c", base: true}, {lexeme: indef, surface: ای}],
+      tokens: [{surface: شما, lexeme: shoma.formal, readings: {persian-transcription: šomā}}, {surface: "آشپزخانه\u200cای", lexemes: [{lexeme: ashpazkhane, surface: "آشپزخانه\u200c", base: true}, {lexeme: indef, surface: ای}],
           readings: {persian-transcription: āšpazxāne-i}, vocalized: "آشپَزخانِه\u200cای"}, {surface: دارید, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}],
           readings: {persian-transcription: dā́rid}}]
       reverse: "شما آشپزخانه\u200cای دارید\nآشپزخانه\u200cای دارید"
@@ -1635,7 +1635,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: "شما لباس را می\u200cشویید."
-      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: لباس, lexeme: lebas, readings: {persian-transcription: lebās}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
+      tokens: [{surface: شما, lexeme: shoma.formal, readings: {persian-transcription: šomā}}, {surface: لباس, lexeme: lebas, readings: {persian-transcription: lebās}}, {surface: را, lexeme: ra, readings: {persian-transcription: rā}},
         {surface: "می\u200cشویید", lexemes: [{lexeme: mi, surface: "می\u200c"}, {lexeme: shostan, surface: شوی, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: mí-šuyid}}]
       reverse: "شما لباس را می\u200cشویید\nلباس را می\u200cشویید"
   translations:
@@ -1673,7 +1673,7 @@ sentences:
   forms:
     fa-Arab/standard:
       text: شما بانکی دارید.
-      tokens: [{surface: شما, lexeme: shoma, readings: {persian-transcription: šomā}}, {surface: بانکی, lexemes: [{lexeme: bank, surface: بانک, base: true}, {lexeme: indef, surface: ی}], readings: {persian-transcription: bānk-i}},
+      tokens: [{surface: شما, lexeme: shoma.formal, readings: {persian-transcription: šomā}}, {surface: بانکی, lexemes: [{lexeme: bank, surface: بانک, base: true}, {lexeme: indef, surface: ی}], readings: {persian-transcription: bānk-i}},
         {surface: دارید, lexemes: [{lexeme: dashtan, surface: دار, base: true}, {lexeme: pres}, {lexeme: 2pl, surface: ید}], readings: {persian-transcription: dā́rid}}]
       reverse: |-
         شما بانکی دارید
