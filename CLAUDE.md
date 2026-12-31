@@ -434,6 +434,9 @@ Home in debug mode, and its notes are languages/arb/notes/rules.md.
 - A `persons` tag (`{persons: {addressee: m}}`: speaker m/f; addressee m/f, sg, du, pl; `address: polite`) shows under
   l1-l2 prompts and gap-fill hints. Tag where the target marks it and English cannot; keep the accept set to what fits.
   Untagged means every form is accepted; likewise "it" and a bare "this" take both genders unless the thing is named.
+- What no closed set says is an authored situation, `{situation: {en: "of someone you respect"}}` (ADR 0147): course data in
+  the support language, carried as `notes` by every card `persons` reaches but a composed sentence's (`toldOf`), shown
+  beside the person tags through <T>, and told to the judge. It names the situation, never the answer's form.
 - Exercise every person the language marks, never one default: draft the set together and check the spread before committing.
 - `register` tags are style; the judge is told them (`sentenceRegisters`). Where a course teaches several speech levels
   (jv), a prompt into the target names the levels it is right in (`promptRegisters`, `PersonsNote`) or a situation

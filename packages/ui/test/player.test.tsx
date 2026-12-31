@@ -3,6 +3,7 @@
  * pure state machine from the fixture courses' bundles (pnpm bundles).
  */
 import { cardGallery, createGrader, gradeExercise, sampleExercise, start, step, type CourseView, type Draft, type Exercise, type PlayerState, type TemplateId } from "@nabu/core/lesson";
+import { textOfSurface } from "@nabu/core/text";
 import { describe, expect, it } from "vitest";
 import { LessonPlayer, type LessonPlayerProps } from "../src/player/LessonPlayer.tsx";
 import { loadCourse } from "./course.ts";
@@ -203,6 +204,24 @@ describe("who is spoken to, under a prompt into the target (ADR 0056, 0147)", ()
       expect(html).toContain(">to one person<");
       expect(html).toContain(`>${address}<`);
     }
+  });
+});
+
+describe("what a sentence's author says of it, under its prompt (ADR 0147)", () => {
+  it("shows a situation in the support language, in the UI's own words' place beside the persons", () => {
+    const course = loadCourse("fa", "fa-Arab/standard");
+    const ex = cardOf(course, "translate-type.l1-l2");
+    if (ex.template !== "translate-type.l1-l2") throw new Error("not typed");
+    const plain = { ...ex, persons: undefined, notes: undefined };
+    expect(play(course, plain, stateOf(course, plain))).not.toContain("data-note");
+    const told = { ...plain, notes: [textOfSurface(ex.prompt, "of someone you respect")] };
+    const html = play(course, told, stateOf(course, told));
+    expect(html).toMatch(/data-note=""><span[^>]*lang="en-Latn"[^>]*>.*of someone you respect/u);
+    expect(html).not.toContain("data-persons");
+    const both = { ...told, persons: { speaker: "f" as const } };
+    const said = play(course, both, stateOf(course, both));
+    expect(said.indexOf(">a woman speaking<")).toBeGreaterThan(-1);
+    expect(said.indexOf(">a woman speaking<")).toBeLessThan(said.indexOf("of someone you respect"));
   });
 });
 

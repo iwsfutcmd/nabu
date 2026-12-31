@@ -54,6 +54,15 @@ def test_a_spec_names_lexemes_marks_and_tags() -> None:
     assert [w.closing for w in second.words] == [",", "?"]
     assert second.tags == [{"persons": {"addressee": "sg"}}, {"register": "krama-alus"}]
     assert [[w.lexemes[0]["lexeme"] for w in ws] for ws in second.others] == [["lexeme:kim"]]
+    # A situation is quoted, for its spaces; the build says in which language it is.
+    [said] = parse_spec(
+        'a | x | speaker=f situation="of someone you don\'t know = well" register=r\n'
+    )
+    assert said.tags == [
+        {"persons": {"speaker": "f"}},
+        {"situation": "of someone you don't know = well"},
+        {"register": "r"},
+    ]
     # English that holds " | " itself keeps it when the last part is not tags.
     [line] = parse_spec("a | x | y\n")
     assert line.english == "x | y" and line.tags == []
@@ -61,7 +70,17 @@ def test_a_spec_names_lexemes_marks_and_tags() -> None:
 
 @pytest.mark.parametrize(
     "text",
-    ["a b\n", "a | \n", "+ a\n", "a@Case | x\n", "a | x | speaker=f colour=red\n", "a++b | x\n"],
+    [
+        "a b\n",
+        "a | \n",
+        "+ a\n",
+        "a@Case | x\n",
+        "a | x | speaker=f colour=red\n",
+        "a++b | x\n",
+        "a | x | situation=unquoted\n",
+        'a | x | situation="never closed\n',
+        'a | x | situation=" "\n',
+    ],
 )
 def test_a_spec_line_it_cannot_read_is_an_error(text: str) -> None:
     with pytest.raises(SpecError, match="line 1"):
