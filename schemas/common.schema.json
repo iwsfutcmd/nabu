@@ -222,7 +222,7 @@
     },
     "DropBefore": {
       "title": "DropBefore",
-      "description": "Of a `drop`'s `notBefore`, what the word after it has: its values (UD features, all of them), or its Universal Dependencies relation to its own head (`rel`, as its token states it). sk: {Reflex: 'Yes'} for sa and si, {rel: aux} for the past auxiliary som, si, sme, ste, whose values are the copula's (#251).",
+      "description": "Of a `drop`'s `notBefore`, what the word after it has: its values (UD features, all of them), or its Universal Dependencies relation to its own head (`rel`, as its token states it), or that of a lexeme it opens with, written as one with it (apc وتعبانة). sk: {Reflex: 'Yes'} for sa and si, {rel: aux} for the past auxiliary som, si, sme, ste, whose values are the copula's (#251).",
       "oneOf": [
         { "$ref": "#/$defs/UdFeatures" },
         { "type": "object", "required": ["rel"], "additionalProperties": false, "properties": { "rel": { "$ref": "#/$defs/UdRelation" } } }

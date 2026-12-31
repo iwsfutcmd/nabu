@@ -5736,7 +5736,7 @@ type CourseNames = Annotated[
 
 class DropBefore1(BaseModel):
     """
-    Of a `drop`'s `notBefore`, what the word after it has: its values (UD features, all of them), or its Universal Dependencies relation to its own head (`rel`, as its token states it). sk: {Reflex: 'Yes'} for sa and si, {rel: aux} for the past auxiliary som, si, sme, ste, whose values are the copula's (#251).
+    Of a `drop`'s `notBefore`, what the word after it has: its values (UD features, all of them), or its Universal Dependencies relation to its own head (`rel`, as its token states it), or that of a lexeme it opens with, written as one with it (apc وتعبانة). sk: {Reflex: 'Yes'} for sa and si, {rel: aux} for the past auxiliary som, si, sme, ste, whose values are the copula's (#251).
     """
 
     model_config = ConfigDict(
@@ -5749,7 +5749,7 @@ class DropBefore1(BaseModel):
 type DropBefore = Annotated[
     UdFeatures | DropBefore1,
     Field(
-        description="Of a `drop`'s `notBefore`, what the word after it has: its values (UD features, all of them), or its Universal Dependencies relation to its own head (`rel`, as its token states it). sk: {Reflex: 'Yes'} for sa and si, {rel: aux} for the past auxiliary som, si, sme, ste, whose values are the copula's (#251).",
+        description="Of a `drop`'s `notBefore`, what the word after it has: its values (UD features, all of them), or its Universal Dependencies relation to its own head (`rel`, as its token states it), or that of a lexeme it opens with, written as one with it (apc وتعبانة). sk: {Reflex: 'Yes'} for sa and si, {rel: aux} for the past auxiliary som, si, sme, ste, whose values are the copula's (#251).",
         title="DropBefore",
     ),
 ]

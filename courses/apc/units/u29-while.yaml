@@ -21,10 +21,11 @@ sentences:
   - {persons: {speaker: m}}
   forms:
     apc-Arab/standard:
-      text: شفتها هي و راجعة من الشغل.
-      tokens: [{surface: شفتها, lexemes: [{lexeme: shef, surface: شفت, base: true}, {lexeme: perf-1sg}, {lexeme: obj-3fs, surface: ها}]}, {surface: هي, lexeme: hiyye}, {surface: و,
-          lexeme: w}, {surface: راجعة, lexemes: [{lexeme: rje3, base: true}, {lexeme: ptcp}, {lexeme: fs}]}, {surface: من, lexeme: men}, {surface: الشغل, lexemes: [{lexeme: el, surface: ال, n: 7, head: 8, rel: det}, {lexeme: shoghl, surface: شغل, base: true, n: 8}, {lexeme: sg}]}]
-      reverse: شفتها هي و راجعة من الشغل
+      text: شفتها هي وراجعة من الشغل.
+      tokens: [{surface: شفتها, lexemes: [{lexeme: shef, surface: شفت, base: true}, {lexeme: perf-1sg}, {lexeme: obj-3fs, surface: ها}]}, {surface: هي, lexeme: hiyye}, {surface: وراجعة, lexemes: [{lexeme: w,
+              surface: و}, {lexeme: rje3, surface: راجعة, base: true}, {lexeme: ptcp}, {lexeme: fs}], vocalized: وراجْعَة}, {surface: من, lexeme: men}, {surface: الشغل, lexemes: [{lexeme: el, surface: ال, n: 7, head: 8, rel: det},
+            {lexeme: shoghl, surface: شغل, base: true, n: 8}, {lexeme: sg}]}]
+      reverse: شفتها هي وراجعة من الشغل
     apc-Latn/arabizi:
       text: shefta hiyye w raj3a men el shoghl.
       tokens: [{surface: shefta, lexemes: [{lexeme: shef, surface: sheft, base: true}, {lexeme: perf-1sg}, {lexeme: obj-3fs, surface: a}]}, {surface: hiyye, lexeme: hiyye},
@@ -36,11 +37,12 @@ sentences:
   node: apc.while.w
   forms:
     apc-Arab/standard:
-      text: دقتلي هي و عم تنطر الباص.
-      tokens: [{surface: دقتلي, lexemes: [{lexeme: de22, surface: دقت, base: true, n: 1}, {lexeme: perf-3fs}, {lexeme: la-1sg, surface: لي}]}, {surface: هي, lexeme: hiyye, n: 3, head: 1, rel: nsubj},
-        {surface: و, lexeme: w, n: 4, head: 6, rel: cc}, {surface: عم, lexeme: 3am}, {surface: تنطر, lexemes: [{lexeme: sub}, {lexeme: impf-3fs}, {lexeme: natar, base: true, n: 6}]}, {surface: الباص, lexemes: [{lexeme: el, surface: ال, n: 7, head: 8, rel: det}, {lexeme: bus, surface: باص, base: true, n: 8}, {lexeme: sg}]}]
+      text: دقتلي هي وعم تنطر الباص.
+      tokens: [{surface: دقتلي, lexemes: [{lexeme: de22, surface: دقت, base: true, n: 1}, {lexeme: perf-3fs}, {lexeme: la-1sg, surface: لي}]}, {surface: هي, lexeme: hiyye, n: 3, head: 1, rel: nsubj}, {
+          surface: وعم, lexemes: [{lexeme: w, surface: و, n: 4, head: 6, rel: cc}, {lexeme: 3am, surface: عم, base: true}], vocalized: وعَم}, {surface: تنطر, lexemes: [{lexeme: sub}, {lexeme: impf-3fs}, {lexeme: natar,
+              base: true, n: 6}]}, {surface: الباص, lexemes: [{lexeme: el, surface: ال, n: 7, head: 8, rel: det}, {lexeme: bus, surface: باص, base: true, n: 8}, {lexeme: sg}]}]
       reverse: |-
-        دقتلي هي و عم تنطر الباص
+        دقتلي هي وعم تنطر الباص
     apc-Latn/arabizi:
       text: da22etli hiyye w 3am tentor el bus.
       tokens: [{surface: da22etli, lexemes: [{lexeme: de22, surface: da22et, base: true, n: 1}, {lexeme: perf-3fs}, {lexeme: la-1sg, surface: li}]}, {surface: hiyye, lexeme: hiyye, n: 3, head: 1, rel: nsubj}, {surface: w, lexeme: w, n: 4, head: 6, rel: cc}, {surface: 3am, lexeme: 3am}, {surface: tentor, lexemes: [{lexeme: sub}, {lexeme: impf-3fs}, {lexeme: natar, base: true, n: 6}]}, {surface: el,
@@ -53,10 +55,11 @@ sentences:
   node: apc.while.w
   forms:
     apc-Arab/standard:
-      text: أكلنا نحنا و عم نحكي.
-      tokens: [{surface: أكلنا, lexemes: [{lexeme: akal, base: true, n: 1}, {lexeme: perf-1pl}]}, {surface: نحنا, lexeme: nehna, n: 2, head: 1, rel: nsubj}, {surface: و, lexeme: w, n: 3, head: 5, rel: cc}, {surface: عم, lexeme: 3am}, {surface: نحكي, lexemes: [{lexeme: sub}, {lexeme: impf-1pl}, {lexeme: 7aka, base: true, n: 5}]}]
+      text: أكلنا نحنا وعم نحكي.
+      tokens: [{surface: أكلنا, lexemes: [{lexeme: akal, base: true, n: 1}, {lexeme: perf-1pl}]}, {surface: نحنا, lexeme: nehna, n: 2, head: 1, rel: nsubj}, {surface: وعم, lexemes: [{lexeme: w, surface: و,
+              n: 3, head: 5, rel: cc}, {lexeme: 3am, surface: عم, base: true}], vocalized: وعَم}, {surface: نحكي, lexemes: [{lexeme: sub}, {lexeme: impf-1pl}, {lexeme: 7aka, base: true, n: 5}]}]
       reverse: |-
-        أكلنا نحنا و عم نحكي
+        أكلنا نحنا وعم نحكي
     apc-Latn/arabizi:
       text: akalna ne7na w 3am ne7ki.
       tokens: [{surface: akalna, lexemes: [{lexeme: akal, base: true, n: 1}, {lexeme: perf-1pl}]}, {surface: ne7na, lexeme: nehna, n: 2, head: 1, rel: nsubj}, {surface: w, lexeme: w, n: 3, head: 5, rel: cc}, {surface: 3am, lexeme: 3am}, {surface: ne7ki, lexemes: [{lexeme: sub}, {lexeme: impf-1pl}, {lexeme: 7aka, base: true, n: 5}]}]
@@ -68,10 +71,11 @@ sentences:
   node: apc.while.w
   forms:
     apc-Arab/standard:
-      text: وصلت هي و تعبانة.
-      tokens: [{surface: وصلت, lexemes: [{lexeme: wesel, base: true, n: 1}, {lexeme: perf-3fs}]}, {surface: هي, lexeme: hiyye, n: 2, head: 1, rel: nsubj}, {surface: و, lexeme: w, n: 3, head: 4, rel: cc}, {surface: تعبانة, lexemes: [{lexeme: ta3ban, base: true, n: 4}, {lexeme: fs}]}]
+      text: وصلت هي وتعبانة.
+      tokens: [{surface: وصلت, lexemes: [{lexeme: wesel, base: true, n: 1}, {lexeme: perf-3fs}]}, {surface: هي, lexeme: hiyye, n: 2, head: 1, rel: nsubj}, {surface: وتعبانة, lexemes: [{lexeme: w, surface: و,
+              n: 3, head: 4, rel: cc}, {lexeme: ta3ban, surface: تعبانة, base: true, n: 4}, {lexeme: fs}], vocalized: وتَعْبانِة}]
       reverse: |-
-        وصلت هي و تعبانة
+        وصلت هي وتعبانة
         وصلت تعبانة
     apc-Latn/arabizi:
       text: weslet hiyye w ta3bane.
@@ -87,10 +91,12 @@ sentences:
   node: apc.while.w
   forms:
     apc-Arab/standard:
-      text: ضحك هو و عم يقرا الكتاب.
-      tokens: [{surface: ضحك, lexemes: [{lexeme: de7ek, base: true, n: 1}, {lexeme: perf-3ms}]}, {surface: هو, lexeme: huwwe, n: 2, head: 1, rel: nsubj}, {surface: و, lexeme: w, n: 3, head: 5, rel: cc}, {surface: عم, lexeme: 3am}, {surface: يقرا, lexemes: [{lexeme: sub}, {lexeme: impf-3}, {lexeme: 2ara, base: true, n: 5}, {lexeme: ms.verb}]}, {surface: الكتاب, lexemes: [{lexeme: el, surface: ال, n: 6, head: 7, rel: det}, {lexeme: ktab, surface: كتاب, base: true, n: 7}, {lexeme: sg}]}]
+      text: ضحك هو وعم يقرا الكتاب.
+      tokens: [{surface: ضحك, lexemes: [{lexeme: de7ek, base: true, n: 1}, {lexeme: perf-3ms}]}, {surface: هو, lexeme: huwwe, n: 2, head: 1, rel: nsubj}, {surface: وعم, lexemes: [{lexeme: w, surface: و,
+              n: 3, head: 5, rel: cc}, {lexeme: 3am, surface: عم, base: true}], vocalized: وعَم}, {surface: يقرا, lexemes: [{lexeme: sub}, {lexeme: impf-3}, {lexeme: 2ara, base: true, n: 5}, {lexeme: ms.verb}]}, {surface: الكتاب,
+          lexemes: [{lexeme: el, surface: ال, n: 6, head: 7, rel: det}, {lexeme: ktab, surface: كتاب, base: true, n: 7}, {lexeme: sg}]}]
       reverse: |-
-        ضحك هو و عم يقرا الكتاب
+        ضحك هو وعم يقرا الكتاب
     apc-Latn/arabizi:
       text: de7ek huwwe w 3am ye2ra el ktab.
       tokens: [{surface: de7ek, lexemes: [{lexeme: de7ek, base: true, n: 1}, {lexeme: perf-3ms}]}, {surface: huwwe, lexeme: huwwe, n: 2, head: 1, rel: nsubj}, {surface: w, lexeme: w, n: 3, head: 5, rel: cc}, {surface: 3am, lexeme: 3am}, {surface: ye2ra, lexemes: [{lexeme: sub}, {lexeme: impf-3}, {lexeme: 2ara, base: true, n: 5}, {lexeme: ms.verb}]}, {surface: el, lexeme: el, n: 6, head: 7, rel: det}, {surface: ktab, lexemes: [{lexeme: ktab, base: true, n: 7}, {lexeme: sg}]}]
@@ -104,10 +110,10 @@ sentences:
   - {persons: {speaker: f}}
   forms:
     apc-Arab/standard:
-      text: عرفت هيك أنا و ببيروت.
-      tokens: [{surface: عرفت, lexemes: [{lexeme: 3eref, base: true}, {lexeme: perf-1sg}]}, {surface: هيك, lexeme: hek}, {surface: أنا, lexeme: ana, n: 3, head: 6, rel: nsubj}, {surface: و, lexeme: w, n: 4, head: 6, rel: cc}, {surface: ببيروت, lexemes: [
-            {lexeme: b, surface: ب, n: 5, head: 6, rel: case}, {lexeme: beirut, surface: بيروت, base: true, n: 6}]}]
-      reverse: عرفت هيك أنا و ببيروت
+      text: عرفت هيك أنا وببيروت.
+      tokens: [{surface: عرفت, lexemes: [{lexeme: 3eref, base: true}, {lexeme: perf-1sg}]}, {surface: هيك, lexeme: hek}, {surface: أنا, lexeme: ana, n: 3, head: 6, rel: nsubj}, {surface: وببيروت, lexemes: [
+            {lexeme: w, surface: و, n: 4, head: 6, rel: cc}, {lexeme: b, surface: ب, n: 5, head: 6, rel: case}, {lexeme: beirut, surface: بيروت, base: true, n: 6}], vocalized: وبْبيروت}]
+      reverse: عرفت هيك أنا وببيروت
     apc-Latn/arabizi:
       text: 3reft hek ana w b Beirut.
       tokens: [{surface: 3reft, lexemes: [{lexeme: 3eref, base: true}, {lexeme: perf-1sg}]}, {surface: hek, lexeme: hek}, {surface: ana, lexeme: ana, n: 3, head: 6, rel: nsubj}, {surface: w, lexeme: w, n: 4, head: 6, rel: cc}, {surface: b, lexeme: b,
@@ -290,10 +296,10 @@ sentences:
   node: apc.while.markers
   forms:
     apc-Arab/standard:
-      text: أكلنا، حكينا، و هيك.
-      tokens: [{surface: أكلنا, lexemes: [{lexeme: akal, base: true}, {lexeme: perf-1pl}]}, {surface: حكينا, lexemes: [{lexeme: 7aka, base: true}, {lexeme: perf-1pl}]}, {surface: و, lexeme: w},
-        {surface: هيك, lexeme: hek}]
-      reverse: أكلنا حكينا و هيك
+      text: أكلنا، حكينا، وهيك.
+      tokens: [{surface: أكلنا, lexemes: [{lexeme: akal, base: true}, {lexeme: perf-1pl}]}, {surface: حكينا, lexemes: [{lexeme: 7aka, base: true}, {lexeme: perf-1pl}]}, {surface: وهيك, lexemes: [{lexeme: w,
+              surface: و}, {lexeme: hek, surface: هيك, base: true}], vocalized: وهيك}]
+      reverse: أكلنا حكينا وهيك
     apc-Latn/arabizi:
       text: akalna, 7akayna, w hek.
       tokens: [{surface: akalna, lexemes: [{lexeme: akal, base: true}, {lexeme: perf-1pl}]}, {surface: 7akayna, lexemes: [{lexeme: 7aka, base: true}, {lexeme: perf-1pl}]}, {surface: w, lexeme: w},
@@ -440,8 +446,9 @@ stories:
       speaker: maya
       forms:
         apc-Arab/standard:
-          text: إيه، كِلّ يوم، و هيك.
-          tokens: [{surface: إيه, lexeme: eh}, {surface: كِلّ, lexeme: kell}, {surface: يوم, lexemes: [{lexeme: yom, base: true}, {lexeme: sg}]}, {surface: و, lexeme: w}, {surface: هيك, lexeme: hek}]
+          text: إيه، كِلّ يوم، وهيك.
+          tokens: [{surface: إيه, lexeme: eh}, {surface: كِلّ, lexeme: kell}, {surface: يوم, lexemes: [{lexeme: yom, base: true}, {lexeme: sg}]}, {surface: وهيك, lexemes: [{lexeme: w, surface: و}, {lexeme: hek,
+                  surface: هيك, base: true}], vocalized: وهيك}]
         apc-Latn/arabizi:
           text: eh, kell yom, w hek.
           tokens: [{surface: eh, lexeme: eh}, {surface: kell, lexeme: kell}, {surface: yom, lexemes: [{lexeme: yom, base: true}, {lexeme: sg}]}, {surface: w, lexeme: w}, {surface: hek, lexeme: hek}]
