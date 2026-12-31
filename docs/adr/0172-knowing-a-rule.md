@@ -494,7 +494,7 @@ names no atom: it has no memory, no gate and no two-word rule. The compiler stil
 
 §8's last step: the rules of phrases and of order. Drafted by a session. The owner asked to dig deeper into its three questions
 ([#552](https://github.com/iwsfutcmd/nabu/issues/552#issuecomment-8234331402)), and said of the answers worked out then, 2026-12-30:
-"Your answers sound good." This text is rewritten by them (at the end). Accepted by the owner on 2026-12-31. What is built: steps 0 to 2 and the memory of step 3 ("As built", at the end); not yet the gates that test these rules, nor step 4.
+"Your answers sound good." This text is rewritten by them (at the end). Accepted by the owner on 2026-12-31. What is built: steps 0 to 2, the memory of step 3, and step 4 ("As built", at the end); not yet the gates that test these rules.
 
 **What is a rule here, and what is a word's own.** §1's line holds: what the data derives is a rule's, what an entry lists
 is the lexeme's. So
@@ -593,4 +593,9 @@ composed sentences by them. The simulated learner of step 7 judges (3) and (4), 
 - *A side is missed* where the two words were both typed the other way round in an answer not accepted; accepted so, it says nothing.
 - *The noun's gender* is a memory beside the rules' (`replayAtoms`, `lexeme:mano|Gender`), not a card of the learner state: it is shown by any word that
   agrees with it, typed or chosen among forms, and nothing asks it by itself yet.
+- *A session may ask one* (step 4): the composed sentence that uses a rule on a new word, one a session (§4, 4), may use a rule of a phrase
+  on two words never seen together, once both were read, in every course that composes sentences. Of a rule not shown yet a noun that
+  does not show its gender comes first; of one shown, a pair that would establish it. A session may come out 2 points under its target for one
+  (`PHRASE_SLACK`), less than for a word built (5): at 5 a weak learner of es, simulated for a month on three seeds, fell from 79.3% right to 77.9, below
+  the line where practice takes over (78%); at 2 they keep 78.9. A strong learner is asked one in about half their sessions (sk) or each of them (es).
 - *A rule the lessons write with one value alone* (mr's objects, all third persons) chooses nothing, and has no memory.

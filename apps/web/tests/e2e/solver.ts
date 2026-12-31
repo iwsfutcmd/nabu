@@ -10,7 +10,7 @@ import { restrictMedia } from "@nabu/core/offline";
 import { readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import AxeBuilder from "@axe-core/playwright";
-import { askedParts, exerciseRefOf, paceOf, pathNodes, plan, replayAtoms, replay, type SessionRequest } from "@nabu/core/learner";
+import { askedParts, exerciseRefOf, paceOf, pathNodes, plan, remembersRules, replayAtoms, replay, type SessionRequest } from "@nabu/core/learner";
 import { asksOf, lessonNodes, onTrack, readCourse, retryOf, skillOf, speechSupportOf, type CourseView, type Exercise } from "@nabu/core/lesson";
 import { graphemes, surfaceOf } from "@nabu/core/text";
 import type { BundleManifest, LearnerEvent, OrthographyId, PartCredit, PartId, SchemeId } from "@nabu/schema";
@@ -101,7 +101,7 @@ export const planned = (
   const facetsOff = facetsOffOf(off);
   // At the pace the app reads from the same log (ADR 0105); the tests never choose one.
   const pace = paceOf(on, state, now.toISOString(), "auto", facetsOff).band;
-  return plan(on, state, request, { now: now.toISOString(), today: localDateIn(now, timeZone), seed, speech: speechSupportOf(course, 0), pace, facetsOff, reading, gates: true, atoms: on.builds === true ? replayAtoms(on, log) : undefined, ...(exclude.size === 0 ? {} : { exclude }) }).exercises;
+  return plan(on, state, request, { now: now.toISOString(), today: localDateIn(now, timeZone), seed, speech: speechSupportOf(course, 0), pace, facetsOff, reading, gates: true, atoms: remembersRules(on) ? replayAtoms(on, log) : undefined, ...(exclude.size === 0 ? {} : { exclude }) }).exercises;
 };
 
 /**

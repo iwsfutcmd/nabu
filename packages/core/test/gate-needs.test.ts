@@ -8,7 +8,7 @@ import type { LearnerEvent } from "@nabu/schema";
 import { describe, expect, it } from "vitest";
 import { GATE } from "../src/learner/gate-settings.ts";
 import { creditedKeys } from "../src/learner/due.ts";
-import { cardKey, emptyLearnerState, gateIndex, gateNeeds, knownPart, learnedOf, nearestGates, PACE, plan, readyOf, replay, skillsAsked, type LearnerState, type NearGate } from "../src/learner/index.ts";
+import { cardKey, emptyLearnerState, gateIndex, gateNeeds, knownPart, learnedOf, nearestGates, openGates, PACE, plan, readyOf, replay, skillsAsked, type LearnerState } from "../src/learner/index.ts";
 import { lessonNodes, onTrack, targetLexeme } from "../src/lesson/index.ts";
 import { loadCourse } from "./learner-fixtures.ts";
 import { simulate } from "./simulator.ts";
@@ -144,33 +144,35 @@ describe("nearestGates on a sentence resting on a bound lexeme not ready yet (#5
 });
 
 describe("nearestGates on a target several sentences could open", () => {
-  // fa's main track on day 6 (seed 41): lexeme:kist is near on three sentences at once; one opening is enough.
+  // Each evening of fa's main track (seed 41), where some target is near on more than one sentence at once.
   const course = loadCourse("fa", undefined);
   const log: LearnerEvent[] = [];
-  simulate("fa", undefined, 41, 1.3, (e) => log.push(e), { days: 6, gates: true });
-  const state = replay(log);
-  const near = nearestGates(course, state, { today: log.at(-1)?.localDate ?? "2026-01-06" });
-
-  it("takes the target once", () => {
-    expect(near.map((n) => n.target)).toContain("lexeme:kist");
-    expect(new Set(near.map((n) => n.target)).size).toBe(near.length);
+  simulate("fa", undefined, 41, 1.3, (e) => log.push(e), { days: 14, gates: true });
+  const testing = (target: string) => gateIndex(course).pool.filter(({ sentence }) => (sentence.tests ?? []).some((t) => t.target === target));
+  const evenings = [...new Set(log.map((e) => e.localDate))].map((today) => {
+    const state = replay(log.filter((e) => e.localDate <= today));
+    return { today, state, near: nearestGates(course, state, { today }) };
   });
-});
 
-describe("nearestGates on a target that can open now", () => {
-  // fa's main track on day 6 (seed 41): lexeme:kist is near on three sentences. Once the one taken waits on no
-  // skill, that gate can open as it stands, and the target is asked of neither other sentence.
-  const course = loadCourse("fa", undefined);
-  const log: LearnerEvent[] = [];
-  simulate("fa", undefined, 41, 1.3, (e) => log.push(e), { days: 6, gates: true });
-  const state = replay(log);
-  const today = log.at(-1)?.localDate ?? "2026-01-06";
-  const kist = nearestGates(course, state, { today }).find((n) => n.target === "lexeme:kist") as NearGate;
+  it("takes each target once", () => {
+    let several = 0;
+    for (const { state, near } of evenings) {
+      expect(new Set(near.map((n) => n.target)).size).toBe(near.length);
+      several += near.filter((n) => testing(n.target).filter(({ sentence }) => state.completedNodes.includes(sentence.node)).length > 1).length;
+    }
+    expect(several).toBeGreaterThan(0);
+  });
 
-  it("is left out", () => {
-    expect(kist).toBeDefined();
-    const shown = Object.fromEntries(kist.keys.map((k) => [k, today]));
-    const after = nearestGates(course, { ...state, shown: { ...state.shown, ...shown } }, { today });
-    expect(after.map((n) => n.target)).not.toContain("lexeme:kist");
+  // Once a target's gate can open as it stands, the target is asked of no other sentence.
+  it("leaves out a target that can open now", () => {
+    let opened = 0;
+    for (const { today, state, near } of evenings)
+      for (const n of near) {
+        const after = { ...state, shown: { ...state.shown, ...Object.fromEntries(n.keys.map((k) => [k, today])) } };
+        if (!openGates(course, after, { today }).some((g) => g.test.target === n.target)) continue;
+        opened++;
+        expect(nearestGates(course, after, { today }).map((a) => a.target), n.target).not.toContain(n.target);
+      }
+    expect(opened).toBeGreaterThan(0);
   });
 });

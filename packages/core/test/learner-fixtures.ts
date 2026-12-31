@@ -1,9 +1,10 @@
 /** Shared helpers for learner tests: courses from the built bundles (pnpm bundles), and event builders. */
 import { readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import type { AliasTable, BundleManifest, LearnerEvent, PartCredit, Prediction } from "@nabu/schema";
-import { creditOf, practised, rightCredits } from "../src/learner/credit.ts";
+import type { AliasTable, BundleManifest, LearnerEvent, PartCredit, PhraseCredit, Prediction } from "@nabu/schema";
+import { creditOf, practised, rightCredits, rightOutcome } from "../src/learner/credit.ts";
 import { exerciseRefOf } from "../src/learner/events.ts";
+import { phraseCredits } from "../src/learner/phrases.ts";
 import { displayedBefore, displayedWith, lexemesById, readCourse, type CourseView, type Exercise } from "../src/lesson/index.ts";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
@@ -57,6 +58,12 @@ const creditsOf = (course: CourseView, ex: Exercise, correct: boolean): PartCred
     ? [...rightCredits(course, ex, true)]
     : creditOf(ex, { verdict: "WRONG", notes: [] }, course.profiles, lexemesById(course)).filter((c) => practised(course, c.skill));
 
+/** What an answer exactly right says of its phrases' rules, as the player logs it. */
+const phrasesRight = (course: CourseView, ex: Exercise): { phrases?: PhraseCredit[] } => {
+  const phrases = phraseCredits(ex, rightOutcome(ex, course.profiles), course);
+  return phrases.length > 0 ? { phrases: [...phrases] } : {};
+};
+
 /** What a card displays, or nothing for a card a test made by hand without its texts. */
 const shownBy = (show: () => ReturnType<typeof displayedBefore>): ReturnType<typeof displayedBefore> => {
   try {
@@ -108,7 +115,7 @@ export const eventFactory = (course: CourseView, bundle: string): EventFactory =
       // Self-rated speaking (tier 0) carries the learner's rating, as the player logs it (ADR 0099).
       input: { method: "choice", latencyMs, ...(ex.template === "speak.tier-0" ? { selfRating: correct ? ("good" as const) : ("again" as const) } : {}) },
       // A missed gate (ADR 0173 §3) logs what it missed: here what it tests, nothing else named.
-      outcome: { kind: correct ? "CORRECT" : "WRONG", notes: [], labels: [], parts: creditsOf(course, ex, correct), ...(!correct && (ex.template === "gate-produce" || ex.template === "gate-understand") ? { gate: { tested: true, others: [] } } : {}) },
+      outcome: { kind: correct ? "CORRECT" : "WRONG", notes: [], labels: [], parts: creditsOf(course, ex, correct), ...(correct && phrasesRight(course, ex)), ...(!correct && (ex.template === "gate-produce" || ex.template === "gate-understand") ? { gate: { tested: true, others: [] } } : {}) },
       ...(prediction === undefined ? {} : { prediction }),
       // What the answer adds to what the card displayed (ADR 0146), as the player logs it.
       displayed: shownBy(() => displayedWith(course, ex)),

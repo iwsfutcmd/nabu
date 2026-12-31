@@ -27,6 +27,7 @@ import {
   plannable,
   practicableMistakes,
   readingsShown,
+  remembersRules,
   replayAtoms,
   MAIN_TRACK,
   replayFor,
@@ -1263,7 +1264,7 @@ const startOptions = (request: SessionRequest, planned: SessionPlan) => ({ retri
  * What the learner has shown of the course's rules (ADR 0172 §2), where it has words to build for them (§4): read
  * from the course's log as a session opens, since the learner state holds none of it.
  */
-const atomsFor = async (course: CourseView, store: EventStore): Promise<AtomMemories | undefined> => (course.builds === true ? replayAtoms(course, await store.eventsOf(course.id)) : undefined);
+const atomsFor = async (course: CourseView, store: EventStore): Promise<AtomMemories | undefined> => (remembersRules(course) ? replayAtoms(course, await store.eventsOf(course.id)) : undefined);
 
 /** Plans a new session from the learner's state as it opens (§9.4); its plan is kept from when it starts until it ends (S3). */
 const plannedSetup = (props: SessionProps, route: string, atoms: AtomMemories | undefined): Setup => {

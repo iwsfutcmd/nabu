@@ -10,22 +10,29 @@
  * built from its parts only then, ADR 0152), its lesson is behind the learner, and one of its atoms is not
  * established and was never met on it.
  *
- * And which composed sentences use such a rule on a new word (§4, 4): the same evidence, among other words.
+ * And which composed sentences use such a rule on a new word (§4, 4): the same evidence, among other words. Or a rule of a
+ * phrase (the amendment of 2026-12-30) on two words never seen together, in any course that composes sentences: the change
+ * makes the word that shows it. Of a rule not shown yet, a noun that does not show its gender is asked first; of one
+ * shown once, a pair that would establish it.
  */
-import type { BundleAtom } from "@nabu/schema";
+import type { BundleAtom, BundleComposed } from "@nabu/schema";
 import type { CourseView } from "../lesson/course.ts";
 import type { TellApart, Transform, WordBuild, WordPart } from "../lesson/exercise.ts";
 import type { Rng } from "../lesson/rng.ts";
 import { targetLexeme } from "../lesson/gate.ts";
 import { formsOf, makeTellApart, makeWordBuild, transformInto } from "../lesson/templates.ts";
-import { atomEstablished, type AtomMemories, type AtomMemory } from "./atoms.ts";
+import { atomEstablished, pairKey, phraseRules, phraseWorth, type AtomMemories, type AtomMemory } from "./atoms.ts";
+import { pairsAsked, type PhrasePair } from "./phrases.ts";
 import { cardKey, readingSkill, type LearnerState } from "./state.ts";
 
 /** How many a plan chooses among: each for another atom, so that the choice is between rules, not between words. REVIEW. */
 const OFFERED = 6;
 
+/** An atom and what it would be new evidence on: a word, or a phrase's pair of words (`pairKey`). */
+type Evidence = BundleAtom & { readonly pair?: PhrasePair };
+
 /** The pairs of an atom and a word that would be new evidence: the atom not established, never met on the word, and shown by no word today already. */
-const newOf = (pairs: readonly BundleAtom[], atoms: AtomMemories, today: string): readonly BundleAtom[] =>
+const newOf = (pairs: readonly Evidence[], atoms: AtomMemories, today: string): readonly Evidence[] =>
   pairs.filter(({ atom, host }) => {
     const memory = atoms.get(atom);
     if (atomEstablished(memory)) return false;
@@ -68,16 +75,17 @@ const toldApart = (memory: AtomMemory | undefined): boolean => memory !== undefi
  * What would be new evidence, the atoms with the fewest words shown first (§6), of those the ones met on the most words
  * (likeliest to be known by now), then the ones told apart, then in the path's order.
  */
-const ranked = <T>(of: readonly T[], pairsOf: (x: T) => readonly BundleAtom[], atoms: AtomMemories, today: string): readonly { readonly x: T; readonly wanted: readonly BundleAtom[] }[] =>
+const ranked = <T>(of: readonly T[], pairsOf: (x: T) => readonly Evidence[], atoms: AtomMemories, today: string): readonly { readonly x: T; readonly wanted: readonly BundleAtom[] }[] =>
   of
     .flatMap((x) => {
       const wanted = newOf(pairsOf(x), atoms, today);
       const shown = Math.min(...wanted.map(({ atom }) => Object.keys(atoms.get(atom)?.shown ?? {}).length));
       const unseen = wanted.some(({ atom }) => toldApart(atoms.get(atom))) ? 0 : 1;
       const met = Math.min(...wanted.map(({ atom }) => Object.keys(atoms.get(atom)?.seen ?? {}).length));
-      return wanted.length === 0 ? [] : [{ x, wanted, shown, unseen, met }];
+      const worth = Math.max(0, ...wanted.map(({ atom, pair }) => (pair === undefined ? 0 : phraseWorth(atoms.get(atom), pair))));
+      return wanted.length === 0 ? [] : [{ x, wanted, shown, worth, unseen, met }];
     })
-    .sort((a, b) => a.shown - b.shown || b.met - a.met || a.unseen - b.unseen);
+    .sort((a, b) => a.shown - b.shown || b.worth - a.worth || b.met - a.met || a.unseen - b.unseen);
 
 /** Up to `OFFERED` cards, each for an atom none before it is for. */
 const offered = <T, C>(of: ReturnType<typeof ranked<T>>, make: (x: T, wanted: readonly BundleAtom[]) => C | undefined): readonly C[] => {
@@ -106,12 +114,19 @@ export const wordsToBuild = (course: CourseView, state: LearnerState, atoms: Ato
   });
 };
 
+/** A composed sentence that would be new evidence of a rule; `phrase`: of a phrase's alone, never of an ending's. */
+export interface UsingRule {
+  readonly ex: Transform;
+  readonly phrase: boolean;
+}
+
 /**
  * The composed sentences to ask now, each the change of a sentence the learner has met. A rule that names a lexeme is asked
  * once that was read; and every rule once it was shown (§4's order: built, then used), where the course has a word to build
- * for it: a whole sentence is missed more easily, and a word missed is new no more.
+ * for it: a whole sentence is missed more easily, and a word missed is new no more. A phrase's rule is asked once both its words
+ * were read: only a sentence shows it.
  */
-export const sentencesToUse = (course: CourseView, state: LearnerState, atoms: AtomMemories, today: string): readonly Transform[] => {
+export const sentencesToUse = (course: CourseView, state: LearnerState, atoms: AtomMemories, today: string): readonly UsingRule[] => {
   const done = new Set(state.completedNodes);
   const recognized = recognizer(course, state);
   const open = course.units.flatMap((u) => (u.composed ?? []).filter((c) => done.has(c.node)).map((c) => ({ c, u })));
@@ -121,11 +136,15 @@ export const sentencesToUse = (course: CourseView, state: LearnerState, atoms: A
     const lexeme = targetLexeme(atom);
     return recognized(host) && (lexeme === undefined || recognized(lexeme));
   };
+  const rules = phraseRules(course);
+  const phrased = (c: BundleComposed): readonly Evidence[] =>
+    pairsAsked(course, c).flatMap((pair) => (rules.has(pair.atom) && recognized(pair.shows) && recognized(pair.decides) ? [{ atom: pair.atom, host: pairKey(pair), pair }] : []));
   return offered(
-    ranked(open, ({ c }) => (c.forms[course.orthography]?.atoms ?? []).filter(known), atoms, today),
-    ({ c, u }) => {
+    ranked(open, ({ c }): readonly Evidence[] => [...(c.forms[course.orthography]?.atoms ?? []).filter(known), ...phrased(c)], atoms, today),
+    ({ c, u }, wanted) => {
       const s = u.sentences.find((x) => x.id === c.from);
-      return s === undefined ? undefined : transformInto(course, s, c);
+      const ex = s === undefined ? undefined : transformInto(course, s, c);
+      return ex === undefined ? undefined : { ex, phrase: wanted.every(({ atom }) => rules.has(atom)) };
     },
   );
 };

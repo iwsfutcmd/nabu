@@ -704,8 +704,9 @@ Home in debug mode, and its notes are languages/arb/notes/rules.md.
   the engine's `rivals`, never worked out in Python). The cards are `word-build` (core `wordsToBuild`) and `tell-apart`
   (`wordsToTell`: before the rule is first shown; credits no lexeme, only the atom's `told`; over it other words that
   take the atom and one that does not, `like`/`unlike`), one of each a session; a composed sentence that uses a rule on
-  a new word (its `atoms`; `sentencesToUse`, once a word built has shown the rule) shares the built word's slot. `plan`
-  asks them only where given `atoms` (`replayAtoms` of the course's log; the web's `atomsFor`, the e2e solver, the
+  a new word (its `atoms`; `sentencesToUse`, once a word built has shown the rule), or a rule of a phrase on a new pair of words (in every
+  course that composes), shares the built word's slot. `plan`
+  asks them only where given `atoms` (`replayAtoms` of the course's log, where `remembersRules` says so; the web's `atomsFor`, the e2e solver, the
   simulator). Tune them only against the simulated learner who learns rules (`rules` in test/simulator.ts,
   test/rules-simulation.test.ts).
 
