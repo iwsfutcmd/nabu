@@ -60,6 +60,29 @@ describe("what a typed sentence says of its phrases' rules", () => {
   });
 });
 
+describe("which of a preposition's two cases (phrase:case|motion)", () => {
+  const sk = loadCourse("sk", "sk-Latn/standard");
+  const grade = createGrader(sk);
+  /** What an answer to a sentence of these words says of the choice. */
+  const motion = (sentence: string, text: string) => {
+    const s = sk.units.flatMap((u) => u.sentences).find((x) => x.forms["sk-Latn/standard"]?.text.tokens.map((t) => t.surface).join("") === sentence);
+    const ex = sampleExercise(sk, "translate-type.l1-l2", 1, (x) => x.item === s?.id);
+    if (ex === undefined) throw new Error(`no typed card of ${sentence}`);
+    return phraseCredits(ex, gradeExercise(ex, { tag: "text", text }, grade), sk).find((c) => c.atom === "phrase:case|motion");
+  };
+
+  it("differs by what the case means, not by the case", () => {
+    expect(motion("Idem na námestie.", "Idem na námestie")).toEqual({ atom: "phrase:case|motion", shows: "lexeme:námestie", decides: "lexeme:na", value: "goal", says: "right" });
+    expect(motion("Mačka je pod stolom.", "Mačka je pod stolom")).toMatchObject({ decides: "lexeme:pod", value: "location", says: "right" });
+    expect(motion("Na stole je veľa kníh.", "Na stole je veľa kníh")).toMatchObject({ decides: "lexeme:na", value: "location", says: "right" });
+  });
+
+  it("is missed by the case of the other meaning", () => {
+    expect(motion("Idem na námestie.", "Idem na námestí")?.says).toBe("missed");
+    expect(motion("Mačka je pod stolom.", "Mačka je pod stôl")?.says).toBe("missed");
+  });
+});
+
 type Credit = NonNullable<AnswerSubmitted["outcome"]["phrases"]>[number];
 const GENDER = "phrase:amod|Gender";
 const of = (shows: string, decides: string, value: string, noun: NonNullable<Credit["noun"]>, said: Credit["says"] = "right"): Credit => ({ atom: GENDER, shows: `lexeme:${shows}`, decides: `lexeme:${decides}`, value, noun, says: said });

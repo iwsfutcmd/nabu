@@ -100,9 +100,10 @@ def pair_of(shows: list[dict[str, Any]], decides: list[dict[str, Any]]) -> Pair 
 
 
 def value_of(atom: Mapping[str, Any]) -> str | None:
-    """The value core's atom has there; a case a role asks (`as`) is one value by its nature, with
-    nothing to tell apart."""
-    value = atom.get("value") if atom["by"] != "as" else None
+    """The value core's atom has there, or what it means where a word chooses it by meaning (sk na:
+    goal, location); a case a role asks (`as`) is one value by its nature, with nothing to tell
+    apart."""
+    value = atom.get("meaning", atom.get("value")) if atom["by"] != "as" else None
     return None if value is None else str(value)
 
 

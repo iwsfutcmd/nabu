@@ -722,11 +722,12 @@
       "required": ["atom", "shows", "decides"],
       "additionalProperties": false,
       "properties": {
-        "atom": { "description": "The rule, a relation and what it decides: phrase:amod|Gender (an adjective takes its noun's gender), phrase:nsubj|as (a subject stands in the nominative), phrase:amod|at (an adjective stands before its noun).", "type": "string", "pattern": "^phrase:" },
+        "atom": { "description": "The rule, a relation and what it decides: phrase:amod|Gender (an adjective takes its noun's gender), phrase:nsubj|as (a subject stands in the nominative), phrase:amod|at (an adjective stands before its noun), phrase:case|motion (which of its two cases a preposition gives its noun: where to, or where).", "type": "string", "pattern": "^phrase:" },
         "shows": { "description": "The token whose form or place shows it, by index in `text`.", "type": "integer", "minimum": 0 },
         "decides": { "description": "The token that decides it: the noun an adjective agrees with, a verb's subject.", "type": "integer", "minimum": 0 },
         "feature": { "description": "The feature of the token that shows it; absent for a side.", "type": "string" },
         "value": { "description": "That feature's value there.", "type": "string" },
+        "meaning": { "description": "Of a rule that chooses between two values one word governs (phrase:case|motion: sk na), what this one means there: goal, location. Two of the rule's uses differ by it, never by the value alone (sk na takes the locative for where, pod the instrumental).", "$ref": "common.schema.json#/$defs/Slug" },
         "noun": { "description": "Of a value the deciding noun has of its own (its gender): whether the noun ends as what agrees with that value does (`shows`: casa blanca), as what agrees with another (`misleads`: mano blanca), or as neither (`hides`: noche blanca).", "enum": ["shows", "misleads", "hides"] }
       }
     },
