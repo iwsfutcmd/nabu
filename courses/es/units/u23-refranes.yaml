@@ -1085,6 +1085,22 @@ sentences:
   provenance:
     author: llm:claude@es-gates-v1
     status: draft
+- id: s.u23.76
+  node: es.u23.en-talla
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Yo como arroz con camarones.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: como, lexemes: [{lexeme: comer, base: true}, {lexeme: pres.1sg}]}, {surface: arroz, lexemes: [{lexeme: arroz, base: true}, {lexeme: sg}]}, {surface: con,
+          lexeme: con}, {surface: camarones, lexemes: [{lexeme: camarón, surface: camaron, base: true}, {lexeme: pl, surface: es}]}]
+      reverse: |-
+        Yo como arroz con camarones
+        como arroz con camarones
+  translations:
+    en: I eat rice with shrimp.
+  provenance:
+    author: llm:claude@es-gates-phrases-v1
+    status: draft
 stories:
 - id: es.story.u23
   node: es.u23.story

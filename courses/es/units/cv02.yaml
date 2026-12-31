@@ -668,6 +668,37 @@ sentences:
   provenance:
     author: llm:claude@es-gates-v1
     status: draft
+- id: s.cv02.42
+  node: es.cv02.outside
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Ella tiene una cocina grande.
+      tokens: [{surface: Ella, lexeme: ella}, {surface: tiene, lexemes: [{lexeme: tener, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: una, lexemes: [{lexeme: un, base: true}, {lexeme: fem}, {
+              lexeme: sg}]}, {surface: cocina, lexemes: [{lexeme: cocina, base: true}, {lexeme: sg}]}, {surface: grande, lexemes: [{lexeme: grande, base: true}, {lexeme: fem}, {lexeme: sg}]}]
+      reverse: |-
+        Ella tiene una cocina grande
+        tiene una cocina grande
+  translations:
+    en: She has a big kitchen.
+  provenance:
+    author: llm:claude@es-gates-phrases-v1
+    status: draft
+- id: s.cv02.43
+  node: es.cv02.outside
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Hay casas viejas en la calle.
+      tokens: [{surface: Hay, lexemes: [{lexeme: hay, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: casas, lexemes: [{lexeme: casa, base: true}, {lexeme: pl}]}, {surface: viejas, lexemes: [{lexeme: viejo,
+              surface: viej, base: true}, {lexeme: fem, surface: a}, {lexeme: pl, surface: s}]}, {surface: en, lexeme: en}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]},
+        {surface: calle, lexemes: [{lexeme: calle, base: true}, {lexeme: sg}]}]
+      reverse: Hay casas viejas en la calle
+  translations:
+    en: There are old houses on the street.
+  provenance:
+    author: llm:claude@es-gates-phrases-v1
+    status: draft
 stories:
 - id: es.story.cv02
   node: es.cv02.story

@@ -877,6 +877,50 @@ sentences:
   provenance:
     author: llm:claude@apc-gates-v1
     status: draft
+- id: s.time.107
+  node: apc.time.calendar
+  gate: true
+  tags:
+  - persons:
+      speaker: m
+  forms:
+    apc-Arab/standard:
+      text: أنا فاضي نهار الأحد.
+      tokens: [{surface: أنا, lexeme: ana}, {surface: فاضي, lexemes: [{lexeme: fadi, base: true}, {lexeme: ms}]}, {surface: نهار, lexemes: [{lexeme: nhar, base: true}, {lexeme: sg}]}, {surface: الأحد, lexemes: [
+            {lexeme: el, surface: ال}, {lexeme: a7ad, surface: أحد, base: true}, {lexeme: sg}]}]
+      reverse: أنا فاضي نهار الأحد
+    apc-Latn/arabizi:
+      text: ana fadi nhar el a7ad.
+      tokens: [{surface: ana, lexeme: ana}, {surface: fadi, lexemes: [{lexeme: fadi, base: true}, {lexeme: ms}]}, {surface: nhar, lexemes: [{lexeme: nhar, base: true}, {lexeme: sg}]}, {surface: el, lexeme: el},
+        {surface: a7ad, lexemes: [{lexeme: a7ad, base: true}, {lexeme: sg}]}]
+      reverse: ana fadi nhar el a7ad
+  translations:
+    en: I('m| am) free [on] Sunday.
+  provenance:
+    author: llm:claude@apc-gates-phrases-v1
+    status: draft
+- id: s.time.108
+  node: apc.time.calendar
+  gate: true
+  tags:
+  - persons:
+      speaker: m
+  forms:
+    apc-Arab/standard:
+      text: أنا فاضي نهار الخميس.
+      tokens: [{surface: أنا, lexeme: ana}, {surface: فاضي, lexemes: [{lexeme: fadi, base: true}, {lexeme: ms}]}, {surface: نهار, lexemes: [{lexeme: nhar, base: true}, {lexeme: sg}]}, {surface: الخميس,
+          lexemes: [{lexeme: el, surface: ال}, {lexeme: khamis, surface: خميس, base: true}, {lexeme: sg}]}]
+      reverse: أنا فاضي نهار الخميس
+    apc-Latn/arabizi:
+      text: ana fadi nhar el khamis.
+      tokens: [{surface: ana, lexeme: ana}, {surface: fadi, lexemes: [{lexeme: fadi, base: true}, {lexeme: ms}]}, {surface: nhar, lexemes: [{lexeme: nhar, base: true}, {lexeme: sg}]}, {surface: el, lexeme: el},
+        {surface: khamis, lexemes: [{lexeme: khamis, base: true}, {lexeme: sg}]}]
+      reverse: ana fadi nhar el khamis
+  translations:
+    en: I('m| am) free [on] Thursday.
+  provenance:
+    author: llm:claude@apc-gates-phrases-v1
+    status: draft
 stories:
 - id: apc.story.free-on-saturday
   node: apc.time.story

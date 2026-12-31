@@ -809,6 +809,37 @@ sentences:
   provenance:
     author: llm:claude@es-gates-v1
     status: draft
+- id: s.u13.61
+  node: es.u13.nos-casamos
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Hay casas viejas en mi barrio.
+      tokens: [{surface: Hay, lexemes: [{lexeme: hay, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: casas, lexemes: [{lexeme: casa, base: true}, {lexeme: pl}]}, {surface: viejas, lexemes: [{lexeme: viejo,
+              surface: viej, base: true}, {lexeme: fem, surface: a}, {lexeme: pl, surface: s}]}, {surface: en, lexeme: en}, {surface: mi, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: sg}]},
+        {surface: barrio, lexemes: [{lexeme: barrio, base: true}, {lexeme: sg}]}]
+      reverse: Hay casas viejas en mi barrio
+  translations:
+    en: There are old houses in my neighborhood.
+  provenance:
+    author: llm:claude@es-gates-phrases-v1
+    status: draft
+- id: s.u13.62
+  node: es.u13.nos-casamos
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Nosotros caminamos por la playa.
+      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: caminamos, lexemes: [{lexeme: caminar, base: true}, {lexeme: pret.1pl}]}, {surface: por, lexeme: por}, {surface: la, lexemes: [{lexeme: el,
+              base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: playa, lexemes: [{lexeme: playa, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Nosotros caminamos por la playa
+        caminamos por la playa
+  translations:
+    en: We walked (along|on) the beach.
+  provenance:
+    author: llm:claude@es-gates-phrases-v1
+    status: draft
 stories:
 - id: es.story.u13
   node: es.u13.story

@@ -2759,6 +2759,22 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-katantra-9
     status: draft
+- id: s.u14.206
+  node: sk.u14.vsetko
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Ja kupujem jablká.
+      tokens: [{surface: Ja, lexemes: [{lexeme: ja, base: true}, {lexeme: nom}]}, {surface: kupujem, lexemes: [{lexeme: kupovať, surface: kupuj, base: true}, {lexeme: pres, surface: e}, {lexeme: 1sg, surface: m}]},
+        {surface: jablká, lexemes: [{lexeme: jablko, base: true}, {lexeme: acc.pl}]}]
+      reverse: |-
+        Ja kupujem jablká
+        kupujem jablká
+  translations:
+    en: (I'm buying|I am buying|I buy) apples.
+  provenance:
+    author: llm:claude@sk-gates-phrases-v1
+    status: draft
 stories:
 - id: sk.story.u14
   node: sk.u14.story

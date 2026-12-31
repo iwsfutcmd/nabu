@@ -403,3 +403,49 @@ sentences:
   provenance:
     author: llm:claude@uz-gates-v2
     status: draft
+- id: s.cf10.18
+  node: uz.cf10.bigger
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: Bizning kitobimiz katta.
+      tokens: [{surface: Bizning, lexemes: [{lexeme: biz, surface: Biz, base: true}, {lexeme: gen, surface: ning}]}, {surface: kitobimiz, lexemes: [{lexeme: kitob, surface: kitob, base: true}, {lexeme: poss-1pl,
+              surface: imiz}, {lexeme: nom}]}, {surface: katta, lexeme: katta}]
+      reverse: |-
+        Bizning kitobimiz katta
+        kitobimiz katta
+    uz-Cyrl/standard:
+      text: Бизнинг китобимиз катта.
+      tokens: [{surface: Бизнинг, lexemes: [{lexeme: biz, surface: Биз, base: true}, {lexeme: gen, surface: нинг}]}, {surface: китобимиз, lexemes: [{lexeme: kitob, surface: китоб, base: true}, {lexeme: poss-1pl,
+              surface: имиз}, {lexeme: nom}]}, {surface: катта, lexeme: katta}]
+      reverse: |-
+        Бизнинг китобимиз катта
+        китобимиз катта
+  translations:
+    en: Our book is (big|large).
+  provenance:
+    author: llm:claude@uz-gates-phrases-v1
+    status: draft
+- id: s.cf10.19
+  node: uz.cf10.bigger
+  gate: true
+  forms:
+    uz-Latn/standard:
+      text: Mening kitobim katta.
+      tokens: [{surface: Mening, lexemes: [{lexeme: men, surface: Men, base: true}, {lexeme: gen, surface: ing}]}, {surface: kitobim, lexemes: [{lexeme: kitob, surface: kitob, base: true}, {lexeme: poss-1sg,
+              surface: im}, {lexeme: nom}]}, {surface: katta, lexeme: katta}]
+      reverse: |-
+        Mening kitobim katta
+        kitobim katta
+    uz-Cyrl/standard:
+      text: Менинг китобим катта.
+      tokens: [{surface: Менинг, lexemes: [{lexeme: men, surface: Мен, base: true}, {lexeme: gen, surface: инг}]}, {surface: китобим, lexemes: [{lexeme: kitob, surface: китоб, base: true}, {lexeme: poss-1sg,
+              surface: им}, {lexeme: nom}]}, {surface: катта, lexeme: katta}]
+      reverse: |-
+        Менинг китобим катта
+        китобим катта
+  translations:
+    en: My book is (big|large).
+  provenance:
+    author: llm:claude@uz-gates-phrases-v1
+    status: draft

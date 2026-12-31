@@ -2019,6 +2019,78 @@ sentences:
   provenance:
     author: llm:claude@apc-gates-v3
     status: draft
+- id: s.num.550
+  node: apc.num.age
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: بدي بيت كبير.
+      tokens: [{surface: بدي, lexemes: [{lexeme: badd, surface: بد, base: true}, {lexeme: poss-1sg, surface: ي}]}, {surface: بيت, lexemes: [{lexeme: bet, base: true}, {lexeme: sg}]}, {surface: كبير, lexemes: [
+            {lexeme: kbir, base: true}, {lexeme: ms}]}]
+      reverse: بدي بيت كبير
+    apc-Latn/arabizi:
+      text: baddi bet kbir.
+      tokens: [{surface: baddi, lexemes: [{lexeme: badd, surface: badd, base: true}, {lexeme: poss-1sg, surface: i}]}, {surface: bet, lexemes: [{lexeme: bet, base: true}, {lexeme: sg}]}, {surface: kbir,
+          lexemes: [{lexeme: kbir, base: true}, {lexeme: ms}]}]
+      reverse: baddi bet kbir
+  translations:
+    en: I want a big house.
+  provenance:
+    author: llm:claude@apc-gates-phrases-v1
+    status: draft
+- id: s.num.551
+  node: apc.num.age
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: منقوشة بلا زعتر؟
+      tokens: [{surface: منقوشة, lexemes: [{lexeme: man2oushe, base: true}, {lexeme: sg}]}, {surface: بلا, lexeme: bala}, {surface: زعتر, lexemes: [{lexeme: za3tar, base: true}, {lexeme: sg}]}]
+      reverse: منقوشة بلا زعتر
+    apc-Latn/arabizi:
+      text: man2oushe bala za3tar?
+      tokens: [{surface: man2oushe, lexemes: [{lexeme: man2oushe, base: true}, {lexeme: sg}]}, {surface: bala, lexeme: bala}, {surface: za3tar, lexemes: [{lexeme: za3tar, base: true}, {lexeme: sg}]}]
+      reverse: man2oushe bala za3tar
+  translations:
+    en: A man'oushe without za'atar?
+  provenance:
+    author: llm:claude@apc-gates-phrases-v1
+    status: draft
+- id: s.num.552
+  node: apc.num.age
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: خبز مع جبنة؟
+      tokens: [{surface: خبز, lexemes: [{lexeme: khebz, base: true}, {lexeme: sg}]}, {surface: مع, lexeme: ma3}, {surface: جبنة, lexemes: [{lexeme: jebne, base: true}, {lexeme: sg}]}]
+      reverse: خبز مع جبنة
+    apc-Latn/arabizi:
+      text: khebz ma3 jebne?
+      tokens: [{surface: khebz, lexemes: [{lexeme: khebz, base: true}, {lexeme: sg}]}, {surface: ma3, lexeme: ma3}, {surface: jebne, lexemes: [{lexeme: jebne, base: true}, {lexeme: sg}]}]
+      reverse: khebz ma3 jebne
+  translations:
+    en: Bread with cheese?
+  provenance:
+    author: llm:claude@apc-gates-phrases-v1
+    status: draft
+- id: s.num.553
+  node: apc.num.age
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: البيت حدّ المدرسة.
+      tokens: [{surface: البيت, lexemes: [{lexeme: el, surface: ال}, {lexeme: bet, surface: بيت, base: true}, {lexeme: sg}]}, {surface: حدّ, lexeme: 7add}, {surface: المدرسة, lexemes: [{lexeme: el, surface: ال},
+            {lexeme: madrase, surface: مدرسة, base: true}, {lexeme: sg}]}]
+      reverse: البيت حدّ المدرسة
+    apc-Latn/arabizi:
+      text: el bet 7add el madrase.
+      tokens: [{surface: el, lexeme: el}, {surface: bet, lexemes: [{lexeme: bet, base: true}, {lexeme: sg}]}, {surface: 7add, lexeme: 7add}, {surface: el, lexeme: el}, {surface: madrase, lexemes: [{lexeme: madrase,
+              base: true}, {lexeme: sg}]}]
+      reverse: el bet 7add el madrase
+  translations:
+    en: The house is next to the school.
+  provenance:
+    author: llm:claude@apc-gates-phrases-v1
+    status: draft
 stories:
 - id: apc.story.dekkene
   node: apc.num.story

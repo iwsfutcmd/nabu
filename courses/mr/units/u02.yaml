@@ -658,6 +658,36 @@ sentences:
   translations:
     en: (Uncle|My uncle) is a teacher
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.u02.47
+  node: mr.u02.whose
+  gate: true
+  forms:
+    mr-Deva/standard:
+      text: हे माझ्या बाबाचे घर आहे.
+      tokens: [{surface: हे, lexemes: [{lexeme: ha, base: true, feats: {Gender: Neut, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: he}}, {surface: माझ्या, lexemes: [{lexeme: maza, base: true},
+            {lexeme: m}, {lexeme: obl.sg}], readings: {marathi-transcription: māǰhyā}}, {surface: बाबाचे, lexemes: [{lexeme: baba, surface: बाबा, base: true}, {lexeme: obl.sg}, {lexeme: ca, surface: चे},
+            {lexeme: n}, {lexeme: dir.sg}], readings: {marathi-transcription: bābāce}}, {surface: घर, lexemes: [{lexeme: ghar, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: ghar}}, {
+          surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: हे माझ्या बाबाचे घर आहे.
+  translations:
+    en: This is my (father|dad)'s (house|home).
+  provenance: {author: 'llm:claude@mr-gates-phrases-v1', status: draft}
+- id: s.u02.48
+  node: mr.u02.whose
+  gate: true
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    mr-Deva/standard:
+      text: हे तुझ्या मित्राचे घर आहे.
+      tokens: [{surface: हे, lexemes: [{lexeme: ha, base: true, feats: {Gender: Neut, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: he}}, {surface: तुझ्या, lexemes: [{lexeme: tuza, surface: तुझ,
+              base: true}, {lexeme: obl.sg, surface: ्या}, {lexeme: m}], readings: {marathi-transcription: tuǰhyā}}, {surface: मित्राचे, lexemes: [{lexeme: mitra, surface: मित्रा, base: true}, {lexeme: obl.sg},
+            {lexeme: ca, surface: चे}, {lexeme: n}, {lexeme: dir.sg}], readings: {marathi-transcription: mitrāce}}, {surface: घर, lexemes: [{lexeme: ghar, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: ghar}},
+        {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: हे तुझ्या मित्राचे घर आहे.
+  translations:
+    en: This is your friend's (house|home).
+  provenance: {author: 'llm:claude@mr-gates-phrases-v1', status: draft}
 stories:
 - id: mr.story.u02
   node: mr.u02.story

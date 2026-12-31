@@ -1009,6 +1009,22 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-v1
     status: draft
+- id: s.cv02.70
+  node: sk.cv02.cosy
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: My sme sestry.
+      tokens: [{surface: My, lexemes: [{lexeme: my, base: true}, {lexeme: nom}]}, {surface: sme, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: sestry, lexemes: [{lexeme: sestra,
+              surface: sestr, base: true}, {lexeme: nom.pl, surface: y}]}]
+      reverse: |-
+        My sme sestry
+        sme sestry
+  translations:
+    en: (We're|We are) sisters.
+  provenance:
+    author: llm:claude@sk-gates-phrases-v1
+    status: draft
 stories:
 - id: sk.story.cv02
   node: sk.cv02.story

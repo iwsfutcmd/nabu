@@ -987,6 +987,25 @@ sentences:
   provenance:
     author: llm:claude@apc-gates-v4
     status: draft
+- id: s.cv06.381
+  node: apc.cv06.market
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: بدّي كتاب جديد.
+      tokens: [{surface: بدّي, lexemes: [{lexeme: badd, surface: بدّ, base: true}, {lexeme: poss-1sg, surface: ي}]}, {surface: كتاب, lexemes: [{lexeme: ktab, base: true}, {lexeme: sg}]}, {surface: جديد,
+          lexemes: [{lexeme: jdid, base: true}, {lexeme: ms}], vocalized: جْديد}]
+      reverse: بدّي كتاب جديد
+    apc-Latn/arabizi:
+      text: baddi ktab jdid.
+      tokens: [{surface: baddi, lexemes: [{lexeme: badd, surface: badd, base: true}, {lexeme: poss-1sg, surface: i}]}, {surface: ktab, lexemes: [{lexeme: ktab, base: true}, {lexeme: sg}]}, {surface: jdid,
+          lexemes: [{lexeme: jdid, base: true}, {lexeme: ms}]}]
+      reverse: baddi ktab jdid
+  translations:
+    en: I want a new book.
+  provenance:
+    author: llm:claude@apc-gates-phrases-v1
+    status: draft
 stories:
 - id: apc.story.cv06
   node: apc.cv06.story

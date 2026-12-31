@@ -436,3 +436,35 @@ sentences:
   provenance:
     author: llm:claude@es-gates-v1
     status: draft
+- id: s.cf03.27
+  node: es.cf03.with-for
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Yo tengo una casa nueva.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres.1sg}]}, {surface: una, lexemes: [{lexeme: un, base: true}, {lexeme: fem}, {lexeme: sg}]},
+        {surface: casa, lexemes: [{lexeme: casa, base: true}, {lexeme: sg}]}, {surface: nueva, lexemes: [{lexeme: nuevo, base: true}, {lexeme: fem}, {lexeme: sg}]}]
+      reverse: |-
+        Yo tengo una casa nueva
+        tengo una casa nueva
+  translations:
+    en: I have a new house.
+  provenance:
+    author: llm:claude@es-gates-phrases-v1
+    status: draft
+- id: s.cf03.28
+  node: es.cf03.with-for
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Yo tengo un libro nuevo.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: tengo, lexemes: [{lexeme: tener, base: true}, {lexeme: pres.1sg}]}, {surface: un, lexemes: [{lexeme: un, base: true}, {lexeme: masc}, {lexeme: sg}]},
+        {surface: libro, lexemes: [{lexeme: libro, base: true}, {lexeme: sg}]}, {surface: nuevo, lexemes: [{lexeme: nuevo, base: true}, {lexeme: masc}, {lexeme: sg}]}]
+      reverse: |-
+        Yo tengo un libro nuevo
+        tengo un libro nuevo
+  translations:
+    en: I have a new book.
+  provenance:
+    author: llm:claude@es-gates-phrases-v1
+    status: draft

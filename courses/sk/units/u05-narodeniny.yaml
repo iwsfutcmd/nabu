@@ -1218,6 +1218,48 @@ sentences:
   provenance:
     author: llm:claude@sk-gates-katantra-9
     status: draft
+- id: s.u05.99
+  node: sk.u05.own
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Idem na univerzitu.
+      tokens: [{surface: Idem, lexemes: [{lexeme: ísť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: na, lexeme: na}, {surface: univerzitu, lexemes: [{lexeme: univerzita, surface: univerzit, base: true},
+            {lexeme: acc.sg, surface: u}]}]
+      reverse: Idem na univerzitu
+  translations:
+    en: (I'm|I am) going to [the] university.
+  provenance:
+    author: llm:claude@sk-gates-phrases-v1
+    status: draft
+- id: s.u05.100
+  node: sk.u05.own
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Otec je elektrikár.
+      tokens: [{surface: Otec, lexemes: [{lexeme: otec, base: true}, {lexeme: nom.sg}]}, {surface: je, lexemes: [{lexeme: byť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: elektrikár, lexemes: [
+            {lexeme: elektrikár, base: true}, {lexeme: nom.sg}]}]
+      reverse: Otec je elektrikár
+  translations:
+    en: Dad is an electrician.
+  provenance:
+    author: llm:claude@sk-gates-phrases-v1
+    status: draft
+- id: s.u05.101
+  node: sk.u05.own
+  gate: true
+  forms:
+    sk-Latn/standard:
+      text: Máme dve stoličky.
+      tokens: [{surface: Máme, lexemes: [{lexeme: mať, base: true}, {lexeme: pres}, {lexeme: 1pl}]}, {surface: dve, lexemes: [{lexeme: dva, base: true}, {lexeme: fn.dir.pl}]}, {surface: stoličky, lexemes: [
+            {lexeme: stolička, surface: stoličk, base: true}, {lexeme: acc.pl, surface: y}]}]
+      reverse: Máme dve stoličky
+  translations:
+    en: We have two chairs.
+  provenance:
+    author: llm:claude@sk-gates-phrases-v1
+    status: draft
 stories:
 - id: sk.story.u05
   node: sk.u05.story

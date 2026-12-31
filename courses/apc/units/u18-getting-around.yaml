@@ -577,6 +577,29 @@ sentences:
   provenance:
     author: llm:claude@apc-gates-373
     status: draft
+- id: s.road.43
+  node: apc.road.directions
+  gate: true
+  forms:
+    apc-Arab/standard:
+      text: أنا نطرت الباص.
+      tokens: [{surface: أنا, lexeme: ana}, {surface: نطرت, lexemes: [{lexeme: natar, surface: نطر, base: true}, {lexeme: perf-1sg, surface: ت}]}, {surface: الباص, lexemes: [{lexeme: el, surface: ال}, {
+              lexeme: bus, surface: باص, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        أنا نطرت الباص
+        نطرت الباص
+    apc-Latn/arabizi:
+      text: ana natart el bus.
+      tokens: [{surface: ana, lexeme: ana}, {surface: natart, lexemes: [{lexeme: natar, surface: natar, base: true}, {lexeme: perf-1sg, surface: t}]}, {surface: el, lexeme: el}, {surface: bus, lexemes: [
+            {lexeme: bus, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        ana natart el bus
+        natart el bus
+  translations:
+    en: I waited for the bus.
+  provenance:
+    author: llm:claude@apc-gates-phrases-v1
+    status: draft
 stories:
 - id: apc.story.service
   node: apc.road.story

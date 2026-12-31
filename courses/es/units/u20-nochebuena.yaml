@@ -945,6 +945,21 @@ sentences:
   provenance:
     author: llm:claude@es-gates-v1
     status: draft
+- id: s.u20.66
+  node: es.u20.los-quince
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: La jaba es para la fiesta.
+      tokens: [{surface: La, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: jaba, lexemes: [{lexeme: jaba, base: true}, {lexeme: sg}]}, {surface: es, lexemes: [{lexeme: ser,
+              base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: para, lexeme: para}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: fiesta, lexemes: [{
+              lexeme: fiesta, base: true}, {lexeme: sg}]}]
+      reverse: La jaba es para la fiesta
+  translations:
+    en: The bag is for the party.
+  provenance:
+    author: llm:claude@es-gates-phrases-v1
+    status: draft
 stories:
 - id: es.story.u20
   node: es.u20.story

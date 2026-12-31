@@ -751,6 +751,35 @@ sentences:
   provenance:
     author: llm:claude@es-gates-v1
     status: draft
+- id: s.cv05.49
+  node: es.cv05.week
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Mis hermanos se levantan tarde.
+      tokens: [{surface: Mis, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: hermanos, lexemes: [{lexeme: hermano, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: se,
+          lexeme: se}, {surface: levantan, lexemes: [{lexeme: levantarse, surface: levant, base: true}, {lexeme: pres, surface: a}, {lexeme: 3pl, surface: n}]}, {surface: tarde, lexeme: tarde}]
+      reverse: Mis hermanos se levantan tarde
+  translations:
+    en: My (brothers|siblings) get up late.
+  provenance:
+    author: llm:claude@es-gates-phrases-v1
+    status: draft
+- id: s.cv05.50
+  node: es.cv05.week
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Mis vecinos se levantan tarde.
+      tokens: [{surface: Mis, lexemes: [{lexeme: mi, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: vecinos, lexemes: [{lexeme: vecino, surface: vecino, base: true}, {lexeme: masc}, {lexeme: pl,
+              surface: s}]}, {surface: se, lexeme: se}, {surface: levantan, lexemes: [{lexeme: levantarse, surface: levant, base: true}, {lexeme: pres, surface: a}, {lexeme: 3pl, surface: n}]}, {surface: tarde,
+          lexeme: tarde}]
+      reverse: Mis vecinos se levantan tarde
+  translations:
+    en: My neighbors get up late.
+  provenance:
+    author: llm:claude@es-gates-phrases-v1
+    status: draft
 stories:
 - id: es.story.cv05
   node: es.cv05.story

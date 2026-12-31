@@ -1779,6 +1779,24 @@ sentences:
   translations:
     en: The dog came here
   provenance: {author: 'llm:claude@mnc-gates-v1', status: draft}
+- id: s.u05.102
+  node: mnc.u05.tomorrow
+  gate: true
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    mnc-Mong/standard:
+      text: ᠰᡳ ᠠᡳ ᠰᠠᠪᡠᡥᠠ᠉
+      tokens: [{surface: ᠰᡳ, lexeme: si, readings: {mollendorff: si}}, {surface: ᠠᡳ, lexeme: ai, readings: {mollendorff: ai}}, {surface: ᠰᠠᠪᡠᡥᠠ, lexemes: [{lexeme: sabumbi, surface: ᠰᠠᠪᡠ, base: true}, {
+              lexeme: prf, surface: ᡥᠠ}], readings: {mollendorff: sabuha}}]
+      reverse: ᠰᡳ ᠠᡳ ᠰᠠᠪᡠᡥᠠ
+    mnc-Latn/mollendorff:
+      text: Si ai sabuha?
+      tokens: [{surface: Si, lexeme: si}, {surface: ai, lexeme: ai}, {surface: sabuha, lexemes: [{lexeme: sabumbi, surface: sabu, base: true}, {lexeme: prf, surface: ha}]}]
+      reverse: Si ai sabuha
+  translations:
+    en: What did you see?
+  provenance: {author: 'llm:claude@mnc-gates-phrases-v1', status: draft}
 stories:
 - id: mnc.story.u05
   node: mnc.u05.story

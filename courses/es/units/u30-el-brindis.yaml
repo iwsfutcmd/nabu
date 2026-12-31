@@ -644,6 +644,20 @@ sentences:
   provenance:
     author: llm:claude@es-gates-v1
     status: draft
+- id: s.u30.52
+  node: es.u30.levantemos
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Abuela compró una mesa nueva.
+      tokens: [{surface: Abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}, {surface: compró, lexemes: [{lexeme: comprar, base: true}, {lexeme: pret.3sg}]}, {surface: una, lexemes: [{lexeme: un,
+              base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: mesa, lexemes: [{lexeme: mesa, base: true}, {lexeme: sg}]}, {surface: nueva, lexemes: [{lexeme: nuevo, base: true}, {lexeme: fem}, {lexeme: sg}]}]
+      reverse: Abuela compró una mesa nueva
+  translations:
+    en: (Grandma|Grandmother) bought a new table.
+  provenance:
+    author: llm:claude@es-gates-phrases-v1
+    status: draft
 stories:
 - id: es.story.u30
   node: es.u30.story

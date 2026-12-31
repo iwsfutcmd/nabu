@@ -675,6 +675,53 @@ sentences:
   provenance:
     author: llm:claude@es-gates-v1
     status: draft
+- id: s.u25.52
+  node: es.u25.el-almendron
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Nosotros caminamos hasta el parque.
+      tokens: [{surface: Nosotros, lexeme: nosotros}, {surface: caminamos, lexemes: [{lexeme: caminar, base: true}, {lexeme: pret.1pl}]}, {surface: hasta, lexeme: hasta}, {surface: el, lexemes: [{lexeme: el,
+              base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: parque, lexemes: [{lexeme: parque, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Nosotros caminamos hasta el parque
+        caminamos hasta el parque
+  translations:
+    en: We walked to the park.
+  provenance:
+    author: llm:claude@es-gates-phrases-v1
+    status: draft
+- id: s.u25.53
+  node: es.u25.el-almendron
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Yo veo el mar desde la azotea.
+      tokens: [{surface: Yo, lexeme: yo}, {surface: veo, lexemes: [{lexeme: ver, base: true}, {lexeme: pres.1sg}]}, {surface: el, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: mar,
+          lexemes: [{lexeme: mar, base: true}, {lexeme: sg}]}, {surface: desde, lexeme: desde}, {surface: la, lexemes: [{lexeme: el, base: true}, {lexeme: fem}, {lexeme: sg}]}, {surface: azotea, lexemes: [
+            {lexeme: azotea, base: true}, {lexeme: sg}]}]
+      reverse: |-
+        Yo veo el mar desde la azotea
+        veo el mar desde la azotea
+  translations:
+    en: I see the sea from the (roof|rooftop).
+  provenance:
+    author: llm:claude@es-gates-phrases-v1
+    status: draft
+- id: s.u25.54
+  node: es.u25.el-almendron
+  gate: true
+  forms:
+    es-Latn/standard:
+      text: Los turistas se van.
+      tokens: [{surface: Los, lexemes: [{lexeme: el, base: true}, {lexeme: masc}, {lexeme: pl}]}, {surface: turistas, lexemes: [{lexeme: turista, base: true}, {lexeme: pl}]}, {surface: se, lexeme: se},
+        {surface: van, lexemes: [{lexeme: irse, base: true}, {lexeme: pres}, {lexeme: 3pl}]}]
+      reverse: Los turistas se van
+  translations:
+    en: The tourists (are leaving|leave).
+  provenance:
+    author: llm:claude@es-gates-phrases-v1
+    status: draft
 stories:
 - id: es.story.u25
   node: es.u25.story
