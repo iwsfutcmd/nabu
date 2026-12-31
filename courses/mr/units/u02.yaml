@@ -688,6 +688,22 @@ sentences:
   translations:
     en: This is your friend's (house|home).
   provenance: {author: 'llm:claude@mr-gates-phrases-v1', status: draft}
+- id: s.u02.49
+  node: mr.u02.whose
+  gate: true
+  tags:
+  - {persons: {addressee: sg}}
+  forms:
+    mr-Deva/standard:
+      text: हे तुझ्या आजोबाचे घर आहे.
+      tokens: [{surface: हे, lexemes: [{lexeme: ha, base: true, feats: {Gender: Neut, Number: Sing}}, {lexeme: dir}], readings: {marathi-transcription: he}}, {surface: तुझ्या, lexemes: [{lexeme: tuza, surface: तुझ,
+              base: true}, {lexeme: obl.sg, surface: ्या}, {lexeme: m}], readings: {marathi-transcription: tuǰhyā}}, {surface: आजोबाचे, lexemes: [{lexeme: ajoba, surface: आजोबा, base: true}, {lexeme: obl.sg},
+            {lexeme: ca, surface: चे}, {lexeme: n}, {lexeme: dir.sg}], readings: {marathi-transcription: āǰobāce}}, {surface: घर, lexemes: [{lexeme: ghar, base: true}, {lexeme: dir.sg}], readings: {marathi-transcription: ghar}},
+        {surface: आहे, lexemes: [{lexeme: as, base: true}, {lexeme: prs}, {lexeme: 3sg}], readings: {marathi-transcription: āhe}}]
+      reverse: हे तुझ्या आजोबाचे घर आहे.
+  translations:
+    en: This is your (grandfather|grandpa)'s (house|home).
+  provenance: {author: 'llm:claude@mr-gates-phrases-v2', status: draft}
 stories:
 - id: mr.story.u02
   node: mr.u02.story

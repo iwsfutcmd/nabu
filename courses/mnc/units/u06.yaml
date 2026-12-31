@@ -2502,6 +2502,23 @@ sentences:
   translations:
     en: (The|My|A) friend (went into|entered) the house
   provenance: {author: 'llm:claude@mnc-gates-v1', status: draft}
+- id: s.u06.143
+  node: mnc.u06.may
+  gate: true
+  forms:
+    mnc-Mong/standard:
+      text: ᡝᠮᡝ ᠨᡳᡴᠠᠨ ᡤᡳᠰᡠᠨ ᡨᠠᠴᡳᠮᠪᡳ᠉
+      tokens: [{surface: ᡝᠮᡝ, lexeme: eme, readings: {mollendorff: eme}}, {surface: ᠨᡳᡴᠠᠨ, lexeme: nikan, readings: {mollendorff: Nikan}, n: 2, head: 3, rel: nmod}, {surface: ᡤᡳᠰᡠᠨ, lexeme: gisun, readings: {
+            mollendorff: gisun}, n: 3, head: 4, rel: obj}, {surface: ᡨᠠᠴᡳᠮᠪᡳ, lexemes: [{lexeme: tacimbi, surface: ᡨᠠᠴᡳ, base: true, n: 4}, {lexeme: impf, surface: ᠮᠪᡳ}], readings: {mollendorff: tacimbi}}]
+      reverse: ᡝᠮᡝ ᠨᡳᡴᠠᠨ ᡤᡳᠰᡠᠨ ᡨᠠᠴᡳᠮᠪᡳ
+    mnc-Latn/mollendorff:
+      text: Eme Nikan gisun tacimbi.
+      tokens: [{surface: Eme, lexeme: eme}, {surface: Nikan, lexeme: nikan, n: 2, head: 3, rel: nmod}, {surface: gisun, lexeme: gisun, n: 3, head: 4, rel: obj}, {surface: tacimbi, lexemes: [{lexeme: tacimbi,
+              surface: taci, base: true, n: 4}, {lexeme: impf, surface: mbi}]}]
+      reverse: Eme Nikan gisun tacimbi
+  translations:
+    en: (Mother|Mom|Mum) (is learning|learns|is studying|studies) Chinese.
+  provenance: {author: 'llm:claude@mnc-gates-phrases-v2', status: draft}
 stories:
 - id: mnc.story.u06
   node: mnc.u06.story
