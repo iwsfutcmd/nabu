@@ -9,7 +9,8 @@ where it stands on each stage:
   class-chosen allomorphs apart (core's `patterns`: an atom whose allomorphs name a class, the
   base's own values, its part of speech or its form; issue #102).
 - **P** the phrase merge: whether language.yaml states `phrase` and which of its mechanisms
-  (`agrees`, `as`, `marks`, …), the words `nabu heads` leaves unsettled or fails on, the
+  (`agrees`, `as`, `marks`, …), the words `nabu heads` leaves unsettled or fails on, those that
+  agree with a noun and whose place beside it leaves open which (`placeOpen`), the
   conformance vectors of the phrase ops for the language, and `grading.variant-missing`.
 - **C** composed sentences: `composed`, `lexicalSwaps`, and the composed sentences the bundle
   ships.
@@ -40,7 +41,7 @@ from nabu.compiler.build import Compiled
 from nabu.compiler.diagnostics import Diagnostics
 from nabu.corecli import CoreCli
 from nabu.gates import measure
-from nabu.heads import find
+from nabu.heads import find, place
 from nabu.paths import KATANTRA, REPO
 
 #: The committed record of every course's report.
@@ -49,7 +50,15 @@ RECORD = REPO / "docs" / "parity" / "record.json"
 UPDATE = "cd pipeline && uv run nabu parity --write"
 #: Core-cli ops that run the merge across words (ADR 0158 carried to phrases).
 PHRASE_OPS = frozenset(
-    {"realise-phrase", "find-heads", "phrase-swaps", "phrase-variants", "phrase-puts"}
+    {
+        "realise-phrase",
+        "find-heads",
+        "place-heads",
+        "phrase-atoms",
+        "phrase-swaps",
+        "phrase-variants",
+        "phrase-puts",
+    }
 )
 #: The mechanisms a phrase role's `on` may state (language.yaml `phrase`).
 MECHANISMS = ("agrees", "as", "brings", "drop", "listed", "marks", "marksOnly", "unmarked")
@@ -145,10 +154,12 @@ def parity(compiled: Compiled, diags: Diagnostics, cli: CoreCli) -> dict[str, An
     heads = compiled.heads
     if heads is None and phrase and compiled.tokens is not None:
         heads = find(compiled.tokens, compiled.orthographies[0], cli)
+    placed = place(compiled.tokens, heads, cli) if heads and compiled.tokens is not None else []
     p = {
         "phrase": _mechanisms(phrase) if phrase else None,
         "unsettled": sum(len(f.unsettled) for f in heads) if heads else 0,
         "joined": sum(len(f.joined) for f in heads) if heads else 0,
+        "placeOpen": sum(len(f.open) for f in placed),
         "headErrors": sum(1 for f in heads if f.error is not None) if heads else 0,
         "vectors": phrase_vectors(lang.code),
         "variantMissing": lints["grading.variant-missing"],

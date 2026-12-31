@@ -273,6 +273,7 @@
         "pos": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/PartOfSpeech" } },
         "before": { "$ref": "#/$defs/BeforeWord" },
         "has": { "description": "Values the word ends up with from its base or its other lexemes (hbo's perfect endings onto Aspect=Perf). Another value is an error; none yet, the word still needs it.", "$ref": "#/$defs/UdFeatures" },
+        "own": { "description": "In a phrase, values the word itself has, its phrase read as an agreeing word reads it (what is brought onto it, what its part of speech is by default): the subject of an adjective is definite in apc and hbo (el bet kbir, the house is big; bet kbir, a big house, is no sentence). Without them it is refused this host.", "$ref": "#/$defs/UdFeatures" },
         "needs": { "description": "Features the word ends up with some value for, from its base or its other lexemes, whatever the value (arb's mood with a number ending: needs Number). None yet, the word still needs it.", "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string" } },
         "lacks": { "description": "Features no other lexeme of the word brings, nor its base has: what it excludes (hbo's perfect endings, Aspect=Perf with no Tense: never with the wayyiqtol, which brings Tense=Past); or a lexeme (`lexeme:` and its id, as in `outside`) the word must not have (chg's -dur never with -mu: S 4.2).", "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string" } },
         "stored": { "description": "true: merges only onto a base that stores a form for the word naming what it brings (a listed or pinned form or stem whose values the finished word has and which names every feature this lexeme brings: ADR 0145's blocking), which the word then is (arb's broken plural, a zero for kutub), or whose pattern has a stem for such values (apc dafter, dafeter), or that is itself cited with them (apc wlad, children); false: only onto one that stores none for any feature it brings (arb's sound plurals, which bring a case with their number, never *kitābūna beside kutub). A listed form counts only with blocking on: a learner regularising takes the sound plural.", "type": "boolean" },
@@ -295,6 +296,7 @@
             "properties": {
               "pos": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/PartOfSpeech" } },
               "before": { "$ref": "#/$defs/BeforeWord" },
+              "own": { "$ref": "#/$defs/UdFeatures" },
               "has": { "$ref": "#/$defs/UdFeatures" },
               "needs": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string" } },
               "lacks": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string" } },

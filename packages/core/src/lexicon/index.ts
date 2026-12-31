@@ -6,6 +6,7 @@ export { spell, spelledAs, type Spelled, type SpelledAlternative, type Speller }
 export { compileSpeller, spellingKey } from "./spell.ts";
 export { allomorphAtom, allomorphPattern, atomInventory, compileLanguage, type Composite, type CompositeField, type CompositeFinding, mergeable, mergeFor, mergeOrder, paradigm, paradigmMerges, type ParadigmMerge, realise, realiseToken, registersOf, stressFromEnd, tokenHosts, type CompiledLanguage, type Realisation, type RealiseError, type RealiseOptions, type Realised, type Step, type WrittenLexeme, type Morph } from "katantra";
 export { clausesOf, disagreements, findHeads, frameFindings, phraseVariants, putsAt, realisePhrase, swapsAt, type Derived, type Disagreement, type FoundHead, type FrameFinding, type FrameSlot, type HeadSearch, type PhraseError, type PhraseRealisedWord, type PhraseSwap, type PhraseVariant, type PhraseWord, type Said, type UnsettledHead } from "katantra";
+export { phraseAtoms, type PhraseAtom, placeHeads, type OpenHead, type PlacedHead, type PlacedHeads } from "katantra";
 export { glossLabel, type Labelled, type UnlabelledValue } from "katantra";
 export { segmentSpelling } from "katantra";
 export { FORMAT, openGrammar, type CompleteWord, type Grammar, type GrammarFile } from "katantra";

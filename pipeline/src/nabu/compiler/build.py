@@ -1561,6 +1561,10 @@ def _token_sites(ctx: Ctx, units: list[Unit]) -> list[lexical_forms.Site]:
                         )
                         for p in parts
                     ),
+                    i > 0
+                    and bool(between)
+                    and between[i - 1].strip() != ""
+                    and not _bound_by_text(orth, between[i - 1]),
                 )
             )
 

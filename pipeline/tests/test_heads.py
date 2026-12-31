@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from dataclasses import replace
 
-from nabu.heads import FormHeads, Relation, find, stated_heads
+from nabu.heads import FormHeads, Relation, find, place, stated_heads
 
 from .conftest import CoreCli, compiled_course
 
@@ -77,11 +77,13 @@ def test_a_subject_two_clauses_share_is_told(core_cli: CoreCli) -> None:
     assert es["s.u10.49"].shared == {1}
     assert es["s.cf08.33"].found == [Relation(1, 2, "nsubj"), Relation(4, 5, "nsubj")]
     assert not es["s.cf08.33"].shared
-    # Stated by the source, found nowhere else by the merge: apc I want a hot coffee, I'm cold.
+    # Stated by the source, for the merge finds two: apc my family is small, but sweet. Not I want
+    # a hot coffee, I'm cold: the coffee is what is hot, never I.
     _diags, compiled = compiled_course(core_cli, "apc")
     assert compiled is not None and compiled.tokens is not None
     apc = {f.item: f for f in find(compiled.tokens, "apc-Arab/standard", core_cli)}
-    assert apc["s.cv07.15"].shared
+    assert apc["s.cv01.20"].shared == {1}
+    assert not apc["s.cv07.15"].shared
 
 
 def test_joined_words_are_told_apart(core_cli: CoreCli) -> None:
@@ -91,3 +93,32 @@ def test_joined_words_are_told_apart(core_cli: CoreCli) -> None:
     sk = {f.item: f for f in find(compiled.tokens, "sk-Latn/standard", core_cli)}
     assert not sk["s.u03.14"].unsettled
     assert [n for n, _ in sk["s.u03.14"].joined] == [3, 5]
+
+
+def test_articles_and_adjectives_are_placed_beside_their_noun(core_cli: CoreCli) -> None:
+    """Agreement proves no head, so an article's and an adjective's are told by their place (ADR
+    0172, amendment of 2026-12-30), and apart from those the merge finds."""
+    _diags, compiled = compiled_course(core_cli, "grc")
+    assert compiled is not None and compiled.tokens is not None
+    forms = find(compiled.tokens, "grc-Grek/polytonic", core_cli)
+    placed = {f.item: f for f in place(compiled.tokens, forms, core_cli)}
+    # ὁ βασιλεὺς σοφός ἐστιν: the article is the king's; the adjective is said of him, as its source
+    # states.
+    king = placed["s.10.64"]
+    assert king.placed == [Relation(1, 2, "det")]
+    assert Relation(3, 4, "xcomp") in king.found
+    # Κῦρος ὁ Δαρείου: the article makes a noun of the genitive (son of Darius), and is not Cyrus's.
+    assert [n for n, _ in placed["s.02.32"].open] == [2]
+
+
+def test_a_mark_parts_two_words_and_a_maqaf_does_not(core_cli: CoreCli) -> None:
+    _diags, compiled = compiled_course(core_cli, "hbo")
+    assert compiled is not None and compiled.tokens is not None
+    forms = find(compiled.tokens, "hbo-Hebr/tiberian", core_cli)
+    # wayyar ʾĕlōhîm ʾeṯ-hāʾôr kî-ṭôḇ: ʾeṯ marks the light as the object, so God is the subject.
+    light = next(f for f in forms if f.item == "s.01.26")
+    assert not light.unsettled and not any(s.apart for s in light.sites)
+    _diags, compiled = compiled_course(core_cli, "es")
+    assert compiled is not None and compiled.tokens is not None
+    sites = [c.site for c in compiled.tokens.checks]
+    assert any(s.apart for s in sites) and not all(s.apart for s in sites)

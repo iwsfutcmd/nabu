@@ -10,8 +10,8 @@ list a composed sentence (a subject swapped) will stand on. Never matched or rea
 
 from __future__ import annotations
 
-from collections.abc import Iterable, Sequence
-from dataclasses import dataclass, field
+from collections.abc import Iterable, Mapping, Sequence
+from dataclasses import dataclass, field, replace
 from typing import Any
 
 from nabu.corecli import CoreCli
@@ -49,6 +49,11 @@ class FormHeads:
     #: `HeadSearch.shared`): one subject of two verbs (bar Mir essn Brot und trinkn Milch). A swap
     #: of such a word would remake one head and leave the other as it was, so none is made.
     shared: frozenset[int] = frozenset()
+    #: Words that agree with a noun and state no head, given the one their place says (`place`):
+    #: never among `found`, since agreement proves none (ADR 0172, amendment of 2026-12-30).
+    placed: list[Relation] = field(default_factory=lambda: [])
+    #: Those whose place leaves it open, with the nouns each could be of.
+    open: list[tuple[int, list[Relation]]] = field(default_factory=lambda: [])
     #: Its tokens, word by word (word n is `sites[n - 1]`).
     sites: list[Site] = field(default_factory=lambda: [], compare=False, repr=False)
 
@@ -67,8 +72,8 @@ def _forms(sites: Iterable[Site], orth: str) -> list[list[Site]]:
 
 
 def word_of(n: int, site: Site, stated: tuple[int, str] | None = None) -> dict[str, Any]:
-    """A site as core-cli's phrase word: its lexemes as the realiser takes them, and the head (a
-    word's number) and relation its source states, if any."""
+    """A site as core-cli's phrase word: its lexemes as the realiser takes them, the head (a word's
+    number) and relation its source states, if any, and whether a mark parts it from the last."""
     lexemes = [
         {
             "lexeme": str(w["lexeme"]),
@@ -81,10 +86,20 @@ def word_of(n: int, site: Site, stated: tuple[int, str] | None = None) -> dict[s
         "n": n,
         "lexemes": lexemes,
         **({} if stated is None else {"head": stated[0], "rel": stated[1]}),
+        **({"apart": True} if site.apart else {}),
     }
 
 
-def stated_heads(sites: list[Site]) -> dict[int, tuple[int, str]]:
+def words_of(
+    sites: Sequence[Site], heads: Mapping[int, tuple[int, str]] | None = None
+) -> list[dict[str, Any]]:
+    """A form's words as core-cli takes a phrase's, with `heads` (the ones its source states, where
+    none are given)."""
+    given = stated_heads(sites) if heads is None else heads
+    return [word_of(n, s, given.get(n)) for n, s in enumerate(sites, 1)]
+
+
+def stated_heads(sites: Sequence[Site]) -> dict[int, tuple[int, str]]:
     """The heads a form's source states, by word: a lexeme's `head` names another lexeme's `n`,
     which is in some word of the form (each word numbered from 1, as `word_of`)."""
     word_of_lexeme = {
@@ -131,7 +146,7 @@ def find(report: TokenReport, orth: str, cli: CoreCli) -> list[FormHeads]:
         {
             "op": "find-heads",
             **source,
-            "words": [word_of(n, s, stated_heads(sites).get(n)) for n, s in enumerate(sites, 1)],
+            "words": words_of(sites),
             "spellings": False,
         }
         for sites in forms
@@ -178,6 +193,45 @@ def find(report: TokenReport, orth: str, cli: CoreCli) -> list[FormHeads]:
     return out
 
 
+def place(report: TokenReport, forms: Sequence[FormHeads], cli: CoreCli) -> list[FormHeads]:
+    """`forms` (as `find` gives them) with the heads their articles, adjectives and prepositions
+    have by their place beside a noun (core `placeHeads`), and those it leaves open."""
+    if not report.lang.declared.phrase:
+        return list(forms)
+    source = language_args(report.lang)
+    results = cli.batch(
+        [
+            {
+                "op": "place-heads",
+                **source,
+                "words": words_of(f.sites, heads_of(f)),
+                "spellings": False,
+            }
+            for f in forms
+        ]
+    )
+    return [
+        replace(
+            f,
+            placed=[Relation(int(p["n"]), int(p["head"]), str(p["rel"])) for p in r["placed"]],
+            open=[
+                (
+                    int(o["n"]),
+                    [Relation(int(h["n"]), int(h["head"]), str(h["rel"])) for h in o["heads"]],
+                )
+                for o in r["open"]
+            ],
+        )
+        for f, r in zip(forms, results, strict=True)
+    ]
+
+
+def heads_of(f: FormHeads) -> dict[int, tuple[int, str]]:
+    """Every head of a form's words, by word: stated, found or placed. What counts a relation's
+    instances reads all; what remakes a sentence reads `found` alone."""
+    return {r.n: (r.head, r.rel) for r in (*f.placed, *f.found)}
+
+
 @dataclass(frozen=True)
 class Disagreement:
     """Adjective `n` of a form stands between word `opens` (an article, a preposition) and its noun
@@ -203,9 +257,7 @@ def disagreements(
             {
                 "op": "disagreements",
                 **source,
-                "words": [
-                    word_of(n, s, stated_heads(f.sites).get(n)) for n, s in enumerate(f.sites, 1)
-                ],
+                "words": words_of(f.sites),
                 "spellings": False,
             }
             for f in forms
@@ -226,8 +278,8 @@ def _reason(error: dict[str, Any]) -> str:
 
 
 def format_report(forms: Sequence[FormHeads]) -> list[str]:
-    """Counts, then each form with what was found (`word -rel-> head`), unsettled (`?`) or an
-    error (`✗`), as file:line."""
+    """Counts, then each form with what was found (`word -rel-> head`), placed (`word ~rel~> head`),
+    left open by its place (`??`), unsettled (`?`) or an error (`✗`), as file:line."""
     found = sum(len(f.found) for f in forms)
     unsettled = sum(len(f.unsettled) for f in forms)
     joined = sum(len(f.joined) for f in forms)
@@ -235,7 +287,9 @@ def format_report(forms: Sequence[FormHeads]) -> list[str]:
     lines = [
         f"{len(forms)} forms: {sum(1 for f in forms if f.found)} with a head found, "
         f"{found} relations found, {unsettled} words unsettled, "
-        f"{joined} joined by a conjunction, {errors} errors"
+        f"{joined} joined by a conjunction, {errors} errors; "
+        f"{sum(len(f.placed) for f in forms)} words placed beside their noun, "
+        f"{sum(len(f.open) for f in forms)} open"
     ]
     for f in forms:
         word = f.surfaces
@@ -244,6 +298,11 @@ def format_report(forms: Sequence[FormHeads]) -> list[str]:
             lines.append(f"{where}: ✗ {f.error}")
         for r in f.found:
             lines.append(f"{where}: {word[r.n - 1]} -{r.rel}-> {word[r.head - 1]}")
+        for r in f.placed:
+            lines.append(f"{where}: {word[r.n - 1]} ~{r.rel}~> {word[r.head - 1]}")
+        for n, heads in f.open:
+            could = " or ".join(f"~{h.rel}~> {word[h.head - 1]}" for h in heads)
+            lines.append(f"{where}: ?? {word[n - 1]} {could}")
         for n, heads in f.unsettled:
             could = " or ".join(f"-{h.rel}-> {word[h.head - 1]}" for h in heads)
             lines.append(f"{where}: ? {word[n - 1]} {could}")

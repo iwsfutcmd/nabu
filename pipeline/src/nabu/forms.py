@@ -455,6 +455,9 @@ class Site:
     #: What each lexeme it writes says of the form's relations (`n`, `head`, `rel`, None where
     #: unsaid), in order: a head is the `n` of another lexeme of the form.
     relations: tuple[tuple[int | None, int | None, str | None], ...] = ()
+    #: Whether a mark parts it from the token before (Encantado, señora): any but one that binds the
+    #: two (a maqaf).
+    apart: bool = False
 
     @property
     def key(self) -> str:

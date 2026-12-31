@@ -90,7 +90,7 @@ sentences:
   forms:
     grc-Grek/polytonic:
       text: ἡ οἰκία διπλῆ ἐστιν.
-      tokens: [{surface: ἡ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: fs.nom}], readings: {attic: ἡ}}, {surface: οἰκία, lexemes: [{lexeme: oikia, base: true, n: 2}, {lexeme: nom.sg}], readings: {attic: οἰκῐ́ᾱ}}, {surface: διπλῆ, lexemes: [{lexeme: diplous, base: true, n: 3, head: 2, rel: amod}, {lexeme: fs.nom}], readings: {attic: δῐπλῆ}}, {surface: ἐστιν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐν}}]
+      tokens: [{surface: ἡ, lexemes: [{lexeme: ho, base: true, n: 1, head: 2, rel: det}, {lexeme: fs.nom}], readings: {attic: ἡ}}, {surface: οἰκία, lexemes: [{lexeme: oikia, base: true, n: 2}, {lexeme: nom.sg}], readings: {attic: οἰκῐ́ᾱ}}, {surface: διπλῆ, lexemes: [{lexeme: diplous, base: true, n: 3, head: 4, rel: xcomp}, {lexeme: fs.nom}], readings: {attic: δῐπλῆ}}, {surface: ἐστιν, lexemes: [{lexeme: eimi, base: true, n: 4}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐν}}]
       reverse: |-
         ἡ οἰκία διπλῆ ἐστιν
         διπλῆ ἐστιν ἡ οἰκία
@@ -928,8 +928,8 @@ sentences:
     grc-Grek/polytonic:
       text: ὁ περίπατος ἴσος ἐστίν.
       tokens: [{surface: ὁ, lexemes: [{lexeme: ho, base: true}, {lexeme: ms.nom}], readings: {attic: ὁ}}, {surface: περίπατος, lexemes: [{lexeme: peripatos, surface: περίπατ, base: true},
-            {lexeme: nom.sg, surface: ος}], readings: {attic: περῐ́πᾰτος}}, {surface: ἴσος, lexemes: [{lexeme: isos, surface: ἴσ, base: true}, {lexeme: ms.nom, surface: ος}], readings: {
-            attic: ῐ̓́σος}}, {surface: ἐστίν, lexemes: [{lexeme: eimi, base: true}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐ́ν}}]
+            {lexeme: nom.sg, surface: ος}], readings: {attic: περῐ́πᾰτος}}, {surface: ἴσος, lexemes: [{lexeme: isos, surface: ἴσ, base: true, n: 4, head: 6, rel: xcomp}, {lexeme: ms.nom, surface: ος}], readings: {
+            attic: ῐ̓́σος}}, {surface: ἐστίν, lexemes: [{lexeme: eimi, base: true, n: 6}, {lexeme: pres}, {lexeme: 3sg}], readings: {attic: ἐστῐ́ν}}]
       reverse: ὁ περίπατος ἴσος ἐστίν
   translations:
     en: The walk is equal.
