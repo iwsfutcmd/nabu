@@ -114,13 +114,19 @@ export const wordsToBuild = (course: CourseView, state: LearnerState, atoms: Ato
   });
 };
 
+/** A composed sentence that would be new evidence of a rule; `phrase`: of a phrase's alone, never of an ending's. */
+export interface UsingRule {
+  readonly ex: Transform;
+  readonly phrase: boolean;
+}
+
 /**
  * The composed sentences to ask now, each the change of a sentence the learner has met. A rule that names a lexeme is asked
  * once that was read; and every rule once it was shown (§4's order: built, then used), where the course has a word to build
  * for it: a whole sentence is missed more easily, and a word missed is new no more. A phrase's rule is asked once both its words
  * were read: only a sentence shows it.
  */
-export const sentencesToUse = (course: CourseView, state: LearnerState, atoms: AtomMemories, today: string): readonly Transform[] => {
+export const sentencesToUse = (course: CourseView, state: LearnerState, atoms: AtomMemories, today: string): readonly UsingRule[] => {
   const done = new Set(state.completedNodes);
   const recognized = recognizer(course, state);
   const open = course.units.flatMap((u) => (u.composed ?? []).filter((c) => done.has(c.node)).map((c) => ({ c, u })));
@@ -135,9 +141,10 @@ export const sentencesToUse = (course: CourseView, state: LearnerState, atoms: A
     pairsAsked(course, c).flatMap((pair) => (rules.has(pair.atom) && recognized(pair.shows) && recognized(pair.decides) ? [{ atom: pair.atom, host: pairKey(pair), pair }] : []));
   return offered(
     ranked(open, ({ c }): readonly Evidence[] => [...(c.forms[course.orthography]?.atoms ?? []).filter(known), ...phrased(c)], atoms, today),
-    ({ c, u }) => {
+    ({ c, u }, wanted) => {
       const s = u.sentences.find((x) => x.id === c.from);
-      return s === undefined ? undefined : transformInto(course, s, c);
+      const ex = s === undefined ? undefined : transformInto(course, s, c);
+      return ex === undefined ? undefined : { ex, phrase: wanted.every(({ atom }) => rules.has(atom)) };
     },
   );
 };

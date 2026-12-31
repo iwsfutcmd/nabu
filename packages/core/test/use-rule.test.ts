@@ -71,7 +71,7 @@ describe("a session with rules to use", () => {
     const state = replay(events);
     const atoms = replayAtoms(uz, events);
     const today = "2026-01-20";
-    const offered = sentencesToUse(uz, state, atoms, today);
+    const offered = sentencesToUse(uz, state, atoms, today).map((x) => x.ex);
     expect(offered.length).toBeGreaterThan(0);
     for (const ex of offered) {
       const c = uz.units.flatMap((u) => u.composed ?? []).find((x) => x.id === ex.composed);
@@ -97,7 +97,9 @@ describe("a session with a phrase's rule to use (#756)", () => {
     expect(remembersRules(es)).toBe(true);
     const state = replay(events);
     const atoms = replayAtoms(es, events);
-    const offered = sentencesToUse(es, state, atoms, "2026-01-20");
+    const aimed = sentencesToUse(es, state, atoms, "2026-01-20");
+    expect(aimed.every((x) => x.phrase)).toBe(true);
+    const offered = aimed.map((x) => x.ex);
     expect(offered.length).toBeGreaterThan(0);
     for (const ex of offered) {
       const c = composed.get(ex.composed);
