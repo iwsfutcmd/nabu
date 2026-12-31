@@ -755,14 +755,14 @@ sentences:
   forms:
     apc-Arab/standard:
       text: أكلنا نحنا وعم نسمع موسيقى.
-      tokens: [{surface: أكلنا, lexemes: [{lexeme: akal, base: true}, {lexeme: perf-1pl}]}, {surface: نحنا, lexeme: nehna}, {surface: وعم, lexemes: [{lexeme: w, surface: و}, {lexeme: 3am, surface: عم, base: true}],
-          vocalized: وعَم}, {surface: نسمع, lexemes: [{lexeme: sub}, {lexeme: impf-1pl, surface: ن}, {lexeme: sama3, surface: سمع, base: true}], vocalized: نِسْمَع}, {surface: موسيقى, lexemes: [{lexeme: musi2a,
-              base: true}, {lexeme: sg}]}]
+      tokens: [{surface: أكلنا, lexemes: [{lexeme: akal, base: true}, {lexeme: perf-1pl}]}, {surface: نحنا, lexeme: nehna}, {surface: وعم, lexemes: [{lexeme: w, surface: و, n: 3, head: 6, rel: cc}, {lexeme: 3am,
+              surface: عم, base: true}], vocalized: وعَم}, {surface: نسمع, lexemes: [{lexeme: sub}, {lexeme: impf-1pl, surface: ن}, {lexeme: sama3, surface: سمع, base: true, n: 6}], vocalized: نِسْمَع},
+        {surface: موسيقى, lexemes: [{lexeme: musi2a, base: true}, {lexeme: sg}]}]
       reverse: أكلنا نحنا وعم نسمع موسيقى
     apc-Latn/arabizi:
       text: akalna ne7na w 3am nesma3 musi2a.
-      tokens: [{surface: akalna, lexemes: [{lexeme: akal, base: true}, {lexeme: perf-1pl}]}, {surface: ne7na, lexeme: nehna}, {surface: w, lexeme: w}, {surface: 3am, lexeme: 3am}, {surface: nesma3, lexemes: [
-            {lexeme: sub}, {lexeme: impf-1pl, surface: ne}, {lexeme: sama3, surface: sma3, base: true}]}, {surface: musi2a, lexemes: [{lexeme: musi2a, base: true}, {lexeme: sg}]}]
+      tokens: [{surface: akalna, lexemes: [{lexeme: akal, base: true}, {lexeme: perf-1pl}]}, {surface: ne7na, lexeme: nehna}, {surface: w, lexeme: w, n: 3, head: 6, rel: cc}, {surface: 3am, lexeme: 3am},
+        {surface: nesma3, lexemes: [{lexeme: sub}, {lexeme: impf-1pl, surface: ne}, {lexeme: sama3, surface: sma3, base: true, n: 6}]}, {surface: musi2a, lexemes: [{lexeme: musi2a, base: true}, {lexeme: sg}]}]
       reverse: akalna ne7na w 3am nesma3 musi2a
   translations:
     en: We ate while we were listening to music.

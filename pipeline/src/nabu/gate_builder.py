@@ -25,7 +25,10 @@ A word is its lexemes joined by `+`, the base first, each `id` or `id@Feat=Val,F
 the token chooses there), and may end in `~context`: the token's `context`, which core's rules
 (hbo's pause and nesiga: `amar+impf-2+yiqtol+ms.verb~pause`) and the profile's `writing.beside`
 (grc's existential ἔστι: `eimi+pres+3sg~existential`) may read; `~bound` binds the word to the next
-by the profile's binding join (hbo's maqaf: שְׁמָר־לִי). Punctuation
+by the profile's binding join (hbo's maqaf: שְׁמָר־לִי). Last of all, `>3:advmod` says what the word
+depends on, where the engine does not find it by itself (a predicate noun, a word like *also*):
+its head's number among the line's words, and the relation (`ani>2:advmod samko+nom.sg ...`).
+Punctuation
 (`. , ; : ? ! ¿ ¡` and quotes or brackets) stands apart or
 at a word's start or end, as the spec's marks: each orthography writes them by its profile's
 `writing` (none given: the mark itself). With no closing mark the sentence ends with `?` or `!`
@@ -113,6 +116,10 @@ class Word:
     #: The token's `context` (`word~context`): a sense `writing.beside` may read (grc's
     #: existential ἔστι), written on the token.
     context: str | None = None
+    #: What it depends on, where the spec says (`word>3:advmod`): its head's number, the relation.
+    depends: tuple[int, str] | None = None
+    #: The spec's words an orthography writes as this one.
+    parts: list[Word] = field(default_factory=lambda: [])
 
 
 @dataclass
@@ -166,6 +173,10 @@ def parse_words(text: str) -> list[Word]:
             else:
                 pending += piece
             continue
+        core, over, stated = core.partition(">")
+        depends = re.fullmatch(r"([1-9]\d*):([a-z]+(?::[a-z]+)?)", stated)
+        if over and depends is None:
+            raise SpecError(f"a word's head is >number:relation: {piece!r}")
         core, tilde, context = core.partition("~")
         if tilde and not re.fullmatch(r"[a-z][a-z-]*", context):
             raise SpecError(f"a word's context is lower-case letters and hyphens: {piece!r}")
@@ -175,6 +186,7 @@ def parse_words(text: str) -> list[Word]:
                 opening=pending + before,
                 closing=after,
                 context=context or None,
+                depends=None if depends is None else (int(depends[1]), depends[2]),
             )
         )
         pending = ""
@@ -184,6 +196,9 @@ def parse_words(text: str) -> list[Word]:
         words[-1].closing += pending
     if not words:
         raise SpecError("no words")
+    for i, w in enumerate(words, 1):
+        if w.depends is not None and (w.depends[0] == i or w.depends[0] > len(words)):
+            raise SpecError(f"word {i} has no head {w.depends[0]}")
     return words
 
 
@@ -887,7 +902,12 @@ class Words:
         for x in lx:
             x.pop("base", None)
         next(x for x in lx if str(x["lexeme"]) == base)["base"] = True
-        return Word(lx, words[group[0]].opening, words[group[-1]].closing)
+        return Word(
+            lx,
+            words[group[0]].opening,
+            words[group[-1]].closing,
+            parts=[words[i] for i in group],
+        )
 
     def written(
         self, words: Sequence[Word], cache: dict[tuple[str, ...], tuple[Token | None, list[str]]]
@@ -1334,6 +1354,48 @@ def _strip(token: dict[str, Any], chars: str) -> None:
         pieces[-1]["surface"] = str(pieces[-1]["surface"]).rstrip(chars)
 
 
+def state_heads(
+    spec: Sequence[Word],
+    row: Sequence[Word],
+    tokens: Sequence[dict[str, Any]],
+    bound: Callable[[str], bool],
+) -> None:
+    """The heads the spec states, on a sentence's tokens: `n`, `head` and `rel` where the course's
+    own lines have them, on the word's base, or on the lexemes it is in a word written as one. A
+    lexeme's number counts the lexemes the form writes, as the compiler does: one that is `bound`
+    (merges onto a word) only where it has a piece of its own."""
+    if all(w.depends is None for w in spec):
+        return
+    count = 0
+    number: dict[int, int] = {}
+    for token in tokens:
+        pieces = cast(list[dict[str, Any]], token.get("lexemes") or [])
+        for x in pieces or [token]:
+            if (
+                not pieces
+                or x.get("base")
+                or x.get("surface") is not None
+                or not bound(str(x["lexeme"]))
+            ):
+                count += 1
+                number[id(x)] = count
+    at: dict[int, dict[str, Any]] = {}
+    for w, token in zip(row, tokens, strict=True):
+        pieces = cast(list[dict[str, Any]], token.get("lexemes") or [])
+        for part in w.parts or [w]:
+            base = next(str(x["lexeme"]) for x in part.lexemes if x.get("base"))
+            at[id(part)] = next(
+                (x for x in pieces if str(x["lexeme"]) == base.removeprefix(LEXEME)), token
+            )
+    for w in spec:
+        if w.depends is None:
+            continue
+        head, own = at[id(spec[w.depends[0] - 1])], at[id(w)]
+        for x in (head, own):
+            x.setdefault("n", number[id(x)])
+        own.update(head=head["n"], rel=w.depends[1])
+
+
 def _cased_token(
     token: dict[str, Any], surface: str, capitalised: bool, tail: str
 ) -> dict[str, Any]:
@@ -1451,6 +1513,11 @@ def build(
     built: list[Built] = []
     refused: list[tuple[SpecLine, list[str]]] = []
     nexts: dict[str, list[Any]] = {}
+
+    def bound(lexeme: str) -> bool:
+        entry = lang.get(LEXEME + lexeme)
+        return entry is not None and entry.on is not None
+
     for spec in specs:
         problems: list[str] = []
         who = spec.author or author
@@ -1578,6 +1645,7 @@ def build(
                 if w.context is not None:
                     one["context"] = w.context
                 cased.append(one)
+            state_heads(spec.words, ws, cased, bound)
             toks = FlowList(flow(x) for x in cased)
             keep = orth in course.keeps_marks
             first = reversed_line(words.cli, profile, orth, ws, ts_here)
