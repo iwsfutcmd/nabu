@@ -29,6 +29,8 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is pac
   (the weights are non-commercial). bfloat16; CPU ~15 s a clip, a T4 ~11 s; generation resumes. Live test: NABU_OMNIVOICE=1.
 
 ## Closed-first track
+- Second words for a spelling rule met on one (`llm:claude@apc-second-words-v1`, edited in the units): ra2y (akhad, a hamza on أ; both tracks), inshalla
+  (el7amdella, God's name; closed-first). Their tokens pin their vowel marks: the marked layer counts only those. REVIEW.
 - apc's closed-first track: units/cf01-cf13 and cv01-cv08, both orthographies from one line of lexemes, Arabizi's
   proclitics apart; docs/rules/apc-closed.md lists every closed lexeme with Kline's page.
   The dual of a noun in -iyye (`llm:claude@apc-dual-v1`): lessons write shamsiyyten, the gates ask sayfiyyten. Never put sayfiyyten in a lesson. Its tokens pin their own
