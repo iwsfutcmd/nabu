@@ -309,6 +309,21 @@ export const allSentences = (course: CourseView): readonly BundleSentence[] => {
   return list;
 };
 
+const sentencesById = new WeakMap<CourseView, ReadonlyMap<string, BundleSentence>>();
+
+/**
+ * A lesson sentence by its id, whichever track teaches it (ids are unique across the course, ADR 0162): what a server
+ * looks up from a learner's answer, which names no track. A gate's or a composed sentence is not one.
+ */
+export const sentenceById = (course: CourseView, id: string): BundleSentence | undefined => {
+  let byId = sentencesById.get(course);
+  if (byId === undefined) {
+    byId = new Map((course.allUnits ?? course.units).flatMap((u) => u.sentences).map((s) => [s.id, s]));
+    sentencesById.set(course, byId);
+  }
+  return byId.get(id);
+};
+
 const composedLists = new WeakMap<CourseView, ReadonlyMap<string, readonly BundleComposed[]>>();
 
 /**

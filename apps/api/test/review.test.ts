@@ -160,6 +160,8 @@ describe("the review workspace", () => {
     expect(res.status).toBe(201);
     const { id } = (await res.json()) as { id: string };
     const jsonl = await (await app.request("/admin/v1/reports.jsonl?status=approved&course=yue", admin("GET"))).text();
+    // A sentence of another track takes one too (#799).
+    expect((await app.request("/v1/review/accepts", as("POST", { ...add, item: "s.cf03.23", answer: "你個friend" }))).status).toBe(201);
     const row = jsonl
       .trim()
       .split("\n")
