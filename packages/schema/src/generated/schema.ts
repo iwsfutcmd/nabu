@@ -4446,7 +4446,7 @@ export interface Lexeme {
    */
   readonly semantic?: readonly Slug[];
   /**
-   * What it takes as a head (ADR 0186: a verb, a predicate, an adposition), by UD relation: its valency; REVIEW. A slot licenses the relation for the words that fit it (core `realisePhrase`, `findHeads`); what it requires grammatically blocks a swap that breaks it (`putsAt`, `swapsAt`); what it `expects` only marks one absurd.
+   * What it takes as a head (ADR 0186: a verb, a predicate, an adposition), by UD relation: its valency; REVIEW. A slot licenses the relation for the words that fit it (core `realisePhrase`, `findHeads`); what it requires grammatically blocks a swap that breaks it (`putsAt`, `swapsAt`); what it `expects` only marks one absurd. A frame with no `nsubj` is an impersonal's (es hay): no noun is its subject.
    */
   readonly frame?: {
     readonly [k: string]: FrameSlot;
