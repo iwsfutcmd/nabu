@@ -576,3 +576,20 @@ sentences:
   translations:
     en: (We come here|We are coming here).
   provenance: {author: 'llm:claude@mr-gates-v1', status: draft}
+- id: s.cf06.43
+  node: mr.cf06.at-someones
+  gate: true
+  tags:
+  - {persons: {addressee: sg, address: polite}}
+  forms:
+    mr-Deva/standard:
+      text: आपण कुठे जाता?
+      tokens: [{surface: आपण, lexemes: [{lexeme: apan.formal, base: true}, {lexeme: dir}], readings: {marathi-transcription: āpaṇ}}, {surface: कुठे, lexeme: kuthe, readings: {marathi-transcription: kuṭhe}},
+        {surface: जाता, lexemes: [{lexeme: ja, base: true}, {lexeme: prs}, {lexeme: 2pl}], readings: {marathi-transcription: jātā}}]
+      reverse: |-
+        आपण कुठे जाता?
+        तुम्ही कुठे जाता
+        कुठे जाता?
+  translations:
+    en: Where (do you go|are you going)?
+  provenance: {author: 'llm:claude@mr-apan-formal-v1', status: draft}
