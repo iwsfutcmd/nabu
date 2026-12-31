@@ -39,6 +39,8 @@ nodes:
   - lexeme:ta3ban
   - lexeme:shabeb
   - lexeme:3azam
+  - lexeme:ra2y
+  - lexeme:inshalla
 - id: apc.cv05.story
   kind: story
 sentences:
@@ -699,6 +701,73 @@ sentences:
   provenance:
     author: llm:claude@apc-616-lessons-v1
     status: draft
+- id: s.cv05.355
+  node: apc.cv05.going-out
+  tags:
+  - persons:
+      addressee: m
+  forms:
+    apc-Arab/standard:
+      text: شو رأيك؟
+      tokens: [{surface: شو, lexeme: shu}, {surface: رأيك, lexemes: [{lexeme: ra2y, surface: رأي, base: true}, {lexeme: sg}, {lexeme: poss-2ms, surface: ك}], vocalized: رَأْيَك}]
+      reverse: شو رأيك
+    apc-Latn/arabizi:
+      text: shu ra2yak?
+      tokens: [{surface: shu, lexeme: shu}, {surface: ra2yak, lexemes: [{lexeme: ra2y, surface: ra2y, base: true}, {lexeme: sg}, {lexeme: poss-2ms, surface: ak}]}]
+      reverse: shu ra2yak
+  translations:
+    en: |-
+      What do you think?
+      What's your opinion?
+      What is your opinion?
+  provenance:
+    author: llm:claude@apc-second-words-v1
+    status: draft
+- id: s.cv05.356
+  node: apc.cv05.going-out
+  tags:
+  - persons:
+      addressee: f
+  forms:
+    apc-Arab/standard:
+      text: شو رأيك بالفيلم؟
+      tokens: [{surface: شو, lexeme: shu}, {surface: رأيك, lexemes: [{lexeme: ra2y, surface: رأي, base: true}, {lexeme: sg}, {lexeme: poss-2fs, surface: ك}], vocalized: رَأْيِك}, {surface: بالفيلم, lexemes: [{lexeme: b, surface: ب}, {lexeme: el, surface: ال}, {lexeme: film, surface: فيلم, base: true}, {lexeme: sg}]}]
+      reverse: شو رأيك بالفيلم
+    apc-Latn/arabizi:
+      text: shu ra2yek bel film?
+      tokens: [{surface: shu, lexeme: shu}, {surface: ra2yek, lexemes: [{lexeme: ra2y, surface: ra2y, base: true}, {lexeme: sg}, {lexeme: poss-2fs, surface: ek}]}, {surface: bel, lexemes: [{lexeme: b, surface: b, base: true}, {lexeme: el, surface: el}]}, {surface: film, lexemes: [{lexeme: film, base: true}, {lexeme: sg}]}]
+      reverse: shu ra2yek bel film
+  translations:
+    en: |-
+      What do you think (of|about) the (film|movie)?
+  provenance:
+    author: llm:claude@apc-second-words-v1
+    status: draft
+- id: s.cv05.357
+  node: apc.cv05.going-out
+  forms:
+    apc-Arab/standard:
+      text: بكرا منروح، إن شاء الله.
+      tokens: [{surface: بكرا, lexeme: bukra}, {surface: منروح, lexemes: [{lexeme: ind}, {lexeme: impf-1pl}, {lexeme: ra7, base: true}]}, {surface: إن, lexeme: inshalla}, {surface: شاء, lexeme: inshalla}, {surface: الله, lexeme: inshalla}]
+      reverse: |-
+        (بكرا|بكرة) منروح (إن|ان) شاء الله
+        (بكرا|بكرة) منروح (إنشالله|انشالله|نشالله)
+        إن شاء الله منروح بكرا
+        منروح بكرا إن شاء الله
+    apc-Latn/arabizi:
+      text: bukra mnru7, inshalla.
+      tokens: [{surface: bukra, lexeme: bukra}, {surface: mnru7, lexemes: [{lexeme: ind}, {lexeme: impf-1pl}, {lexeme: ra7, base: true}]}, {surface: inshalla, lexeme: inshalla}]
+      reverse: |-
+        (bukra|bokra|bukrah) (mnru7|mnrou7|mnro7) (inshalla|inshallah|nshalla)
+        inshalla mnru7 bukra
+        mnru7 bukra inshalla
+        bukra mnru7 in sha2 alla
+  translations:
+    en: |-
+      Tomorrow we('ll| will) go, (God willing|hopefully).
+      (Hopefully|God willing) we('ll| will) go tomorrow.
+      We'll go tomorrow, God willing.
+      We'll go tomorrow, hopefully.
 - id: s.cv05.353
   node: apc.cv05.going-out
   gate: true
