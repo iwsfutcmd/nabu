@@ -16,14 +16,23 @@
  *   has one atom of that lexeme: with two the log does not say which. A rule's own branch (a sound change) names no
  *   lexeme, so no miss is pinned on it, as ADR 0159 has it.
  *
+ * **A phrase's rule** (the amendment of 2026-12-30: an adjective agrees with its noun, a subject stands before its
+ * verb) is kept so too, by what the log says of it (`outcome.phrases`, learner/phrases.ts), with three differences:
+ * a new instance is a pair of words never seen together in that relation (`pairKey`); two establish it only where
+ * they take different values, one of them, of a value a noun has of its own, with a noun that does not show it; and
+ * a miss that may be the noun's is the rule's only once the learner has shown they know the noun's. That is the
+ * memory of the noun's part (`lexeme:mano|Gender`), kept beside the rules'. A rule the course writes with one value
+ * alone chooses nothing, and has no memory.
+ *
  * What counts as an atom is what a gate tests as a rule's: an allomorph, a rule's branch, an affix, and a spelling
  * rule's in the orthography answered in. Not a closed-class word or one word's own form (a lexeme's memories), nor a
  * reading's (a typed answer writes no reading). REVIEW: the grades are FSRS's Good and Again, as a first guess.
  */
-import type { AnswerSubmitted, BundleAtom, BundleGateTest, BundleSentence, DisplayedLexeme, LearnerEvent, LexemeId, TaggedText, Token } from "@nabu/schema";
+import type { AnswerSubmitted, BundleAtom, BundleGateTest, BundleSentence, DisplayedLexeme, LearnerEvent, LexemeId, PhraseCredit, TaggedText, Token } from "@nabu/schema";
 import type { CourseView } from "../lesson/course.ts";
 import { targetLexeme } from "../lesson/gate.ts";
 import { baseIdOf, lexemesOf } from "../lesson/lexemes.ts";
+import { phrasePairs, type PhrasePair } from "./phrases.ts";
 import { withRevisions } from "./revisions.ts";
 import { compareEvents, DESIRED_RETENTION, recallOf, reviewed, supplies, type StoredCard } from "./state.ts";
 
@@ -39,12 +48,38 @@ export interface AtomMemory {
   readonly told: Readonly<Record<LexemeId, string>>;
   /** Its FSRS card, from the first word that showed it. */
   readonly card?: StoredCard | undefined;
+  /** Of a phrase's rule, whose `seen` and `shown` are pairs of words (`pairKey`): what each pair that showed it took, and what the two that establish it must differ in. */
+  readonly phrase?: PhraseShown | undefined;
 }
+
+export interface PhraseShown {
+  readonly needs: PhraseNeeds;
+  readonly took: Readonly<Record<string, Pick<PhraseCredit, "value" | "noun">>>;
+}
+
+/** What establishes a phrase's rule beside two pairs: two values, where it has values; a noun that hides its own or misleads. */
+export interface PhraseNeeds {
+  readonly values: boolean;
+  readonly noun: boolean;
+}
+
+/** A pair of words in a relation, as a memory's `seen` and `shown` name it: the word that shows the rule, then the one that decides. */
+export const pairKey = (pair: Pick<PhrasePair, "shows" | "decides">): string => `${pair.shows} ${pair.decides}`;
+
+/** The part of a noun a phrase's rule reads of it: its gender (`lexeme:mano|Gender`). */
+export const nounPart = (credit: Pick<PhraseCredit, "atom" | "decides">): string => `${credit.decides}|${credit.atom.split("|")[1] ?? ""}`;
 
 export type AtomMemories = ReadonlyMap<string, AtomMemory>;
 
-/** Whether an atom was shown on enough new words (§2). */
-export const atomEstablished = (memory: AtomMemory | undefined): boolean => memory !== undefined && Object.keys(memory.shown).length >= ESTABLISHING_HOSTS;
+/** Whether an atom was shown on enough new words (§2); a phrase's rule, on two pairs that differ as it needs. */
+export const atomEstablished = (memory: AtomMemory | undefined): boolean => {
+  if (memory === undefined || Object.keys(memory.shown).length < ESTABLISHING_HOSTS) return false;
+  if (memory.phrase === undefined) return true;
+  const { needs, took } = memory.phrase;
+  const all = Object.values(took);
+  const telling = (x: Pick<PhraseCredit, "noun">): boolean => x.noun === "hides" || x.noun === "misleads";
+  return all.some((a, i) => all.slice(i + 1).some((b) => (!needs.values || a.value !== b.value) && (!needs.noun || telling(a) || telling(b))));
+};
 
 /** Whether an atom is known at `now`: established, and still recalled. */
 export const atomKnown = (memory: AtomMemory | undefined, now: string): boolean =>
@@ -59,6 +94,12 @@ interface AtomIndex {
   readonly byHost: ReadonlyMap<LexemeId, ReadonlySet<string>>;
   /** What each word to tell apart asks, by its id. */
   readonly contrasts: ReadonlyMap<string, BundleAtom>;
+  /** The rules of phrases the course teaches, each with what establishes it. */
+  readonly phrases: ReadonlyMap<string, PhraseNeeds>;
+  /** Where each sentence uses them, by its id. */
+  readonly phrasesIn: ReadonlyMap<string, readonly PhrasePair[]>;
+  /** Every pair the course writes, by the word that shows its rule. */
+  readonly pairsOf: ReadonlyMap<LexemeId, readonly PhrasePair[]>;
 }
 
 const RULES: ReadonlySet<BundleGateTest["kind"]> = new Set<BundleGateTest["kind"]>(["allomorph", "rule", "affix", "spell"]);
@@ -69,6 +110,28 @@ const indexes = new WeakMap<CourseView, AtomIndex>();
 const madeOf = (token: Token): string => JSON.stringify(lexemesOf(token).map((l) => [l.lexeme, l.merged ?? [], l.feats ?? {}]));
 
 const lexicalOf = (text: TaggedText | undefined): readonly Token[] => (text?.tokens ?? []).filter((t) => t.kind === "lexical");
+
+/** The rules of phrases the course's lessons teach, and the pairs its sentences write them on. */
+const phraseIndex = (course: CourseView): Pick<AtomIndex, "phrases" | "phrasesIn" | "pairsOf"> => {
+  const pairs = phrasePairs(course);
+  const taught = new Map<string, { readonly values: Set<string>; noun: boolean }>();
+  for (const s of (course.allUnits ?? course.units).flatMap((u) => u.sentences))
+    for (const { atom, value, noun } of pairs.get(s.id) ?? []) {
+      const had = taught.get(atom) ?? { values: new Set<string>(), noun: false };
+      if (value !== undefined) had.values.add(value);
+      if (noun !== undefined) had.noun = true;
+      taught.set(atom, had);
+    }
+  const phrases = new Map([...taught].filter(([, t]) => t.values.size !== 1).map(([atom, t]) => [atom, { values: t.values.size > 1, noun: t.noun }] as const));
+  const phrasesIn = new Map<string, readonly PhrasePair[]>();
+  const pairsOf = new Map<LexemeId, Map<string, PhrasePair>>();
+  for (const [id, all] of pairs) {
+    const own = all.filter((p) => phrases.has(p.atom));
+    phrasesIn.set(id, own);
+    for (const p of own) pairsOf.set(p.shows, (pairsOf.get(p.shows) ?? new Map<string, PhrasePair>()).set(`${p.atom} ${p.decides}`, p));
+  }
+  return { phrases, phrasesIn, pairsOf: new Map([...pairsOf].map(([id, byPair]) => [id, [...byPair.values()]] as const)) };
+};
 
 /** The course's atoms, on every track (a learner may have changed track), worked out once. */
 const atomIndex = (course: CourseView): AtomIndex => {
@@ -129,7 +192,7 @@ const atomIndex = (course: CourseView): AtomIndex => {
     lexemes.set(c.id, lexemesIn(form.text.tokens));
     bySentence.set(c.id, pairs.some((p) => p.atom === c.atom) ? pairs : [...pairs, pair]);
   }
-  const index: AtomIndex = { bySentence, lexemes, byHost, contrasts };
+  const index: AtomIndex = { bySentence, lexemes, byHost, contrasts, ...phraseIndex(course) };
   indexes.set(course, index);
   return index;
 };
@@ -143,6 +206,7 @@ interface Draft {
   readonly shown: Record<LexemeId, string>;
   readonly told: Record<LexemeId, string>;
   card?: StoredCard;
+  phrase?: { readonly needs: PhraseNeeds; readonly took: Record<string, Pick<PhraseCredit, "value" | "noun">> };
 }
 
 /** What an answer says of an atom: supplied right, missed, or nothing. */
@@ -160,12 +224,13 @@ const saysOf = (e: AnswerSubmitted, pair: BundleAtom, pairs: readonly BundleAtom
 
 /** The memory of every atom the learner has met, from one course's whole log, in any order and with any duplicates. */
 export const replayAtoms = (course: CourseView, events: readonly LearnerEvent[]): AtomMemories => {
-  const { bySentence, lexemes: lexemesOfSentence, byHost, contrasts } = atomIndex(course);
+  const { bySentence, lexemes: lexemesOfSentence, byHost, contrasts, phrases, phrasesIn, pairsOf } = atomIndex(course);
   const memories = new Map<string, Draft>();
   const of = (atom: string): Draft => {
     let memory = memories.get(atom);
     if (memory === undefined) {
-      memory = { seen: {}, shown: {}, told: {} };
+      const needs = phrases.get(atom);
+      memory = { seen: {}, shown: {}, told: {}, ...(needs !== undefined && { phrase: { needs, took: {} } }) };
       memories.set(atom, memory);
     }
     return memory;
@@ -188,8 +253,21 @@ export const replayAtoms = (course: CourseView, events: readonly LearnerEvent[])
         const beside = lexeme !== undefined && shown.has(lexeme) && !(own?.has(host) === true && own.has(lexeme));
         if (written || beside) meet(atom, host, date);
       }
+    // A phrase's two words likewise: the sentence's own pairs, and those the course writes of words it does not have.
+    const together = id === undefined ? undefined : phrasesIn.get(id);
+    for (const word of shown)
+      for (const pair of pairsOf.get(word) ?? []) {
+        if (!shown.has(pair.decides)) continue;
+        const written = together?.some((p) => p.atom === pair.atom && pairKey(p) === pairKey(pair)) ?? id === undefined;
+        if (written || !(own?.has(pair.shows) === true && own.has(pair.decides))) meet(pair.atom, pairKey(pair), date);
+      }
   };
-  const meet = (atom: string, host: LexemeId, date: string): void => void (of(atom).seen[host] ??= date);
+  /** Every pair a sentence writes, met. */
+  const meetAll = (id: string, date: string): void => {
+    for (const { atom, host } of bySentence.get(id) ?? []) meet(atom, host, date);
+    for (const p of phrasesIn.get(id) ?? []) meet(p.atom, pairKey(p), date);
+  };
+  const meet = (atom: string, host: string, date: string): void => void (of(atom).seen[host] ??= date);
   let session = "";
   let rated = new Set<string>();
   const applied = new Set<string>();
@@ -212,6 +290,7 @@ export const replayAtoms = (course: CourseView, events: readonly LearnerEvent[])
         if (e.type === "answer_submitted") {
           if (e.session !== session) [session, rated] = [e.session, new Set()];
           answer(e, pairs, of, rated);
+          phraseAnswer(e, phrases, of, (part) => memories.get(part), rated);
           const told = e.exercise.template === "tell-apart" ? contrasts.get(sentence) : undefined;
           if (told !== undefined && e.attempt === 1 && e.input.hinted !== true && e.outcome.kind === "CORRECT") of(told.atom).told[told.host] ??= e.localDate;
         }
@@ -221,12 +300,12 @@ export const replayAtoms = (course: CourseView, events: readonly LearnerEvent[])
         // answer revealed, it is met whole (the answer's `displayed` leaves out its own word, which the card had shown).
         // So with a composed sentence, which its card asks for: until then the card shows the sentence it is made from.
         if (e.exercise.template === "word-build" || e.exercise.composed !== undefined) {
-          if (e.type !== "exercise_presented") for (const { atom, host } of pairs) meet(atom, host, e.localDate);
+          if (e.type !== "exercise_presented") meetAll(sentence, e.localDate);
           if (e.exercise.template === "word-build") break;
         }
         // A log that does not say what was displayed counts as having shown the sentence, so an old pair never looks new.
         const displayed = e.type === "exercise_skipped" ? undefined : e.displayed;
-        if (displayed === undefined) for (const { atom, host } of pairs) meet(atom, host, e.localDate);
+        if (displayed === undefined) meetAll(sentence, e.localDate);
         else see(displayed, e.exercise.composed === undefined ? sentence : e.exercise.item, e.localDate);
         break;
       }
@@ -260,5 +339,55 @@ const answer = (e: AnswerSubmitted, pairs: readonly BundleAtom[], of: (atom: str
     if (shows) memory.shown[pair.host] = e.localDate;
     memory.card = reviewed(memory.card, true, e.clientTime);
     rated.add(pair.atom);
+  }
+};
+
+/** The least of several dates; none of none. */
+const earliest = (dates: Readonly<Record<string, string>>): string | undefined => Object.values(dates).reduce<string | undefined>((a, b) => (a === undefined || b < a ? b : a), undefined);
+
+/**
+ * A first try's part in the memories of its phrases' rules, and of the nouns they read. What a miss of one word alone
+ * misses (`either`) is told by the noun's memory: the rule, once the noun's own value was shown on an earlier date.
+ */
+const phraseAnswer = (e: AnswerSubmitted, phrases: ReadonlyMap<string, PhraseNeeds>, of: (atom: string) => Draft, had: (part: string) => Draft | undefined, rated: Set<string>): void => {
+  if (e.attempt !== 1 || e.input.selfRating !== undefined || e.input.hinted === true || e.outcome.phrases === undefined) return;
+  const read = e.outcome.phrases.map((credit) => {
+    const known = credit.says === "either" ? earliest(had(nounPart(credit))?.shown ?? {}) : undefined;
+    return { credit, says: credit.says !== "either" ? credit.says : known !== undefined && known < e.localDate ? "missed" : "noun" } as const;
+  });
+  const rate = (id: string, memory: Draft, right: boolean): void => {
+    memory.card = reviewed(memory.card, right, e.clientTime);
+    rated.add(id);
+  };
+  for (const { credit, says } of read) {
+    if (credit.noun === undefined || says === "missed") continue;
+    const part = nounPart(credit);
+    if (says === "right") of(part).shown[credit.shows] ??= e.localDate;
+    // Nothing to forget of a noun never shown.
+    else if (had(part)?.card === undefined) continue;
+    if (!rated.has(part)) rate(part, of(part), says === "right");
+  }
+  // A form chosen among others shows the noun's value, and asks no sentence of the learner.
+  if (e.exercise.template === "gap-fill") return;
+  // A rule missed on one pair and right on another in one answer is missed.
+  for (const { credit, says } of [...read].sort((a, b) => Number(b.says === "missed") - Number(a.says === "missed"))) {
+    if (says === "noun" || !phrases.has(credit.atom)) continue;
+    const memory = of(credit.atom);
+    const key = pairKey(credit);
+    const unseen = memory.seen[key] === undefined;
+    if (says === "right") memory.seen[key] ??= e.localDate;
+    if (rated.has(credit.atom)) continue;
+    if (says === "missed") {
+      if (memory.card !== undefined) rate(credit.atom, memory, false);
+      continue;
+    }
+    const last = Object.values(memory.shown).at(-1);
+    const shows = unseen && (last === undefined || e.localDate > last);
+    if (!shows && !atomEstablished(memory)) continue;
+    if (shows) {
+      memory.shown[key] = e.localDate;
+      if (memory.phrase !== undefined) memory.phrase.took[key] = { ...(credit.value !== undefined && { value: credit.value }), ...(credit.noun !== undefined && { noun: credit.noun }) };
+    }
+    rate(credit.atom, memory, true);
   }
 };

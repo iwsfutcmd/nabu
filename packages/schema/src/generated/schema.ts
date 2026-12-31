@@ -1160,6 +1160,7 @@ export interface NabuSchemaIndex {
   readonly BundleTag: BundleTag;
   readonly BundleSentence: BundleSentence;
   readonly BundleAtom: BundleAtom;
+  readonly BundlePhrase: BundlePhrase;
   readonly BundleGateTest: BundleGateTest;
   readonly BundleStory: BundleStory;
   readonly BundleStoryStep: BundleStoryStep;
@@ -1281,6 +1282,7 @@ export interface NabuSchemaIndex {
   readonly LexicalClass: LexicalClass;
   readonly LearnerEvent: LearnerEvent;
   readonly ExerciseRef: ExerciseRef;
+  readonly PhraseCredit: PhraseCredit;
   readonly PartCredit: PartCredit;
   readonly DisplayedLexeme: DisplayedLexeme;
   readonly SessionStarted: SessionStarted;
@@ -2117,9 +2119,9 @@ export interface AudioVerdict {
  */
 export interface BundleManifest {
   /**
-   * 26: 25 with what the course's words would be with a rule left out (the lexicon's `skipped`, ADR 0198: such an answer is an error, never a typo). 25: 24 with the words a build card asks (a unit's `builds`: ADR 0172 §4). 24: 23 with the names of what lexemes have of their own (the lexicon's `ownLabels`: ADR 0177, the gloss dialog). 23: 22 with valency frames' verdict on a lexical swap (its swap's `absurd`: a noun its slot expects none of the classes of, ADR 0186: the player says so). 22: 21 with which kind of swap a composed sentence is (its swap's `kind`, grammatical or lexical, ADR 0171: what a release keeps). 21: 20 with the text a quoted story or line comes from (a story's and a line's `source`, a line's `license`: issue #16). 20: 19 with where words are said (the lexicon's `registers`, `varieties` and `scopes`, a lexeme's `scope`: ADR 0177, the gloss dialog). 19: 18 with the speech levels a composed sentence is said in (its `tags`, ADR 0175: an honour swap, ADR 0174's answer 6). 18: 17 with the situations that call for each speech level and how a unit's prompts name one (the manifest's `situations`, a unit's `registerPrompt`, ADR 0175). 17: 16 with the forms a learner mixing speech levels builds (a lexeme's `mixed`, ADR 0175: what grading knows of a word said in no level). 16: 15 with the concept a lexeme stands for (a lexeme's `concept`, ADR 0145: a typed counterpart is the scope label, ADR 0175). 15: 14 with what each lesson sentence writes of the rules (a sentence's `atoms`, ADR 0173: a rule's atom is ready on two hosts). 14: 13 with the gate pool (a unit's `gates`, ADR 0173). 13: 12 with sentences composed by the rules (a unit's `composed`, the manifest's `composed`, ADR 0171). 12: 11 with the gloss line (ADR 0164): a bound lexeme's `label` and a token's `morphs`. 11: 10 with what a lexeme is made of (a lexeme's `madeOf`, ADR 0163: the glossary lists it). 10: 9 with each closed-class lexeme marked (a lexeme's `closed`, ADR 0162 amendment: the grammar words page). 9: 8 with what is learned of a token being lexemes alone (ADR 0159): a sentence's parts are its lexemes and those merged into its bases that can be heard, never a feature value, a base names the zeros no one can hear there (a token's `silent`) and the lexicon each zero (a lexeme's `zero`). 8: 7 with the course's tracks (ADR 0162: the manifest's `tracks`, a unit's `track` and `phase`). 7: 6 with the words of the language taught that a text in another language quotes (a token's `quote`, ADR 0161). 6: 5 with the lexemes merged into each base (a token's `merged`) and making each cell (the lexicon's `merges`: ADR 0159, a typed word read back as lexemes). 5: 4 with the lexicon's cells and principal parts and each lexeme's paradigm (docs/rules-design.md, stage 4). 4: 3 with the profiles' and schemes' statements in place of soundAlike and variants, and each lexeme's leftovers (ADR 0148). 3: 2 with the token kind lexical. 2: lexemes where a bundle had KCs (ADR 0145). An app that does not know the version keeps the bundle it has and asks to be updated.
+   * 27: 26 with where each sentence uses a rule of a phrase (a form's `phrases`, ADR 0172, amendment of 2026-12-30). 26: 25 with what the course's words would be with a rule left out (the lexicon's `skipped`, ADR 0198: such an answer is an error, never a typo). 25: 24 with the words a build card asks (a unit's `builds`: ADR 0172 §4). 24: 23 with the names of what lexemes have of their own (the lexicon's `ownLabels`: ADR 0177, the gloss dialog). 23: 22 with valency frames' verdict on a lexical swap (its swap's `absurd`: a noun its slot expects none of the classes of, ADR 0186: the player says so). 22: 21 with which kind of swap a composed sentence is (its swap's `kind`, grammatical or lexical, ADR 0171: what a release keeps). 21: 20 with the text a quoted story or line comes from (a story's and a line's `source`, a line's `license`: issue #16). 20: 19 with where words are said (the lexicon's `registers`, `varieties` and `scopes`, a lexeme's `scope`: ADR 0177, the gloss dialog). 19: 18 with the speech levels a composed sentence is said in (its `tags`, ADR 0175: an honour swap, ADR 0174's answer 6). 18: 17 with the situations that call for each speech level and how a unit's prompts name one (the manifest's `situations`, a unit's `registerPrompt`, ADR 0175). 17: 16 with the forms a learner mixing speech levels builds (a lexeme's `mixed`, ADR 0175: what grading knows of a word said in no level). 16: 15 with the concept a lexeme stands for (a lexeme's `concept`, ADR 0145: a typed counterpart is the scope label, ADR 0175). 15: 14 with what each lesson sentence writes of the rules (a sentence's `atoms`, ADR 0173: a rule's atom is ready on two hosts). 14: 13 with the gate pool (a unit's `gates`, ADR 0173). 13: 12 with sentences composed by the rules (a unit's `composed`, the manifest's `composed`, ADR 0171). 12: 11 with the gloss line (ADR 0164): a bound lexeme's `label` and a token's `morphs`. 11: 10 with what a lexeme is made of (a lexeme's `madeOf`, ADR 0163: the glossary lists it). 10: 9 with each closed-class lexeme marked (a lexeme's `closed`, ADR 0162 amendment: the grammar words page). 9: 8 with what is learned of a token being lexemes alone (ADR 0159): a sentence's parts are its lexemes and those merged into its bases that can be heard, never a feature value, a base names the zeros no one can hear there (a token's `silent`) and the lexicon each zero (a lexeme's `zero`). 8: 7 with the course's tracks (ADR 0162: the manifest's `tracks`, a unit's `track` and `phase`). 7: 6 with the words of the language taught that a text in another language quotes (a token's `quote`, ADR 0161). 6: 5 with the lexemes merged into each base (a token's `merged`) and making each cell (the lexicon's `merges`: ADR 0159, a typed word read back as lexemes). 5: 4 with the lexicon's cells and principal parts and each lexeme's paradigm (docs/rules-design.md, stage 4). 4: 3 with the profiles' and schemes' statements in place of soundAlike and variants, and each lexeme's leftovers (ADR 0148). 3: 2 with the token kind lexical. 2: lexemes where a bundle had KCs (ADR 0145). An app that does not know the version keeps the bundle it has and asks to be updated.
    */
-  readonly formatVersion: 26;
+  readonly formatVersion: 27;
   /**
    * sha256 of the manifest without this field.
    */
@@ -2751,6 +2753,12 @@ export interface BundleSentence {
     readonly [k: string]: {
       readonly text: TaggedText;
       readonly reverse?: string;
+      /**
+       * Where it uses a rule of a phrase (ADR 0172, amendment of 2026-12-30). Absent where it uses none.
+       *
+       * @minItems 1
+       */
+      readonly phrases?: readonly BundlePhrase[];
     };
   };
   readonly translations: {
@@ -2784,6 +2792,38 @@ export interface BundleSentence {
    * @minItems 1
    */
   readonly tests?: readonly BundleGateTest[];
+}
+/**
+ * One place a sentence uses a rule of a phrase (core `phraseAtoms`; ADR 0172, amendment of 2026-12-30): two words in a relation, one of which shows the rule by its form or its side of the other. Only where something is at stake: a value the word would write otherwise if it were another.
+ *
+ * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
+ * via the `definition` "BundlePhrase".
+ */
+export interface BundlePhrase {
+  /**
+   * The rule, a relation and what it decides: phrase:amod|Gender (an adjective takes its noun's gender), phrase:nsubj|as (a subject stands in the nominative), phrase:amod|at (an adjective stands before its noun).
+   */
+  readonly atom: string;
+  /**
+   * The token whose form or place shows it, by index in `text`.
+   */
+  readonly shows: number;
+  /**
+   * The token that decides it: the noun an adjective agrees with, a verb's subject.
+   */
+  readonly decides: number;
+  /**
+   * The feature of the token that shows it; absent for a side.
+   */
+  readonly feature?: string;
+  /**
+   * That feature's value there.
+   */
+  readonly value?: string;
+  /**
+   * Of a value the deciding noun has of its own (its gender): whether the noun ends as what agrees with that value does (`shows`: casa blanca), as what agrees with another (`misleads`: mano blanca), or as neither (`hides`: noche blanca).
+   */
+  readonly noun?: "shows" | "misleads" | "hides";
 }
 /**
  * Who says a sentence and who it is said to, where the target language marks it and the support language does not: a masculine or feminine you, a singular, dual or plural you, a speaker's gender on adjectives (Arabic jou3an / jou3ane). The prompt shows it when the learner writes the sentence in the target language, so the accept set holds only the forms that fit. A course should exercise every value its language marks, not one (ADR 0075).
@@ -3030,6 +3070,12 @@ export interface BundleComposed {
        * @minItems 1
        */
       readonly atoms?: readonly BundleAtom[];
+      /**
+       * Where it uses a rule of a phrase (ADR 0172, amendment of 2026-12-30). Absent where it uses none.
+       *
+       * @minItems 1
+       */
+      readonly phrases?: readonly BundlePhrase[];
     };
   };
   readonly parts: readonly PartId[];
@@ -6059,6 +6105,12 @@ export interface AnswerSubmitted {
      * The ids of the correspondences an orthographic miss was against (`<orthography>:<id>`, ADR 0148).
      */
     readonly correspondences?: readonly string[];
+    /**
+     * What the answer says of each rule of a phrase its sentence uses (ADR 0172, amendment of 2026-12-30): an adjective's agreement with its noun, a subject's side of its verb. Only of a sentence typed, and only where the words say something of it.
+     *
+     * @minItems 1
+     */
+    readonly phrases?: readonly PhraseCredit[];
     readonly parts: readonly PartCredit[];
   };
   readonly prediction?: Prediction;
@@ -6066,6 +6118,35 @@ export interface AnswerSubmitted {
    * What the answer added to what the card showed (ADR 0146): the solution, and the text the answered card reveals (a listening card's sentence), each lexeme once in each form; none the presentation's `displayed` holds. Absent on an event from before seen was logged.
    */
   readonly displayed?: readonly DisplayedLexeme[];
+}
+/**
+ * What a typed answer says of one use of a phrase's rule (ADR 0172, amendment of 2026-12-30), the two words named by their lexemes, so that a later bundle reads it too.
+ *
+ * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
+ * via the `definition` "PhraseCredit".
+ */
+export interface PhraseCredit {
+  /**
+   * The rule: phrase:amod|Gender, phrase:nsubj|at.
+   */
+  readonly atom: string;
+  /**
+   * A lexeme of a language's lexicon (ADR 0145): a meaning, a part of speech, lexical features and a paradigm; also a feature value with a meaning (PAST) and a function head (AGENT). Unique in its language.
+   */
+  readonly shows: string;
+  /**
+   * A lexeme of a language's lexicon (ADR 0145): a meaning, a part of speech, lexical features and a paradigm; also a feature value with a meaning (PAST) and a function head (AGENT). Unique in its language.
+   */
+  readonly decides: string;
+  readonly value?: string;
+  /**
+   * What the deciding noun's form shows of a value it has of its own (a bundle's `BundlePhrase`).
+   */
+  readonly noun?: "shows" | "misleads" | "hides";
+  /**
+   * right: the word takes the value, or stands on the side, the other decides. missed: another value, or the other side, though the answer shows the value is known (la mano blanco). noun: all that agrees with the noun agrees on another value (el mano blanco), a miss of the noun's own. either: one word alone with another value of the noun's own (mano blanco), which what the learner showed of the noun before tells apart.
+   */
+  readonly says: "right" | "missed" | "noun" | "either";
 }
 /**
  * What one answer says of one part (ADR 0146: credit is per part, and only where the card made the learner supply it): right, wrong, or given (handed over, so no evidence).

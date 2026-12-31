@@ -650,6 +650,9 @@ Home in debug mode, and its notes are languages/arb/notes/rules.md.
   Simulated for every course whose bundle ships gates (test/gate.test.ts).
 - A rule's atom has a memory (ADR 0172 step 5): core `replayAtoms(course, log)`, a projection beside the fold, never a field of
   the learner state (which is copied at every event). Two words never seen with it, on two dates, establish it.
+- Rules of phrases (ADR 0172, amendment of 2026-12-30: `phrase:amod|Gender`, `phrase:nsubj|at`) are kept there too: a form's `phrases` in the
+  bundle (nabu/compiler/phrases.py, core `phraseAtoms`), what a typed answer says of each in `outcome.phrases` (learner/phrases.ts). A new
+  instance is a pair of words; a gender miss is the noun's (`lexeme:mano|Gender`) until its gender was shown. Heads: `nabu heads`; counts: `nabu atoms`.
 - UI: `GateView`, `GateFeedback` (never the answer; no report or claim beyond the gate's own). Names come from core
   `gateNames`, never an internal id. Colour `--nabu-color-gate-bg`.
 

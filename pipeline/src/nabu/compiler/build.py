@@ -147,6 +147,13 @@ class Compiled:
     gate_needs: Needs | None = None
     gate_analysis: Analysis | None = None
     heads: list[FormHeads] | None = None
+    #: The heads found in each orthography, and the words of each composed sentence the composer
+    #: made, by (composed sentence, orthography) and the word's number, as the lexemes they write:
+    #: what the rules of phrases are read off (nabu.compiler.phrases).
+    found: dict[str, list[FormHeads]] = field(default_factory=lambda: {})
+    composed_words: dict[tuple[str, str], dict[int, list[dict[str, Any]]]] = field(
+        default_factory=lambda: {}
+    )
     #: The read sample of its composed sentences (courses/<id>/composed-review.yaml), where it has
     #: one: a release keeps its lexical swaps only while the sample holds (compiler/release.py).
     composed_review: ComposedReview | None = None
@@ -1163,6 +1170,10 @@ def compile_course(
     from nabu.compiler.builds import build_into
 
     compiled.units = build_into(ctx, units, compiled, taught)
+    # ---- where each sentence uses a rule of a phrase (ADR 0172, amendment of 2026-12-30)
+    from nabu.compiler.phrases import phrases_into
+
+    phrases_into(ctx, compiled)
     aliases = course_file.parent / "aliases.yaml"
     if aliases.is_file():
         compiled.aliases = yamlio.load(aliases.read_text(encoding="utf-8"))
@@ -3122,6 +3133,7 @@ def _variant_accepts(ctx: Ctx, course: CourseSource, units: list[Unit], compiled
     }
     for orth in sorted({c.site.orth for c in report.checks}):
         heads = find_heads(report, orth, ctx.cli)
+        compiled.found[orth] = heads
         if ctx.lang.declared.phrase and orth == compiled.orthographies[0]:
             compiled.heads = heads
             for f, d in disagreements(report, heads, ctx.cli):

@@ -68,12 +68,24 @@ const keepingGate =
     return { ...outcome, gate: { tested: false, others: [], ...(gate.unwritten === true && { unwritten: true as const }), ...(alsoUnwritten.length > 0 && { alsoUnwritten }) } };
   };
 
+/**
+ * What an accepted answer got right of its phrases' rules (ADR 0172, amendment of 2026-12-30) stays right, and what it
+ * missed says nothing: another wording is no evidence of a rule. One the learner takes back says nothing either.
+ */
+const keepingPhrases =
+  (revise: (answer: AnswerSubmitted) => AnswerSubmitted["outcome"]) =>
+  (answer: AnswerSubmitted): AnswerSubmitted["outcome"] => {
+    const { phrases: _, ...outcome } = revise(answer);
+    const phrases = outcome.kind.startsWith("CORRECT") ? (answer.outcome.phrases ?? []).filter((p) => p.says === "right") : [];
+    return phrases.length > 0 ? { ...outcome, phrases } : outcome;
+  };
+
 const revisionOf = (e: OutcomeRevised | AnswerReported): Revision => ({
   id: e.id,
   clientTime: e.clientTime,
   course: e.course,
   orthography: e.orthography,
-  outcome: keepingGate(e.type === "outcome_revised" ? () => e.outcome : claimed(e.claim ?? "accept")),
+  outcome: keepingPhrases(keepingGate(e.type === "outcome_revised" ? () => e.outcome : claimed(e.claim ?? "accept"))),
 });
 
 /** The revision that applies to each answer id. */
