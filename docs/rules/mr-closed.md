@@ -33,7 +33,7 @@ words' lexemes in the spec notation, `ja.prs.1sg.m` for जातो, `ghar=ta` 
 | Unit | What it teaches | Deshpande & Salpekar |
 |---|---|---|
 | cf01 | the personal pronouns मी, तू, तो, ती, ते, आम्ही, आपण, तुम्ही; the copula आहे with its persons (आहे, आहेस, आहोत, आहात, आहेत); का, the question | pp. 24-27 |
-| cf02 | नाही, the copula's negative with its persons (नाहीस, नाहीत); हा, ही, हे, this; कोण, who; काय, what | pp. 27, 68 |
+| cf02 | नाही, the copula's negative with its persons (नाहीस, नाहीत); हा, ही, हे, this; कोण, who; आपण, you, politer than तुम्ही (Berntsen & Nimbkar 1975, p. 43); काय, what | pp. 27, 68 |
 | cf03 | the possessives माझा, तुझा, आमचा, आपला, तुमचा, agreeing with what is had as an adjective in -आ does; कोणता, which | pp. 49-51, 60-62, 68 |
 | cf04 | the oblique a noun takes before a postposition (मित्रा-, शाळे-; plural मित्रां-); -चा, of, agreeing with what is had; त्याचा, तिचा, त्यांचा, कोणाचा | pp. 45-51 |
 | cf05 | इथे, तिथे, कुठे; -त and -मध्ये, in; -वर, on; -खाली, under; -जवळ, near; -समोर, in front of; -मागे, behind | pp. 51-52 |
@@ -82,6 +82,7 @@ one whose past is regular (बोलला, वाचले), a verb of motion f
 | PRON | to | तो | he; that; it | cf01 | mr.cf01.he-she |
 | PRON | tu | तू | you (to one person you know well, a child, a friend) | cf01 | mr.cf01.you |
 | PRON | tumhi | तुम्ही | you (to several, or politely to one) | cf01 | mr.cf01.you |
+| PRON | apan.formal | आपण | you (very politely, to one or several) | cf02 | mr.cf02.who |
 | PRON | ha | हा | this; he, she, it (here) | cf02 | mr.cf02.this |
 | PRON | kay | काय | what | cf02 | mr.cf02.what |
 | PRON | kon | कोण | who | cf02 | mr.cf02.who |
@@ -187,4 +188,4 @@ one whose past is regular (बोलला, वाचले), a verb of motion f
 | bound | imp.pl | -ā | -आ: the command to several, or politely (तुम्ही) | cf11 | mr.cf11.commands |
 | bound | imp.sg | ∅ | the command to one (तू): the stem alone | cf11 | mr.cf11.commands |
 
-108 closed lexemes.
+109 closed lexemes.

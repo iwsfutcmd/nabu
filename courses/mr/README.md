@@ -34,7 +34,8 @@ speak; a doubtful word can be looked up on its page image.
   over every word (below) until the script is read.
 - **A verb that says who speaks.** मी जातो is a man going, मी जाते a woman; तू जातोस, जातेस. Sentences where the verb
   marks a speaker's or a listener's gender are drafted for both and tagged (ADR 0075): a woman speaks 35 of them, a
-  man 34. तू (one person, familiar) and तुम्ही (several, or one politely) are tagged `addressee: sg|pl` and `address`.
+  man 34. तू (one person, familiar), तुम्ही (several, or one politely) and आपण (either, more politely) are tagged
+  `addressee: sg|pl` and `address`.
 - **A past that agrees with its object.** With a transitive verb the doer takes -ने and the verb agrees with what was
   done (मी आंबा खाल्ला, मी पोळी खाल्ली): unit 8 teaches it, after the intransitive past of unit 7.
 - **Postpositions written joined** (घरात, आईने, शाळेत): each is a word of its own on the noun's oblique stem, so a
@@ -74,8 +75,8 @@ Shantabai, Anil, Nirmala, Prakash and Mrs Deshmukh, in Pune, Mumbai, Nagpur and 
   the base the letters before it. Never `feats` on a noun, adjective or verb; a pronoun merges its
   case (`dir`, `obl`): मला is `mi` + `obl` + `la`.
 - **Accept sets** (ADR 0085): the subject pronoun the verb names may be left out; a time word may stand before or
-  after the subject (सकाळी मी उठते); आम्ही or आपण for an English "we"; ते, त्या, ती for "they" whatever the gender;
-  the English takes "a" and "the" wherever Marathi says neither.
+  after the subject (सकाळी मी उठते); आम्ही or आपण for an English "we"; तुम्ही or आपण for a "you" tagged polite;
+  ते, त्या, ती for "they" whatever the gender; the English takes "a" and "the" wherever Marathi says neither.
 - **Stories:** one a unit on its last node, 9 to 12 lines, with `choose`, `arrange` and `complete` questions (ADR 0132).
 - **Scenarios:** one a unit, after its last lesson (the generator's `scenarios.py`).
 - **Provenance and license:** the course default (`llm:claude@mr-draft-v1`, draft; CC-BY-SA-4.0). Pictures are the
