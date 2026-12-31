@@ -52,6 +52,7 @@ from nabu.atoms import (
     base_of,
     letter_of,
     reading_atom,
+    shown_only,
     step_id,
     token_base,
 )
@@ -334,6 +335,7 @@ def analyse(
     be learned; the targets no gate can open while that holds (cycles) are found by a fixed
     point over the pool, and each of their gates lets the other stuck targets stand at ready."""
     targets = {t.track: _targets(t) for t in needs.tracks}
+    shown = shown_only()
     checks: dict[str, list[TokenCheck]] = defaultdict(list)
     for c in tokens.checks:
         checks[c.site.item.split("#", 1)[0]].append(c)
@@ -390,6 +392,8 @@ def analyse(
                     own = mine.get(atom) == "own"
                     take(atom, None if own else host, own or not _seen_on(hosts, host))
                 for spelling in c.spellings:
+                    if spelling.where in shown:
+                        continue
                     for atom, n in Counter(spelling.atoms).items():
                         seen = r.seen_counts.get((track, host, atom), 0)
                         take(atom, host, n > seen)
