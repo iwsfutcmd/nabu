@@ -29,7 +29,7 @@ export interface EventMeta {
 }
 
 export interface SessionMeta {
-  readonly mode: "lesson" | "review" | "mistakes" | "placement" | "story";
+  readonly mode: "lesson" | "review" | "mistakes" | "placement" | "story" | "script";
   readonly node?: string | undefined;
   readonly seed: number;
   readonly planner: string;

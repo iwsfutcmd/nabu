@@ -154,6 +154,50 @@ export const makeWordWrite = (ctx: MakeContext, word: ScriptItem, letters: reado
   };
 };
 
+/** How many cards of each kind a script practice session holds, and how many letters it matches at once. */
+const PRACTICE = { letters: 4, reads: 4, writes: 3 } as const;
+
+/**
+ * A practice session over the script (ADR 0199): the letters and words of the script nodes the learner has done,
+ * those `recall` puts lowest first, `letters` of them read, a round of others matched, then words read and written.
+ * Ties, which are all of them for a learner who tested out, fall as the seed has them.
+ */
+export const scriptPractice = (
+  ctx: MakeContext,
+  done: ReadonlySet<string>,
+  recall: (letter: string, skill: "read-script" | "write-script") => number,
+  exclude: ReadonlySet<TemplateId>,
+): readonly Exercise[] => {
+  const nodes = scriptNodes(ctx.course).filter((n) => done.has(n.node.id));
+  const letters = nodes.flatMap((n) => n.node.alphabet.letters);
+  const words = nodes.flatMap((n) => n.node.alphabet.lexemes);
+  /** An item is known as well as the letter of it known worst. */
+  const weakest = (items: readonly ScriptItem[], skill: "read-script" | "write-script"): readonly ScriptItem[] =>
+    ctx.rng
+      .shuffle(items)
+      .map((item) => ({ item, r: item.letters.length === 0 ? 1 : Math.min(...item.letters.map((l) => recall(l, skill))) }))
+      .sort((a, b) => a.r - b.r)
+      .map((x) => x.item);
+  const taking = (n: number, items: readonly ScriptItem[], make: (item: ScriptItem) => Exercise | undefined): readonly { readonly item: ScriptItem; readonly ex: Exercise }[] => {
+    const out: { readonly item: ScriptItem; readonly ex: Exercise }[] = [];
+    for (const item of items) {
+      if (out.length === n) break;
+      const ex = make(item);
+      if (ex !== undefined && !exclude.has(ex.template)) out.push({ item, ex });
+    }
+    return out;
+  };
+  const homeOf = (letter: ScriptItem): readonly ScriptItem[] => nodes.find((n) => n.node.alphabet.letters.some((l) => l.id === letter.id))?.node.alphabet.letters ?? [];
+  const read = taking(PRACTICE.letters, weakest(letters, "read-script"), (l) => makeLetterRead(ctx, l, letters, homeOf(l)));
+  const rest = letters.filter((l) => !read.some((r) => r.item.id === l.id));
+  const pairs = makeLetterPairs(ctx, weakest(rest, "read-script").slice(0, 5));
+  const said = taking(PRACTICE.reads, weakest(words, "read-script"), (w) => makeWordRead(ctx, w, words));
+  // A word just read is not the next one asked to be written, while others are left.
+  const unread = words.filter((w) => !said.some((r) => r.item.id === w.id));
+  const written = taking(PRACTICE.writes, [...weakest(unread, "write-script"), ...weakest(said.map((r) => r.item), "write-script")], (w) => makeWordWrite(ctx, w, letters));
+  return [...read.map((r) => r.ex), ...(pairs === undefined || exclude.has(pairs.template) ? [] : [pairs]), ...said.map((r) => r.ex), ...written.map((r) => r.ex)];
+};
+
 /** Every exercise a session at this node may choose from (the planner picks and orders them). */
 export const scriptCandidates = (ctx: MakeContext, at: ScriptNode, exclude: ReadonlySet<TemplateId>): readonly Exercise[] => {
   const track = scriptNodes(ctx.course);

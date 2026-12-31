@@ -147,9 +147,9 @@ type RulesView = "rules" | "paradigms" | "phrases";
 const slug = (orthography: string): string => orthography.replace("/", ".");
 const unslug = (s: string): string => s.replace(".", "/");
 
-/** Node ids are course-prefixed ("fa.book"), so they never collide with "review", "mistakes" or "placement". */
+/** Node ids are course-prefixed ("fa.book"), so they never collide with "review", "mistakes", "script" or "placement". */
 const requestOf = (segment: string): SessionRequest =>
-  segment === "review" || segment === "mistakes" || segment === "placement" ? { mode: segment } : { mode: "lesson", node: segment };
+  segment === "review" || segment === "mistakes" || segment === "script" || segment === "placement" ? { mode: segment } : { mode: "lesson", node: segment };
 
 const parse = (hash: string): Route => {
   const [course, orthography, session, node, entry] = hash.replace(/^#\/?/u, "").split("/").filter((p) => p !== "").map(decodeURIComponent);
@@ -981,6 +981,12 @@ const CoursePath = ({
           <span className={`${styles.link} ${styles.disabled}`} aria-disabled="true" data-practice-mode="mistakes" data-count={0}>
             {t.format("app.practice.mistakes")}
           </span>
+        )}
+        {/* The script by itself (ADR 0199): once a node of its row is done, or tested out of. */}
+        {scriptRow.some((n) => n.status === "done") && (
+          <a className={styles.link} href={to({ mode: "script" })} data-practice-mode="script">
+            {t.format("app.practice.script")}
+          </a>
         )}
       </div>
 

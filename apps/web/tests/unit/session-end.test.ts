@@ -103,7 +103,7 @@ describe("the next step at the end of a session", () => {
   const fresh = historyBefore(early, new Date(NOW.getTime() - 2 * DAY));
 
   it("counts review, mistakes and any other practice as practice; not a lesson, a story or a placement test", () => {
-    expect((["review", "mistakes"] as const).map(practises)).toEqual([true, true]);
+    expect((["review", "mistakes", "script"] as const).map(practises)).toEqual([true, true, true]);
     expect((["lesson", "story", "placement"] as const).map(practises)).toEqual([false, false, false]);
   });
 

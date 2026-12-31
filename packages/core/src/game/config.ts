@@ -11,7 +11,7 @@ export type Predicate =
   /** Answers; `correct` counts right ones only, `facet` or `templates` narrow the kind. */
   | { readonly type: "answer"; readonly correct?: boolean; readonly facet?: Facet; readonly templates?: readonly TemplateId[] }
   /** Completed sessions; `perfect`: every exercise right the first time. */
-  | { readonly type: "session"; readonly modes?: readonly ("lesson" | "review" | "mistakes" | "placement" | "story")[]; readonly perfect?: boolean }
+  | { readonly type: "session"; readonly modes?: readonly ("lesson" | "review" | "mistakes" | "placement" | "story" | "script")[]; readonly perfect?: boolean }
   /** XP earned (answers and sessions). */
   | { readonly type: "xp" };
 
