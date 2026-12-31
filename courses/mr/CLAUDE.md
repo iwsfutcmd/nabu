@@ -39,6 +39,11 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is pac
   refused, and so is a thing with -ला. `whom` (u08, cv06) teaches it against a bare thing; `was-doing` and `has-done` there the
   past progressive (करत होता) and the perfects (गेला आहे, गेला होता). In a perfect the participle and the auxiliary both
   agree, so state the subject's or object's head on the token, always the participle.
+- आपण is two lexemes, said and written alike (#776): `apan`, we (you and I), with आम्ही's verb, and `apan.formal`, you, with
+  तुम्ही's (आपण जातो, आपण जाता). A line with the second is tagged `address: polite`, to one person or to several (`addressee: sg|pl`); one
+  with the first has no `address`. It is taught in mr.u09.plans, after "we" (mr.u09.meet), and in mr.cf02.who. "To one person,
+  polite" fits तुम्ही and आपण alike, so every line so tagged takes both (and आपले beside तुमचे). A plain `addressee: pl` is तुम्ही
+  alone: to a group आपण is for formal occasions (Berntsen & Nimbkar 1975, p. 43), which the tag then says with `address: polite`.
 - The subject's own thing is आपला (`apla.own`), taught in mr.u06.own and mr.cf09.own (#699). माझा, तुमचा or तिचा there is
   not wrong (Dhongade & Wali 2009, pp. 265-266), so an answer may have it: `(आपले|माझे)` in every such line and gate.
 - Composed sentences (ADR 0171, #81): `composed: true`, noun swaps one each. Idioms whose noun a swap would make

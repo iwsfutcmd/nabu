@@ -1065,7 +1065,8 @@ read it yet. Check first:
    (मंदिर, आंबा), long ī and ū where they are written long (मुलगी, पाणी, तू), the words of English with ऑ (ऑफिसमध्ये,
    कॉफी). A spelling people no longer use is a learner marked wrong.
 4. **The persons spread** (ADR 0075): a man speaking 34 sentences, a woman 35; तू to a man 14, to a woman 12, to one
-   person of either 52; तुम्ही to several 57, to one person politely 4. An untagged sentence accepts every
+   person of either 52; तुम्ही to several 57, to one person politely 4; आपण, politer still, 6 to one
+   person and 4 to several (#776): check that each is a line one would say so formally. An untagged sentence accepts every
    form: check that its English really cannot tell.
 5. **Accept sets.** The subject pronoun may be dropped where the verb names it; a time word may come before or after
    the subject; आम्ही or आपण for "we". Marathi's order is freer than the sets allow: a natural order missing is a
