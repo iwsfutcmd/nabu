@@ -3,11 +3,11 @@
 - Status: Accepted (the owner, 2026-12-22,
   [#552](https://github.com/iwsfutcmd/nabu/issues/552#issuecomment-7967359776): "Accept … 0172 …"). It is a first
   draft, the start of a longer project.
-- Amended 2026-12-22 (below, Proposed: the owner approved both points; how they are built is for review): a letter's
+- Amended 2026-12-22 (below; Accepted, the owner, 2026-12-31, [#552](https://github.com/iwsfutcmd/nabu/issues/552#issuecomment-8245152141)): a letter's
   shapes are one letter, and one word's own quirk asks for no second word (#242).
 - Amended 2026-12-25 (below; Accepted, the owner, 2026-12-30, [#552](https://github.com/iwsfutcmd/nabu/issues/552#issuecomment-8234331402)): two
   words may share a quirk, and an ending that writes nothing on words never without it has no gate (#242).
-- Amended 2026-12-30 (last section, Proposed, its three questions answered by the owner; nothing of it is built): agreement, what a head marks, and order, as rules
+- Amended 2026-12-30 (last section; Accepted, the owner, 2026-12-31, [#552](https://github.com/iwsfutcmd/nabu/issues/552#issuecomment-8245152141); nothing of it is built yet): agreement, what a head marks, and order, as rules
   with a memory of their own (§8's last step, #756).
 - Built (§8): step 1 (`nabu atoms`), steps 2 and 3 for chg (`rule:chg-linking-vowel`; every atom on two words of
   each track) and step 4 (atoms traced in core, `Realisation.allomorphs` and `Spelled.atoms`; each sentence's
@@ -325,7 +325,7 @@ comes first (question 8).
   packages/katantra/vectors/realise.json `realise/token/composite-part-listed*`). The teens' forms, readings and clips are
   unchanged. Where the -ta- goes (stem or ending: 7da3sh and tna3sh have none) is REVIEW.
 
-## Amendment of 2026-12-22 (Proposed; issue #242)
+## Amendment of 2026-12-22 (Accepted 2026-12-31; issue #242)
 
 The owner's two answers to the questions on #242, as relayed by the session that asked them (no comment of the owner's
 own says so yet): yes, state in the data that a final letter is a shape of its ordinary one, for all five (ך ם ן ף ץ of
@@ -478,11 +478,11 @@ much as the able one: some 30 words a month, most of them wrong.
 
 What is left of §8 is [#600](https://github.com/iwsfutcmd/nabu/issues/600).
 
-## Amendment of 2026-12-30 (Proposed; issue #756)
+## Amendment of 2026-12-30 (Accepted 2026-12-31; issue #756)
 
 §8's last step: the rules of phrases and of order. Drafted by a session. The owner asked to dig deeper into its three questions
 ([#552](https://github.com/iwsfutcmd/nabu/issues/552#issuecomment-8234331402)), and said of the answers worked out then, 2026-12-30:
-"Your answers sound good." This text is rewritten by them (at the end); it waits for the owner's acceptance. Nothing is built.
+"Your answers sound good." This text is rewritten by them (at the end). Accepted by the owner on 2026-12-31. Nothing is built yet.
 
 **What is a rule here, and what is a word's own.** §1's line holds: what the data derives is a rule's, what an entry lists
 is the lexeme's. So
