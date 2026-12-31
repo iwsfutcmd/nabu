@@ -38,6 +38,7 @@ nodes:
   - lexeme:učiteľ
   - lexeme:budúci
   - lexeme:báť-sa
+  - lexeme:chodiť
 - id: sk.cv05.story
   kind: story
 sentences:
@@ -469,6 +470,32 @@ sentences:
     en: Lucka and Simona are glad.
   provenance:
     author: llm:claude@sk-lessons-366
+    status: draft
+- id: s.cv05.190
+  node: sk.cv05.late
+  forms:
+    sk-Latn/standard:
+      text: Lucka chodí do práce.
+      tokens: [{surface: Lucka, lexemes: [{lexeme: lucka, base: true}, {lexeme: nom.sg}]}, {surface: chodí, lexemes: [{lexeme: chodiť, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: do, lexeme: do}, {surface: práce, lexemes: [{lexeme: práca, base: true}, {lexeme: gen.sg}]}]
+      reverse: Lucka chodí do práce
+  translations:
+    en: Lucka goes to work.
+  provenance:
+    author: llm:claude@sk-second-words-v1
+    status: draft
+- id: s.cv05.191
+  node: sk.cv05.late
+  forms:
+    sk-Latn/standard:
+      text: Každý deň chodím do nemocnice.
+      tokens: [{surface: Každý, lexemes: [{lexeme: každý, base: true}, {lexeme: ms.acc.inan}]}, {surface: deň, lexemes: [{lexeme: deň, base: true}, {lexeme: acc.sg}]}, {surface: chodím, lexemes: [{lexeme: chodiť, base: true}, {lexeme: pres}, {lexeme: 1sg}]}, {surface: do, lexeme: do}, {surface: nemocnice, lexemes: [{lexeme: nemocnica, base: true}, {lexeme: gen.sg}]}]
+      reverse: (Každý deň chodím do nemocnice|Do nemocnice chodím každý deň|Chodím do nemocnice každý deň)
+  translations:
+    en: |-
+      I go to the hospital every day.
+      Every day I go to the hospital.
+  provenance:
+    author: llm:claude@sk-second-words-v1
     status: draft
 - id: s.cv05.32
   node: sk.cv05.late
