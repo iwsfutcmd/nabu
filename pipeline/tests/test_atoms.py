@@ -264,7 +264,7 @@ def test_hbo_final_letters_are_their_ordinary_ones_and_the_name_reads_by_itself(
         "reading:tiberian|\u05d9\u05d4\u05d5\u05d4=\u02be\u1e0f\u014dn\u0101y": yhwh,
         # Two words' (2026-12-25): no other noun loses its vowel so before a suffix.
         "rule:hbo-short-tsere|suffix": {"lexeme:ben", "lexeme:shem"},
-        # Two words' (2026-12-31, #738): no other noun has a free form and the -\u00ee before an owner.
+        # Two words' (2026-12-31, #738): no other noun is free and has the -\u00ee before an owner.
         "lexeme:sg.cons|after.class=construct-i": {"lexeme:av", "lexeme:ah"},
         # One verb's (2026-12-31, #723).
         "rule:hbo-hataf|resh": {"lexeme:barakh"},
