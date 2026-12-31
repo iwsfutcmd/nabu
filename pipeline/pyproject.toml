@@ -80,6 +80,9 @@ packages = ["src/nabu"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = ["--strict-markers", "--import-mode=importlib"]
+# A test still running after ten minutes prints its stack and ends its worker, which xdist reports by the test's name (#814).
+faulthandler_timeout = 600
+faulthandler_exit_on_timeout = true
 
 [tool.ruff]
 line-length = 100
