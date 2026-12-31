@@ -476,3 +476,35 @@ sentences:
   provenance:
     author: llm:claude@fa-two-shoma
     status: draft
+- id: s.cf02.33
+  node: fa.cf02.why
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: آیا ایشان کاوه هستند؟
+      tokens: [{surface: آیا, lexeme: aya, readings: {persian-transcription: āyā}}, {surface: ایشان, lexeme: ishan.formal, n: 2, head: 4, rel: nsubj, readings: {persian-transcription: išān}}, {surface: کاوه, lexeme: kaveh, n: 3, head: 4, rel: xcomp, readings: {
+            persian-transcription: kāve}}, {surface: هستند, lexemes: [{lexeme: budan, surface: هست, base: true, n: 4}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: hástand}}]
+      reverse: |-
+        [آیا] [ایشان] کاوه هستند
+        [آیا] [او] کاوه است
+  translations:
+    en: Is he Kaveh?
+  provenance:
+    author: llm:claude@fa-two-ishan
+    status: draft
+- id: s.cf02.34
+  node: fa.cf02.which
+  gate: true
+  forms:
+    fa-Arab/standard:
+      text: ایشان نسرین هستند.
+      tokens: [{surface: ایشان, lexeme: ishan.formal, n: 1, head: 3, rel: nsubj, readings: {persian-transcription: išān}}, {surface: نسرین, lexeme: nasrin, n: 2, head: 3, rel: xcomp, readings: {persian-transcription: nasrin}}, {surface: هستند, lexemes: [{
+              lexeme: budan, surface: هست, base: true, n: 3}, {lexeme: pres}, {lexeme: 3pl, surface: ند}], readings: {persian-transcription: hástand}}]
+      reverse: |-
+        [ایشان] نسرین هستند
+        [او] نسرین است
+  translations:
+    en: (She is|She's) Nasrin.
+  provenance:
+    author: llm:claude@fa-two-ishan
+    status: draft
