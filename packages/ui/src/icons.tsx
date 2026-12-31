@@ -112,6 +112,22 @@ export const SoundOffIcon = ({ size = 20 }: IconProps): JSX.Element => (
   </svg>
 );
 
+/** Readings shown (small ruby marks over a line of text). Symmetric: never mirrors. */
+export const ReadingsOnIcon = ({ size = 20 }: IconProps): JSX.Element => (
+  <svg {...base(size, styles.icon)} data-icon="readings-on">
+    <path d="M6 8h2.5m2.25 0h2.5m2.25 0H18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+    <path d="M4.5 14.5h15M7 18.5h10" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+  </svg>
+);
+
+/** Readings hidden (a cross above a line of text, where ruby would sit). Symmetric: never mirrors. */
+export const ReadingsOffIcon = ({ size = 20 }: IconProps): JSX.Element => (
+  <svg {...base(size, styles.icon)} data-icon="readings-off">
+    <path d="m9.5 5.5 5 5m0-5-5 5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+    <path d="M4.5 14.5h15M7 18.5h10" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+  </svg>
+);
+
 /** Preferences (a cog wheel of eight teeth). Symmetric: never mirrors. */
 export const SettingsIcon = ({ size = 20 }: IconProps): JSX.Element => (
   <svg {...base(size, styles.icon)} data-icon="settings">

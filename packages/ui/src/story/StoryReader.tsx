@@ -193,7 +193,6 @@ const ReaderView = (props: StoryReaderProps & { readonly profile: OrthographyPro
   // After the end, the whole story again, to read at leisure (S15): no questions, nothing recorded.
   const [rereading, setRereading] = useState(props.rereading === true);
   const rereadHeading = useRef<HTMLHeadingElement>(null);
-  const ruby = readings.shown;
   const marks = display.marks;
   const continueButton = useRef<HTMLButtonElement>(null);
   const checkButton = useRef<HTMLButtonElement>(null);
@@ -207,6 +206,8 @@ const ReaderView = (props: StoryReaderProps & { readonly profile: OrthographyPro
 
   const asking = state.tag === "asking" ? state.player : undefined;
   const active = asking === undefined || asking.tag === "finished" ? undefined : asking.tag === "interrupted" ? asking.resume : asking;
+  const stepKey = state.tag === "finished" ? (rereading ? "rereading" : "finished") : `${state.at}:${state.tag}:${active?.ex.id ?? ""}`;
+  const ruby = toggles.rubyAt(stepKey);
 
   useEffect(() => {
     if (active?.tag === "presenting") dispatch({ tag: "player", event: { tag: "ready" } });
@@ -298,11 +299,12 @@ const ReaderView = (props: StoryReaderProps & { readonly profile: OrthographyPro
   );
 
   // Readings, vowel marks, vertical reading and sound: in the header, taking no room above the story (P12).
-  const headerTools = <HeaderToggles profile={profile} toggles={toggles} />;
+  const headerTools = <HeaderToggles profile={profile} toggles={toggles} stepKey={stepKey} />;
 
   if (state.tag === "finished") {
-    keys.current = undefined;
     const done = state.summary.completed;
+    keys.current =
+      done && rereading && toggles.peekable ? { enter: undefined, shortcuts: undefined, toggleReadings: () => toggles.togglePeek(stepKey) } : undefined;
     if (done && rereading) {
       // The whole story, as it was read, to read again (S15): its translations, glosses and clips;
       // no questions, and nothing recorded (the session is over).
@@ -349,7 +351,7 @@ const ReaderView = (props: StoryReaderProps & { readonly profile: OrthographyPro
           xp={xpEarned}
           next={props.next}
           onExit={onExit}
-          ruby={ruby}
+          ruby={readings.shown}
           marks={marks}
           actions={
             done && (
@@ -382,13 +384,14 @@ const ReaderView = (props: StoryReaderProps & { readonly profile: OrthographyPro
   };
 
   // Enter reads on, continues from a question's feedback and checks an answer (never mid-composition),
-  // from Continue too, which takes the focus as each line is read; the quit dialog's keys are its own.
+  // from Continue too, which takes the focus as each line is read; R toggles on-demand readings; the quit dialog's keys are its own.
   keys.current = confirming
     ? undefined
     : {
         enter: state.tag === "reading" || feedback !== undefined || (canCheck && !composing) ? forward : undefined,
         enterFrom: continueButton,
         shortcuts: state.tag === "asking" ? shortcuts : undefined,
+        toggleReadings: toggles.peekable ? () => toggles.togglePeek(stepKey) : undefined,
       };
 
   return (

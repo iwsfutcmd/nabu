@@ -87,3 +87,54 @@ test("sitelen Lasina starts off over sitelen pona, and may show over new words o
   await expect(player.locator("rt")).not.toHaveCount(0);
   await expect(player.locator("rt").first()).toHaveAttribute("lang", /^tok-Latn/u);
 });
+
+test("Marathi On demand mode adds a rapid header toggle that resets on the next card", { tag: "@keyboard-only" }, async ({ page }) => {
+  const course = loadCourse("mr", "mr-Deva/standard");
+  const [first, second] = lessonNodes(course).map((n) => n.node.id);
+  if (first === undefined || second === undefined) throw new Error("mr has two lessons");
+
+  await page.clock.setFixedTime(NOW);
+  await page.goto(sessionUrl(course, { mode: "lesson", node: first }, SEED));
+  const player = page.locator("[data-lesson-player]");
+  await expect(player).toHaveAttribute("data-state", "answering");
+  // Marathi starts with transcription off and no quick toggle button in the header.
+  await expect(player.locator("rt")).toHaveCount(0);
+  await expect(player.locator("[data-action=readings-peek]")).toHaveCount(0);
+
+  // Enable On demand in the display popover: the quick toggle appears in the header, readings stay hidden.
+  await player.locator("[data-action=display]").click();
+  const readings = page.locator("[data-display-menu] [data-toggle=readings]");
+  await readings.locator("[data-reading=peek]").click();
+  await expect(readings).toHaveAttribute("data-readings-shown", "peek");
+  await page.keyboard.press("Escape");
+
+  const peek = player.locator("[data-action=readings-peek]");
+  await expect(peek).toBeVisible();
+  await expect(peek).toHaveAttribute("data-readings-peek", "off");
+  await expect(player.locator("rt")).toHaveCount(0);
+
+  // One tap reveals transcription on the current card; a second tap (or R) hides it again.
+  await peek.click();
+  await expect(peek).toHaveAttribute("data-readings-peek", "on");
+  await expect(player.locator("rt")).not.toHaveCount(0);
+  await expect(player.locator("rt").first()).toHaveAttribute("lang", /^mr-Latn/u);
+
+  await page.keyboard.press("r");
+  await expect(peek).toHaveAttribute("data-readings-peek", "off");
+  await expect(player.locator("rt")).toHaveCount(0);
+
+  // Reveal again, then advance to the next card: transcription hides automatically.
+  await page.keyboard.press("r");
+  await expect(peek).toHaveAttribute("data-readings-peek", "on");
+  await player.locator("[data-action=skip]").click();
+  await player.locator("[data-action=continue]").click();
+  await expect(player).toHaveAttribute("data-state", "answering");
+  await expect(peek).toHaveAttribute("data-readings-peek", "off");
+  await expect(player.locator("rt")).toHaveCount(0);
+
+  // The next session remembers On demand mode, starting hidden with the quick toggle ready.
+  await page.goto(sessionUrl(course, { mode: "lesson", node: second }, SEED));
+  await expect(page.locator("[data-lesson-player]")).toHaveAttribute("data-state", "answering");
+  await expect(page.locator("[data-lesson-player] [data-action=readings-peek]")).toHaveAttribute("data-readings-peek", "off");
+  await expect(page.locator("[data-lesson-player] rt")).toHaveCount(0);
+});

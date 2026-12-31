@@ -1,5 +1,6 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { markCarrier } from "../src/player/AnswerInput.tsx";
+import { onPlayerKey } from "../src/player/Shell.tsx";
 import { digitIndex, tileKeys } from "../src/player/shared.ts";
 
 describe("number-key shortcuts", () => {
@@ -39,5 +40,92 @@ describe("a lone mark's carrier", () => {
     expect(markCarrier("ar")).toBe("ـ");
     // A script Unicode does not encode (sitelen pona's private-use subtag).
     expect(markCarrier("tok-Qaap")).toBe("◌");
+  });
+});
+
+describe("on-demand readings keyboard shortcut", () => {
+  class FakeElement {
+    readonly tagName: string;
+    readonly isContentEditable = false;
+    readonly dialog: boolean;
+    constructor(tagName = "DIV", dialog = false) {
+      this.tagName = tagName;
+      this.dialog = dialog;
+    }
+    closest(selector: string): FakeElement | null {
+      return this.dialog && selector.includes("dialog") ? this : null;
+    }
+  }
+  class FakeHtmlElement extends FakeElement {}
+  class FakeInputElement extends FakeHtmlElement {
+    readonly type: string;
+    constructor(type = "text") {
+      super("INPUT");
+      this.type = type;
+    }
+  }
+
+  beforeEach(() => {
+    vi.stubGlobal("Element", FakeElement);
+    vi.stubGlobal("HTMLElement", FakeHtmlElement);
+    vi.stubGlobal("HTMLInputElement", FakeInputElement);
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  const keyEvent = (overrides: Partial<globalThis.KeyboardEvent> = {}): { readonly event: globalThis.KeyboardEvent; readonly prevented: ReturnType<typeof vi.fn> } => {
+    const prevented = vi.fn();
+    return {
+      prevented,
+      event: {
+        key: "r",
+        isComposing: false,
+        keyCode: 82,
+        ctrlKey: false,
+        metaKey: false,
+        altKey: false,
+        target: null,
+        preventDefault: prevented,
+        stopPropagation: vi.fn(),
+        ...overrides,
+      } as unknown as globalThis.KeyboardEvent,
+    };
+  };
+
+  it("toggles on-demand readings on r or R", () => {
+    const toggleReadings = vi.fn();
+    for (const key of ["r", "R"]) {
+      const { event, prevented } = keyEvent({ key });
+      onPlayerKey(event, { enter: undefined, shortcuts: undefined, toggleReadings });
+      expect(prevented).toHaveBeenCalledTimes(1);
+    }
+    expect(toggleReadings).toHaveBeenCalledTimes(2);
+  });
+
+  it("ignores modifiers, IME composition, text fields, dialogs, and sessions without peek mode", () => {
+    const toggleReadings = vi.fn();
+    const textInput = new FakeInputElement("text") as unknown as EventTarget;
+    const dialogNode = new FakeHtmlElement("DIV", true) as unknown as EventTarget;
+    for (const overrides of [
+      { ctrlKey: true },
+      { metaKey: true },
+      { altKey: true },
+      { isComposing: true },
+      { keyCode: 229 },
+      { key: "x" },
+      { target: textInput },
+      { target: dialogNode },
+    ]) {
+      const { event, prevented } = keyEvent(overrides);
+      onPlayerKey(event, { enter: undefined, shortcuts: undefined, toggleReadings });
+      expect(prevented).not.toHaveBeenCalled();
+    }
+    expect(toggleReadings).not.toHaveBeenCalled();
+
+    const { event, prevented } = keyEvent();
+    onPlayerKey(event, { enter: undefined, shortcuts: undefined });
+    expect(prevented).not.toHaveBeenCalled();
   });
 });

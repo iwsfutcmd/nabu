@@ -269,7 +269,8 @@ const PlayerView = (props: LessonPlayerProps & { readonly profile: OrthographyPr
   // Leaving mid-lesson (S3) asks as the quit button does; the state machine ignores it once finished.
   useQuitRequest(props.quitRequest, () => dispatch({ tag: "interrupt", reason: "quit-confirm" }));
   const mode = display.mode;
-  const ruby = readings.shown;
+  const cardKey = state.tag === "finished" ? "finished" : `${state.session.position}:${(state.tag === "interrupted" ? state.resume : state).ex.id}`;
+  const ruby = toggles.rubyAt(cardKey);
   const marks = display.marks;
   const continueButton = useRef<HTMLButtonElement>(null);
   const checkButton = useRef<HTMLButtonElement>(null);
@@ -319,7 +320,7 @@ const PlayerView = (props: LessonPlayerProps & { readonly profile: OrthographyPr
           xp={xpEarned}
           next={props.next}
           onExit={onExit}
-          ruby={ruby}
+          ruby={readings.shown}
           marks={marks}
         />
       </section>
@@ -367,11 +368,15 @@ const PlayerView = (props: LessonPlayerProps & { readonly profile: OrthographyPr
   const listening = LISTENING.has(ex.template);
   const pairs = TEMPLATES[ex.template].modality.input === "pairs";
 
-  // Enter continues from the feedback and checks an answer (never mid-composition); the quit dialog's keys are its own.
+  // Enter continues from the feedback and checks an answer (never mid-composition); R toggles on-demand readings; the quit dialog's keys are its own.
   keys.current =
     state.tag === "interrupted"
       ? undefined
-      : { enter: active.tag === "feedback" ? () => dispatch({ tag: "continue" }) : enterChecks ? () => dispatch({ tag: "submit" }) : undefined, shortcuts };
+      : {
+          enter: active.tag === "feedback" ? () => dispatch({ tag: "continue" }) : enterChecks ? () => dispatch({ tag: "submit" }) : undefined,
+          shortcuts,
+          toggleReadings: toggles.peekable ? () => toggles.togglePeek(cardKey) : undefined,
+        };
 
   return (
     <section ref={card} className={styles.card} data-lesson-player="" data-template={ex.template} data-exercise={ex.id} data-state={state.tag}>
@@ -385,7 +390,7 @@ const PlayerView = (props: LessonPlayerProps & { readonly profile: OrthographyPr
             {t.format("player.progress.left", { count: left })}
           </span>
         )}
-        <HeaderToggles profile={profile} toggles={toggles} open={props.displayOpen === true} />
+        <HeaderToggles profile={profile} toggles={toggles} stepKey={cardKey} open={props.displayOpen === true} />
         {/* Text size, listening and speaking, and the rest, without going back to the course list (S8). */}
         {props.preferences !== undefined && (
           <Link className={styles.iconButton} href={props.preferences} aria-label={t.format("player.preferences")} data-action="preferences">
