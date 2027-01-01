@@ -978,6 +978,91 @@ def check_course(
     return counts
 
 
+def retake_course(
+    course_dir: Path,
+    content: Content,
+    voices: Sequence[AudioVoice],
+    check: Callable[[Item, Clip], dict[str, Any]],
+    written: Written | None = None,
+    tries: int = 5,
+) -> dict[str, tuple[float, float]]:
+    """Further takes of the clips the round trip did not pass and nobody has judged: up to `tries`
+    of each, until one passes, the one heard best kept (the clip there is, where none is heard
+    better). Only of voices that sample with a seed, whose next take sounds different. The take
+    is part of the clip's identity, so `generate` keeps it. Clips said alike share the new one.
+    The index is saved as it goes. Returns each item's error rate before and after."""
+    adir = audio_dir(course_dir)
+    index = read_index(adir)
+    checked = kept_voices(adir, index, voices)
+    clips = list(index.clips)
+    heard: dict[str, tuple[float, float]] = {}
+
+    def doubt(clip: Any) -> float | None:
+        """Its error rate, of a clip to try again; None of any other."""
+        if not clip.synthetic or clip.speed != SPEED or clip.qa is None:
+            return None
+        if clip.qa.status == "pass" or clip.rejected or signed_off(clip.provenance.status):
+            return None
+        return clip.qa.cer
+
+    for voice in voices:
+        items = {i.item: i for i in plan(content, voice, written, voices, checked)[0]}
+        #: The clips to try again by file, with what each says: the input its voice reads now.
+        files: dict[str, list[int]] = {}
+        for k, c in enumerate(clips):
+            item = items.get(c.item)
+            if item is None or c.synthesis is None or doubt(c) is None:
+                continue
+            if (c.synthesis.voice, c.synthesis.input) == (voice.voice, item.input):
+                files.setdefault(c.file, []).append(k)
+        if not files:
+            continue
+        tts = provider(voice, reference_of(adir, index, voice.voice))
+        if not getattr(tts, "seeded", False):
+            continue
+        version, rate = tts.version(), tts.speed(1.0)
+        author = f"generated:{tts.name}@{version}"
+        for file, ks in files.items():
+            old = clips[ks[0]]
+            first = items[old.item]
+            was = doubt(old)
+            if was is None or old.synthesis is None or old.synthesis.provider != tts.name:
+                continue
+            best: tuple[float, Job, Clip, dict[str, Any]] | None = None
+            last = old.synthesis.take or 0
+            for take in range(last + 1, last + tries + 1):
+                request = first.request(voice.voice, rate, take)
+                made = tts.synthesize([request])[0]
+                if len(made.pcm) < 2:
+                    continue
+                qa = check(first, made)
+                if qa["cer"] < (was if best is None else best[0]):
+                    settings = tts.settings() | item_settings(tts, request) | take_field(take)
+                    ident = identity(tts.name, version, voice.voice, first.input, rate, settings)
+                    best = (
+                        qa["cer"],
+                        Job(voice, tts, author, first, rate, ident, take),
+                        made,
+                        qa,
+                    )
+                if qa["status"] == "pass":
+                    break
+            for k in ks:
+                heard[clips[k].item] = (was, was if best is None else best[0])
+            if best is None:
+                continue
+            _, job, made, qa = best
+            entry = _entry(job, made, adir, lambda _item, _clip, qa=qa: qa)
+            for k in ks:
+                item = items[clips[k].item]
+                said = entry if item is first else _twin(entry, made, first, item, check)
+                clips[k] = type(old).model_validate(said)
+            if all(c.file != file for c in clips):
+                (adir / file).unlink(missing_ok=True)
+            write_index(adir, index.model_copy(update={"clips": clips}))
+    return heard
+
+
 # ------------------------------------------------------------------------------------ verdicts
 
 

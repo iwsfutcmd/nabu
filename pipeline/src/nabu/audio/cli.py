@@ -365,6 +365,35 @@ def recheck(
 
 
 @app.command()
+def retake(
+    course: Annotated[Path, typer.Argument(exists=True, help="Course directory.")],
+    tries: Annotated[int, typer.Option(min=1, help="How many more takes of a clip, at most.")] = 5,
+) -> None:
+    """Try further takes of the clips the round trip did not pass, and keep the one heard best.
+
+    Of a voice that samples with a seed, another take can say right what one garbled, a word alone
+    above all. A clip somebody passed or rejected is left: `generate` makes a rejected one again.
+    Needs the speech group; `nabu audio align` times the new clips.
+    """
+    from nabu.audio.course import retake_course
+
+    course_dir, source, units, written = _compiled(course)
+    voices: list[AudioVoice] = list(source.audio.voices or []) if source.audio is not None else []
+    checker = round_trip_of(source)
+    if checker is None:
+        typer.echo(
+            f"✗ {source.id}: Whisper cannot hear its language (nor a macrolanguage of it)",
+            err=True,
+        )
+        raise typer.Exit(code=1)
+    heard = retake_course(course_dir, units, voices, checker, written, tries)
+    better = {item: rates for item, rates in heard.items() if rates[1] < rates[0]}
+    typer.echo(f"✓ {source.id}: {len(heard)} clips tried again, {len(better)} heard better")
+    for item, (before, after) in better.items():
+        typer.echo(f"  {item}: {before} → {after}")
+
+
+@app.command()
 def ingest(
     course: Annotated[Path, typer.Argument(exists=True, help="Course directory.")],
     item: Annotated[str, typer.Option(help="Sentence or lexeme id the recording says.")],
