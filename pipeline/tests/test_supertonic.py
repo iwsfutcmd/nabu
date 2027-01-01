@@ -40,8 +40,9 @@ class FakeEngine:
 
     sampling_rate = 44100
 
-    def __init__(self, *seconds: float) -> None:
+    def __init__(self, *seconds: float, unread: str = "") -> None:
         self.calls: list[tuple[Any, ...]] = []
+        self.no_sign = unread
         self.seconds = list(seconds)
 
     def speak(
@@ -49,6 +50,9 @@ class FakeEngine:
     ) -> list[float]:
         self.calls.append((text, voice, language, seed, steps, speed))
         return [0.25] * round(self.sampling_rate * (self.seconds.pop(0) if self.seconds else 0.5))
+
+    def unread(self, text: str) -> list[str]:
+        return sorted({c for c in text if c in self.no_sign})
 
 
 def made(engine: FakeEngine, **extra: Any) -> SupertonicProvider:
@@ -77,6 +81,14 @@ def test_almost_nothing_is_tried_again_with_the_next_seed():
     assert len(clip.pcm) == 44100
 
 
+def test_a_quotation_mark_the_model_has_no_sign_for_is_the_plain_one():
+    engine = FakeEngine(unread="\u201e\u00ab\u00bb\u0416")
+    texts = ["\u201eKam?\u201c", "\u00abKam?\u00bb", "\u0416"]
+    made(engine).synthesize([Request(t, "F4") for t in texts])
+    # A mark it reads stays, and so does what is no quotation mark: the model refuses that text.
+    assert [c[0] for c in engine.calls] == ['"Kam?\u201c', '"Kam?"', "\u0416"]
+
+
 def test_identity():
     p = made(FakeEngine())
     assert p.version() == f"Supertone/supertonic-3#{REVISION}+supertonic-1.3.1"
@@ -95,7 +107,7 @@ def test_model_must_be_pinned_and_language_given():
 @pytest.mark.skipif(os.environ.get("NABU_SPEECH") != "1", reason="needs NABU_SPEECH=1")
 def test_live_supertonic_speaks_slovak():
     p = SupertonicProvider(voice())
-    request = Request("Dobrý deň.", "F4")
+    request = Request("\u201eDobrý deň.\u201c", "F4")
     [clip] = p.synthesize([request])
     assert len(clip.pcm) // 2 > clip.sample_rate // 2  # over half a second of speech
     [again] = p.synthesize([request])

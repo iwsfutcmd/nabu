@@ -62,7 +62,7 @@ import unicodedata
 import urllib.error
 import urllib.request
 from array import array
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass, replace
 from functools import cache
 from pathlib import Path
@@ -629,6 +629,10 @@ class SupertonicEngine(Protocol):
         """Float samples in [-1, 1]."""
         ...
 
+    def unread(self, text: str) -> Sequence[str]:
+        """The characters of `text` the model has no sign for: it refuses a text with one."""
+        ...
+
 
 class _Supertonic:
     def __init__(self, tts: Any) -> None:
@@ -647,6 +651,13 @@ class _Supertonic:
             text, voice_style=self.styles[voice], total_steps=steps, speed=speed, lang=language
         )
         return samples[0]
+
+    def unread(self, text: str) -> Sequence[str]:
+        return self.tts.model.text_processor.validate_text(text)[1]
+
+
+#: Unicode's quotation marks of every script's use: \u201e, \u00ab, \u300c and the rest.
+_QUOTATION_MARK = regex.compile(r"\p{Quotation_Mark}")
 
 
 @cache
@@ -670,7 +681,11 @@ def supertonic_version() -> str:
 class SupertonicProvider:
     """A Supertonic checkpoint (`model`: Supertone/supertonic-3@commit) speaking `language` in one
     of its preset voices (`voice`: F1). Sampling is seeded per clip (`seed_of`), so the same input,
-    rate and settings give the same clip on the same kind of machine and library versions."""
+    rate and settings give the same clip on the same kind of machine and library versions.
+
+    The model reads a quotation as set off by the plain mark ("), which its package writes for
+    \u201c and \u201d: any other quotation mark it has no sign for is written so too. Another
+    character it has no sign for stops the run."""
 
     name = "supertonic"
     seeded = True
@@ -705,10 +720,14 @@ class SupertonicProvider:
         rate = engine.sampling_rate
         out: list[Clip] = []
         for r in requests:
+            unread = set(engine.unread(r.input))
+            text = _QUOTATION_MARK.sub(
+                lambda m, unread=unread: '"' if m[0] in unread else m[0], r.input
+            )
 
-            def said(seed: int, r: Request = r) -> bytes:
+            def said(seed: int, r: Request = r, text: str = text) -> bytes:
                 samples = engine.speak(
-                    r.input, r.voice, self.language, seed, self.STEPS, self.SPEED * r.rate
+                    text, r.voice, self.language, seed, self.STEPS, self.SPEED * r.rate
                 )
                 return to_pcm(trim_edges(samples, rate))
 

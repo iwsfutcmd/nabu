@@ -59,6 +59,8 @@ def sh(cmd: str, check: bool = True, timeout: float | None = None) -> int:
     print(f"\n$ {cmd}", flush=True)
     t = time.time()
     try:
+        # pipefail: a command piped to `tee` fails as itself, not as the tee that logged it.
+        cmd = f"set -o pipefail; {cmd}"
         code = subprocess.run(cmd, shell=True, timeout=timeout, executable="/bin/bash").returncode
     except subprocess.TimeoutExpired:
         code = 124
@@ -82,6 +84,7 @@ def heartbeat() -> None:
 
 
 start = time.time()
+made = 1  # the exit code of making the clips
 threading.Thread(target=heartbeat, daemon=True).start()
 try:
     sh(f"{'nvidia-smi; ' if GPU else ''}nproc; free -g | head -2; df -h /tmp | tail -1")
@@ -157,7 +160,7 @@ try:
         os.environ["UV_NO_SYNC"] = "1"
     left = STOP_AFTER - (time.time() - start)
     check = "--check" if CHECK else "--no-check"
-    sh(
+    made = sh(
         f"cd {REPO}/pipeline && uv run --no-sync nabu audio generate ../courses/{COURSE} {check} "
         f"2>&1 | tee {W}/generate.log",
         check=False,
@@ -185,3 +188,5 @@ finally:
         sh(f"tar -cf {W}/{COURSE}-audio.tar -C {AUDIO.parent} audio && ls -la {W}", check=False)
     print(f"done in {(time.time() - start) / 60:.0f} min", flush=True)
     sys.stdout.flush()
+# What was made is packed either way; a run that stopped short of every clip ends as failed.
+sys.exit(made)
