@@ -996,6 +996,7 @@ Slovak* (2012). No one who speaks Slovak has read it yet. Check first:
     published in Martin).
 11. **The voices.** Supertonic 3's F4 (a woman) and M1 (a man) share the lines (ADR 0200), chosen by how they
     sound: a Slovak speaker should go through the audio check, soft consonants (*ľ*, *ť*, *ď*, *ň*) first.
+    The owner heard the 49 clips the recognizers doubted most and passed them all (2027-01-01).
 12. **Left out** for a later pass: possessive adjectives (*otcov*, *mamin*), *všetci*, the reflexive passive
     (*predáva sa*), years read in full, vocatives (*Mami!*: the course writes *Mama*).
 - What makes sense with what (katantra's `semantic` on nouns, `frame` on verbs; ADR 0186): a composed line whose noun
