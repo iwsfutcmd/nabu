@@ -75,6 +75,10 @@ def generate(
         str | None,
         typer.Option("--voice", help="Run one voice of the cast (its id); default all of them."),
     ] = None,
+    shard: Annotated[
+        str | None,
+        typer.Option(help="k/n: make only the k-th of n parts, from 0; `nabu audio join` after."),
+    ] = None,
 ) -> None:
     """Synthesize the course's clips from pinned readings; unchanged inputs are kept.
 
@@ -109,7 +113,9 @@ def generate(
             err=True,
         )
     try:
-        report = synthesize_course(course_dir, units, audio.voices, checker, written, voice_id)
+        report = synthesize_course(
+            course_dir, units, audio.voices, checker, written, voice_id, shard=shard_of(shard)
+        )
     except (MissingKey, ProviderError, ValueError) as error:
         typer.echo(f"✗ {source.id}: {error}", err=True)
         raise typer.Exit(code=1) from None
@@ -122,6 +128,35 @@ def generate(
         typer.echo(f"  - {item}: no pinned reading", err=True)
     for item in report.silent:
         typer.echo(f"  - {item}: the voice said nothing; no clip", err=True)
+
+
+def shard_of(text: str | None) -> tuple[int, int] | None:
+    """`k/n` as its numbers; ValueError unless 0 ≤ k < n."""
+    if text is None:
+        return None
+    k, slash, n = text.partition("/")
+    if not (slash and k.isdecimal() and n.isdecimal() and int(k) < int(n)):
+        raise ValueError(f"--shard {text}: give it as k/n, k from 0 to n - 1")
+    return int(k), int(n)
+
+
+@app.command()
+def join(
+    course: Annotated[Path, typer.Argument(exists=True, help="Course directory.")],
+    shards: Annotated[
+        list[Path], typer.Argument(exists=True, help="Each machine's audio directory.")
+    ],
+) -> None:
+    """Bring over the clips other machines made (`generate --shard`), from a copy of this audio."""
+    from nabu.audio.course import join_shards
+
+    course_dir = course.parent if course.is_file() else course
+    try:
+        came = join_shards(course_dir, shards)
+    except ValueError as error:
+        typer.echo(f"✗ {error}", err=True)
+        raise typer.Exit(code=1) from None
+    typer.echo(f"✓ {course_dir.name}: {came} clips brought over")
 
 
 @app.command()
@@ -368,6 +403,10 @@ def recheck(
 def retake(
     course: Annotated[Path, typer.Argument(exists=True, help="Course directory.")],
     tries: Annotated[int, typer.Option(min=1, help="How many more takes of a clip, at most.")] = 5,
+    voice_id: Annotated[
+        str | None,
+        typer.Option("--voice", help="Only this voice of the cast (its id); default every voice."),
+    ] = None,
 ) -> None:
     """Try further takes of the clips the round trip did not pass, and keep the one heard best.
 
@@ -386,7 +425,7 @@ def retake(
             err=True,
         )
         raise typer.Exit(code=1)
-    heard = retake_course(course_dir, units, voices, checker, written, tries)
+    heard = retake_course(course_dir, units, voices, checker, written, tries, voice_id)
     better = {item: rates for item, rates in heard.items() if rates[1] < rates[0]}
     typer.echo(f"✓ {source.id}: {len(heard)} clips tried again, {len(better)} heard better")
     for item, (before, after) in better.items():

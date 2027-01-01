@@ -31,6 +31,7 @@ import copy
 import hashlib
 import io
 import json
+import shutil
 import subprocess
 import tempfile
 import unicodedata
@@ -670,6 +671,15 @@ def take_of(old: Any, item: Item, tts: Provider) -> int:
     return take + 1 if old.rejected is not None and getattr(tts, "seeded", False) else take
 
 
+#: One machine's part of the work: the k-th of n.
+Shard = tuple[int, int]
+
+
+def in_shard(ident: str, shard: Shard | None) -> bool:
+    """Whether a clip is this machine's to make, by its identity: clips said alike go together."""
+    return shard is None or int(ident[:8], 16) % shard[1] == shard[0]
+
+
 def synthesize_course(
     course_dir: Path,
     content: Content,
@@ -678,6 +688,7 @@ def synthesize_course(
     written: Written | None = None,
     only: str | None = None,
     prune: bool = False,
+    shard: Shard | None = None,
 ) -> Report:
     """(Re)synthesizes the course's clips; unchanged inputs keep their files. Each item is read by
     the voice of the cast the assignment gives it (ADR 0078). `only`: run that voice alone; the
@@ -686,7 +697,8 @@ def synthesize_course(
     A stale clip (its voice left the cast or no longer reads the item, its reference or input
     changed) is kept until its new one is made, so learners keep hearing something. `prune`
     makes nothing and lets the stale clips go instead: the course builds clean at once, and those
-    items have no audio until the next run makes it."""
+    items have no audio until the next run makes it. `shard`: make only that part of the clips
+    wanted, and leave the rest as they are for other machines (`join_shards` brings them over)."""
     cast_ = [voices] if isinstance(voices, AudioVoice) else list(voices)
     adir = audio_dir(course_dir)
     index = read_index(adir)
@@ -749,7 +761,8 @@ def synthesize_course(
                 update={"item": job.item.item, "timings": None, "timingSource": None}
             )
         )
-    wanted = unmade
+    wanted = [job for job in unmade if in_shard(job.identity, shard)]
+    left = [job for job in unmade if not in_shard(job.identity, shard)]
     # Items another voice reads, not run this time, keep their clips until it runs.
     resting = {v.id for v in cast_} - {v.id for v in running}
     others = [
@@ -772,6 +785,7 @@ def synthesize_course(
     def save(done: int) -> None:
         # Clips not regenerated yet keep their old entries (and files) until they are.
         waiting = [previous[job.key] for job in wanted[done:] if job.key in previous and not prune]
+        waiting += [previous[job.key] for job in left if job.key in previous]
         clips = [*dump([*human, *kept, *others, *waiting]), *fresh]
         write_index(adir, AudioIndex.model_validate({**references, "clips": clips}))
 
@@ -805,13 +819,44 @@ def synthesize_course(
         save(done)
     report.synthesized = len(fresh)
     report.kept = len(kept)
-    live = {c.file for c in [*kept, *others, *human]} | {e["file"] for e in fresh}
+    theirs = [previous[job.key] for job in left if job.key in previous]
+    live = {c.file for c in [*kept, *others, *human, *theirs]} | {e["file"] for e in fresh}
     for path in sorted(clips_dir.glob("*.mp3")):
         if f"clips/{path.name}" not in live:
             path.unlink()
             report.removed += 1
     save(len(wanted))
     return report
+
+
+def join_shards(course_dir: Path, shards: Sequence[Path]) -> int:
+    """Brings over the clips other machines made (`generate --shard`), each `shards` an audio
+    directory that began as the course's: every clip of theirs whose entry is not the course's own,
+    with its file. Files nothing names any more go. ValueError if a clip's file is not the one
+    its entry names, before anything is changed. Returns how many clips came."""
+    adir = audio_dir(course_dir)
+    index = read_index(adir)
+    clips = {(c.item, c.speed): c for c in index.clips}
+    ours = dict(clips)
+    came: dict[tuple[str, str], Path] = {}
+    for shard in shards:
+        for c in read_index(shard).clips:
+            key = (c.item, c.speed)
+            if c == ours.get(key):
+                continue
+            if not intact(shard / c.file, c.sha256):
+                raise ValueError(f"{shard}: {c.file} is not the clip {c.item} names")
+            clips[key] = c
+            came[key] = shard / c.file
+    (adir / "clips").mkdir(parents=True, exist_ok=True)
+    for key, path in came.items():
+        shutil.copyfile(path, adir / clips[key].file)
+    write_index(adir, index.model_copy(update={"clips": list(clips.values())}))
+    live = {c.file for c in clips.values()}
+    for path in (adir / "clips").glob("*.mp3"):
+        if f"clips/{path.name}" not in live:
+            path.unlink()
+    return len(came)
 
 
 def prune_forms(course_dir: Path) -> Report:
@@ -985,12 +1030,14 @@ def retake_course(
     check: Callable[[Item, Clip], dict[str, Any]],
     written: Written | None = None,
     tries: int = 5,
+    only: str | None = None,
 ) -> dict[str, tuple[float, float]]:
     """Further takes of the clips the round trip did not pass and nobody has judged: up to `tries`
     of each, until one passes, the one heard best kept (the clip there is, where none is heard
     better). Only of voices that sample with a seed, whose next take sounds different. The take
     is part of the clip's identity, so `generate` keeps it. Clips said alike share the new one.
-    The index is saved as it goes. Returns each item's error rate before and after."""
+    The index is saved as it goes. `only`: that voice's alone. Returns each item's error rate
+    before and after."""
     adir = audio_dir(course_dir)
     index = read_index(adir)
     checked = kept_voices(adir, index, voices)
@@ -1005,7 +1052,7 @@ def retake_course(
             return None
         return clip.qa.cer
 
-    for voice in voices:
+    for voice in (v for v in voices if only in (None, v.id)):
         items = {i.item: i for i in plan(content, voice, written, voices, checked)[0]}
         #: The clips to try again by file, with what each says: the input its voice reads now.
         files: dict[str, list[int]] = {}
