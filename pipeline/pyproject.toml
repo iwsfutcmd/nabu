@@ -45,12 +45,14 @@ speech = [
   "torch>=2.9",
   "transformers>=4.57",
 ]
-# Piper (fa, hbo, sk, grc voices): `nabu audio generate` alone, never the speech service, so it is a group
+# Piper (fa, hbo, grc voices) and Supertonic (sk): `nabu audio generate` alone, never the speech service, so it is a group
 # of its own and out of the speech image (piper-tts is GPL-3.0-or-later; issue #23, the owner 2026-12-15).
 tts = [
   # Splits a Piper graph at its duration node (carrier voices, ADR 0065).
   "onnx>=1.17",
   "piper-tts>=1.3",
+  # Its presets and seeds are pinned by the clips' recorded version, as Piper's are (ADR 0200).
+  "supertonic>=1.3.1",
 ]
 # OmniVoice (ADR 0058): runs the Lahgtna checkpoint, the apc course's Lebanese voice. It pulls
 # PyTorch and Gradio, so CI leaves it out: committed audio needs no model.

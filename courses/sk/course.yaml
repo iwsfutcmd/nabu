@@ -72,56 +72,39 @@ composed: true
 lexicalSwaps:
   pos: [NOUN]
   each: 1
-# Audio (ADR 0155): Piper's Slovak voice, sk_SK-lili-medium, pinned at a commit of rhasspy/piper-voices. One
-# woman's CC0 Slovak recordings (OHF-Voice's voice datasets), fine-tuned from Piper's en_US hifi_tts_92 voice,
-# itself trained on NVIDIA's Hi-Fi TTS (CC BY 4.0, from LibriVox): the clips are CC-BY-4.0, crediting both.
-# It reads the text; a word card ends with a full stop (finalStop). One voice reads everything, men's lines
-# too (ADR 0078). REVIEW: a Slovak listener should go through the audio check (#/sk/sk-Latn.standard/audio).
+# Audio (ADR 0200): Supertonic 3, pinned at a commit of Supertone/supertonic-3, in the two presets the owner chose
+# (2027-01-01, #581): a woman (F4) and a man (M1), who share the items (ADR 0078). It reads the text; a word card ends
+# with a full stop (finalStop). k, s, v and z are never said alone, so they have no clip. Its licence, BigScience
+# OpenRAIL-M, claims nothing in the clips and limits what they are used for. REVIEW: a Slovak listener should go
+# through the audio check (#/sk/sk-Latn.standard/audio).
 audio:
   voices:
-  - id: lili
-    provider: piper
-    voice: sk/sk_SK/lili/medium/sk_SK-lili-medium
-    model: rhasspy/piper-voices@e9c8a39444359388adaa94255becb37a5a2b8e51
+  - id: zena
+    provider: supertonic
+    voice: F4
     speaker: f
+    model: Supertone/supertonic-3@3cadd1ee6394adea1bd021217a0e650ede09a323
+    language: sk
     orthography: sk-Latn/standard
     reading: text
     finalStop: true
-    # What the owner rejected said alone (#581, 2026-12-31): these are cut out of a carrier sentence ("repeat
-    # after me, …"), every other clip left as it was heard. k, s, v and z are never said alone, so they have no clip.
-    carrier:
-      text: 'Zopakuj po mne, '
-      items:
-      - lexeme:ako
-      - lexeme:druhý
-      - lexeme:maďar
-      - lexeme:nedeľa
-      - lexeme:od
-      - lexeme:pekne
-      - lexeme:poschodie
-      - lexeme:pre
-      - lexeme:pri
-      - lexeme:rudo
-      - lexeme:teraz
-      - lexeme:treba
-      - lexeme:tretí
-      - lexeme:trh
-      - lexeme:tu
-      - lexeme:vedľa
-      - lexeme:veľa
-      - lexeme:volať
-      - lexeme:vždy
-      - lexeme:čo
-      - lexeme:ľahnúť-si
-      - lexeme:šesť
-      - lexeme:že
-      - s.u15.16
     spoken:
-      lexeme:k: null
       lexeme:s: null
       lexeme:v: null
+    license: LicenseRef-BigScience-OpenRAIL-M
+  - id: muz
+    provider: supertonic
+    voice: M1
+    speaker: m
+    model: Supertone/supertonic-3@3cadd1ee6394adea1bd021217a0e650ede09a323
+    language: sk
+    orthography: sk-Latn/standard
+    reading: text
+    finalStop: true
+    spoken:
+      lexeme:k: null
       lexeme:z: null
-    license: CC-BY-4.0
+    license: LicenseRef-BigScience-OpenRAIL-M
 units:
 - units/u01-ahoj.yaml
 - units/u02-odkial-si.yaml

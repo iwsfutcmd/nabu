@@ -196,5 +196,6 @@ ADR ("the owner's rulings") does not accept the ADR itself. #552 lists the ADRs 
 | [0197](0197-composing-in-katantra.md) | A composed sentence is written whole by the engine, or refused with why (amends 0171, 0196): Katantra's `sentence-swaps` and `sentence-variants`, given the course's sentences; `nabu.compose` says which words and lexemes to try and what is untaught | Accepted |
 | [0198](0198-a-rule-left-out-is-an-error.md) | An answer that is the right word with one of its rules left out is an error of that rule (label `rule`), never a typo, taught or not (amends 0148): the engine says what leaving a rule out gives, the compiler ships it with each word (`skipped`), the grader reads it before the typo budget | Accepted |
 | [0199](0199-practising-the-script.md) | A practice session of the script by itself, its letters and words known least first, started by the learner and never due (amends 0088) | Proposed |
+| [0200](0200-slovak-supertonic.md) | sk's voices are Supertonic 3's presets F4 and M1 (`supertonic`: text in, seeded, on a CPU), chosen by the owner from ten voices heard blind; Piper's lili and its carrier go (amends 0155) | Proposed |
 
 Template: [0000-template.md](0000-template.md).
