@@ -84,15 +84,15 @@ audio:
     finalStop: true
     license: CC-BY-NC-4.0
   - id: zapata-f
-    provider: omnivoice
+    provider: qwen
     voice: zapata-f
     speaker: f
-    model: k2-fsa/OmniVoice@c5fdb5ccb189668d56333f77ba2629f4cd7535f4
+    model: Qwen/Qwen3-TTS-12Hz-1.7B-Base@fd4b254389122332181a7c3db7f27e918eec64e3
     language: es
     orthography: es-Latn/standard
     reading: text
     finalStop: true
-    license: CC-BY-NC-4.0
+    license: Apache-2.0
 # Every reading is fixed by its token's spelling, lexemes and feature values (ADR 0135): one read otherwise is an error.
 consistentReadings: true
 # The course asks words by their parts (ADR 0152): a word built from its own word and the forms it

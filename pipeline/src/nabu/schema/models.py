@@ -5912,27 +5912,28 @@ class AudioVoice(BaseModel):
             "voxcpm",
             "mms",
             "supertonic",
+            "qwen",
         ],
         Field(description="A provider of nabu.audio.providers."),
     ]
     voice: Annotated[
         str,
         Field(
-            description='The provider\'s voice: an eSpeak NG voice name, a Piper voice id (or, with `model`, the voice\'s file stem in that repo), an ElevenLabs voice_id, a Cartesia voice id, for OmniVoice, Navoiy and VoxCPM2 a reference voice the audio index holds (`nabu audio cast`), whose voice every clip clones, for MMS-TTS (one voice a checkpoint) its language code ("jav"), or for Supertonic one of its preset voices ("F4").',
+            description='The provider\'s voice: an eSpeak NG voice name, a Piper voice id (or, with `model`, the voice\'s file stem in that repo), an ElevenLabs voice_id, a Cartesia voice id, for OmniVoice, Navoiy, VoxCPM2 and Qwen3-TTS a reference voice the audio index holds (`nabu audio cast`), whose voice every clip clones, for MMS-TTS (one voice a checkpoint) its language code ("jav"), or for Supertonic one of its preset voices ("F4").',
             min_length=1,
         ),
     ]
     model: Annotated[
         str | None,
         Field(
-            description='Hosted providers: the model, pinned to a dated snapshot where the provider has one (Cartesia "sonic-3.6-2026-08-27"; ElevenLabs "eleven_v4"). OmniVoice, Navoiy, VoxCPM2, MMS-TTS, Supertonic, and a Piper voice outside rhasspy/piper-voices: the Hugging Face checkpoint and its commit ("openbmb/VoxCPM2@…", "MahtaFetrat/Mana-Persian-Piper@ad9dd851…", "oddadmix/lahgtna-omnivoice-v2@55c38a61…", "aisha-org/navoiy-tts@9445f41e…"). It is the clips\' recorded version.',
+            description='Hosted providers: the model, pinned to a dated snapshot where the provider has one (Cartesia "sonic-3.6-2026-08-27"; ElevenLabs "eleven_v4"). OmniVoice, Navoiy, VoxCPM2, MMS-TTS, Supertonic, Qwen3-TTS, and a Piper voice outside rhasspy/piper-voices: the Hugging Face checkpoint and its commit ("openbmb/VoxCPM2@…", "MahtaFetrat/Mana-Persian-Piper@ad9dd851…", "oddadmix/lahgtna-omnivoice-v2@55c38a61…", "aisha-org/navoiy-tts@9445f41e…"). It is the clips\' recorded version.',
             min_length=1,
         ),
     ] = None
     language: Annotated[
         str | None,
         Field(
-            description='The language code the provider takes for this course (ElevenLabs language_code, Cartesia language, OmniVoice language id, Supertonic language), e.g. "fa", "uz", "yue", "ar". The Lahgtna checkpoint\'s dialect ids reuse country codes: "lb" is Lebanese Arabic there.',
+            description='The language code the provider takes for this course (ElevenLabs language_code, Cartesia language, OmniVoice language id, Supertonic and Qwen3-TTS language), e.g. "fa", "uz", "yue", "ar". The Lahgtna checkpoint\'s dialect ids reuse country codes: "lb" is Lebanese Arabic there.',
             pattern="^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$",
         ),
     ] = None

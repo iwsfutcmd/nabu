@@ -48,6 +48,7 @@ from nabu.audio.providers import (
     PIPER_PHONEMES,
     Caster,
     Clip,
+    Designer,
     Kind,
     Provider,
     Reference,
@@ -1173,7 +1174,7 @@ def cast_reference(
     adir = audio_dir(course_dir)
     index = read_index(adir)
     designer = tts or caster_of(voice)
-    if designer is None or "design" not in designer.CASTS:
+    if not isinstance(designer, Designer) or "design" not in designer.CASTS:
         raise ValueError(f"voice {voice.id}: {voice.provider} does not design a reference voice")
     text = unicodedata.normalize("NFC", text.strip())
     clip = designer.design(text, instruct, seed)

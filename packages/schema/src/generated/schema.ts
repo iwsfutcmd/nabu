@@ -4285,17 +4285,18 @@ export interface AudioVoice {
     | "navoiy"
     | "voxcpm"
     | "mms"
-    | "supertonic";
+    | "supertonic"
+    | "qwen";
   /**
-   * The provider's voice: an eSpeak NG voice name, a Piper voice id (or, with `model`, the voice's file stem in that repo), an ElevenLabs voice_id, a Cartesia voice id, for OmniVoice, Navoiy and VoxCPM2 a reference voice the audio index holds (`nabu audio cast`), whose voice every clip clones, for MMS-TTS (one voice a checkpoint) its language code ("jav"), or for Supertonic one of its preset voices ("F4").
+   * The provider's voice: an eSpeak NG voice name, a Piper voice id (or, with `model`, the voice's file stem in that repo), an ElevenLabs voice_id, a Cartesia voice id, for OmniVoice, Navoiy, VoxCPM2 and Qwen3-TTS a reference voice the audio index holds (`nabu audio cast`), whose voice every clip clones, for MMS-TTS (one voice a checkpoint) its language code ("jav"), or for Supertonic one of its preset voices ("F4").
    */
   readonly voice: string;
   /**
-   * Hosted providers: the model, pinned to a dated snapshot where the provider has one (Cartesia "sonic-3.6-2026-08-27"; ElevenLabs "eleven_v4"). OmniVoice, Navoiy, VoxCPM2, MMS-TTS, Supertonic, and a Piper voice outside rhasspy/piper-voices: the Hugging Face checkpoint and its commit ("openbmb/VoxCPM2@…", "MahtaFetrat/Mana-Persian-Piper@ad9dd851…", "oddadmix/lahgtna-omnivoice-v2@55c38a61…", "aisha-org/navoiy-tts@9445f41e…"). It is the clips' recorded version.
+   * Hosted providers: the model, pinned to a dated snapshot where the provider has one (Cartesia "sonic-3.6-2026-08-27"; ElevenLabs "eleven_v4"). OmniVoice, Navoiy, VoxCPM2, MMS-TTS, Supertonic, Qwen3-TTS, and a Piper voice outside rhasspy/piper-voices: the Hugging Face checkpoint and its commit ("openbmb/VoxCPM2@…", "MahtaFetrat/Mana-Persian-Piper@ad9dd851…", "oddadmix/lahgtna-omnivoice-v2@55c38a61…", "aisha-org/navoiy-tts@9445f41e…"). It is the clips' recorded version.
    */
   readonly model?: string;
   /**
-   * The language code the provider takes for this course (ElevenLabs language_code, Cartesia language, OmniVoice language id, Supertonic language), e.g. "fa", "uz", "yue", "ar". The Lahgtna checkpoint's dialect ids reuse country codes: "lb" is Lebanese Arabic there.
+   * The language code the provider takes for this course (ElevenLabs language_code, Cartesia language, OmniVoice language id, Supertonic and Qwen3-TTS language), e.g. "fa", "uz", "yue", "ar". The Lahgtna checkpoint's dialect ids reuse country codes: "lb" is Lebanese Arabic there.
    */
   readonly language?: string;
   /**

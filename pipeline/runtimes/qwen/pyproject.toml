@@ -1,0 +1,19 @@
+# The Qwen3-TTS runtime, for es's voices (ADR 0201).
+#
+# Its own environment: qwen-tts pins one release of transformers (and brings gradio), which the
+# pipeline's environment cannot share. The pipeline runs worker.py here as a subprocess. CI never
+# installs it: committed clips need no model. It runs on a CPU, about 30 s a clip on four cores.
+[project]
+name = "nabu-qwen-runtime"
+version = "0.0.0"
+description = "Qwen3-TTS inference for nabu audio generate, in its own environment"
+license = "MIT OR Apache-2.0"
+requires-python = "==3.12.*"
+dependencies = [
+  "huggingface-hub",
+  "numpy",
+  "qwen-tts==0.1.1",
+  "soundfile",
+  "torch==2.8.0",
+  "torchaudio==2.8.0",
+]

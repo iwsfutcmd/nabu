@@ -219,7 +219,7 @@ def cast(
     again replaces it, and its clips are synthesized again on the next `generate`.
     """
     from nabu.audio.course import cast_reference, caster_of, record_reference
-    from nabu.audio.providers import ProviderError
+    from nabu.audio.providers import Designer, ProviderError
 
     _, source, _, _ = _compiled(course)
     voices: list[AudioVoice] = list(source.audio.voices or []) if source.audio is not None else []
@@ -237,7 +237,7 @@ def cast(
         )
         raise typer.Exit(code=1)
     course_dir = course if course.is_dir() else course.parent
-    if "designed" in tts.CASTS:
+    if isinstance(tts, Designer) and "designed" in tts.CASTS:
         if recording is None or instruct is None or (recast_text is None) != (recast_seed is None):
             typer.echo(
                 f"✗ {source.id}: a {tts.name} voice keeps a voice it designed: --recording, "
@@ -280,6 +280,11 @@ def cast(
         )
         typer.echo(f"✓ {source.id}: {ref.file} ({ref.durationMs} ms, {ref.license})")
         return
+    if not isinstance(tts, Designer):
+        typer.echo(
+            f"✗ {source.id}: a {tts.name} voice clones a speaker's recording: --recording", err=True
+        )
+        raise typer.Exit(code=1)
     if instruct is None:
         if tts.DEFAULT_INSTRUCT is None:
             typer.echo(f"✗ {source.id}: a {tts.name} voice needs --instruct", err=True)
