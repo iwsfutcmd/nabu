@@ -583,6 +583,46 @@ def test_whisper_hears_a_language_it_has_no_model_for_as_its_macrolanguage(
     assert heard == ["ar", "fa", "yue"]
 
 
+def test_a_transcript_has_digits_only_where_the_text_does(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Whisper writes a number said as digits, which letters cannot be compared with: the tokens
+    that write them, in any script, are kept from it, and no special token is."""
+    import types
+
+    from nabu.audio import qa
+    from nabu.speech.setup import Recognizer
+
+    tokens = ["p\u00e4\u0165", "5", " \u06f5", " \u00bd", "\u4e94", "<|endoftext|>", "<|0.00|>"]
+    asked: list[object] = []
+
+    class Tokenizer:
+        def token_to_id(self, token: str) -> int:
+            return tokens.index(token)
+
+        def decode(self, ids: list[int]) -> str:
+            return "".join(tokens[i] for i in ids)
+
+    class Whisper:
+        supported_languages: ClassVar[list[str]] = ["sk"]
+        hf_tokenizer = Tokenizer()
+
+        def transcribe(self, _audio: object, **kwargs: object) -> tuple[list[object], None]:
+            asked.append(kwargs["suppress_tokens"])
+            return [types.SimpleNamespace(text=" P\u00e4\u0165.")], None
+
+    def to_16k(pcm: bytes, _rate: int) -> bytes:
+        return pcm
+
+    monkeypatch.setattr(qa, "recognizer", Whisper)
+    monkeypatch.setattr(qa, "to_16k", to_16k)
+    qa.digit_tokens.cache_clear()
+    clip = Clip(b"\0\0" * 160, 16_000, None, None)
+    said = qa.round_trip(clip, "p\u00e4\u0165.", Recognizer("sk"))
+    assert (said["cer"], said["status"]) == (0.0, "pass")  # the capital is no error either
+    qa.round_trip(clip, "5 kil", Recognizer("sk"))
+    qa.digit_tokens.cache_clear()
+    assert asked == [[-1, 1, 2, 3], [-1]]
+
+
 class _Whisper:
     """faster-whisper's WhisperModel as far as the round-trip check uses it."""
 
