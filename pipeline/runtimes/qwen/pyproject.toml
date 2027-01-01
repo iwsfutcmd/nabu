@@ -11,6 +11,7 @@ license = "MIT OR Apache-2.0"
 requires-python = "==3.12.*"
 dependencies = [
   "huggingface-hub",
+  "numba>=0.61",  # librosa asks for any: the resolver went back to one Python 3.12 cannot build
   "numpy",
   "qwen-tts==0.1.1",
   "soundfile",
