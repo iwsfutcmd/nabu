@@ -37,6 +37,11 @@ And Meta's MMS-TTS for a language no other voice speaks well (Javanese, ADR 0174
 - **mms**: a facebook/mms-tts-<iso> checkpoint (VITS, transformers), one voice; letters its
   vocabulary lacks are read without their marks (`mms_text`). Seeded; no timings.
 
+And Supertonic 3, for the 31 languages it reads (Slovak, ADR 0200):
+
+- **supertonic**: a flow-matching model small enough for a CPU, with ten preset voices (F1-F5,
+  M1-M5). Reads text. Seeded; no timings.
+
 Hosted providers read their key from the environment (ELEVENLABS_API_KEY, CARTESIA_API_KEY),
 never from course files, and only when synthesizing. Their audio is not reproducible
 bit-for-bit (the provider's model may change under the same id); clips are committed, so
@@ -610,6 +615,104 @@ class MmsProvider:
 
             pcm = retried(said, seed_of(r), self.TRIES, rate)
             out.append(Clip(lead + pcm, rate, None, text))
+        return out
+
+
+class SupertonicEngine(Protocol):
+    """What the provider needs of a Supertonic checkpoint (a fake one in tests)."""
+
+    sampling_rate: int
+
+    def speak(
+        self, text: str, voice: str, language: str, seed: int, steps: int, speed: float
+    ) -> Any:
+        """Float samples in [-1, 1]."""
+        ...
+
+
+class _Supertonic:
+    def __init__(self, tts: Any) -> None:
+        self.tts = tts
+        self.sampling_rate = int(tts.sample_rate)
+        self.styles: dict[str, Any] = {}
+
+    def speak(
+        self, text: str, voice: str, language: str, seed: int, steps: int, speed: float
+    ) -> Any:
+        if voice not in self.styles:
+            self.styles[voice] = self.tts.get_voice_style(voice)
+        # The package draws its first noise from numpy's global generator, and takes no seed.
+        optional("numpy").random.seed(seed)
+        samples, _duration = self.tts.synthesize(
+            text, voice_style=self.styles[voice], total_steps=steps, speed=speed, lang=language
+        )
+        return samples[0]
+
+
+@cache
+def load_supertonic(repo: str, revision: str) -> SupertonicEngine:
+    """The Supertonic checkpoint at that commit (cached), on the CPU: the package runs no other."""
+    supertonic = optional("supertonic")
+    hub = optional("huggingface_hub")
+    files = hub.snapshot_download(
+        repo, revision=revision, allow_patterns=["onnx/*", "voice_styles/*"]
+    )
+    name = repo.split("/")[1]
+    return _Supertonic(supertonic.TTS(model=name, model_dir=files, auto_download=False))
+
+
+def supertonic_version() -> str:
+    from importlib.metadata import version
+
+    return version("supertonic")
+
+
+class SupertonicProvider:
+    """A Supertonic checkpoint (`model`: Supertone/supertonic-3@commit) speaking `language` in one
+    of its preset voices (`voice`: F1). Sampling is seeded per clip (`seed_of`), so the same input,
+    rate and settings give the same clip on the same kind of machine and library versions."""
+
+    name = "supertonic"
+    seeded = True
+    #: The package's own decoding steps and speed, pinned so a change of defaults cannot change
+    #: new clips silently. Its "normal" is 1.05: the speed the voices were chosen at.
+    STEPS = 8
+    SPEED = 1.05
+    TRIES = 4
+
+    def __init__(
+        self,
+        voice: AudioVoice,
+        load: Callable[[str, str], SupertonicEngine] = load_supertonic,
+        package: Callable[[], str] = supertonic_version,
+    ) -> None:
+        self.repo, self.revision = checkpoint(_required(voice, "model"))
+        self.language = _required(voice, "language")
+        self.load = load
+        self.package = package
+
+    def version(self) -> str:
+        return f"{self.repo}#{self.revision}+supertonic-{self.package()}"
+
+    def settings(self) -> dict[str, Any]:
+        return {"language": self.language, "steps": self.STEPS, "speed": self.SPEED}
+
+    def speed(self, rate: float) -> float:
+        return rate
+
+    def synthesize(self, requests: list[Request]) -> list[Clip]:
+        engine = self.load(self.repo, self.revision)
+        rate = engine.sampling_rate
+        out: list[Clip] = []
+        for r in requests:
+
+            def said(seed: int, r: Request = r) -> bytes:
+                samples = engine.speak(
+                    r.input, r.voice, self.language, seed, self.STEPS, self.SPEED * r.rate
+                )
+                return to_pcm(trim_edges(samples, rate))
+
+            out.append(Clip(retried(said, seed_of(r), self.TRIES, rate), rate, None, None))
         return out
 
 
@@ -1650,6 +1753,7 @@ PROVIDERS: dict[str, Callable[[AudioVoice, Reference | None], Provider]] = {
     "mms": lambda voice, _ref: MmsProvider(voice),
     "navoiy": lambda voice, ref: NavoiyProvider(voice, ref),
     "voxcpm": lambda voice, ref: VoxCPMProvider(voice, ref),
+    "supertonic": lambda voice, _ref: SupertonicProvider(voice),
 }
 
 

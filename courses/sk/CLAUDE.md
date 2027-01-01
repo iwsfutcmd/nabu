@@ -24,10 +24,10 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is pac
   number; an agreeing word's gender, number and case, and a masculine's animacy where the ending shows it. Comparatives and superlatives are the adjective's (or adverb's) forms (`Degree`); the passive
   participle is its verb's, declined (`VerbForm: Part, Voice: Pass` with the agreement); `by` is AUX
   `{Mood: Cnd}`, the -l form beside it keeps `Tense: Past` (UD's way). Accept sets keep the clitics second.
-- The voice is Piper's `sk_SK-lili-medium` (CC-BY-4.0, one woman's voice for every line). After a sentence changes,
-  `cd pipeline && uv run nabu audio generate ../courses/sk`, then `pnpm bundles`. The owner went through
-  the clips the round trip failed (2026-12-31, #581): most lone words are right. A garbled one goes in the voice's
-  `carrier.items`; k, s, v, z have no clip (`spoken: null`). Never give every word the carrier: it makes every passed clip again.
+- The voices are Supertonic 3's presets F4 (a woman) and M1 (a man), sharing the items (ADR 0200), chosen by the owner
+  from ten heard blind (2027-01-01, #581). After a sentence changes, `cd pipeline && uv run --group tts nabu audio generate
+  ../courses/sk`, then `pnpm bundles`: it runs on a CPU, about a second a clip. k, s, v, z have no clip (`spoken: null`, each
+  on the voice the item falls to). Piper's lili, the first voice, was noisy and is gone: marks on its clips say nothing of these.
 - Unit 17's story is the start of Dobšinský's *Ako šlo vajce na vandrovku* (1881, public domain): the page's
   words in today's spelling, each change in the unit's header. The tale's *kde* (where to) and *rečie* stay; the
   lessons teach *kam*. Kozliatka and the twelve months were too dialectal; a new passage only from a page image.

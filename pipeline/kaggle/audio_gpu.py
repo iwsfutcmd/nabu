@@ -37,6 +37,9 @@ COURSE = "bar"
 CHECK = False
 # Word timings for every clip without them, once generated (OmniVoice, Navoiy, Piper give none).
 ALIGN = True
+# A T4. Off for voices that need none (Supertonic, Piper, eSpeak NG): set `enable_gpu` to false in
+# kernel-metadata.json too, and the run waits in no GPU queue; Whisper's check is then slower.
+GPU = True
 # The branch or tag to clone: main, or a pushed branch whose clips or code are not merged yet.
 REF = "main"
 # Voices whose model runs in a runtime of its own (pipeline/runtimes/<name>, its own uv project and
@@ -81,7 +84,7 @@ def heartbeat() -> None:
 start = time.time()
 threading.Thread(target=heartbeat, daemon=True).start()
 try:
-    sh("nvidia-smi; nproc; free -g | head -2; df -h /tmp | tail -1")
+    sh(f"{'nvidia-smi; ' if GPU else ''}nproc; free -g | head -2; df -h /tmp | tail -1")
     # A mirror mid-sync fails `apt-get update` now and then: retry, and install from what it got.
     sh(
         "for i in 1 2 3; do apt-get update -qq && break; sleep 20; done; "
@@ -113,14 +116,15 @@ try:
     py = f"{REPO}/pipeline/.venv/bin/python"
     # The lock's torch has CUDA builds only for CUDA 13.2, newer than Kaggle's drivers; omnivoice
     # needs torch >= 2.9, so the newest pair built for CUDA 12.6 stands in for this run.
-    sh(
-        f"uv pip install --python {py} --reinstall torch==2.11.0 torchaudio==2.11.0 "
-        f"--index-url https://download.pytorch.org/whl/cu126 >> {W}/uv.log 2>&1"
-    )
-    sh(
-        f"{py} -c \"import torch; print('cuda', torch.cuda.is_available(), "
-        f"torch.cuda.get_device_name(0), 'bf16', torch.cuda.is_bf16_supported())\""
-    )
+    if GPU:
+        sh(
+            f"uv pip install --python {py} --reinstall torch==2.11.0 torchaudio==2.11.0 "
+            f"--index-url https://download.pytorch.org/whl/cu126 >> {W}/uv.log 2>&1"
+        )
+        sh(
+            f"{py} -c \"import torch; print('cuda', torch.cuda.is_available(), "
+            f"torch.cuda.get_device_name(0), 'bf16', torch.cuda.is_bf16_supported())\""
+        )
     # A runtime the course's voices need (uz's Navoiy: CosyVoice2), with CUDA torch in place of
     # its pinned CPU build. UV_NO_SYNC keeps `uv run --project` from putting the CPU build back
     # when the pipeline starts the worker (#289).
