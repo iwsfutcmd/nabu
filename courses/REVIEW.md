@@ -994,8 +994,8 @@ Slovak* (2012). No one who speaks Slovak has read it yet. Check first:
 10. **Facts in sentences:** unit 18's comparisons (Bratislava, Košice and Žilina by size; the Tatras the highest
     mountains; the Váh the longest river; the south warmer) and unit 20's (the tales collected by Dobšinský,
     published in Martin).
-11. **The voices.** Supertonic 3's F4 (a woman) and M1 (a man) share the lines (ADR 0200), chosen by ear by the owner, who
-    does not speak Slovak: a listener who does should go through the audio check, soft consonants (*ľ*, *ť*, *ď*, *ň*) first.
+11. **The voices.** Supertonic 3's F4 (a woman) and M1 (a man) share the lines (ADR 0200), chosen by how they
+    sound: a Slovak speaker should go through the audio check, soft consonants (*ľ*, *ť*, *ď*, *ň*) first.
 12. **Left out** for a later pass: possessive adjectives (*otcov*, *mamin*), *všetci*, the reflexive passive
     (*predáva sa*), years read in full, vocatives (*Mami!*: the course writes *Mama*).
 - What makes sense with what (katantra's `semantic` on nouns, `frame` on verbs; ADR 0186): a composed line whose noun

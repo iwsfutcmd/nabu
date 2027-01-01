@@ -29,7 +29,7 @@ Ten voices then read the same thirteen lines, eight sentences and five lone word
 | **Supertonic 3 M1** | 9 | **"best"** |
 | Supertonic 3 M3 | 9 | not marked |
 
-The owner does not trust their own Slovak, so the marks judge the sound, and the transcripts the words. Most of what
+The marks judge the sound, the transcripts the words. Most of what
 Whisper missed in the new voices is a mark (*Tóthová* as *Tothova*) or a figure for a number.
 
 ## Decision
