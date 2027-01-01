@@ -32,6 +32,7 @@ from nabu.audio.course import (
     plan,
     prune_forms,
     read_index,
+    retake_course,
     synthesize_course,
     timings,
 )
@@ -784,6 +785,48 @@ def test_items_said_alike_share_one_clip(tmp_path: Path, voice: _Voice) -> None:
     assert report.synthesized == 2
     assert len(_clips_match_files(tmp_path)) == 1
     assert {c.item for c in read_index(audio_dir(tmp_path)).clips} == {"s.1", "lexeme:早晨"}
+
+
+@needs_ffmpeg
+def test_a_doubtful_clip_is_taken_again_until_one_is_heard_right(
+    tmp_path: Path, voice: _Voice
+) -> None:
+    """Three takes are heard at 0.6, 0.3 and 0.1, which passes: the third is kept, for both items
+    said alike, and the next run of `generate` keeps it."""
+    course = _twins_course(tmp_path)
+    rates = iter([1.0, 0.6, 0.3, 0.1])
+
+    def check(_item: Item, _clip: Clip) -> dict[str, object]:
+        rate = next(rates)
+        status = "pass" if rate <= 0.15 else "fail"
+        return {"asrModel": "stand-in", "asrText": "", "cer": rate, "status": status}
+
+    synthesize_course(tmp_path, course, YUE_VOICE, check)
+    heard = retake_course(tmp_path, course, [YUE_VOICE], check)
+    assert heard == {"s.1": (1.0, 0.1), "lexeme:早晨": (1.0, 0.1)}
+    clips = read_index(audio_dir(tmp_path)).clips
+    assert [c.synthesis.take for c in clips if c.synthesis is not None] == [3, 3]
+    assert len(_clips_match_files(tmp_path)) == 1
+    assert len(list((audio_dir(tmp_path) / "clips").iterdir())) == 1
+    made = len(voice.said)
+    assert synthesize_course(tmp_path, course, YUE_VOICE).kept == 2
+    assert len(voice.said) == made
+    assert retake_course(tmp_path, course, [YUE_VOICE], check) == {}
+
+
+@needs_ffmpeg
+def test_a_clip_no_take_says_better_stays(tmp_path: Path, voice: _Voice) -> None:
+    course = _twins_course(tmp_path)
+
+    def check(_item: Item, _clip: Clip) -> dict[str, object]:
+        return {"asrModel": "stand-in", "asrText": "", "cer": 0.4, "status": "review"}
+
+    synthesize_course(tmp_path, course, YUE_VOICE, check)
+    before = read_index(audio_dir(tmp_path)).clips
+    heard = retake_course(tmp_path, course, [YUE_VOICE], check, tries=2)
+    assert set(heard.values()) == {(0.4, 0.4)}
+    assert read_index(audio_dir(tmp_path)).clips == before
+    assert len(voice.said) == 3
 
 
 @needs_ffmpeg
