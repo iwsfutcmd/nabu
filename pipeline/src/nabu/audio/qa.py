@@ -2,9 +2,11 @@
 
 Synthesize, transcribe with an independent recognizer (Whisper large-v3-turbo through
 faster-whisper), and compare with the text the clip should say: the character error rate over
-grapheme clusters, ignoring punctuation and spacing. A clip passes at CER ≤ 0.15, goes to the
+grapheme clusters, ignoring punctuation, spacing and case. A clip passes at CER ≤ 0.15, goes to the
 human review queue up to 0.5, and fails beyond. The recognizer is never told the expected
-sentence (no prompt), so it cannot simply agree.
+sentence (no prompt), so it cannot simply agree; but where the text has no digit, neither may the
+transcript (Whisper's own writes a number said as digits, "päť, šesť" as 5-6, which no comparison of
+letters can follow).
 
 The recognizer runs on a GPU when CTranslate2 can use one (float16), else on the CPU (int8); the
 two can differ on a borderline clip, never by much.
@@ -130,8 +132,11 @@ def hears(by: Recognizer) -> bool:
 
 
 def graphemes(text: str) -> list[str]:
-    """Letters and digits only, as grapheme clusters, NFC (punctuation and spaces dropped)."""
-    clusters: list[str] = regex.findall(r"\X", unicodedata.normalize("NFC", text))
+    """Letters and digits only, as grapheme clusters, NFC (punctuation and spaces dropped), their
+    case folded: a recognizer opens what it hears with a capital. Unicode's own folding, no
+    locale's: of two texts folded alike it never makes one letter two."""
+    folded = unicodedata.normalize("NFC", unicodedata.normalize("NFC", text).casefold())
+    clusters: list[str] = regex.findall(r"\X", folded)
     return [g for g in clusters if _KEEP.match(g)]
 
 
@@ -174,8 +179,18 @@ def status(rate: float) -> str:
     return "pass" if rate <= PASS else "review" if rate <= REVIEW else "fail"
 
 
-def transcribe(clip: Clip, by: Recognizer) -> str:
-    """What the recognizer hears in the clip, never told what it should say (no prompt)."""
+@cache
+def digit_tokens() -> tuple[int, ...]:
+    """Whisper's tokens that write a number in digits, of any script (its special tokens, the
+    timestamps among them, left out)."""
+    tokenizer = recognizer().hf_tokenizer
+    words = range(tokenizer.token_to_id("<|endoftext|>"))
+    return tuple(i for i in words if regex.search(r"\p{N}", tokenizer.decode([i])))
+
+
+def transcribe(clip: Clip, by: Recognizer, digits: bool = True) -> str:
+    """What the recognizer hears in the clip, never told what it should say (no prompt). Without
+    `digits`, Whisper's own writes a number in words."""
     if by.model is not None:
         processor, model, device = fine_tuned(by.model)
         features = processor(
@@ -189,12 +204,14 @@ def transcribe(clip: Clip, by: Recognizer) -> str:
         language=whisper_language(by.language),
         beam_size=5,
         condition_on_previous_text=False,
+        # -1 is faster-whisper's default: the signs that are no speech.
+        suppress_tokens=[-1] if digits else [-1, *digit_tokens()],
     )
     return "".join(str(s.text) for s in segments).strip()
 
 
 def round_trip(clip: Clip, expected: str, by: Recognizer) -> dict[str, Any]:
-    heard = transcribe(clip, by)
+    heard = transcribe(clip, by, digits=regex.search(r"\p{N}", expected) is not None)
     # Characters are compared by reading where a reading scheme of the language reads them.
     scheme = reader(by.language)
     rate = cer(heard, expected) if scheme is None else reading_error_rate(heard, expected, scheme)
