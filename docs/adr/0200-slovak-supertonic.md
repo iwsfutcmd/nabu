@@ -39,9 +39,11 @@ Whisper missed in the new voices is a mark (*Tóthová* as *Tothova*) or a figur
 - **A provider `supertonic`**: `model` a commit of Supertone/supertonic-3, `voice` a preset, `language` one of its 31.
   Decoding steps (8) and speed (1.05, the package's normal and what was heard) are pinned, each clip is seeded, and
   near-silence at the edges is trimmed. It runs on a CPU, in the `tts` group, never in the speech image.
-- **Every Slovak clip is made again.** What was marked on lili's clips does not carry over. New clips that fail the round
-  trip stay out of bundles until someone hears them, as always. lili's carrier sentence goes; a word these voices garble
-  is dealt with when one is found.
+- **Every Slovak clip is made again.** What was marked on lili's clips does not carry over. lili's carrier sentence goes.
+- **`nabu audio retake`** tries further takes of the clips the round trip did not pass, up to five of each, and keeps the
+  one heard best. A preset says most short lines right and garbles some (*Hneď*, *Gábor*), and another seed says them
+  right. It serves any voice that samples with a seed. A clip somebody has judged is left alone.
+- Clips that still fail stay out of bundles until someone hears them, as always.
 
 ## Licence
 
