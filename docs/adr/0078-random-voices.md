@@ -3,6 +3,7 @@
 - Status: Accepted (2026-11-18)
 - Date: 2026-11-06
 - Amends: [0075](0075-persons-coverage.md), [0058](0058-lahgtna-voice.md), [0040](0040-audio-pipeline.md)
+- Amended by [0201](0201-spanish-qwen.md) (Proposed): es's cast
 
 ## Context
 

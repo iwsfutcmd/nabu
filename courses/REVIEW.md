@@ -653,10 +653,11 @@ Across the course, check first:
    of Daniel's gendered sentences have a woman's version beside them (*soy cubana*, *encantada*,
    *la última*, *cuando era niña*, *mecánica*, *Lili y yo somos cubanas*); u27–u30 add Abuela,
    Lili and Mami.
-7. **The voices.** The clips clone two speakers from Radio La Voz de la Victoria (Ciénaga de
-   Zapata, Matanzas): a man, an actor in its radio drama *Tras el rastro de Coral* (CC BY 4.0), and
-   a woman interviewed for Women's Day (CC0). Check that both sound Cuban to a Cuban ear. Held-back clips (`nabu audio report`) are mostly slang Whisper does not
-   know (*¿Qué bolá?*), so a listener should decide them in the audio check.
+7. **The voices** ([ADR 0201](../docs/adr/0201-spanish-qwen.md)). Qwen3-TTS clones two Cuban speakers from Radio La Voz de la
+   Victoria (Ciénaga de Zapata, Matanzas): a man from the first chapter of its radio drama *Tras el rastro de Coral* (CC BY 4.0), and
+   a woman interviewed for Women's Day (CC0). The owner chose both by ear among several (#820); check that both sound Cuban to a
+   Cuban ear. Held-back clips (`nabu audio report`) are mostly words Whisper does not know or writes otherwise (*¿Qué bolá?*,
+   *congrí*, *hache* as H), so a listener should decide them in the audio check.
 
 By unit, what the drafts were least sure of:
 
