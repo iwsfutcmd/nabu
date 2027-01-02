@@ -107,7 +107,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: ¿Cómo se hace el picadillo, abuela?
-      tokens: [{surface: Cómo, lexeme: cómo}, {surface: se, lexeme: se.impersonal}, {surface: hace, lexemes: [{lexeme: hacer, base: true}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: picadillo, lexemes: [{lexeme: picadillo, base: true, n: 5}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
+      tokens: [{surface: Cómo, lexeme: cómo}, {surface: se, lexeme: se.impersonal}, {surface: hace, lexemes: [{lexeme: hacer, base: true, n: 3}, {lexeme: pres}, {lexeme: 3sg}]}, {surface: el, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: picadillo, lexemes: [{lexeme: picadillo, base: true, n: 5, head: 3, rel: nsubj}, {lexeme: sg}]}, {surface: abuela, lexemes: [{lexeme: abuela, base: true}, {lexeme: sg}]}]
       reverse: (Cómo se hace|Cómo se prepara|Cómo se cocina|Cómo tú haces|Cómo haces [tú]|Cómo usted hace|Cómo hace [usted]) el picadillo [abuela]
   translations:
     en: |-
@@ -119,7 +119,7 @@ sentences:
   forms:
     es-Latn/standard:
       text: Primero se pican la cebolla y el ají.
-      tokens: [{surface: Primero, lexemes: [{lexeme: primero, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: se, lexeme: se.impersonal}, {surface: pican, lexemes: [{lexeme: picar, base: true}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: cebolla, lexemes: [{lexeme: cebolla, base: true, n: 5}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: el, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: ají, lexemes: [{lexeme: ají, base: true, n: 8}, {lexeme: sg}]}]
+      tokens: [{surface: Primero, lexemes: [{lexeme: primero, base: true}, {lexeme: masc}, {lexeme: sg}]}, {surface: se, lexeme: se.impersonal}, {surface: pican, lexemes: [{lexeme: picar, base: true, n: 3}, {lexeme: pres}, {lexeme: 3pl}]}, {surface: la, lexemes: [{lexeme: el, base: true, n: 4, head: 5, rel: det}, {lexeme: fem}, {lexeme: sg}]}, {surface: cebolla, lexemes: [{lexeme: cebolla, base: true, n: 5, head: 3, rel: nsubj}, {lexeme: sg}]}, {surface: y, lexeme: y}, {surface: el, lexemes: [{lexeme: el, base: true, n: 7, head: 8, rel: det}, {lexeme: masc}, {lexeme: sg}]}, {surface: ají, lexemes: [{lexeme: ají, base: true, n: 8}, {lexeme: sg}]}]
       reverse: |-
         Primero se (pican|pica) la cebolla y el (ají|pimiento)
         Primero picas la cebolla y el ají.
