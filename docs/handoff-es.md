@@ -11,29 +11,25 @@ the decisions are ADR 0076 (the course) and ADR 0077 (placement); reviewer notes
 
 ## 1. Audio: the held-back clips
 
-Every item has its clip: 2,263 in all, read by the two cloned voices (coral-m 1,126, zapata-f
-1,137), made on a Kaggle T4 in about seven hours with the Whisper round trip. 1,760 passed it,
-400 are marked for review (they ship) and 103 failed and are held back, so those items have no
-listening cards yet. Most are Cuban speech Whisper does not know (*¿Qué volá?* heard as *¿Qué
-volamos?*, *Hialeah* as *Jalea*) rather than bad clips. A listener decides them in the audio
+Every item has its clip: 2,939 in all, read by two cloned Cuban voices (coral1-m 1,470, zapata-f
+1,469; ADR 0201), made in Qwen3-TTS on Kaggle's CPUs with the Whisper round trip. 2,908 passed it,
+27 are marked for review (they ship) and 4 failed and are held back: *se* (twice), *en* and *hache*,
+each too short for Whisper alone. Most of the rest are Whisper's own spelling (*ola* heard as
+*hola*, *hache* as *H*, *congrí* as *con gris*), not bad clips. A listener decides them in the audio
 check (`#/es/es-Latn.standard/audio`, debug mode), then `uv run nabu audio verdicts ../courses/es
 <file> --reviewer human:<id>`; a rejected clip is made again as its next take by the next
 `generate`. `uv run nabu audio report ../courses/es` lists them with what Whisper heard.
 
-To make clips again (a changed sentence, a new voice), on a machine with a GPU or one that stays on:
+To make clips again (a changed sentence, a new voice), split the run over Kaggle sessions
+(pipeline/kaggle/audio_gpu.py, its docstring says how; about half a minute a clip on a CPU), then:
 
 ```sh
-pnpm i
-apt-get install -y libicu-dev pkg-config espeak-ng ffmpeg
-cd pipeline && uv sync --all-groups
-uv run nabu audio generate ../courses/es --check   # resumes; the base model downloads on first use
+cd pipeline
+uv run nabu audio join ../courses/es <each part's audio directory>
 cd .. && pnpm bundles
 ```
 
-The pinned PyTorch has CUDA builds only for CUDA 13.2; on an older driver (Kaggle's) install the
-newest pair built for CUDA 12.6 in the venv for that run. On a T4 a clip takes about 11 s (the T4
-has no native bfloat16); `--check` runs Whisper on the GPU when it can (0.3 s a clip, against 13 s
-on Kaggle's four CPUs). Commit `courses/es/audio/index.yaml` with every clip it lists (never one
+Commit `courses/es/audio/index.yaml` with every clip it lists (never one
 without the other).
 
 ## 2. A native speaker's review
