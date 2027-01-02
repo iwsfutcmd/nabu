@@ -148,8 +148,10 @@ describe("apc's statements over its lexicon", () => {
  * stored spellings, and those spellings' alternatives, are gone. Then 2 fewer (issue #123): the teens are their unit
  * and -3sh, so they store no form; -3sh and the units' stems before it are not among the stored forms counted here.
  * Then 7 more (#39): the words apc's gate pools needed (souri, 2asir, m3attal, khalla, ejtime3, bayda).
+ * Then 7 fewer (2027-01-02, katantra#81): kbir, jdid and five more are a root and the Form f3il, as the colours are, so
+ * they store no form, and the -eer, -eed each had is not among the stored forms counted here.
  */
-const FREE = 354;
+const FREE = 347;
 /**
  * Alternatives that took the article's forms (stated 2026-11-23 as the profile's join, `joins`: the
  * owner's answer to question 6) and grade as the same word, word by word: a statement of sounds compares
@@ -173,6 +175,7 @@ const JOINED = 125;
  * 2abelma's cluster inside the word. 2asir (#39) adds 2: its initial ق left out before the consonant that
  * follows (sir, seer), which the statement's initial ق (before a vowel) does not take.
  * Then 1 more helping vowel (#787): ra2y, also ra2ey.
+ * Then 2asir's 2 are gone (katantra#81): it is a root and a Form now, and stores no form.
  */
 const WAITING: Readonly<Record<string, number>> = {
   "article": 4,
@@ -190,6 +193,5 @@ const WAITING: Readonly<Record<string, number>> = {
   "helping-vowel": 23,
   "helping-vowel+o-u": 5,
   "helping-vowel+q-initial": 2,
-  "i-ee+q-initial": 1,
-  "q-initial": 2,
+  "q-initial": 1,
 };
