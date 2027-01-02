@@ -181,14 +181,14 @@ sentences:
   forms:
     apc-Arab/standard:
       text: صاروا طالعين عالجبل مرتين.
-      tokens: [{surface: صاروا, lexemes: [{lexeme: sar, base: true}, {lexeme: perf-3pl}]}, {surface: طالعين, lexemes: [{lexeme: tele3, base: true}, {lexeme: ptcp}, {lexeme: pl}]}, {surface: عالجبل, lexemes: [{lexeme: 3a, surface: ع, n: 3, head: 5, rel: case}, {lexeme: el, surface: ال, n: 4, head: 5, rel: det}, {lexeme: jabal, surface: جبل, base: true, n: 5}, {lexeme: sg}]}, {surface: مرتين, lexemes: [
-            {lexeme: marra, surface: مرت, base: true, feats: {Number: Sing}}, {lexeme: dual, surface: ين}]}]
+      tokens: [{surface: صاروا, lexemes: [{lexeme: sar, base: true}, {lexeme: perf-3pl}]}, {surface: طالعين, lexemes: [{lexeme: tele3, base: true, n: 2}, {lexeme: ptcp}, {lexeme: pl}]}, {surface: عالجبل, lexemes: [{lexeme: 3a, surface: ع, n: 3, head: 5, rel: case}, {lexeme: el, surface: ال, n: 4, head: 5, rel: det}, {lexeme: jabal, surface: جبل, base: true, n: 5, head: 2, rel: obl}, {lexeme: sg}]}, {surface: مرتين, lexemes: [
+            {lexeme: marra, surface: مرت, base: true, feats: {Number: Sing}, n: 6, head: 2, rel: obl}, {lexeme: dual, surface: ين}]}]
       reverse: صاروا طالعين عالجبل مرتين
     apc-Latn/arabizi:
       text: saro tal3in 3al jabal marrten.
-      tokens: [{surface: saro, lexemes: [{lexeme: sar, base: true}, {lexeme: perf-3pl}]}, {surface: tal3in, lexemes: [{lexeme: tele3, base: true}, {lexeme: ptcp}, {lexeme: pl}]}, {surface: 3al, lexemes: [{lexeme: 3a,
-              surface: 3a, n: 3, head: 5, rel: case, base: true}, {lexeme: el, surface: l, n: 4, head: 5, rel: det}]}, {surface: jabal, lexemes: [{lexeme: jabal, base: true, n: 5}, {lexeme: sg}]}, {surface: marrten, lexemes: [
-            {lexeme: marra, surface: marrt, base: true, feats: {Number: Sing}}, {lexeme: dual, surface: en}]}]
+      tokens: [{surface: saro, lexemes: [{lexeme: sar, base: true}, {lexeme: perf-3pl}]}, {surface: tal3in, lexemes: [{lexeme: tele3, base: true, n: 2}, {lexeme: ptcp}, {lexeme: pl}]}, {surface: 3al, lexemes: [{lexeme: 3a,
+              surface: 3a, n: 3, head: 5, rel: case, base: true}, {lexeme: el, surface: l, n: 4, head: 5, rel: det}]}, {surface: jabal, lexemes: [{lexeme: jabal, base: true, n: 5, head: 2, rel: obl}, {lexeme: sg}]}, {surface: marrten, lexemes: [
+            {lexeme: marra, surface: marrt, base: true, feats: {Number: Sing}, n: 6, head: 2, rel: obl}, {lexeme: dual, surface: en}]}]
       reverse: saro tal3in 3al jabal marrten
   translations:
     en: They('ve| have) been (up|) to the mountains twice.

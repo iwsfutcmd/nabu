@@ -1890,7 +1890,7 @@ class Moves(BaseModel):
 
 class Alternation(BaseModel):
     """
-    One rule of a language's `alternations`: where the head's lexemes bring every value of `has` and one of them is in `with`, the slots of its frame named in `drops` are gone and those in `moves` stand by another relation, in another place.
+    One rule of a language's `alternations`: where the head's lexemes bring every value of `has`, one of them is in `with` and a word next to it is in `beside`, the slots of its frame named in `drops` are gone and those in `moves` stand by another relation, in another place.
     """
 
     model_config = ConfigDict(
@@ -1909,6 +1909,13 @@ class Alternation(BaseModel):
             min_length=1,
         ),
     ] = None
+    beside: Annotated[
+        list[LexemeId] | None,
+        Field(
+            description="Words of their own, any one of them next to the head (es the impersonal se: se cultiva caña, what is grown is the subject).",
+            min_length=1,
+        ),
+    ] = None
     drops: Annotated[
         list[UdRelation] | None,
         Field(description="Slots the head no longer has, by relation.", min_length=1),
@@ -1916,7 +1923,7 @@ class Alternation(BaseModel):
     moves: Annotated[
         dict[UdRelation, Moves] | None,
         Field(
-            description="Slots that stand by another relation (`rel`) and in another place (`at`; absent, either), keeping what they expect.",
+            description="Slots that stand by another relation (`rel`) and in another place (`at`; absent, either), keeping what they expect. One moved to a relation the head has a slot for takes that slot's place.",
             min_length=1,
         ),
     ] = None

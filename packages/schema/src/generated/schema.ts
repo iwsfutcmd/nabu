@@ -5188,7 +5188,7 @@ export interface LanguageDeclaration {
   };
 }
 /**
- * One rule of a language's `alternations`: where the head's lexemes bring every value of `has` and one of them is in `with`, the slots of its frame named in `drops` are gone and those in `moves` stand by another relation, in another place.
+ * One rule of a language's `alternations`: where the head's lexemes bring every value of `has`, one of them is in `with` and a word next to it is in `beside`, the slots of its frame named in `drops` are gone and those in `moves` stand by another relation, in another place.
  *
  * This interface was referenced by `NabuSchemaIndex`'s JSON-Schema
  * via the `definition` "Alternation".
@@ -5202,13 +5202,19 @@ export interface Alternation {
    */
   readonly with?: readonly LexemeId[];
   /**
+   * Words of their own, any one of them next to the head (es the impersonal se: se cultiva caña, what is grown is the subject).
+   *
+   * @minItems 1
+   */
+  readonly beside?: readonly LexemeId[];
+  /**
    * Slots the head no longer has, by relation.
    *
    * @minItems 1
    */
   readonly drops?: readonly UdRelation[];
   /**
-   * Slots that stand by another relation (`rel`) and in another place (`at`; absent, either), keeping what they expect.
+   * Slots that stand by another relation (`rel`) and in another place (`at`; absent, either), keeping what they expect. One moved to a relation the head has a slot for takes that slot's place.
    */
   readonly moves?: {
     readonly [k: string]: {
