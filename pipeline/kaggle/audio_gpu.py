@@ -35,6 +35,14 @@ COURSE = "bar"
 # Standard German, ADR 0156). Where Whisper has no such language at all (grc), generate skips the
 # check by itself and says so (#360).
 CHECK = False
+# Further takes of the clips the round trip did not pass (ADR 0200); needs CHECK.
+RETAKE = False
+# One voice of the cast (its id), or None for all; and one part of the clips, "k/n" from 0, or None.
+# A slow voice is split over machines: push this n times, each with its own k and its own `id` and
+# `title` in kernel-metadata.json (five CPU sessions run at once), then `nabu audio join
+# ../courses/<course> <each run's audio directory>`.
+VOICE: str | None = None
+SHARD: str | None = None
 # Word timings for every clip without them, once generated (OmniVoice, Navoiy, Piper give none).
 ALIGN = True
 # A T4. Off for voices that need none (Supertonic, Piper, eSpeak NG): set `enable_gpu` to false in
@@ -44,7 +52,10 @@ GPU = True
 REF = "main"
 # Voices whose model runs in a runtime of its own (pipeline/runtimes/<name>, its own uv project and
 # torch): the runtime, and the CUDA build of its pinned torch that stands in for the CPU one here.
-RUNTIMES = {"navoiy": ("cosyvoice", "torch==2.3.1 torchaudio==2.3.1", "cu121")}
+RUNTIMES = {
+    "navoiy": ("cosyvoice", "torch==2.3.1 torchaudio==2.3.1", "cu121"),
+    "qwen": ("qwen", "torch==2.8.0 torchaudio==2.8.0", "cu126"),
+}
 
 W = Path("/kaggle/working")
 REPO = Path("/tmp/nabu")
@@ -91,7 +102,7 @@ try:
     # A mirror mid-sync fails `apt-get update` now and then: retry, and install from what it got.
     sh(
         "for i in 1 2 3; do apt-get update -qq && break; sleep 20; done; "
-        "apt-get install -y -qq espeak-ng ffmpeg libicu-dev pkg-config > /dev/null"
+        "apt-get install -y -qq espeak-ng ffmpeg sox libicu-dev pkg-config > /dev/null"
     )
     # Node 22 (core-cli runs TypeScript source directly: Node >= 22.18), and pnpm.
     sh(
@@ -149,28 +160,39 @@ try:
         runtime, torch, cuda = RUNTIMES[provider]
         project = f"{REPO}/pipeline/runtimes/{runtime}"
         sh(f"cd {project} && uv sync > {W}/uv-{runtime}.log 2>&1")
-        sh(
-            f"uv pip install --python {project}/.venv/bin/python --reinstall {torch} "
-            f"--index-url https://download.pytorch.org/whl/{cuda} >> {W}/uv-{runtime}.log 2>&1"
-        )
-        sh(
-            f"{project}/.venv/bin/python -c "
-            f"\"import torch; print('cuda', torch.cuda.is_available())\""
-        )
+        if GPU:
+            sh(
+                f"uv pip install --python {project}/.venv/bin/python --reinstall {torch} "
+                f"--index-url https://download.pytorch.org/whl/{cuda} >> {W}/uv-{runtime}.log 2>&1"
+            )
+            sh(
+                f"{project}/.venv/bin/python -c "
+                f"\"import torch; print('cuda', torch.cuda.is_available())\""
+            )
         os.environ["UV_NO_SYNC"] = "1"
     left = STOP_AFTER - (time.time() - start)
     check = "--check" if CHECK else "--no-check"
+    voice = f"--voice {VOICE}" if VOICE else ""
+    shard = f"--shard {SHARD}" if SHARD else ""
     made = sh(
         f"cd {REPO}/pipeline && uv run --no-sync nabu audio generate ../courses/{COURSE} {check} "
-        f"2>&1 | tee {W}/generate.log",
+        f"{voice} {shard} 2>&1 | tee {W}/generate.log",
         check=False,
         timeout=left,
     )
+    if RETAKE and CHECK:
+        left = STOP_AFTER - (time.time() - start)
+        sh(
+            f"cd {REPO}/pipeline && uv run --no-sync nabu audio retake ../courses/{COURSE} {voice} "
+            f"2>&1 | tee {W}/retake.log",
+            check=False,
+            timeout=left,
+        )
     if ALIGN:
         left = STOP_AFTER - (time.time() - start)
         sh(
             f"cd {REPO}/pipeline && uv run --no-sync nabu audio align ../courses/{COURSE} "
-            f"2>&1 | tee {W}/align.log",
+            f"{voice} 2>&1 | tee {W}/align.log",
             check=False,
             timeout=left,
         )

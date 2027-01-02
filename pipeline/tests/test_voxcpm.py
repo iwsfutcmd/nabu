@@ -21,7 +21,7 @@ import pytest
 from nabu.audio.course import caster_of, identity, item_settings
 from nabu.audio.phones import Timing
 from nabu.audio.providers import (
-    Caster,
+    Designer,
     Reference,
     Request,
     VoxCPMProvider,
@@ -203,7 +203,7 @@ def test_the_pace_is_only_for_a_script_whose_syllables_it_counts() -> None:
 def test_cast_goes_by_what_the_provider_declares() -> None:
     """`nabu audio cast` asks a provider how its reference is made (CASTS), never its name."""
     tts, _ = make(FakeEngine())
-    assert isinstance(tts, Caster) and frozenset({"designed"}) == tts.CASTS
+    assert isinstance(tts, Designer) and frozenset({"designed"}) == tts.CASTS
     assert isinstance(caster_of(voice()), VoxCPMProvider)
     espeak = AudioVoice.model_validate(
         {

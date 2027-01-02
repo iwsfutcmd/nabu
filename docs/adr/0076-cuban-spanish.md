@@ -7,6 +7,7 @@
   [0147](0147-underspecification.md) (es stops accepting other varieties' words where the prompt says Cuban:
   not built), [0148](0148-projections-and-misses.md) (a missing accent that carries sound is no longer excused: built
   2026-11-22, ADR 0153)
+- Amended by [0201](0201-spanish-qwen.md) (Proposed): Qwen3-TTS clones the recordings, and another man's
 
 ## Context
 

@@ -1,6 +1,6 @@
 # 0199. Practising the script by itself
 
-- Status: Proposed
+- Status: Accepted (the owner, 2027-01-01, in chat: "Accept ADR 0199")
 - Date: 2026-12-31
 - Amends: [0088](0088-script-tracks.md) (its templates were for a script node's own lesson only)
 - Builds on: [0149](0149-script-first-by-orthography.md) (after the track, letters are assumed and watched: no schedule)

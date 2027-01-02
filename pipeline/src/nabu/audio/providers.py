@@ -42,6 +42,11 @@ And Supertonic 3, for the 31 languages it reads (Slovak, ADR 0200):
 - **supertonic**: a flow-matching model small enough for a CPU, with ten preset voices (F1-F5,
   M1-M5). Reads text. Seeded; no timings.
 
+And Qwen3-TTS for Cuban Spanish (ADR 0201), in its own runtime (pipeline/runtimes/qwen):
+
+- **qwen**: every clip clones a reference recording with its transcript, in the ten languages the
+  model speaks; the breath it clones too is cut. Seeded; no timings.
+
 Hosted providers read their key from the environment (ELEVENLABS_API_KEY, CARTESIA_API_KEY),
 never from course files, and only when synthesizing. Their audio is not reproducible
 bit-for-bit (the provider's model may change under the same id); clips are committed, so
@@ -156,6 +161,11 @@ class Caster(Protocol):
     DEFAULT_INSTRUCT: ClassVar[str | None]
 
     def version(self) -> str: ...
+
+
+@runtime_checkable
+class Designer(Caster, Protocol):
+    """A `Caster` that designs voices itself ("design" or "designed" in its CASTS)."""
 
     def design(self, text: str, instruct: str, seed: int) -> Clip:
         """A reference reading `text`, in the voice `instruct` describes."""
@@ -1757,6 +1767,170 @@ class VoxCPMProvider:
         }
 
 
+#: The Qwen3-TTS runtime's own environment (pipeline/runtimes/qwen) and the package it pins.
+QWEN_RUNTIME = Path(__file__).resolve().parents[3] / "runtimes" / "qwen"
+QWEN_PACKAGE = "0.1.1"
+#: The model's own names for the languages it speaks (its config's `codec_language_id`).
+QWEN_LANGUAGES = {
+    "de": "german",
+    "en": "english",
+    "es": "spanish",
+    "fr": "french",
+    "it": "italian",
+    "ja": "japanese",
+    "ko": "korean",
+    "pt": "portuguese",
+    "ru": "russian",
+    "zh": "chinese",
+}
+
+
+class QwenEngine(Protocol):
+    """What the provider needs of Qwen3-TTS (a fake one in tests)."""
+
+    sampling_rate: int
+
+    def speak(self, text: str, language: str, prompt: Path, prompt_text: str, seed: int) -> bytes:
+        """s16le mono PCM of `text`, cloning the prompt recording with its transcript."""
+        ...
+
+
+class QwenWorker(RuntimeWorker):
+    """The Qwen3-TTS runtime's worker.py."""
+
+    label = "qwen"
+
+    def __init__(self, config: dict[str, Any], command: list[str] | None = None) -> None:
+        super().__init__(config, command or runtime_command(QWEN_RUNTIME))
+
+    def speak(self, text: str, language: str, prompt: Path, prompt_text: str, seed: int) -> bytes:
+        return self._pcm(
+            {
+                "text": text,
+                "language": language,
+                "prompt": str(prompt),
+                "promptText": prompt_text,
+                "seed": seed,
+            }
+        )
+
+
+@cache
+def load_qwen(repo: str, revision: str) -> QwenEngine:
+    """Qwen3-TTS at that commit, in the runtime (cached)."""
+    return QwenWorker(
+        {
+            "model": {"repo": repo, "revision": revision},
+            "maxTokens": QwenProvider.MAX_TOKENS,
+        }
+    )
+
+
+def without_breath(
+    pcm: bytes,
+    sample_rate: int,
+    sure_db: float = 15.0,
+    floor_db: float = 30.0,
+    lead_ms: int = 40,
+    fade_ms: int = 20,
+) -> bytes:
+    """A clip without the breath a cloned speaker takes before speaking. Speech surely sounds in
+    the first 20 ms within `sure_db` of the loud ones (the 95th percentile); it begins where the
+    sound leading up to that, without a gap, rises above `floor_db` under them: a soft opening
+    consonant stays, and a breath goes, whether too soft or with a gap after it."""
+    x = _samples(pcm)
+    step = max(1, sample_rate // 50)
+    n = len(x) // step
+    rms = [math.sqrt(sum(v * v for v in x[i * step : (i + 1) * step]) / step) for i in range(n)]
+    if n == 0 or max(rms) <= 0.0:
+        return pcm
+    loud = sorted(rms)[min(n - 1, n * 95 // 100)]
+    sure, floor = (loud * 10 ** (-db / 20) for db in (sure_db, floor_db))
+    first = next((i for i, r in enumerate(rms) if r >= sure), 0)
+    while first > 0 and rms[first - 1] >= floor:
+        first -= 1
+    start = max(0, first * step - sample_rate * lead_ms // 1000)
+    return faded(pcm[start * 2 :], sample_rate, fade_ms, 0) if start else pcm
+
+
+class QwenProvider:
+    """Qwen3-TTS (`model`: Qwen/Qwen3-TTS-12Hz-1.7B-Base@commit) cloning a reference recording and
+    its transcript (ADR 0201). Sampling is seeded per clip (`seed_of`). The breath before the
+    speech, which it clones too, is cut. No timings: `nabu audio align` gives them."""
+
+    name = "qwen"
+    seeded = True
+    #: Its reference: a real speaker's recording.
+    CASTS: ClassVar[frozenset[Cast]] = frozenset({"recording"})
+    DEFAULT_INSTRUCT: ClassVar[str | None] = None
+    #: The longest clip, at 12.5 tokens a second (32 s). One that reaches it never stopped by
+    #: itself: it is tried again.
+    MAX_TOKENS = 400
+    TOKENS_PER_S = 12.5
+    TRIES = OmniVoiceProvider.TRIES
+    #: How the breath is cut: part of a clip's identity, so a change of method means a new id.
+    ONSET_METHOD = "onset-1"
+
+    def __init__(
+        self,
+        voice: AudioVoice,
+        reference: Reference | None,
+        load: Callable[[str, str], QwenEngine] = load_qwen,
+    ) -> None:
+        self.repo, self.revision = checkpoint(_required(voice, "model"))
+        code = _required(voice, "language")
+        if code not in QWEN_LANGUAGES:
+            raise ValueError(
+                f"voice {voice.id}: Qwen3-TTS does not speak {code!r} "
+                f"(it speaks {', '.join(QWEN_LANGUAGES)})"
+            )
+        self.language = code
+        if reference is None:
+            raise ValueError(
+                f"voice {voice.id}: no reference voice {voice.voice!r} in the audio index "
+                f"(`nabu audio cast <course> --voice {voice.id}`)"
+            )
+        self.reference = reference
+        self.load = load
+
+    def version(self) -> str:
+        # No spaces or "@": it also names the clips' author (generated:qwen@<version>).
+        return f"{self.repo}#{self.revision}+qwen-tts-{QWEN_PACKAGE}"
+
+    def settings(self) -> dict[str, Any]:
+        return {
+            "language": self.language,
+            "onset": self.ONSET_METHOD,
+            "reference": self.reference.sha256,
+        }
+
+    def speed(self, rate: float) -> float:
+        return 1.0
+
+    def synthesize(self, requests: list[Request]) -> list[Clip]:
+        engine = self.load(self.repo, self.revision)
+        rate = engine.sampling_rate
+        out: list[Clip] = []
+        for r in requests:
+
+            def said(seed: int, r: Request = r) -> bytes:
+                pcm = engine.speak(
+                    r.input,
+                    QWEN_LANGUAGES[self.language],
+                    self.reference.path,
+                    self.reference.text,
+                    seed,
+                )
+                if len(pcm) // 2 >= rate * (self.MAX_TOKENS - 2) / self.TOKENS_PER_S:
+                    return b""
+                _, end = speech_span(pcm, rate)
+                end = min(len(pcm) // 2, end + round(TAIL_S * rate))
+                return without_breath(pcm[: end * 2], rate)
+
+            out.append(Clip(retried(said, seed_of(r), self.TRIES, rate), rate, None, None))
+        return out
+
+
 def cast_str(value: str | None) -> str:
     if value is None:
         raise ValueError("no carrier")
@@ -1773,6 +1947,7 @@ PROVIDERS: dict[str, Callable[[AudioVoice, Reference | None], Provider]] = {
     "navoiy": lambda voice, ref: NavoiyProvider(voice, ref),
     "voxcpm": lambda voice, ref: VoxCPMProvider(voice, ref),
     "supertonic": lambda voice, _ref: SupertonicProvider(voice),
+    "qwen": lambda voice, ref: QwenProvider(voice, ref),
 }
 
 

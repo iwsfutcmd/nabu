@@ -320,6 +320,7 @@ Home in debug mode, and its notes are languages/arb/notes/rules.md.
   per inner pause. `nabu audio align` gives untimed clips (OmniVoice, Navoiy) word timings.
 - Items said alike share one clip; a clip is kept only if its file matches its sha256. `--check` runs Whisper (GPU if it can).
 - `nabu audio retake <course>` tries further takes of doubtful clips nobody has judged and keeps the one heard best (ADR 0200); align after.
+  A slow voice is split over machines: `generate --shard k/n`, then `nabu audio join` (ADR 0201).
 - Clips failing the round trip stay out of bundles until reviewed (`nabu audio report`). No card says a form alone:
   form clips never ship; `nabu audio prune <course> --forms` drops synthesized ones.
 - Audio check (`#/<course>/<orth>/audio`, debug) plays every clip from courses/ (apps/web/audio-check.ts), never bundles.

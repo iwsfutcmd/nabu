@@ -19,8 +19,10 @@ Notes for this language only; the root CLAUDE.md applies too. Its lexicon is pac
   `pl`, the `pl` merging onto lo: a token's word that cannot take a lexeme leaves it to another, core `tokenHosts`).
 - es-Latn/standard: accents are required marks (ADR 0148): a missing one is WRONG_WORD, never CORRECT_MARKS; one that
   spells another word of the course is lexical too (`marks.distinguishes`, the grader's lexicon). ñ is a letter, not a mark.
-- Two voices clone Cuban recordings (`nabu audio cast --recording`; a man's CC BY, a woman's CC0); clips are CC-BY-NC-4.0
-  (OmniVoice weights) and credit the recording. Cut a reference on whole words, no breath at either end.
+- Two voices clone Cuban recordings with Qwen3-TTS (ADR 0201; `nabu audio cast --recording`): `coral1-m`, an actor's (CC BY),
+  and `zapata-f`, a woman's (CC0), both chosen by the owner's ear (#820); clips are Apache-2.0 and credit the recording. Cut a
+  reference on whole words, no breath at either end, and clean it (DeepFilterNet) first: a clone copies noise and acting too.
+  A clip takes half a minute on a CPU: split a big run with `--shard` (pipeline/kaggle/audio_gpu.py), then `nabu audio retake`.
 
 ## Closed-first track
 - es's closed-first track: units/cf01-cf13 and cv01-cv08, first written by a generator never kept in the library

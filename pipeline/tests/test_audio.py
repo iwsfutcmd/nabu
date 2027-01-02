@@ -29,6 +29,7 @@ from nabu.audio.course import (
     audio_dir,
     check_course,
     encode_mp3,
+    join_shards,
     plan,
     prune_forms,
     read_index,
@@ -812,6 +813,40 @@ def test_a_doubtful_clip_is_taken_again_until_one_is_heard_right(
     assert synthesize_course(tmp_path, course, YUE_VOICE).kept == 2
     assert len(voice.said) == made
     assert retake_course(tmp_path, course, [YUE_VOICE], check) == {}
+
+
+@needs_ffmpeg
+def test_shards_together_make_what_one_machine_does(tmp_path: Path, voice: _Voice) -> None:
+    """Each makes its part of a course's clips and leaves the rest as they were; joined, every
+    clip is there once, its file the one its entry names."""
+    words = ["早晨", "你好", "多謝", "唔該", "再見"]
+    sounds = ["zou2 san4", "nei5 hou2", "do1 ze6", "m4 goi1", "zoi3 gin3"]
+    orth = "yue-Hant-HK/standard"
+    said = [
+        token(w, lexeme=w, readings={"jyutping": r}) for w, r in zip(words, sounds, strict=True)
+    ]
+    course = content(
+        unit(sentences=[sentence(f"s.{k}", {orth: [t]}) for k, t in enumerate(said)]), lexemes=[]
+    )
+    dirs = [tmp_path / name for name in ("course", "a", "b")]
+    for d in dirs:
+        (d / "audio").mkdir(parents=True)
+        (d / "course.yaml").write_text("id: shards\n", encoding="utf-8")
+    counts = [
+        synthesize_course(d, course, YUE_VOICE, shard=(k, 2)).synthesized
+        for k, d in enumerate(dirs[1:])
+    ]
+    assert sum(counts) == 5 and all(counts)
+    assert join_shards(dirs[0], [audio_dir(d) for d in dirs[1:]]) == 5
+    assert len(_clips_match_files(dirs[0])) == 5
+    made = len(voice.said)
+    report = synthesize_course(dirs[0], course, YUE_VOICE)
+    assert (report.kept, len(voice.said)) == (5, made)
+    # A shard leaves the clips of the others that are there, stale or not.
+    other = YUE_VOICE.model_copy(update={"voice": "yue-Latn-jyutping+f3"})
+    report = synthesize_course(dirs[0], course, other, shard=(0, 2))
+    assert 0 < report.synthesized < 5
+    assert len(_clips_match_files(dirs[0])) == 5
 
 
 @needs_ffmpeg

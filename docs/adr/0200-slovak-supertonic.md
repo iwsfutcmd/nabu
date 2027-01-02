@@ -1,6 +1,6 @@
 # 0200. Slovak's voices are Supertonic 3
 
-- Status: Proposed
+- Status: Accepted (the owner, 2027-01-01, in chat: "Accept ADR 0200")
 - Date: 2027-01-01
 - Amends: [0155](0155-slovak.md) (its voice, Piper's `sk_SK-lili-medium`)
 - Builds on: [0078](0078-random-voices.md) (a cast shares a course's items), [0091](0091-voice-quality.md)

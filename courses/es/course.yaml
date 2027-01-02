@@ -65,34 +65,34 @@ iPlusOne: 2
 # Placement (ADR 0077) has production typed, so it also checks spelling and accent marks.
 placement:
   production: typed
-# Audio (ADR 0076, 0078): OmniVoice cloning two Cuban speakers from the archive of Radio La Voz de la
-# Victoria (Ciénaga de Zapata, Matanzas), with `nabu audio cast --recording`; OmniVoice's voice design
-# has no Cuban accent, and cloning carries the speaker's. A man's voice, an actor in the station's
-# radio drama Tras el rastro de Coral (CC BY 4.0), and a woman's, a member of the FMC interviewed
-# for Women's Day (CC0); a sentence or story character that says who speaks gets that voice, the
-# rest are shared at random. The weights are CC-BY-NC (OmniVoice's training data), so the clips are too.
+# Audio (ADR 0076, 0078, 0201): Qwen3-TTS cloning two Cuban speakers from the archive of Radio La Voz de la
+# Victoria (Ciénaga de Zapata, Matanzas), with `nabu audio cast --recording`; a voice made from a description
+# has no Cuban accent, and cloning carries the speaker's. A man's voice, an actor in the first chapter of the
+# station's radio drama Tras el rastro de Coral (CC BY 4.0), and a woman's, a member of the FMC interviewed
+# for Women's Day (CC0), both chosen by the owner's ear; a sentence or story character that says who speaks
+# gets that voice, the rest are shared at random.
 audio:
   voices:
-  - id: coral-m
-    provider: omnivoice
-    voice: coral-m
+  - id: coral1-m
+    provider: qwen
+    voice: coral1-m
     speaker: m
-    model: k2-fsa/OmniVoice@c5fdb5ccb189668d56333f77ba2629f4cd7535f4
+    model: Qwen/Qwen3-TTS-12Hz-1.7B-Base@fd4b254389122332181a7c3db7f27e918eec64e3
     language: es
     orthography: es-Latn/standard
     reading: text
     finalStop: true
-    license: CC-BY-NC-4.0
+    license: Apache-2.0
   - id: zapata-f
-    provider: omnivoice
+    provider: qwen
     voice: zapata-f
     speaker: f
-    model: k2-fsa/OmniVoice@c5fdb5ccb189668d56333f77ba2629f4cd7535f4
+    model: Qwen/Qwen3-TTS-12Hz-1.7B-Base@fd4b254389122332181a7c3db7f27e918eec64e3
     language: es
     orthography: es-Latn/standard
     reading: text
     finalStop: true
-    license: CC-BY-NC-4.0
+    license: Apache-2.0
 # Every reading is fixed by its token's spelling, lexemes and feature values (ADR 0135): one read otherwise is an error.
 consistentReadings: true
 # The course asks words by their parts (ADR 0152): a word built from its own word and the forms it
