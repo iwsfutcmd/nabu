@@ -459,6 +459,18 @@ own:
         VerbForm: Inf
       drops:
       - nsubj
+    - has:
+        VerbForm: Part
+        Gender: Fem,Masc
+      moves:
+        obj:
+          rel: nsubj
+          at: before
+    - beside:
+      - lexeme:se.impersonal
+      moves:
+        obj:
+          rel: nsubj
     phrase:
       PRON:
         'on':
